@@ -29,7 +29,7 @@ async function main() {
   app.innerHTML = '';
   if (!user) {
     app.append(h('div', { class: 'card center' }, h('h2', {}, 'Sign in to take this exam'),
-      h('button', { class: 'btn big', onclick: signIn }, googleIcon(), 'Sign in with Google')));
+      h('button', { class: 'btn big', onclick: () => signIn('examinee') }, googleIcon(), 'Sign in with Google')));
     return;
   }
   const { data: exam, error } = await sb.from('ex_exams').select('*').eq('id', id).maybeSingle();

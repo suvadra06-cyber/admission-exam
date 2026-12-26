@@ -1,4 +1,4 @@
-import { sb, configured, $, h, getUser, getProfile, renderTopbar, signIn, googleIcon, notConfiguredBox, fmtMarks, toast, errText, BN } from './common.js';
+import { sb, configured, $, h, getUser, getProfile, renderTopbar, signIn, googleIcon, notConfiguredBox, fmtMarks, toast, errText, BN, isExaminer } from './common.js';
 
 const app = $('#app');
 
@@ -27,13 +27,17 @@ async function main() {
     h('div', {},
       h('h1', {}, 'ভর্তি পরীক্ষার মতো করে মডেল টেস্ট দাও'),
       h('p', {}, 'Real admission-test style: same number of questions, same time, same marking and negative marking, on a virtual OMR sheet. Once you fill a bubble, it is locked.'),
-      user ? null : h('button', { class: 'btn big', onclick: signIn }, googleIcon(), 'Sign in with Google')),
+      user ? null : signInChoice()),
     heroSheet()));
+
+  await notices();
 
   if (!user) {
     app.append(h('div', { class: 'card' }, h('h2', {}, 'Exams'), h('p', { class: 'muted' }, 'Sign in with your Google account to see the exams.')));
     return;
   }
+  if (profile?.suspended) return;
+  app.append(roleCard(profile));
 
   const [{ data: exams, error }, { data: attempts }, { data: formats }] = await Promise.all([
     sb.from('ex_exams').select('*').in('status', ['published', 'closed']).order('published_at', { ascending: false }),
@@ -67,6 +71,46 @@ async function main() {
       e.instructions ? h('p', { class: 'small muted', style: 'margin:0' }, e.instructions) : null,
       h('div', { class: 'actions' }, action)));
   }
+}
+
+function signInChoice() {
+  return h('div', { class: 'signin-choice' },
+    h('button', { class: 'btn big', onclick: () => signIn('examinee') }, googleIcon(), 'Sign in as Examinee'),
+    h('button', { class: 'btn big omr', onclick: () => signIn('examiner') }, googleIcon(), 'Sign in as Examiner'),
+    h('p', { class: 'small muted', style: 'margin:6px 0 0' }, 'Examinee: take exams. Examiner: upload question papers and set exams (the owner approves new examiners).'));
+}
+
+async function notices() {
+  const { data } = await sb.from('ex_announcements').select('id, title, body, created_at').eq('active', true).order('created_at', { ascending: false }).limit(5);
+  for (const n of data || []) {
+    app.append(h('div', { class: 'card notice' }, h('b', {}, '📢 ', n.title), n.body ? h('p', { style: 'margin:6px 0 0;white-space:pre-line' }, n.body) : null));
+  }
+}
+
+function roleCard(p) {
+  if (!p) return '';
+  if (isExaminer(p)) {
+    return h('div', { class: 'card examiner-strip' },
+      h('div', {}, h('b', {}, 'You can set exams. '), h('span', { class: 'muted small' }, 'Upload a question paper and it becomes an OMR exam.')),
+      h('a', { class: 'btn omr', href: 'admin.html' }, 'Go to my exams'));
+  }
+  if (p.requested_role === 'examiner') {
+    return h('div', { class: 'card examiner-strip' },
+      h('div', {}, h('b', {}, 'Examiner request sent. '), h('span', { class: 'muted small' }, 'The owner or an admin will approve it. Until then you can take exams.')),
+      h('button', { class: 'btn ghost small', onclick: async () => {
+        const { error } = await sb.rpc('ex_cancel_request');
+        if (error) return toast(errText(error), 'bad');
+        location.reload();
+      } }, 'Cancel request'));
+  }
+  return h('div', { class: 'card examiner-strip' },
+    h('div', {}, h('b', {}, 'Want to set exams? '), h('span', { class: 'muted small' }, 'Ask to become an examiner.')),
+    h('button', { class: 'btn ghost small', onclick: async () => {
+      const { data, error } = await sb.rpc('ex_request_examiner');
+      if (error) return toast(errText(error), 'bad');
+      toast(data === 'examiner' ? 'You are now an examiner.' : 'Request sent.', 'good');
+      setTimeout(() => location.reload(), 900);
+    } }, 'Become an examiner'));
 }
 
 main().catch(e => { app.innerHTML = ''; app.append(h('div', { class: 'card warn' }, errText(e))); });

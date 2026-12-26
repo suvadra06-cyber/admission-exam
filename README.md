@@ -26,22 +26,32 @@ Left for the account owner:
 3. **Supabase:** in the admission-exam project, Authentication → Sign In / Providers → Google: paste the Client ID and secret, turn it on. Authentication → URL Configuration → Redirect URLs → add `https://suvadra06-cyber.github.io/admission-exam/**`.
 4. Sign in once on the site, then tell Claude so it can make your account admin (or run the SQL in step 4 below).
 
-## Exam formats used (2025-26 session, the latest published)
+## Roles
 
-**Jagannath University A unit:** 96 MCQ (Physics 32, Chemistry 32, then Mathematics 32 or Biology 32), 0.75 marks each (72 total), 0.25 cut per wrong answer, 1 hour.
+- **Owner:** suvadra06@gmail.com. Set in `ex_settings`, so the first sign-in with that Google account becomes the owner. Nobody can remove, demote, suspend or edit the owner. Only the owner adds or removes admins and changes owner settings.
+- **Admin:** uses the Admin panel (`panel.html`): people (search, change role, suspend with a reason), examiner requests, every exam (open, close, edit), notices on the home page, and the activity log.
+- **Examiner:** uploads a question paper (JPG or PDF), checks the questions, sets the answers and marking, opens the exam and sees each examinee's marks (`admin.html`, "My exams"). An examiner sees only their own exams and answer keys.
+- **Examinee:** takes open exams on the OMR sheet. Everyone starts as an examinee. "Sign in as Examiner" sends an examiner request, which the owner or an admin approves (the owner can turn approval off).
 
-**Agri guccho:** 100 MCQ (English 10, Zoology 15, Botany 15, Physics 20, Chemistry 20, Mathematics 20), 1 mark each, 0.25 cut per wrong answer, 1 hour.
+All of this is enforced in the database (row-level security and functions in `supabase/update-2.sql`), not just hidden in the page.
 
-Sources:
-- JnU A unit: Prothom Alo, 22 Nov 2025 (https://www.prothomalo.com/education/admission/xoi686hw20) and 4 Dec 2025 (https://www.prothomalo.com/education/admission/zg861mbogd); Khobor Sangjog, 13 and 14 Nov 2025 (https://www.khoborsangjog.com/97791, https://www.khoborsangjog.com/education/97866). Khobor Sangjog's first report said there was no negative marking; both Prothom Alo reports say 0.25 is cut, so the app uses 0.25 by default.
-- Agri guccho: bdnews24, 24 Nov 2025 (https://bangla.bdnews24.com/campus/5923a47764cc); Prothom Alo (https://www.prothomalo.com/education/admission/50e3ceqp39); The Daily Star Bangla (https://bangla.thedailystar.net/youth/education/news-728081).
-- The 2026-27 JnU A unit test is on 1 Jan 2027 (Dhaka Tribune, https://www.dhakatribune.com/bangladesh/campus1/424358/jnu-announces-admission-test-schedule-for-2026-27); its question pattern was not published when this was built.
+## Templates
+
+**Jagannath University A unit (2026-27):** 72 MCQ, 24 each from three subjects (Physics, Chemistry, then Mathematics or Biology), 1 mark each, 0.25 cut per wrong answer, 1 hour. Source: bdnews24, 12 Dec 2026 (https://bangla.bdnews24.com/bangladesh/xm2b687jnp). The article gives 72 questions, 24 per subject and the 0.25 cut but doesn't name the subjects, so the subject list follows the 2025-26 rule; change it in the exam settings if needed.
+
+**Jagannath University A unit (2025-26):** 96 MCQ (Physics 32, Chemistry 32, Mathematics or Biology 32), 0.75 each, 0.25 cut, 1 hour. Prothom Alo, 22 Nov and 4 Dec 2025.
+
+**Agri guccho:** 100 MCQ (English 10, Zoology 15, Botany 15, Physics 20, Chemistry 20, Mathematics 20), 1 mark each, 0.25 cut, 1 hour. No 2026-27 pattern was published yet, so this is the 2025-26 pattern: bdnews24, 24 Nov 2025 (https://bangla.bdnews24.com/campus/5923a47764cc); Prothom Alo (https://www.prothomalo.com/education/admission/50e3ceqp39).
+
+**Hybrid:** not an official exam. A mixed template made for this app: Physics 25, Chemistry 25, Mathematics 20, Biology 20, English 10; 100 MCQ, 1 mark, 0.25 cut, 1 hour. Everything is editable.
+
+**Negative marking:** each exam picks none, 20%, 25%, 33%, 50%, 100% or a custom amount. The percent is of one right answer's marks, so 25% on a 1-mark question cuts 0.25. A blank answer cuts nothing. Subjects, counts and optional subjects ("pick 1 of Mathematics or Biology") are editable per exam.
 
 ## Files
 
-- `index.html`, `exam.html`, `result.html`, `admin.html`: the four pages.
+- `index.html`, `exam.html`, `result.html`, `admin.html` (examiner), `panel.html` (admin panel): the pages.
 - `js/`: `common.js` (Supabase client, helpers), `home.js`, `exam.js`, `result.js`, `admin.js`, and the paper reader: `reader.js` (PDF/photo → lines), `layout.js` (two-column detection), `parser.js` (lines → questions).
-- `supabase/schema.sql`: tables, security rules and functions. `supabase/storage.sql`: the picture bucket.
+- `supabase/schema.sql`: tables, security rules and functions. `supabase/storage.sql`: the picture bucket. `supabase/update-2.sql`: roles, admin panel, templates. Run the three in that order in the Supabase SQL editor; each can be run again safely.
 
 ## Setup
 

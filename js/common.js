@@ -57,13 +57,36 @@ export async function getUser() {
   return data.session ? data.session.user : null;
 }
 
+// Roles: owner > admin > examiner > examinee
+export const ROLE_NAME = { owner: 'Owner', admin: 'Admin', examiner: 'Examiner', examinee: 'Examinee' };
+export const isAdmin = p => !!p && !p.suspended && (p.role === 'owner' || p.role === 'admin' || (!p.role && p.is_admin));
+export const isExaminer = p => !!p && !p.suspended && (isAdmin(p) || p.role === 'examiner');
+
 export async function getProfile(user) {
   if (!user) return null;
   const { data } = await sb.from('ex_profiles').select('*').eq('id', user.id).maybeSingle();
+  if (data) return await applySignInChoice(data);
   return data;
 }
 
-export async function signIn() {
+// The person picked "Sign in as Examiner" before going to Google:
+// once they are back, send the examiner request (or skip if they already are one).
+async function applySignInChoice(p) {
+  const want = localStorage.getItem('ex_signin_as');
+  if (!want) return p;
+  localStorage.removeItem('ex_signin_as');
+  if (want !== 'examiner' || p.role !== 'examinee' || p.suspended) return p;
+  if (p.requested_role) return p;
+  const { data, error } = await sb.rpc('ex_request_examiner');
+  if (error) { toast(errText(error), 'bad'); return p; }
+  if (data === 'examiner') { toast('You are now an examiner.', 'good'); return { ...p, role: 'examiner' }; }
+  toast('Examiner request sent. The owner or an admin will approve it.', 'good');
+  return { ...p, requested_role: 'examiner', requested_at: new Date().toISOString() };
+}
+
+export async function signIn(as) {
+  if (as === 'examiner' || as === 'examinee') localStorage.setItem('ex_signin_as', as);
+  else localStorage.removeItem('ex_signin_as');
   const redirectTo = location.href.split('#')[0];
   const { error } = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo } });
   if (error) toast(errText(error), 'bad');
@@ -82,14 +105,22 @@ export function renderTopbar(user, profile) {
   bar.append(...[
     h('a', { class: 'brand', href: 'index.html' }, h('span', { class: 'brand-dot' }), APP_NAME),
     h('div', { class: 'spacer' }),
-    profile && profile.is_admin ? h('a', { class: 'btn ghost small', href: 'admin.html' }, 'Admin') : null,
+    isExaminer(profile) ? h('a', { class: 'btn ghost small', href: 'admin.html' }, 'My exams') : null,
+    isAdmin(profile) ? h('a', { class: 'btn ghost small', href: 'panel.html' }, 'Admin panel') : null,
     user
       ? h('div', { class: 'who' },
           user.user_metadata?.avatar_url ? h('img', { src: user.user_metadata.avatar_url, alt: '', referrerpolicy: 'no-referrer' }) : null,
           h('span', { class: 'who-name' }, profile?.full_name || user.user_metadata?.full_name || 'Signed in'),
+          profile?.role ? h('span', { class: `badge role-${profile.suspended ? 'suspended' : profile.role}` }, profile.suspended ? 'Suspended' : ROLE_NAME[profile.role]) : null,
           h('button', { class: 'btn ghost small', onclick: signOut }, 'Sign out'))
-      : h('button', { class: 'btn small', onclick: signIn }, googleIcon(), 'Sign in with Google'),
+      : h('button', { class: 'btn small', onclick: () => signIn() }, googleIcon(), 'Sign in'),
   ].filter(Boolean));
+  if (profile?.suspended && !$('#suspended-note')) {
+    bar.after(h('div', { class: 'card warn', id: 'suspended-note', style: 'max-width:1100px;margin:12px auto 0' },
+      h('b', {}, 'This account is suspended. '),
+      profile.suspended_reason ? `Reason: ${profile.suspended_reason}. ` : '',
+      'You cannot take or set exams. Contact the site owner if this is a mistake.'));
+  }
 }
 
 export function googleIcon() {

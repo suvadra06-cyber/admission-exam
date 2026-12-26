@@ -1,8 +1,9 @@
 import { sb, configured, $, $$, h, getUser, getProfile, renderTopbar, signIn, googleIcon, notConfiguredBox,
-  fmtMarks, toast, errText, labelsFor, qparam } from './common.js';
+  fmtMarks, toast, errText, labelsFor, qparam, isAdmin, isExaminer } from './common.js';
 import { parseQuestions, assignByCount, toAsciiDigits } from './parser.js';
 
 const app = $('#app');
+const me = { profile: null };
 const BUCKET = 'exam-images';
 let reader = null; // loaded only when needed
 const loadReader = async () => (reader ||= await import('./reader.js'));
@@ -14,12 +15,21 @@ async function main() {
   renderTopbar(user, profile);
   app.innerHTML = '';
   if (!user) {
-    app.append(h('div', { class: 'card center' }, h('h2', {}, 'Admin'), h('button', { class: 'btn big', onclick: signIn }, googleIcon(), 'Sign in with Google')));
+    app.append(h('div', { class: 'card center' }, h('h2', {}, 'Examiner'), h('button', { class: 'btn big omr', onclick: () => signIn('examiner') }, googleIcon(), 'Sign in as Examiner')));
     return;
   }
-  if (!profile?.is_admin) {
-    app.append(h('div', { class: 'card warn' }, h('h2', {}, 'This account is not an admin'),
-      h('p', {}, 'Only admins can upload question papers. The owner can make an account admin from Supabase (see README.md).')));
+  me.profile = profile;
+  if (!isExaminer(profile)) {
+    const pending = profile?.requested_role === 'examiner';
+    app.append(h('div', { class: 'card warn' }, h('h2', {}, 'This account is not an examiner yet'),
+      h('p', {}, pending ? 'Your examiner request is waiting for the owner or an admin to approve it.'
+        : 'Examiners upload question papers and set exams. Ask to become one, and the owner or an admin will approve it.'),
+      pending || profile?.suspended ? null : h('button', { class: 'btn omr', onclick: async () => {
+        const { data, error } = await sb.rpc('ex_request_examiner');
+        if (error) return toast(errText(error), 'bad');
+        toast(data === 'examiner' ? 'You are now an examiner.' : 'Request sent.', 'good');
+        setTimeout(() => location.reload(), 900);
+      } }, 'Become an examiner')));
     return;
   }
   const examId = qparam('exam');
@@ -28,33 +38,43 @@ async function main() {
 
 // ---------------------------------------------------------------- list
 async function listView() {
+  const admin = isAdmin(me.profile);
   const [{ data: formats }, { data: exams }, { data: stats }] = await Promise.all([
     sb.from('ex_formats').select('*').order('sort_order'),
-    sb.from('ex_exams').select('*').order('created_at', { ascending: false }),
+    admin ? sb.from('ex_exams').select('*').order('created_at', { ascending: false })
+          : sb.from('ex_exams').select('*').eq('created_by', me.profile.id).order('created_at', { ascending: false }),
     sb.rpc('ex_exam_stats'),
   ]);
   const st = Object.fromEntries((stats || []).map(s => [s.exam_id, s]));
+  let names = {};
+  if (admin && exams?.length) {
+    const ids = [...new Set(exams.map(e => e.created_by).filter(Boolean))];
+    const { data: ps } = await sb.from('ex_profiles').select('id, full_name, email').in('id', ids);
+    names = Object.fromEntries((ps || []).map(p => [p.id, p.full_name || p.email]));
+  }
 
   let picked = formats?.[0];
   const title = h('input', { type: 'text', placeholder: 'Exam title, e.g. JnU A unit Model Test 1' });
-  const fmtCards = h('div', { class: 'row' }, ...(formats || []).map((f, i) => h('label', { class: 'card', style: 'cursor:pointer;margin:0' },
-    h('input', { type: 'radio', name: 'fmt', checked: i === 0, onchange: () => { picked = f; } }),
+  const neg = negField(() => Number(picked?.marks_correct || 1), Number(picked?.marks_wrong || 0));
+  const fmtCards = h('div', { class: 'fmt-grid' }, ...(formats || []).map((f, i) => h('label', { class: 'card fmt-card', style: 'cursor:pointer;margin:0' },
+    h('input', { type: 'radio', name: 'fmt', checked: i === 0, onchange: () => { picked = f; neg.set(Number(f.marks_wrong)); } }),
     h('b', {}, ` ${f.name_bn || f.name}`),
     h('div', { class: 'small muted' }, f.info),
     h('div', { class: 'small muted' }, `Source: ${f.source || 'n/a'}`))));
 
   app.append(
-    h('h1', {}, 'Admin'),
+    h('h1', {}, admin ? 'All exams' : 'My exams'),
     h('div', { class: 'card' },
       h('h2', {}, 'New exam'),
-      h('p', { class: 'muted small' }, 'Pick the admission format. The questions, time and marking follow that exam, and you can still change them.'),
+      h('p', { class: 'muted small' }, 'Pick a template. The subjects, number of questions, time and marking follow it, and you can change all of them after.'),
       fmtCards,
+      h('div', { style: 'margin-top:12px' }, neg.el),
       h('div', { class: 'row', style: 'margin-top:12px' }, title,
         h('button', { class: 'btn', style: 'flex:0', onclick: async () => {
           if (!picked) return;
           const row = {
             format_id: picked.id, title: title.value.trim() || `${picked.name_bn || picked.name} মডেল টেস্ট`,
-            duration_min: picked.duration_min, marks_correct: picked.marks_correct, marks_wrong: picked.marks_wrong,
+            duration_min: picked.duration_min, marks_correct: picked.marks_correct, marks_wrong: neg.value(),
             sections: picked.sections, pick_groups: picked.pick_groups, option_labels: picked.option_labels || 'bn',
           };
           const { data, error } = await sb.from('ex_exams').insert(row).select().single();
@@ -63,7 +83,7 @@ async function listView() {
         } }, 'Create'))));
 
   const list = h('div', {});
-  app.append(h('h2', {}, 'Your exams'), list);
+  app.append(h('h2', {}, admin ? 'Every exam on the site' : 'Your exams'), list);
   if (!exams?.length) list.append(h('p', { class: 'muted' }, 'No exams yet.'));
   for (const e of exams || []) {
     const s = st[e.id] || {};
@@ -71,7 +91,8 @@ async function listView() {
       h('div', { class: 't' },
         h('b', {}, e.title), ' ',
         h('span', { class: `badge ${e.status === 'published' ? '' : e.status === 'draft' ? 'warn' : 'gray'}` }, e.status),
-        h('div', { class: 'small muted' }, `${s.questions ?? 0} questions, ${s.keyed ?? 0} with answers, ${s.attempts ?? 0} attempts (${s.finished ?? 0} submitted)`)),
+        h('div', { class: 'small muted' }, `${s.questions ?? 0} questions, ${s.keyed ?? 0} with answers, ${s.attempts ?? 0} attempts (${s.finished ?? 0} submitted)`
+          + (admin && e.created_by && e.created_by !== me.profile.id ? `. Made by ${names[e.created_by] || 'someone else'}` : ''))),
       h('a', { class: 'btn small', href: `admin.html?exam=${e.id}` }, 'Edit'),
       e.status === 'published' ? h('a', { class: 'btn small ghost', href: `exam.html?id=${e.id}` }, 'Open') : null,
       h('button', { class: 'btn small danger', onclick: async () => {
@@ -124,7 +145,7 @@ function renderEditor() {
     e.status === 'published' ? h('a', { class: 'btn ghost', href: `exam.html?id=${e.id}`, target: '_blank' }, 'Open exam page') : null,
     statusBtn));
 
-  app.append(settingsCard(), uploadCard(), keyCard(), h('div', { id: 'counts' }), questionsToolbar(), h('div', { id: 'qlist' }));
+  app.append(settingsCard(), uploadCard(), keyCard(), h('div', { id: 'counts' }), questionsToolbar(), h('div', { id: 'qlist' }), resultsCard());
   renderCounts();
   renderQuestions();
 }
@@ -135,13 +156,12 @@ function settingsCard() {
     title: h('input', { type: 'text', value: e.title }),
     instructions: h('textarea', {}, e.instructions || ''),
     duration: h('input', { type: 'number', min: 1, value: e.duration_min }),
-    right: h('input', { type: 'number', step: '0.01', min: 0.01, value: e.marks_correct }),
-    wrong: h('input', { type: 'number', step: '0.01', min: 0, value: e.marks_wrong }),
+    right: h('input', { type: 'number', step: '0.01', min: 0.01, value: e.marks_correct, oninput: () => f.wrong.refresh() }),
     labels: h('select', {}, h('option', { value: 'bn', selected: e.option_labels === 'bn' }, 'ক খ গ ঘ'), h('option', { value: 'en', selected: e.option_labels === 'en' }, 'A B C D')),
     show: h('input', { type: 'checkbox', checked: e.show_answers_after }),
   };
-  const counts = ed.exam.sections.map(s => h('label', { class: 'field' }, h('span', {}, `${s.name_bn || s.name}${s.group ? ' (optional)' : ''}`),
-    h('input', { type: 'number', min: 0, value: s.count, dataset: { key: s.key } })));
+  f.wrong = negField(() => Number(f.right.value) || 0, Number(e.marks_wrong));
+  const subj = subjectEditor(e);
   return h('details', { class: 'card' },
     h('summary', {}, h('b', {}, 'Exam settings'), h('span', { class: 'small muted' }, ` ${e.duration_min} min, +${fmtMarks(e.marks_correct)} / −${fmtMarks(e.marks_wrong)}`)),
     h('div', { style: 'margin-top:12px' },
@@ -150,20 +170,25 @@ function settingsCard() {
       h('div', { class: 'row' },
         h('label', { class: 'field' }, h('span', {}, 'Time (minutes)'), f.duration),
         h('label', { class: 'field' }, h('span', {}, 'Marks for a right answer'), f.right),
-        h('label', { class: 'field' }, h('span', {}, 'Marks cut for a wrong answer'), f.wrong),
         h('label', { class: 'field' }, h('span', {}, 'Option letters'), f.labels)),
-      h('div', { class: 'small muted', style: 'margin-bottom:6px' }, 'Questions in each subject'),
-      h('div', { class: 'row' }, ...counts),
+      f.wrong.el,
+      h('div', { class: 'small muted', style: 'margin:10px 0 6px' }, 'Subjects and number of questions'),
+      subj.el,
       h('label', { class: 'small', style: 'display:flex;gap:8px;align-items:center;margin:6px 0 12px' }, f.show, 'Show correct answers on the result page'),
       h('button', { class: 'btn', onclick: async () => {
-        const sections = ed.exam.sections.map(s => ({ ...s, count: Number(counts.find(c => c.querySelector('input').dataset.key === s.key).querySelector('input').value) || 0 }));
+        const sub = subj.read();
+        if (sub.error) return toast(sub.error, 'bad');
+        const removed = ed.exam.sections.filter(x => !sub.sections.some(y => y.key === x.key)).map(x => x.key);
+        if (removed.some(k => ed.qs.some(q => q.section_key === k))) return toast('Move or delete the questions of a subject before removing it.', 'bad');
+        if (!(Number(f.right.value) > 0)) return toast('Marks for a right answer must be more than 0.', 'bad');
         const patch = { title: f.title.value.trim() || e.title, instructions: f.instructions.value.trim() || null,
-          duration_min: Number(f.duration.value), marks_correct: Number(f.right.value), marks_wrong: Number(f.wrong.value),
-          option_labels: f.labels.value, show_answers_after: f.show.checked, sections };
+          duration_min: Number(f.duration.value), marks_correct: Number(f.right.value), marks_wrong: f.wrong.value(),
+          option_labels: f.labels.value, show_answers_after: f.show.checked, sections: sub.sections, pick_groups: sub.pick_groups };
         const { data, error } = await sb.from('ex_exams').update(patch).eq('id', e.id).select().single();
         if (error) return toast(errText(error), 'bad');
         ed.exam = data;
         if (ed.finished && (patch.marks_correct !== Number(e.marks_correct) || patch.marks_wrong !== Number(e.marks_wrong))) await rescore();
+        if (ed.finished && removed.length) toast('Some people already took this exam with the old subjects.', '');
         toast('Settings saved', 'good');
         renderEditor();
       } }, 'Save settings')));
@@ -473,6 +498,122 @@ async function saveAll() {
 async function rescore() {
   const { data, error } = await sb.rpc('ex_rescore_exam', { p_exam: ed.exam.id });
   if (error) toast(errText(error), 'bad'); else if (data) toast(`Scores worked out again for ${data} submitted sheets.`, 'good');
+}
+
+// ---------------------------------------------------------------- negative marking
+// "1 wrong = 25%" means a wrong answer cuts a quarter of a right answer's marks.
+const NEG_PRESETS = [
+  { v: 0, label: 'No negative marking' },
+  { v: 0.2, label: '20% (1 wrong cuts 1/5 of a right answer)' },
+  { v: 0.25, label: '25% (1 wrong cuts 1/4, e.g. −0.25 for a 1-mark question)' },
+  { v: 1 / 3, label: '33% (1 wrong cuts 1/3; 3 wrongs cancel 1 right)' },
+  { v: 0.5, label: '50% (1 wrong cuts half)' },
+  { v: 1, label: '100% (1 wrong cuts a full mark)' },
+];
+function negField(getRight, initialWrong) {
+  const sel = h('select', {});
+  const num = h('input', { type: 'number', step: '0.01', min: 0 });
+  const note = h('div', { class: 'small muted' });
+  for (const p of NEG_PRESETS) sel.append(h('option', { value: String(p.v) }, p.label));
+  sel.append(h('option', { value: 'custom' }, 'Custom amount'));
+  const round = x => Math.round(x * 10000) / 10000;
+  const refresh = () => {
+    const right = getRight() || 0;
+    if (sel.value !== 'custom') num.value = String(round(Number(sel.value) * right));
+    num.disabled = sel.value !== 'custom';
+    const w = Number(num.value) || 0;
+    const pct = right ? Math.round((w / right) * 1000) / 10 : 0;
+    note.textContent = w > 0 ? `Each wrong answer cuts ${fmtMarks(w)} marks (${pct}% of a right answer). A blank answer cuts nothing.` : 'Wrong answers cut nothing.';
+  };
+  const set = w => {
+    const right = getRight() || 0;
+    const match = NEG_PRESETS.find(p => Math.abs(round(p.v * right) - Number(w)) < 0.00051);
+    sel.value = match ? String(match.v) : 'custom';
+    num.value = String(Number(w) || 0);
+    refresh();
+  };
+  sel.addEventListener('change', refresh);
+  num.addEventListener('input', refresh);
+  set(initialWrong);
+  return {
+    el: h('div', { class: 'neg-field' }, h('label', { class: 'field' }, h('span', {}, 'Negative marking'), h('div', { class: 'row' }, sel, num)), note),
+    value: () => Math.max(0, Number(num.value) || 0),
+    set, refresh,
+  };
+}
+
+// ---------------------------------------------------------------- subjects
+function subjectEditor(exam) {
+  const groupNeed = Number((exam.pick_groups || {}).opt || 1);
+  const rows = h('div', { class: 'subj-rows' });
+  const pickN = h('input', { type: 'number', min: 1, value: groupNeed, style: 'width:80px' });
+  const add = s => {
+    const row = h('div', { class: 'subj-row', dataset: { key: s.key || '' } },
+      h('input', { type: 'text', value: s.name_bn || '', placeholder: 'নাম (বাংলা)', class: 'nm-bn' }),
+      h('input', { type: 'text', value: s.name || '', placeholder: 'Name (English)', class: 'nm-en' }),
+      h('input', { type: 'number', min: 0, value: s.count ?? 10, class: 'cnt', title: 'Questions' }),
+      h('label', { class: 'small', title: 'Examinee picks from the optional subjects' },
+        h('input', { type: 'checkbox', class: 'opt', checked: !!s.group }), ' optional'),
+      h('button', { class: 'btn ghost small', onclick: () => row.remove() }, '✕'));
+    rows.append(row);
+  };
+  (exam.sections || []).forEach(add);
+  const slug = t => (t || '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 30);
+  return {
+    el: h('div', {}, rows,
+      h('div', { class: 'row', style: 'align-items:center;margin-top:8px' },
+        h('button', { class: 'btn ghost small', style: 'flex:0 0 auto', onclick: () => add({ name: '', name_bn: '', count: 10, group: null }) }, '+ Add subject'),
+        h('label', { class: 'small', style: 'display:flex;gap:6px;align-items:center;flex:0 0 auto' }, 'Examinee picks', pickN, 'of the optional subjects'))),
+    read() {
+      const used = new Set();
+      const sections = [];
+      for (const r of rows.children) {
+        const name = r.querySelector('.nm-en').value.trim(), name_bn = r.querySelector('.nm-bn').value.trim();
+        if (!name && !name_bn) continue;
+        let key = r.dataset.key || slug(name) || 'subj';
+        while (used.has(key)) key += '_2';
+        used.add(key);
+        sections.push({ key, name: name || name_bn, name_bn: name_bn || null, count: Math.max(0, Number(r.querySelector('.cnt').value) || 0),
+          group: r.querySelector('.opt').checked ? 'opt' : null });
+      }
+      if (!sections.length) return { error: 'Add at least one subject.' };
+      const opts = sections.filter(x => x.group).length;
+      const need = Math.max(1, Number(pickN.value) || 1);
+      if (opts && need > opts) return { error: `Examinees can't pick ${need} of ${opts} optional subjects.` };
+      return { sections, pick_groups: opts ? { opt: need } : {} };
+    },
+  };
+}
+
+// ---------------------------------------------------------------- results
+function resultsCard() {
+  const body = h('div', { class: 'small muted' }, 'Loading…');
+  const card = h('details', { class: 'card', ontoggle: () => { if (card.open) load(); } },
+    h('summary', {}, h('b', {}, '4. Results'), h('span', { class: 'small muted' }, ' who took this exam and their marks')), body);
+  async function load() {
+    const { data, error } = await sb.rpc('ex_exam_results', { p_exam: ed.exam.id });
+    body.innerHTML = '';
+    if (error) { body.append(errText(error)); return; }
+    if (!data?.length) { body.append('Nobody has taken it yet.'); return; }
+    const list = h('div', { class: 'res-list' });
+    for (const r of data) {
+      list.append(h('div', { class: 'res-row' },
+        h('span', { class: 'rank' }, r.rank ? `#${r.rank}` : '…'),
+        h('span', { class: 'nm' }, r.name),
+        r.finished_at
+          ? h('span', {}, h('b', {}, fmtMarks(r.score)), h('span', { class: 'muted' }, ` (${r.correct} right, ${r.wrong} wrong, ${r.skipped} blank)`))
+          : h('span', { class: 'badge warn' }, 'still writing'),
+        r.finished_at ? h('a', { class: 'btn ghost small', href: `result.html?attempt=${r.attempt_id}` }, 'Sheet') : null,
+        h('button', { class: 'btn ghost small', title: 'Delete this attempt so the person can take the exam again', onclick: async () => {
+          if (!confirm(`Let ${r.name} take this exam again? Their answers and marks for it will be deleted.`)) return;
+          const { error: e2 } = await sb.from('ex_attempts').delete().eq('id', r.attempt_id);
+          if (e2) return toast(errText(e2), 'bad');
+          toast('Done. They can take it again.', 'good'); load();
+        } }, 'Allow retake')));
+    }
+    body.append(list);
+  }
+  return card;
 }
 
 window.addEventListener('beforeunload', ev => { if (ed.qs.some(q => !q.saved)) { ev.preventDefault(); ev.returnValue = ''; } });
