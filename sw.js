@@ -2,10 +2,10 @@
 // This site's own files: network first, so updates show at once.
 // Libraries with a fixed version (supabase-js, pdf.js, OCR, KaTeX) and fonts: kept after the first
 // download, so pages open fast. Sign-in, database and AI calls are never touched here.
-const CACHE = 'admission-omr-v6-0';
+const CACHE = 'ovikkha-v6-0';
 const LIBS = 'admission-omr-libs-v1';
 const LIB_HOSTS = ['esm.sh', 'cdn.jsdelivr.net', 'fonts.gstatic.com', 'tessdata.projectnaptha.com'];
-const SHELL = ['./', './index.html', './admin.html', './exam.html', './result.html', './panel.html',
+const SHELL = ['./', './index.html', './admin.html', './exam.html', './join.html', './result.html', './panel.html',
   './print.html', './practice.html', './bank/bank.json', './css/style.css', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', ev => {

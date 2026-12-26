@@ -3,6 +3,7 @@
 import { mathEl } from './math.js';
 import { $, $$, h, configured, getUser, getProfile, renderTopbar, signIn, googleIcon, toast, errText, labelsFor, bnNum, fmtMarks, APP_VERSION } from './common.js';
 import { callHelper } from './aihelper.js';
+import { startGuard } from './guard.js';
 import { SUBJECTS, SUBJECT_ORDER, CHAPTERS, CHAPTER_NAME, UNIS } from './syllabus.js';
 
 const app = $('#app');
@@ -14,7 +15,7 @@ const MODES = [['quick', 'দ্রুত পরীক্ষা'], ['set', 'প�
 
 let bank = null, user = null;
 let pref = { uni: 'jnu', mode: 'quick', n: 25, from: 'uni', opt: 'math', chapters: [], aiN: 15 };
-let test = null, timerId = null;
+let test = null, timerId = null, guard = null;
 
 const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* storage full */ } };
@@ -276,12 +277,15 @@ function stopTimer() { if (timerId) { clearInterval(timerId); timerId = null; } 
 
 function renderTest() {
   stopTimer();
+  document.body.classList.add('in-exam');
+  document.getElementById('tabbar')?.remove();
+  if (!guard) guard = startGuard({ name: user?.user_metadata?.full_name || '' });
   const subs = SUBJECT_ORDER.filter(s => test.qs.some(q => q.s === s));
   const submit = h('button', { class: 'btn omr', onclick: () => {
     if (submit.dataset.armed) return finishTest();
     submit.dataset.armed = '1'; submit.textContent = 'আবার চাপুন';
-    setTimeout(() => { delete submit.dataset.armed; submit.textContent = 'Submit'; }, 4000);
-  } }, 'Submit');
+    setTimeout(() => { delete submit.dataset.armed; submit.textContent = 'জমা দাও'; }, 4000);
+  } }, 'জমা দাও');
   const head = h('div', { class: 'exam-head' },
     h('span', { class: 'title' }, test.title, test.ai ? h('span', { class: 'badge omr', style: 'margin-left:6px' }, 'AI-তৈরি') : null),
     h('span', { class: 'timer', id: 'timer' }, '--:--'),
@@ -375,6 +379,8 @@ function finishTest(auto) {
   if (!test || test.done) return;
   stopTimer();
   test.done = true;
+  guard?.stop(); guard = null;
+  document.body.classList.remove('in-exam');
   if (auto) toast('সময় শেষ।');
   let right = 0, wrong = 0;
   for (const q of test.qs) {

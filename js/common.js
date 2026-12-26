@@ -78,11 +78,11 @@ async function applySignInChoice(p) {
   localStorage.removeItem('ex_signin_as');
   if (want !== 'examiner' || p.role !== 'examinee' || p.suspended) return p;
   if (p.requested_role) return p;
-  const { data, error } = await sb.rpc('ex_request_examiner');
+  const { data, error } = await sb.rpc('ex_choose_role', { p_role: 'examiner' });
   if (error) { toast(errText(error), 'bad'); return p; }
-  if (data === 'examiner') { toast('You are now an examiner.', 'good'); return { ...p, role: 'examiner' }; }
+  if (data === 'examiner') { toast('You are now an examiner.', 'good'); return { ...p, role: 'examiner', onboarded: true }; }
   toast('Examiner request sent. The owner or an admin will approve it.', 'good');
-  return { ...p, requested_role: 'examiner', requested_at: new Date().toISOString() };
+  return { ...p, onboarded: true, requested_role: 'examiner', requested_at: new Date().toISOString() };
 }
 
 export async function signIn(as) {
@@ -129,6 +129,31 @@ if (typeof window !== 'undefined') {
 }
 
 // Header with app name, user and sign in/out
+// The Ovikkha mark: an answered OMR bubble with a spark.
+export const LOGO_SVG = '<svg viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="lg-a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b34f2"/><stop offset="1" stop-color="#2a1a9e"/></linearGradient><linearGradient id="lg-b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7ff5d6"/><stop offset="1" stop-color="#21c7a8"/></linearGradient></defs><rect width="512" height="512" rx="116" fill="url(#lg-a)"/><circle cx="236" cy="284" r="128" fill="none" stroke="#fff" stroke-width="50"/><circle cx="236" cy="284" r="74" fill="url(#lg-b)"/><path d="M206 286l22 24 42-48" fill="none" stroke="#2a1a9e" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><path d="M396 60l16 56 56 16-56 16-16 56-16-56-56-16 56-16z" fill="#ffd166"/></svg>';
+export function logoMark(cls = 'logo') {
+  const s = h('span', { class: cls });
+  s.innerHTML = LOGO_SVG;
+  return s;
+}
+
+const ICONS = {
+  home: '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
+  book: '<path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H20v15H5.5A1.5 1.5 0 0 0 4 19.5z"/><path d="M4 19.5A1.5 1.5 0 0 0 5.5 21H20v-3"/><path d="M9 7h7M9 11h5"/>',
+  join: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M8 12h8M12 8v8"/>',
+  grid: '<rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
+};
+export function icon(name) {
+  const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  s.setAttribute('viewBox', '0 0 24 24');
+  s.setAttribute('class', 'ico');
+  s.innerHTML = ICONS[name] || '';
+  return s;
+}
+
+// Header: logo and name; on a phone a tab bar at the bottom (Home, Practice, Join, Dashboard or Sign in, Menu).
 export function renderTopbar(user, profile) {
   const bar = $('#topbar');
   if (!bar) return;
@@ -142,29 +167,48 @@ export function renderTopbar(user, profile) {
   const nav = h('nav', { class: 'nav' }, ...[
     user ? h('div', { class: 'nav-who' }, avatar?.cloneNode(true), h('div', {}, h('div', { class: 'nav-name' }, name),
       profile?.role ? h('span', { class: `badge role-${profile.suspended ? 'suspended' : profile.role}` }, profile.suspended ? 'Suspended' : ROLE_NAME[profile.role]) : null)) : null,
-    link('index.html', 'Exams'),
-    link('practice.html', 'Practice'),
-    isExaminer(profile) ? link('admin.html', 'My exams') : null,
-    isAdmin(profile) ? link('panel.html', 'Admin') : null,
+    link('index.html', 'হোম'),
+    link('practice.html', 'প্র্যাকটিস'),
+    link('join.html', 'লিংক/কোড দিয়ে পরীক্ষা'),
+    isExaminer(profile) ? link('admin.html', 'পরীক্ষক ড্যাশবোর্ড') : null,
+    isAdmin(profile) ? link('panel.html', 'অ্যাডমিন') : null,
     installBtn,
-    user ? h('button', { class: 'nav-link nav-out', onclick: signOut }, 'Sign out') : null,
+    user ? h('button', { class: 'nav-link nav-out', onclick: signOut }, 'সাইন আউট') : null,
   ].filter(Boolean));
   const toggle = h('button', { class: 'menu-btn', 'aria-label': 'Menu', onclick: ev => { ev.stopPropagation(); bar.classList.toggle('open'); } },
     avatar || h('span', { class: 'burger' }, h('i'), h('i'), h('i')));
   document.addEventListener('click', ev => { if (!nav.contains(ev.target)) bar.classList.remove('open'); });
   bar.append(...[
-    h('a', { class: 'brand', href: 'index.html' }, h('span', { class: 'brand-dot' }), APP_NAME, h('small', { class: 'ver' }, 'v' + APP_VERSION)),
+    h('a', { class: 'brand', href: 'index.html' }, logoMark('brand-logo'), h('span', { class: 'brand-name' }, APP_NAME), h('small', { class: 'ver' }, 'v' + APP_VERSION)),
     h('div', { class: 'spacer' }),
+    h('div', { class: 'top-links' },
+      link('index.html', 'হোম'), link('practice.html', 'প্র্যাকটিস'), link('join.html', 'জয়েন'),
+      isExaminer(profile) ? link('admin.html', 'ড্যাশবোর্ড') : null),
     user ? nav : null,
-    user ? null : h('a', { class: `nav-link guest-link${here === 'practice.html' ? ' on' : ''}`, href: 'practice.html' }, 'Practice'),
-    user ? toggle : h('button', { class: 'btn small', onclick: () => signIn() }, googleIcon(), 'Sign in'),
+    user ? toggle : h('button', { class: 'btn small signin-top', onclick: () => signIn() }, googleIcon(), 'সাইন ইন'),
   ].filter(Boolean));
+  renderTabbar(user, profile, here, () => bar.classList.toggle('open'));
   if (profile?.suspended && !$('#suspended-note')) {
     bar.after(h('div', { class: 'card warn', id: 'suspended-note', style: 'max-width:1100px;margin:12px auto 0' },
       h('b', {}, 'This account is suspended. '),
       profile.suspended_reason ? `Reason: ${profile.suspended_reason}. ` : '',
       'You cannot take or set exams. Contact the site owner if this is a mistake.'));
   }
+}
+
+function renderTabbar(user, profile, here, openMenu) {
+  $('#tabbar')?.remove();
+  if (document.body.classList.contains('in-exam')) return;
+  const tab = (href, ic, text) => h('a', { class: `tab-i${here === href ? ' on' : ''}`, href }, icon(ic), h('span', {}, text));
+  const bar = h('nav', { id: 'tabbar', 'aria-label': 'Main' },
+    tab('index.html', 'home', 'হোম'),
+    tab('practice.html', 'book', 'প্র্যাকটিস'),
+    tab('join.html', 'join', 'জয়েন'),
+    isExaminer(profile) ? tab('admin.html', 'grid', 'ড্যাশবোর্ড') : null,
+    user ? h('button', { class: 'tab-i', onclick: ev => { ev.stopPropagation(); openMenu(); window.scrollTo({ top: 0, behavior: 'smooth' }); } }, icon('menu'), h('span', {}, 'মেনু'))
+      : h('button', { class: 'tab-i', onclick: () => signIn() }, icon('user'), h('span', {}, 'সাইন ইন')));
+  document.body.append(bar);
+  document.body.classList.add('has-tabbar');
 }
 
 // A small "⋯" menu, so a card shows one or two buttons and keeps the rest a tap away.
@@ -353,4 +397,11 @@ export function etaClock(el) {
     },
     stop(text = '') { clearInterval(timer); el.textContent = text; },
   };
+}
+
+// A pasted link or a bare code both work.
+export function codeFrom(text) {
+  const t = String(text || '').trim();
+  const m = t.match(/[?&]c=([A-Za-z0-9]+)/);
+  return (m ? m[1] : t).replace(/[^A-Za-z0-9]/g, '').toLowerCase().slice(0, 16);
 }

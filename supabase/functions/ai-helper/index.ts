@@ -143,6 +143,11 @@ const PAPER_SCHEMA = {
   },
   required: ['questions'],
 };
+const SUGGEST_LEVEL: Record<string, string> = {
+  easy: ' The examiner wants an EASY set: prefer direct, one-step questions.',
+  moderate: ' The examiner wants a MODERATE set, like the real test on average.',
+  difficult: ' The examiner wants a DIFFICULT set: prefer multi-step problems and tricky concepts.',
+};
 const DRAW_SCHEMA = {
   type: 'OBJECT',
   properties: {
@@ -484,7 +489,7 @@ Deno.serve(async (req) => {
     let ctx: any = {};
     if (body.test_image) {
       ctx = { used_today: 0, limit: 0 };
-    } else if (body.mode === 'paper') {
+    } else if (body.mode === 'paper' && !body.exam_id) {
       // practice papers: any signed-in examinee, with a small daily limit of its own
       const check = await fetch(`${url}/rest/v1/rpc/ex_ai_practice_use`, {
         method: 'POST', headers: { apikey, Authorization: auth, 'Content-Type': 'application/json' }, body: '{}',
@@ -612,6 +617,12 @@ Deno.serve(async (req) => {
       const examples = (Array.isArray(body.examples) ? body.examples : []).slice(0, 12)
         .map((e: any) => `- ${String(e?.q || '').slice(0, 220)} | ${(Array.isArray(e?.o) ? e.o : []).slice(0, 4).map((o: any) => String(o).slice(0, 50)).join(' / ')}`).join('\n');
       const uni = String(body.uni || 'a Bangladeshi university admission test').slice(0, 80);
+      const LEVEL: Record<string, string> = {
+        easy: 'Level: easy. Direct one-step questions on the main formulas and definitions, the kind most students get right.',
+        moderate: 'Level: moderate, like the real test on average: two-step problems and common concept traps.',
+        difficult: 'Level: difficult. Multi-step problems, tricky concepts and close options, like the hardest questions the real test asks.',
+      };
+      const level = LEVEL[String(body.level || '')] || '';
       const prompt = `Write a new practice MCQ paper for ${uni}, in the same style and level as its real admission test, from the Bangladesh HSC syllabus.\n` +
         ask.map((w: any) => `${SUBJ[w.s]}: exactly ${w.n} questions, spread over these chapters (put the chapter code in ch): ` +
           w.chapters.map((c: any) => `${c.code} ${c.name}`).join('; ')).join('\n') +
@@ -620,7 +631,8 @@ Deno.serve(async (req) => {
         'Exactly 4 options each, all of the same kind, only one correct; wrong options are the mistakes students really make. ' +
         'Solve each question yourself before writing it, and check that the answer index points to the right option. Use only values that give clean answers. ' +
         'No question needs a figure. No two questions test the same thing. s is phy, chem, math or bio. ' +
-        'explanation is the solution in the note style. Return the questions in the order of the subjects above.';
+        'explanation is the solution in the note style. Return the questions in the order of the subjects above.' +
+        (level ? '\n' + level : '');
       const out = await callGemini(key, BASE_RULES, [{ text: prompt }], PAPER_SCHEMA, { deadline, maxTokens: 16000, tag: 'paper', think: 'low' });
       const codes = new Set(ask.flatMap((w: any) => w.chapters.map((c: any) => c.code)));
       const questions = (out.data?.questions || []).map((q: any) => ({
@@ -646,7 +658,9 @@ Deno.serve(async (req) => {
       const prompt = 'You are setting a mock admission test from the question bank below. For each subject choose exactly the number asked for, ' +
         'so the set feels like the real exam: cover as many different chapters and topics as possible, mix easy, medium and hard questions the way the real test does, ' +
         'prefer questions the real test often asks, never take two questions that test the same thing, and prefer complete questions with all four options and a known answer. ' +
-        'Return the chosen # numbers in picks, and in message one short sentence in Bangla on how the set was chosen.\n\n' + list;
+        'Return the chosen # numbers in picks, and in message one short sentence in Bangla on how the set was chosen.' +
+        (SUGGEST_LEVEL[String(body.level || '')] || '') +
+        '\n\n' + list;
       const out = await callGemini(key, BASE_RULES, [{ text: prompt }], SUGGEST_SCHEMA, { deadline, maxTokens: 3000, tag: 'suggest' });
       const valid = new Set(qs.map((q: any) => Number(q.i)));
       const picks = [...new Set((out.data?.picks || []).map(Number).filter((n: number) => valid.has(n)))];

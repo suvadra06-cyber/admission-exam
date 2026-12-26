@@ -3,6 +3,7 @@ import { sb, configured, $, $$, h, getUser, getProfile, renderTopbar, etaClock, 
 import { parseQuestions, assignByCount, toAsciiDigits } from './parser.js';
 import { aiCard, callHelper, canvasToJpeg, svgToPng, drawFigure, boxToPx, questionCanvas } from './aihelper.js';
 import { setMath, hasMath } from './math.js';
+import { shareCard, resultsDash, questionLab, joinLink } from './examiner.js';
 
 const app = $('#app');
 const me = { profile: null };
@@ -57,6 +58,7 @@ async function listView() {
 
   let picked = formats?.[0];
   const title = h('input', { type: 'text', placeholder: 'Exam title, e.g. JnU A unit Model Test 1' });
+  const vis = h('select', { style: 'flex:0 0 auto;width:auto' }, h('option', { value: 'private' }, 'প্রাইভেট (লিংক)'), h('option', { value: 'public' }, 'সবার জন্য'));
   const neg = negField(() => Number(picked?.marks_correct || 1), Number(picked?.marks_wrong || 0));
   const fmtCards = h('div', { class: 'fmt-grid' }, ...(formats || []).map((f, i) => h('label', { class: 'card fmt-card', style: 'cursor:pointer;margin:0' },
     h('input', { type: 'radio', name: 'fmt', checked: i === 0, onchange: () => { picked = f; neg.set(Number(f.marks_wrong)); } }),
@@ -71,13 +73,14 @@ async function listView() {
       
       fmtCards,
       h('div', { style: 'margin-top:12px' }, neg.el),
-      h('div', { class: 'row', style: 'margin-top:12px' }, title,
+      h('div', { class: 'row', style: 'margin-top:12px' }, title, vis,
         h('button', { class: 'btn', style: 'flex:0', onclick: async () => {
           if (!picked) return;
           const row = {
             format_id: picked.id, title: title.value.trim() || `${picked.name_bn || picked.name} মডেল টেস্ট`,
             duration_min: picked.duration_min, marks_correct: picked.marks_correct, marks_wrong: neg.value(),
             sections: picked.sections, pick_groups: picked.pick_groups, option_labels: picked.option_labels || 'bn',
+            visibility: vis.value,
           };
           const { data, error } = await sb.from('ex_exams').insert(row).select().single();
           if (error) return toast(errText(error), 'bad');
@@ -93,11 +96,15 @@ async function listView() {
       h('div', { class: 't' },
         h('b', {}, e.title), ' ',
         h('span', { class: `badge ${e.status === 'published' ? '' : e.status === 'draft' ? 'warn' : 'gray'}` }, e.status),
+        e.visibility === 'private' ? h('span', { class: 'badge gray' }, 'private') : null,
         h('div', { class: 'small muted' }, `${s.questions ?? 0} questions · ${s.keyed ?? 0} keyed · ${s.finished ?? 0} submitted`
           + (admin && e.created_by && e.created_by !== me.profile.id ? `. Made by ${names[e.created_by] || 'someone else'}` : ''))),
       h('a', { class: 'btn small', href: `admin.html?exam=${e.id}` }, 'Edit'),
       moreMenu([
-      e.status === 'published' ? h('a', { class: 'more-item', href: `exam.html?id=${e.id}` }, 'Open as examinee') : null,
+      e.status === 'published' ? h('a', { class: 'more-item', href: e.visibility === 'private' ? joinLink(e) : `exam.html?id=${e.id}` }, 'Open as examinee') : null,
+      e.share_code ? h('button', { class: 'more-item', onclick: async () => {
+        try { await navigator.clipboard.writeText(joinLink(e)); toast('Link copied', 'good'); } catch { prompt('Copy the link', joinLink(e)); }
+      } }, 'Copy exam link') : null,
       h('button', { class: 'more-item danger', onclick: async () => {
         if (!confirm(`Delete "${e.title}" with all its questions and results?`)) return;
         await removeImages(e.id);
@@ -147,13 +154,13 @@ function renderEditor() {
       ed.finished ? h('span', { class: 'small muted' }, ` ${ed.finished} submitted`) : null),
     statusBtn,
     moreMenu([
-      e.status === 'published' ? h('a', { class: 'more-item', href: `exam.html?id=${e.id}`, target: '_blank' }, 'Open exam page') : null,
+      e.status === 'published' ? h('a', { class: 'more-item', href: e.visibility === 'private' ? joinLink(e) : `exam.html?id=${e.id}`, target: '_blank' }, 'Open exam page') : null,
       h('a', { class: 'more-item', href: `print.html?exam=${e.id}`, target: '_blank' }, 'Printable PDF'),
     ])));
 
-  app.append(settingsCard(), uploadCard(), keyCard(),
+  app.append(settingsCard(), shareCard(ed, renderEditor), questionLab(ed, labAdd), uploadCard(), keyCard(),
     aiCard({ ed, loadReader, refresh: () => { ed.show = null; renderCounts(); renderQuestions(); } }),
-    h('div', { id: 'counts' }), questionsToolbar(), h('div', { id: 'jobbar', class: 'jobbar hidden' }), h('div', { id: 'qlist' }), resultsCard());
+    h('div', { id: 'counts' }), questionsToolbar(), h('div', { id: 'jobbar', class: 'jobbar hidden' }), h('div', { id: 'qlist' }), resultsDash(ed));
   renderCounts();
   renderQuestions();
 }
@@ -341,6 +348,21 @@ function uploadCard() {
       h('label', { class: 'small', style: 'display:flex;gap:8px;align-items:center;flex:0 0 auto' }, replace, 'Replace current questions'),
       h('label', { class: 'small mode-label' }, h('span', {}, 'Mode'), mode)),
     prog, stepsBox, pagesEl);
+}
+
+// Questions from the Question Lab: unsaved until the examiner presses Save.
+function labAdd(list) {
+  let num = Math.max(0, ...ed.qs.map(q => q.number));
+  for (const p of list) {
+    ed.qs.push({
+      id: crypto.randomUUID(), number: ++num, section_key: p.section_key, body: p.body, options: p.options.slice(0, 4),
+      correct: Number.isInteger(p.correct) ? p.correct : null, explanation: p.explanation || '',
+      image_url: null, body_as_image: false, saved: false, isNew: true, warnings: [], _from: p.source || null,
+    });
+  }
+  ed.show = null;
+  renderCounts(); renderQuestions();
+  toast(`${list.length} question${list.length > 1 ? 's' : ''} added. Press Save to keep them.`, 'good');
 }
 
 async function addParsed(parsed, pages, replaceAll) {
@@ -1109,36 +1131,6 @@ function subjectEditor(exam) {
 }
 
 // ---------------------------------------------------------------- results
-function resultsCard() {
-  const body = h('div', { class: 'small muted' }, 'Loading…');
-  const card = h('details', { class: 'card', ontoggle: () => { if (card.open) load(); } },
-    h('summary', {}, h('b', {}, '4. Results'), null), body);
-  async function load() {
-    const { data, error } = await sb.rpc('ex_exam_results', { p_exam: ed.exam.id });
-    body.innerHTML = '';
-    if (error) { body.append(errText(error)); return; }
-    if (!data?.length) { body.append('Nobody has taken it yet.'); return; }
-    const list = h('div', { class: 'res-list' });
-    for (const r of data) {
-      list.append(h('div', { class: 'res-row' },
-        h('span', { class: 'rank' }, r.rank ? `#${r.rank}` : '…'),
-        h('span', { class: 'nm' }, r.name),
-        r.finished_at
-          ? h('span', {}, h('b', {}, fmtMarks(r.score)), h('span', { class: 'muted' }, ` (${r.correct} right, ${r.wrong} wrong, ${r.skipped} blank)`))
-          : h('span', { class: 'badge warn' }, 'still writing'),
-        r.finished_at ? h('a', { class: 'btn ghost small', href: `result.html?attempt=${r.attempt_id}` }, 'Sheet') : null,
-        h('button', { class: 'btn ghost small', title: 'Delete this attempt so the person can take the exam again', onclick: async () => {
-          if (!confirm(`Let ${r.name} take this exam again? Their answers and marks for it will be deleted.`)) return;
-          const { error: e2 } = await sb.from('ex_attempts').delete().eq('id', r.attempt_id);
-          if (e2) return toast(errText(e2), 'bad');
-          toast('Done. They can take it again.', 'good'); load();
-        } }, 'Allow retake')));
-    }
-    body.append(list);
-  }
-  return card;
-}
-
 window.addEventListener('beforeunload', ev => { if (ed.qs.some(q => !q.saved)) { ev.preventDefault(); ev.returnValue = ''; } });
 
 main().catch(e => { app.innerHTML = ''; app.append(h('div', { class: 'card warn' }, errText(e))); });
