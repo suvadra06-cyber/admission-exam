@@ -1,0 +1,81 @@
+// Shows question text with its LaTeX formulas typeset.
+// The AI writes math as $...$ (inline) or $$...$$ (on its own line), and chemistry as \ce{...}.
+// Text without a $ is shown as plain text and KaTeX is never loaded for it.
+import { h } from './common.js';
+
+const KATEX = 'https://cdn.jsdelivr.net/npm/katex@0.16.22/dist';
+let katexP = null;
+
+function loadKatex() {
+  if (!katexP) {
+    if (!document.querySelector('link[data-katex]')) {
+      document.head.append(h('link', { rel: 'stylesheet', href: `${KATEX}/katex.min.css`, 'data-katex': '1' }));
+    }
+    katexP = import(`${KATEX}/katex.mjs`)
+      .then(async m => { await import(`${KATEX}/contrib/mhchem.mjs`).catch(() => null); return m.default; })
+      .catch(err => { katexP = null; throw err; });
+  }
+  return katexP;
+}
+
+// Split text into plain parts and math parts. A $ needs a closing $ on the same question,
+// and "$5" style money (a $ followed by a space or nothing to close it) stays plain.
+export function splitMath(text) {
+  const s = String(text ?? '');
+  const out = [];
+  let i = 0, plain = '';
+  while (i < s.length) {
+    if (s[i] === '\\' && s[i + 1] === '$') { plain += '$'; i += 2; continue; }
+    if (s[i] === '$') {
+      const display = s[i + 1] === '$';
+      const open = display ? 2 : 1;
+      const close = display ? s.indexOf('$$', i + 2) : s.indexOf('$', i + 1);
+      const inner = close > 0 ? s.slice(i + open, close) : '';
+      const ok = close > 0 && inner.trim() && (display || (!/^\s|\s$/.test(inner) && !/\n/.test(inner) && !/[\u0980-\u09FF]/.test(inner)));
+      if (ok) {
+        if (plain) { out.push({ t: plain }); plain = ''; }
+        out.push({ m: inner, display });
+        i = close + open;
+        continue;
+      }
+    }
+    plain += s[i++];
+  }
+  if (plain) out.push({ t: plain });
+  return out;
+}
+
+export const hasMath = text => splitMath(text).some(p => p.m != null);
+
+// Fill an element with the text; formulas are typeset as soon as KaTeX has loaded.
+export function setMath(el, text) {
+  const parts = splitMath(text);
+  el.textContent = '';
+  if (!parts.some(p => p.m != null)) { el.textContent = String(text ?? ''); return el; }
+  const slots = parts.map(p => {
+    if (p.m == null) return document.createTextNode(p.t);
+    const span = h('span', { class: p.display ? 'math math-block' : 'math' }, p.m);
+    return span;
+  });
+  el.append(...slots);
+  loadKatex().then(katex => {
+    parts.forEach((p, k) => {
+      if (p.m == null) return;
+      try {
+        // trust:false and no \href etc: KaTeX output is plain markup, safe to insert
+        slots[k].innerHTML = katex.renderToString(p.m, { displayMode: p.display, throwOnError: false, strict: 'ignore', trust: false, output: 'html' });
+      } catch { /* keep the raw formula */ }
+    });
+  }).catch(() => { /* offline: the raw formulas stay readable */ });
+  return el;
+}
+
+// h() with typeset text as its only child.
+export function mathEl(tag, attrs, text) {
+  return setMath(h(tag, attrs || {}), text);
+}
+
+// Resolves once any formulas on the page have been typeset (or KaTeX could not load).
+export function mathReady() {
+  return (katexP || Promise.resolve()).then(() => new Promise(ok => requestAnimationFrame(() => ok())), () => {});
+}

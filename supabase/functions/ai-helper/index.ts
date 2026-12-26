@@ -15,7 +15,7 @@ const CORS = {
   'Access-Control-Allow-Methods': 'POST, OPTIONS',
 };
 const PUBLIC_KEY = 'sb_publishable_iM3DuRpgS-BdKDzCE8Toow_RmmykrYx';
-const DEFAULT_MODELS = 'gemini-3.8-flash,gemini-3.5-flash-lite,gemini-3.1-flash-lite,gemini-2.5-flash';
+const DEFAULT_MODELS = 'gemini-3.8-flash,gemini-3.5-flash-lite,gemini-3.1-flash-lite,gemini-2.5-flash-lite';
 
 function json(body: unknown, status = 200) {
   return new Response(JSON.stringify(body), { status, headers: { ...CORS, 'Content-Type': 'application/json' } });
@@ -32,6 +32,7 @@ const QUESTION_SCHEMA = {
     answer: { type: 'INTEGER', nullable: true },
     explanation: { type: 'STRING', nullable: true },
     diagram_svg: { type: 'STRING', nullable: true },
+    figure_text: { type: 'STRING', nullable: true },
     page: { type: 'INTEGER', nullable: true },
     figure_box: { type: 'ARRAY', items: { type: 'INTEGER' }, nullable: true },
     question_box: { type: 'ARRAY', items: { type: 'INTEGER' }, nullable: true },
@@ -73,11 +74,15 @@ const BASE_RULES = [
   'You are the question helper of "Admission OMR", a mock-test site for Bangladeshi university admission tests (Jagannath University A unit, Agri guccho and similar).',
   'Questions are MCQ with exactly 4 options. Answers are given as an index: 0 = first option (ক / A), 1 = second (খ / B), 2 = third (গ / C), 3 = fourth (ঘ / D).',
   'Keep the language of the source: Bangla questions stay in Bangla, English stays in English. Never translate unless asked.',
-  'Write formulas in plain Unicode text, never LaTeX: v² = u² + 2as, √2, ×, ÷, θ, π, λ, Δ, ∞, H₂SO₄, CO₂, 10⁻³.',
+  'Every question is written from one template: উদ্দীপক (if any), then the question, then four options. Inside that template write every formula, symbol, unit power, fraction, root and chemical formula in LaTeX between single dollar signs, and keep ordinary words (Bangla or English) outside the dollar signs: "বেগ $v^2 = u^2 + 2as$ হলে", "$\\sqrt{2}$", "$\\frac{1}{2}mv^2$", "$10^{-3}\\,\\text{m}$", "$\\theta = 30^\\circ$", "$\\ce{H2SO4}$", "$\\ce{2H2 + O2 -> 2H2O}$". Use $$...$$ only for a long formula on its own line. Never put Bangla words inside the dollar signs. A plain number or word needs no dollar signs.',
   'Options must not include their labels (write "২০ m/s", not "ক) ২০ m/s").',
   'A উদ্দীপক (stimulus) is a short passage, data or figure that several questions share. When questions share one, copy its full text into the uddipok field of each of those questions, and leave the stem as only the question itself.',
-  'Explanations: start with the formula or rule used, then at most three short steps, then the answer. Keep it brief, like a student\'s own note.',
-  'If a question needs a figure (circuit, graph, ray diagram, apparatus, structure), recreate it in diagram_svg as one clean SVG: start with <svg, include xmlns="http://www.w3.org/2000/svg" and a viewBox, use black strokes on a white background, simple shapes and short text labels, no scripts, no external images, no styles that load anything. Keep it under 15000 characters. Leave diagram_svg null when no figure is needed.',
+  'Solutions (the explanation field) follow the examiner\'s own note style, one step per line, never several steps on one line, short and in the question\'s language. ' +
+    'For a math question: first a line "এখানে," then each given value on its own line ($u = 0$, $a = 9.8\\,\\text{m s}^{-2}$); then a line "আমরা জানি," then the main formula on its own line, written in full; ' +
+    'then the same formula with the values put in, on the next line; then each next step on its own line; the result line starts with $\\therefore$; last line "উত্তর: (খ)" with the option label. ' +
+    'Always start from the full main formula and put values into it (write $h = ut + \\frac{1}{2}gt^2$ then put $u = 0$), never a shortcut formula, never a minus sign in front of a formula. ' +
+    'For a theory question: one or two short lines with the reason, then the উত্তর line. No long paragraphs, no "Step 1" labels.',
+  'If a question has a figure (circuit, graph, ray diagram, apparatus, structure), describe it in figure_text in one or two short sentences with every label and value shown on it. When you are asked to draw, recreate it in diagram_svg as one clean SVG: start with <svg, include xmlns="http://www.w3.org/2000/svg" and a viewBox, use black strokes on a white background, simple shapes and short text labels, no scripts, no external images, no styles that load anything. Keep it under 15000 characters. Leave diagram_svg null when no figure is needed or you were not asked to draw.',
   'When copying from a page: copy the text exactly as printed, word for word, with the same numbers, units and symbols. Do not rephrase, shorten, translate, add or drop anything. Only fix what is clearly a misreading of the print.',
   'Never invent an answer you are unsure of: if you cannot tell the correct option, set answer to null and say so in the explanation.',
 ].join('\n');
@@ -135,6 +140,7 @@ function cleanQuestion(q: any) {
     answer: ans,
     explanation: q?.explanation ? String(q.explanation).slice(0, 3000) : null,
     diagram_svg: cleanSvg(q?.diagram_svg),
+    figure_text: q?.figure_text ? String(q.figure_text).slice(0, 1000) : null,
     page: Number.isInteger(q?.page) && q.page >= 0 && q.page < 10 ? q.page : null,
     figure_box: cleanBox(q?.figure_box),
     question_box: cleanBox(q?.question_box),
@@ -145,16 +151,24 @@ async function callGemini(key: string, system: string, parts: any[], schema: any
   const models = (Deno.env.get('GEMINI_MODEL') || DEFAULT_MODELS).split(',').map((m) => m.trim()).filter(Boolean);
   let lastErr = 'No model answered';
   for (const model of models) {
-    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
+    let think = /^gemini-3/.test(model);
+    let res: Response, body: any;
+    for (;;) {
+    res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: system }] },
         contents: [{ role: 'user', parts }],
-        generationConfig: { responseMimeType: 'application/json', responseSchema: schema, temperature: 0.2, maxOutputTokens: 32768 },
+        generationConfig: { responseMimeType: 'application/json', responseSchema: schema, temperature: 0.2, maxOutputTokens: 32768,
+          // little thinking: copying a page needs care, not long reasoning, and it is much faster
+          ...(think ? { thinkingConfig: { thinkingLevel: 'low' } } : {}) },
       }),
     });
-    const body = await res.json().catch(() => ({}));
+    body = await res.json().catch(() => ({}));
+    if (think && res.status === 400 && /think/i.test(body?.error?.message || '')) { think = false; continue; }
+    break;
+    }
     if (res.ok) {
       const text = (body?.candidates?.[0]?.content?.parts || []).map((p: any) => p.text || '').join('');
       if (!text) { lastErr = 'Gemini sent an empty answer' + (body?.candidates?.[0]?.finishReason ? ` (${body.candidates[0].finishReason})` : ''); continue; }
@@ -179,7 +193,7 @@ Deno.serve(async (req) => {
     if (!auth.startsWith('Bearer ')) return json({ error: 'Sign in first' }, 401);
     const body = await req.json().catch(() => null);
     if (!body?.exam_id) return json({ error: 'Missing exam' }, 400);
-    const mode = body.mode === 'explain' ? 'explain' : 'make'; // 'fix' is handled inside 'make'
+    const mode = body.mode === 'explain' ? 'explain' : 'make'; // 'fix' and 'check' are handled inside 'make'
 
     const key = Deno.env.get('GEMINI_API_KEY');
     if (!key) return json({ error: 'The AI helper has no Gemini key yet. The owner pastes it in Supabase > Edge Functions > Secrets as GEMINI_API_KEY.' }, 503);
@@ -205,7 +219,7 @@ Deno.serve(async (req) => {
         `#${q.i}\n${q.uddipok ? 'উদ্দীপক: ' + String(q.uddipok).slice(0, 3000) + '\n' : ''}${String(q.body || '').slice(0, 3000)}\n` +
         (q.options || []).slice(0, 4).map((o: string, k: number) => `${k}. ${String(o).slice(0, 500)}`).join('\n') +
         `\nGiven answer index: ${Number.isInteger(q.correct) ? q.correct : 'unknown'}`).join('\n\n');
-      const prompt = 'Write a short explanation for each question below, in the question\'s own language. ' +
+      const prompt = 'Write the solution for each question below, in the question\'s own language, in the solution style above. ' +
         'If a given answer is wrong or unknown, put the correct index in answer and say so at the start of the explanation; otherwise repeat the given index.\n\n' + list;
       const out = await callGemini(key, system, [{ text: prompt }], EXPLAIN_SCHEMA);
       const items = (out.data?.items || []).map((it: any) => ({
@@ -226,17 +240,29 @@ Deno.serve(async (req) => {
     const ask = String(body.text || '').slice(0, 8000).trim();
     let task: string;
     const explain = !!body.explain;
-    if (images.length && body.mode === 'fix') {
+    const draw = !!body.draw;
+    if (images.length && body.mode === 'check') {
+      // cross-check: each picture is one question; the AI's first copy and the OCR text are given for it
+      const items = Array.isArray(body.items) ? body.items.slice(0, images.length) : [];
+      task = 'Each picture is cut from an admission-test question paper and holds one question. For each picture, in the same order, ' +
+        'two readings are given: an AI copy and an OCR (text reader) copy. They do not agree. Look at the picture and write the one correct copy, ' +
+        'exactly as printed, in the template (উদ্দীপক, question, four options), formulas in LaTeX. Return exactly one question per picture, in order. ' +
+        'Keep the answer index if it is right. In message, say in one short line per question what was wrong, numbered by picture.\n\n' +
+        items.map((it: any, k: number) => `Picture ${k + 1}\nAI copy:\n${String(it?.ai || '').slice(0, 3000)}\nOCR copy:\n${String(it?.ocr || '').slice(0, 3000)}`).join('\n\n');
+    } else if (images.length && body.mode === 'fix') {
       const ocr = String(body.ocr || '').slice(0, 6000);
       task = 'This picture is cut from an admission-test question paper and holds one question (maybe with its উদ্দীপক and a figure). ' +
         'A text reader (OCR) read it badly. Copy the question exactly as printed into one question: উদ্দীপক if any, stem, four options, ' +
-        'the answer if it is marked or you can solve it, and redraw its figure as SVG if it has one. ' + BOX_RULE +
+        'the answer if it is marked or you can solve it, and describe its figure if it has one' +
+        (draw ? ' and redraw that figure as SVG. ' : '. ') + BOX_RULE +
         (ocr ? '\nThe OCR text, which has mistakes:\n' + ocr : '') + '\nPut what you fixed in message, in one line.';
     } else if (images.length) {
       task = 'These are pages of an admission-test question paper. Copy every MCQ on them, in order, exactly as printed: ' +
         'its number, its উদ্দীপক if it has one, its stem and its four options. Give the answer from the answer key if the paper has one, ' +
-        'otherwise solve it, and set answer to null if you are not sure. Redraw each figure as SVG. ' + BOX_RULE +
-        (explain ? ' Add a short explanation to each.' : ' Leave explanation null.') +
+        'and if the paper prints a solution or explanation for a question, copy it into explanation exactly, in the solution style. ' +
+        'otherwise solve it, and set answer to null if you are not sure. Describe each figure in figure_text' +
+        (draw ? ' and redraw it as SVG. ' : ' (do not draw it; the figure is cut from the page). ') + BOX_RULE +
+        (explain ? ' Write a solution for each question that has none on the paper.' : ' Leave explanation null for questions that have no solution printed on the paper.') +
         ' Put a one-line summary for the examiner in message (how many questions, and anything you could not read).';
       if (ask) task += '\nThe examiner adds: ' + ask;
     } else if (ask) {

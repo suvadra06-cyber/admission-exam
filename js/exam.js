@@ -1,3 +1,4 @@
+import { mathEl } from './math.js';
 import { sb, configured, $, $$, h, getUser, getProfile, renderTopbar, signIn, googleIcon, notConfiguredBox,
   fmtMarks, toast, errText, labelsFor, bnNum, serverOffset, qparam } from './common.js';
 
@@ -151,13 +152,16 @@ function renderPaper() {
   }
   if (!total) paper.append(h('div', { class: 'card warn' }, 'This exam has no questions yet.'));
 
+  const bigOmr = localStorage.getItem('omr_big') === '1';
   const omr = h('aside', { class: 'omr' },
-    h('h4', {}, h('span', {}, 'OMR SHEET'), h('span', { id: 'omr-count' })));
+    h('div', { class: 'omr-title' }, h('b', {}, 'উত্তরপত্র'), h('span', {}, 'OMR ANSWER SHEET')),
+    h('h4', {}, h('span', { class: 'small' }, e.title), h('span', { id: 'omr-count' })),
+    h('p', { class: 'omr-hint' }, 'Fill one circle per question. A filled circle can not be changed.'));
   for (const s of secs) {
     const list = state.questions.filter(q => q.section_key === s.key);
     if (!list.length) continue;
     omr.append(h('div', { class: 'omr-sec' }, s.name_bn || s.name));
-    const grid = h('div', { class: 'omr-grid' });
+    const grid = h('div', { class: 'omr-grid', style: `--rows:${Math.min(25, Math.ceil(list.length / 2))}` });
     for (const q of list) {
       grid.append(h('div', { class: 'omr-row', id: `omr-${q.id}`, dataset: { q: q.id } },
         h('span', { class: 'n', onclick: () => document.getElementById(`q-${q.id}`)?.scrollIntoView({ behavior: 'smooth' }) }, bnNum(q.number)),
@@ -167,7 +171,13 @@ function renderPaper() {
   }
 
   app.innerHTML = '';
-  app.append(head, tabs, h('div', { class: 'exam-layout' }, paper, omr));
+  const layout = h('div', { class: `exam-layout${bigOmr ? ' big-omr' : ''}` }, paper, omr);
+  head.insertBefore(h('button', { class: 'btn ghost small sheet-toggle', onclick: ev => {
+    const on = layout.classList.toggle('big-omr');
+    localStorage.setItem('omr_big', on ? '1' : '0');
+    ev.currentTarget.textContent = on ? 'Smaller OMR sheet' : 'Bigger OMR sheet';
+  } }, bigOmr ? 'Smaller OMR sheet' : 'Bigger OMR sheet'), head.querySelector('.spacer').nextSibling);
+  app.append(head, tabs, layout);
   refreshAll();
 }
 
@@ -177,14 +187,14 @@ function questionCard(q, L) {
     h('div', { class: 'qtop' },
       h('span', { class: 'qnum' }, `${bnNum(q.number)}.`),
       h('div', { style: 'flex:1' },
-        showImg ? null : h('div', { class: 'qbody' }, q.body),
+        showImg ? null : mathEl('div', { class: 'qbody' }, q.body),
         q.image_url ? h('img', { class: 'qimg', src: q.image_url, alt: `Question ${q.number}`, loading: 'lazy' }) : null),
       h('span', { class: 'lockmark', id: `lock-${q.id}` })),
     h('div', { class: 'opts' }, ...L.map((l, i) => {
       const text = (q.options || [])[i] || '';
       return h('div', { class: 'opt', dataset: { i }, onclick: () => choose(q, i) },
         h('span', { class: 'bubble', dataset: { i } }, l),
-        h('span', {}, showImg && !text ? '' : text));
+        mathEl('span', {}, showImg && !text ? '' : text));
     })));
   return card;
 }

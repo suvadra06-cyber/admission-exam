@@ -2,6 +2,7 @@ import { sb, configured, $, $$, h, getUser, getProfile, renderTopbar, signIn, go
   fmtMarks, toast, errText, labelsFor, qparam, isAdmin, isExaminer } from './common.js';
 import { parseQuestions, assignByCount, toAsciiDigits } from './parser.js';
 import { aiCard, callHelper, canvasToJpeg, svgToPng, boxToPx, questionCanvas } from './aihelper.js';
+import { setMath, hasMath } from './math.js';
 
 const app = $('#app');
 const me = { profile: null };
@@ -215,7 +216,18 @@ async function setStatus(status) {
 // ---------------------------------------------------------------- upload + read
 function uploadCard() {
   const input = h('input', { type: 'file', accept: 'image/*,application/pdf', multiple: true, class: 'hidden' });
-  const mode = h('select', { style: 'width:auto' }, h('option', { value: 'auto' }, 'Auto (use the PDF text when it is good)'), h('option', { value: 'ocr' }, 'Always read the picture (OCR)'), h('option', { value: 'ai' }, 'AI reading: copies exactly, with figures (best)'));
+  const mode = h('select', { style: 'width:auto' },
+    h('option', { value: 'ai', selected: true }, 'Automatic: AI + OCR cross-check, solutions (best)'),
+    h('option', { value: 'auto' }, 'Without AI: PDF text or OCR'),
+    h('option', { value: 'ocr' }, 'Without AI: always OCR'));
+  const stepDefs = [['read', 'AI copies every question (LaTeX formulas, figures)'], ['check', 'Cross-check with OCR, AI re-reads disagreements'], ['solve', 'Solutions: from the paper, or written by AI'], ['number', 'Number the questions 1, 2, 3…']];
+  const stepEls = Object.fromEntries(stepDefs.map(([k, t]) => [k, h('li', { class: 'step', dataset: { state: 'todo' } }, h('span', { class: 'dot' }), h('span', {}, t), h('span', { class: 'small muted note' }))]));
+  const pagesEl = h('div', { class: 'small muted' });
+  const stepsBox = h('ol', { class: 'steps hidden' }, ...Object.values(stepEls));
+  const steps = {
+    set: (k, state, note = '') => { const el = stepEls[k]; el.dataset.state = state; el.querySelector('.note').textContent = note ? ` ${note}` : (state === 'skipped' ? ' not needed' : ''); },
+    pages: text => { pagesEl.textContent = text ? `Pages: ${text}` : ''; },
+  };
   const replace = h('input', { type: 'checkbox', checked: ed.qs.length === 0 });
   const bar = h('div', { class: 'bar' }, h('div', {}));
   const logEl = h('div', { class: 'small muted' });
@@ -235,7 +247,22 @@ function uploadCard() {
     const fill = bar.firstChild;
     const log = (msg, p) => { if (msg) logEl.textContent = msg; if (p != null) fill.style.width = `${Math.round(p * 100)}%`; };
     try {
-      if (mode.value === 'ai') { await aiRead([...files], replace.checked, log); return; }
+      if (mode.value === 'ai') {
+        stepsBox.classList.remove('hidden');
+        Object.keys(stepEls).forEach(k => steps.set(k, 'todo'));
+        const { autoRead } = await import('./autoread.js');
+        const t0 = Date.now();
+        const res = await autoRead({ ed, files: [...files], replaceAll: replace.checked, log, steps, loadReader,
+          refresh: () => { renderCounts(); renderQuestions(); }, labels: labelsFor(ed.exam.option_labels) });
+        steps.set('number', 'done', res.renumbered ? `${res.renumbered} changed from the printed numbers` : '');
+        const need = res.added.filter(q => (q.warnings || []).some(w => w !== 'no answer' || q.correct == null)).length;
+        const want = ed.exam.sections.reduce((a, s) => a + (s.count || 0), 0);
+        log(`Done in ${Math.round((Date.now() - t0) / 1000)} s: ${res.added.length} questions` +
+          (want && ed.qs.length > want ? `. The format needs ${want}: untick the ones you don't want, then press "Remove unticked".` : '') +
+          (need ? ` ${need} need a look (yellow).` : '') + (res.notes.length ? ' ' + res.notes.join(' ') : '') + ' Then press Save all.', 1);
+        $('#qlist')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
       const r = await loadReader();
       const { pages, lines } = await r.readFiles([...files], { mode: mode.value, log, startPage: ed.pages.length });
       ed.pages.push(...pages);
@@ -258,8 +285,8 @@ function uploadCard() {
     h('div', { class: 'row', style: 'margin-top:10px;align-items:center' },
       h('label', { class: 'small', style: 'display:flex;gap:8px;align-items:center;flex:0 0 auto' }, replace, 'Replace the questions below'),
       h('label', { class: 'small', style: 'display:flex;gap:8px;align-items:center' }, 'Reading:', mode)),
-    h('p', { class: 'small muted' }, 'Auto and OCR read on this device with free tools. Bangla OCR is not perfect: each question also keeps a picture cut from the paper, and a question that came out wrong has a "Fix with AI" button. AI reading sends the pages to Google Gemini, copies every question word for word and keeps each figure.'),
-    prog);
+    h('p', { class: 'small muted' }, 'Automatic sends each page to Google Gemini, which copies every question word for word with formulas in LaTeX and cuts each figure from the paper. The free OCR reads the same pages and every question is cross-checked; where they disagree, Gemini looks again. Questions without a solution on the paper get one in your note style. Every question is kept, even more than the format needs, and numbered 1, 2, 3… "Fix with AI" on a question is a second check.'),
+    prog, stepsBox, pagesEl);
 }
 
 async function addParsed(parsed, pages, replaceAll) {
@@ -316,83 +343,42 @@ async function figuresFor(q, canvas) {
   return out;
 }
 
-async function aiRead(files, replaceAll, log) {
-  const r = await loadReader();
-  log('Opening the pages…', 0);
-  const pages = await r.renderPages(files, { log: m => log(m) });
-  if (!pages.length) throw new Error('No pages found in the file.');
-  const first = ed.pages.length;
-  ed.pages.push(...pages.map(p => ({ ...p, method: 'ai' })));
-  if (replaceAll) {
-    ed.qs.forEach(q => { if (q.id && !q.isNew) ed.deleted.add(q.id); });
-    ed.qs = [];
-  }
-  const validKeys = new Set(ed.exam.sections.map(s => s.key));
-  const sections = ed.exam.sections.map(s => ({ key: s.key, name: s.name_bn || s.name }));
-  let n = Math.max(0, ...ed.qs.map(q => q.number));
-  const usedNums = new Set(ed.qs.map(q => q.number));
-  let found = 0, noAns = 0;
-  const notes = [];
-  for (let i = 0; i < pages.length; i += 2) {
-    const chunk = pages.slice(i, i + 2);
-    log(`AI is reading page ${i + 1}${chunk.length > 1 ? `–${i + chunk.length}` : ''} of ${pages.length}… (about a minute)`, i / pages.length);
-    const out = await callHelper({ mode: 'make', exam_id: ed.exam.id, sections, images: chunk.map(p => ({ mime: 'image/jpeg', data: canvasToJpeg(p.canvas) })) });
-    if (out.message) notes.push(out.message);
-    for (const a of out.questions || []) {
-      const pi = Math.min(chunk.length - 1, a.page ?? 0);
-      const canvas = chunk[pi].canvas;
-      let number = Number.isInteger(a.number) && a.number > 0 && !usedNums.has(a.number) ? a.number : ++n;
-      usedNums.add(number); n = Math.max(n, number);
-      const fig = await figuresFor(a, canvas);
-      const whole = await cropBox(canvas, boxToPx(a.question_box, canvas), 10);
-      const pic = fig.paper || fig.drawn || null;
-      const warnings = [];
-      if (a.answer == null) { warnings.push('no answer'); noAns++; }
-      if (!a.options.every(o => o.trim())) warnings.push('an option is empty');
-      ed.qs.push({
-        id: crypto.randomUUID(), number, section_key: validKeys.has(a.subject) ? a.subject : (ed.qs.at(-1)?.section_key || ed.exam.sections[0].key),
-        body: a.uddipok ? `উদ্দীপক: ${a.uddipok}\n\n${a.stem}` : a.stem,
-        options: [0, 1, 2, 3].map(k => a.options[k] || ''), correct: a.answer, explanation: a.explanation || '',
-        image_url: null, body_as_image: false, saved: false, isNew: true, warnings,
-        _blob: pic, _preview: pic ? URL.createObjectURL(pic) : null,
-        _figs: { paper: fig.paper || null, drawn: fig.drawn || null, whole },
-        _page: first + i + pi, _bbox: a.question_box ? boxToPx(a.question_box, canvas) : null,
-      });
-      found++;
-    }
-    ed.qs.sort((x, y) => x.number - y.number);
-    renderCounts(); renderQuestions();
-    log(null, (i + chunk.length) / pages.length);
-  }
-  log(`AI copied ${found} questions` + (noAns ? `. ${noAns} have no answer yet (marked in yellow).` : '.') +
-    (notes.length ? ' ' + notes.join(' ') : '') + ' Check them, then press Save all.', 1);
-}
-
-async function fixWithAi(q, btn) {
-  btn.disabled = true; btn.textContent = 'AI is reading…';
+async function fixWithAi(q, { draw = false } = {}) {
+  if (q._busy) return;
+  q._busy = true; renderQuestions();
   try {
     const canvas = await questionCanvas(q, ed.pages);
     if (!canvas) throw new Error('This question has no picture from the paper. Cut one first.');
-    const ocr = [q.body, ...q.options.map((o, i) => `${labelsFor(ed.exam.option_labels)[i]}) ${o}`)].join('\n');
-    const out = await callHelper({ mode: 'fix', exam_id: ed.exam.id, sections: ed.exam.sections.map(s => ({ key: s.key, name: s.name_bn || s.name })),
+    const L = labelsFor(ed.exam.option_labels);
+    const ocr = [q._ocr || q.body, ...q.options.map((o, i) => `${L[i]}) ${o}`)].join('\n');
+    const out = await callHelper({ mode: 'fix', draw, exam_id: ed.exam.id, sections: ed.exam.sections.map(s => ({ key: s.key, name: s.name_bn || s.name })),
       images: [{ mime: 'image/jpeg', data: canvasToJpeg(canvas) }], ocr });
     const a = (out.questions || [])[0];
     if (!a) throw new Error('The AI could not read this question.');
+    const before = [q.body, ...q.options].join('\n');
     q.body = a.uddipok ? `উদ্দীপক: ${a.uddipok}\n\n${a.stem}` : a.stem;
     q.options = [0, 1, 2, 3].map(k => a.options[k] || '');
     if (a.answer != null && q.correct == null) q.correct = a.answer;
+    if (a.figure_text) q._figText = a.figure_text;
     const fig = await figuresFor(a, canvas);
-    const whole = q._blob || null;
-    const pic = fig.paper || fig.drawn;
+    const old = q._figs || {};
+    q._figs = { paper: fig.paper || old.paper || null, drawn: fig.drawn || old.drawn || null, whole: old.whole || q._blob || null };
+    const pic = draw ? (fig.drawn || fig.paper) : (fig.paper || (q._blob ? null : fig.drawn));
     if (pic) { q._blob = pic; q._preview = URL.createObjectURL(pic); }
-    q._figs = { paper: fig.paper || null, drawn: fig.drawn || null, whole };
     q.body_as_image = false; q.saved = false;
     q.warnings = (q.warnings || []).filter(w => w === 'no answer' && q.correct == null);
-    if (a.answer != null && q.correct != null && a.answer !== q.correct) q.warnings.push(`AI thinks the answer is ${labelsFor(ed.exam.option_labels)[a.answer]}`);
-    toast(`Question ${q.number} fixed` + (out.message ? `: ${out.message}` : '.') + ' Press Save all to keep it.', 'good');
+    if (a.answer != null && q.correct != null && a.answer !== q.correct) q.warnings.push(`AI thinks the answer is ${L[a.answer]}`);
+    q._check = 'fixed';
+    const same = before === [q.body, ...q.options].join('\n');
+    q._checkNote = (draw && !fig.drawn ? 'Could not draw the figure. ' : '') + (out.message || (same ? 'The text was already right.' : 'Text corrected.')) + ' Press Save all to keep it.';
+    q._flash = true;
+    $('#saveall')?.classList.add('pulse');
   } catch (err) {
+    q._checkNote = 'Fix with AI failed: ' + errText(err);
+    q._flash = true;
     toast(errText(err), 'bad');
   } finally {
+    q._busy = false;
     renderQuestions(); renderCounts();
   }
 }
@@ -454,8 +440,41 @@ function questionsToolbar() {
       ed.qs.push({ id: crypto.randomUUID(), number: n, section_key: ed.qs.at(-1)?.section_key || ed.exam.sections[0].key, body: '', options: ['', '', '', ''], correct: null, explanation: '', image_url: null, body_as_image: false, saved: false, isNew: true, warnings: [] });
       renderQuestions(); renderCounts();
     } }, '+ Add question'),
+    h('button', { class: 'btn ghost small', style: 'flex:0 0 auto', onclick: () => {
+      const drop = ed.qs.filter(q => q._keep === false);
+      if (!drop.length) return toast('Untick the questions you do not want first.', '');
+      if (!confirm(`Remove ${drop.length} unticked question(s)? Saved ones are deleted when you press Save all.`)) return;
+      drop.forEach(q => { if (!q.isNew) ed.deleted.add(q.id); });
+      ed.qs = ed.qs.filter(q => q._keep !== false);
+      renderQuestions(); renderCounts(); $('#saveall')?.classList.add('pulse');
+    } }, 'Remove unticked'),
+    h('button', { class: 'btn ghost small', style: 'flex:0 0 auto', onclick: () => {
+      ed.qs.sort((a, b) => a.number - b.number).forEach((q, i) => { if (q.number !== i + 1) { q.number = i + 1; q.saved = false; } });
+      renderQuestions(); $('#saveall')?.classList.add('pulse');
+    } }, 'Number 1, 2, 3…'),
+    h('a', { class: 'btn ghost small', style: 'flex:0 0 auto', href: `print.html?exam=${ed.exam.id}`, target: '_blank' }, 'Printable PDF'),
     h('div', { class: 'spacer' }),
     h('button', { class: 'btn omr', style: 'flex:0 0 auto', id: 'saveall', onclick: saveAll }, 'Save all'));
+}
+
+const CHECK_BADGE = {
+  agree: ['good', '✓ AI and OCR agree'],
+  rechecked: ['good', '✓ AI re-read it'],
+  differ: ['warn', 'AI and OCR differ'],
+  'no-ocr': ['gray', 'AI only (OCR saw no text)'],
+  'ocr-only': ['warn', 'OCR only'],
+  waiting: ['gray', 'cross-checking…'],
+  fixed: ['good', '✓ Fixed with AI'],
+};
+
+// Text box with a typeset preview of its LaTeX under it.
+function mathBox(tag, attrs, value, onChange) {
+  const prev = h('div', { class: 'mathprev' });
+  const show = v => { prev.classList.toggle('hidden', !hasMath(v)); if (hasMath(v)) setMath(prev, v); };
+  const el = h(tag, { ...attrs, oninput: ev => { onChange(ev.target.value); show(ev.target.value); } }, tag === 'textarea' ? value || '' : null);
+  if (tag !== 'textarea') el.value = value || '';
+  show(value);
+  return [el, prev];
 }
 
 function renderQuestions() {
@@ -468,12 +487,16 @@ function renderQuestions() {
     const img = q._preview || q.image_url;
     const warn = (q.warnings || []).filter(w => !(w === 'no answer' && q.correct != null));
     const radioName = `c_${q.id}`;
-    box.append(h('div', { class: `edq${warn.length ? ' has-warn' : ''}` },
+    const badge = CHECK_BADGE[q._check];
+    const card = h('div', { class: `edq${warn.length ? ' has-warn' : ''}${q._keep === false ? ' dropped' : ''}${q._flash ? ' flash' : ''}${q._busy ? ' busy' : ''}`, id: `edq-${q.id}` },
       h('div', { class: 'edq-head' },
+        h('label', { class: 'keep', title: 'Keep this question' }, h('input', { type: 'checkbox', checked: q._keep !== false, onchange: ev => { q._keep = ev.target.checked; card.classList.toggle('dropped', !q._keep); } })),
         h('b', {}, 'Q'), h('input', { type: 'number', value: q.number, onchange: ev => { q.number = Number(ev.target.value); dirty(); } }),
+        q._orig != null && q._orig !== q.number ? h('span', { class: 'small muted' }, `(printed ${q._orig})`) : null,
         h('select', { onchange: ev => { q.section_key = ev.target.value; dirty(); renderCounts(); } },
           ...sectionOptions().map(s => h('option', { value: s.key, selected: s.key === q.section_key }, s.label))),
         q.saved ? null : h('span', { class: 'badge warn' }, 'not saved'),
+        badge ? h('span', { class: `badge ${badge[0]}` }, badge[1]) : null,
         warn.length ? h('span', { class: 'warnline' }, warn.join(', ')) : null,
         h('div', { class: 'spacer' }),
         h('button', { class: 'btn ghost small', onclick: () => {
@@ -481,17 +504,21 @@ function renderQuestions() {
           if (!q.isNew) ed.deleted.add(q.id);
           ed.qs = ed.qs.filter(x => x !== q); renderQuestions(); renderCounts();
         } }, 'Delete')),
-      h('textarea', { placeholder: 'Question text', oninput: ev => { q.body = ev.target.value; dirty(); } }, q.body || ''),
+      q._busy ? h('div', { class: 'busyline' }, h('span', { class: 'spin' }), 'AI is reading this question from the paper…') : null,
+      q._checkNote ? h('div', { class: 'ainote' }, 'AI: ', q._checkNote) : null,
+      ...mathBox('textarea', { placeholder: 'Question text (formulas in LaTeX between $ signs)' }, q.body, v => { q.body = v; dirty(); }),
+      q._figText ? h('div', { class: 'small muted' }, 'Figure: ', q._figText) : null,
       h('div', { class: 'edq-opts' }, ...L.map((l, i) => h('label', { class: 'edq-opt' },
         h('input', { type: 'radio', name: radioName, title: 'Correct answer', checked: q.correct === i, onchange: () => { q.correct = i; dirty(); renderCounts(); } }),
         h('b', {}, l),
-        h('input', { type: 'text', value: q.options[i] || '', placeholder: `Option ${l}`, oninput: ev => { q.options[i] = ev.target.value; dirty(); } })))),
+        h('div', { style: 'flex:1;min-width:0' }, ...mathBox('input', { type: 'text', placeholder: `Option ${l}` }, q.options[i], v => { q.options[i] = v; dirty(); }))))),
       h('div', { class: 'edq-img' },
         img ? h('img', { src: img, alt: '' }) : h('span', { class: 'small muted' }, 'No picture'),
         h('div', { style: 'display:grid;gap:6px' },
           img ? h('label', { class: 'small', style: 'display:flex;gap:6px;align-items:center' },
             h('input', { type: 'checkbox', checked: q.body_as_image, onchange: ev => { q.body_as_image = ev.target.checked; dirty(); } }), 'Show the picture instead of the text') : null,
-          (img || (q._page != null && q._bbox)) ? h('button', { class: 'btn ai small', onclick: ev => fixWithAi(q, ev.currentTarget) }, 'Fix with AI') : null,
+          (img || (q._page != null && q._bbox)) ? h('button', { class: 'btn ai small', disabled: q._busy, onclick: () => fixWithAi(q) }, q._busy ? 'AI is reading…' : 'Fix with AI') : null,
+          (img || (q._page != null && q._bbox)) ? h('button', { class: 'btn ghost small', disabled: q._busy, onclick: () => fixWithAi(q, { draw: true }) }, 'Draw figure with AI') : null,
           ...figButtons(q),
           ed.pages.length ? h('button', { class: 'btn ghost small', onclick: () => cropDialog(q) }, img ? 'Cut again from the paper' : 'Cut from the paper') : null,
           h('label', { class: 'btn ghost small' }, 'Picture from file', h('input', { type: 'file', accept: 'image/*', class: 'hidden', onchange: ev => {
@@ -499,7 +526,14 @@ function renderQuestions() {
             q._blob = f; q._preview = URL.createObjectURL(f); dirty(); renderQuestions();
           } })),
           img ? h('button', { class: 'btn ghost small', onclick: () => { q._blob = null; q._preview = null; q.image_url = null; q.body_as_image = false; dirty(); renderQuestions(); } }, 'Remove picture') : null)),
-      h('input', { type: 'text', placeholder: 'Explanation shown after the exam (optional)', value: q.explanation || '', style: 'margin-top:8px', oninput: ev => { q.explanation = ev.target.value; dirty(); } })));
+      h('div', { class: 'small muted', style: 'margin-top:8px' }, 'Solution (shown after the exam)'),
+      ...mathBox('textarea', { class: 'solution', placeholder: 'Solution, one step per line, formulas in LaTeX' }, q.explanation, v => { q.explanation = v; dirty(); }));
+    box.append(card);
+  }
+  const flashed = ed.qs.find(q => q._flash);
+  if (flashed) {
+    $(`#edq-${flashed.id}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    setTimeout(() => { flashed._flash = false; $(`#edq-${flashed.id}`)?.classList.remove('flash'); }, 2500);
   }
 }
 

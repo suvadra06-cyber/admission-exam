@@ -53,7 +53,7 @@ async function main() {
       h('div', { class: 'qtop' },
         h('span', { class: 'qnum' }, `${bnNum(it.number)}.`),
         h('div', { style: 'flex:1' },
-          showImg ? null : h('div', { class: 'qbody' }, it.body),
+          showImg ? null : mathEl('div', { class: 'qbody' }, it.body),
           it.image_url ? h('img', { class: 'qimg', src: it.image_url, alt: '', loading: 'lazy' }) : null),
         showKey ? h('span', { class: `badge ${kind === 'right' ? '' : kind === 'wrong' ? 'omr' : 'gray'}` },
           kind === 'right' ? 'Right' : kind === 'wrong' ? 'Wrong' : 'Not answered') : null),
@@ -61,9 +61,9 @@ async function main() {
         const isChoice = it.choice === i, isCorrect = it.correct === i;
         const cls = ['opt', isCorrect ? 'is-correct' : '', isChoice && !isCorrect && it.correct != null ? 'is-wrong' : '', isChoice && it.correct == null ? 'chosen' : ''].join(' ');
         const bcls = ['bubble', isChoice ? 'filled' : '', isCorrect ? 'correct' : '', isChoice && !isCorrect && it.correct != null ? 'wrong' : ''].join(' ');
-        return h('div', { class: cls }, h('span', { class: bcls }, l), h('span', {}, (it.options || [])[i] || ''));
+        return h('div', { class: cls }, h('span', { class: bcls }, l), mathEl('span', {}, (it.options || [])[i] || ''));
       })),
-      it.explanation ? h('p', { class: 'small muted', style: 'margin:8px 0 0' }, it.explanation) : null));
+      it.explanation ? mathEl('p', { class: 'small muted', style: 'margin:8px 0 0' }, it.explanation) : null));
   }
   app.append(h('div', { class: 'center', style: 'margin-top:20px' }, h('a', { class: 'btn ghost', href: 'index.html' }, 'Back to exams')));
 }

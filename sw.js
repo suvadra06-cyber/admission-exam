@@ -1,9 +1,12 @@
 // Service worker: lets the site install as an app and open its pages when the network drops.
-// Network first, so updates show at once; only this site's own files are cached.
-// Sign-in, database and AI calls go to other sites and are never touched here.
-const CACHE = 'admission-omr-v1';
+// This site's own files: network first, so updates show at once.
+// Libraries with a fixed version (supabase-js, pdf.js, OCR, KaTeX) and fonts: kept after the first
+// download, so pages open fast. Sign-in, database and AI calls are never touched here.
+const CACHE = 'admission-omr-v2';
+const LIBS = 'admission-omr-libs-v1';
+const LIB_HOSTS = ['esm.sh', 'cdn.jsdelivr.net', 'fonts.gstatic.com', 'tessdata.projectnaptha.com'];
 const SHELL = ['./', './index.html', './admin.html', './exam.html', './result.html', './panel.html',
-  './css/style.css', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
+  './print.html', './css/style.css', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', ev => {
   ev.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).catch(() => {}).then(() => self.skipWaiting()));
@@ -11,7 +14,7 @@ self.addEventListener('install', ev => {
 
 self.addEventListener('activate', ev => {
   ev.waitUntil(caches.keys()
-    .then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
+    .then(keys => Promise.all(keys.filter(k => k !== CACHE && k !== LIBS).map(k => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 
@@ -19,7 +22,16 @@ self.addEventListener('fetch', ev => {
   const req = ev.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
-  if (url.origin !== self.location.origin) return;
+  if (url.origin !== self.location.origin) {
+    // only versioned library files and font files: they never change at the same address
+    const pinned = url.hostname === 'fonts.gstatic.com' || /@\d+\.\d+/.test(url.pathname) || url.hostname === 'tessdata.projectnaptha.com';
+    if (!LIB_HOSTS.includes(url.hostname) || !pinned) return;
+    ev.respondWith(caches.open(LIBS).then(c => c.match(req).then(hit => hit || fetch(req).then(res => {
+      if (res.ok || res.type === 'opaque') c.put(req, res.clone()).catch(() => {});
+      return res;
+    }))));
+    return;
+  }
   ev.respondWith(
     fetch(req).then(res => {
       if (res.ok && res.type === 'basic') {

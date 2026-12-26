@@ -104,3 +104,16 @@ The site has a web app manifest (`manifest.webmanifest`), icons in `icons/` and 
 On Android Chrome, tap **Install app** in the top bar, or the browser menu > **Add to Home screen** / **Install app**.
 The service worker only caches this site's own files (network first); sign-in, database and AI calls are never cached.
 When you change files, bump `CACHE` in `sw.js` (for example `admission-omr-v2`) so phones drop old copies.
+
+## Automatic upload (v4)
+
+Uploading a paper in **Automatic** mode runs four steps on its own:
+
+1. Each page goes to Google Gemini as soon as it opens (two pages at a time). Gemini copies every question word for word into the template (উদ্দীপক, question, four options), writes formulas in LaTeX (`$v^2 = u^2 + 2as$`, `$\ce{H2SO4}$`), finds each figure and describes it; the figure itself is cut from the paper.
+2. The free OCR reads the same pages and every question is cross-checked. Where the two disagree, Gemini looks again at that question with both readings.
+3. Questions with no solution on the paper get one from Gemini in the examiner's note style (এখানে, আমরা জানি, one step per line).
+4. Every question is kept, even more than the format needs, and numbered 1, 2, 3… in paper order. Untick the ones you don't want and press **Remove unticked**.
+
+**Fix with AI** and **Draw figure with AI** on each question are a second check. Formulas are shown with KaTeX.
+**Printable PDF** (print.html) lays the saved paper out in two columns with the answer key and solutions; "Save as PDF" uses the browser's print dialog.
+On a laptop the exam page shows a paper-style OMR sheet beside the questions (with a "Bigger OMR sheet" button); phones keep the one-column layout.

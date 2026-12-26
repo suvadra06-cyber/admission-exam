@@ -39,6 +39,11 @@ async function getOcr(log) {
   return ocrWorker;
 }
 
+// OCR of one page for the cross-check: lines with their boxes in page pixels.
+export async function ocrPage(canvas, log = () => {}) {
+  return (await ocrCanvas(canvas, 0, log)).lines;
+}
+
 export async function stopOcr() {
   if (ocrWorker) { await ocrWorker.terminate(); ocrWorker = null; }
 }
@@ -139,7 +144,7 @@ export function cropToBlob(canvas, box, pad = 14) {
 
 // Pages as pictures only (no OCR), for the AI helper.
 // returns [{canvas, name}]
-export async function renderPages(files, { log = () => {}, maxPages = 30 } = {}) {
+export async function renderPages(files, { log = () => {}, maxPages = 30, onPage = null } = {}) {
   const out = [];
   for (const file of files) {
     if (out.length >= maxPages) break;
@@ -155,10 +160,12 @@ export async function renderPages(files, { log = () => {}, maxPages = 30 } = {})
         const canvas = blankCanvas(viewport.width, viewport.height);
         await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
         out.push({ canvas, name: `${file.name} p${p}` });
+        onPage?.(out.at(-1), out.length - 1);
       }
     } else {
       log(`${file.name}`);
       out.push({ canvas: await imageToCanvas(file), name: file.name });
+      onPage?.(out.at(-1), out.length - 1);
     }
   }
   return out;
