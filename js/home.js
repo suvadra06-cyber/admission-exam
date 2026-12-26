@@ -31,6 +31,9 @@ async function main() {
     heroSheet()));
 
   await notices();
+  app.append(h('a', { class: 'card practice-card', href: 'practice.html' },
+    h('div', {}, h('b', {}, 'প্র্যাকটিস'), h('div', { class: 'small muted' }, 'জবি · কৃষি গুচ্ছ · GST · জাবি · মেডিকেল')),
+    h('span', { class: 'go' }, '→')));
 
   if (!user) {
     return;

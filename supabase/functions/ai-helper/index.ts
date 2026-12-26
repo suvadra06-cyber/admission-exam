@@ -121,6 +121,28 @@ const SUGGEST_SCHEMA = {
   },
   required: ['picks'],
 };
+// A new practice paper made by the AI from the syllabus, in a university's pattern.
+const PAPER_SCHEMA = {
+  type: 'OBJECT',
+  properties: {
+    questions: {
+      type: 'ARRAY',
+      items: {
+        type: 'OBJECT',
+        properties: {
+          s: { type: 'STRING' },
+          ch: { type: 'STRING' },
+          stem: { type: 'STRING' },
+          options: { type: 'ARRAY', items: { type: 'STRING' } },
+          answer: { type: 'INTEGER' },
+          explanation: { type: 'STRING' },
+        },
+        required: ['s', 'ch', 'stem', 'options', 'answer', 'explanation'],
+      },
+    },
+  },
+  required: ['questions'],
+};
 const DRAW_SCHEMA = {
   type: 'OBJECT',
   properties: {
@@ -421,7 +443,7 @@ Deno.serve(async (req) => {
     const auth = req.headers.get('Authorization') || '';
     const body = await req.json().catch(() => null);
     if (!body?.test_image && !auth.startsWith('Bearer ')) return json({ error: 'Sign in first' }, 401);
-    if (!body?.exam_id) return json({ error: 'Missing exam' }, 400);
+    if (!body?.exam_id && body?.mode !== 'paper') return json({ error: 'Missing exam' }, 400);
     const mode = body.mode === 'explain' ? 'explain' : 'make'; // 'fix' and 'check' are handled inside 'make'
 
     const key = Deno.env.get('GEMINI_API_KEY');
@@ -462,6 +484,13 @@ Deno.serve(async (req) => {
     let ctx: any = {};
     if (body.test_image) {
       ctx = { used_today: 0, limit: 0 };
+    } else if (body.mode === 'paper') {
+      // practice papers: any signed-in examinee, with a small daily limit of its own
+      const check = await fetch(`${url}/rest/v1/rpc/ex_ai_practice_use`, {
+        method: 'POST', headers: { apikey, Authorization: auth, 'Content-Type': 'application/json' }, body: '{}',
+      });
+      ctx = await check.json().catch(() => ({}));
+      if (!check.ok) return json({ error: ctx?.message || 'Not allowed' }, 403);
     } else {
       const check = await fetch(`${url}/rest/v1/rpc/ex_ai_use`, {
         method: 'POST',
@@ -562,6 +591,44 @@ Deno.serve(async (req) => {
         };
       });
       return json({ items, model: out.model, used_today: ctx.used_today, limit: ctx.limit });
+    }
+
+    if (body.mode === 'paper') {
+      // A new paper in the same pattern as the real test, written from the HSC syllabus. Never a copy of a past question.
+      const SUBJ: Record<string, string> = { phy: 'Physics (পদার্থবিজ্ঞান)', chem: 'Chemistry (রসায়ন)', math: 'Higher Math (উচ্চতর গণিত)', bio: 'Biology (জীববিজ্ঞান)' };
+      const want = (Array.isArray(body.want) ? body.want : []).slice(0, 4)
+        .filter((w: any) => SUBJ[String(w?.s)])
+        .map((w: any) => ({
+          s: String(w.s), n: Math.max(1, Math.min(15, Number(w.n) || 0)),
+          chapters: (Array.isArray(w.chapters) ? w.chapters : []).slice(0, 25)
+            .map((c: any) => ({ code: String(c?.code || '').slice(0, 8), name: String(c?.name || '').slice(0, 80) }))
+            .filter((c: any) => /^[pcmb][12]-\d+$/.test(c.code)),
+        }))
+        .filter((w: any) => w.chapters.length);
+      let total = 0;
+      for (const w of want) { w.n = Math.min(w.n, 15 - total); total += w.n; }
+      const ask = want.filter((w: any) => w.n > 0);
+      if (!ask.length) return json({ error: 'Choose at least one chapter' }, 400);
+      const examples = (Array.isArray(body.examples) ? body.examples : []).slice(0, 12)
+        .map((e: any) => `- ${String(e?.q || '').slice(0, 220)} | ${(Array.isArray(e?.o) ? e.o : []).slice(0, 4).map((o: any) => String(o).slice(0, 50)).join(' / ')}`).join('\n');
+      const uni = String(body.uni || 'a Bangladeshi university admission test').slice(0, 80);
+      const prompt = `Write a new practice MCQ paper for ${uni}, in the same style and level as its real admission test, from the Bangladesh HSC syllabus.\n` +
+        ask.map((w: any) => `${SUBJ[w.s]}: exactly ${w.n} questions, spread over these chapters (put the chapter code in ch): ` +
+          w.chapters.map((c: any) => `${c.code} ${c.name}`).join('; ')).join('\n') +
+        `\n\nReal past questions from this test, to show the level and style only (never copy or lightly change them):\n${examples || '(none)'}\n\n` +
+        'Rules: write every question fresh, in Bangla, like the real test: short stems, mostly numerical problems and key concepts that the real test asks every year. ' +
+        'Exactly 4 options each, all of the same kind, only one correct; wrong options are the mistakes students really make. ' +
+        'Solve each question yourself before writing it, and check that the answer index points to the right option. Use only values that give clean answers. ' +
+        'No question needs a figure. No two questions test the same thing. s is phy, chem, math or bio. ' +
+        'explanation is the solution in the note style. Return the questions in the order of the subjects above.';
+      const out = await callGemini(key, BASE_RULES, [{ text: prompt }], PAPER_SCHEMA, { deadline, maxTokens: 16000, tag: 'paper', think: 'low' });
+      const codes = new Set(ask.flatMap((w: any) => w.chapters.map((c: any) => c.code)));
+      const questions = (out.data?.questions || []).map((q: any) => ({
+        s: String(q?.s || ''), ch: String(q?.ch || ''), q: firm(String(q?.stem || '')).slice(0, 1500),
+        o: (Array.isArray(q?.options) ? q.options : []).slice(0, 4).map((o: any) => String(o).slice(0, 300)),
+        a: Number(q?.answer), x: firm(String(q?.explanation || '')).slice(0, 2500),
+      })).filter((q: any) => SUBJ[q.s] && codes.has(q.ch) && q.q && q.o.length === 4 && q.o.every(Boolean) && q.a >= 0 && q.a <= 3);
+      return json({ questions, model: out.model, used_today: ctx.used_today, limit: ctx.limit });
     }
 
     if (body.mode === 'suggest') {

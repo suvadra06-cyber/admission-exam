@@ -1,6 +1,6 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.121.0';
 import { SUPABASE_URL, SUPABASE_KEY, APP_NAME } from './config.js';
-export const APP_VERSION = '5.8';   // shown beside the name, so anyone can see which version the phone runs
+export const APP_VERSION = '6.0';   // shown beside the name, so anyone can see which version the phone runs
 
 export const configured = !SUPABASE_URL.startsWith('YOUR_');
 export const sb = globalThis.__MOCK_SB__ || (configured
@@ -121,7 +121,7 @@ if (typeof window !== 'undefined') {
     const hadController = !!navigator.serviceWorker.controller;
     let reloaded = false;
     navigator.serviceWorker.addEventListener('controllerchange', () => {
-      if (!hadController || reloaded || /exam\.html$/.test(location.pathname)) return;
+      if (!hadController || reloaded || /(exam|practice)\.html$/.test(location.pathname)) return;
       reloaded = true; location.reload();
     });
     window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
@@ -143,6 +143,7 @@ export function renderTopbar(user, profile) {
     user ? h('div', { class: 'nav-who' }, avatar?.cloneNode(true), h('div', {}, h('div', { class: 'nav-name' }, name),
       profile?.role ? h('span', { class: `badge role-${profile.suspended ? 'suspended' : profile.role}` }, profile.suspended ? 'Suspended' : ROLE_NAME[profile.role]) : null)) : null,
     link('index.html', 'Exams'),
+    link('practice.html', 'Practice'),
     isExaminer(profile) ? link('admin.html', 'My exams') : null,
     isAdmin(profile) ? link('panel.html', 'Admin') : null,
     installBtn,
@@ -155,6 +156,7 @@ export function renderTopbar(user, profile) {
     h('a', { class: 'brand', href: 'index.html' }, h('span', { class: 'brand-dot' }), APP_NAME, h('small', { class: 'ver' }, 'v' + APP_VERSION)),
     h('div', { class: 'spacer' }),
     user ? nav : null,
+    user ? null : h('a', { class: `nav-link guest-link${here === 'practice.html' ? ' on' : ''}`, href: 'practice.html' }, 'Practice'),
     user ? toggle : h('button', { class: 'btn small', onclick: () => signIn() }, googleIcon(), 'Sign in'),
   ].filter(Boolean));
   if (profile?.suspended && !$('#suspended-note')) {

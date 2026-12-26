@@ -66,6 +66,10 @@ const SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 100"><rect
 async function ai(body) {
   await wait(600 + Math.random() * 600);
   const m = body.mode;
+  if (m === 'paper') return { ...usage, questions: body.want.flatMap(w => Array.from({ length: w.n }, (_, k) => ({
+    s: w.s, ch: w.chapters[k % w.chapters.length].code,
+    q: `AI প্রশ্ন ${k + 1}: $2+${k}$ এর মান কত?`, o: [`$${k + 1}$`, `$${k + 2}$`, `$${k + 3}$`, `$${k + 4}$`], a: 1,
+    x: `এখানে,\n$a = 2$\nআমরা জানি,\n$a + ${k} = ${k + 2}$\nউত্তর: (খ)` }))) };
   if (m === 'audit') return { ...usage, items: body.questions.map(q => ({ i: q.i, answer: truth(q.body), problems: problemsOf(q).filter(p => !/^উত্তর/.test(p)) })) };
   if (m === 'repair') return { ...usage, items: body.questions.map(q => {
     const changed = [], left = [];

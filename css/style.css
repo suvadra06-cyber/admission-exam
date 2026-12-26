@@ -523,3 +523,31 @@ button.chipbtn.on { outline: 2px solid #c0392b; }
 .edq-opt input.figsrc { font-size: 11px; padding: 4px 8px; min-height: 0; height: 28px; color: var(--muted); order: 2; }
 .edq-opt div:has(> input.figsrc) { display: flex; flex-direction: column; gap: 4px; }
 .badge.muted { background: var(--soft, #eee); color: var(--muted); }
+
+/* v6 practice */
+.practice-card { display: flex; align-items: center; justify-content: space-between; gap: 12px; text-decoration: none; color: inherit; }
+.practice-card .go { font-size: 22px; color: var(--omr); }
+.guest-link { margin-right: 6px; }
+.pr-title { margin: 4px 0 10px; font-size: 20px; }
+.facts { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
+.pr-panel { display: grid; gap: 12px; }
+.pr-panel > p { margin: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font: inherit; font-size: 14px; border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+.chip.on { background: var(--omr); border-color: var(--omr); color: #fff; }
+.pr-sets { display: grid; gap: 8px; }
+.pr-set { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.pr-set:last-child { border-bottom: 0; }
+.pr-chapters { display: grid; gap: 6px; }
+.pr-subj { border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px; }
+.pr-subj summary { cursor: pointer; font-weight: 700; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 0; }
+.pr-subj summary .chip { padding: 2px 10px; font-size: 12px; }
+.pr-ch { display: flex; align-items: center; gap: 8px; padding: 6px 0; font-size: 15px; cursor: pointer; }
+.pr-ch input { width: 18px; height: 18px; accent-color: var(--omr); flex: 0 0 auto; }
+.pr-ch .n { margin-left: auto; font-size: 12px; color: var(--muted); }
+.pr-hist { margin-top: 8px; }
+.pr-hist h3 { font-size: 16px; margin: 0 0 6px; }
+.pr-hrow { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.pr-hrow .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pr-sol { margin-top: 8px; padding: 8px 10px; background: var(--brand-soft); border-radius: 8px; white-space: pre-wrap; }
+.pr-src { margin-top: 6px; }
