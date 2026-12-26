@@ -152,7 +152,7 @@ function renderEditor() {
     ])));
 
   app.append(settingsCard(), uploadCard(), keyCard(),
-    aiCard({ ed, loadReader, refresh: () => { renderCounts(); renderQuestions(); } }),
+    aiCard({ ed, loadReader, refresh: () => { ed.show = null; renderCounts(); renderQuestions(); } }),
     h('div', { id: 'counts' }), questionsToolbar(), h('div', { id: 'jobbar', class: 'jobbar hidden' }), h('div', { id: 'qlist' }), resultsCard());
   renderCounts();
   renderQuestions();
@@ -296,7 +296,7 @@ function uploadCard() {
         const { autoRead } = await import('./autoread.js');
         const t0 = Date.now();
         const res = await autoRead({ ed, files: [...files], replaceAll: replace.checked, log, steps, loadReader,
-          refresh: () => { renderCounts(); renderQuestions(); }, labels: labelsFor(ed.exam.option_labels) });
+          refresh: () => { ed.show = null; renderCounts(); renderQuestions(); }, labels: labelsFor(ed.exam.option_labels) });
         steps.set('number', 'done', res.renumbered ? `${res.renumbered} changed from the printed numbers` : '');
         const need = res.added.filter(q => (q.warnings || []).some(w => w !== 'no answer' || q.correct == null)).length;
         const want = ed.exam.sections.reduce((a, s) => a + (s.count || 0), 0);
@@ -556,6 +556,15 @@ function showKeySheet() {
 }
 
 // ---------------------------------------------------------------- questions
+// An answer fault is settled once the key says what the AI said (by key sheet, a tap on an option or "Use ক").
+function settleFaults() {
+  for (const q of ed.qs) {
+    if (!q._faults?.length || q._aiAnswer == null || q.correct !== q._aiAnswer) continue;
+    const rest = q._faults.filter(f => !ANSWER_FAULT.test(f) || /একই/.test(f));
+    if (rest.length !== q._faults.length) q._faults = rest.length ? rest : null;
+  }
+}
+
 function renderCounts() {
   const box = $('#counts'); if (!box) return;
   box.innerHTML = '';
@@ -563,6 +572,7 @@ function renderCounts() {
     const n = ed.qs.filter(q => q.section_key === s.key).length;
     return h('span', { class: `badge ${n === s.count ? '' : 'warn'}` }, `${s.name_bn || s.name}: ${n}/${s.count}`);
   });
+  settleFaults();
   const keyed = ed.qs.filter(q => q.correct != null).length;
   const faulty = ed.qs.filter(q => q._faults?.length).length;
   const fixedN = ed.qs.filter(q => q._justFixed).length;
@@ -587,8 +597,8 @@ function questionsToolbar() {
       item('Suggest questions', () => suggestSet()),
       item('Add a question', () => {
         const n = Math.max(0, ...ed.qs.map(q => q.number)) + 1;
-        ed.qs.push({ id: crypto.randomUUID(), number: n, section_key: ed.qs.at(-1)?.section_key || ed.exam.sections[0].key, body: '', options: ['', '', '', ''], correct: null, explanation: '', image_url: null, body_as_image: false, saved: false, isNew: true, warnings: [] });
-        renderQuestions(); renderCounts();
+        ed.qs.push({ id: crypto.randomUUID(), number: n, section_key: ed.qs.at(-1)?.section_key || ed.exam.sections[0].key, body: '', options: ['', '', '', ''], correct: null, explanation: '', image_url: null, body_as_image: false, saved: false, isNew: true, warnings: [], _flash: true });
+        ed.show = null; renderQuestions(); renderCounts();
       }),
       item('Number 1, 2, 3…', () => {
         ed.qs.sort((a, b) => a.number - b.number).forEach((q, i) => { if (q.number !== i + 1) { q.number = i + 1; q.saved = false; } });
@@ -795,6 +805,7 @@ function renderQuestions() {
 }
 function renderQuestionsNow() {
   const box = $('#qlist'); if (!box) return;
+  settleFaults();
   box.innerHTML = '';
   const L = labelsFor(ed.exam.option_labels);
   if (!ed.qs.length) box.append(h('p', { class: 'muted' }, 'No questions yet. Upload a paper above.'));
@@ -825,7 +836,7 @@ function renderQuestionsNow() {
       ...mathBox('textarea', { placeholder: 'Question text (formulas in LaTeX between $ signs)' }, q.body, v => { q.body = v; dirty(); }),
       q._figText ? h('div', { class: 'small muted' }, 'Figure: ', q._figText) : null,
       h('div', { class: 'edq-opts' }, ...L.map((l, i) => h('label', { class: 'edq-opt' },
-        h('input', { type: 'radio', name: radioName, title: 'Correct answer', checked: q.correct === i, onchange: () => { q.correct = i; dirty(); renderCounts(); } }),
+        h('input', { type: 'radio', name: radioName, title: 'Correct answer', checked: q.correct === i, onchange: () => { q.correct = i; dirty(); const had = q._faults?.length; renderCounts(); if (had !== q._faults?.length) renderQuestions(); } }),
         h('b', {}, l),
         h('div', { style: 'flex:1;min-width:0' },
           q._optPreview?.[i] ? h('img', { class: 'optfig', src: q._optPreview[i], alt: '' }) : null,

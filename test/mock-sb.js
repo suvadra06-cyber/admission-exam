@@ -82,7 +82,7 @@ async function ai(body) {
   }
   if (m === 'explain') return { ...usage, items: body.questions.map(q => ({ i: q.i, answer: q.correct ?? truth(q.body),
     explanation: 'এখানে,\n$d = 100\\,\\text{m}$, $t = 5\\,\\text{s}$\n\nআমরা জানি,\n$v = \\dfrac{d}{t}$\n$= \\dfrac{100}{5}$\n$= 20\\,\\text{m/s}$' })) };
-  if (m === 'make') return { ...usage, message: '', questions: [0, 1, 2].map(k => ({ number: k + 1, section: 'physics', uddipok: null,
+  if (m === 'make') return { ...usage, message: '', questions: [0, 1, 2].map(k => ({ number: k + 1, subject: 'physics', uddipok: null,
     stem: ['একটি বস্তুর ভর $2\\,\\text{kg}$ ও ত্বরণ $3\\,\\text{m/s}^2$ হলে বল কত?', 'নিউটনের দ্বিতীয় সূত্র কোনটি?', 'কাজের একক কী?'][k],
     options: [['$6\\,\\text{N}$', '$5\\,\\text{N}$', '$1.5\\,\\text{N}$', '$9\\,\\text{N}$'], ['$F=ma$', '$F=mv$', '$F=m/a$', '$F=a/m$'], ['জুল', 'ওয়াট', 'নিউটন', 'প্যাসকেল']][k],
     answer: 0, question_box: null, figure_box: null })) };

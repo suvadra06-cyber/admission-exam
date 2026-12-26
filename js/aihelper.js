@@ -2,6 +2,7 @@
 // Sends page pictures or a written request to the ai-helper Edge Function (Gemini),
 // shows what comes back, and adds the chosen questions to the exam.
 import { sb, h, toast, errText, labelsFor } from './common.js';
+import { mathEl } from './math.js';
 
 const PAGES_PER_CALL = 2;
 const SEND_WIDTH = 1400;
@@ -142,18 +143,18 @@ export function aiCard(ctx) {
         h('div', { class: 'row', style: 'align-items:center;margin:0' },
           h('label', { class: 'small', style: 'display:flex;gap:8px;align-items:center;flex:0 0 auto' }, box, `#${q.number ?? i + 1}`),
           sel),
-        q.uddipok ? h('div', { class: 'ai-uddipok' }, h('b', {}, 'উদ্দীপক: '), q.uddipok) : null,
-        h('div', { class: 'qbody' }, q.stem),
+        q.uddipok ? h('div', { class: 'ai-uddipok' }, h('b', {}, 'উদ্দীপক: '), mathEl('span', {}, q.uddipok)) : null,
+        mathEl('div', { class: 'qbody' }, q.stem),
         r.pngUrl ? h('img', { class: 'qimg', src: r.pngUrl, alt: 'Diagram' }) : null,
         h('ol', { class: 'ai-opts' }, ...q.options.map((o, k) =>
-          h('li', { class: k === q.answer ? 'right' : '' }, h('b', {}, L()[k] + ' '), o || '—'))),
+          h('li', { class: k === q.answer ? 'right' : '' }, h('b', {}, L()[k] + ' '), mathEl('span', {}, o || '—')))),
         q.answer == null ? h('div', { class: 'small', style: 'color:var(--bad)' }, 'No answer: set it after adding.') : null,
-        q.explanation ? h('div', { class: 'small muted' }, q.explanation) : null));
+        q.explanation ? mathEl('div', { class: 'small muted', style: 'white-space:pre-line' }, q.explanation) : null));
     });
   }
 
   async function addResult(q) {
-    const r = { q, keep: true, section: q.subject || ed.qs.at(-1)?.section_key || ed.exam.sections[0].key };
+    const r = { q, keep: true, section: q.subject || q.section || ed.qs.at(-1)?.section_key || ed.exam.sections[0].key };
     if (q.diagram_svg) {
       r.pngBlob = await svgToPng(q.diagram_svg);
       if (r.pngBlob) r.pngUrl = URL.createObjectURL(r.pngBlob);

@@ -509,3 +509,13 @@ button.chipbtn.on { outline: 2px solid #c0392b; }
 .ainote .btn { margin-left: 8px; }
 .faultbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 10px; }
 .ainote.bad { background: #fdecea; color: #8e2a1f; }
+
+/* 5.8: a subject is two tidy lines on a phone: the names, then count · optional · ✕ */
+@media (max-width: 600px) {
+  .subj-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; padding-bottom: 8px; border-bottom: 1px dashed var(--line); }
+  .subj-row .cnt { grid-column: 1; grid-row: 2; }
+  .subj-row label { grid-column: 2; grid-row: 2; display: flex; align-items: center; gap: 6px; justify-content: space-between; }
+  .subj-row label { margin: 0; }
+  .subj-row > button { grid-column: 2; grid-row: 2; justify-self: end; width: auto; min-width: 40px; }
+  .subj-row label { padding-right: 52px; justify-content: flex-start; }
+}
