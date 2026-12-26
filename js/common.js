@@ -97,6 +97,28 @@ export async function signOut() {
   location.href = 'index.html';
 }
 
+// Install as an app (Android Chrome shows this when the site can be installed)
+let installPrompt = null;
+const installBtn = h('button', { class: 'btn ghost small hidden', title: 'Add to your home screen',
+  onclick: async () => {
+    if (!installPrompt) return;
+    installPrompt.prompt();
+    try { await installPrompt.userChoice; } catch { /* closed */ }
+    installPrompt = null;
+    installBtn.classList.add('hidden');
+  } }, 'Install app');
+if (typeof window !== 'undefined') {
+  window.addEventListener('beforeinstallprompt', ev => {
+    ev.preventDefault();
+    installPrompt = ev;
+    installBtn.classList.remove('hidden');
+  });
+  window.addEventListener('appinstalled', () => { installPrompt = null; installBtn.classList.add('hidden'); });
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  }
+}
+
 // Header with app name, user and sign in/out
 export function renderTopbar(user, profile) {
   const bar = $('#topbar');
@@ -105,6 +127,7 @@ export function renderTopbar(user, profile) {
   bar.append(...[
     h('a', { class: 'brand', href: 'index.html' }, h('span', { class: 'brand-dot' }), APP_NAME),
     h('div', { class: 'spacer' }),
+    installBtn,
     isExaminer(profile) ? h('a', { class: 'btn ghost small', href: 'admin.html' }, 'My exams') : null,
     isAdmin(profile) ? h('a', { class: 'btn ghost small', href: 'panel.html' }, 'Admin panel') : null,
     user

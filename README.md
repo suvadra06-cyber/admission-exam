@@ -98,3 +98,9 @@ If you change the key or the marking after people have submitted, the app works 
 - Questions only reach a student after they start, and only for the subjects they chose. Correct answers are in a separate table students can never read.
 - Answers are saved through one database function that only inserts. A second click returns the first answer; a database trigger refuses any update, even from the owner's dashboard.
 - The deadline is kept on the server (with 10 seconds of grace for slow networks), so changing the phone's clock or the page doesn't add time.
+
+## Install as an app
+The site has a web app manifest (`manifest.webmanifest`), icons in `icons/` and a small service worker (`sw.js`).
+On Android Chrome, tap **Install app** in the top bar, or the browser menu > **Add to Home screen** / **Install app**.
+The service worker only caches this site's own files (network first); sign-in, database and AI calls are never cached.
+When you change files, bump `CACHE` in `sw.js` (for example `admission-omr-v2`) so phones drop old copies.
