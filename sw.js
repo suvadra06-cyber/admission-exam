@@ -2,7 +2,7 @@
 // This site's own files: network first, so updates show at once.
 // Libraries with a fixed version (supabase-js, pdf.js, OCR, KaTeX) and fonts: kept after the first
 // download, so pages open fast. Sign-in, database and AI calls are never touched here.
-const CACHE = 'admission-omr-v5-5';
+const CACHE = 'admission-omr-v5-5-1';
 const LIBS = 'admission-omr-libs-v1';
 const LIB_HOSTS = ['esm.sh', 'cdn.jsdelivr.net', 'fonts.gstatic.com', 'tessdata.projectnaptha.com'];
 const SHELL = ['./', './index.html', './admin.html', './exam.html', './result.html', './panel.html',
