@@ -121,6 +121,27 @@ export function sectionName(sections, key) {
   return s ? (s.name_bn ? `${s.name_bn}` : s.name) : key;
 }
 
+// If sign-in failed, Supabase sends the person back with the error in the
+// address. Show it instead of silently showing the sign-in button again.
+(function showAuthErrorFromUrl() {
+  const q = new URLSearchParams(location.search);
+  const hsh = new URLSearchParams(location.hash.replace(/^#/, ''));
+  const desc = q.get('error_description') || hsh.get('error_description');
+  if (!desc) return;
+  const msg = 'Sign-in failed: ' + desc.replace(/\+/g, ' ');
+  console.warn(msg);
+  setTimeout(() => {
+    const box = h('div', { class: 'card warn', id: 'auth-error' },
+      h('h2', {}, 'Sign-in did not finish'),
+      h('p', {}, msg),
+      h('p', { class: 'small muted' }, 'Please try again in a minute. If it keeps happening, tell the site owner.'));
+    const main = document.querySelector('main') || document.body;
+    main.before(box);
+  }, 800);
+  // clean the address so a reload doesn't show it again
+  history.replaceState(null, '', location.pathname);
+})();
+
 export function qparam(name) {
   return new URLSearchParams(location.search).get(name);
 }
