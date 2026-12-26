@@ -315,6 +315,11 @@ Deno.serve(async (req) => {
       let bin = '';
       for (let i = 0; i < buf.length; i += 0x8000) bin += String.fromCharCode(...buf.subarray(i, i + 0x8000));
       body.images = [{ mime: path.endsWith('.png') ? 'image/png' : 'image/jpeg', data: btoa(bin) }];
+      // self-test of solutions with a figure: the sample page stands in for the figure
+      if (body.mode === 'explain' && Array.isArray(body.questions)) {
+        for (const q of body.questions) if (q?.figure === 'test') q.figure = body.images[0].data;
+        delete body.images;
+      }
     }
 
     // Who is asking, may they edit this exam, and are they within today's limit?
