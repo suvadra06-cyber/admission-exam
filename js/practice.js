@@ -6,6 +6,7 @@ import { callHelper } from './aihelper.js';
 import { SUBJECTS, SUBJECT_ORDER, CHAPTERS, CHAPTER_NAME, UNIS } from './syllabus.js';
 
 const app = $('#app');
+const put = (...xs) => app.append(...xs.filter(x => x != null && x !== false));
 const L = labelsFor('bn');
 const CUR = 'practice_cur', LAST = 'practice_last', HIST = 'practice_hist', PREF = 'practice_pref';
 const MODES = [['quick', 'দ্রুত পরীক্ষা'], ['set', 'পূর্ণ সেট'], ['chapter', 'অধ্যায়'], ['ai', 'AI নতুন প্রশ্ন']];
@@ -64,7 +65,7 @@ function renderSetup() {
     h('button', { class: `tab${k === pref.mode ? ' on' : ''}`, onclick: () => { pref.mode = k; savePref(); renderSetup(); } }, name)));
   const panel = h('div', { class: 'card pr-panel' });
   ({ quick: quickPanel, set: setPanel, chapter: chapterPanel, ai: aiPanel })[pref.mode](panel, u);
-  app.append(h('h2', { class: 'pr-title' }, u.name), uniTabs, facts, modeTabs, panel, historyBox());
+  put(h('h2', { class: 'pr-title' }, u.name), uniTabs, facts, modeTabs, panel, historyBox());
 }
 
 function savePref() { save(PREF, pref); }
@@ -278,7 +279,7 @@ function renderTest() {
   const submit = h('button', { class: 'btn omr', onclick: () => {
     if (submit.dataset.armed) return finishTest();
     submit.dataset.armed = '1'; submit.textContent = 'আবার চাপুন';
-    setTimeout(() => { delete submit.dataset.armed; submit.textContent = 'Submit'; }, 3000);
+    setTimeout(() => { delete submit.dataset.armed; submit.textContent = 'Submit'; }, 4000);
   } }, 'Submit');
   const head = h('div', { class: 'exam-head' },
     h('span', { class: 'title' }, test.title, test.ai ? h('span', { class: 'badge omr', style: 'margin-left:6px' }, 'AI-তৈরি') : null),
@@ -306,7 +307,7 @@ function renderTest() {
     omr.append(grid);
   }
   app.innerHTML = '';
-  app.append(head, ...(tabs ? [tabs] : []), h('div', { class: 'exam-layout' }, paper, omr));
+  put(head, ...(tabs ? [tabs] : []), h('div', { class: 'exam-layout' }, paper, omr));
   test.qs.forEach(refreshQ);
   refreshCount();
   tick();
@@ -399,7 +400,7 @@ function renderResult(r) {
   stopTimer();
   app.innerHTML = '';
   const subs = SUBJECT_ORDER.filter(s => r.qs.some(q => q.s === s));
-  app.append(
+  put(
     h('h2', { class: 'pr-title' }, r.title, r.ai ? h('span', { class: 'badge omr', style: 'margin-left:6px' }, 'AI-তৈরি') : null),
     h('div', { class: 'score-hero' },
       h('div', { class: 'stat main' }, h('div', { class: 'v' }, bnNum(fmtMarks(r.score))), h('div', { class: 'k' }, `${bnNum(fmtMarks(r.full))} এর মধ্যে`)),
@@ -420,12 +421,12 @@ function renderResult(r) {
       $$('.filters .tab').forEach(b => b.classList.toggle('on', b === ev.target));
       $$('.pr-ans').forEach(c => c.classList.toggle('hidden', k !== 'all' && c.dataset.kind !== k));
     } }, t)));
-  app.append(filters);
+  put(filters);
   for (const q of r.qs) {
     const c = r.answers[q.n];
     const kind = c == null ? 'skip' : c === q.a ? 'right' : 'wrong';
     const set = q.set ? setOf(q.set) : null;
-    app.append(h('div', { class: 'qcard locked pr-ans', dataset: { kind } },
+    put(h('div', { class: 'qcard locked pr-ans', dataset: { kind } },
       h('div', { class: 'qtop' },
         h('span', { class: 'qnum' }, `${bnNum(q.n)}.`),
         mathEl('div', { class: 'qbody', style: 'flex:1' }, q.q),
@@ -464,4 +465,4 @@ async function main() {
   renderSetup();
 }
 
-main().catch(e => { app.innerHTML = ''; app.append(h('div', { class: 'card warn' }, errText(e))); });
+main().catch(e => { app.innerHTML = ''; put(h('div', { class: 'card warn' }, errText(e))); });
