@@ -61,7 +61,7 @@ function showIntro() {
           if (k === 1) picks[g] = new Set([s.key]);
           else ev.target.checked ? picks[g].add(s.key) : picks[g].delete(s.key);
         } }),
-        h('span', {}, `${s.name_bn || s.name} (${s.count} প্রশ্ন)`)))));
+        h('span', {}, `${s.name_bn || s.name} (${bnNum(s.count)}টি প্রশ্ন)`)))));
   });
 
   const rules = h('div', { class: 'card' },
@@ -95,7 +95,8 @@ async function startPaper() {
     sb.from('ex_answers').select('question_id, choice').eq('attempt_id', state.attempt.id),
   ]);
   if (error) { toast(errText(error), 'bad'); return; }
-  state.questions = qs || [];
+  // Only the subjects this examinee sits (the optional subject they did not pick is left out of the count).
+  state.questions = (qs || []).filter(q => (state.attempt.sections || []).includes(q.section_key));
   for (const a of ans || []) state.answers.set(a.question_id, a.choice);
   if (remainingMs() <= 0) return finish(true);
   renderPaper();

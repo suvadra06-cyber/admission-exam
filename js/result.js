@@ -1,3 +1,4 @@
+import { mathEl } from './math.js';
 import { sb, configured, $, $$, h, getUser, getProfile, renderTopbar, notConfiguredBox, fmtMarks, toast, errText,
   labelsFor, bnNum, qparam, sectionName } from './common.js';
 

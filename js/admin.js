@@ -584,7 +584,7 @@ function renderCounts() {
   const kept = ed.qs.filter(q => q._keep !== false);
   const keyed = kept.filter(q => q.correct != null).length;
   const offN = ed.qs.length - kept.length;
-  const faulty = ed.qs.filter(q => q._faults?.length).length;
+  const faulty = ed.qs.filter(q => q._faults?.length && q._keep !== false).length;
   const fixedN = ed.qs.filter(q => q._justFixed).length;
   // A repeated question is not something the AI can fix, so it gets its own button.
   const onlyRepeat = q => q._faults.every(f => /এর সাথে একই/.test(f));
