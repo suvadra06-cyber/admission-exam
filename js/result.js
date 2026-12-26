@@ -34,7 +34,7 @@ async function main() {
   app.append(h('h3', {}, 'By subject'), h('div', { class: 'sec-list' }, ...secs.map(s =>
     h('div', { class: 'sec-item' },
       h('span', { class: 'name' }, sectionName(e.sections, s.section)),
-      h('span', { class: 'badge' }, `${fmtMarks(s.marks)} marks`),
+      h('span', { class: 'badge' }, `${fmtMarks(s.marks)} ${Number(s.marks) === 1 ? "mark" : "marks"}`),
       h('span', { class: 'small muted' }, `${s.correct} right, ${s.wrong} wrong, ${s.skipped} skipped of ${s.total}`)))));
 
   // answer sheet review

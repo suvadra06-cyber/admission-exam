@@ -1043,7 +1043,7 @@ function negField(getRight, initialWrong) {
     num.disabled = sel.value !== 'custom';
     const w = Number(num.value) || 0;
     const pct = right ? Math.round((w / right) * 1000) / 10 : 0;
-    note.textContent = w > 0 ? `Each wrong answer cuts ${fmtMarks(w)} marks (${pct}% of a right answer). A blank answer cuts nothing.` : 'Wrong answers cut nothing.';
+    note.textContent = w > 0 ? `Each wrong answer cuts ${fmtMarks(w)} ${Number(w) === 1 ? "mark" : "marks"} (${pct}% of a right answer). A blank answer cuts nothing.` : 'Wrong answers cut nothing.';
   };
   const set = w => {
     const right = getRight() || 0;
