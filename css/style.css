@@ -398,3 +398,6 @@ select, input, textarea, .btn { max-width: 100%; }
   .pp-body { column-count: 1; }
 }
 @media print { .pp-body { column-count: 2; } .one-col .pp-body { column-count: 1; } }
+
+/* v5: version number beside the name */
+.brand .ver { font-size: 11px; font-weight: 500; color: var(--muted, #6b7280); margin-left: 6px; letter-spacing: 0; }

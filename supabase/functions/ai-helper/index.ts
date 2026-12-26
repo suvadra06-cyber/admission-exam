@@ -147,32 +147,64 @@ function cleanQuestion(q: any) {
   };
 }
 
-async function callGemini(key: string, system: string, parts: any[], schema: any) {
+// The free Edge Function worker lives at most 150 seconds and can serve several requests, so every
+// request must finish well inside that: each Gemini call gets a timeout, and the whole request a deadline.
+// When time runs out the request answers 504 with a clear message, and the site reads the page in halves.
+const REQUEST_BUDGET_MS = 62_000;
+const CALL_TIMEOUT_MS = 56_000;
+
+class TimeUp extends Error {}
+
+async function callGemini(key: string, system: string, parts: any[], schema: any,
+  opts: { deadline: number; maxTokens?: number; tag?: string }) {
   const models = (Deno.env.get('GEMINI_MODEL') || DEFAULT_MODELS).split(',').map((m) => m.trim()).filter(Boolean);
   let lastErr = 'No model answered';
+  let timedOut = false;
   for (const model of models) {
-    let think = /^gemini-3/.test(model);
-    let res: Response, body: any;
-    for (;;) {
-    res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: system }] },
-        contents: [{ role: 'user', parts }],
-        generationConfig: { responseMimeType: 'application/json', responseSchema: schema, temperature: 0.2, maxOutputTokens: 32768,
-          // little thinking: copying a page needs care, not long reasoning, and it is much faster
-          ...(think ? { thinkingConfig: { thinkingLevel: 'low' } } : {}) },
-      }),
-    });
-    body = await res.json().catch(() => ({}));
-    if (think && res.status === 400 && /think/i.test(body?.error?.message || '')) { think = false; continue; }
-    break;
+    let left = opts.deadline - Date.now();
+    if (left < 12_000) break;            // not enough time for another model
+    let think: string | null = /^gemini-3/.test(model) ? 'minimal' : null;
+    let res: Response | null = null, body: any = null;
+    const t0 = Date.now();
+    for (let tries = 0; tries < 3; tries++) {
+      left = opts.deadline - Date.now();
+      if (left < 8_000) break;
+      const ctl = new AbortController();
+      const timer = setTimeout(() => ctl.abort(), Math.min(CALL_TIMEOUT_MS, left - 3_000));
+      try {
+        res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
+          method: 'POST',
+          signal: ctl.signal,
+          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: system }] },
+            contents: [{ role: 'user', parts }],
+            generationConfig: { responseMimeType: 'application/json', responseSchema: schema, temperature: 0.1,
+              maxOutputTokens: opts.maxTokens || 12000,
+              // copying a page needs care, not long reasoning: as little thinking as the model allows
+              ...(think ? { thinkingConfig: { thinkingLevel: think } } : {}) },
+          }),
+        });
+        body = await res.json().catch(() => ({}));
+      } catch (e) {
+        res = null;
+        if (ctl.signal.aborted) { timedOut = true; lastErr = `${model} took too long`; }
+        else lastErr = `${model}: ${e instanceof Error ? e.message : e}`;
+      } finally { clearTimeout(timer); }
+      // a model that does not know thinkingLevel "minimal" or thinking at all: try "low", then none
+      if (res && think && res.status === 400 && /think/i.test(body?.error?.message || '')) { think = think === 'minimal' ? 'low' : null; continue; }
+      break;
     }
+    const usage = body?.usageMetadata || {};
+    console.log(JSON.stringify({ tag: opts.tag, model, status: res?.status ?? 'none', ms: Date.now() - t0,
+      out_tokens: usage.candidatesTokenCount, in_tokens: usage.promptTokenCount, finish: body?.candidates?.[0]?.finishReason, err: res ? undefined : lastErr }));
+    if (!res) continue;                  // timed out or network: next model if time is left
     if (res.ok) {
-      const text = (body?.candidates?.[0]?.content?.parts || []).map((p: any) => p.text || '').join('');
-      if (!text) { lastErr = 'Gemini sent an empty answer' + (body?.candidates?.[0]?.finishReason ? ` (${body.candidates[0].finishReason})` : ''); continue; }
-      try { return { model, data: JSON.parse(text) }; } catch { lastErr = 'Gemini\'s answer was cut off. Try fewer pages at a time.'; continue; }
+      const cand = body?.candidates?.[0];
+      const text = (cand?.content?.parts || []).filter((p: any) => !p.thought).map((p: any) => p.text || '').join('');
+      if (!text) { lastErr = 'Gemini sent an empty answer' + (cand?.finishReason ? ` (${cand.finishReason})` : ''); continue; }
+      try { return { model, data: JSON.parse(text) }; }
+      catch { lastErr = 'Gemini\'s answer was cut off'; timedOut = timedOut || cand?.finishReason === 'MAX_TOKENS'; continue; }
     }
     const msg = body?.error?.message || res.statusText;
     if (res.status === 400 && /api key/i.test(msg)) throw new Error('The Gemini key is not valid. The owner can paste a new one in Supabase.');
@@ -181,6 +213,7 @@ async function callGemini(key: string, system: string, parts: any[], schema: any
     // 404 = model not available, 429 = this model's free limit is used up, 5xx = busy: try the next model
     if (![400, 404, 429, 500, 503].includes(res.status)) break;
   }
+  if (timedOut) throw new TimeUp('Gemini took too long on this part. The site will try it in smaller pieces.');
   throw new Error(lastErr.includes('429') || /quota|rate/i.test(lastErr)
     ? 'Gemini\'s free limit is used up for now. Try again in a minute, or tomorrow.' : lastErr);
 }
@@ -188,6 +221,7 @@ async function callGemini(key: string, system: string, parts: any[], schema: any
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: CORS });
   if (req.method !== 'POST') return json({ error: 'Use POST' }, 405);
+  const deadline = Date.now() + REQUEST_BUDGET_MS;
   try {
     const auth = req.headers.get('Authorization') || '';
     if (!auth.startsWith('Bearer ')) return json({ error: 'Sign in first' }, 401);
@@ -198,16 +232,39 @@ Deno.serve(async (req) => {
     const key = Deno.env.get('GEMINI_API_KEY');
     if (!key) return json({ error: 'The AI helper has no Gemini key yet. The owner pastes it in Supabase > Edge Functions > Secrets as GEMINI_API_KEY.' }, 503);
 
+    // Owner's self-test from the Supabase dashboard (Test button, service role key only):
+    // reads one of the site's own sample pages, so the AI path can be checked without a sign-in.
+    const bearer = auth.slice(7).trim();
+    const serviceKeys = [Deno.env.get('SUPABASE_SERVICE_ROLE_KEY'), ...((Deno.env.get('SUPABASE_SECRET_KEYS') || '').match(/sb_secret_[A-Za-z0-9_-]+/g) || [])]
+      .filter((k): k is string => !!k && k.length > 20);
+    const isService = serviceKeys.some((k) => k === bearer || k === req.headers.get('apikey'));
+    if (body.test_image) {
+      if (!isService) return json({ error: 'Not allowed' }, 403);
+      const path = String(body.test_image);
+      if (!/^[a-z0-9_-]+\.(jpg|png)$/.test(path)) return json({ error: 'Bad test image name' }, 400);
+      const img = await fetch(`https://suvadra06-cyber.github.io/admission-exam/test/${path}`);
+      if (!img.ok) return json({ error: 'Test image not found' }, 404);
+      const buf = new Uint8Array(await img.arrayBuffer());
+      let bin = '';
+      for (let i = 0; i < buf.length; i += 0x8000) bin += String.fromCharCode(...buf.subarray(i, i + 0x8000));
+      body.images = [{ mime: path.endsWith('.png') ? 'image/png' : 'image/jpeg', data: btoa(bin) }];
+    }
+
     // Who is asking, may they edit this exam, and are they within today's limit?
     const url = Deno.env.get('SUPABASE_URL');
     const apikey = req.headers.get('apikey') || Deno.env.get('SUPABASE_ANON_KEY') || PUBLIC_KEY;
-    const check = await fetch(`${url}/rest/v1/rpc/ex_ai_use`, {
-      method: 'POST',
-      headers: { apikey, Authorization: auth, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ p_exam: body.exam_id }),
-    });
-    const ctx = await check.json().catch(() => ({}));
-    if (!check.ok) return json({ error: ctx?.message || 'Not allowed' }, 403);
+    let ctx: any = {};
+    if (body.test_image) {
+      ctx = { used_today: 0, limit: 0 };
+    } else {
+      const check = await fetch(`${url}/rest/v1/rpc/ex_ai_use`, {
+        method: 'POST',
+        headers: { apikey, Authorization: auth, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ p_exam: body.exam_id }),
+      });
+      ctx = await check.json().catch(() => ({}));
+      if (!check.ok) return json({ error: ctx?.message || 'Not allowed' }, 403);
+    }
 
 
     const system = [BASE_RULES, sectionText(body.sections), notesText(ctx)].filter(Boolean).join('\n\n');
@@ -221,7 +278,7 @@ Deno.serve(async (req) => {
         `\nGiven answer index: ${Number.isInteger(q.correct) ? q.correct : 'unknown'}`).join('\n\n');
       const prompt = 'Write the solution for each question below, in the question\'s own language, in the solution style above. ' +
         'If a given answer is wrong or unknown, put the correct index in answer and say so at the start of the explanation; otherwise repeat the given index.\n\n' + list;
-      const out = await callGemini(key, system, [{ text: prompt }], EXPLAIN_SCHEMA);
+      const out = await callGemini(key, system, [{ text: prompt }], EXPLAIN_SCHEMA, { deadline, maxTokens: 9000, tag: 'explain' });
       const items = (out.data?.items || []).map((it: any) => ({
         i: it.i, answer: Number.isInteger(it.answer) && it.answer >= 0 && it.answer <= 3 ? it.answer : null,
         explanation: String(it.explanation || '').slice(0, 3000),
@@ -257,12 +314,16 @@ Deno.serve(async (req) => {
         (draw ? ' and redraw that figure as SVG. ' : '. ') + BOX_RULE +
         (ocr ? '\nThe OCR text, which has mistakes:\n' + ocr : '') + '\nPut what you fixed in message, in one line.';
     } else if (images.length) {
-      task = 'These are pages of an admission-test question paper. Copy every MCQ on them, in order, exactly as printed: ' +
-        'its number, its উদ্দীপক if it has one, its stem and its four options. Give the answer from the answer key if the paper has one, ' +
-        'and if the paper prints a solution or explanation for a question, copy it into explanation exactly, in the solution style. ' +
-        'otherwise solve it, and set answer to null if you are not sure. Describe each figure in figure_text' +
-        (draw ? ' and redraw it as SVG. ' : ' (do not draw it; the figure is cut from the page). ') + BOX_RULE +
-        (explain ? ' Write a solution for each question that has none on the paper.' : ' Leave explanation null for questions that have no solution printed on the paper.') +
+      const part = body.part === 'top' ? 'This picture is the TOP part of a page. '
+        : body.part === 'bottom' ? 'This picture is the BOTTOM part of a page. ' : '';
+      task = part + 'This is a page of an admission-test question paper. Copy every MCQ on it, in reading order ' +
+        '(for two columns: the whole left column first, then the right column), exactly as printed: ' +
+        'its printed number, its উদ্দীপক if it has one, its stem and its four options. ' +
+        (part ? 'Skip a question that is cut off at the top or bottom edge of this picture (another picture has it whole). ' : '') +
+        'Set answer only when the paper marks it or prints an answer key for it; otherwise set answer to null (do not solve here). ' +
+        'If the paper prints a solution for a question, copy it into explanation, else leave explanation null. ' +
+        'Do not describe or draw figures (figure_text and diagram_svg null): only give figure_box, because the figure is cut from the page. ' +
+        BOX_RULE + ' The picture is page 0.' +
         ' Put a one-line summary for the examiner in message (how many questions, and anything you could not read).';
       if (ask) task += '\nThe examiner adds: ' + ask;
     } else if (ask) {
@@ -274,10 +335,11 @@ Deno.serve(async (req) => {
     if (body.count && Number.isInteger(body.count)) task += `\nWrite about ${Math.min(30, Math.max(1, body.count))} questions.`;
     parts.push({ text: task });
 
-    const out = await callGemini(key, system, parts, MAKE_SCHEMA);
+    const out = await callGemini(key, system, parts, MAKE_SCHEMA, { deadline, maxTokens: body.mode === 'check' || body.mode === 'fix' ? 8000 : 14000, tag: body.mode || 'page' });
     const questions = (out.data?.questions || []).slice(0, 60).map(cleanQuestion).filter((q: any) => q.stem || q.uddipok);
     return json({ message: String(out.data?.message || '').slice(0, 2000), questions, model: out.model, used_today: ctx.used_today, limit: ctx.limit });
   } catch (e) {
+    if (e instanceof TimeUp) return json({ error: e.message, code: 'too_slow' }, 504);
     return json({ error: e instanceof Error ? e.message : String(e) }, 500);
   }
 });

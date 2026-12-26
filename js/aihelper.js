@@ -9,10 +9,21 @@ const SEND_WIDTH = 1400;
 export async function callHelper(body) {
   const { data, error } = await sb.functions.invoke('ai-helper', { body });
   if (error) {
-    let msg = error.message;
-    try { const j = await error.context?.json(); if (j?.error) msg = j.error; } catch { /* keep message */ }
-    if (/Failed to send a request|Failed to fetch|not found/i.test(msg)) msg = 'The AI helper is not set up on the server yet.';
-    throw new Error(msg);
+    let msg = error.message, code = null;
+    const status = error.context?.status ?? null;
+    try { const j = await error.context?.json(); if (j?.error) msg = j.error; if (j?.code) code = j.code; } catch { /* keep message */ }
+    if (status === 546 || status === 504 || code === 'too_slow') {
+      code = 'too_slow';
+      if (status === 546) msg = 'The server stopped because Gemini took too long.';
+    } else if (/Failed to send a request|Failed to fetch|NetworkError|Load failed/i.test(msg)) {
+      code = 'network'; msg = 'Could not reach the AI server (internet problem?).';
+    } else if (/not found/i.test(msg) && status === 404) msg = 'The AI helper is not set up on the server yet.';
+    const err = new Error(msg);
+    err.status = status; err.code = code;
+    // worth trying again in smaller pieces: too slow, cut off, busy, or a dropped connection
+    err.retry = code === 'too_slow' || code === 'network' || /cut off|empty answer|overloaded|busy|unavailable|took too long/i.test(msg) ||
+      (status === 500 && !/key|free limit|not allowed|sign in/i.test(msg));
+    throw err;
   }
   if (data?.error) throw new Error(data.error);
   return data;
@@ -173,11 +184,17 @@ export function aiCard(ctx) {
     explainBtn.disabled = true;
     let done = 0, changed = 0;
     try {
-      for (let s = 0; s < todo.length; s += 20) {
-        const part = todo.slice(s, s + 20);
+      for (let s = 0; s < todo.length; s += 5) {
+        const part = todo.slice(s, s + 5);
         logEl.textContent = `Explaining ${s + 1}–${s + part.length} of ${todo.length}…`;
-        const out = await callHelper({ mode: 'explain', exam_id: ed.exam.id, sections: sections(),
-          questions: part.map(x => ({ i: x.i, body: x.q.body, options: x.q.options, correct: x.q.correct })) });
+        let out;
+        for (let t = 0; ; t++) {
+          try {
+            out = await callHelper({ mode: 'explain', exam_id: ed.exam.id, sections: sections(),
+              questions: part.map(x => ({ i: x.i, body: x.q.body, options: x.q.options, correct: x.q.correct })) });
+            break;
+          } catch (e) { if (!e.retry || t >= 1) throw e; }
+        }
         for (const it of out.items || []) {
           const q = ed.qs[it.i]; if (!q || !it.explanation) continue;
           q.explanation = it.explanation; q.saved = false; done++;

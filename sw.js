@@ -2,7 +2,7 @@
 // This site's own files: network first, so updates show at once.
 // Libraries with a fixed version (supabase-js, pdf.js, OCR, KaTeX) and fonts: kept after the first
 // download, so pages open fast. Sign-in, database and AI calls are never touched here.
-const CACHE = 'admission-omr-v4';
+const CACHE = 'admission-omr-v5';
 const LIBS = 'admission-omr-libs-v1';
 const LIB_HOSTS = ['esm.sh', 'cdn.jsdelivr.net', 'fonts.gstatic.com', 'tessdata.projectnaptha.com'];
 const SHELL = ['./', './index.html', './admin.html', './exam.html', './result.html', './panel.html',
@@ -33,7 +33,8 @@ self.addEventListener('fetch', ev => {
     return;
   }
   ev.respondWith(
-    fetch(req).then(res => {
+    // no-cache: always ask the server whether the file changed, so a phone never runs an old version
+    fetch(req, { cache: 'no-cache' }).then(res => {
       if (res.ok && res.type === 'basic') {
         const copy = res.clone();
         caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});

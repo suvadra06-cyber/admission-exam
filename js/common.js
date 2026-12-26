@@ -1,5 +1,6 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.121.0';
 import { SUPABASE_URL, SUPABASE_KEY, APP_NAME } from './config.js';
+export const APP_VERSION = '5';   // shown beside the name, so anyone can see which version the phone runs
 
 export const configured = !SUPABASE_URL.startsWith('YOUR_');
 export const sb = configured
@@ -115,6 +116,14 @@ if (typeof window !== 'undefined') {
   });
   window.addEventListener('appinstalled', () => { installPrompt = null; installBtn.classList.add('hidden'); });
   if ('serviceWorker' in navigator) {
+    // When a new version of the site takes over, reload once so the page runs the new code at once.
+    // Never during an exam (exam.html), so nobody loses their place.
+    const hadController = !!navigator.serviceWorker.controller;
+    let reloaded = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (!hadController || reloaded || /exam\.html$/.test(location.pathname)) return;
+      reloaded = true; location.reload();
+    });
     window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
   }
 }
@@ -125,7 +134,7 @@ export function renderTopbar(user, profile) {
   if (!bar) return;
   bar.innerHTML = '';
   bar.append(...[
-    h('a', { class: 'brand', href: 'index.html' }, h('span', { class: 'brand-dot' }), APP_NAME),
+    h('a', { class: 'brand', href: 'index.html' }, h('span', { class: 'brand-dot' }), APP_NAME, h('small', { class: 'ver' }, 'v' + APP_VERSION)),
     h('div', { class: 'spacer' }),
     installBtn,
     isExaminer(profile) ? h('a', { class: 'btn ghost small', href: 'admin.html' }, 'My exams') : null,

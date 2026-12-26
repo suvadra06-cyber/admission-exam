@@ -14,7 +14,10 @@ import { callHelper, canvasToJpeg, boxToPx } from './aihelper.js';
 
 const PARALLEL = 2;            // pages read by Gemini at the same time
 const RECHECK_MAX = 12;        // questions sent back for a second look per upload
-const SOLVE_BATCH = 10;        // questions per solution call
+const CHECK_BATCH = 3;         // question pictures per second-look call
+const SOLVE_BATCH = 5;         // questions per solution call (small, so each call stays fast)
+const HALF_TOP = 0.58, HALF_BOTTOM = 0.42;   // a page read in two parts overlaps in the middle
+const FIGURE_WORDS = /চিত্র|চিত্রে|চিত্রটি|লেখচিত্র|বর্তনী|বর্তনীতে|গ্রাফ|ছক|figure|fig\.|diagram|graph|circuit|shown|below/i;
 
 // ---------------------------------------------------------------- text compare
 const SUP = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '-',
@@ -64,7 +67,34 @@ export function crossCheck(aiText, ocrText) {
 
 export const questionText = q => [q.body, ...(q.options || [])].join('\n');
 
-// ---------------------------------------------------------------- pipeline
+// ---------------------------------------------------------------- page parts
+// A strip of the page (from y0 to y1, as parts of its height) as its own canvas.
+function strip(canvas, y0, y1) {
+  const top = Math.round(canvas.height * y0), h = Math.round(canvas.height * (y1 - y0));
+  const c = document.createElement('canvas');
+  c.width = canvas.width; c.height = h;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+  ctx.drawImage(canvas, 0, top, canvas.width, h, 0, 0, canvas.width, h);
+  return c;
+}
+
+// A box Gemini gave on a strip, moved onto the whole page (both on the 0-1000 scale).
+function boxOnPage(b, y0, y1) {
+  if (!b) return null;
+  const f = y => Math.round((y0 + (y / 1000) * (y1 - y0)) * 1000);
+  return [f(b[0]), b[1], f(b[2]), b[3]];
+}
+
+// The same question read twice (it sits in the overlap of the two parts)?
+function sameQuestion(a, b) {
+  const ta = [a.uddipok, a.stem, ...(a.options || [])].join(' ');
+  const tb = [b.uddipok, b.stem, ...(b.options || [])].join(' ');
+  const sim = similarity(ta, tb);
+  if (Number.isInteger(a.number) && a.number === b.number && sim > 0.5) return true;
+  return sim > 0.82;
+}
+
 export async function autoRead({ ed, files, replaceAll, log, steps, loadReader, refresh, labels }) {
   const r = await loadReader();
   const validKeys = new Set(ed.exam.sections.map(s => s.key));
@@ -88,9 +118,15 @@ export async function autoRead({ ed, files, replaceAll, log, steps, loadReader, 
     usedNums.add(number); n = Math.max(n, number);
     const qbox = a.question_box ? boxToPx(a.question_box, canvas) : null;
     const fbox = a.figure_box ? boxToPx(a.figure_box, canvas) : null;
-    const paper = fbox && fbox.x1 - fbox.x0 > 8 && fbox.y1 - fbox.y0 > 8 ? await r.cropToBlob(canvas, fbox, 10) : null;
+    let paper = fbox && fbox.x1 - fbox.x0 > 8 && fbox.y1 - fbox.y0 > 8 ? await r.cropToBlob(canvas, fbox, 10) : null;
     const whole = qbox ? await r.cropToBlob(canvas, qbox, 10) : null;
     const warnings = [];
+    // The question speaks of a figure but Gemini gave no figure box: show the whole question's picture,
+    // so the figure is never lost.
+    if (!paper && whole && FIGURE_WORDS.test([a.uddipok, a.stem].join(' '))) {
+      paper = whole;
+      warnings.push('figure: the whole question picture is shown, crop it if needed');
+    }
     if (a.answer == null) warnings.push('no answer');
     if (!a.options.every(o => String(o).trim())) warnings.push('an option is empty');
     const q = {
@@ -139,18 +175,64 @@ export async function autoRead({ ed, files, replaceAll, log, steps, loadReader, 
       job().finally(() => { running--; doneCount++; log(null, 0.05 + 0.55 * doneCount / Math.max(1, total)); pump(); wake?.(); });
     }
   };
+  // One page: the whole page in one Gemini call. If that is too slow, cut off or busy, the page is
+  // read again as a top part and a bottom part (smaller, faster calls), and the two are joined.
+  async function aiReadPage(page) {
+    const ask = (canvas, part) => callHelper({ mode: 'make', exam_id: ed.exam.id, sections, part,
+      images: [{ mime: 'image/jpeg', data: canvasToJpeg(canvas) }] });
+    try {
+      const out = await ask(page.canvas);
+      return { questions: out.questions || [], message: out.message || '', split: false };
+    } catch (err) {
+      if (!err.retry) throw err;
+      const first = err.message;
+      const parts = [['top', 0, HALF_TOP], ['bottom', HALF_BOTTOM, 1]];
+      const got = await Promise.all(parts.map(async ([part, y0, y1]) => {
+        let lastErr;
+        for (let t = 0; t < 2; t++) {
+          try { return { y0, y1, out: await ask(strip(page.canvas, y0, y1), part) }; }
+          catch (e) { lastErr = e; if (!e.retry) break; }
+        }
+        throw lastErr;
+      }).map(p => p.catch(e => ({ error: e }))));
+      const ok = got.filter(g => g.out);
+      if (!ok.length) throw new Error(`${first} The page in two parts failed too: ${got[0].error?.message || 'no answer'}`);
+      const questions = [];
+      for (const g of ok) {
+        for (const a of g.out.questions || []) {
+          const q = { ...a, question_box: boxOnPage(a.question_box, g.y0, g.y1), figure_box: boxOnPage(a.figure_box, g.y0, g.y1) };
+          const twin = questions.find(o => sameQuestion(o, q));
+          if (twin) {
+            // keep the fuller reading (the one with the taller box, not cut at the edge)
+            const hq = q.question_box ? q.question_box[2] - q.question_box[0] : 0;
+            const ht = twin.question_box ? twin.question_box[2] - twin.question_box[0] : 0;
+            if (hq > ht) Object.assign(twin, q);
+            continue;
+          }
+          questions.push(q);
+        }
+      }
+      // paper order: left column top to bottom, then right column
+      const key = q => q.question_box ? (q.question_box[1] > 450 ? 1e5 : 0) + q.question_box[0] : 5e4;
+      questions.sort((x, y) => key(x) - key(y));
+      const missed = got.find(g => g.error);
+      const message = `read in two parts (${first.replace(/\.$/, '')})` + (missed ? `; one part failed: ${missed.error.message}` : '');
+      return { questions, message, split: true };
+    }
+  }
+
   const readPage = (page, k) => async () => {
     const idx = first + k;
     pageState[k] = 'AI reading'; showPages();
     try {
-      const out = await callHelper({ mode: 'make', exam_id: ed.exam.id, sections, images: [{ mime: 'image/jpeg', data: canvasToJpeg(page.canvas) }] });
+      const out = await aiReadPage(page);
       if (out.message) notes.push(`Page ${k + 1}: ${out.message}`);
       let seq = 0;
-      for (const a of out.questions || []) await addFromAi(a, idx, page.canvas, seq++);
-      pageState[k] = `${(out.questions || []).length} questions`;
+      for (const a of out.questions) await addFromAi(a, idx, page.canvas, seq++);
+      pageState[k] = `${out.questions.length} questions` + (out.split ? ' (in 2 parts)' : '');
     } catch (err) {
       pageState[k] = 'AI failed, OCR only'; showPages();
-      notes.push(`Page ${k + 1}: ${err.message || err}`);
+      notes.push(`Page ${k + 1}: AI could not read it (${err.message || err}). Its questions were read by OCR only, so check them.`);
       try { const c = await ocrFallback(page, idx); pageState[k] = `${c} questions (OCR only)`; }
       catch { pageState[k] = 'could not read'; }
     }
@@ -193,8 +275,8 @@ export async function autoRead({ ed, files, replaceAll, log, steps, loadReader, 
       refresh();
     }
     const differ = aiQs.filter(q => q._check === 'differ').slice(0, RECHECK_MAX);
-    for (let s = 0; s < differ.length; s += 4) {
-      const part = differ.slice(s, s + 4);
+    for (let s = 0; s < differ.length; s += CHECK_BATCH) {
+      const part = differ.slice(s, s + CHECK_BATCH);
       log(`Gemini is re-reading ${s + 1}–${s + part.length} of ${differ.length} questions where AI and OCR disagree…`, 0.8 + 0.08 * s / differ.length);
       try {
         const { questionCanvas } = await import('./aihelper.js');
@@ -227,22 +309,32 @@ export async function autoRead({ ed, files, replaceAll, log, steps, loadReader, 
   const todo = added.filter(q => !(q.explanation || '').trim() && (q.body || '').trim());
   if (todo.length) {
     steps.set('solve', 'working');
-    let wrote = 0;
+    let wrote = 0, lastErr = '';
+    const failed = [];
     for (let s = 0; s < todo.length; s += SOLVE_BATCH) {
       const part = todo.slice(s, s + SOLVE_BATCH);
       log(`Gemini is writing solutions ${s + 1}–${s + part.length} of ${todo.length}…`, 0.88 + 0.12 * s / todo.length);
-      try {
+      const solve = async list => {
         const out = await callHelper({ mode: 'explain', exam_id: ed.exam.id, sections,
-          questions: part.map((q, i) => ({ i, body: q.body, options: q.options, correct: q.correct })) });
+          questions: list.map((q, i) => ({ i, body: q.body, options: q.options, correct: q.correct })) });
         for (const it of out.items || []) {
-          const q = part[it.i]; if (!q || !it.explanation) continue;
+          const q = list[it.i]; if (!q || !it.explanation) continue;
           q.explanation = it.explanation; wrote++;
           if (q.correct == null && it.answer != null) { q.correct = it.answer; q.warnings = [...q.warnings.filter(w => w !== 'no answer'), 'answer by AI, check it']; }
           else if (it.answer != null && it.answer !== q.correct) q.warnings = [...q.warnings, `AI thinks the answer is ${labels[it.answer]}, check it`];
         }
-      } catch (err) { notes.push('Solutions: ' + (err.message || err)); break; }
+      };
+      try { await solve(part); }
+      catch (err) {
+        if (err.retry && part.length > 1) {
+          // too slow for this many: one question at a time
+          for (const q of part) { try { await solve([q]); } catch (e) { failed.push(q); lastErr = e.message; } }
+        } else { failed.push(...part); lastErr = err.message; if (!err.retry) break; }
+      }
       refresh();
     }
+    const left = todo.filter(q => !(q.explanation || '').trim()).length;
+    if (left) notes.push(`Solutions: ${left} could not be written${lastErr ? ` (${lastErr})` : ''}. You can write them later with "Write explanations".`);
     steps.set('solve', wrote ? 'done' : 'failed', `${wrote} written`);
   } else steps.set('solve', 'skipped', added.length ? 'the paper had them' : '');
 
