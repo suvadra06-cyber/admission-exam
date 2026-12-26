@@ -592,7 +592,7 @@ a { color: var(--brand); }
 }
 
 /* sign-in screen */
-.auth { position: relative; min-height: calc(100vh - 140px); display: grid; place-items: center; padding: 20px 0; overflow: hidden; }
+.auth { position: relative; min-height: calc(100vh - 140px); display: grid; place-items: center; padding: 20px 0; overflow: hidden; border-radius: 28px; }
 .auth::before, .auth::after { content: ''; position: absolute; border-radius: 50%; filter: blur(50px); opacity: .55; z-index: 0; }
 .auth::before { width: 340px; height: 340px; background: #b9a8ff; top: -80px; left: -90px; }
 .auth::after { width: 300px; height: 300px; background: #a6f0de; bottom: -60px; right: -80px; }
