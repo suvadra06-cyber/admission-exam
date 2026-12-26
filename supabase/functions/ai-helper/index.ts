@@ -77,6 +77,7 @@ const BASE_RULES = [
   'Every question is written from one template: উদ্দীপক (if any), then the question, then four options. Inside that template write every formula, symbol, unit power, fraction, root and chemical formula in LaTeX between single dollar signs, and keep ordinary words (Bangla or English) outside the dollar signs: "বেগ $v^2 = u^2 + 2as$ হলে", "$\\sqrt{2}$", "$\\frac{1}{2}mv^2$", "$10^{-3}\\,\\text{m}$", "$\\theta = 30^\\circ$", "$\\ce{H2SO4}$", "$\\ce{2H2 + O2 -> 2H2O}$". Use $$...$$ only for a long formula on its own line. Never put Bangla words inside the dollar signs. A plain number or word needs no dollar signs.',
   'Options must not include their labels (write "২০ m/s", not "ক) ২০ m/s").',
   'A উদ্দীপক (stimulus) is a short passage, data or figure that several questions share. When questions share one, copy its full text into the uddipok field of each of those questions, and leave the stem as only the question itself.',
+  'Write the উদ্দীপক text once only: never repeat it, and never put the question, its options or any note inside uddipok. Write only in Bangla or English letters (উত্তর, never उत्तर); no other scripts.',
   'Solutions (the explanation field) follow the examiner\'s own note style, one step per line, never several steps on one line, short and in the question\'s language. ' +
     'For a math question: first a line "এখানে," then each given value on its own line ($u = 0$, $a = 9.8\\,\\text{m s}^{-2}$); then a line "আমরা জানি," then the main formula on its own line, written in full; ' +
     'then the same formula with the values put in, on the next line; then each next step on its own line; the result line starts with $\\therefore$; last line "উত্তর: (খ)" with the option label. ' +
@@ -127,18 +128,49 @@ function cleanBox(b: unknown): number[] | null {
   return n;
 }
 
+// Gemini sometimes slips in words from other scripts (Hindi उत्तर, Thai, Cyrillic) or repeats a
+// উদ্দীপক with the question and options pasted into it. These tidy that up.
+const FOREIGN = /[\u0400-\u04FF\u0900-\u0963\u0966-\u097F\u0E00-\u0E7F\u0600-\u06FF\u4E00-\u9FFF]/;
+function tidy(t: string): string {
+  return t.replace(/उत्तर/g, 'উত্তর').replace(/उ/g, 'উ')
+    .replace(/[\u0400-\u04FF\u0900-\u0963\u0966-\u097F\u0E00-\u0E7F\u0600-\u06FF\u4E00-\u9FFF]+[A-Za-z]*/g, '');
+}
+function cleanUddipok(raw: string, stem: string, opts: string[]): string | null {
+  const norm = (x: string) => x.replace(/\s+/g, ' ').trim();
+  const stemN = norm(stem);
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const line of String(raw).replace(/उत्तर/g, 'উত্তর').split(/\n+/)) {
+    const kept: string[] = [];
+    for (const piece of line.split(/(?<=[।?!])\s*/)) {
+      const n = norm(piece);
+      if (!n || FOREIGN.test(n)) continue;
+      if (/^\(?\s*note\b/i.test(n)) continue;
+      if (/^\(?[কখগঘabcd]\)/i.test(n)) continue;          // an option pasted in
+      if (stemN && (n === stemN || (n.length > 12 && stemN.includes(n)))) continue; // the question itself
+      if (opts.some((o) => o && norm(o) === n)) continue;
+      if (seen.has(n)) continue;
+      seen.add(n);
+      kept.push(piece.trim());
+    }
+    if (kept.length) out.push(kept.join(' '));
+  }
+  const text = out.join('\n').trim();
+  return text ? text.slice(0, 6000) : null;
+}
+
 function cleanQuestion(q: any) {
-  const opts = Array.isArray(q?.options) ? q.options.map((o: unknown) => String(o ?? '').slice(0, 1000)) : [];
+  const opts = Array.isArray(q?.options) ? q.options.map((o: unknown) => tidy(String(o ?? '')).slice(0, 1000)) : [];
   while (opts.length < 4) opts.push('');
   const ans = Number.isInteger(q?.answer) && q.answer >= 0 && q.answer <= 3 ? q.answer : null;
   return {
     number: Number.isInteger(q?.number) ? q.number : null,
     subject: q?.subject ? String(q.subject).slice(0, 40) : null,
-    uddipok: q?.uddipok ? String(q.uddipok).slice(0, 6000) : null,
-    stem: String(q?.stem ?? '').slice(0, 4000),
+    uddipok: q?.uddipok ? cleanUddipok(String(q.uddipok), tidy(String(q?.stem ?? '')), opts) : null,
+    stem: tidy(String(q?.stem ?? '')).slice(0, 4000),
     options: opts.slice(0, 4),
     answer: ans,
-    explanation: q?.explanation ? String(q.explanation).slice(0, 3000) : null,
+    explanation: q?.explanation ? tidy(String(q.explanation)).slice(0, 3000) : null,
     diagram_svg: cleanSvg(q?.diagram_svg),
     figure_text: q?.figure_text ? String(q.figure_text).slice(0, 1000) : null,
     page: Number.isInteger(q?.page) && q.page >= 0 && q.page < 10 ? q.page : null,
@@ -287,7 +319,7 @@ Deno.serve(async (req) => {
       const out = await callGemini(key, system, [{ text: prompt }], EXPLAIN_SCHEMA, { deadline, maxTokens: 9000, tag: 'explain' });
       const items = (out.data?.items || []).map((it: any) => ({
         i: it.i, answer: Number.isInteger(it.answer) && it.answer >= 0 && it.answer <= 3 ? it.answer : null,
-        explanation: String(it.explanation || '').slice(0, 3000),
+        explanation: tidy(String(it.explanation || '')).slice(0, 3000),
       }));
       return json({ items, model: out.model, used_today: ctx.used_today, limit: ctx.limit });
     }
