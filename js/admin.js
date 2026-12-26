@@ -1,5 +1,5 @@
 import { sb, configured, $, $$, h, getUser, getProfile, renderTopbar, signIn, googleIcon, notConfiguredBox,
-  fmtMarks, toast, errText, labelsFor, qparam, isAdmin, isExaminer } from './common.js';
+  fmtMarks, toast, errText, labelsFor, qparam, isAdmin, isExaminer, moreMenu } from './common.js';
 import { parseQuestions, assignByCount, toAsciiDigits } from './parser.js';
 import { aiCard, callHelper, canvasToJpeg, svgToPng, boxToPx, questionCanvas } from './aihelper.js';
 import { setMath, hasMath } from './math.js';
@@ -499,22 +499,6 @@ function questionsToolbar() {
     h('div', { class: 'spacer' }),
     h('button', { class: 'btn omr', id: 'saveall', onclick: saveAll }, 'Save all'));
 }
-
-// A small "⋯" menu, so a card shows one or two buttons and keeps the rest a tap away.
-function moreMenu(items, label = '⋯') {
-  const menu = h('div', { class: 'more-menu' }, ...items.filter(Boolean));
-  const d = h('details', { class: 'more' }, h('summary', { class: 'btn ghost small', 'aria-label': 'More' }, label), menu);
-  menu.addEventListener('click', ev => { if (ev.target.closest('.more-item')) setTimeout(() => { d.open = false; }, 0); });
-  d.addEventListener('toggle', () => {
-    if (!d.open) return;
-    Object.assign(menu.style, { left: 'auto', right: '0' });
-    if (menu.getBoundingClientRect().left < 8) Object.assign(menu.style, { left: '0', right: 'auto' });
-  });
-  return d;
-}
-if (typeof document !== 'undefined') document.addEventListener('click', ev => {
-  document.querySelectorAll('details.more[open]').forEach(d => { if (!d.contains(ev.target)) d.open = false; });
-});
 
 const CHECK_BADGE = {
   agree: ['good', '✓ AI and OCR agree'],

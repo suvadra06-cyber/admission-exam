@@ -165,6 +165,22 @@ export function renderTopbar(user, profile) {
   }
 }
 
+// A small "⋯" menu, so a card shows one or two buttons and keeps the rest a tap away.
+export function moreMenu(items, label = '⋯') {
+  const menu = h('div', { class: 'more-menu' }, ...items.filter(Boolean));
+  const d = h('details', { class: 'more' }, h('summary', { class: 'btn ghost small', 'aria-label': 'More' }, label), menu);
+  menu.addEventListener('click', ev => { if (ev.target.closest('.more-item')) setTimeout(() => { d.open = false; }, 0); });
+  d.addEventListener('toggle', () => {
+    if (!d.open) return;
+    Object.assign(menu.style, { left: 'auto', right: '0' });
+    if (menu.getBoundingClientRect().left < 8) Object.assign(menu.style, { left: '0', right: 'auto' });
+  });
+  return d;
+}
+if (typeof document !== 'undefined') document.addEventListener('click', ev => {
+  document.querySelectorAll('details.more[open]').forEach(d => { if (!d.contains(ev.target)) d.open = false; });
+});
+
 export function googleIcon() {
   const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   s.setAttribute('viewBox', '0 0 48 48');

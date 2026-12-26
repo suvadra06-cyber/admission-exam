@@ -27,10 +27,10 @@
   const frames = document.getElementById('frames');
   const page = document.getElementById('page');
   const q = new URLSearchParams(location.search).get('page');
-  if (q && /^[a-z]+\.html(\?[\w=&-]*)?$/.test(q)) page.value = q;
+  if (q && /^(test\/)?[a-z-]+\.html(\?[\w=&-]*)?$/.test(q)) page.value = q;
   function show() {
     const src = page.value.trim();
-    if (!/^[a-z]+\.html(\?[\w=&-]*)?$/.test(src)) return;
+    if (!/^(test\/)?[a-z-]+\.html(\?[\w=&-]*)?$/.test(src)) return;
     frames.innerHTML = '';
     for (const w of widths) {
       const f = document.createElement('figure');
