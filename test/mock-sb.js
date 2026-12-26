@@ -18,8 +18,14 @@ db.ex_exams.push({ id: EXAM, format_id: 'jnu_a', title: 'JnU A unit Model Test 1
   sections: db.ex_formats[0].sections, pick_groups: { opt: 1 }, option_labels: 'bn', status: 'draft', show_answers_after: true, created_by: 'u1',
   created_at: new Date().toISOString() });
 const here = new URL('.', import.meta.url).href;
+// Exam and result test pages: the exam is open, and the one sitting is kept for this tab.
+const SIT = 'mock_sitting';
+const sitting = () => JSON.parse(sessionStorage.getItem(SIT) || 'null');
+const saveSitting = v => sessionStorage.setItem(SIT, JSON.stringify(v));
+if (new URLSearchParams(location.search).get('pub') === '1') db.ex_exams[0].status = 'published';
+if (sitting()) db.ex_attempts.push(sitting());
 const Q = (n, section_key, body, options, correct, extra = {}) => {
-  const id = uid();
+  const id = `q${n}`; // fixed ids, so the exam and result test pages agree
   db.ex_questions.push({ id, exam_id: EXAM, number: n, section_key, body, options, image_url: null, body_as_image: false, ...extra });
   if (correct != null) db.ex_keys.push({ question_id: id, correct, explanation: '' });
 };
@@ -144,8 +150,40 @@ globalThis.__MOCK_SB__ = {
     async signOut() {}, async signInWithOAuth() { return {}; },
   },
   from: t => new Query(t),
-  async rpc(name) {
+  async rpc(name, args = {}) {
     await wait(120);
+    if (name === 'ex_server_time') return { data: new Date().toISOString(), error: null };
+    if (name === 'ex_start_attempt') {
+      const e = db.ex_exams[0];
+      const a = { id: 't1', exam_id: e.id, user_id: 'u1', started_at: new Date().toISOString(), finished_at: null,
+        deadline: new Date(Date.now() + e.duration_min * 60000).toISOString(),
+        sections: e.sections.filter(s => !s.group || args.p_sections.includes(s.key)).map(s => s.key), answers: {} };
+      saveSitting(a); db.ex_attempts.push(a); return { data: a, error: null };
+    }
+    if (name === 'ex_submit_answer') {
+      const a = sitting();
+      if (a.finished_at) return { data: null, error: { message: 'Already submitted.' } };
+      if (a.answers[args.p_question] != null) return { data: null, error: { message: 'This answer is locked.' } };
+      a.answers[args.p_question] = args.p_choice; saveSitting(a); return { data: { choice: args.p_choice }, error: null };
+    }
+    if (name === 'ex_finish_attempt') { const a = sitting(); a.finished_at = new Date().toISOString(); saveSitting(a); return { data: { id: a.id }, error: null }; }
+    if (name === 'ex_get_result') {
+      const a = sitting(), e = db.ex_exams[0];
+      if (!a) return { data: null, error: { message: 'No sitting yet. Open exam-sim.html first.' } };
+      const items = db.ex_questions.filter(q => a.sections.includes(q.section_key)).sort((x, y) => x.number - y.number).map(q => {
+        const k = db.ex_keys.find(k => k.question_id === q.id) || {};
+        return { ...q, choice: a.answers[q.id] ?? null, correct: k.correct ?? null, explanation: k.explanation || '' };
+      });
+      const tally = list => {
+        const correct = list.filter(i => i.choice != null && i.choice === i.correct).length;
+        const skipped = list.filter(i => i.choice == null).length, wrong = list.length - correct - skipped;
+        return { correct, wrong, skipped, total: list.length, marks: correct * e.marks_correct - wrong * e.marks_wrong };
+      };
+      const all = tally(items);
+      return { data: { exam: e, items, rank: 1, total_finished: 3, full_marks: items.length * e.marks_correct,
+        attempt: { ...a, score: all.marks, correct: all.correct, wrong: all.wrong, skipped: all.skipped,
+          details: { sections: a.sections.map(k => ({ section: k, ...tally(items.filter(i => i.section_key === k)) })) } } }, error: null };
+    }
     if (name === 'ex_exam_stats') return { data: [{ exam_id: EXAM, finished: 2, started: 3 }], error: null };
     if (name === 'ex_exam_results') return { data: [
       { rank: 1, name: 'Rahim', score: 9.5, correct: 10, wrong: 2, skipped: 0, finished_at: new Date().toISOString(), attempt_id: 'a1' },
