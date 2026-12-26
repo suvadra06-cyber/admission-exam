@@ -12,6 +12,20 @@ A small web app where students sign in with Google and sit a timed mock admissio
 
 Everything runs on free tools: static pages (GitHub Pages works), Supabase free plan, pdf.js and Tesseract.js in the browser.
 
+## Your setup (already filled in)
+
+- Database: the Ludo Supabase project (`cqwmwshvlyfvebzekzsm`). The exam tables, functions and the `exam-images` bucket are in place, and `js/config.js` has its URL and publishable key.
+- Code: https://github.com/suvadra06-cyber/admission-exam (private).
+- Site address once Pages is on: https://suvadra06-cyber.github.io/admission-exam/
+
+Left for the account owner:
+1. **Turn on the site.** GitHub's free plan only hosts public repositories. In the repository: Settings → General → Danger Zone → Change visibility → Public. Then Settings → Pages → Source: Deploy from a branch → `main`, folder `/ (root)` → Save. The site appears at the address above after a minute or two. (The code holds only the publishable key, which is meant to be public.)
+2. **Google sign-in key** (step 3 below), with these values:
+   - Authorized JavaScript origin: `https://suvadra06-cyber.github.io`
+   - Authorized redirect URI: `https://cqwmwshvlyfvebzekzsm.supabase.co/auth/v1/callback`
+3. **Supabase:** in the Ludo project, Authentication → Sign In / Providers → Google: paste the Client ID and secret, turn it on. Authentication → URL Configuration → Redirect URLs → add `https://suvadra06-cyber.github.io/admission-exam/**`.
+4. Sign in once on the site, then tell Claude so it can make your account admin (or run the SQL in step 4 below).
+
 ## Exam formats used (2025-26 session, the latest published)
 
 **Jagannath University A unit:** 96 MCQ (Physics 32, Chemistry 32, then Mathematics 32 or Biology 32), 0.75 marks each (72 total), 0.25 cut per wrong answer, 1 hour.
