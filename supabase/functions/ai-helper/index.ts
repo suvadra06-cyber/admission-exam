@@ -15,7 +15,8 @@ const CORS = {
   'Access-Control-Allow-Methods': 'POST, OPTIONS',
 };
 const PUBLIC_KEY = 'sb_publishable_iM3DuRpgS-BdKDzCE8Toow_RmmykrYx';
-const DEFAULT_MODELS = 'gemini-3.8-flash,gemini-3.5-flash-lite,gemini-3.1-flash-lite,gemini-2.5-flash-lite';
+// Each model has its own free daily limit: when the best one is used up, the next full Flash model answers before a Lite one.
+const DEFAULT_MODELS = 'gemini-3.8-flash,gemini-3.6-flash,gemini-3.5-flash,gemini-3.5-flash-lite,gemini-3.1-flash-lite';
 
 function json(body: unknown, status = 200) {
   return new Response(JSON.stringify(body), { status, headers: { ...CORS, 'Content-Type': 'application/json' } });
@@ -320,7 +321,7 @@ const COOL_AFTER_SLOW_MS = 2 * 60_000;
 class TimeUp extends Error {}
 
 async function callGemini(key: string, system: string, parts: any[], schema: any,
-  opts: { deadline: number; maxTokens?: number; tag?: string; think?: string }) {
+  opts: { deadline: number; maxTokens?: number; tag?: string; think?: string; firstTry?: number }) {
   const models = (Deno.env.get('GEMINI_MODEL') || DEFAULT_MODELS).split(',').map((m) => m.trim()).filter(Boolean);
   let lastErr = 'No model answered';
   let timedOut = false;
@@ -340,7 +341,7 @@ async function callGemini(key: string, system: string, parts: any[], schema: any
       left = opts.deadline - Date.now();
       if (left < 8_000) break;
       const ctl = new AbortController();
-      const timer = setTimeout(() => ctl.abort(), Math.min(isLast ? CALL_TIMEOUT_MS : FIRST_TRY_TIMEOUT_MS, left - 3_000));
+      const timer = setTimeout(() => ctl.abort(), Math.min(isLast ? CALL_TIMEOUT_MS : (opts.firstTry || FIRST_TRY_TIMEOUT_MS), left - 3_000));
       try {
         res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
           method: 'POST',
@@ -603,7 +604,7 @@ Deno.serve(async (req) => {
           'a curve with the wrong shape, a wrong symbol, a label or value missing, wrong, or beside the wrong part, text overlapping a line. ' +
           'In plan, list every difference you find, then return the corrected full SVG that matches the original. If it already matches, return the same SVG. One item per figure, with the same i.'
         : 'Redraw each figure above as one SVG, following the rules. Return one item per figure, with the same i.' });
-      const out = await callGemini(key, DRAW_RULES, parts, DRAW_SCHEMA, { deadline, maxTokens: 9000 * qs.length, tag: checking ? 'draw-check' : 'draw', think: 'low' });
+      const out = await callGemini(key, DRAW_RULES, parts, DRAW_SCHEMA, { deadline, maxTokens: 9000 * qs.length, tag: checking ? 'draw-check' : 'draw', think: 'low', firstTry: 40_000 });
       const items = (out.data?.items || []).map((it: any) => ({ i: it.i, diagram_svg: cleanSvg(it.diagram_svg) }));
       return json({ items, model: out.model, used_today: ctx.used_today, limit: ctx.limit });
     }
