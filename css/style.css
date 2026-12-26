@@ -475,3 +475,7 @@ details.more > summary::-webkit-details-marker { display: none; }
   .admin-exam .t { flex: 1 1 calc(100% - 140px); }
   .admin-exam > .btn, .admin-exam > a.btn, .admin-exam > details.more { flex: 0 0 auto; }
 }
+@media (max-width: 600px) {
+  .signin-choice .btn { width: 100%; }
+  .hero-sheet { padding: 14px; }
+}
