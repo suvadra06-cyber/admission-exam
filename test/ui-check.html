@@ -44,7 +44,7 @@
     h('div', { class: 'faultnote' }, h('b', {}, 'ত্রুটি: '), 'উত্তর সম্ভবত খ · চিত্রে মান অস্পষ্ট', h('button', { class: 'btn small' }, 'Use খ')),
     h('div', { class: 'ainote' }, 'AI: Fixed OCR text and formatted formulas for this question.'),
     h('textarea', {}, 'চিত্রে $R_1 = 6\\,\\Omega$ ও $R_2 = 3\\,\\Omega$ সমান্তরালে যুক্ত। $A$ ও $B$ এর মধ্যে তুল্য রোধ কত?'), prev,
-    h('div', { class: 'edq-img' }, h('img', { src: 'fig-circuit.jpg', alt: '' }),
+    h('div', { class: 'edq-img' }, h('img', { src: 'fig-circuit-drawn.svg', alt: '' }),
       h('div', { class: 'edq-tools' }, h('button', { class: 'btn ai small' }, 'Fix with AI'), h('label', { class: 'small switch' }, h('input', { type: 'checkbox' }), 'Show as picture'),
         moreMenu(['Use figure from paper', 'Redraw figure', 'Cut from the paper', 'Picture from file', 'Remove picture'].map(item).concat(h('button', { class: 'more-item danger' }, 'Delete question'))))),
     h('div', { class: 'small muted', style: 'margin-top:8px' }, 'Solution'), h('textarea', { class: 'solution' }, 'এখানে,\nR_1 = 6 Ω')));
