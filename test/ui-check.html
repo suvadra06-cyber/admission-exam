@@ -40,7 +40,7 @@
         moreMenu(['Use figure from paper', 'Redraw figure', 'Cut from the paper', 'Picture from file', 'Remove picture'].map(item).concat(h('button', { class: 'more-item danger' }, 'Delete question'))))),
     h('div', { class: 'small muted', style: 'margin-top:8px' }, 'Solution'), h('textarea', { class: 'solution' }, 'এখানে,\nR_1 = 6 Ω')));
   const open = new URLSearchParams(location.search).get('open');
-  if (open) { document.getElementById('topbar').classList.toggle('open', open === 'nav'); const d = document.querySelectorAll('details.more')[Number(open)]; if (d) d.open = true; }
+  if (open) { document.getElementById('topbar').classList.toggle('open', open === 'nav'); const d = document.querySelectorAll('details.more')[Number(open)]; if (d) { d.open = true; setTimeout(() => d.scrollIntoView({ block: 'start' }), 300); } }
 </script>
 </body>
 </html>
