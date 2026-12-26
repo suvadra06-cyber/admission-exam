@@ -254,7 +254,7 @@ function uploadCard() {
     h('option', { value: 'ai', selected: true }, 'Automatic: AI + OCR check (best)'),
     h('option', { value: 'auto' }, 'Without AI: PDF text or OCR'),
     h('option', { value: 'ocr' }, 'Without AI: always OCR'));
-  const stepDefs = [['read', 'AI copies every question (LaTeX formulas, figures)'], ['check', 'Cross-check with OCR, AI re-reads disagreements'], ['solve', 'Solutions: from the paper, or written by AI'], ['number', 'Number the questions 1, 2, 3…']];
+  const stepDefs = [['read', 'AI copies every question (LaTeX formulas, figures)'], ['check', 'Cross-check with OCR, AI re-reads disagreements'], ['solve', 'Solutions: from the paper, or written by AI'], ['draw', 'Figures redrawn in LaTeX (TikZ) style'], ['number', 'Number the questions 1, 2, 3…']];
   const stepEls = Object.fromEntries(stepDefs.map(([k, t]) => [k, h('li', { class: 'step', dataset: { state: 'todo' } }, h('span', { class: 'dot' }), h('span', {}, t), h('span', { class: 'small muted note' }))]));
   const pagesEl = h('div', { class: 'small muted' });
   const stepsBox = h('ol', { class: 'steps hidden' }, ...Object.values(stepEls));
@@ -581,7 +581,7 @@ function figButtons(q) {
   const use = (blob, asImage) => { q._blob = blob; q._preview = URL.createObjectURL(blob); q.body_as_image = asImage; q.saved = false; renderQuestions(); };
   return [
     f.paper && q._blob !== f.paper ? h('button', { class: 'btn ghost small', onclick: () => use(f.paper, false) }, 'Use figure from the paper') : null,
-    f.drawn && q._blob !== f.drawn ? h('button', { class: 'btn ghost small', onclick: () => use(f.drawn, false) }, 'Use AI-drawn figure') : null,
+    f.drawn && q._blob !== f.drawn ? h('button', { class: 'btn ghost small', onclick: () => use(f.drawn, false) }, 'Use LaTeX-style drawing') : null,
     f.whole && q._blob !== f.whole ? h('button', { class: 'btn ghost small', onclick: () => use(f.whole, false) }, 'Use picture of the whole question') : null,
   ].filter(Boolean);
 }

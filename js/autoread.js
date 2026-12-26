@@ -6,17 +6,20 @@
 // 2. The free OCR reads the same pages on this device, and every question is cross-checked
 //    against it. Questions where the two disagree go back to Gemini with both readings (check mode).
 // 3. Questions with no solution on the paper get one from Gemini, in the examiner's note style.
+//    At the same time every figure cut from the paper is redrawn by Gemini as a clean LaTeX (TikZ) style
+//    drawing, which the question then shows; the figure from the paper stays one tap away.
 // A page Gemini cannot read falls back to OCR only, so the upload never comes back empty.
 // 4. Every question on the paper is kept (even 100 when the format wants 32) and numbered again
 //    1, 2, 3… in paper order, since guidebook numbers are often out of order; the examiner picks which to keep.
 import { toAsciiDigits } from './parser.js';
-import { callHelper, canvasToJpeg, boxToPx, figureJpeg, FIGURE_WORDS } from './aihelper.js';
+import { callHelper, canvasToJpeg, boxToPx, figureJpeg, blobJpeg, svgToPng, FIGURE_WORDS } from './aihelper.js';
 
 const PARALLEL = 3;            // pages read by Gemini at the same time
 const CALLS_AT_ONCE = 2;       // second-look and solution calls sent at the same time
 const RECHECK_MAX = 12;        // questions sent back for a second look per upload
 const CHECK_BATCH = 3;         // question pictures per second-look call
 const SOLVE_BATCH = 5;         // questions per solution call (small, so each call stays fast)
+const DRAWS_AT_ONCE = 2;       // figures redrawn at the same time (one figure per call)
 const HALF_TOP = 0.58, HALF_BOTTOM = 0.42;   // a page read in two parts overlaps in the middle
 
 // Run fn on every item, at most n at a time, in order of start.
@@ -344,6 +347,29 @@ export async function autoRead({ ed, files, replaceAll, log, steps, loadReader, 
       (aiQs.filter(q => q._check === 'differ').length ? `, ${aiQs.filter(q => q._check === 'differ').length} to check` : ''));
   } else steps.set('check', 'skipped');
 
+  // --- redraw figures in TikZ style, while the solutions are written
+  const drawing = (async () => {
+    const figs = added.filter(q => q._figs?.paper && q._figs.paper !== q._figs.whole);
+    if (!figs.length) { steps.set('draw', 'skipped', 'no figures'); return; }
+    steps.set('draw', 'working');
+    let drew = 0, lastErr = '';
+    await pool(figs, DRAWS_AT_ONCE, async q => {
+      try {
+        const data = await blobJpeg(q._figs.paper);
+        if (!data) return;
+        const out = await callHelper({ mode: 'draw', exam_id: ed.exam.id, questions: [{ i: 0, body: q.body, figure: data }] });
+        const svg = out.items?.[0]?.diagram_svg;
+        const png = svg ? await svgToPng(svg) : null;
+        if (!png) return;
+        q._figs.drawn = png;
+        if (q._blob === q._figs.paper) { q._blob = png; q._preview = URL.createObjectURL(png); }
+        drew++; refresh();
+      } catch (err) { lastErr = err.message; }
+    });
+    if (drew < figs.length) notes.push(`Figures: ${figs.length - drew} of ${figs.length} kept as cut from the paper${lastErr ? ` (${lastErr})` : ''}.`);
+    steps.set('draw', drew ? 'done' : 'failed', `${drew} of ${figs.length} drawn`);
+  })();
+
   // --- step 3: solutions for questions that have none
   const todo = added.filter(q => !(q.explanation || '').trim() && (q.body || '').trim());
   if (todo.length) {
@@ -380,6 +406,8 @@ export async function autoRead({ ed, files, replaceAll, log, steps, loadReader, 
     if (left) notes.push(`Solutions: ${left} could not be written${lastErr ? ` (${lastErr})` : ''}. You can write them later with "Write explanations".`);
     steps.set('solve', wrote ? 'done' : 'failed', `${wrote} written`);
   } else steps.set('solve', 'skipped', added.length ? 'the paper had them' : '');
+
+  await drawing;
 
   // --- step 4: number every new question again, 1, 2, 3… in the order it is printed
   const base = Math.max(0, ...ed.qs.filter(q => !added.includes(q)).map(q => q.number));

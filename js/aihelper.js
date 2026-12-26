@@ -35,6 +35,11 @@ export const FIGURE_WORDS = /চিত্র|চিত্রে|চিত্র�
 export async function figureJpeg(q) {
   const blob = q._figs?.paper || q._blob || (q.image_url ? await fetch(q.image_url).then(r => r.ok ? r.blob() : null).catch(() => null) : null);
   if (!blob || !FIGURE_WORDS.test(q.body || '')) return null;
+  return blobJpeg(blob);
+}
+
+// A picture as base64 JPEG on a white background, at most 900 wide.
+export async function blobJpeg(blob) {
   try {
     const bmp = await createImageBitmap(blob);
     const scale = Math.min(1, 900 / bmp.width);

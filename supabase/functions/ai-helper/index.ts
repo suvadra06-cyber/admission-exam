@@ -68,6 +68,35 @@ const BOX_SCHEMA = {
   },
   required: ['items'],
 };
+const DRAW_SCHEMA = {
+  type: 'OBJECT',
+  properties: {
+    items: {
+      type: 'ARRAY',
+      items: {
+        type: 'OBJECT',
+        properties: { i: { type: 'INTEGER' }, diagram_svg: { type: 'STRING', nullable: true } },
+        required: ['i'],
+      },
+    },
+  },
+  required: ['items'],
+};
+
+// Redrawing a figure the way a LaTeX (TikZ) textbook prints it: clean vector lines, serif italic labels.
+const DRAW_RULES = 'You redraw figures from admission-test question papers as clean vector drawings in SVG, ' +
+  'in the style of a LaTeX TikZ figure in a printed textbook. Copy the figure exactly: the same parts, the same layout and proportions, ' +
+  'every label, value and unit exactly as printed (Bangla labels stay Bangla). Draw only the figure, never the question text or options around it. ' +
+  'Style: white background, black strokes 1.6 wide, round line joins, no colour unless the figure itself uses colour, ' +
+  'text in font-family="Latin Modern Roman, CMU Serif, Times New Roman, serif" about 15 high, letters for quantities in italic (font-style="italic") ' +
+  'and numbers and units upright, a minus sign as \u2212, Greek letters as Unicode (\u03a9, \u03b8, \u03bc). ' +
+  'Use standard symbols: resistor as a rectangle or a zigzag (as printed), cell or battery as a long and a short line, ' +
+  'capacitor as two parallel lines, ammeter and voltmeter as a circle with A or V, a connection dot as a small filled circle. ' +
+  'Graphs: axes with arrow heads, axis labels at the arrow ends, tick marks with their numbers, dashed guide lines where printed. ' +
+  'Every svg starts with <svg, has xmlns="http://www.w3.org/2000/svg", a viewBox with a 10 unit margin, and width and height; ' +
+  'no scripts, no images, no external fonts or links, no CSS classes. Keep each svg under 12000 characters. ' +
+  'If a picture is not a figure that can be drawn (a photo, or empty), give diagram_svg null.';
+
 const EXPLAIN_SCHEMA = {
   type: 'OBJECT',
   properties: {
@@ -343,7 +372,7 @@ Deno.serve(async (req) => {
       for (let i = 0; i < buf.length; i += 0x8000) bin += String.fromCharCode(...buf.subarray(i, i + 0x8000));
       body.images = [{ mime: path.endsWith('.png') ? 'image/png' : 'image/jpeg', data: btoa(bin) }];
       // self-test of solutions with a figure: the sample page stands in for the figure
-      if (body.mode === 'explain' && Array.isArray(body.questions)) {
+      if ((body.mode === 'explain' || body.mode === 'draw') && Array.isArray(body.questions)) {
         for (const q of body.questions) if (q?.figure === 'test') q.figure = body.images[0].data;
         delete body.images;
       }
@@ -386,6 +415,21 @@ Deno.serve(async (req) => {
         { deadline, maxTokens: 4000, tag: 'boxes' });
       const found = (out.data?.items || []).map((it: any) => ({ i: it.i, question_box: cleanBox(it.question_box), figure_box: cleanBox(it.figure_box) }));
       return json({ items: found, model: out.model, used_today: ctx.used_today, limit: ctx.limit });
+    }
+
+    if (body.mode === 'draw') {
+      // Redraw figures (already cut from the paper) as clean TikZ-style SVG.
+      const qs = (Array.isArray(body.questions) ? body.questions : []).filter((q: any) => typeof q?.figure === 'string' && q.figure.length < 1_500_000).slice(0, 3);
+      if (!qs.length) return json({ error: 'No figures to draw' }, 400);
+      const parts: any[] = [];
+      for (const q of qs) {
+        parts.push({ text: `Figure #${Number(q.i)} (question: ${String(q.body || '').slice(0, 300)})` });
+        parts.push({ inline_data: { mime_type: 'image/jpeg', data: q.figure } });
+      }
+      parts.push({ text: 'Redraw each figure above as one SVG, following the rules. Return one item per figure, with the same i.' });
+      const out = await callGemini(key, DRAW_RULES, parts, DRAW_SCHEMA, { deadline, maxTokens: 6000 * qs.length, tag: 'draw' });
+      const items = (out.data?.items || []).map((it: any) => ({ i: it.i, diagram_svg: cleanSvg(it.diagram_svg) }));
+      return json({ items, model: out.model, used_today: ctx.used_today, limit: ctx.limit });
     }
 
     if (mode === 'explain') {
