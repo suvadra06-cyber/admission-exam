@@ -279,7 +279,7 @@ async function callGemini(key: string, system: string, parts: any[], schema: any
       const cand = body?.candidates?.[0];
       const text = (cand?.content?.parts || []).filter((p: any) => !p.thought).map((p: any) => p.text || '').join('');
       if (!text) { lastErr = 'Gemini sent an empty answer' + (cand?.finishReason ? ` (${cand.finishReason})` : ''); continue; }
-      try { return { model, data: JSON.parse(text) }; }
+      try { return { model, data: JSON.parse(fixLatexEscapes(text)) }; }
       catch { lastErr = 'Gemini\'s answer was cut off'; timedOut = timedOut || cand?.finishReason === 'MAX_TOKENS'; continue; }
     }
     const msg = body?.error?.message || res.statusText;
@@ -292,6 +292,18 @@ async function callGemini(key: string, system: string, parts: any[], schema: any
   if (timedOut) throw new TimeUp('Gemini took too long on this part. The site will try it in smaller pieces.');
   throw new Error(lastErr.includes('429') || /quota|rate/i.test(lastErr)
     ? 'Gemini\'s free limit is used up for now. Try again in a minute, or tomorrow.' : lastErr);
+}
+
+// Gemini sometimes writes LaTeX inside JSON with one backslash: "\\text" arrives as "\text", which JSON
+// reads as a TAB and "ext" (likewise \frac -> form feed, \beta -> backspace, \rho -> return, \neq -> new line).
+// Put the lost backslash back before parsing, so formulas show right.
+function fixLatexEscapes(raw: string): string {
+  return raw.replace(/\\(.)/g, (m, c: string, off: number) => {
+    const rest = raw.slice(off + 2, off + 12);
+    if ('tbfr'.includes(c) && /^[a-zA-Z]/.test(rest)) return '\\\\' + c;
+    if (c === 'n' && /^(eq|abla|ot(?![a-zA-Z])|u(?![a-zA-Z])|e(?![a-zA-Z])|ewline)/.test(rest)) return '\\\\n';
+    return m;
+  });
 }
 
 Deno.serve(async (req) => {

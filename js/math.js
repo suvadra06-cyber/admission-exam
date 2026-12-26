@@ -21,7 +21,8 @@ function loadKatex() {
 // Split text into plain parts and math parts. A $ needs a closing $ on the same question,
 // and "$5" style money (a $ followed by a space or nothing to close it) stays plain.
 export function splitMath(text) {
-  const s = String(text ?? '');
+  // an older AI answer may hold a lost backslash: TAB+"ext" was \text, form feed+"rac" was \frac, and so on
+  const s = String(text ?? '').replace(/[\t\f\b\r](?=[a-zA-Z])/g, c => '\\' + ({ '\t': 't', '\f': 'f', '\b': 'b', '\r': 'r' })[c]);
   const out = [];
   let i = 0, plain = '';
   while (i < s.length) {
