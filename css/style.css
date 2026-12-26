@@ -484,3 +484,6 @@ details.more > summary::-webkit-details-marker { display: none; }
 img.optfig { display: block; max-width: min(100%, 220px); max-height: 150px; height: auto; margin: 2px 0; background: #fff; border-radius: 6px; }
 .opt img.optfig { pointer-events: none; }
 @media (max-width: 600px) { img.optfig { max-width: min(100%, 180px); max-height: 130px; } }
+/* picture options stay two to a row, even on a narrow phone */
+.opts:has(img.optfig) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; }
+.opts:has(img.optfig) .opt { padding: 6px; gap: 6px; }
