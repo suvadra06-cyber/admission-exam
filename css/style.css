@@ -314,3 +314,23 @@ textarea.solution { min-height: 90px; }
   .pp-break { break-before: page; }
 }
 main:has(.exam-layout) { max-width: 1440px; }
+
+/* ---- v4.1: no zoom, figures fit the screen, stable layout ---- */
+html { touch-action: manipulation; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+.exam-layout > *, .qtop > div, .opt > span, .edq, .card { min-width: 0; }
+.opts { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.qbody, .opt > span, .mathprev { overflow-wrap: anywhere; }
+.qimg { height: auto; max-width: 100%; cursor: zoom-in; }
+.qcard img, .qcard svg, .edq img, .edq svg { max-width: 100%; height: auto; }
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+.katex { white-space: nowrap; }
+.lightbox { position: fixed; inset: 0; z-index: 1000; background: rgba(15, 18, 25, .92); overflow: auto; -webkit-overflow-scrolling: touch;
+  display: flex; flex-direction: column; align-items: center; padding: 56px 12px 40px; touch-action: pan-x pan-y; }
+.lightbox img { width: 100%; max-width: 1100px; height: auto; background: #fff; border-radius: 8px; cursor: zoom-in; flex: none; }
+.lightbox img.x2 { width: 200%; max-width: none; cursor: zoom-out; align-self: flex-start; }
+.lb-close { position: fixed; top: 10px; right: 12px; width: 40px; height: 40px; border-radius: 50%; border: 0; font-size: 20px;
+  background: #fff; color: #111; cursor: pointer; z-index: 1001; }
+.lb-hint { position: fixed; bottom: 10px; left: 0; right: 0; text-align: center; color: #fff; font-size: 13px; opacity: .85; pointer-events: none; }
+body.lb-open { overflow: hidden; }
+@media (max-width: 380px) { .opts { grid-template-columns: minmax(0, 1fr); } }
+@media print { .lightbox { display: none !important; } }

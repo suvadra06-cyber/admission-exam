@@ -199,3 +199,52 @@ export function sectionName(sections, key) {
 export function qparam(name) {
   return new URLSearchParams(location.search).get(name);
 }
+
+// ---- No zoom on the site (owner's choice), plus tap-to-enlarge for figures ----
+(function lockZoomAndFigures() {
+  if (typeof document === 'undefined' || window.__zoomLocked) return;
+  window.__zoomLocked = true;
+  const stop = e => e.preventDefault();
+  // Desktop: Ctrl/Cmd + wheel, Ctrl/Cmd + plus/minus/zero.
+  document.addEventListener('wheel', e => { if (e.ctrlKey || e.metaKey) e.preventDefault(); }, { passive: false });
+  document.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && ['+', '-', '=', '_', '0'].includes(e.key)) e.preventDefault();
+  });
+  // Phones: pinch (iPhone Safari ignores user-scalable=no, so stop the gesture too).
+  ['gesturestart', 'gesturechange', 'gestureend'].forEach(t => document.addEventListener(t, stop, { passive: false }));
+  document.addEventListener('touchmove', e => { if (e.touches && e.touches.length > 1) e.preventDefault(); }, { passive: false });
+  // Double-tap zoom.
+  let lastTap = 0;
+  document.addEventListener('touchend', e => {
+    const now = Date.now();
+    if (now - lastTap < 300 && !e.target.closest('input, textarea, select, button, a, .opt, .bubble')) e.preventDefault();
+    lastTap = now;
+  }, { passive: false });
+
+  // Figures: tap to see bigger. Tap the big picture again for 2x, then to close.
+  document.addEventListener('click', e => {
+    const img = e.target.closest('img.qimg, .figbox img');
+    if (!img || img.closest('.lightbox') || img.closest('.cropwrap')) return;
+    e.preventDefault();
+    const big = document.createElement('img');
+    big.src = img.currentSrc || img.src;
+    big.alt = img.alt || '';
+    const close = document.createElement('button');
+    close.type = 'button'; close.className = 'lb-close'; close.textContent = '✕';
+    const hint = document.createElement('div');
+    hint.className = 'lb-hint'; hint.textContent = 'Tap the picture to make it bigger';
+    const box = document.createElement('div');
+    box.className = 'lightbox';
+    box.append(close, big, hint);
+    const done = () => { box.remove(); document.body.classList.remove('lb-open'); };
+    close.onclick = done;
+    box.onclick = ev => { if (ev.target === box) done(); };
+    big.onclick = () => {
+      if (big.classList.toggle('x2')) hint.textContent = 'Slide to move around. Tap again to fit the screen';
+      else hint.textContent = 'Tap the picture to make it bigger';
+    };
+    document.addEventListener('keydown', function esc(ev) { if (ev.key === 'Escape') { done(); document.removeEventListener('keydown', esc); } });
+    document.body.classList.add('lb-open');
+    document.body.append(box);
+  });
+})();
