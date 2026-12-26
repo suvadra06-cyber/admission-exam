@@ -29,6 +29,25 @@ export async function callHelper(body) {
   return data;
 }
 
+export const FIGURE_WORDS = /চিত্র|চিত্রে|চিত্রটি|লেখচিত্র|বর্তনী|বর্তনীতে|গ্রাফ|ছক|figure|fig\.|diagram|graph|circuit|shown|below/i;
+
+// The figure cut from the paper, as a small JPEG for Gemini, so a solution reads the real circuit or graph.
+export async function figureJpeg(q) {
+  const blob = q._figs?.paper || q._blob || (q.image_url ? await fetch(q.image_url).then(r => r.ok ? r.blob() : null).catch(() => null) : null);
+  if (!blob || !FIGURE_WORDS.test(q.body || '')) return null;
+  try {
+    const bmp = await createImageBitmap(blob);
+    const scale = Math.min(1, 900 / bmp.width);
+    const c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(bmp.width * scale)); c.height = Math.max(1, Math.round(bmp.height * scale));
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+    ctx.drawImage(bmp, 0, 0, c.width, c.height);
+    bmp.close?.();
+    return c.toDataURL('image/jpeg', 0.85).split(',')[1];
+  } catch { return null; }
+}
+
 export function canvasToJpeg(canvas) {
   const scale = Math.min(1, SEND_WIDTH / canvas.width);
   const c = document.createElement('canvas');
@@ -190,15 +209,19 @@ export function aiCard(ctx) {
         let out;
         for (let t = 0; ; t++) {
           try {
+            const figures = await Promise.all(part.map(x => figureJpeg(x.q)));
             out = await callHelper({ mode: 'explain', exam_id: ed.exam.id, sections: sections(),
-              questions: part.map(x => ({ i: x.i, body: x.q.body, options: x.q.options, correct: x.q.correct })) });
+              questions: part.map((x, k) => ({ i: x.i, body: x.q.body, options: x.q.options, correct: x.q.correct, figure: figures[k] || undefined })) });
             break;
           } catch (e) { if (!e.retry || t >= 1) throw e; }
         }
         for (const it of out.items || []) {
           const q = ed.qs[it.i]; if (!q || !it.explanation) continue;
           q.explanation = it.explanation; q.saved = false; done++;
-          if (it.answer != null && it.answer !== q.correct) {
+          if (q.correct == null && it.answer != null) {
+            q.correct = it.answer;
+            q.warnings = [...(q.warnings || []).filter(w => !/no answer/i.test(w)), 'Answer by AI. Check it.'];
+          } else if (it.answer != null && it.answer !== q.correct) {
             q.warnings = [...(q.warnings || []), `Helper thinks the answer is ${L()[it.answer]}. Check it.`];
             changed++;
           }

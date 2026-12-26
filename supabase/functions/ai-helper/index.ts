@@ -43,9 +43,30 @@ const MAKE_SCHEMA = {
   type: 'OBJECT',
   properties: {
     message: { type: 'STRING' },
+    answers_printed: { type: 'BOOLEAN', nullable: true },
+    solutions_printed: { type: 'BOOLEAN', nullable: true },
     questions: { type: 'ARRAY', items: QUESTION_SCHEMA },
   },
   required: ['message', 'questions'],
+};
+// Where each listed question (and its figure) sits on a page.
+const BOX_SCHEMA = {
+  type: 'OBJECT',
+  properties: {
+    items: {
+      type: 'ARRAY',
+      items: {
+        type: 'OBJECT',
+        properties: {
+          i: { type: 'INTEGER' },
+          question_box: { type: 'ARRAY', items: { type: 'INTEGER' }, nullable: true },
+          figure_box: { type: 'ARRAY', items: { type: 'INTEGER' }, nullable: true },
+        },
+        required: ['i'],
+      },
+    },
+  },
+  required: ['items'],
 };
 const EXPLAIN_SCHEMA = {
   type: 'OBJECT',
@@ -70,7 +91,13 @@ const BOX_RULE = 'Boxes: question_box is the area of the whole question (with it
   'each as [ymin, xmin, ymax, xmax] scaled 0 to 1000 on its page. page is the 0-based index of the picture the question is on. ' +
   'Leave figure_box null when the question has no figure.';
 
-const BASE_RULES = [
+const SOLUTION_RULE = 'Solutions (the explanation field) follow the examiner\'s own note style, one step per line, never several steps on one line, short and in the question\'s language. ' +
+    'For a math question: first a line "এখানে," then each given value on its own line ($u = 0$, $a = 9.8\\,\\text{m s}^{-2}$); then a line "আমরা জানি," then the main formula on its own line, written in full; ' +
+    'then the same formula with the values put in, on the next line; then each next step on its own line; the result line starts with $\\therefore$; last line "উত্তর: (খ)" with the option label. ' +
+    'Always start from the full main formula and put values into it (write $h = ut + \\frac{1}{2}gt^2$ then put $u = 0$), never a shortcut formula, never a minus sign in front of a formula. ' +
+    'For a theory question: one or two short lines with the reason, then the উত্তর line. No long paragraphs, no "Step 1" labels.';
+
+const BASE_RULES_LIST = [
   'You are the question helper of "Admission OMR", a mock-test site for Bangladeshi university admission tests (Jagannath University A unit, Agri guccho and similar).',
   'Questions are MCQ with exactly 4 options. Answers are given as an index: 0 = first option (ক / A), 1 = second (খ / B), 2 = third (গ / C), 3 = fourth (ঘ / D).',
   'Keep the language of the source: Bangla questions stay in Bangla, English stays in English. Never translate unless asked.',
@@ -78,15 +105,13 @@ const BASE_RULES = [
   'Options must not include their labels (write "২০ m/s", not "ক) ২০ m/s").',
   'A উদ্দীপক (stimulus) is a short passage, data or figure that several questions share. When questions share one, copy its full text into the uddipok field of each of those questions, and leave the stem as only the question itself.',
   'Write the উদ্দীপক text once only: never repeat it, and never put the question, its options or any note inside uddipok. Write only in Bangla or English letters (উত্তর, never उत्तर); no other scripts.',
-  'Solutions (the explanation field) follow the examiner\'s own note style, one step per line, never several steps on one line, short and in the question\'s language. ' +
-    'For a math question: first a line "এখানে," then each given value on its own line ($u = 0$, $a = 9.8\\,\\text{m s}^{-2}$); then a line "আমরা জানি," then the main formula on its own line, written in full; ' +
-    'then the same formula with the values put in, on the next line; then each next step on its own line; the result line starts with $\\therefore$; last line "উত্তর: (খ)" with the option label. ' +
-    'Always start from the full main formula and put values into it (write $h = ut + \\frac{1}{2}gt^2$ then put $u = 0$), never a shortcut formula, never a minus sign in front of a formula. ' +
-    'For a theory question: one or two short lines with the reason, then the উত্তর line. No long paragraphs, no "Step 1" labels.',
   'If a question has a figure (circuit, graph, ray diagram, apparatus, structure), describe it in figure_text in one or two short sentences with every label and value shown on it. When you are asked to draw, recreate it in diagram_svg as one clean SVG: start with <svg, include xmlns="http://www.w3.org/2000/svg" and a viewBox, use black strokes on a white background, simple shapes and short text labels, no scripts, no external images, no styles that load anything. Keep it under 15000 characters. Leave diagram_svg null when no figure is needed or you were not asked to draw.',
   'When copying from a page: copy the text exactly as printed, word for word, with the same numbers, units and symbols. Do not rephrase, shorten, translate, add or drop anything. Only fix what is clearly a misreading of the print.',
   'Never invent an answer you are unsure of: if you cannot tell the correct option, set answer to null and say so in the explanation.',
-].join('\n');
+];
+const BASE_RULES = [...BASE_RULES_LIST, SOLUTION_RULE].join('\n');
+// Copying a page: no solving rules, so the model copies instead of solving.
+const COPY_RULES = BASE_RULES_LIST.join('\n');
 
 function sectionText(sections: any[]) {
   if (!Array.isArray(sections) || !sections.length) return '';
@@ -196,7 +221,7 @@ async function callGemini(key: string, system: string, parts: any[], schema: any
     let left = opts.deadline - Date.now();
     if (left < 12_000) break;            // not enough time for another model
     let think: string | null = /^gemini-3/.test(model) ? 'minimal' : null;
-    let res: Response | null = null, body: any = null;
+    let res: Response | null = null, body: any = null, busyRetried = false;
     const t0 = Date.now();
     for (let tries = 0; tries < 3; tries++) {
       left = opts.deadline - Date.now();
@@ -225,6 +250,10 @@ async function callGemini(key: string, system: string, parts: any[], schema: any
       } finally { clearTimeout(timer); }
       // a model that does not know thinkingLevel "minimal" or thinking at all: try "low", then none
       if (res && think && res.status === 400 && /think/i.test(body?.error?.message || '')) { think = think === 'minimal' ? 'low' : null; continue; }
+      // the best model is often busy for a moment (503): wait a little and ask it once more before a weaker one
+      if (res && res.status === 503 && !busyRetried && model === models[0] && opts.deadline - Date.now() > 35_000) {
+        busyRetried = true; await new Promise((ok) => setTimeout(ok, 2_500)); continue;
+      }
       break;
     }
     const usage = body?.usageMetadata || {};
@@ -305,7 +334,27 @@ Deno.serve(async (req) => {
     }
 
 
-    const system = [BASE_RULES, sectionText(body.sections), notesText(ctx)].filter(Boolean).join('\n\n');
+    const pageRead = Array.isArray(body.images) && body.images.length > 0 && !['check', 'fix', 'boxes'].includes(body.mode) && body.mode !== 'explain';
+    const system = [pageRead || body.mode === 'boxes' ? COPY_RULES : BASE_RULES, sectionText(body.sections), notesText(ctx)].filter(Boolean).join('\n\n');
+
+    if (body.mode === 'boxes') {
+      // Find listed questions (and their figures) on one page picture.
+      const img = Array.isArray(body.images) ? body.images[0] : null;
+      if (!img?.data || typeof img.data !== 'string' || img.data.length > 6_000_000) return json({ error: 'Send the page' }, 400);
+      const items = Array.isArray(body.items) ? body.items.slice(0, 40) : [];
+      if (!items.length) return json({ error: 'No questions to find' }, 400);
+      const prompt = 'This is a page of an admission-test question paper. Each question listed below is printed on it. ' +
+        'For each one, find it on the page and give question_box (the whole question: its number, উদ্দীপক box if it has its own, stem, figure and all four options) ' +
+        'and figure_box (only its figure: circuit, graph, diagram, table or picture, with its labels; null if it has none). ' +
+        'Boxes are [ymin, xmin, ymax, xmax] scaled 0 to 1000 on this page. Make figure_box tight around the figure but never cut off a label. ' +
+        'Return one item per listed question, with the same i.\n\n' +
+        items.map((it: any) => `#${Number(it?.i)}: ${String(it?.text || '').slice(0, 300)}`).join('\n');
+      const mime = ['image/jpeg', 'image/png', 'image/webp'].includes(img.mime) ? img.mime : 'image/jpeg';
+      const out = await callGemini(key, system, [{ inline_data: { mime_type: mime, data: img.data } }, { text: prompt }], BOX_SCHEMA,
+        { deadline, maxTokens: 4000, tag: 'boxes' });
+      const found = (out.data?.items || []).map((it: any) => ({ i: it.i, question_box: cleanBox(it.question_box), figure_box: cleanBox(it.figure_box) }));
+      return json({ items: found, model: out.model, used_today: ctx.used_today, limit: ctx.limit });
+    }
 
     if (mode === 'explain') {
       const qs = Array.isArray(body.questions) ? body.questions.slice(0, 40) : [];
@@ -316,7 +365,16 @@ Deno.serve(async (req) => {
         `\nGiven answer index: ${Number.isInteger(q.correct) ? q.correct : 'unknown'}`).join('\n\n');
       const prompt = 'Write the solution for each question below, in the question\'s own language, in the solution style above. ' +
         'If a given answer is wrong or unknown, put the correct index in answer and say so at the start of the explanation; otherwise repeat the given index.\n\n' + list;
-      const out = await callGemini(key, system, [{ text: prompt }], EXPLAIN_SCHEMA, { deadline, maxTokens: 9000, tag: 'explain' });
+      // a question with a figure sends the figure too, so the solution reads the real circuit or graph
+      const figParts: any[] = [];
+      for (const q of qs) {
+        if (figParts.length >= 10) break;
+        const f = q?.figure;
+        if (!f || typeof f !== 'string' || f.length > 1_500_000) continue;
+        figParts.push({ text: `Figure of #${q.i}:` }, { inline_data: { mime_type: 'image/jpeg', data: f } });
+      }
+      const figNote = figParts.length ? 'Pictures of the figures are given above, each after "Figure of #i". Read every value and connection from the figure itself before solving.\n\n' : '';
+      const out = await callGemini(key, system, [...figParts, { text: figNote + prompt }], EXPLAIN_SCHEMA, { deadline, maxTokens: 9000, tag: 'explain' });
       const items = (out.data?.items || []).map((it: any) => ({
         i: it.i, answer: Number.isInteger(it.answer) && it.answer >= 0 && it.answer <= 3 ? it.answer : null,
         explanation: tidy(String(it.explanation || '')).slice(0, 3000),
@@ -358,8 +416,9 @@ Deno.serve(async (req) => {
         '(for two columns: the whole left column first, then the right column), exactly as printed: ' +
         'its printed number, its উদ্দীপক if it has one, its stem and its four options. ' +
         (part ? 'Skip a question that is cut off at the top or bottom edge of this picture (another picture has it whole). ' : '') +
-        'Set answer only when the paper marks it or prints an answer key for it; otherwise set answer to null (do not solve here). ' +
-        'If the paper prints a solution for a question, copy it into explanation, else leave explanation null. ' +
+        'Do NOT solve anything here: another step solves the questions. Set answer only when the paper itself marks it or prints an answer key for it, else null; ' +
+        'set answers_printed true only if the page shows such marks or a key. Copy a solution into explanation only if the paper prints one, else null; ' +
+        'set solutions_printed true only if the page prints solutions. Always give question_box for every question and figure_box for every question with a figure. ' +
         'Do not describe or draw figures (figure_text and diagram_svg null): only give figure_box, because the figure is cut from the page. ' +
         BOX_RULE + ' The picture is page 0.' +
         ' Put a one-line summary for the examiner in message (how many questions, and anything you could not read).';
@@ -374,7 +433,12 @@ Deno.serve(async (req) => {
     parts.push({ text: task });
 
     const out = await callGemini(key, system, parts, MAKE_SCHEMA, { deadline, maxTokens: body.mode === 'check' || body.mode === 'fix' ? 8000 : 14000, tag: body.mode || 'page' });
-    const questions = (out.data?.questions || []).slice(0, 60).map(cleanQuestion).filter((q: any) => q.stem || q.uddipok);
+    let questions = (out.data?.questions || []).slice(0, 60).map(cleanQuestion).filter((q: any) => q.stem || q.uddipok);
+    if (pageRead) {
+      // A weaker model sometimes solves while copying. Its guesses are not the paper's: drop them, the solve step does it properly.
+      const keepAns = out.data?.answers_printed === true, keepSol = out.data?.solutions_printed === true;
+      questions = questions.map((q: any) => ({ ...q, answer: keepAns ? q.answer : null, explanation: keepSol ? q.explanation : null, diagram_svg: null }));
+    }
     return json({ message: String(out.data?.message || '').slice(0, 2000), questions, model: out.model, used_today: ctx.used_today, limit: ctx.limit });
   } catch (e) {
     if (e instanceof TimeUp) return json({ error: e.message, code: 'too_slow' }, 504);

@@ -10,14 +10,13 @@
 // 4. Every question on the paper is kept (even 100 when the format wants 32) and numbered again
 //    1, 2, 3… in paper order, since guidebook numbers are often out of order; the examiner picks which to keep.
 import { toAsciiDigits } from './parser.js';
-import { callHelper, canvasToJpeg, boxToPx } from './aihelper.js';
+import { callHelper, canvasToJpeg, boxToPx, figureJpeg, FIGURE_WORDS } from './aihelper.js';
 
 const PARALLEL = 2;            // pages read by Gemini at the same time
 const RECHECK_MAX = 12;        // questions sent back for a second look per upload
 const CHECK_BATCH = 3;         // question pictures per second-look call
 const SOLVE_BATCH = 5;         // questions per solution call (small, so each call stays fast)
 const HALF_TOP = 0.58, HALF_BOTTOM = 0.42;   // a page read in two parts overlaps in the middle
-const FIGURE_WORDS = /চিত্র|চিত্রে|চিত্রটি|লেখচিত্র|বর্তনী|বর্তনীতে|গ্রাফ|ছক|figure|fig\.|diagram|graph|circuit|shown|below/i;
 
 // ---------------------------------------------------------------- text compare
 const SUP = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '-',
@@ -221,12 +220,35 @@ export async function autoRead({ ed, files, replaceAll, log, steps, loadReader, 
     }
   }
 
+  // Gemini sometimes reads the words but gives no box for a question or its figure. Then it is asked once
+  // more, only for the boxes of those questions on the whole page, so no figure is lost.
+  async function findBoxes(page, qs) {
+    const need = qs.map((a, i) => ({ a, i }))
+      .filter(({ a }) => !a.question_box || (!a.figure_box && FIGURE_WORDS.test([a.uddipok, a.stem].join(' '))));
+    if (!need.length) return 0;
+    try {
+      const out = await callHelper({ mode: 'boxes', exam_id: ed.exam.id,
+        images: [{ mime: 'image/jpeg', data: canvasToJpeg(page.canvas) }],
+        items: need.map(({ a, i }) => ({ i, text: [Number.isInteger(a.number) ? a.number + '.' : '', a.stem,
+          ...(a.options || []).map((o, k) => `(${k + 1}) ${o}`)].join(' ') })) });
+      let got = 0;
+      for (const it of out.items || []) {
+        const a = qs[it.i]; if (!a) continue;
+        if (!a.question_box && it.question_box) { a.question_box = it.question_box; got++; }
+        if (!a.figure_box && it.figure_box) { a.figure_box = it.figure_box; got++; }
+      }
+      return got;
+    } catch (err) { notes.push(`Finding figures: ${err.message || err}`); return 0; }
+  }
+
   const readPage = (page, k) => async () => {
     const idx = first + k;
     pageState[k] = 'AI reading'; showPages();
     try {
       const out = await aiReadPage(page);
       if (out.message) notes.push(`Page ${k + 1}: ${out.message}`);
+      pageState[k] = 'finding figures'; showPages();
+      await findBoxes(page, out.questions);
       let seq = 0;
       for (const a of out.questions) await addFromAi(a, idx, page.canvas, seq++);
       pageState[k] = `${out.questions.length} questions` + (out.split ? ' (in 2 parts)' : '');
@@ -315,8 +337,9 @@ export async function autoRead({ ed, files, replaceAll, log, steps, loadReader, 
       const part = todo.slice(s, s + SOLVE_BATCH);
       log(`Gemini is writing solutions ${s + 1}–${s + part.length} of ${todo.length}…`, 0.88 + 0.12 * s / todo.length);
       const solve = async list => {
+        const figures = await Promise.all(list.map(q => figureJpeg(q)));
         const out = await callHelper({ mode: 'explain', exam_id: ed.exam.id, sections,
-          questions: list.map((q, i) => ({ i, body: q.body, options: q.options, correct: q.correct })) });
+          questions: list.map((q, i) => ({ i, body: q.body, options: q.options, correct: q.correct, figure: figures[i] || undefined })) });
         for (const it of out.items || []) {
           const q = list[it.i]; if (!q || !it.explanation) continue;
           q.explanation = it.explanation; wrote++;
