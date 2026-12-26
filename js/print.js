@@ -1,7 +1,7 @@
 // Printable question paper (and answer key and solutions) for an exam, typeset with LaTeX.
 // "Save as PDF" opens the browser's print dialog, where the phone or laptop saves it as a PDF.
 import { sb, configured, $, h, getUser, getProfile, renderTopbar, signIn, googleIcon, notConfiguredBox,
-  fmtMarks, toast, errText, labelsFor, bnNum, qparam, isExaminer } from './common.js';
+  fmtMarks, toast, errText, labelsFor, bnNum, qparam, isExaminer, logoMark } from './common.js';
 import { mathEl, mathReady } from './math.js';
 
 const app = $('#app');
@@ -13,26 +13,27 @@ async function main() {
   renderTopbar(user, profile);
   app.innerHTML = '';
   if (!user) {
-    app.append(h('div', { class: 'card center' }, h('h2', {}, 'Sign in to print this paper'),
-      h('button', { class: 'btn big omr', onclick: () => signIn('examiner') }, googleIcon(), 'Sign in')));
+    app.append(h('div', { class: 'card center' }, h('h2', {}, 'প্রিন্ট করতে সাইন ইন করো'),
+      h('button', { class: 'btn big gbtn', onclick: () => signIn('examiner') }, googleIcon(), 'Google দিয়ে চালিয়ে যাও')));
     return;
   }
   const id = qparam('exam');
   const [{ data: exam, error }, { data: qs, error: qerr }] = await Promise.all([
     sb.from('ex_exams').select('*').eq('id', id).maybeSingle(),
-    sb.from('ex_questions').select('id, number, section_key, body, options, image_url, body_as_image').eq('exam_id', id).order('number'),
+    sb.from('ex_questions').select('*').eq('exam_id', id).order('number'),
   ]);
-  if (error || !exam) { app.append(h('div', { class: 'card warn' }, 'This exam was not found.')); return; }
+  if (error || !exam) { app.append(h('div', { class: 'card warn' }, 'পরীক্ষাটি পাওয়া যায়নি।')); return; }
   if (qerr) { app.append(h('div', { class: 'card warn' }, errText(qerr))); return; }
   let keys = {};
   if (isExaminer(profile) && qs?.length) {
     const { data } = await sb.from('ex_keys').select('question_id, correct, explanation').in('question_id', qs.map(q => q.id));
     keys = Object.fromEntries((data || []).map(k => [k.question_id, k]));
   }
-  render(exam, qs || [], keys);
+  const { data: brand } = await sb.rpc('ex_exam_brand', { p_exam: id });
+  render(exam, qs || [], keys, brand);
 }
 
-function render(e, qs, keys) {
+function render(e, qs, keys, brand) {
   const L = labelsFor(e.option_labels);
   const hasKeys = Object.keys(keys).length > 0;
   const opt = { key: hasKeys, sol: hasKeys, cols: true };
@@ -42,10 +43,11 @@ function render(e, qs, keys) {
     paper.innerHTML = '';
     paper.classList.toggle('one-col', !opt.cols);
     paper.append(h('header', { class: 'pp-head' },
+      h('div', { class: 'pp-brand' }, logoMark('pp-logo'), 'Othoi', brand ? h('span', { class: 'pp-own' }, brand.logo ? h('img', { src: brand.logo, alt: '' }) : null, brand.name || '') : null),
       h('h1', {}, e.title),
       h('div', { class: 'pp-meta' },
         h('span', {}, `সময়: ${bnNum(e.duration_min)} মিনিট`),
-        h('span', {}, `পূর্ণমান: ${bnNum(fmtMarks(qs.length * Number(e.marks_correct || 1)))}`),
+        h('span', {}, `পূর্ণমান: ${bnNum(fmtMarks(qs.reduce((n, q) => n + (q.qtype === 'written' ? Number(q.marks || 1) : Number(e.marks_correct || 1)), 0)))}`),
         h('span', {}, Number(e.marks_wrong) > 0 ? `প্রতি ভুল উত্তরে ${bnNum(fmtMarks(e.marks_wrong))} নম্বর কাটা যাবে` : 'ভুল উত্তরে নম্বর কাটা নেই')),
       e.instructions ? h('p', { class: 'pp-inst' }, e.instructions) : null));
     const body = h('div', { class: 'pp-body' });
@@ -59,14 +61,15 @@ function render(e, qs, keys) {
           h('div', { class: 'pp-qtop' }, h('b', {}, `${bnNum(q.number)}.`),
             h('div', {}, showImg ? null : mathEl('div', { class: 'qbody' }, q.body),
               q.image_url ? h('img', { src: q.image_url, alt: '' }) : null)),
-          h('div', { class: 'pp-opts' }, ...L.map((l, i) => h('div', {}, h('span', { class: 'pp-l' }, `(${l})`), ' ',
-            mathEl('span', {}, (q.options || [])[i] || ''))))));
+          q.qtype === 'written' ? h('div', { class: 'pp-src' }, `${bnNum(fmtMarks(q.marks || 1))} নম্বর`) : h('div', { class: 'pp-opts' }, ...L.slice(0, Math.max(4, (q.options || []).length)).map((l, i) => h('div', {}, h('span', { class: 'pp-l' }, `(${l})`), ' ',
+            mathEl('span', {}, (q.options || [])[i] || '')))),
+          q.origin === 'ai' ? h('div', { class: 'pp-src' }, 'AI-তৈরি') : q.origin === 'bank' && q.source ? h('div', { class: 'pp-src' }, q.source) : null));
       }
     }
     paper.append(body);
     if (opt.key && hasKeys) {
       paper.append(h('h2', { class: 'pp-sec pp-break' }, 'উত্তরমালা'),
-        h('div', { class: 'pp-key' }, ...qs.map(q => h('span', {}, `${bnNum(q.number)}. ${keys[q.id]?.correct != null ? L[keys[q.id].correct] : '–'}`))));
+        h('div', { class: 'pp-key' }, ...qs.filter(q => q.qtype !== 'written').map(q => h('span', {}, `${bnNum(q.number)}. ${keys[q.id]?.correct != null ? L[keys[q.id].correct] : '–'}`))));
     }
     if (opt.sol && hasKeys) {
       const withSol = qs.filter(q => (keys[q.id]?.explanation || '').trim());
@@ -76,30 +79,29 @@ function render(e, qs, keys) {
             h('div', { class: 'pp-qtop' }, h('b', {}, `${bnNum(q.number)}.`), mathEl('div', { class: 'qbody' }, keys[q.id].explanation))))));
       }
     }
+    paper.append(h('footer', { class: 'pp-foot' }, '© 2026 Othoi, by Suvadra'));
   };
 
   const tick = (k, label) => h('label', { class: 'small', style: 'display:flex;gap:6px;align-items:center' },
     h('input', { type: 'checkbox', checked: opt[k], onchange: ev => { opt[k] = ev.target.checked; draw(); } }), label);
-  const printBtn = h('button', { class: 'btn omr', onclick: async () => {
-    printBtn.disabled = true; printBtn.textContent = 'Getting it ready…';
+  const printBtn = h('button', { class: 'btn', onclick: async () => {
+    printBtn.disabled = true; printBtn.textContent = 'তৈরি হচ্ছে…';
     try {
       await mathReady();
       await document.fonts?.ready;
       await Promise.all([...paper.querySelectorAll('img')].map(img => img.complete ? null : new Promise(ok => { img.onload = img.onerror = ok; })));
       window.print();
     } catch (err) { toast(errText(err), 'bad'); }
-    finally { printBtn.disabled = false; printBtn.textContent = 'Save as PDF'; }
-  } }, 'Save as PDF');
+    finally { printBtn.disabled = false; printBtn.textContent = 'PDF সেভ করো'; }
+  } }, 'PDF সেভ করো');
 
   app.append(h('div', { class: 'card no-print' },
-    h('h2', {}, 'Printable paper'),
-    h('p', { class: 'small muted' }, 'Press Save as PDF. On a phone, pick "Save as PDF" as the printer; on a laptop, pick "Save as PDF" or a printer.'),
     h('div', { class: 'row', style: 'align-items:center;gap:14px;flex-wrap:wrap' },
-      tick('cols', 'Two columns'),
-      hasKeys ? tick('key', 'Answer key at the end') : null,
-      hasKeys ? tick('sol', 'Solutions at the end') : null,
+      tick('cols', 'দুই কলাম'),
+      hasKeys ? tick('key', 'উত্তরমালা') : null,
+      hasKeys ? tick('sol', 'সমাধান') : null,
       h('div', { class: 'spacer' }), printBtn),
-    qs.length ? null : h('p', { class: 'warnline' }, 'This exam has no saved questions yet. Press Save all in the editor first.')),
+    qs.length ? null : h('p', { class: 'warnline' }, 'এই পরীক্ষায় এখনো সেভ করা প্রশ্ন নেই।')),
     paper);
   draw();
 }

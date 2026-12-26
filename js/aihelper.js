@@ -1,7 +1,7 @@
 // AI helper card for the examiner's exam editor.
 // Sends page pictures or a written request to the ai-helper Edge Function (Gemini),
 // shows what comes back, and adds the chosen questions to the exam.
-import { sb, h, toast, errText, labelsFor } from './common.js';
+import { sb, h, toast, errText, labelsFor, bnNum, fit } from './common.js';
 import { mathEl } from './math.js';
 
 const PAGES_PER_CALL = 2;
@@ -15,14 +15,15 @@ export async function callHelper(body) {
     try { const j = await error.context?.json(); if (j?.error) msg = j.error; if (j?.code) code = j.code; } catch { /* keep message */ }
     if (status === 546 || status === 504 || code === 'too_slow') {
       code = 'too_slow';
-      if (status === 546) msg = 'The server stopped because Gemini took too long.';
+      if (status === 546) msg = 'Gemini বেশি সময় নিয়েছে।';
     } else if (/Failed to send a request|Failed to fetch|NetworkError|Load failed/i.test(msg)) {
-      code = 'network'; msg = 'Could not reach the AI server (internet problem?).';
-    } else if (/not found/i.test(msg) && status === 404) msg = 'The AI helper is not set up on the server yet.';
+      code = 'network'; msg = 'AI সার্ভারে পৌঁছানো যায়নি। ইন্টারনেট দেখো।';
+    } else if (/not found/i.test(msg) && status === 404) msg = 'সার্ভারে AI এখনো চালু হয়নি।';
     const err = new Error(msg);
     err.status = status; err.code = code;
     // worth trying again in smaller pieces: too slow, cut off, busy, or a dropped connection
-    err.retry = code === 'too_slow' || code === 'network' || /cut off|empty answer|overloaded|busy|unavailable|took too long/i.test(msg) ||
+    err.busy = code === 'busy';
+    err.retry = code === 'too_slow' || code === 'network' || code === 'busy' || /cut off|empty answer|overloaded|busy|unavailable|took too long/i.test(msg) ||
       (status === 500 && !/key|free limit|not allowed|sign in/i.test(msg));
     throw err;
   }
@@ -94,31 +95,47 @@ async function blobSize(blob) {
   try { const b = await createImageBitmap(blob); const s = { w: b.width, h: b.height }; b.close?.(); return s; } catch { return null; }
 }
 
-// Redraw a figure cut from the paper in TikZ style, then show the AI its own drawing next to the original
-// so it can find and fix what it got wrong (a missing wire, a label in the wrong place, a wrong curve).
-export async function drawFigure(blob, body, examId, k = 0) {
+// Redraw a figure cut from the paper in TikZ style and check it against the original.
+// Gemini draws it, is shown its own drawing next to the original and scores how well they match. Below ACCEPT
+// it draws again from the differences it found, up to three rounds. A drawing that never reaches ACCEPT is not
+// used at all: the function returns null and the question is marked "figure not redrawn".
+// Only a full Gemini model draws and checks. When it is busy, we wait and ask again.
+const ACCEPT = 90, ROUNDS = 3;
+const BUSY_WAITS = [12_000, 25_000, 45_000];
+
+async function patiently(body) {
+  for (let t = 0; ; t++) {
+    try { return await callHelper(body); }
+    catch (e) {
+      if (!e.retry || t >= BUSY_WAITS.length) throw e;
+      await new Promise(ok => setTimeout(ok, e.busy ? BUSY_WAITS[t] : 3000));
+    }
+  }
+}
+
+// Returns a PNG blob that also carries .svg (and .tikz when asked for), or null.
+export async function drawFigure(blob, body, examId, k = 0, { tikz = false } = {}) {
   const data = await blobJpeg(blob);
   if (!data) return null;
   const sz = await blobSize(blob);
   const scale = sz ? Math.min(1, 900 / sz.w) : 1;
-  const w = sz ? Math.round(sz.w * scale) : undefined, hh = sz ? Math.round(sz.h * scale) : undefined;
-  const first = await callHelper({ mode: 'draw', exam_id: examId, questions: [{ i: k, body, figure: data, w, h: hh }] });
+  const size = sz ? { w: Math.round(sz.w * scale), h: Math.round(sz.h * scale) } : {};
+  const q = { i: k, body, figure: data, ...size };
+  const first = await patiently({ mode: 'draw', exam_id: examId, questions: [q] });
   let svg = first.items?.[0]?.diagram_svg;
-  if (!svg) return null;
-  svg = sizedSvg(svg);
-  let png = await svgToPng(svg);
-  if (!png) return null;
-  try {
-    const drawn = (await blobJpegPng(png));
-    const second = await callHelper({ mode: 'draw', exam_id: examId, questions: [{ i: k, body, figure: data, w, h: hh, svg, drawn }] });
-    const svg2 = second.items?.[0]?.diagram_svg;
-    const png2 = svg2 ? await svgToPng(sizedSvg(svg2)) : null;
-    if (png2) png = png2;
-  } catch { /* keep the first drawing */ }
-  return png;
+  for (let round = 0; svg && round < ROUNDS; round++) {
+    svg = sizedSvg(svg);
+    const png = await svgToPng(svg);
+    if (!png) return null;
+    const out = await patiently({ mode: 'draw', exam_id: examId, tikz, questions: [{ ...q, svg, drawn: await blobBase64(png) }] });
+    const it = out.items?.[0];
+    if (it?.match != null && it.match >= ACCEPT) { png.svg = svg; png.tikz = it.tikz || null; return png; }
+    svg = it?.diagram_svg;   // corrected from the differences found; checked again in the next round
+  }
+  return null;
 }
 
-async function blobJpegPng(blob) {
+async function blobBase64(blob) {
   const buf = new Uint8Array(await blob.arrayBuffer());
   let bin = '';
   for (let i = 0; i < buf.length; i += 0x8000) bin += String.fromCharCode(...buf.subarray(i, i + 0x8000));
@@ -148,7 +165,7 @@ export async function questionCanvas(q, pages) {
   const src = srcUrl || q._preview || q.image_url;
   if (!src) return null;
   const img = new Image(); img.crossOrigin = 'anonymous';
-  await new Promise((ok, bad) => { img.onload = ok; img.onerror = () => bad(new Error('Could not open the question picture')); img.src = src; });
+  await new Promise((ok, bad) => { img.onload = ok; img.onerror = () => bad(new Error('ছবিটি খোলা যায়নি')); img.src = src; });
   const c = document.createElement('canvas');
   c.width = img.naturalWidth; c.height = img.naturalHeight;
   c.getContext('2d').drawImage(img, 0, 0);
@@ -161,14 +178,14 @@ export function aiCard(ctx) {
   const sections = () => ed.exam.sections.map(s => ({ key: s.key, name: s.name_bn || s.name }));
   const results = [];   // { q, keep, pngBlob, pngUrl }
 
-  const ask = h('textarea', { rows: 3, placeholder: 'For example: "Write 5 MCQs from this উদ্দীপক: …" or "10 physics questions on projectile motion, JnU style".' });
-  const count = h('input', { type: 'number', min: 1, max: 30, placeholder: 'Any', style: 'width:90px' });
+  const ask = h('textarea', { rows: 3, placeholder: 'যেমন: এই উদ্দীপক থেকে ৫টি MCQ লেখো…' });
+  const count = h('input', { type: 'number', min: 1, max: 30, placeholder: '৫', style: 'width:90px' });
   const logEl = h('div', { class: 'small muted' });
   const msgEl = h('div', { class: 'small' });
   const list = h('div', {});
-  const addBtn = h('button', { class: 'btn omr hidden', onclick: addChosen }, 'Add chosen to the exam');
-  const goBtn = h('button', { class: 'btn', onclick: run }, 'Ask the helper');
-  const explainBtn = h('button', { class: 'btn ghost', onclick: explainAll }, 'Write explanations for the questions below');
+  const addBtn = h('button', { class: 'btn hidden', onclick: addChosen }, 'বাছাই করাগুলো যোগ করো');
+  const goBtn = h('button', { class: 'btn', onclick: run }, 'লেখো');
+  const explainBtn = h('button', { class: 'btn ghost', onclick: explainAll }, 'সব প্রশ্নের সমাধান লেখো');
 
   const L = () => labelsFor(ed.exam.option_labels);
   const secName = k => sections().find(s => s.key === k)?.name || k;
@@ -189,10 +206,10 @@ export function aiCard(ctx) {
           sel),
         q.uddipok ? h('div', { class: 'ai-uddipok' }, h('b', {}, 'উদ্দীপক: '), mathEl('span', {}, q.uddipok)) : null,
         mathEl('div', { class: 'qbody' }, q.stem),
-        r.pngUrl ? h('img', { class: 'qimg', src: r.pngUrl, alt: 'Diagram' }) : null,
+        r.pngUrl ? h('img', { class: 'qimg', src: r.pngUrl, alt: '' }) : null,
         h('ol', { class: 'ai-opts' }, ...q.options.map((o, k) =>
           h('li', { class: k === q.answer ? 'right' : '' }, h('b', {}, L()[k] + ' '), mathEl('span', {}, o || '—')))),
-        q.answer == null ? h('div', { class: 'small', style: 'color:var(--bad)' }, 'No answer: set it after adding.') : null,
+        q.answer == null ? h('div', { class: 'small', style: 'color:var(--bad)' }, 'উত্তর নেই, যোগ করার পর বসাও।') : null,
         q.explanation ? mathEl('div', { class: 'small muted', style: 'white-space:pre-line' }, q.explanation) : null));
     });
   }
@@ -208,19 +225,19 @@ export function aiCard(ctx) {
 
   async function run() {
     const text = ask.value.trim();
-    if (!text) return toast('Write what you want first.', 'bad');
+    if (!text) return toast('কী চাও লেখো।', 'bad');
     goBtn.disabled = true; msgEl.textContent = '';
     results.length = 0; renderResults();
     const base = { mode: 'make', exam_id: ed.exam.id, sections: sections(), text, count: Number(count.value) || undefined };
     const notes = [];
     try {
-      logEl.textContent = 'Writing… (this can take a minute)';
+      logEl.textContent = 'লেখা হচ্ছে…';
       const out = await callHelper(base);
       for (const q of out.questions || []) await addResult(q);
       if (out.message) notes.push(out.message);
-      logEl.textContent = `Used today: ${out.used_today} of ${out.limit}.`;
+      logEl.textContent = `আজ ব্যবহার: ${bnNum(out.used_today)}/${bnNum(out.limit)}`;
       msgEl.textContent = notes.join(' ');
-      if (!results.length && !notes.length) msgEl.textContent = 'The helper found no questions.';
+      if (!results.length && !notes.length) msgEl.textContent = 'কোনো প্রশ্ন পাওয়া যায়নি।';
       renderResults();
     } catch (err) {
       logEl.textContent = '';
@@ -232,32 +249,32 @@ export function aiCard(ctx) {
 
   function addChosen() {
     const chosen = results.filter(r => r.keep);
-    if (!chosen.length) return toast('Tick the questions to add.', 'bad');
+    if (!chosen.length) return toast('প্রশ্নে টিক দাও।', 'bad');
     let n = Math.max(0, ...ed.qs.map(q => q.number));
     for (const r of chosen) {
       const q = r.q;
       const body = q.uddipok ? `উদ্দীপক: ${q.uddipok}\n\n${q.stem}` : q.stem;
       ed.qs.push({ id: crypto.randomUUID(), number: ++n, section_key: r.section, body,
-        options: [0, 1, 2, 3].map(k => q.options[k] || ''), correct: q.answer, explanation: q.explanation || '',
+        options: fit(q.options), correct: q.answer, explanation: q.explanation || '',
         image_url: null, body_as_image: false, saved: false, isNew: true,
-        warnings: q.answer == null ? ['No answer set'] : [],
+        warnings: q.answer == null ? ['no answer'] : [], origin: 'ai',
         _blob: r.pngBlob || null, _preview: r.pngUrl || null, _figs: r.pngBlob ? { drawn: r.pngBlob } : undefined });
     }
     results.splice(0, results.length, ...results.filter(r => !r.keep));
     renderResults();
     ctx.refresh();
-    toast(`Added ${chosen.length} question(s). Check them, then press Save all.`, 'good');
+    toast(`${bnNum(chosen.length)}টি প্রশ্ন যোগ হয়েছে। দেখে সেভ করো।`, 'good');
   }
 
   async function explainAll() {
     const todo = ed.qs.map((q, i) => ({ q, i })).filter(x => (x.q.body || '').trim() && !(x.q.explanation || '').trim());
-    if (!todo.length) return toast('Every question with text already has an explanation.', '');
+    if (!todo.length) return toast('সব প্রশ্নের সমাধান আছে।', '');
     explainBtn.disabled = true;
     let done = 0, changed = 0;
     try {
       for (let s = 0; s < todo.length; s += 5) {
         const part = todo.slice(s, s + 5);
-        logEl.textContent = `Explaining ${s + 1}–${s + part.length} of ${todo.length}…`;
+        logEl.textContent = `সমাধান লেখা হচ্ছে ${bnNum(s + 1)}–${bnNum(s + part.length)} / ${bnNum(todo.length)}`;
         let out;
         for (let t = 0; ; t++) {
           try {
@@ -280,24 +297,24 @@ export function aiCard(ctx) {
             changed++;
           }
         }
-        logEl.textContent = `Used today: ${out.used_today} of ${out.limit}.`;
+        logEl.textContent = `আজ ব্যবহার: ${bnNum(out.used_today)}/${bnNum(out.limit)}`;
       }
       ctx.refresh();
-      toast(`Wrote ${done} explanation(s)` + (changed ? `. ${changed} answer(s) corrected.` : '.') + ' Press Save all to keep them.', 'good');
+      toast(`${bnNum(done)}টি সমাধান লেখা হয়েছে।` + (changed ? ` ${bnNum(changed)}টি উত্তর ঠিক করা হয়েছে।` : '') + ' সেভ করো।', 'good');
     } catch (err) {
       msgEl.textContent = errText(err); toast(errText(err), 'bad');
     } finally { explainBtn.disabled = false; }
   }
 
   return h('details', { class: 'card' },
-    h('summary', {}, h('b', {}, 'AI helper'), null),
+    h('summary', {}, h('b', {}, 'AI সাহায্যকারী'), null),
     h('div', { style: 'margin-top:12px' },
-      h('label', { class: 'field' }, h('span', {}, 'Request'), ask),
+      h('label', { class: 'field' }, h('span', {}, 'কী লিখবে'), ask),
       h('div', { class: 'row', style: 'align-items:center' },
-        h('label', { class: 'small', style: 'display:flex;gap:8px;align-items:center;flex:0 0 auto' }, 'How many questions', count),
+        h('label', { class: 'small', style: 'display:flex;gap:8px;align-items:center;flex:0 0 auto' }, 'কয়টি', count),
         goBtn),
       logEl, msgEl, list, addBtn,
       h('hr', {}),
       explainBtn,
-      h('p', { class: 'small muted' }, 'Pages and requests go to Google Gemini to be read. Don\'t send anything private.')));
+      h('p', { class: 'small muted' }, 'লেখা ও ছবি Google Gemini-তে যায়।')));
 }

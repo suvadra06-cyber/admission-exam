@@ -1,4 +1,4 @@
--- Ovikkha v6: private exams by link, guests who join with only a name,
+-- v6: private exams by link, guests who join with only a name,
 -- tab-switch log, fuller examiner results, and the first-sign-in role choice.
 -- Safe to run more than once. Keeps all data.
 

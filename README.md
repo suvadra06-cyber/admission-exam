@@ -1,39 +1,90 @@
-# Admission OMR: university admission mock exams
+# Othoi v7.2
 
-A small web app where students sign in with Google and sit a timed mock admission test on a virtual OMR sheet. An admin uploads a question paper as JPG, PNG or PDF, and the app turns it into questions with OMR bubbles.
+University admission mock exams for Bangladesh: practice from real past papers, live and private exams, written answers checked by hand, communities, and an AI doubt solver.
+The pages are plain files on GitHub Pages. Sign-in, data and AI run on Supabase (free plan) and Google Gemini (free tier).
 
-## What it does
+Live: https://suvadra06-cyber.github.io/admission-exam/
 
-- **Google sign-in** through Supabase Auth.
-- **Exam styles:** Jagannath University A unit and the Agri guccho (combined agricultural universities) test, with their time, marks and negative marking built in. Every number can be changed per exam.
-- **Upload to OMR sheet:** the admin page reads a PDF's text layer, or reads photos and scanned pages with OCR (Bangla and English), finds the questions, the four options, subject headings and any answer key, and cuts a picture of each question from the paper so formulas and figures look right. The admin checks and fixes everything before publishing.
-- **Answers lock:** once a bubble is filled it cannot be changed. The database refuses any change, not just the page, and refuses answers after the time ends.
-- **Result page:** score with negative marking, right/wrong/not answered, subject-wise marks, rank among everyone who sat the exam, and the answer sheet with correct answers and explanations.
+## Putting v7.2 online (in this order)
 
-Everything runs on free tools: static pages (GitHub Pages works), Supabase free plan, pdf.js and Tesseract.js in the browser.
+1. **Database.** Supabase project `admission-exam` > SQL Editor. Run `supabase/update-9.sql` (skip if already run), then `supabase/update-10.sql`. Both can be run again safely.
+   If `update-7.sql` and `update-8.sql` were never run, run those first.
+2. **Functions.** Edge Functions:
+   - `ai-helper`: replace with `supabase/functions/ai-helper/index.ts`. "Verify JWT" **on**. The secret `GEMINI_API_KEY` stays as it is.
+   - `written` (new): `supabase/functions/written/index.ts`. "Verify JWT" **off**, because guests send photos too. The function checks every call itself.
+3. **Site files.** Upload everything else in one commit, over the old files. Delete these old ones from the repository: `bank/bank.json`, `bank/build.mjs`, `bank/src/`, `test/`, `phone-preview.html`, `supabase/bank-seed.sql`.
+4. **Questions.** Sign in as the owner > Menu > প্রশ্নব্যাংক > **সব আনো**. It brings in every paper in `bank/import/`.
 
-## Your setup (already filled in)
+## Adding past papers to the question bank
 
-- Database: the Supabase project `admission-exam` (`momqgnhkbgkcgirhltmj`, free plan, organization "Admission OMR"). The exam tables, functions and the `exam-images` bucket are in place, and `js/config.js` has its URL and publishable key.
-- Code: https://github.com/suvadra06-cyber/admission-exam (private).
-- Site address once Pages is on: https://suvadra06-cyber.github.io/admission-exam/
+A paper is a *set*: university, unit, year, name and **source**. A set without a source is refused. Three ways:
 
-Left for the account owner:
-1. **Turn on the site.** GitHub's free plan only hosts public repositories. In the repository: Settings → General → Danger Zone → Change visibility → Public. Then Settings → Pages → Source: Deploy from a branch → `main`, folder `/ (root)` → Save. The site appears at the address above after a minute or two. (The code holds only the publishable key, which is meant to be public.)
-2. **Google sign-in key** (step 3 below), with these values:
-   - Authorized JavaScript origin: `https://suvadra06-cyber.github.io`
-   - Authorized redirect URI: `https://momqgnhkbgkcgirhltmj.supabase.co/auth/v1/callback`
-3. **Supabase:** in the admission-exam project, Authentication → Sign In / Providers → Google: paste the Client ID and secret, turn it on. Authentication → URL Configuration → Redirect URLs → add `https://suvadra06-cyber.github.io/admission-exam/**`.
-4. Sign in once on the site, then tell Claude so it can make your account admin (or run the SQL in step 4 below).
+- **On the site:** Menu > প্রশ্নব্যাংক > + প্রশ্নপত্র. Give photos or PDFs (several at once), check what was read, save.
+- **A file:** Menu > প্রশ্নব্যাংক > ⋯ > ফাইল থেকে আনো, with a `.json` or `.txt` file in the shape below.
+- **SQL Editor:** `select public.ex_bank_import('…json…'::jsonb);`
+
+JSON:
+
+```json
+{
+  "set": { "id": "jnu-a-2526", "uni": "jnu", "unit": "A", "year": 2025, "label": "জবি A ইউনিট ২০২৫-২৬",
+           "source": "Book name, page 12 (or a link)", "origin": "past", "live": true },
+  "replace": true,
+  "questions": [
+    { "subject": "phy", "chapter": "p1-3", "level": "moderate", "body": "প্রশ্ন, সূত্র $v=u+at$ এভাবে",
+      "options": ["$1$", "$2$", "$3$", "$4$"], "answer": 1, "explanation": "সমাধান",
+      "figure_svg": null, "figure_tikz": null, "image_url": null }
+  ]
+}
+```
+
+- `id`: small letters, digits and `-`. Importing the same `id` again **replaces** that paper's questions; `"replace": false` adds to them.
+- `uni`: `buet`, `du`, `ruet`, `kuet`, `cuet`, `med`, `gst`, `ru`, `cu`, `ju`, `sust`, `agri`, `jnu`. `subject`: `phy`, `chem`, `math`, `bio`, `eng`, `ban`, `ict`, `gk`.
+- `answer`: 0 = ক, 1 = খ, 2 = গ, 3 = ঘ, 4 = ঙ, or null when not known (such a question is kept but not used in tests).
+- `year`: the first year of the session (2024-25 is `2024`). `pattern` in the set (optional): `{"mark":1,"neg":0.25,"min":60,"of":100}`, the paper's own rule.
+- A written question: `"qtype": "written", "marks": 10, "options": [], "answer": null`, with the model answer in `explanation`.
+- `chapter`: the codes in `js/syllabus.js`, or null. "AI দিয়ে অধ্যায় বসাও" on the set's page fills them in.
+- `origin`: `past` for real papers, `ai` for AI-made ones. Never save AI-made questions as `past`.
+
+Text file, one question a line (here the answer is **1 to 4**):
+
+```
+@set|jnu-a-2526|jnu|A|জবি A ইউনিট ২০২৫-২৬|2025|Book name, page 12
+phy|p1-3|প্রশ্ন|ক|খ|গ|ঘ|2|সমাধান
+```
+
+## Files
+
+- **Pages:** `index` (sign-in, home), `practice`, `join` and `exam` (sitting an exam), `result`, `me` (progress, remarks, leaderboard), `community`, `doubt`, `admin` (examiner), `check` (marking written answers), `bank` (question bank), `panel` (admin), `print`, `privacy`.
+- **js/:** one file per page with the same name (`home` for `index`, `bankpage` for `bank`), and shared parts: `common` (sign-in, navigation, icons, sheets), `examiner` (share, results, Question Lab), `photo` (camera, crop, rotate), `guard` (counts tab switches),
+  `bank` (reads the bank), `aihelper` (AI calls, figure check), `autoread` + `reader` + `parser` + `layout` (reading papers), `math` (KaTeX), `syllabus` (chapters and exam patterns).
+- **brand/:** the logo (light, dark, one colour) and the logo with the name, as SVG. **icons/:** app icons.
+- **bank/import/:** ready question sets, one file each, listed in `index.json`. **fonts/:** Hind Siliguri and Quicksand, open licence.
+- **supabase/:** run in order: `schema`, `storage`, `update-2`, `3`, `5`, `6`, `7`, `8`, `9`, `10`.
+
+**A new circular came out?** Change the numbers in `UNIS` at the end of `js/syllabus.js` (practice) and in the table `ex_formats` (exam templates).
+**Changed any file?** Raise `CACHE` in `sw.js`, so phones drop their old copies.
+
+## Dark mode
+
+The switch is the sun or moon at the top (in the side menu on a computer); মেনু also has লাইট, ডার্ক and ফোনের মতো. The choice stays in that browser. All colours are the variables at the top of `css/style.css`: the first block is light, `html[data-theme=dark]` is dark. Printed papers are always white.
 
 ## Roles
 
-- **Owner:** suvadra06@gmail.com. Set in `ex_settings`, so the first sign-in with that Google account becomes the owner. Nobody can remove, demote, suspend or edit the owner. Only the owner adds or removes admins and changes owner settings.
-- **Admin:** uses the Admin panel (`panel.html`): people (search, change role, suspend with a reason), examiner requests, every exam (open, close, edit), notices on the home page, and the activity log.
-- **Examiner:** uploads a question paper (JPG or PDF), checks the questions, sets the answers and marking, opens the exam and sees each examinee's marks (`admin.html`, "My exams"). An examiner sees only their own exams and answer keys.
-- **Examinee:** takes open exams on the OMR sheet. Everyone starts as an examinee. "Sign in as Examiner" sends an examiner request, which the owner or an admin approves (the owner can turn approval off).
+- **Owner** (`suvadra06@gmail.com`, in `ex_settings`): everything. Nobody can remove or demote the owner.
+- **Admin:** people, examiner requests, all exams, notices, the question bank, every student's marks, premium on or off.
+- **Examiner:** their own communities, exams, answer keys and results only.
+- **Student:** takes exams and practises. **Guest:** joins a private exam by link with only a name; the examiner chooses whether one browser can take it more than once.
 
-All of this is enforced in the database (row-level security and functions in `supabase/update-2.sql`), not just hidden in the page.
+All of it is enforced in the database with row-level security, not only hidden on the page.
+
+**Premium** (own name and logo on printed papers) is switched on by an admin in অ্যাডমিন > মানুষ. There is no online payment in the site.
+
+## How it keeps an exam fair
+
+- Questions reach a student only after they start; correct answers are in a table students can never read.
+- The first mark is final: the database refuses any change. The deadline is kept on the server.
+- Leaving the page for another tab or app is counted and shown to the examiner. Nothing is blocked.
 
 ## Templates
 
@@ -47,29 +98,12 @@ All of this is enforced in the database (row-level security and functions in `su
 
 **Negative marking:** each exam picks none, 20%, 25%, 33%, 50%, 100% or a custom amount. The percent is of one right answer's marks, so 25% on a 1-mark question cuts 0.25. A blank answer cuts nothing. Subjects, counts and optional subjects ("pick 1 of Mathematics or Biology") are editable per exam.
 
-## AI helper
-
-OCR is free and runs on the phone, but it misreads Bangla and can't copy figures. The AI helper fixes that with Google Gemini:
-
-- **AI reading** (step 1, "Reading" menu): sends each page to Gemini, which copies every question word for word with its উদ্দীপক, options and answer. Each figure is cut from the paper exactly, and Gemini also redraws it, so you can pick either.
-- **Fix with AI** (on each question): re-reads one question that OCR got wrong, from its picture.
-- **AI helper card**: writes new questions from a request or a উদ্দীপক, and writes short explanations.
-- **Admin panel → AI helper**: house rules, daily limits and notes the AI reads.
-
-The server part is the Edge Function `supabase/functions/ai-helper` (verify JWT on). It needs one secret, `GEMINI_API_KEY`, a free key from aistudio.google.com, pasted by the owner in Supabase → Edge Functions → Secrets. Optional `GEMINI_MODEL` (comma list) changes which models it tries. Pages sent to the free Gemini tier may be used by Google to improve its models.
-
-## Files
-
-- `index.html`, `exam.html`, `result.html`, `admin.html` (examiner), `panel.html` (admin panel): the pages.
-- `js/`: `common.js` (Supabase client, helpers), `home.js`, `exam.js`, `result.js`, `admin.js`, and the paper reader: `reader.js` (PDF/photo → lines), `layout.js` (two-column detection), `parser.js` (lines → questions).
-- `supabase/schema.sql`: tables, security rules and functions. `supabase/storage.sql`: the picture bucket. `supabase/update-2.sql`: roles, admin panel, templates. `supabase/update-3.sql`: AI helper limits and notes. Run them in that order in the Supabase SQL editor; each can be run again safely.
-
-## Setup
+## First-time setup (already done for this project)
 
 1. **Database.** In the Supabase project, open SQL Editor and run `supabase/schema.sql`, then `supabase/storage.sql`. All tables start with `ex_`, so they can live in a project that already has other tables. Running them again is safe.
 2. **Keys.** In `js/config.js`, put the project URL and the publishable (anon) key from Supabase → Project Settings → API.
 3. **Google sign-in** (only the Google account owner can do this):
-   1. Go to https://console.cloud.google.com, create a project (any name, e.g. "Admission OMR").
+   1. Go to https://console.cloud.google.com, create a project (any name, e.g. "Othoi").
    2. APIs & Services → OAuth consent screen: choose External, fill the app name and your email, add the scopes `email`, `profile`, `openid`, save. Then press **Publish app** so anyone can sign in (these basic scopes need no Google review).
    3. APIs & Services → Credentials → Create credentials → OAuth client ID → Web application.
       - Authorized JavaScript origins: the site address, e.g. `https://<your-github-name>.github.io` (and `http://localhost:8000` for testing).
@@ -84,36 +118,3 @@ The server part is the Edge Function `supabase/functions/ai-helper` (verify JWT 
    (or pick your row by its id from Authentication → Users).
 5. **Host.** Any static host works. For GitHub Pages: push this folder to a repository, Settings → Pages → Deploy from branch → `main` / root. To test on your computer: `python3 -m http.server 8000` in this folder, then open http://localhost:8000.
 
-## Making an exam
-
-1. Admin → pick the format → Create.
-2. Upload the paper (several photos in order, or a PDF). Two-column papers are handled.
-3. Check each question: number, subject, text, options, the right answer (radio), the picture. Yellow cards need a look. Paste or tap the answer key if the paper had none.
-4. Save all → Publish. Signed-in users then see it on the home page.
-
-If you change the key or the marking after people have submitted, the app works out every score again.
-
-## How the lock works
-
-- Questions only reach a student after they start, and only for the subjects they chose. Correct answers are in a separate table students can never read.
-- Answers are saved through one database function that only inserts. A second click returns the first answer; a database trigger refuses any update, even from the owner's dashboard.
-- The deadline is kept on the server (with 10 seconds of grace for slow networks), so changing the phone's clock or the page doesn't add time.
-
-## Install as an app
-The site has a web app manifest (`manifest.webmanifest`), icons in `icons/` and a small service worker (`sw.js`).
-On Android Chrome, tap **Install app** in the top bar, or the browser menu > **Add to Home screen** / **Install app**.
-The service worker only caches this site's own files (network first); sign-in, database and AI calls are never cached.
-When you change files, bump `CACHE` in `sw.js` (for example `admission-omr-v2`) so phones drop old copies.
-
-## Automatic upload (v4)
-
-Uploading a paper in **Automatic** mode runs four steps on its own:
-
-1. Each page goes to Google Gemini as soon as it opens (two pages at a time). Gemini copies every question word for word into the template (উদ্দীপক, question, four options), writes formulas in LaTeX (`$v^2 = u^2 + 2as$`, `$\ce{H2SO4}$`), finds each figure and describes it; the figure itself is cut from the paper.
-2. The free OCR reads the same pages and every question is cross-checked. Where the two disagree, Gemini looks again at that question with both readings.
-3. Questions with no solution on the paper get one from Gemini in the examiner's note style (এখানে, আমরা জানি, one step per line).
-4. Every question is kept, even more than the format needs, and numbered 1, 2, 3… in paper order. Untick the ones you don't want and press **Remove unticked**.
-
-**Fix with AI** and **Draw figure with AI** on each question are a second check. Formulas are shown with KaTeX.
-**Printable PDF** (print.html) lays the saved paper out in two columns with the answer key and solutions; "Save as PDF" uses the browser's print dialog.
-On a laptop the exam page shows a paper-style OMR sheet beside the questions (with a "Bigger OMR sheet" button); phones keep the one-column layout.

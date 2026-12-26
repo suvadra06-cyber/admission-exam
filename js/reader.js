@@ -94,7 +94,7 @@ export async function readFiles(files, { mode = 'auto', log = () => {}, startPag
       const pdfjs = await getPdfjs();
       const doc = await pdfjs.getDocument({ data: await file.arrayBuffer() }).promise;
       for (let p = 1; p <= doc.numPages; p++) {
-        log(`${file.name}: page ${p} of ${doc.numPages}`);
+        log(`${file.name} ${p}/${doc.numPages}`);
         const page = await doc.getPage(p);
         const base = page.getViewport({ scale: 1 });
         const viewport = page.getViewport({ scale: TARGET_WIDTH / base.width });
@@ -114,14 +114,14 @@ export async function readFiles(files, { mode = 'auto', log = () => {}, startPag
           if (!looksGarbled(text)) { pageLines = itemsToLines(items, index); method = 'text'; }
         }
         if (method === 'ocr') {
-          log(`${file.name}: reading page ${p} with OCR…`);
+          log(`${file.name} ${p} OCR…`);
           pageLines = (await ocrCanvas(canvas, index, log)).lines;
         }
         pages.push({ canvas, name: `${file.name} p${p}`, method });
         lines.push(...pageLines);
       }
     } else {
-      log(`${file.name}: reading with OCR…`);
+      log(`${file.name} OCR…`);
       const canvas = await imageToCanvas(file);
       const index = startPage + pages.length;
       const r = await ocrCanvas(canvas, index, log);
@@ -147,13 +147,14 @@ export function cropToBlob(canvas, box, pad = 14) {
 export async function renderPages(files, { log = () => {}, maxPages = 30, onPage = null } = {}) {
   const out = [];
   for (const file of files) {
-    if (out.length >= maxPages) break;
+    if (out.length >= maxPages) { out.cut = true; break; }
     const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
     if (isPdf) {
       const pdfjs = await getPdfjs();
       const doc = await pdfjs.getDocument({ data: await file.arrayBuffer() }).promise;
+      if (out.length + doc.numPages > maxPages) out.cut = true;
       for (let p = 1; p <= doc.numPages && out.length < maxPages; p++) {
-        log(`${file.name}: page ${p} of ${doc.numPages}`);
+        log(`${file.name} ${p}/${doc.numPages}`);
         const page = await doc.getPage(p);
         const base = page.getViewport({ scale: 1 });
         const viewport = page.getViewport({ scale: TARGET_WIDTH / base.width });

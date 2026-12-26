@@ -1,0 +1,100 @@
+// The student's own page: progress, streak and weak topics; remarks from examiners; the leaderboard.
+import { $, $$, h, sb, configured, getUser, getProfile, renderTopbar, signIn, googleIcon, toast, errText, bnNum, fmtMarks, icon } from './common.js';
+import { SUBJECTS, SUBJECT_ORDER, CHAPTER_NAME, CHAPTERS } from './syllabus.js';
+
+const app = $('#app');
+const NS = 'http://www.w3.org/2000/svg';
+const pct = (r, w) => (r + w ? Math.round(r / (r + w) * 100) : null);
+const day = t => new Date(t).toLocaleDateString('bn-BD', { day: 'numeric', month: 'short' });
+const avatar = (url, name) => (url ? h('img', { class: 'avatar', src: url, alt: '', referrerpolicy: 'no-referrer' }) : h('span', { class: 'avatar letter' }, (name || '?').trim()[0]));
+
+// Scores over time, as a share of full marks. One line, one point per test.
+function graph(points) {
+  const W = 640, H = 220, L = 68, R = 16, T = 14, B = 30, n = points.length;
+  const x = i => (n === 1 ? (L + W - R) / 2 : L + i * (W - L - R) / (n - 1)), y = v => T + (100 - v) * (H - T - B) / 100;
+  const s = document.createElementNS(NS, 'svg'); s.setAttribute('viewBox', `0 0 ${W} ${H}`); s.setAttribute('class', 'graph'); s.setAttribute('role', 'img'); s.setAttribute('aria-label', 'সময়ের সাথে নম্বর');
+  const el = (t, a, txt) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; s.append(e); return e; };
+  for (const v of [0, 50, 100]) { el('line', { x1: L, x2: W - R, y1: y(v), y2: y(v), class: 'g-grid' }); el('text', { x: L - 8, y: y(v) + 4, class: 'g-lab', 'text-anchor': 'end' }, `${bnNum(v)}%`); }
+  if (n > 1) el('polyline', { points: points.map((p, i) => `${x(i)},${y(p.v)}`).join(' '), class: 'g-line' });
+  points.forEach((p, i) => { const c = el('circle', { cx: x(i), cy: y(p.v), r: n > 40 ? 2.5 : 4.5, class: 'g-dot' }); const t = document.createElementNS(NS, 'title'); t.textContent = `${p.title}: ${bnNum(p.v)}% (${day(p.at)})`; c.append(t); });
+  el('text', { x: L, y: H - 8, class: 'g-lab' }, day(points[0].at)); if (n > 1) el('text', { x: W - R, y: H - 8, class: 'g-lab', 'text-anchor': 'end' }, day(points[n - 1].at));
+  return s;
+}
+
+async function progress(box) {
+  const { data: d, error } = await sb.rpc('ex_my_progress');
+  if (error) throw error;
+  const sum = {};
+  for (const p of d.practice) for (const [k, [r, w]] of Object.entries(p.by_topic || {})) { sum[k] ||= [0, 0]; sum[k][0] += r; sum[k][1] += w; }
+  const stat = (ic, v, k, href) => h(href ? 'a' : 'div', { class: 'stat with-ic', href }, icon(ic), h('b', {}, bnNum(v)), h('span', {}, k));
+  box.append(h('div', { class: 'dash-stats four' }, stat('flame', d.streak, 'টানা দিন'), stat('check', d.points, 'পয়েন্ট'), stat('book', d.practice.length + d.exams.length, 'পরীক্ষা'), stat('notebook', d.mistakes, 'ভুলের খাতা', 'practice.html?mode=mistakes')));
+  if (!d.practice.length && !d.exams.length) { box.append(h('div', { class: 'empty' }, h('p', {}, 'একটি পরীক্ষা দিলেই এখানে অগ্রগতি দেখা যাবে।'), h('a', { class: 'btn', href: 'practice.html' }, 'শুরু করো'))); return; }
+
+  if (d.practice.length) {
+    // the graph, for all subjects or one
+    let sub = '';
+    const g = h('div', {});
+    const paint = () => {
+      const pts = d.practice.map(p => { const t = sub ? p.by_topic?.[sub] : null; const v = sub ? (t ? pct(t[0], t[1]) : null) : Math.max(0, Math.round(p.score / p.full_marks * 100)); return { v, at: p.at, title: p.title }; }).filter(p => p.v != null).slice(-60);
+      g.replaceChildren(pts.length ? graph(pts) : h('p', { class: 'muted small' }, 'এখনো তথ্য নেই।'));
+    };
+    const subs = SUBJECT_ORDER.filter(s => sum[s]);
+    const chips = h('div', { class: 'chips' }, ...[['', 'সব'], ...subs.map(s => [s, SUBJECTS[s]])].map(([k, t]) => h('button', { class: `chip${k ? '' : ' on'}`, onclick: ev => { sub = k; chips.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === ev.currentTarget)); paint(); } }, t)));
+    box.append(h('div', { class: 'card' }, h('h2', {}, 'নম্বরের ধারা'), subs.length > 1 ? chips : null, g)); paint();
+
+    // weak topics: at least 4 answers and under 50 % right
+    const weak = Object.entries(sum).filter(([k, [r, w]]) => CHAPTER_NAME[k] && r + w >= 4 && pct(r, w) < 50).sort((a, b) => pct(...a[1]) - pct(...b[1])).slice(0, 5);
+    if (weak.length) box.append(h('div', { class: 'card' }, h('h2', {}, 'যেখানে জোর দাও'), ...weak.map(([k, [r, w]]) => h('div', { class: 'topic' }, h('span', { class: 'grow' }, CHAPTER_NAME[k]), h('b', { class: 'low' }, `${bnNum(pct(r, w))}%`),
+      h('a', { class: 'btn small ghost', href: `practice.html?mode=custom&ch=${k}` }, 'অনুশীলন')))));
+
+    box.append(h('div', { class: 'card' }, h('h2', {}, 'বিষয় ও অধ্যায়'), ...subs.map(s => { const [r, w] = sum[s]; const chs = CHAPTERS[s].filter(([c]) => sum[c]);
+      return h('details', { class: 'pr-subj' }, h('summary', {}, h('span', { class: 'grow' }, SUBJECTS[s]), h('span', { class: 'meter' }, h('i', { style: `width:${pct(r, w) || 0}%` })), h('b', {}, pct(r, w) == null ? '—' : `${bnNum(pct(r, w))}%`)),
+        ...chs.map(([c, n]) => h('div', { class: 'topic' }, h('span', { class: 'grow' }, n), h('span', { class: 'small muted' }, `${bnNum(sum[c][0])}/${bnNum(sum[c][0] + sum[c][1])}`), h('b', {}, pct(...sum[c]) == null ? '—' : `${bnNum(pct(...sum[c]))}%`)))); })));
+  }
+  if (d.exams.length) box.append(h('div', { class: 'card' }, h('h2', {}, 'পরীক্ষার ফল'), ...d.exams.map(e => h('a', { class: 'topic', href: `result.html?attempt=${e.id}` }, h('span', { class: 'grow' }, e.title, h('div', { class: 'small muted' }, day(e.at))), e.rank ? h('span', { class: 'badge gray' }, `মেধাক্রম ${bnNum(e.rank)}`) : null, h('b', {}, bnNum(fmtMarks(e.score)))))));
+  if (d.practice.length) box.append(h('div', { class: 'card' }, h('h2', {}, 'আগের অনুশীলন'), ...d.practice.slice(-15).reverse().map(p => h('div', { class: 'topic' }, h('span', { class: 'grow' }, p.title, h('div', { class: 'small muted' }, day(p.at))), h('b', {}, `${bnNum(fmtMarks(p.score))}/${bnNum(fmtMarks(p.full_marks))}`)))));
+}
+
+async function remarks(box) {
+  const { data, error } = await sb.rpc('ex_my_remarks');
+  if (error) throw error;
+  if (!data.length) { box.append(h('div', { class: 'empty' }, h('p', {}, 'পরীক্ষকের মন্তব্য এখানে আসবে।'))); return; }
+  for (const r of data) box.append(h('div', { class: `card remark${r.read_at ? '' : ' new'}` }, h('div', { class: 'page-head slim' }, h('b', { class: 'grow' }, r.exam || 'মন্তব্য'), h('span', { class: 'small muted' }, day(r.created_at))), h('p', { class: 'pre' }, r.body),
+    h('div', { class: 'small muted' }, r.host || 'পরীক্ষক', r.attempt_id ? [' · ', h('a', { href: `result.html?attempt=${r.attempt_id}` }, 'উত্তরপত্র')] : null)));
+}
+
+async function board(box) {
+  const list = h('div', { class: 'card' });
+  const show = async days => {
+    list.replaceChildren(h('div', { class: 'center' }, h('span', { class: 'spin' })));
+    const { data, error } = await sb.rpc('ex_leaderboard', { p_days: days });
+    if (error) return toast(errText(error), 'bad');
+    list.replaceChildren(...(data.length ? data.map(r => h('div', { class: `lb${r.me ? ' me' : ''}` }, h('b', { class: `lb-r r${r.rank}` }, bnNum(r.rank)), avatar(r.avatar, r.name), h('span', { class: 'grow name' }, r.name, r.me ? h('span', { class: 'small muted' }, ' (তুমি)') : null),
+      r.streak ? h('span', { class: 'lb-s' }, icon('flame'), bnNum(r.streak)) : null, h('b', { class: 'lb-p' }, bnNum(r.points)))) : [h('p', { class: 'muted center' }, 'এখনো কেউ নেই।')]));
+  };
+  const seg = h('div', { class: 'seg' }, ...[[7, 'এই সপ্তাহ'], [30, 'এই মাস'], [null, 'সব সময়']].map(([d, t], i) => h('button', { class: i ? '' : 'on', onclick: ev => { seg.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === ev.currentTarget)); show(d); } }, t)));
+  box.append(h('div', { class: 'page-head' }, seg, h('span', { class: 'small muted' }, 'প্রতিটি নতুন সঠিক উত্তরে ১ পয়েন্ট')), list);
+  await show(7);
+}
+
+const TABS = [['progress', 'অগ্রগতি', progress], ['remarks', 'মন্তব্য', remarks], ['board', 'লিডারবোর্ড', board]];
+async function main() {
+  const user = configured ? await getUser() : null;
+  renderTopbar(user, await getProfile(user));
+  app.replaceChildren();
+  if (!user) { app.append(h('div', { class: 'card center join-card gate' }, icon('chart'), h('h1', {}, 'অগ্রগতি'), h('button', { class: 'btn big gbtn', onclick: () => signIn() }, googleIcon(), 'Google দিয়ে চালিয়ে যাও'))); return; }
+  const tabs = h('div', { class: 'tabs' }), box = h('div', {});
+  app.append(tabs, box);
+  let turn = 0;
+  const open = async k => {
+    const t = ++turn, tab = TABS.find(x => x[0] === k) || TABS[0], into = h('div', {});
+    $$('.tab', tabs).forEach(b => b.classList.toggle('on', b.dataset.k === tab[0]));
+    box.replaceChildren(h('div', { class: 'center', style: 'padding:40px' }, h('span', { class: 'spin' })));
+    try { await tab[2](into); } catch (e) { into.append(h('div', { class: 'card warn' }, errText(e))); }
+    if (t === turn) box.replaceChildren(into);
+  };
+  tabs.append(...TABS.map(([k, t]) => h('button', { class: 'tab', dataset: { k }, onclick: () => { history.replaceState(null, '', `#${k}`); open(k); } }, t)));
+  window.addEventListener('hashchange', () => open(location.hash.slice(1)));
+  open(location.hash.slice(1));
+}
+main().catch(e => app.replaceChildren(h('div', { class: 'card warn' }, errText(e))));

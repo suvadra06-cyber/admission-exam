@@ -1,15 +1,15 @@
 {
   "id": "./",
-  "name": "Ovikkha · অভীক্ষা",
-  "short_name": "Ovikkha",
-  "description": "ভর্তি পরীক্ষার প্রস্তুতি: আসল প্রশ্নব্যাংক, OMR শিটে মক টেস্ট, পরীক্ষকের প্রাইভেট পরীক্ষা।",
+  "name": "Othoi",
+  "short_name": "Othoi",
+  "description": "ভর্তি পরীক্ষার প্রস্তুতি: আসল প্রশ্নব্যাংক, মক টেস্ট, লাইভ পরীক্ষা, পরীক্ষকের প্রাইভেট পরীক্ষা।",
   "lang": "bn",
   "start_url": "./index.html?source=app",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#f5f4fb",
-  "theme_color": "#4b2fd9",
+  "background_color": "#faf9f7",
+  "theme_color": "#faf9f7",
   "categories": [
     "education"
   ],
@@ -35,8 +35,8 @@
   ],
   "shortcuts": [
     {
-      "name": "প্র্যাকটিস",
-      "short_name": "প্র্যাকটিস",
+      "name": "অনুশীলন",
+      "short_name": "অনুশীলন",
       "url": "./practice.html",
       "icons": [
         {

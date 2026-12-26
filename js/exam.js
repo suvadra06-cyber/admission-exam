@@ -1,32 +1,30 @@
 import { mathEl } from './math.js';
 import { sb, configured, $, $$, h, getUser, getProfile, renderTopbar, signIn, googleIcon, notConfiguredBox,
-  fmtMarks, toast, errText, labelsFor, bnNum, serverOffset, qparam, codeFrom } from './common.js';
-import { startGuard } from './guard.js';
+  fmtMarks, toast, errText, rawError, labelsFor, bnNum, serverOffset, qparam, codeFrom, sheet, enterExam, deviceId, icon } from './common.js';
+import { photoButtons, blobToBase64 } from './photo.js';
+import { trackSwitches } from './guard.js';
 
 const app = $('#app');
 const state = {
-  exam: null, attempt: null, questions: [], answers: new Map(), pending: new Set(),
+  exam: null, attempt: null, questions: [], answers: new Map(), written: new Map(), pending: new Set(),
   offset: 0, timerId: null, finishing: false,
 };
 
 function modal(title, body, buttons) {
   return new Promise(resolve => {
-    const back = h('div', { class: 'modal-back' });
-    const close = v => { back.remove(); resolve(v); };
-    back.append(h('div', { class: 'modal' }, h('h3', {}, title), body,
-      h('div', { class: 'actions' }, ...buttons.map(b => h('button', { class: `btn ${b.cls || ''}`, onclick: () => close(b.value) }, b.label)))));
-    document.body.append(back);
+    let v = false;
+    const close = sheet(h('div', {}, h('h3', {}, title), body,
+      h('div', { class: 'actions' }, ...buttons.map(b => h('button', { class: `btn ${b.cls || ''}`, onclick: () => { v = b.value; close(); } }, b.label)))),
+    { onClose: () => resolve(v) });
   });
 }
 
-function totalFor(exam, chosen) {
-  return exam.sections.filter(s => chosen.includes(s.key)).reduce((n, s) => n + s.count, 0);
-}
-
 const JOIN = qparam('c');
-let guard = null;
+let tracker = null;
 const tokenKey = () => `join_${JOIN}`;
-const savedJoin = () => { try { return JSON.parse(localStorage.getItem(tokenKey()) || 'null'); } catch { return null; } };
+// Kept for this tab only: once the tab is closed, the name and the link to the attempt are forgotten here.
+const savedJoin = () => { try { return JSON.parse(sessionStorage.getItem(tokenKey()) || 'null'); } catch { return null; } };
+const keepJoin = d => { try { sessionStorage.setItem(tokenKey(), JSON.stringify({ attempt: d.attempt, token: d.token })); } catch { /* private mode */ } };
 const tok = () => state.token || null;
 
 async function main() {
@@ -37,7 +35,7 @@ async function main() {
   app.innerHTML = '';
   state.offset = await serverOffset();
 
-  if (JOIN != null) return joinMain(user);
+  if (JOIN != null || !qparam('id')) return joinMain(user);
 
   const id = qparam('id');
   if (!user) {
@@ -47,7 +45,7 @@ async function main() {
   }
   const { data: exam, error } = await sb.from('ex_exams').select('*').eq('id', id).maybeSingle();
   if (error || !exam) { app.append(h('div', { class: 'card warn' }, 'পরীক্ষাটি পাওয়া যায়নি।')); return; }
-  if (exam.visibility === 'private' && exam.share_code) { location.replace(`join.html?c=${exam.share_code}`); return; }
+  if (exam.share_code) { location.replace(`join.html?c=${exam.share_code}`); return; }
   state.exam = exam;
 
   const { data: att } = await sb.from('ex_attempts').select('id, finished_at').eq('exam_id', id).eq('user_id', user.id).maybeSingle();
@@ -73,10 +71,14 @@ async function joinMain(user) {
   if (user) {
     const { data: att } = await sb.from('ex_attempts').select('id, finished_at').eq('exam_id', info.id).eq('user_id', user.id).maybeSingle();
     if (att) { state.attemptId = att.id; return att.finished_at ? goResult() : startPaper(); }
-  } else if (saved?.token) {
-    const { data } = await sb.rpc('ex_join_start', { p_code: code, p_name: null, p_sections: null, p_token: saved.token });
-    if (data?.attempt) { state.attemptId = data.attempt; state.token = data.token; return data.finished ? goResult() : startPaper(); }
+  } else if (!(qparam('again') && !saved)) {
+    // the attempt of this tab, or one still running on this browser (after a crash, say)
+    const { data, error: err } = await sb.rpc('ex_join_start', { p_code: code, p_name: null, p_sections: null, p_token: saved?.token || null, p_device: deviceId() });
+    if (data?.attempt) { state.attemptId = data.attempt; state.token = data.token; keepJoin(data); return data.finished ? goResult() : startPaper(); }
+    if (err && /already submitted/i.test(rawError(err))) { app.append(h('div', { class: 'card warn join-card' }, h('h2', {}, info.title), errText(err))); return; }
   }
+  if (!info.member) { app.append(h('div', { class: 'card warn join-card' }, h('h2', {}, info.title), user ? `এই পরীক্ষা শুধু “${info.community || ''}” কমিউনিটির সদস্যদের জন্য।` : 'সাইন ইন করো।',
+    user ? null : h('button', { class: 'btn big gbtn', onclick: () => signIn() }, googleIcon(), 'Google দিয়ে চালিয়ে যাও'))); return; }
   if (info.status !== 'published') { app.append(h('div', { class: 'card warn join-card' }, 'এই পরীক্ষা এখন বন্ধ।')); return; }
   if (!user && !info.allow_guests) {
     app.append(h('div', { class: 'card center join-card' }, h('h2', {}, info.title), h('p', { class: 'muted' }, 'এই পরীক্ষা দিতে সাইন ইন লাগবে।'),
@@ -84,10 +86,10 @@ async function joinMain(user) {
     return;
   }
   showIntro(async (chosen, name) => {
-    const { data, error: err } = await sb.rpc('ex_join_start', { p_code: code, p_name: name || null, p_sections: chosen, p_token: null });
+    const { data, error: err } = await sb.rpc('ex_join_start', { p_code: code, p_name: name || null, p_sections: chosen, p_token: null, p_device: deviceId() });
     if (err) throw err;
     state.attemptId = data.attempt;
-    if (!user) { state.token = data.token; localStorage.setItem(tokenKey(), JSON.stringify({ attempt: data.attempt, token: data.token })); }
+    if (!user) { state.token = data.token; keepJoin(data); }
     if (data.finished) { goResult(); return 'done'; }
   }, !user);
 }
@@ -113,7 +115,7 @@ function showIntro(begin, askName = false) {
   const choice = groups.map(([g, k]) => {
     const opts = e.sections.filter(s => s.group === g);
     picks[g] = new Set();
-    return h('div', { class: 'card' },
+    return h('div', { class: 'card join-card' },
       h('h2', {}, k === 1 ? 'ঐচ্ছিক বিষয় বেছে নাও' : `${bnNum(k)}টি ঐচ্ছিক বিষয় বেছে নাও`),
       h('div', { class: 'row' }, ...opts.map(s => h('label', { class: 'opt', style: 'border:1px solid var(--line)' },
         h('input', { type: k === 1 ? 'radio' : 'checkbox', name: `g_${g}`, value: s.key, onchange: ev => {
@@ -123,21 +125,20 @@ function showIntro(begin, askName = false) {
         h('span', {}, `${s.name_bn || s.name} (${bnNum(s.count)}টি প্রশ্ন)`)))));
   });
 
-  const nameInp = askName ? h('input', { type: 'text', placeholder: 'তোমার নাম', maxlength: 60, autocomplete: 'name' }) : null;
-  const rules = h('div', { class: 'card' },
-    h('span', { class: 'badge omr' }, 'নির্দেশনা'),
-    h('h2', { style: 'margin-top:8px' }, e.title),
+  const nameInp = askName ? h('input', { type: 'text', placeholder: 'তোমার নাম', maxlength: 60, autocomplete: 'off' }) : null;
+  const total = compulsory.reduce((n, x) => n + x.count, 0);
+  const fact = (ic, t) => h('div', { class: 'fact' }, icon(ic), h('span', {}, t));
+  const rules = h('div', { class: 'card join-card' },
+    h('h1', {}, e.title),
     e.host ? h('div', { class: 'join-host' }, `পরীক্ষক: ${e.host}`) : null,
-    e.instructions ? h('p', {}, e.instructions) : null,
-    h('ul', {},
-      h('li', {}, `সময়: ${bnNum(e.duration_min)} মিনিট। পাতা বন্ধ করলেও সময় চলতে থাকবে।`),
-      h('li', {}, `প্রতি সঠিক উত্তরে ${bnNum(fmtMarks(e.marks_correct))} নম্বর` + (Number(e.marks_wrong) > 0 ? `, প্রতি ভুলে ${bnNum(fmtMarks(e.marks_wrong))} কাটা যাবে।` : ', ভুলে নম্বর কাটা নেই।')),
-      h('li', {}, `বিষয়: ${compulsory.map(s => `${s.name_bn || s.name} ${bnNum(s.count)}টি`).join(', ')}` + (groups.length ? ', আর একটি ঐচ্ছিক বিষয়।' : '')),
-      h('li', {}, h('b', {}, 'একবার বৃত্ত ভরাট করলে উত্তর আর বদলানো যাবে না।')),
-      h('li', {}, 'অন্য ট্যাব বা অ্যাপে গেলে পরীক্ষক তা দেখতে পাবেন। কপি বা প্রিন্ট বন্ধ থাকবে।')),
+    e.instructions ? h('p', { class: 'intro-note' }, e.instructions) : null,
+    h('div', { class: 'fact-grid' },
+      fact('clock', `${bnNum(e.duration_min)} মিনিট`), fact('list', `${bnNum(e.questions ?? total)}টি প্রশ্ন`),
+      fact('check', `সঠিকে +${bnNum(fmtMarks(e.marks_correct))}`), fact('cross', Number(e.marks_wrong) > 0 ? `ভুলে −${bnNum(fmtMarks(e.marks_wrong))}` : 'ভুলে কাটা নেই'),
+      fact('lock', 'উত্তর একবারই'), fact('eye', 'ট্যাব বদল গোনা হয়'), e.written ? fact('camera', `লিখিত ${bnNum(e.written)}টি`) : null),
     nameInp ? h('label', { class: 'field' }, h('span', {}, 'নাম'), nameInp) : null);
 
-  const startBtn = h('button', { class: 'btn big omr', onclick: async () => {
+  const startBtn = h('button', { class: 'btn big', onclick: async () => {
     const chosen = groups.flatMap(([g]) => [...picks[g]]);
     for (const [g, k] of groups) if (picks[g].size !== k) { toast('ঐচ্ছিক বিষয় বেছে নাও।', 'bad'); return; }
     const name = nameInp ? nameInp.value.trim() : '';
@@ -147,7 +148,24 @@ function showIntro(begin, askName = false) {
     startPaper();
   } }, 'পরীক্ষা শুরু');
 
-  app.append(rules, ...choice, h('div', { class: 'center' }, startBtn));
+  const box = h('div', { class: 'center' }, startBtn);
+  if (e.live && e.starts_at) {
+    // everyone waits for the same moment, counted on the server's clock
+    const now = () => Date.now() + state.offset, start = new Date(e.starts_at).getTime(), end = new Date(e.ends_at).getTime();
+    if (now() >= end) { app.append(rules, h('div', { class: 'card warn join-card' }, 'লাইভ পরীক্ষা শেষ।')); return; }
+    const n = [0, 1, 2, 3].map(() => h('b', {}, '০০'));
+    const clock = h('div', { class: 'card join-card live-wait' }, h('span', { class: 'badge live' }, 'লাইভ'), h('div', { class: 'small muted' }, new Date(start).toLocaleString('bn-BD', { weekday: 'long', day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit' })),
+      h('div', { class: 'count' }, ...['দিন', 'ঘণ্টা', 'মিনিট', 'সেকেন্ড'].map((t, i) => h('div', {}, n[i], h('span', {}, t)))));
+    const tickWait = () => {
+      const s = Math.max(0, Math.ceil((start - now()) / 1000));
+      [Math.floor(s / 86400), Math.floor(s / 3600) % 24, Math.floor(s / 60) % 60, s % 60].forEach((v, i) => { n[i].textContent = bnNum(String(v).padStart(2, '0')); });
+      startBtn.disabled = s > 0;
+      if (!s) { clearInterval(t); clock.querySelector('.count').replaceWith(h('div', { class: 'live-on' }, 'পরীক্ষা চলছে')); }
+    };
+    const t = setInterval(tickWait, 250); app.append(rules, ...choice, clock, box); tickWait();
+    return;
+  }
+  app.append(rules, ...choice, box);
 }
 
 async function startPaper() {
@@ -160,13 +178,13 @@ async function startPaper() {
   if (state.attempt.finished_at) return goResult();
   state.questions = data.questions || [];
   for (const a of data.answers || []) state.answers.set(a.question_id, a.choice);
+  state.written = new Map(Object.entries(data.written || {}));
   if (remainingMs() <= 0) return finish(true);
-  document.body.classList.add('in-exam');
-  document.getElementById('tabbar')?.remove();
+  enterExam();
   renderPaper();
-  const who = state.attempt.name || state.user?.user_metadata?.full_name || state.user?.email?.split('@')[0] || '';
-  guard = startGuard({ name: who, log: kind => sb.rpc('ex_attempt_event', { p_attempt: state.attemptId, p_token: tok(), p_kind: kind })
-    .then(({ data: n }) => { if (typeof n === 'number') showSwitches(n); }) });
+  showSwitches(state.attempt.tab_switches || 0);
+  tracker = trackSwitches({ start: state.attempt.tab_switches || 0, onCount: showSwitches,
+    send: async n => { const { error: err } = await sb.rpc('ex_tab_switch', { p_attempt: state.attemptId, p_token: tok(), p_count: n }); return !err; } });
   tick();
   state.timerId = setInterval(tick, 500);
 }
@@ -208,10 +226,10 @@ function renderPaper() {
     progress,
     h('span', { class: 'tabcount', id: 'tabcount', hidden: true }),
     h('div', { class: 'spacer' }),
-    h('button', { class: 'btn omr', onclick: () => askSubmit() }, 'জমা দাও'));
+    h('button', { class: 'btn', onclick: () => askSubmit() }, 'জমা দাও'));
 
   const tabs = h('div', { class: 'tabs' },
-    h('button', { class: 'tab on', onclick: ev => filterSec(null, ev.target) }, 'All'),
+    h('button', { class: 'tab on', onclick: ev => filterSec(null, ev.target) }, 'সব'),
     ...secs.map(s => h('button', { class: 'tab', onclick: ev => filterSec(s.key, ev.target) }, s.name_bn || s.name)));
 
   const paper = h('div', { id: 'paper' });
@@ -222,51 +240,53 @@ function renderPaper() {
   }
   if (!total) paper.append(h('div', { class: 'card warn' }, 'এই পরীক্ষায় এখনো প্রশ্ন নেই।'));
 
-  const bigOmr = localStorage.getItem('omr_big') === '1';
-  const omr = h('aside', { class: 'omr' },
-    h('div', { class: 'omr-title' }, h('b', {}, 'উত্তরপত্র'), h('span', {}, 'OMR ANSWER SHEET')),
-    h('h4', {}, h('span', { class: 'small' }, e.title), h('span', { id: 'omr-count' })),
-    h('p', { class: 'omr-hint' }, 'প্রতি প্রশ্নে একটি বৃত্ত। ভরাট বৃত্ত বদলানো যাবে না।'));
-  for (const s of secs) {
-    const list = state.questions.filter(q => q.section_key === s.key);
-    if (!list.length) continue;
-    omr.append(h('div', { class: 'omr-sec' }, s.name_bn || s.name));
-    const grid = h('div', { class: 'omr-grid', style: `--rows:${Math.min(25, Math.ceil(list.length / 2))}` });
-    for (const q of list) {
-      grid.append(h('div', { class: 'omr-row', id: `omr-${q.id}`, dataset: { q: q.id } },
-        h('span', { class: 'n', onclick: () => document.getElementById(`q-${q.id}`)?.scrollIntoView({ behavior: 'smooth' }) }, bnNum(q.number)),
-        ...L.map((l, i) => h('span', { class: 'bubble sm', dataset: { i }, onclick: () => choose(q, i) }, l))));
-    }
-    omr.append(grid);
-  }
-
   app.innerHTML = '';
-  const layout = h('div', { class: `exam-layout${bigOmr ? ' big-omr' : ''}` }, paper, omr);
-  head.insertBefore(h('button', { class: 'btn ghost small sheet-toggle', onclick: ev => {
-    const on = layout.classList.toggle('big-omr');
-    localStorage.setItem('omr_big', on ? '1' : '0');
-    ev.currentTarget.textContent = on ? 'ছোট OMR' : 'বড় OMR';
-  } }, bigOmr ? 'ছোট OMR' : 'বড় OMR'), head.querySelector('.spacer').nextSibling);
-  app.append(head, tabs, layout);
+  app.append(head, secs.length > 1 ? tabs : null || '', h('div', { class: 'exam-paper' }, paper));
   refreshAll();
 }
 
 function questionCard(q, L) {
   const showImg = q.image_url && (q.body_as_image || !q.body);
-  const card = h('div', { class: 'qcard', id: `q-${q.id}`, dataset: { sec: q.section_key } },
-    h('div', { class: 'qtop' },
-      h('span', { class: 'qnum' }, `${bnNum(q.number)}.`),
-      h('div', { style: 'flex:1' },
-        showImg ? null : mathEl('div', { class: 'qbody' }, q.body),
-        q.image_url ? h('img', { class: 'qimg', src: q.image_url, alt: `Question ${q.number}`, loading: 'lazy' }) : null),
-      h('span', { class: 'lockmark', id: `lock-${q.id}` })),
-    h('div', { class: 'opts' }, ...L.map((l, i) => {
+  const top = h('div', { class: 'qtop' }, h('span', { class: 'qnum' }, `${bnNum(q.number)}.`),
+    h('div', { class: 'qtext' }, showImg ? null : mathEl('div', { class: 'qbody' }, q.body),
+      q.image_url ? h('img', { class: 'qimg', src: q.image_url, alt: `প্রশ্ন ${bnNum(q.number)}`, loading: 'lazy' }) : null),
+    q.qtype === 'written' ? h('span', { class: 'badge gray' }, `${bnNum(fmtMarks(q.marks || 1))} নম্বর`) : h('span', { class: 'lockmark', id: `lock-${q.id}` }));
+  if (q.qtype === 'written') return h('div', { class: 'qcard written', id: `q-${q.id}`, dataset: { sec: q.section_key } }, top, writtenBox(q));
+  return h('div', { class: 'qcard', id: `q-${q.id}`, dataset: { sec: q.section_key } }, top,
+    h('div', { class: 'opts' }, ...L.slice(0, Math.max(4, (q.options || []).length)).map((l, i) => {
       const text = (q.options || [])[i] || '';
-      return h('div', { class: 'opt', dataset: { i }, onclick: () => choose(q, i) },
-        h('span', { class: 'bubble', dataset: { i } }, l),
-        mathEl('span', {}, showImg && !text ? '' : text));
+      return h('div', { class: 'opt', dataset: { i }, onclick: () => choose(q, i) }, h('span', { class: 'bubble', dataset: { i } }, l), mathEl('span', {}, showImg && !text ? '' : text));
     })));
-  return card;
+}
+
+// A written answer: photos of the page, straightened on this phone and sent one by one.
+function writtenBox(q) {
+  const thumbs = h('div', { class: 'w-pages' });
+  const n = () => state.written.get(q.id) || 0;
+  const mine = [];
+  const paint = () => {
+    thumbs.replaceChildren(...Array.from({ length: n() }, (_, i) => h('div', { class: 'w-page' }, mine[i] ? h('img', { src: mine[i], alt: '' }) : icon('note'), h('span', {}, `পাতা ${bnNum(i + 1)}`))),
+      n() ? h('button', { class: 'linkbtn', onclick: async () => {
+        const { error } = await sb.rpc('ex_written_clear', { p_attempt: state.attemptId, p_token: tok(), p_question: q.id });
+        if (error) return toast(errText(error), 'bad');
+        state.written.delete(q.id); mine.length = 0; paint(); refreshCounts();
+      } }, 'সব সরিয়ে আবার দাও') : '');
+  };
+  const send = async blob => {
+    const wait = h('div', { class: 'w-page busy' }, h('span', { class: 'spin' })); thumbs.append(wait);
+    const image = await blobToBase64(blob);
+    let err;
+    for (let t = 0; t < 3; t++) {
+      const { data, error } = await sb.functions.invoke('written', { body: { action: 'send', attempt: state.attemptId, token: tok(), question: q.id, image } });
+      if (!error && data?.pages) { state.written.set(q.id, data.pages); mine[data.pages - 1] = URL.createObjectURL(blob); err = null; break; }
+      err = error; try { const j = await error?.context?.json(); if (j?.error) { err = new Error(j.error); break; } } catch { /* network: try again */ }
+      await new Promise(r => setTimeout(r, 1200));
+    }
+    paint(); refreshCounts();
+    if (err) toast(errText(err), 'bad'); else toast('পাতাটি জমা হয়েছে', 'good');
+  };
+  paint();
+  return h('div', { class: 'w-box' }, thumbs, photoButtons(send, { count: n }));
 }
 
 function filterSec(key, btn) {
@@ -278,8 +298,8 @@ function refreshQuestion(q) {
   const choice = state.answers.get(q.id);
   const pending = state.pending.has(q.id);
   const locked = choice != null;
-  for (const root of [document.getElementById(`q-${q.id}`), document.getElementById(`omr-${q.id}`)]) {
-    if (!root) continue;
+  for (const root of [document.getElementById(`q-${q.id}`)]) {
+    if (!root || q.qtype === 'written') continue;
     root.classList.toggle('locked', locked || pending);
     root.querySelectorAll('.bubble').forEach(b => {
       const i = Number(b.dataset.i);
@@ -289,13 +309,13 @@ function refreshQuestion(q) {
     root.querySelectorAll('.opt').forEach(o => o.classList.toggle('chosen', locked && Number(o.dataset.i) === choice));
   }
   const lm = document.getElementById(`lock-${q.id}`);
-  if (lm) lm.textContent = locked ? '🔒' : '';
+  if (lm) lm.replaceChildren(...(locked ? [icon('lock')] : []));
 }
 
+const doneCount = () => state.answers.size + [...state.written.values()].filter(Boolean).length;
 function refreshCounts() {
-  const n = state.answers.size, total = state.questions.length;
+  const n = doneCount(), total = state.questions.length;
   const p = $('#progress'); if (p) p.textContent = `${bnNum(n)}/${bnNum(total)}`;
-  const c = $('#omr-count'); if (c) c.textContent = `${n}/${total}`;
 }
 
 function refreshAll() { state.questions.forEach(refreshQuestion); refreshCounts(); }
@@ -305,13 +325,13 @@ async function choose(q, i) {
   if (state.answers.has(q.id) || state.pending.has(q.id)) { toast('এই উত্তর লক হয়ে গেছে।'); return; }
   if (remainingMs() <= 0) { toast('সময় শেষ।', 'bad'); return; }
   state.pending.add(q.id);
-  for (const root of [document.getElementById(`q-${q.id}`), document.getElementById(`omr-${q.id}`)]) if (root) root.dataset.pendingChoice = i;
+  const root = document.getElementById(`q-${q.id}`); if (root) root.dataset.pendingChoice = i;
   refreshQuestion(q);
   const { data, error } = await sb.rpc('ex_join_answer', { p_attempt: state.attemptId, p_token: tok(), p_question: q.id, p_choice: i });
   state.pending.delete(q.id);
   if (error) {
     toast(errText(error), 'bad');
-    if (/time is over|already submitted/i.test(errText(error))) finish(true);
+    if (/time is over|already submitted/i.test(rawError(error))) finish(true);
   } else {
     state.answers.set(q.id, data.choice);
   }
@@ -320,10 +340,10 @@ async function choose(q, i) {
 }
 
 async function askSubmit() {
-  const left = state.questions.length - state.answers.size;
+  const left = state.questions.length - doneCount();
   const ok = await modal('জমা দেবে?',
     h('p', {}, left > 0 ? `${bnNum(left)}টি প্রশ্নের উত্তর দেওয়া হয়নি। ` : '', 'জমা দেওয়ার পর আর উত্তর দেওয়া যাবে না।'),
-    [{ label: 'ফিরে যাও', cls: 'ghost', value: false }, { label: 'জমা দাও', cls: 'omr', value: true }]);
+    [{ label: 'ফিরে যাও', cls: 'ghost', value: false }, { label: 'জমা দাও', value: true }]);
   if (ok) finish(false);
 }
 
@@ -336,7 +356,7 @@ async function finish(auto) {
   for (let k = 0; k < 20 && state.pending.size; k++) await new Promise(r => setTimeout(r, 250));
   const { error } = await sb.rpc('ex_join_finish', { p_attempt: state.attemptId, p_token: tok() });
   if (error) { state.finishing = false; toast(errText(error), 'bad'); return; }
-  guard?.stop();
+  tracker?.stop();
   goResult();
 }
 

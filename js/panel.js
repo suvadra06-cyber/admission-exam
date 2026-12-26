@@ -1,16 +1,16 @@
 // Admin panel: owner and admins manage people, examiner requests, exams, notices and settings.
 import { sb, configured, $, h, getUser, getProfile, renderTopbar, signIn, googleIcon, notConfiguredBox,
-  toast, errText, ROLE_NAME, isAdmin } from './common.js';
+  toast, errText, ROLE_NAME, isAdmin, bnNum, ask, sheet } from './common.js';
 
 const app = $('#app');
 const me = { profile: null, owner: false };
 const TABS = [
-  ['overview', 'Overview'], ['users', 'People'], ['requests', 'Examiner requests'],
-  ['exams', 'Exams'], ['notices', 'Notices'], ['ai', 'AI helper'], ['settings', 'Settings'], ['log', 'Activity log'],
+  ['overview', 'সারাংশ'], ['users', 'মানুষ'], ['requests', 'অনুরোধ'],
+  ['exams', 'পরীক্ষা'], ['marks', 'নম্বর'], ['notices', 'নোটিশ'], ['ai', 'AI'], ['settings', 'সেটিংস'], ['log', 'কার্যলিপি'],
 ];
 
-const when = t => t ? new Date(t).toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
-const roleBadge = p => h('span', { class: `badge role-${p.suspended ? 'suspended' : p.role}` }, p.suspended ? 'Suspended' : ROLE_NAME[p.role] || p.role);
+const when = t => t ? new Date(t).toLocaleString('bn-BD', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
+const roleBadge = p => h('span', { class: `badge role-${p.suspended ? 'suspended' : p.role}` }, p.suspended ? 'স্থগিত' : ROLE_NAME[p.role] || p.role);
 
 async function main() {
   if (!configured) { app.innerHTML = ''; app.append(notConfiguredBox()); return; }
@@ -19,11 +19,11 @@ async function main() {
   renderTopbar(user, profile);
   app.innerHTML = '';
   if (!user) {
-    app.append(h('div', { class: 'card center' }, h('h2', {}, 'Admin panel'), h('button', { class: 'btn big', onclick: () => signIn() }, googleIcon(), 'Sign in with Google')));
+    app.append(h('div', { class: 'card center' }, h('h2', {}, 'অ্যাডমিন'), h('button', { class: 'btn big gbtn', onclick: () => signIn() }, googleIcon(), 'Google দিয়ে চালিয়ে যাও')));
     return;
   }
   if (!isAdmin(profile)) {
-    app.append(h('div', { class: 'card warn' }, h('h2', {}, 'Admins only'), h('p', {}, 'The admin panel is for the site owner and the admins they choose.')));
+    app.append(h('div', { class: 'card warn' }, 'এই পাতা মালিক ও অ্যাডমিনের জন্য।'));
     return;
   }
   me.profile = profile;
@@ -31,7 +31,7 @@ async function main() {
 
   const nav = h('div', { class: 'tabs' });
   const body = h('div', { id: 'panel-body' });
-  app.append(h('h1', {}, 'Admin panel'), nav, body);
+  app.append(h('h1', {}, 'অ্যাডমিন'), nav, body);
 
   const show = async key => {
     history.replaceState(null, '', `#${key}`);
@@ -66,40 +66,41 @@ async function rpc(name, args) {
 async function overview() {
   const o = await rpc('ex_admin_overview');
   const tile = (n, label, tab) => h('button', { class: 'stat', onclick: tab ? () => me.show(tab) : null },
-    h('div', { class: 'stat-n' }, String(n ?? 0)), h('div', { class: 'small muted' }, label));
+    h('div', { class: 'stat-n' }, bnNum(n ?? 0)), h('div', { class: 'small muted' }, label));
   return h('div', {},
-    o.requests ? h('div', { class: 'card notice' }, h('b', {}, `${o.requests} examiner request${o.requests > 1 ? 's' : ''} waiting. `),
-      h('a', { href: '#requests', onclick: e => { e.preventDefault(); me.show('requests'); } }, 'Review them')) : null,
+    o.requests ? h('div', { class: 'card notice' }, h('b', {}, `${bnNum(o.requests)}টি পরীক্ষক অনুরোধ আছে। `),
+      h('a', { href: '#requests', onclick: e => { e.preventDefault(); me.show('requests'); } }, 'দেখো')) : null,
     h('div', { class: 'stat-grid' },
-      tile(o.users, 'People signed up', 'users'),
-      tile(o.examinees, 'Examinees', 'users'),
-      tile(o.examiners, 'Examiners', 'users'),
-      tile(o.admins, 'Owner and admins', 'users'),
-      tile(o.suspended, 'Suspended', 'users'),
-      tile(o.exams, 'Exams', 'exams'),
-      tile(o.published, 'Open now', 'exams'),
-      tile(o.finished, 'Answer sheets submitted', null),
-      tile(o.today, 'Exams started in the last 24 hours', null)),
-    h('p', { class: 'small muted' }, o.needs_approval ? 'New examiners need approval.' : 'New examiners are approved straight away.'));
+      tile(o.users, 'মোট মানুষ', 'users'),
+      tile(o.examinees, 'শিক্ষার্থী', 'users'),
+      tile(o.examiners, 'পরীক্ষক', 'users'),
+      tile(o.admins, 'অ্যাডমিন', 'users'),
+      tile(o.suspended, 'স্থগিত', 'users'),
+      tile(o.exams, 'পরীক্ষা', 'exams'),
+      tile(o.published, 'এখন চালু', 'exams'),
+      tile(o.finished, 'জমা উত্তরপত্র', null),
+      tile(o.today, 'গত ২৪ ঘণ্টায় শুরু', null)),
+    h('p', { class: 'small muted' }, o.needs_approval ? 'নতুন পরীক্ষকের অনুমোদন লাগে।' : 'নতুন পরীক্ষক সাথে সাথে অনুমোদিত হয়।'));
 }
 
 // ---------------------------------------------------------------- people
 async function users() {
-  const search = h('input', { type: 'search', placeholder: 'Search by name or email' });
+  const search = h('input', { type: 'search', placeholder: 'নাম বা ইমেইল' });
   const filter = h('select', {},
-    h('option', { value: '' }, 'Everyone'), h('option', { value: 'owner' }, 'Owner'), h('option', { value: 'admin' }, 'Admins'),
-    h('option', { value: 'examiner' }, 'Examiners'), h('option', { value: 'examinee' }, 'Examinees'), h('option', { value: 'suspended' }, 'Suspended'));
+    h('option', { value: '' }, 'সবাই'), h('option', { value: 'owner' }, 'মালিক'), h('option', { value: 'admin' }, 'অ্যাডমিন'),
+    h('option', { value: 'examiner' }, 'পরীক্ষক'), h('option', { value: 'examinee' }, 'শিক্ষার্থী'), h('option', { value: 'suspended' }, 'স্থগিত'));
   const list = h('div', {});
   const load = async () => {
     list.innerHTML = '';
-    list.append(h('div', { class: 'muted small' }, 'Loading…'));
+    list.append(h('div', { class: 'muted small' }, 'লোড হচ্ছে…'));
     let rows;
     try { rows = await rpc('ex_admin_users', { p_search: search.value.trim() || null }); }
     catch (e) { list.innerHTML = ''; list.append(errText(e)); return; }
     const f = filter.value;
+    const { data: prem } = await sb.from('ex_profiles').select('id, premium').eq('premium', true); const has = new Set((prem || []).map(p => p.id)); (rows || []).forEach(r => { r.premium = has.has(r.id); });
     rows = (rows || []).filter(r => !f || (f === 'suspended' ? r.suspended : r.role === f));
     list.innerHTML = '';
-    if (!rows.length) { list.append(h('p', { class: 'muted' }, 'Nobody matches.')); return; }
+    if (!rows.length) { list.append(h('p', { class: 'muted' }, 'কেউ মেলেনি।')); return; }
     for (const r of rows) list.append(userRow(r, load));
   };
   let t;
@@ -107,6 +108,17 @@ async function users() {
   filter.addEventListener('change', load);
   await load();
   return h('div', {}, h('div', { class: 'row', style: 'margin-bottom:12px' }, search, filter), list);
+}
+
+// Why someone is suspended (may be left empty). Resolves to null when cancelled.
+function askReason(name) {
+  return new Promise(ok => {
+    let v = null;
+    const inp = h('input', { type: 'text', placeholder: 'কারণ (ঐচ্ছিক)' });
+    const close = sheet(h('div', { class: 'stack' }, h('h3', {}, `${name}-কে স্থগিত করবে?`), inp,
+      h('div', { class: 'actions' }, h('button', { class: 'btn ghost', onclick: () => close() }, 'ফিরে যাও'),
+        h('button', { class: 'btn danger', onclick: () => { v = inp.value.trim(); close(); } }, 'স্থগিত করো'))), { onClose: () => ok(v) });
+  });
 }
 
 function userRow(r, reload) {
@@ -118,55 +130,56 @@ function userRow(r, reload) {
     h('option', { value: x, selected: x === r.role, disabled: x === 'owner' }, ROLE_NAME[x])));
   sel.addEventListener('change', async () => {
     const to = sel.value;
-    if (to === 'admin' && !confirm(`Make ${r.full_name || r.email} an admin? Admins can manage people, exams and notices.`)) { sel.value = r.role; return; }
+    if (to === 'admin' && !await ask('অ্যাডমিন বানাবে?', `${r.full_name || r.email} মানুষ, পরীক্ষা, নোটিশ আর প্রশ্নব্যাংক বদলাতে পারবে।`, 'হ্যাঁ, বানাও')) { sel.value = r.role; return; }
     const { error } = await sb.rpc('ex_admin_set_role', { p_user: r.id, p_role: to });
     if (error) { sel.value = r.role; return toast(errText(error), 'bad'); }
-    toast(`${r.full_name || 'They'} ${to === 'admin' ? 'is now an admin' : `is now an ${to}`}.`, 'good');
+    toast(`${r.full_name || 'এই মানুষটি'} এখন ${ROLE_NAME[to]}।`, 'good');
     reload();
   });
   const susp = canTouch ? h('button', { class: `btn small ${r.suspended ? 'ghost' : 'danger'}`, onclick: async () => {
     let reason = null;
     if (!r.suspended) {
-      reason = prompt(`Suspend ${r.full_name || r.email}? They won't be able to take or set exams.\nReason (optional):`, '');
+      reason = await askReason(r.full_name || r.email);
       if (reason === null) return;
     }
     const { error } = await sb.rpc('ex_admin_set_suspended', { p_user: r.id, p_on: !r.suspended, p_reason: reason || null });
     if (error) return toast(errText(error), 'bad');
-    toast(r.suspended ? 'Unsuspended.' : 'Suspended.', 'good');
+    toast(r.suspended ? 'আবার চালু হয়েছে।' : 'স্থগিত করা হয়েছে।', 'good');
     reload();
-  } }, r.suspended ? 'Unsuspend' : 'Suspend') : null;
+  } }, r.suspended ? 'চালু করো' : 'স্থগিত করো') : null;
 
   return h('div', { class: 'card user-row' },
     r.avatar_url ? h('img', { class: 'avatar', src: r.avatar_url, alt: '', referrerpolicy: 'no-referrer' }) : h('div', { class: 'avatar' }),
     h('div', { class: 'grow' },
-      h('div', {}, h('b', {}, r.full_name || '(no name)'), ' ', roleBadge(r), self ? h('span', { class: 'small muted' }, ' (you)') : null,
-        r.requested_role ? h('span', { class: 'badge warn', style: 'margin-left:6px' }, 'wants examiner') : null),
+      h('div', {}, h('b', {}, r.full_name || '(নাম নেই)'), ' ', roleBadge(r), self ? h('span', { class: 'small muted' }, ' (তুমি)') : null,
+        r.requested_role ? h('span', { class: 'badge warn', style: 'margin-left:6px' }, 'পরীক্ষক হতে চায়') : null),
       h('div', { class: 'small muted' }, r.email || ''),
-      h('div', { class: 'small muted' }, `Joined ${when(r.created_at)}. ${r.exams_made} exams made, ${r.attempts} exams taken`
-        + (r.last_attempt ? `, last on ${when(r.last_attempt)}` : '') + '.'),
-      r.suspended && r.suspended_reason ? h('div', { class: 'small', style: 'color:var(--bad)' }, `Suspended: ${r.suspended_reason}`) : null),
-    h('div', { class: 'user-actions' }, sel, susp));
+      h('div', { class: 'small muted' }, `${when(r.created_at)} থেকে · বানিয়েছে ${bnNum(r.exams_made)} · দিয়েছে ${bnNum(r.attempts)}`),
+      r.suspended && r.suspended_reason ? h('div', { class: 'small', style: 'color:var(--bad)' }, `কারণ: ${r.suspended_reason}`) : null),
+    h('div', { class: 'user-actions' }, sel, r.role === 'examiner' || r.role === 'admin' ? h('button', { class: `btn small ghost${r.premium ? ' on' : ''}`, onclick: async () => {
+      const { error } = await sb.rpc('ex_admin_set_premium', { p_user: r.id, p_on: !r.premium }); if (error) return toast(errText(error), 'bad'); toast(r.premium ? 'প্রিমিয়াম বন্ধ হয়েছে' : 'প্রিমিয়াম চালু হয়েছে', 'good'); reload();
+    } }, r.premium ? 'প্রিমিয়াম আছে' : 'প্রিমিয়াম দাও') : null, susp));
 }
 
 // ---------------------------------------------------------------- requests
 async function requests() {
   const rows = (await rpc('ex_admin_users', { p_search: null }) || []).filter(r => r.requested_role);
   const wrap = h('div', {});
-  if (!rows.length) { wrap.append(h('div', { class: 'card' }, h('p', { class: 'muted', style: 'margin:0' }, 'No examiner requests right now.'))); return wrap; }
+  if (!rows.length) { wrap.append(h('div', { class: 'card' }, h('p', { class: 'muted', style: 'margin:0' }, 'কোনো অনুরোধ নেই।'))); return wrap; }
   for (const r of rows) {
     const decide = ok => async () => {
       const { error } = await sb.rpc('ex_admin_decide_request', { p_user: r.id, p_approve: ok });
       if (error) return toast(errText(error), 'bad');
-      toast(ok ? `${r.full_name || 'They'} can now set exams.` : 'Request turned down.', 'good');
+      toast(ok ? `${r.full_name || 'এই মানুষটি'} এখন পরীক্ষক।` : 'অনুরোধ বাতিল হয়েছে।', 'good');
       me.show('requests');
     };
     wrap.append(h('div', { class: 'card user-row' },
       r.avatar_url ? h('img', { class: 'avatar', src: r.avatar_url, alt: '', referrerpolicy: 'no-referrer' }) : h('div', { class: 'avatar' }),
-      h('div', { class: 'grow' }, h('b', {}, r.full_name || '(no name)'), h('div', { class: 'small muted' }, r.email || ''),
-        h('div', { class: 'small muted' }, `Asked ${when(r.requested_at)}. ${r.attempts} exams taken.`)),
+      h('div', { class: 'grow' }, h('b', {}, r.full_name || '(নাম নেই)'), h('div', { class: 'small muted' }, r.email || ''),
+        h('div', { class: 'small muted' }, `${when(r.requested_at)} · পরীক্ষা দিয়েছে ${bnNum(r.attempts)}`)),
       h('div', { class: 'user-actions' },
-        h('button', { class: 'btn small', onclick: decide(true) }, 'Approve'),
-        h('button', { class: 'btn small ghost', onclick: decide(false) }, 'Turn down'))));
+        h('button', { class: 'btn small', onclick: decide(true) }, 'অনুমোদন'),
+        h('button', { class: 'btn small ghost', onclick: decide(false) }, 'বাতিল'))));
   }
   return wrap;
 }
@@ -174,26 +187,26 @@ async function requests() {
 // ---------------------------------------------------------------- exams
 async function exams() {
   const rows = await rpc('ex_admin_exams') || [];
-  const wrap = h('div', {}, h('p', { class: 'small' }, h('a', { href: 'admin.html' }, '+ New exam')));
-  if (!rows.length) { wrap.append(h('div', { class: 'card muted' }, 'No exams yet.')); return wrap; }
-  const badge = { draft: ['gray', 'Draft'], published: ['', 'Open'], closed: ['warn', 'Closed'] };
+  const wrap = h('div', {}, h('p', { class: 'small' }, h('a', { href: 'admin.html' }, '+ নতুন পরীক্ষা')));
+  if (!rows.length) { wrap.append(h('div', { class: 'card muted' }, 'এখনো পরীক্ষা নেই।')); return wrap; }
+  const badge = { draft: ['warn', 'খসড়া'], published: ['good', 'চালু'], closed: ['gray', 'বন্ধ'] };
   for (const e of rows) {
     const setStatus = st => async () => {
-      if (st === 'published' && !e.questions) return toast('This exam has no questions yet.', 'bad');
+      if (st === 'published' && !e.questions) return toast('এই পরীক্ষায় এখনো প্রশ্ন নেই।', 'bad');
       const { error } = await sb.from('ex_exams').update({ status: st }).eq('id', e.id);
       if (error) return toast(errText(error), 'bad');
-      toast(st === 'published' ? 'Opened for examinees.' : st === 'closed' ? 'Closed.' : 'Moved back to draft.', 'good');
+      toast(st === 'published' ? 'চালু হয়েছে।' : 'বন্ধ হয়েছে।', 'good');
       me.show('exams');
     };
     const [cls, txt] = badge[e.status] || ['gray', e.status];
     wrap.append(h('div', { class: 'card user-row' },
       h('div', { class: 'grow' },
         h('div', {}, h('b', {}, e.title), ' ', h('span', { class: `badge ${cls}` }, txt)),
-        h('div', { class: 'small muted' }, `By ${e.creator || 'unknown'}. ${e.questions} questions, ${e.attempts} attempts (${e.finished} submitted). Made ${when(e.created_at)}.`)),
+        h('div', { class: 'small muted' }, `${e.creator || 'অজানা'} · ${bnNum(e.questions)}টি প্রশ্ন · ${bnNum(e.finished)}/${bnNum(e.attempts)} জমা`)),
       h('div', { class: 'user-actions' },
-        h('a', { class: 'btn small ghost', href: `admin.html?exam=${e.id}` }, 'Edit'),
-        e.status !== 'published' ? h('button', { class: 'btn small', onclick: setStatus('published') }, 'Open') : null,
-        e.status === 'published' ? h('button', { class: 'btn small ghost', onclick: setStatus('closed') }, 'Close') : null)));
+        h('a', { class: 'btn small ghost', href: `admin.html?exam=${e.id}` }, 'খোলো'),
+        e.status !== 'published' ? h('button', { class: 'btn small', onclick: setStatus('published') }, 'চালু করো') : null,
+        e.status === 'published' ? h('button', { class: 'btn small ghost', onclick: setStatus('closed') }, 'বন্ধ করো') : null)));
   }
   return wrap;
 }
@@ -202,22 +215,22 @@ async function exams() {
 async function notices() {
   const { data, error } = await sb.from('ex_announcements').select('*').order('created_at', { ascending: false });
   if (error) throw error;
-  const title = h('input', { type: 'text', placeholder: 'Title, e.g. JnU A unit model test opens Friday 8 PM' });
-  const body = h('textarea', { rows: 3, placeholder: 'More detail (optional)' });
+  const title = h('input', { type: 'text', placeholder: 'শিরোনাম' });
+  const body = h('textarea', { rows: 3, placeholder: 'বিস্তারিত (ঐচ্ছিক)' });
   const wrap = h('div', {},
-    h('div', { class: 'card' }, h('h2', {}, 'New notice'),
+    h('div', { class: 'card' }, h('h2', {}, 'নতুন নোটিশ'),
       
       title, h('div', { style: 'height:8px' }), body,
       h('button', { class: 'btn', style: 'margin-top:10px', onclick: async () => {
-        if (!title.value.trim()) return toast('Write a title first.', 'bad');
+        if (!title.value.trim()) return toast('শিরোনাম লেখো।', 'bad');
         const { error: e2 } = await sb.from('ex_announcements').insert({ title: title.value.trim(), body: body.value.trim() || null });
         if (e2) return toast(errText(e2), 'bad');
-        toast('Notice posted.', 'good');
+        toast('নোটিশ দেওয়া হয়েছে।', 'good');
         me.show('notices');
-      } }, 'Post notice')));
+      } }, 'প্রকাশ করো')));
   for (const n of data || []) {
     wrap.append(h('div', { class: 'card user-row' },
-      h('div', { class: 'grow' }, h('b', {}, n.title), ' ', h('span', { class: `badge ${n.active ? '' : 'gray'}` }, n.active ? 'Showing' : 'Hidden'),
+      h('div', { class: 'grow' }, h('b', {}, n.title), ' ', h('span', { class: `badge ${n.active ? '' : 'gray'}` }, n.active ? 'দেখাচ্ছে' : 'লুকানো'),
         n.body ? h('div', { class: 'small', style: 'white-space:pre-line' }, n.body) : null,
         h('div', { class: 'small muted' }, when(n.created_at))),
       h('div', { class: 'user-actions' },
@@ -225,13 +238,13 @@ async function notices() {
           const { error: e2 } = await sb.from('ex_announcements').update({ active: !n.active }).eq('id', n.id);
           if (e2) return toast(errText(e2), 'bad');
           me.show('notices');
-        } }, n.active ? 'Hide' : 'Show'),
+        } }, n.active ? 'লুকাও' : 'দেখাও'),
         h('button', { class: 'btn small danger', onclick: async () => {
-          if (!confirm('Delete this notice for good?')) return;
+          if (!await ask('নোটিশটি মুছবে?', n.title, 'মুছে দাও', { danger: true })) return;
           const { error: e2 } = await sb.from('ex_announcements').delete().eq('id', n.id);
           if (e2) return toast(errText(e2), 'bad');
           me.show('notices');
-        } }, 'Delete'))));
+        } }, 'মুছে দাও'))));
   }
   return wrap;
 }
@@ -243,26 +256,26 @@ async function settings() {
   box.addEventListener('change', async () => {
     const { error } = await sb.rpc('ex_owner_settings', { p_examiner_needs_approval: box.checked });
     if (error) { box.checked = !box.checked; return toast(errText(error), 'bad'); }
-    toast('Saved.', 'good');
+    toast('সেভ হয়েছে', 'good');
   });
-  return h('div', { class: 'card' }, h('h2', {}, 'Owner settings'),
-    h('label', { style: 'display:flex;gap:8px;align-items:center' }, box, 'New examiners need approval before they can set exams'),
-    h('p', { class: 'small muted' }, 'You are the owner. Nobody can remove, demote or suspend the owner, and only the owner can add or remove admins.'));
+  return h('div', { class: 'card' }, h('h2', {}, 'মালিকের সেটিংস'),
+    h('label', { style: 'display:flex;gap:8px;align-items:center' }, box, 'নতুন পরীক্ষকের অনুমোদন লাগবে'),
+    null);
 }
 
 // ---------------------------------------------------------------- log
 async function log() {
   const rows = await rpc('ex_admin_log_list', { p_limit: 200 }) || [];
   const words = {
-    set_role: 'changed the role of', approve_examiner: 'approved examiner', reject_examiner: 'turned down examiner',
-    suspend: 'suspended', unsuspend: 'unsuspended', settings: 'changed settings', ai_settings: 'changed the AI helper settings',
+    set_role: 'ভূমিকা বদলেছে:', approve_examiner: 'পরীক্ষক অনুমোদন দিয়েছে:', reject_examiner: 'অনুরোধ বাতিল করেছে:',
+    premium_on: 'প্রিমিয়াম দিয়েছে:', premium_off: 'প্রিমিয়াম বন্ধ করেছে:', suspend: 'স্থগিত করেছে:', unsuspend: 'আবার চালু করেছে:', settings: 'সেটিংস বদলেছে', ai_settings: 'AI সেটিংস বদলেছে',
   };
   const wrap = h('div', { class: 'card' });
-  if (!rows.length) { wrap.append(h('p', { class: 'muted', style: 'margin:0' }, 'Nothing yet.')); return wrap; }
+  if (!rows.length) { wrap.append(h('p', { class: 'muted', style: 'margin:0' }, 'এখনো কিছু নেই।')); return wrap; }
   for (const r of rows) {
     wrap.append(h('div', { class: 'log-row' },
       h('span', { class: 'small muted' }, when(r.at)), ' ',
-      h('b', {}, r.actor_name || 'Someone'), ` ${words[r.action] || r.action} `,
+      h('b', {}, r.actor_name || 'কেউ'), ` ${words[r.action] || r.action} `,
       r.target_name ? h('b', {}, r.target_name) : null,
       detailText(r) ? h('span', { class: 'muted' }, ` (${detailText(r)})`) : null));
   }
@@ -272,32 +285,32 @@ async function log() {
 function detailText(r) {
   const d = r.detail;
   if (!d) return '';
-  if (d.from && d.to) return `${ROLE_NAME[d.from] || d.from} to ${ROLE_NAME[d.to] || d.to}`;
-  if (d.reason) return `reason: ${d.reason}`;
-  if ('examiner_needs_approval' in d) return d.examiner_needs_approval ? 'examiner approval on' : 'examiner approval off';
+  if (d.from && d.to) return `${ROLE_NAME[d.from] || d.from} → ${ROLE_NAME[d.to] || d.to}`;
+  if (d.reason) return `কারণ: ${d.reason}`;
+  if ('examiner_needs_approval' in d) return d.examiner_needs_approval ? 'অনুমোদন লাগবে' : 'অনুমোদন লাগবে না';
   return '';
 }
 
 async function ai() {
   const st = await rpc('ex_ai_settings_get');
-  const rules = h('textarea', { rows: 6, placeholder: 'For example: Keep Bangla questions in Bangla. Write explanations formula first, in 2 or 3 lines.' }, st.rules || '');
+  const rules = h('textarea', { rows: 6, placeholder: 'যেমন: আগে সূত্র, তারপর প্রতি লাইনে এক ধাপ।' }, st.rules || '');
   const daily = h('input', { type: 'number', min: 0, max: 1000, value: st.daily_limit, disabled: !me.owner });
   const site = h('input', { type: 'number', min: 0, max: 5000, value: st.site_limit, disabled: !me.owner });
   const wrap = h('div', {});
   wrap.append(h('div', { class: 'card' },
-    h('h2', {}, 'AI helper'),
-    h('p', { class: 'small muted' }, `Used today: ${st.used_today}`),
-    h('label', { class: 'field' }, h('span', {}, 'House rules the AI follows'), rules),
+    h('h2', {}, 'AI সাহায্যকারী'),
+    h('p', { class: 'small muted' }, `আজ ব্যবহার: ${bnNum(st.used_today)}`),
+    h('label', { class: 'field' }, h('span', {}, 'AI যে নিয়ম মানবে'), rules),
     h('div', { class: 'row' },
-      h('label', { class: 'field' }, h('span', {}, 'Uses per examiner per day'), daily),
-      h('label', { class: 'field' }, h('span', {}, 'Uses for the whole site per day'), site)),
-    me.owner ? null : h('p', { class: 'small muted' }, 'Only the owner can change the limits.'),
+      h('label', { class: 'field' }, h('span', {}, 'প্রতি পরীক্ষক, দিনে'), daily),
+      h('label', { class: 'field' }, h('span', {}, 'পুরো সাইট, দিনে'), site)),
+    me.owner ? null : h('p', { class: 'small muted' }, 'সীমা শুধু মালিক বদলাতে পারে।'),
     h('button', { class: 'btn', onclick: async () => {
       try {
         await rpc('ex_ai_settings_set', { p_rules: rules.value, p_daily: me.owner ? Number(daily.value) : null, p_site: me.owner ? Number(site.value) : null });
-        toast('AI settings saved', 'good');
+        toast('সেভ হয়েছে', 'good');
       } catch (e) { toast(errText(e), 'bad'); }
-    } }, 'Save')));
+    } }, 'সেভ করো')));
 
   // notes library
   const list = h('div', {});
@@ -305,45 +318,57 @@ async function ai() {
     const { data, error } = await sb.from('ex_ai_notes').select('*').order('created_at', { ascending: false });
     if (error) throw error;
     list.innerHTML = '';
-    if (!data.length) list.append(h('p', { class: 'small muted' }, 'No notes yet.'));
+    if (!data.length) list.append(h('p', { class: 'small muted' }, 'এখনো নোট নেই।'));
     for (const n of data) {
       list.append(h('div', { class: 'ai-note' },
         h('div', { class: 'row', style: 'align-items:center;margin:0' },
           h('b', {}, n.title), n.subject ? h('span', { class: 'badge' }, n.subject) : null,
-          n.active ? null : h('span', { class: 'badge warn' }, 'off'),
+          n.active ? null : h('span', { class: 'badge warn' }, 'বন্ধ'),
           h('div', { class: 'spacer' }),
           h('button', { class: 'btn ghost small', style: 'flex:0 0 auto', onclick: async () => {
             const { error } = await sb.from('ex_ai_notes').update({ active: !n.active }).eq('id', n.id);
             if (error) return toast(errText(error), 'bad'); load();
-          } }, n.active ? 'Turn off' : 'Turn on'),
+          } }, n.active ? 'বন্ধ করো' : 'চালু করো'),
           h('button', { class: 'btn ghost small', style: 'flex:0 0 auto', onclick: async () => {
-            if (!confirm(`Delete the note "${n.title}"? This can't be undone.`)) return;
+            if (!await ask('নোটটি মুছবে?', n.title, 'মুছে দাও', { danger: true })) return;
             const { error } = await sb.from('ex_ai_notes').delete().eq('id', n.id);
             if (error) return toast(errText(error), 'bad'); load();
-          } }, 'Delete')),
+          } }, 'মুছে দাও')),
         h('div', { class: 'small', style: 'white-space:pre-wrap' }, n.body)));
     }
   };
-  const t = h('input', { type: 'text', placeholder: 'Title, e.g. Projectile motion formulas' });
-  const subj = h('input', { type: 'text', placeholder: 'Subject (optional), e.g. physics' });
-  const b = h('textarea', { rows: 4, placeholder: 'Formulas, facts or a sample explanation in the style you want' });
+  const t = h('input', { type: 'text', placeholder: 'যেমন: প্রাসের সূত্র' });
+  const subj = h('input', { type: 'text', placeholder: 'ঐচ্ছিক, যেমন: physics' });
+  const b = h('textarea', { rows: 4, placeholder: 'সূত্র, তথ্য বা নমুনা সমাধান' });
   wrap.append(h('div', { class: 'card' },
-    h('h2', {}, 'Notes the AI reads'),
+    h('h2', {}, 'AI যে নোট পড়ে'),
     
-    h('label', { class: 'field' }, h('span', {}, 'Title'), t),
-    h('label', { class: 'field' }, h('span', {}, 'Subject'), subj),
-    h('label', { class: 'field' }, h('span', {}, 'Note'), b),
+    h('label', { class: 'field' }, h('span', {}, 'শিরোনাম'), t),
+    h('label', { class: 'field' }, h('span', {}, 'বিষয়'), subj),
+    h('label', { class: 'field' }, h('span', {}, 'নোট'), b),
     h('button', { class: 'btn', onclick: async () => {
-      if (!t.value.trim() || !b.value.trim()) return toast('Write a title and the note.', 'bad');
+      if (!t.value.trim() || !b.value.trim()) return toast('শিরোনাম আর নোট লেখো।', 'bad');
       const { error } = await sb.from('ex_ai_notes').insert({ title: t.value.trim(), subject: subj.value.trim() || null, body: b.value.trim() });
       if (error) return toast(errText(error), 'bad');
       t.value = ''; subj.value = ''; b.value = ''; load();
-    } }, 'Add note'),
+    } }, 'যোগ করো'),
     list));
   await load();
   return wrap;
 }
 
-const VIEWS = { overview, users, requests, exams, notices, ai, settings, log };
+// Every student's marks, in exams and in practice.
+async function marks() {
+  const search = h('input', { type: 'search', placeholder: 'নাম বা ইমেইল' }), list = h('div', { class: 'card' });
+  const load = async () => {
+    const rows = await rpc('ex_admin_marks', { p_search: search.value.trim() || null });
+    list.replaceChildren(...(rows.length ? rows.map(r => h('div', { class: 'topic' }, h('span', { class: 'grow' }, h('b', {}, r.name || r.email), h('div', { class: 'small muted' }, `${r.title} · ${when(r.at)}`)), h('span', { class: `badge ${r.kind === 'exam' ? '' : 'gray'}` }, r.kind === 'exam' ? 'পরীক্ষা' : 'অনুশীলন'), h('b', {}, bnNum(Number(r.score)) + (r.full_marks ? `/${bnNum(Number(r.full_marks))}` : '')))) : [h('p', { class: 'muted' }, 'এখনো কিছু নেই।')]));
+  };
+  let t; search.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => load().catch(e => toast(errText(e), 'bad')), 300); });
+  await load();
+  return h('div', {}, h('div', { class: 'row', style: 'margin-bottom:12px' }, search, h('a', { class: 'btn ghost', href: 'me.html#board' }, 'লিডারবোর্ড')), list);
+}
+
+const VIEWS = { overview, users, requests, exams, marks, notices, ai, settings, log };
 
 main().catch(e => { app.innerHTML = ''; app.append(h('div', { class: 'card warn' }, errText(e))); });

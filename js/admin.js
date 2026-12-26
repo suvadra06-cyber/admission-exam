@@ -1,9 +1,9 @@
 import { sb, configured, $, $$, h, getUser, getProfile, renderTopbar, etaClock, signIn, googleIcon, notConfiguredBox,
-  fmtMarks, toast, errText, labelsFor, qparam, isAdmin, isExaminer, moreMenu } from './common.js';
+  fmtMarks, toast, errText, labelsFor, qparam, isAdmin, isExaminer, moreMenu, bnNum, ask, sheet, rawError, fit, setLabel } from './common.js';
 import { parseQuestions, assignByCount, toAsciiDigits } from './parser.js';
 import { aiCard, callHelper, canvasToJpeg, svgToPng, drawFigure, boxToPx, questionCanvas } from './aihelper.js';
 import { setMath, hasMath } from './math.js';
-import { shareCard, resultsDash, questionLab, joinLink } from './examiner.js';
+import { shareCard, resultsDash, questionLab, joinLink, linkSheet } from './examiner.js';
 
 const app = $('#app');
 const me = { profile: null };
@@ -18,21 +18,20 @@ async function main() {
   renderTopbar(user, profile);
   app.innerHTML = '';
   if (!user) {
-    app.append(h('div', { class: 'card center' }, h('h2', {}, 'Examiner'), h('button', { class: 'btn big omr', onclick: () => signIn('examiner') }, googleIcon(), 'Sign in as Examiner')));
+    app.append(h('div', { class: 'card center' }, h('h2', {}, 'পরীক্ষক'), h('button', { class: 'btn big gbtn', onclick: () => signIn('examiner') }, googleIcon(), 'Google দিয়ে চালিয়ে যাও')));
     return;
   }
   me.profile = profile;
   if (!isExaminer(profile)) {
     const pending = profile?.requested_role === 'examiner';
-    app.append(h('div', { class: 'card warn' }, h('h2', {}, 'This account is not an examiner yet'),
-      h('p', {}, pending ? 'Your examiner request is waiting for the owner or an admin to approve it.'
-        : 'Examiners upload question papers and set exams. Ask to become one, and the owner or an admin will approve it.'),
-      pending || profile?.suspended ? null : h('button', { class: 'btn omr', onclick: async () => {
+    app.append(h('div', { class: 'card warn' }, h('h2', {}, 'তুমি এখনো পরীক্ষক নও'),
+      h('p', {}, pending ? 'তোমার অনুরোধ অনুমোদনের অপেক্ষায় আছে।' : 'অনুরোধ পাঠাও, অনুমোদন পেলেই পরীক্ষা নিতে পারবে।'),
+      pending || profile?.suspended ? null : h('button', { class: 'btn', onclick: async () => {
         const { data, error } = await sb.rpc('ex_request_examiner');
         if (error) return toast(errText(error), 'bad');
-        toast(data === 'examiner' ? 'You are now an examiner.' : 'Request sent.', 'good');
+        toast(data === 'examiner' ? 'তুমি এখন পরীক্ষক।' : 'অনুরোধ পাঠানো হয়েছে।', 'good');
         setTimeout(() => location.reload(), 900);
-      } }, 'Become an examiner')));
+      } }, 'পরীক্ষক হতে চাই')));
     return;
   }
   const examId = qparam('exam');
@@ -56,63 +55,88 @@ async function listView() {
     names = Object.fromEntries((ps || []).map(p => [p.id, p.full_name || p.email]));
   }
 
-  let picked = formats?.[0];
-  const title = h('input', { type: 'text', placeholder: 'Exam title, e.g. JnU A unit Model Test 1' });
-  const vis = h('select', { style: 'flex:0 0 auto;width:auto' }, h('option', { value: 'private' }, 'প্রাইভেট (লিংক)'), h('option', { value: 'public' }, 'সবার জন্য'));
-  const neg = negField(() => Number(picked?.marks_correct || 1), Number(picked?.marks_wrong || 0));
-  const fmtCards = h('div', { class: 'fmt-grid' }, ...(formats || []).map((f, i) => h('label', { class: 'card fmt-card', style: 'cursor:pointer;margin:0' },
-    h('input', { type: 'radio', name: 'fmt', checked: i === 0, onchange: () => { picked = f; neg.set(Number(f.marks_wrong)); } }),
-    h('b', {}, ` ${f.name_bn || f.name}`),
-    h('div', { class: 'small muted' }, f.info),
-    )));
+  const communities = (await sb.from('ex_communities').select('id, name').order('name')).data || [];
+  const newExam = (lab, community = '') => {
+    let picked = formats?.[0];
+    const title = h('input', { type: 'text', placeholder: 'পরীক্ষার নাম' });
+    let vis = community ? 'community' : 'private';
+    const comm = h('select', { class: community ? '' : 'hidden', 'aria-label': 'কমিউনিটি' }, ...communities.map(c => h('option', { value: c.id, selected: c.id === community }, c.name)));
+    const visSeg = h('div', { class: 'seg' }, ...[['private', 'প্রাইভেট (লিংক)'], ['public', 'সবার জন্য'], ...(communities.length ? [['community', 'কমিউনিটি']] : [])].map(([v, t]) => h('button', { type: 'button', class: v === vis ? 'on' : '',
+      onclick: ev => { vis = v; comm.classList.toggle('hidden', v !== 'community'); visSeg.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === ev.currentTarget)); } }, t)));
+    const neg = negField(() => Number(picked?.marks_correct || 1), Number(picked?.marks_wrong || 0));
+    const make = h('button', { class: 'btn big', onclick: async () => {
+      if (!picked) return;
+      make.disabled = true;
+      const { data, error } = await sb.from('ex_exams').insert({
+        format_id: picked.id, title: title.value.trim() || `${picked.name_bn || picked.name} মডেল টেস্ট`,
+        duration_min: picked.duration_min, marks_correct: picked.marks_correct, marks_wrong: neg.value(),
+        sections: picked.sections, pick_groups: picked.pick_groups, option_labels: picked.option_labels || 'bn', visibility: vis, community_id: vis === 'community' ? comm.value : null,
+      }).select().single();
+      if (error) { make.disabled = false; return toast(errText(error), 'bad'); }
+      location.href = `admin.html?exam=${data.id}${lab ? '&add=lab' : ''}`;
+    } }, 'তৈরি করো');
+    sheet(h('div', { class: 'stack' }, h('h3', {}, 'নতুন পরীক্ষা'),
+      h('div', { class: 'fmt-grid' }, ...(formats || []).map((f, i) => h('label', { class: 'fmt-card' },
+        h('input', { type: 'radio', name: 'fmt', checked: i === 0, onchange: () => { picked = f; neg.set(Number(f.marks_wrong)); } }),
+        h('span', {}, h('b', {}, f.name_bn || f.name),
+          h('span', { class: 'small muted' }, `${bnNum(f.sections.filter(x => !x.group).reduce((n, x) => n + x.count, 0) + Object.entries(f.pick_groups || {}).reduce((n, [g, k]) => n + k * (f.sections.find(x => x.group === g)?.count || 0), 0))} MCQ · ${bnNum(f.duration_min)} মিনিট`))))),
+      title, visSeg, comm, neg.el, make));
+  };
+  if (qparam('new')) setTimeout(() => newExam(false, communities.some(c => c.id === qparam('community')) ? qparam('community') : ''), 0);
 
-  app.append(
-    h('h1', {}, admin ? 'All exams' : 'My exams'),
-    h('div', { class: 'card' },
-      h('h2', {}, 'New exam'),
-      
-      fmtCards,
-      h('div', { style: 'margin-top:12px' }, neg.el),
-      h('div', { class: 'row', style: 'margin-top:12px' }, title, vis,
-        h('button', { class: 'btn', style: 'flex:0', onclick: async () => {
-          if (!picked) return;
-          const row = {
-            format_id: picked.id, title: title.value.trim() || `${picked.name_bn || picked.name} মডেল টেস্ট`,
-            duration_min: picked.duration_min, marks_correct: picked.marks_correct, marks_wrong: neg.value(),
-            sections: picked.sections, pick_groups: picked.pick_groups, option_labels: picked.option_labels || 'bn',
-            visibility: vis.value,
-          };
-          const { data, error } = await sb.from('ex_exams').insert(row).select().single();
-          if (error) return toast(errText(error), 'bad');
-          location.href = `admin.html?exam=${data.id}`;
-        } }, 'Create'))));
+  app.append(h('div', { class: 'page-head' }, h('h1', {}, admin ? 'সব পরীক্ষা' : 'আমার পরীক্ষা'),
+    h('button', { class: 'btn ghost', onclick: () => newExam(true) }, 'প্রশ্ন ল্যাব'),
+    h('button', { class: 'btn', onclick: () => newExam(false) }, '+ নতুন'),
+    moreMenu([h('a', { class: 'more-item', href: 'community.html' }, 'কমিউনিটি'), h('button', { class: 'more-item', onclick: brandSheet }, 'ব্র্যান্ড: নাম ও লোগো')])));
 
   const list = h('div', {});
-  app.append(h('h2', {}, admin ? 'Every exam' : 'Your exams'), list);
-  if (!exams?.length) list.append(h('p', { class: 'muted' }, 'No exams yet.'));
+  app.append(list);
+  if (!exams?.length) list.append(h('div', { class: 'empty' }, h('p', {}, 'এখনো কোনো পরীক্ষা নেই।'), h('button', { class: 'btn', onclick: () => newExam(false) }, 'প্রথম পরীক্ষা বানাও')));
   for (const e of exams || []) {
     const s = st[e.id] || {};
     list.append(h('div', { class: 'card admin-exam' },
       h('div', { class: 't' },
         h('b', {}, e.title), ' ',
-        h('span', { class: `badge ${e.status === 'published' ? '' : e.status === 'draft' ? 'warn' : 'gray'}` }, e.status),
-        e.visibility === 'private' ? h('span', { class: 'badge gray' }, 'private') : null,
-        h('div', { class: 'small muted' }, `${s.questions ?? 0} questions · ${s.keyed ?? 0} keyed · ${s.finished ?? 0} submitted`
-          + (admin && e.created_by && e.created_by !== me.profile.id ? `. Made by ${names[e.created_by] || 'someone else'}` : ''))),
-      h('a', { class: 'btn small', href: `admin.html?exam=${e.id}` }, 'Edit'),
+        statusBadge(e),
+        e.visibility === 'private' ? h('span', { class: 'badge gray' }, 'প্রাইভেট') : null,
+        h('div', { class: 'small muted' }, `${bnNum(s.questions ?? 0)}টি প্রশ্ন · ${bnNum(s.finished ?? 0)} জন জমা দিয়েছে`
+          + (admin && e.created_by && e.created_by !== me.profile.id ? ` · ${names[e.created_by] || 'অন্য পরীক্ষক'}` : ''))),
+      h('a', { class: 'btn small', href: `admin.html?exam=${e.id}` }, 'খোলো'),
       moreMenu([
-      e.status === 'published' ? h('a', { class: 'more-item', href: e.visibility === 'private' ? joinLink(e) : `exam.html?id=${e.id}` }, 'Open as examinee') : null,
+      h('a', { class: 'more-item', href: `admin.html?exam=${e.id}&tab=res` }, 'ফলাফল'),
+      h('a', { class: 'more-item', href: `admin.html?exam=${e.id}&add=lab` }, 'প্রশ্ন ল্যাব'),
+      e.status === 'published' ? h('a', { class: 'more-item', href: e.visibility === 'private' ? joinLink(e) : `exam.html?id=${e.id}` }, 'পরীক্ষার্থীর চোখে দেখো') : null,
       e.share_code ? h('button', { class: 'more-item', onclick: async () => {
-        try { await navigator.clipboard.writeText(joinLink(e)); toast('Link copied', 'good'); } catch { prompt('Copy the link', joinLink(e)); }
-      } }, 'Copy exam link') : null,
+        try { await navigator.clipboard.writeText(joinLink(e)); toast('লিংক কপি হয়েছে', 'good'); } catch { linkSheet(joinLink(e)); }
+      } }, 'লিংক কপি করো') : null,
       h('button', { class: 'more-item danger', onclick: async () => {
-        if (!confirm(`Delete "${e.title}" with all its questions and results?`)) return;
+        if (!await ask('পরীক্ষাটি মুছবে?', `“${e.title}”, এর সব প্রশ্ন আর ফলাফল মুছে যাবে।`, 'মুছে দাও', { danger: true })) return;
         await removeImages(e.id);
         const { error } = await sb.from('ex_exams').delete().eq('id', e.id);
         if (error) return toast(errText(error), 'bad');
         location.reload();
-      } }, 'Delete exam')])));
+      } }, 'মুছে দাও')])));
   }
+}
+
+const STATUS = { draft: ['warn', 'খসড়া'], published: ['good', 'চালু'], closed: ['gray', 'বন্ধ'] };
+const statusBadge = e => h('span', { class: `badge ${STATUS[e.status]?.[0] || ''}` }, STATUS[e.status]?.[1] || e.status);
+
+// Premium: the examiner's own name and logo on printed papers, beside Othoi's.
+function brandSheet() {
+  const p = me.profile;
+  if (!p.premium && p.role !== 'owner') { sheet(h('div', { class: 'stack' }, h('h3', {}, 'প্রিমিয়াম সুবিধা'), h('p', { class: 'muted' }, 'প্রিন্ট করা প্রশ্নপত্রে নিজের নাম ও লোগো দেওয়া যায়। চালু করতে সাইটের মালিককে জানাও।'), h('div', { class: 'actions' }, h('button', { class: 'btn', 'data-close': '1' }, 'ঠিক আছে')))); return; }
+  let logo = p.brand_logo || null;
+  const name = h('input', { type: 'text', maxlength: 80, placeholder: 'কোচিং বা ব্যাচের নাম', value: p.brand_name || '' }), prev = h('div', { class: 'lab-fig' });
+  const show = () => prev.replaceChildren(...(logo ? [h('img', { src: logo, alt: '' }), h('button', { class: 'linkbtn', onclick: () => { logo = null; show(); } }, 'সরাও')] : []));
+  const file = h('input', { type: 'file', accept: 'image/*', class: 'hidden', onchange: async () => {
+    const bmp = await createImageBitmap(file.files[0]).catch(() => null); file.value = ''; if (!bmp) return toast('ছবিটি খোলা যায়নি।', 'bad');
+    const k = Math.min(1, 320 / Math.max(bmp.width, bmp.height)), c = document.createElement('canvas'); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k); c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height); logo = c.toDataURL('image/png'); show();
+  } });
+  const close = sheet(h('div', { class: 'stack' }, h('h3', {}, 'তোমার ব্র্যান্ড'), name, prev, file, h('button', { class: 'btn ghost', onclick: () => file.click() }, 'লোগোর ছবি দাও'), h('div', { class: 'actions' }, h('button', { class: 'btn', onclick: async () => {
+    const { error } = await sb.rpc('ex_set_brand', { p_name: name.value, p_logo: logo }); if (error) return toast(errText(error), 'bad');
+    p.brand_name = name.value.trim(); p.brand_logo = logo; close(); toast('সেভ হয়েছে', 'good');
+  } }, 'সেভ করো')))); show();
 }
 
 async function removeImages(examId) {
@@ -133,6 +157,7 @@ async function editor(examId) {
   const { data: keys } = qs?.length ? await sb.from('ex_keys').select('*').in('question_id', qs.map(q => q.id)) : { data: [] };
   ed.exam = exam;
   const k = Object.fromEntries((keys || []).map(x => [x.question_id, x]));
+  ed.communities = (await sb.from('ex_communities').select('id, name').order('name')).data || [];
   ed.qs = (qs || []).map(q => ({ ...q, correct: k[q.id]?.correct ?? null, explanation: k[q.id]?.explanation ?? '', saved: true }));
   ed.finished = (stats || []).find(s => s.exam_id === examId)?.finished || 0;
   renderEditor();
@@ -143,24 +168,43 @@ function sectionOptions() { return ed.exam.sections.map(s => ({ key: s.key, labe
 function renderEditor() {
   const e = ed.exam;
   app.innerHTML = '';
-  app.append(h('a', { class: 'backlink', href: 'admin.html' }, '← Exams'));
-
-  // status bar
   const statusBtn = e.status === 'published'
-    ? h('button', { class: 'btn ghost', onclick: () => setStatus('closed') }, 'Close exam')
-    : h('button', { class: 'btn omr', onclick: () => setStatus('published') }, e.status === 'closed' ? 'Open again' : 'Publish');
-  app.append(h('div', { class: 'card admin-exam' },
-    h('div', { class: 't' }, h('h2', { style: 'margin:0' }, e.title), h('span', { class: `badge ${e.status === 'published' ? '' : 'warn'}` }, e.status),
-      ed.finished ? h('span', { class: 'small muted' }, ` ${ed.finished} submitted`) : null),
-    statusBtn,
-    moreMenu([
-      e.status === 'published' ? h('a', { class: 'more-item', href: e.visibility === 'private' ? joinLink(e) : `exam.html?id=${e.id}`, target: '_blank' }, 'Open exam page') : null,
-      h('a', { class: 'more-item', href: `print.html?exam=${e.id}`, target: '_blank' }, 'Printable PDF'),
-    ])));
+    ? h('button', { class: 'btn ghost', onclick: () => setStatus('closed') }, 'বন্ধ করো')
+    : h('button', { class: 'btn', onclick: () => setStatus('published') }, e.status === 'closed' ? 'আবার চালু করো' : 'প্রকাশ করো');
+  app.append(h('a', { class: 'backlink', href: 'admin.html' }, '← পরীক্ষা'),
+    h('div', { class: 'page-head' }, h('div', { class: 'grow' }, h('h1', {}, e.title), statusBadge(e)), statusBtn,
+      moreMenu([
+        e.status === 'published' ? h('a', { class: 'more-item', href: e.visibility === 'private' ? joinLink(e) : `exam.html?id=${e.id}`, target: '_blank' }, 'পরীক্ষার পাতা') : null,
+        h('a', { class: 'more-item', href: `print.html?exam=${e.id}`, target: '_blank' }, 'PDF / প্রিন্ট'),
+      ])));
 
-  app.append(settingsCard(), shareCard(ed, renderEditor), questionLab(ed, labAdd), uploadCard(), keyCard(),
-    aiCard({ ed, loadReader, refresh: () => { ed.show = null; renderCounts(); renderQuestions(); } }),
-    h('div', { id: 'counts' }), questionsToolbar(), h('div', { id: 'jobbar', class: 'jobbar hidden' }), h('div', { id: 'qlist' }), resultsDash(ed));
+  // Ways to add questions: one open at a time.
+  const ways = {
+    up: ['আপলোড', uploadCard()], lab: ['প্রশ্ন ল্যাব', questionLab(ed, labAdd)],
+    ai: ['AI সাহায্যকারী', aiCard({ ed, loadReader, refresh: () => { ed.show = null; renderCounts(); renderQuestions(); } })], key: ['উত্তরমালা', keyCard()],
+  };
+  const wayBtns = h('div', { class: 'ways' }, ...Object.entries(ways).map(([k, [label]]) => h('button', { class: 'way', dataset: { k }, onclick: () => openWay(ed.way === k ? null : k) }, label)));
+  const openWay = k => {
+    ed.way = k;
+    for (const [x, [, el]] of Object.entries(ways)) el.classList.toggle('hidden', x !== k);
+    wayBtns.querySelectorAll('.way').forEach(b => b.classList.toggle('on', b.dataset.k === k));
+  };
+  const results = resultsDash(ed);
+  const panes = {
+    q: h('div', {}, wayBtns, ...Object.values(ways).map(w => w[1]), h('div', { id: 'counts' }), questionsToolbar(), h('div', { id: 'jobbar', class: 'jobbar hidden' }), h('div', { id: 'qlist' })),
+    set: settingsCard(), share: shareCard(ed, renderEditor), res: results,
+  };
+  const tabs = h('div', { class: 'tabs' }, ...[['q', 'প্রশ্ন'], ['set', 'সেটিংস'], ['share', 'শেয়ার'], ['res', 'ফলাফল']].map(([k, t]) =>
+    h('button', { class: 'tab', dataset: { k }, onclick: () => openTab(k) }, t, k === 'res' && ed.finished ? h('span', { class: 'n' }, bnNum(ed.finished)) : null)));
+  const openTab = k => {
+    ed.tab = k;
+    for (const [x, el] of Object.entries(panes)) el.classList.toggle('hidden', x !== k);
+    tabs.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.k === k));
+    if (k === 'res') results.load();
+  };
+  app.append(tabs, ...Object.values(panes));
+  if (ed.way === undefined) ed.way = qparam('add') === 'lab' ? 'lab' : ed.qs.length ? null : 'up';
+  openWay(ed.way); openTab(ed.tab || (panes[qparam('tab')] ? qparam('tab') : 'q'));
   renderCounts();
   renderQuestions();
 }
@@ -174,48 +218,56 @@ function settingsCard() {
     right: h('input', { type: 'number', step: '0.01', min: 0.01, value: e.marks_correct, oninput: () => f.wrong.refresh() }),
     labels: h('select', {}, h('option', { value: 'bn', selected: e.option_labels === 'bn' }, 'ক খ গ ঘ'), h('option', { value: 'en', selected: e.option_labels === 'en' }, 'A B C D')),
     show: h('input', { type: 'checkbox', checked: e.show_answers_after }),
+    many: h('input', { type: 'checkbox', checked: !e.one_per_browser }), login: h('input', { type: 'checkbox', checked: !e.allow_guests || e.visibility === 'community', disabled: e.visibility === 'community' }),
+    live: h('input', { type: 'checkbox', checked: !!e.live, onchange: () => f.at.classList.toggle('hidden', !f.live.checked) }),
+    at: h('input', { type: 'datetime-local', class: e.live ? '' : 'hidden', 'aria-label': 'শুরুর তারিখ ও সময়', value: e.starts_at ? localTime(e.starts_at) : '' }),
   };
   f.wrong = negField(() => Number(f.right.value) || 0, Number(e.marks_wrong));
   const subj = subjectEditor(e);
-  return h('details', { class: 'card' },
-    h('summary', {}, h('b', {}, 'Exam settings'), h('span', { class: 'small muted' }, ` ${e.duration_min} min, +${fmtMarks(e.marks_correct)} / −${fmtMarks(e.marks_wrong)}`)),
-    h('div', { style: 'margin-top:12px' },
-      h('label', { class: 'field' }, h('span', {}, 'Title'), f.title),
-      h('label', { class: 'field' }, h('span', {}, 'Instructions shown before the exam'), f.instructions),
+  return h('div', { class: 'card' },
+    h('div', {},
+      h('label', { class: 'field' }, h('span', {}, 'নাম'), f.title),
+      h('label', { class: 'field' }, h('span', {}, 'পরীক্ষার আগে নির্দেশনা'), f.instructions),
       h('div', { class: 'row' },
-        h('label', { class: 'field' }, h('span', {}, 'Time (minutes)'), f.duration),
-        h('label', { class: 'field' }, h('span', {}, 'Marks for a right answer'), f.right),
-        h('label', { class: 'field' }, h('span', {}, 'Option letters'), f.labels)),
+        h('label', { class: 'field' }, h('span', {}, 'সময় (মিনিট)'), f.duration),
+        h('label', { class: 'field' }, h('span', {}, 'সঠিক উত্তরে নম্বর'), f.right),
+        h('label', { class: 'field' }, h('span', {}, 'অপশনের অক্ষর'), f.labels)),
       f.wrong.el,
-      h('div', { class: 'small muted', style: 'margin:10px 0 6px' }, 'Subjects and number of questions'),
+      h('div', { class: 'small muted', style: 'margin:10px 0 6px' }, 'বিষয় ও প্রশ্নসংখ্যা'),
       subj.el,
-      h('label', { class: 'small', style: 'display:flex;gap:8px;align-items:center;margin:6px 0 12px' }, f.show, 'Show correct answers on the result page'),
+      h('div', { class: 'toggles' }, h('label', { class: 'check' }, f.show, 'ফলাফলে সঠিক উত্তর দেখাও'), h('label', { class: 'check' }, f.many, 'এক ব্রাউজার থেকে একাধিকবার দেওয়া যাবে'), h('label', { class: 'check' }, f.login, 'সাইন ইন বাধ্যতামূলক'),
+        h('label', { class: 'check' }, f.live, 'লাইভ পরীক্ষা (সবাই একসাথে শুরু)'), f.at),
       h('button', { class: 'btn', onclick: async () => {
         const sub = subj.read();
         if (sub.error) return toast(sub.error, 'bad');
+        if (f.live.checked && !f.at.value) { f.at.focus(); return toast('লাইভ পরীক্ষার তারিখ ও সময় দাও।', 'bad'); }
         const removed = ed.exam.sections.filter(x => !sub.sections.some(y => y.key === x.key)).map(x => x.key);
-        if (removed.some(k => ed.qs.some(q => q.section_key === k))) return toast('Move or delete the questions of a subject before removing it.', 'bad');
-        if (!(Number(f.right.value) > 0)) return toast('Marks for a right answer must be more than 0.', 'bad');
+        if (removed.some(k => ed.qs.some(q => q.section_key === k))) return toast('আগে ওই বিষয়ের প্রশ্নগুলো সরাও বা মুছো।', 'bad');
+        if (!(Number(f.right.value) > 0)) return toast('সঠিক উত্তরের নম্বর ০-র বেশি হতে হবে।', 'bad');
         const patch = { title: f.title.value.trim() || e.title, instructions: f.instructions.value.trim() || null,
           duration_min: Number(f.duration.value), marks_correct: Number(f.right.value), marks_wrong: f.wrong.value(),
-          option_labels: f.labels.value, show_answers_after: f.show.checked, sections: sub.sections, pick_groups: sub.pick_groups };
+          option_labels: f.labels.value, show_answers_after: f.show.checked, one_per_browser: !f.many.checked, allow_guests: !f.login.checked,
+          live: f.live.checked, starts_at: f.live.checked ? new Date(f.at.value).toISOString() : null, sections: sub.sections, pick_groups: sub.pick_groups };
         const { data, error } = await sb.from('ex_exams').update(patch).eq('id', e.id).select().single();
         if (error) return toast(errText(error), 'bad');
         ed.exam = data;
         if (ed.finished && (patch.marks_correct !== Number(e.marks_correct) || patch.marks_wrong !== Number(e.marks_wrong))) await rescore();
-        if (ed.finished && removed.length) toast('Some people already took this exam with the old subjects.', '');
-        toast('Settings saved', 'good');
+        if (ed.finished && removed.length) toast('কেউ কেউ আগের বিষয় নিয়ে পরীক্ষা দিয়ে ফেলেছে।', '');
+        toast('সেটিংস সেভ হয়েছে', 'good');
         renderEditor();
-      } }, 'Save settings')));
+      } }, 'সেভ করো')));
 }
+
+// A time for a datetime-local box, in this device's own time zone.
+const localTime = t => { const d = new Date(t); return new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16); };
 
 async function setStatus(status) {
   if (status === 'published') {
     const unsaved = ed.qs.some(q => !q.saved);
-    if (unsaved) return toast('Save the questions first.', 'bad');
-    if (!ed.qs.length) return toast('Add questions first.', 'bad');
-    const noKey = ed.qs.filter(q => q.correct == null).length;
-    if (noKey && !confirm(`${noKey} question(s) have no correct answer set. They will not count for anyone. Publish anyway?`)) return;
+    if (unsaved) return toast('আগে প্রশ্ন সেভ করো।', 'bad');
+    if (!ed.qs.length) return toast('আগে প্রশ্ন যোগ করো।', 'bad');
+    const noKey = ed.qs.filter(q => q.correct == null && q.qtype !== 'written').length;
+    if (noKey && !await ask('উত্তর ছাড়া প্রশ্ন আছে', `${bnNum(noKey)}টি প্রশ্নে সঠিক উত্তর নেই। এগুলোর নম্বর কেউ পাবে না।`, 'তবু প্রকাশ করো')) return;
   }
   const patch = { status, ...(status === 'published' && !ed.exam.published_at ? { published_at: new Date().toISOString() } : {}) };
   const { data, error } = await sb.from('ex_exams').update(patch).eq('id', ed.exam.id).select().single();
@@ -224,11 +276,11 @@ async function setStatus(status) {
   // Say what still looks wrong, so it can be fixed while the exam is live.
   const notes = [];
   if (status === 'published') {
-    const blank = ed.qs.filter(q => (q.options || []).some(o => !String(o || '').trim())).length;
-    if (blank) notes.push(`${blank} question(s) have an empty option`);
-    for (const s of ed.exam.sections) { const n = ed.qs.filter(q => q.section_key === s.key).length; if (s.count && n !== s.count) notes.push(`${s.name_bn || s.name} has ${n} of ${s.count}`); }
+    const blank = ed.qs.filter(q => q.qtype !== 'written' && (q.options || []).some(o => !String(o || '').trim())).length;
+    if (blank) notes.push(`${bnNum(blank)}টি প্রশ্নে অপশন খালি`);
+    for (const s of ed.exam.sections) { const n = ed.qs.filter(q => q.section_key === s.key).length; if (s.count && n !== s.count) notes.push(`${s.name_bn || s.name} ${bnNum(n)}/${bnNum(s.count)}`); }
   }
-  toast(status === 'published' ? `Published: signed-in users can now take it.${notes.length ? ' Check: ' + notes.join(', ') + '.' : ''}` : 'Exam closed.', notes.length ? '' : 'good');
+  toast(status === 'published' ? `প্রকাশ হয়েছে।${notes.length ? ' দেখে নাও: ' + notes.join(', ') : ''}` : 'পরীক্ষা বন্ধ হয়েছে।', notes.length ? '' : 'good');
 }
 
 // ---------------------------------------------------------------- upload + read
@@ -239,8 +291,8 @@ function uploadCard() {
   const photoInput = h('input', { type: 'file', accept: 'image/*', multiple: true, class: 'hidden' });
   const queue = [];
   const queueList = h('div', { class: 'queue' });
-  const readBtn = h('button', { class: 'btn primary', onclick: () => { const files = queue.splice(0); renderQueue(); run(files); } }, 'Read');
-  const clearBtn = h('button', { class: 'btn ghost', onclick: () => { queue.length = 0; renderQueue(); } }, 'Clear');
+  const readBtn = h('button', { class: 'btn primary', onclick: () => { const files = queue.splice(0); renderQueue(); run(files); } }, 'পড়ো');
+  const clearBtn = h('button', { class: 'btn ghost', onclick: () => { queue.length = 0; renderQueue(); } }, 'বাদ দাও');
   const queueBox = h('div', { class: 'queue-box hidden' }, queueList,
     h('div', { class: 'row', style: 'gap:8px;margin-top:8px' }, readBtn, clearBtn));
   const thumbUrls = new WeakMap();
@@ -252,14 +304,14 @@ function uploadCard() {
         thumb = h('img', { src: thumbUrls.get(f), alt: '' });
       } else thumb = h('span', { class: 'qthumb-pdf' }, 'PDF');
       return h('div', { class: 'qitem' }, h('span', { class: 'qnum' }, String(i + 1)), thumb,
-        h('span', { class: 'qname small' }, f.name || `Page ${i + 1}`),
+        h('span', { class: 'qname small' }, f.name || `পাতা ${bnNum(i + 1)}`),
         h('span', { class: 'qbtns' },
-          h('button', { class: 'btn ghost small', title: 'Move up', disabled: i === 0, onclick: () => { [queue[i - 1], queue[i]] = [queue[i], queue[i - 1]]; renderQueue(); } }, '↑'),
-          h('button', { class: 'btn ghost small', title: 'Move down', disabled: i === queue.length - 1, onclick: () => { [queue[i + 1], queue[i]] = [queue[i], queue[i + 1]]; renderQueue(); } }, '↓'),
-          h('button', { class: 'btn ghost small', title: 'Remove', onclick: () => { queue.splice(i, 1); renderQueue(); } }, '✕')));
+          h('button', { class: 'btn ghost small', title: 'উপরে', disabled: i === 0, onclick: () => { [queue[i - 1], queue[i]] = [queue[i], queue[i - 1]]; renderQueue(); } }, '↑'),
+          h('button', { class: 'btn ghost small', title: 'নিচে', disabled: i === queue.length - 1, onclick: () => { [queue[i + 1], queue[i]] = [queue[i], queue[i + 1]]; renderQueue(); } }, '↓'),
+          h('button', { class: 'btn ghost small', title: 'সরাও', onclick: () => { queue.splice(i, 1); renderQueue(); } }, '✕')));
     }));
     queueBox.classList.toggle('hidden', !queue.length);
-    readBtn.textContent = queue.length === 1 ? 'Read 1 file' : `Read ${queue.length} files`;
+    readBtn.textContent = `${bnNum(queue.length)}টি ফাইল পড়ো`;
   }
   function addFiles(list) {
     const ok = [...(list || [])].filter(f => f.type.startsWith('image/') || f.type === 'application/pdf' || /\.(pdf|jpe?g|png|webp|heic)$/i.test(f.name));
@@ -269,16 +321,16 @@ function uploadCard() {
     queueBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
   const mode = h('select', { class: 'mode-select' },
-    h('option', { value: 'ai', selected: true }, 'AI (best)'),
-    h('option', { value: 'auto' }, 'PDF text or OCR'),
-    h('option', { value: 'ocr' }, 'OCR only'));
-  const stepDefs = [['read', 'Read questions'], ['check', 'Cross-check'], ['solve', 'Solutions'], ['draw', 'Draw figures'], ['number', 'Number']];
+    h('option', { value: 'ai', selected: true }, 'AI (সেরা)'),
+    h('option', { value: 'auto' }, 'PDF লেখা / OCR'),
+    h('option', { value: 'ocr' }, 'শুধু OCR'));
+  const stepDefs = [['read', 'প্রশ্ন পড়া'], ['check', 'মিলিয়ে দেখা'], ['draw', 'চিত্র আঁকা'], ['solve', 'সমাধান'], ['number', 'নম্বর']];
   const stepEls = Object.fromEntries(stepDefs.map(([k, t]) => [k, h('li', { class: 'step', dataset: { state: 'todo' } }, h('span', { class: 'dot' }), h('span', {}, t), h('span', { class: 'small muted note' }))]));
   const pagesEl = h('div', { class: 'small muted' });
   const stepsBox = h('ol', { class: 'steps hidden' }, ...Object.values(stepEls));
   const steps = {
-    set: (k, state, note = '') => { const el = stepEls[k]; el.dataset.state = state; el.querySelector('.note').textContent = note ? ` ${note}` : (state === 'skipped' ? ' not needed' : ''); },
-    pages: text => { pagesEl.textContent = text ? `Pages: ${text}` : ''; },
+    set: (k, state, note = '') => { const el = stepEls[k]; el.dataset.state = state; el.querySelector('.note').textContent = note ? ` ${note}` : (state === 'skipped' ? ' লাগেনি' : ''); },
+    pages: text => { pagesEl.textContent = text ? `পাতা ${text}` : ''; },
   };
   const replace = h('input', { type: 'checkbox', checked: ed.qs.length === 0 });
   const bar = h('div', { class: 'bar' }, h('div', {}));
@@ -286,10 +338,10 @@ function uploadCard() {
   const etaEl = h('div', { class: 'eta' });
   const prog = h('div', { class: 'hidden' }, h('div', { class: 'barrow' }, bar, etaEl), logEl);
   const drop = h('div', { class: 'drop' },
-    h('b', {}, 'Add pages'),
+    h('b', {}, 'প্রশ্নপত্রের ছবি বা PDF'),
     h('div', { class: 'row drop-btns' },
-      h('button', { class: 'btn primary', onclick: ev => { ev.stopPropagation(); photoInput.click(); } }, 'Photos'),
-      h('button', { class: 'btn', onclick: ev => { ev.stopPropagation(); input.click(); } }, 'PDF or files')));
+      h('button', { class: 'btn primary', onclick: ev => { ev.stopPropagation(); photoInput.click(); } }, 'ছবি'),
+      h('button', { class: 'btn', onclick: ev => { ev.stopPropagation(); input.click(); } }, 'PDF / ফাইল')));
   drop.addEventListener('dragover', ev => { ev.preventDefault(); drop.classList.add('over'); });
   drop.addEventListener('dragleave', () => drop.classList.remove('over'));
   drop.addEventListener('drop', ev => { ev.preventDefault(); drop.classList.remove('over'); addFiles(ev.dataTransfer.files); });
@@ -298,7 +350,7 @@ function uploadCard() {
 
   async function run(files) {
     if (!files?.length) return;
-    if (ed.finished && replace.checked) { toast('People already took this exam, so I will add, not replace.', 'bad'); replace.checked = false; }
+    if (ed.finished && replace.checked) { toast('কেউ পরীক্ষা দিয়ে ফেলেছে, তাই নতুনগুলো যোগ হবে।', 'bad'); replace.checked = false; }
     prog.classList.remove('hidden');
     const fill = bar.firstChild;
     const eta = etaClock(etaEl);
@@ -311,30 +363,30 @@ function uploadCard() {
         const t0 = Date.now();
         const res = await autoRead({ ed, files: [...files], replaceAll: replace.checked, log, steps, loadReader,
           refresh: () => { ed.show = null; renderCounts(); renderQuestions(); }, labels: labelsFor(ed.exam.option_labels) });
-        steps.set('number', 'done', res.renumbered ? `${res.renumbered} changed from the printed numbers` : '');
+        steps.set('number', 'done', res.renumbered ? `${bnNum(res.renumbered)}টি বদলেছে` : '');
         const need = res.added.filter(q => (q.warnings || []).some(w => w !== 'no answer' || q.correct == null)).length;
         const want = ed.exam.sections.reduce((a, s) => a + (s.count || 0), 0);
-        log(`Done in ${Math.round((Date.now() - t0) / 1000)} s: ${res.added.length} questions` +
-          (want && ed.qs.length > want ? `. The format needs ${want}: untick the ones you don't want, then press "Remove unticked".` : '') +
-          (need ? ` ${need} need a look (yellow).` : '') + (res.notes.length ? ' ' + res.notes.join(' ') : '') + ' Then press Save all.', 1);
+        log(`${bnNum(Math.round((Date.now() - t0) / 1000))} সেকেন্ডে ${bnNum(res.added.length)}টি প্রশ্ন।` +
+          (want && ed.qs.length > want ? ` দরকার ${bnNum(want)}টি: বাকিগুলোর টিক তুলে দাও।` : '') +
+          (need ? ` ${bnNum(need)}টি দেখে নাও (হলুদ)।` : '') + (res.notes.length ? ' ' + res.notes.join(' ') : ''), 1);
         $('#qlist')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
         // Pages the AI could not read came out by OCR only: have the AI fix those questions straight away.
         const ocrOnly = res.added.filter(q => q._check === 'ocr-only');
-        if (ocrOnly.length) fixAll(ocrOnly, 'Fixing OCR-only questions');
+        if (ocrOnly.length) fixAll(ocrOnly, 'ঠিক করা হচ্ছে');
         return;
       }
       const r = await loadReader();
       const { pages, lines } = await r.readFiles([...files], { mode: mode.value, log, startPage: ed.pages.length });
       ed.pages.push(...pages);
-      log('Finding questions…', 1);
+      log('প্রশ্ন খোঁজা হচ্ছে…', 1);
       const parsed = parseQuestions(lines);
       await addParsed(parsed, pages, replace.checked);
       const withWarn = parsed.questions.filter(q => q.warnings.length).length;
-      log(`Found ${parsed.questions.length} questions` + (parsed.keyFound ? `, and an answer key for ${parsed.keyFound}` : '') +
-        (withWarn ? `. ${withWarn} need a look (marked in yellow).` : '.') + ' Check them, then press Save all.', 1);
+      log(`${bnNum(parsed.questions.length)}টি প্রশ্ন` + (parsed.keyFound ? `, ${bnNum(parsed.keyFound)}টির উত্তর` : '') +
+        (withWarn ? `। ${bnNum(withWarn)}টি দেখে নাও (হলুদ)।` : '।'), 1);
     } catch (err) {
       console.error(err);
-      log('Could not read the file: ' + errText(err));
+      log('ফাইল পড়া যায়নি: ' + errText(err));
       toast(errText(err), 'bad');
     } finally {
       eta.stop();
@@ -342,11 +394,10 @@ function uploadCard() {
   }
 
   return h('div', { class: 'card' },
-    h('h2', {}, '1. Upload the question paper'),
     drop, input, photoInput, queueBox,
     h('div', { class: 'row', style: 'margin-top:10px;align-items:center' },
-      h('label', { class: 'small', style: 'display:flex;gap:8px;align-items:center;flex:0 0 auto' }, replace, 'Replace current questions'),
-      h('label', { class: 'small mode-label' }, h('span', {}, 'Mode'), mode)),
+      h('label', { class: 'small', style: 'display:flex;gap:8px;align-items:center;flex:0 0 auto' }, replace, 'আগের প্রশ্ন বদলে দাও'),
+      h('label', { class: 'small mode-label' }, h('span', {}, 'পড়ার ধরন'), mode)),
     prog, stepsBox, pagesEl);
 }
 
@@ -355,14 +406,15 @@ function labAdd(list) {
   let num = Math.max(0, ...ed.qs.map(q => q.number));
   for (const p of list) {
     ed.qs.push({
-      id: crypto.randomUUID(), number: ++num, section_key: p.section_key, body: p.body, options: p.options.slice(0, 4),
+      id: crypto.randomUUID(), number: ++num, section_key: p.section_key, body: p.body, options: fit(p.options),
       correct: Number.isInteger(p.correct) ? p.correct : null, explanation: p.explanation || '',
-      image_url: null, body_as_image: false, saved: false, isNew: true, warnings: [], _from: p.source || null,
+      qtype: p.qtype || 'mcq', marks: p.marks || null, image_url: p.image_url || null, body_as_image: false, saved: false, isNew: true, warnings: [], origin: p.origin || 'own', source: p.source || null,
+      _blob: p.blob || null, _preview: p.blob ? URL.createObjectURL(p.blob) : null, _figs: p.blob && p.drawn ? { drawn: p.blob } : undefined, _userPic: !!p.blob && !p.drawn,
     });
   }
   ed.show = null;
   renderCounts(); renderQuestions();
-  toast(`${list.length} question${list.length > 1 ? 's' : ''} added. Press Save to keep them.`, 'good');
+  toast(`${bnNum(list.length)}টি প্রশ্ন যোগ হয়েছে। সেভ করো।`, 'good');
 }
 
 async function addParsed(parsed, pages, replaceAll) {
@@ -390,7 +442,7 @@ async function addParsed(parsed, pages, replaceAll) {
     const page = ed.pages[p.page];
     const fromOcr = page?.method === 'ocr';
     const q = {
-      id: crypto.randomUUID(), number, section_key: p.section || ed.exam.sections[0].key,
+      id: crypto.randomUUID(), number, origin: 'paper', section_key: p.section || ed.exam.sections[0].key,
       body: p.body, options: p.options, correct: p.answer, explanation: '',
       image_url: null, body_as_image: false, saved: false, isNew: true, warnings: fromOcr ? [...p.warnings, 'read by OCR only'] : p.warnings,
       _page: page ? p.page : null, _bbox: p.bbox || null,
@@ -430,24 +482,25 @@ async function fixWithAi(q, { draw = false } = {}) {
   if (q._busy) return;
   // no picture of the printed question (typed, or only its drawn figure is left): fix the text itself
   if (!hasPaper(q)) {
-    if (!hasText(q)) { q._checkNote = 'Nothing to fix yet: type the question or add its picture.'; renderQuestions(); return; }
+    if (!hasText(q)) { q._checkNote = 'আগে প্রশ্নটি লেখো।'; renderQuestions(); return; }
+    if (q.qtype === 'written') { toast('লিখিত প্রশ্ন নিজে ঠিক করো।'); return; }
     return repairQs([q], { solo: true });
   }
   if (!isDrawn(q) && !isChosen(q)) draw = true;
   q._busy = true; renderQuestions();
   try {
     const canvas = await questionCanvas(q, ed.pages);
-    if (!canvas) throw new Error('This question has no picture from the paper. Cut one first.');
+    if (!canvas) throw new Error('এই প্রশ্নের ছবি নেই।');
     const L = labelsFor(ed.exam.option_labels);
     const ocr = [q._ocr || q.body, ...q.options.map((o, i) => `${L[i]}) ${o}`)].join('\n');
     const out = await callHelper({ mode: 'fix', draw, exam_id: ed.exam.id, sections: ed.exam.sections.map(s => ({ key: s.key, name: s.name_bn || s.name })),
       images: [{ mime: 'image/jpeg', data: canvasToJpeg(canvas) }], ocr });
     const a = (out.questions || [])[0];
-    if (!a) throw new Error('The AI could not read this question.');
+    if (!a) throw new Error('AI প্রশ্নটি পড়তে পারেনি।');
     const before = [q.body, ...q.options].join('\n');
     q._undo ||= { body: q.body, options: [...q.options], correct: q.correct, faults: q._faultsWere || q._faults, check: q._check };
     q.body = a.uddipok ? `উদ্দীপক: ${a.uddipok}\n\n${a.stem}` : a.stem;
-    q.options = [0, 1, 2, 3].map(k => a.options[k] || '');
+    q.options = fit(a.options);
     let keyNote = '';
     if (a.answer != null && a.answer !== q.correct) { keyNote = q.correct == null ? `উত্তর ${L[a.answer]} দেওয়া হলো। ` : `উত্তর ${L[q.correct]} থেকে ${L[a.answer]} করা হলো। `; q.correct = a.answer; }
     if (a.figure_text) q._figText = a.figure_text;
@@ -464,18 +517,18 @@ async function fixWithAi(q, { draw = false } = {}) {
     if (fig.drawn) { q._blob = fig.drawn; q._preview = URL.createObjectURL(fig.drawn); }
     else if (!isDrawn(q) && !isChosen(q) && (q._blob || q.image_url)) {
       q._blob = null; q._preview = null; q.image_url = null;
-      figNote = hasFig ? 'Took away the page picture; the figure could not be drawn yet. ' : 'Took away the page picture. ';
+      figNote = hasFig ? 'চিত্রটি এখনো আঁকা যায়নি। ' : '';
     }
     q.body_as_image = false; q.saved = false;
     q.warnings = (q.warnings || []).filter(w => w === 'no answer' && q.correct == null);
     if (hasFig && !fig.drawn && !isDrawn(q) && !isChosen(q)) q.warnings.push('figure not redrawn');
     q._check = 'fixed'; q._faults = null;
     const same = before === [q.body, ...q.options].join('\n');
-    q._checkNote = keyNote + figNote + (draw && hasFig && !fig.drawn ? 'Could not draw the figure. ' : '') + (String(out.message || '').replace(/\b(question|q\.?|প্রশ্ন)\s*(no\.?\s*)?#?\d+\b/gi, 'this question').replace(/^\s*\d+[.)]\s*/, '') || (same ? 'The text was already right.' : 'Text corrected.')) + ' Press Save all to keep it.';
+    q._checkNote = keyNote + figNote + (draw && hasFig && !fig.drawn ? 'চিত্রটি মেলেনি। ' : '') + (String(out.message || '').replace(/\b(question|q\.?|প্রশ্ন)\s*(no\.?\s*)?#?\d+\b/gi, 'this question').replace(/^\s*\d+[.)]\s*/, '') || (same ? 'লেখা আগেই ঠিক ছিল।' : 'লেখা ঠিক করা হয়েছে।'));
     if (!ed.batch) q._flash = true;
     $('#saveall')?.classList.add('pulse');
   } catch (err) {
-    q._checkNote = 'Fix with AI failed: ' + errText(err);
+    q._checkNote = 'ঠিক করা যায়নি: ' + errText(err);
     q._failed = true;
     if (!ed.batch) q._flash = true;
     if (!ed.batch) toast(errText(err), 'bad');
@@ -508,12 +561,12 @@ async function repairQs(list, { solo = false, onDone } = {}) {
           const got = new Map((out.items || []).map(it => [it.i, it]));
           part.forEach((q, i) => {
             const it = got.get(i);
-            if (!it) { failed++; q._checkNote = 'The AI did not return this question. Try Fix with AI again.'; q._failed = true; return; }
+            if (!it) { failed++; q._checkNote = 'AI এই প্রশ্ন ফেরত দেয়নি। আবার চেষ্টা করো।'; q._failed = true; return; }
             q._undo ||= { body: q.body, options: [...q.options], correct: q.correct, faults: q._faultsWere || q._faults, check: q._check };
             const notes = [...it.changed];
             const dup = (q._faultsWere || q._faults || []).filter(f => /এর সাথে একই/.test(f));
             if (it.body?.trim()) q.body = it.body;
-            q.options = [0, 1, 2, 3].map(k => it.options[k] ?? q.options[k] ?? '');
+            q.options = fit(q.options).map((o, k) => it.options[k] ?? o);
             // the AI is the supervisor: its answer is final
             if (it.answer != null && it.answer !== q.correct) {
               notes.push(q.correct == null ? `উত্তর ${L[it.answer]} দেওয়া হলো` : `উত্তর ${L[q.correct]} থেকে ${L[it.answer]}`); q.correct = it.answer;
@@ -528,7 +581,7 @@ async function repairQs(list, { solo = false, onDone } = {}) {
           });
         } catch (err) {
           failed += part.length;
-          part.forEach(q => { q._checkNote = 'Fix failed: ' + errText(err); q._failed = true; });
+          part.forEach(q => { q._checkNote = 'ঠিক করা যায়নি: ' + errText(err); q._failed = true; });
           if (solo) toast(errText(err), 'bad');
         }
         onDone?.(part.length);
@@ -544,32 +597,44 @@ async function repairQs(list, { solo = false, onDone } = {}) {
   return failed;
 }
 
+// Ask the AI for a harder question on the same idea. It takes this one's place and is marked as AI-made; Undo brings the old one back.
+async function harder(q) {
+  q._busy = true; renderQuestions();
+  try {
+    const out = await callHelper({ mode: 'vary', harder: true, level: 'difficult', exam_id: ed.exam.id, questions: [{ s: '', ch: '', q: q.body, o: q.options }] });
+    const n = out.questions?.[0]; if (!n) throw new Error('AI নতুন প্রশ্ন দিতে পারেনি।');
+    q._undo = { body: q.body, options: [...q.options], correct: q.correct, explanation: q.explanation, origin: q.origin, source: q.source, faults: null, check: q._check };
+    Object.assign(q, { body: n.q, options: fit(n.o), correct: n.a, explanation: n.x, origin: 'ai', source: null, saved: false, _faults: null, _checkNote: 'আরও কঠিন করা হয়েছে।' });
+  } catch (e) { toast(errText(e), 'bad'); }
+  q._busy = false; renderQuestions(); renderCounts();
+}
+
 function undoFix(q) {
   const u = q._undo; if (!u) return;
   q.body = u.body; q.options = [...u.options]; q.correct = u.correct;
+  if ('origin' in u) { q.origin = u.origin; q.source = u.source; q.explanation = u.explanation; }
   q._faults = u.faults?.length ? [...u.faults] : null; q._check = u.check === 'fixed' ? null : u.check; q._justFixed = false;
-  q._undo = null; q._checkNote = 'Changes undone.'; q.saved = false;
+  q._undo = null; q._checkNote = 'আগের মতো করা হয়েছে।'; q.saved = false;
   renderQuestions(); renderCounts();
 }
 
 // ---------------------------------------------------------------- answer key
 function keyCard() {
-  const ta = h('textarea', { placeholder: 'Paste an answer key, e.g.  1.ক 2.গ 3.খ   or   1-a, 2-c, 3-b' });
-  return h('details', { class: 'card' },
-    h('summary', {}, h('b', {}, '2. Answer key'), null),
-    h('div', { style: 'margin-top:10px' }, ta,
+  const ta = h('textarea', { placeholder: '১.ক ২.গ ৩.খ  বা  1-a, 2-c, 3-b' });
+  return h('div', { class: 'card' },
+    h('div', {}, ta,
       h('div', { class: 'row', style: 'margin-top:8px' },
         h('button', { class: 'btn', style: 'flex:0', onclick: () => {
-          const map = { 'ক': 0, 'খ': 1, 'গ': 2, 'ঘ': 3, a: 0, b: 1, c: 2, d: 3, A: 0, B: 1, C: 2, D: 3 };
+          const map = { 'ক': 0, 'খ': 1, 'গ': 2, 'ঘ': 3, 'ঙ': 4, a: 0, b: 1, c: 2, d: 3, e: 4, A: 0, B: 1, C: 2, D: 3, E: 4 };
           let n = 0;
-          for (const m of toAsciiDigits(ta.value).matchAll(/(\d{1,3})\s*[.):\-–]?\s*\(?\s*([কখগঘa-dA-D])(?![a-zA-Z])/g)) {
+          for (const m of toAsciiDigits(ta.value).matchAll(/(\d{1,3})\s*[.):\-–]?\s*\(?\s*([কখগঘঙa-eA-E])(?![a-zA-Z])/g)) {
             const q = ed.qs.find(x => x.number === Number(m[1]));
             if (q) { q.correct = map[m[2]]; q.saved = false; n++; }
           }
-          toast(`Answer set for ${n} questions. Press Save all.`, n ? 'good' : 'bad');
+          toast(`${bnNum(n)}টি প্রশ্নে উত্তর বসেছে।`, n ? 'good' : 'bad');
           renderQuestions();
-        } }, 'Apply key'),
-        h('button', { class: 'btn ghost', style: 'flex:0', onclick: () => showKeySheet() }, 'Open key sheet'))));
+        } }, 'বসাও'),
+        h('button', { class: 'btn ghost', style: 'flex:0', onclick: () => showKeySheet() }, 'উত্তরপত্রে দাগাও'))));
 }
 
 function showKeySheet() {
@@ -578,12 +643,12 @@ function showKeySheet() {
   const grid = h('div', { class: 'keysheet' });
   const draw = () => {
     grid.innerHTML = '';
-    for (const q of ed.qs) grid.append(h('div', { class: 'omr-row' }, h('span', { class: 'n' }, q.number),
-      ...L.map((l, i) => h('span', { class: `bubble sm${q.correct === i ? ' filled' : ''}`, onclick: () => { q.correct = q.correct === i ? null : i; q.saved = false; draw(); } }, l))));
+    for (const q of ed.qs.filter(x => x.qtype !== 'written')) grid.append(h('div', { class: 'key-row' }, h('span', { class: 'n' }, q.number),
+      ...L.slice(0, Math.max(4, q.options.length)).map((l, i) => h('span', { class: `bubble sm${q.correct === i ? ' filled' : ''}`, onclick: () => { q.correct = q.correct === i ? null : i; q.saved = false; draw(); } }, l))));
   };
   draw();
-  back.append(h('div', { class: 'modal wide' }, h('h3', {}, 'Answer key sheet'), grid,
-    h('div', { class: 'actions' }, h('button', { class: 'btn', onclick: () => { back.remove(); renderQuestions(); } }, 'Done'))));
+  back.append(h('div', { class: 'modal wide' }, h('h3', {}, 'উত্তরমালা'), grid,
+    h('div', { class: 'actions' }, h('button', { class: 'btn', onclick: () => { back.remove(); renderQuestions(); renderCounts(); } }, 'হয়েছে'))));
   document.body.append(back);
 }
 
@@ -602,11 +667,11 @@ function renderCounts() {
   box.innerHTML = '';
   const chips = ed.exam.sections.map(s => {
     const n = ed.qs.filter(q => q.section_key === s.key && q._keep !== false).length;
-    return h('span', { class: `badge ${n === s.count ? '' : 'warn'}` }, `${s.name_bn || s.name}: ${n}/${s.count}`);
+    return h('span', { class: `badge ${n === s.count ? '' : 'warn'}` }, `${s.name_bn || s.name} ${bnNum(n)}/${bnNum(s.count)}`);
   });
   settleFaults();
   const kept = ed.qs.filter(q => q._keep !== false);
-  const keyed = kept.filter(q => q.correct != null).length;
+  const keyed = kept.filter(q => q.correct != null || q.qtype === 'written').length;
   const offN = ed.qs.length - kept.length;
   const faulty = ed.qs.filter(q => q._faults?.length && q._keep !== false).length;
   const fixedN = ed.qs.filter(q => q._justFixed).length;
@@ -618,48 +683,50 @@ function renderCounts() {
   if (ed.show === 'fixed' && !fixedN) ed.show = null;
   const viewChip = (kind, n, label, cls) => n ? h('button', { class: `badge ${cls} chipbtn${ed.show === kind ? ' on' : ''}`,
     onclick: () => { ed.show = ed.show === kind ? null : kind; renderCounts(); renderQuestionsNow(); } },
-    ed.show === kind ? `${label}: ${n} · show all` : `${label}: ${n}`) : null;
-  const faultChip = [viewChip('faulty', faulty, 'Faulty', 'bad'), viewChip('fixed', fixedN, 'Just fixed', '')];
-  box.append(h('div', { class: 'card' }, h('h2', {}, '3. Check the questions'),
-    h('div', { class: 'counts' }, ...chips, h('span', { class: `badge ${keyed === kept.length && keyed ? '' : 'warn'}` }, `Answers set: ${keyed}/${kept.length}`), faultChip,
-      offN ? h('span', { class: 'badge muted' }, `Unticked: ${offN}`) : null),
+    ed.show === kind ? `${label} ${bnNum(n)} · সব দেখাও` : `${label} ${bnNum(n)}`) : null;
+  const faultChip = [viewChip('faulty', faulty, 'ত্রুটি', 'bad'), viewChip('fixed', fixedN, 'ঠিক করা', 'good')];
+  if (!ed.qs.length) return;
+  box.append(h('div', { class: 'countbar' },
+    h('div', { class: 'counts' }, ...chips, h('span', { class: `badge ${keyed === kept.length && keyed ? '' : 'warn'}` }, `উত্তর ${bnNum(keyed)}/${bnNum(kept.length)}`), faultChip,
+      offN ? h('span', { class: 'badge muted' }, `বাদ ${bnNum(offN)}`) : null),
     (fixable || repeats.length) && !ed.batch ? h('div', { class: 'faultbar' },
-      fixable ? h('button', { class: 'btn ai small', onclick: () => fixFaulty() }, `Fix all ${fixable} faulty with AI`) : null,
+      fixable ? h('button', { class: 'btn ai small', onclick: () => fixFaulty() }, `${bnNum(fixable)}টি ত্রুটি ঠিক করো`) : null,
       repeats.length ? h('button', { class: 'btn ghost small', onclick: () => { repeats.forEach(q => { q._keep = false; }); renderCounts(); renderQuestions();
-        toast(`Unticked ${repeats.length} repeated question(s). More › Remove unticked deletes them.`); } }, `Untick ${repeats.length} repeated`) : null) : null));
+        toast(`${bnNum(repeats.length)}টি একই প্রশ্নের টিক তোলা হয়েছে।`); } }, `একই ${bnNum(repeats.length)}টির টিক তোলো`) : null) : null));
 }
 
 function questionsToolbar() {
   const item = (text, fn, cls = '') => h('button', { class: `more-item ${cls}`, onclick: fn }, text);
   return h('div', { class: 'qtools' },
     moreMenu([
-      item('Fix all with AI', () => fixAll()),
-      item('Find faulty questions', () => findFaulty()),
-      item('Fix faulty questions', () => fixFaulty()),
-      item('Suggest questions', () => suggestSet()),
-      item('Add a question', () => {
+      item('AI দিয়ে সব ঠিক করো', () => fixAll()),
+      item('ত্রুটি খোঁজো', () => findFaulty()),
+      item('ত্রুটি ঠিক করো', () => fixFaulty()),
+      item('সেরা সেট বেছে দাও', () => suggestSet()),
+      item('লিখিত প্রশ্ন যোগ করো', () => { labAdd([{ section_key: ed.qs.at(-1)?.section_key || ed.exam.sections[0].key, body: '', options: [], correct: null, origin: 'own', qtype: 'written', marks: 5 }]); setTimeout(() => $(`#edq-${ed.qs.at(-1).id}`)?.scrollIntoView({ block: 'center', behavior: 'smooth' }), 200); }),
+      item('একটি প্রশ্ন যোগ করো', () => {
         const n = Math.max(0, ...ed.qs.map(q => q.number)) + 1;
-        ed.qs.push({ id: crypto.randomUUID(), number: n, section_key: ed.qs.at(-1)?.section_key || ed.exam.sections[0].key, body: '', options: ['', '', '', ''], correct: null, explanation: '', image_url: null, body_as_image: false, saved: false, isNew: true, warnings: [], _flash: true });
+        ed.qs.push({ id: crypto.randomUUID(), number: n, section_key: ed.qs.at(-1)?.section_key || ed.exam.sections[0].key, body: '', options: ['', '', '', ''], correct: null, explanation: '', image_url: null, body_as_image: false, saved: false, isNew: true, warnings: [], origin: 'own', _flash: true });
         ed.show = null; renderQuestions(); renderCounts();
         setTimeout(() => $(`#edq-${ed.qs.at(-1).id} textarea`)?.focus({ preventScroll: true }), 400);
       }),
-      item('Number 1, 2, 3…', () => {
+      item('১, ২, ৩… নম্বর দাও', () => {
         ed.qs.sort((a, b) => a.number - b.number).forEach((q, i) => { if (q.number !== i + 1) { q.number = i + 1; q.saved = false; } });
         renderQuestions(); $('#saveall')?.classList.add('pulse');
       }),
-      item('All as text', () => { let n = 0; ed.qs.forEach(q => { if (q.body_as_image) { q.body_as_image = false; q.saved = false; n++; } }); renderQuestions(); toast(n ? `${n} question(s) now show their text. Press Save all.` : 'Every question already shows its text.', n ? 'good' : ''); }),
-      h('a', { class: 'more-item', href: `print.html?exam=${ed.exam.id}`, target: '_blank' }, 'Printable PDF'),
-      item('Remove unticked', () => {
+      item('সব লেখা হিসেবে দেখাও', () => { let n = 0; ed.qs.forEach(q => { if (q.body_as_image) { q.body_as_image = false; q.saved = false; n++; } }); renderQuestions(); toast(n ? `${bnNum(n)}টি প্রশ্ন এখন লেখা হিসেবে আছে।` : 'সব প্রশ্ন আগেই লেখা হিসেবে আছে।', n ? 'good' : ''); }),
+      h('a', { class: 'more-item', href: `print.html?exam=${ed.exam.id}`, target: '_blank' }, 'PDF / প্রিন্ট'),
+      item('টিক ছাড়াগুলো মুছো', async () => {
         const drop = ed.qs.filter(q => q._keep === false);
-        if (!drop.length) return toast('Untick the questions you do not want first.', '');
-        if (!confirm(`Remove ${drop.length} unticked question(s)? Saved ones are deleted when you press Save all.`)) return;
+        if (!drop.length) return toast('যেগুলো চাও না সেগুলোর টিক তোলো।', '');
+        if (!await ask('মুছে দেবে?', `${bnNum(drop.length)}টি প্রশ্ন বাদ যাবে। সেভ করলে স্থায়ী হবে।`, 'মুছে দাও', { danger: true })) return;
         drop.forEach(q => { if (!q.isNew) ed.deleted.add(q.id); });
         ed.qs = ed.qs.filter(q => q._keep !== false);
         renderQuestions(); renderCounts(); $('#saveall')?.classList.add('pulse');
       }, 'danger'),
-    ], 'More'),
+    ], 'আরও'),
     h('div', { class: 'spacer' }),
-    h('button', { class: 'btn omr', id: 'saveall', onclick: saveAll }, 'Save all'));
+    h('button', { class: 'btn', id: 'saveall', onclick: saveAll }, 'সেভ করো'));
 }
 
 // ---------------------------------------------------------------- whole-list jobs
@@ -671,7 +738,7 @@ function startJob(title) {
   const label = h('span', { class: 'job-t' }, title);
   const job = { stopped: false };
   ed.job = job;
-  const stop = h('button', { class: 'btn ghost small', onclick: () => { job.stopped = true; stop.disabled = true; stop.textContent = 'Stopping…'; } }, 'Stop');
+  const stop = h('button', { class: 'btn ghost small', onclick: () => { job.stopped = true; stop.disabled = true; stop.textContent = 'থামছে…'; } }, 'থামাও');
   bar.innerHTML = '';
   bar.append(h('div', { class: 'job-top' }, label, etaEl, h('div', { class: 'spacer' }), stop), h('div', { class: 'bar' }, fill));
   bar.classList.remove('hidden');
@@ -680,7 +747,7 @@ function startJob(title) {
   job.end = (text, action) => {
     eta.stop(); stop.remove(); label.textContent = text; fill.style.width = '100%';
     if (ed.job === job) ed.job = null;
-    const close = h('button', { class: 'btn ghost small', onclick: () => bar.classList.add('hidden') }, 'OK');
+    const close = h('button', { class: 'btn ghost small', onclick: () => bar.classList.add('hidden') }, 'ঠিক আছে');
     bar.querySelector('.job-top').append(...[action, close].filter(Boolean));
     if (!action) setTimeout(() => { if (!ed.job) bar.classList.add('hidden'); }, 8000);
   };
@@ -689,15 +756,15 @@ function startJob(title) {
 
 // Questions with their printed picture are read again from it; typed ones (or ones with only a drawn
 // figure left) are fixed in their text. Faulty ones send their problems along.
-async function fixAll(only, title = 'Fixing') {
-  if (ed.batch) return toast('Already working on the list.');
-  const list = (only || ed.qs).filter(q => q._keep !== false && !q._busy && (hasPaper(q) || hasText(q)));
-  if (!list.length) return toast(only ? 'Nothing to fix.' : 'No questions yet.', 'bad');
+async function fixAll(only, title = 'ঠিক করা হচ্ছে') {
+  if (ed.batch) return toast('আগের কাজ শেষ হোক।');
+  const list = (only || ed.qs).filter(q => q.qtype !== 'written' && q._keep !== false && !q._busy && (hasPaper(q) || hasText(q)));
+  if (!list.length) return toast(only ? 'ঠিক করার কিছু নেই।' : 'এখনো প্রশ্ন নেই।', 'bad');
   const paper = list.filter(hasPaper), text = list.filter(q => !hasPaper(q));
-  const job = startJob(`${title} 0 of ${list.length}…`);
+  const job = startJob(`${title} ০/${bnNum(list.length)}`);
   ed.batch = true;
   let finished = 0, failed = 0, next = 0;
-  const tick = n => { finished += n; job.set(`${title} ${finished} of ${list.length}…`, finished / list.length); };
+  const tick = n => { finished += n; job.set(`${title} ${bnNum(finished)}/${bnNum(list.length)}`, finished / list.length); };
   ed.qs.forEach(q => { q._justFixed = false; });
   list.forEach(q => { q._failed = false; q._justFixed = true; });
   const worker = async () => {
@@ -718,8 +785,8 @@ async function fixAll(only, title = 'Fixing') {
     ed.show = 'fixed';
     renderCounts(); renderQuestionsNow();
     const left = list.filter(q => q._faults?.length).length;
-    job.end(`${job.stopped ? 'Stopped. ' : ''}Fixed ${Math.max(0, finished - failed)} of ${list.length}` +
-      `${failed ? `, ${failed} failed (marked)` : ''}${left ? `, ${left} still faulty (red)` : ''}. Press Save all to keep it.`);
+    job.end(`${job.stopped ? 'থামানো হয়েছে। ' : ''}${bnNum(Math.max(0, finished - failed))}/${bnNum(list.length)} ঠিক হয়েছে` +
+      `${failed ? `, ${bnNum(failed)}টি হয়নি` : ''}${left ? `, ${bnNum(left)}টিতে ত্রুটি বাকি` : ''}। সেভ করো।`);
     $('#saveall')?.classList.add('pulse');
   }
 }
@@ -729,21 +796,21 @@ async function fixFaulty() {
   // Not checked yet: find the faulty ones first, then fix them in the same go.
   if (!ed.qs.some(q => q._faults) && !ed.checked) { await findFaulty(); if (ed.batch) return; }
   const bad = pick();
-  if (!bad.length) return toast(ed.qs.some(q => q._faults) ? 'Only repeated questions are left. Untick them to remove.' : 'No faulty question found.', '');
-  await fixAll(bad, 'Fixing faulty');
+  if (!bad.length) return toast(ed.qs.some(q => q._faults) ? 'শুধু একই প্রশ্নগুলো বাকি। টিক তুলে দাও।' : 'কোনো ত্রুটি নেই।', '');
+  await fixAll(bad);
 }
 
 // The AI solves every question and marks the faulty ones: wrong key, two or no right options, missing data,
 // broken text, a figure that is not there. Repeated questions are found here on the device.
 async function findFaulty() {
-  if (ed.batch) return toast('Already working on the list.');
-  const list = ed.qs.filter(q => q._keep !== false && ((q.body || '').trim() || q.image_url || q._preview));
-  if (!list.length) return toast('No questions to check.', 'bad');
+  if (ed.batch) return toast('আগের কাজ শেষ হোক।');
+  const list = ed.qs.filter(q => q.qtype !== 'written' && q._keep !== false && ((q.body || '').trim() || q.image_url || q._preview));
+  if (!list.length) return toast('দেখার মতো প্রশ্ন নেই।', 'bad');
   const L = labelsFor(ed.exam.option_labels);
   const secName = Object.fromEntries(ed.exam.sections.map(s => [s.key, s.name_bn || s.name]));
   const parts = [];
   for (let s = 0; s < list.length; s += 15) parts.push(list.slice(s, s + 15));
-  const job = startJob(`Checking 0 of ${list.length}…`);
+  const job = startJob(`দেখা হচ্ছে ০/${bnNum(list.length)}`);
   ed.batch = true;
   let done = 0, failed = 0, next = 0;
   for (const q of list) q._faults = null;
@@ -764,7 +831,7 @@ async function findFaulty() {
         }
       } catch (err) { failed += part.length; job.err = errText(err); }
       done += part.length;
-      job.set(`Checking ${done} of ${list.length}…`, done / list.length);
+      job.set(`দেখা হচ্ছে ${bnNum(done)}/${bnNum(list.length)}`, done / list.length);
     }
   };
   // same question twice (by its text)
@@ -781,24 +848,24 @@ async function findFaulty() {
     const bad = list.filter(q => q._faults?.length).length;
     ed.show = bad > 0 ? 'faulty' : null;
     renderCounts(); renderQuestionsNow();
-    job.end(`${job.stopped ? 'Stopped. ' : ''}${bad ? `${bad} faulty, shown in red.` : 'No faulty question found.'}` +
-      (failed ? ` ${failed} could not be checked${job.err ? ` (${job.err})` : ''}.` : ''));
+    job.end(`${job.stopped ? 'থামানো হয়েছে। ' : ''}${bad ? `${bnNum(bad)}টিতে ত্রুটি (লাল)।` : 'কোনো ত্রুটি নেই।'}` +
+      (failed ? ` ${bnNum(failed)}টি দেখা যায়নি${job.err ? ` (${job.err})` : ''}।` : ''));
   }
 }
 
 // The AI picks the questions that make the best set for this exam's format; the rest are unticked.
 async function suggestSet() {
-  if (ed.batch) return toast('Already working on the list.');
+  if (ed.batch) return toast('আগের কাজ শেষ হোক।');
   const secs = ed.exam.sections.filter(s => s.count > 0);
-  const pool = ed.qs.filter(q => (q.body || '').trim() || q.image_url || q._preview);
+  const pool = ed.qs.filter(q => q.qtype !== 'written' && (q.body || '').trim() || q.image_url || q._preview);
   const extra = secs.filter(s => pool.filter(q => q.section_key === s.key).length > s.count);
-  if (!extra.length) return toast('Every subject has no more questions than the format needs, so nothing to choose.', '');
-  const job = startJob('Choosing questions…');
+  if (!extra.length) return toast('কোনো বিষয়ে বাড়তি প্রশ্ন নেই।', '');
+  const job = startJob('বাছাই চলছে…');
   ed.batch = true;
   let pct = 0.05; const creep = setInterval(() => { pct = Math.min(0.9, pct + 0.04); job.set(null, pct); }, 1000);
   try {
     const items = pool.map((q, i) => ({ i, section: q.section_key, body: q.body || '(picture question)', options: q.options,
-      answered: q.correct != null, complete: q.options.filter(o => (o || '').trim()).length === 4 }));
+      answered: q.correct != null, complete: q.options.filter(o => (o || '').trim()).length >= 4 }));
     const out = await callHelper({ mode: 'suggest', exam_id: ed.exam.id, questions: items,
       sections: secs.map(s => ({ key: s.key, name: s.name_bn || s.name, count: s.count })) });
     const picked = new Set((out.picks || []).map(i => pool[i]).filter(Boolean));
@@ -812,10 +879,10 @@ async function suggestSet() {
       chosen.slice(s.count).forEach(q => picked.delete(q));
     }
     let off = 0;
-    for (const q of ed.qs) { const keep = picked.has(q) || !secs.some(s => s.key === q.section_key); if (!keep) off++; q._keep = keep; }
-    job.end(`Suggested ${ed.qs.length - off}, unticked ${off}. ${out.message || ''} Check the ticks, then More › Remove unticked.`.replace(/\s+/g, ' '));
+    for (const q of ed.qs) { const keep = q.qtype === 'written' || picked.has(q) || !secs.some(s => s.key === q.section_key); if (!keep) off++; q._keep = keep; }
+    job.end(`${bnNum(ed.qs.length - off)}টি বাছাই, ${bnNum(off)}টি বাদ। ${out.message || ''}`);
   } catch (err) {
-    job.end('Could not choose: ' + errText(err));
+    job.end('বাছাই হয়নি: ' + errText(err));
     toast(errText(err), 'bad');
   } finally {
     clearInterval(creep);
@@ -823,14 +890,21 @@ async function suggestSet() {
   }
 }
 
+// Where a question came from. Only the notable ones get a badge; an AI-made question always does.
+const ORIGIN = { ai: 'AI-তৈরি', bank: 'প্রশ্নব্যাংক' };
+// The warnings kept on a question, as shown.
+const WARN_BN = { 'no answer': 'উত্তর নেই', 'an option is empty': 'অপশন খালি', 'mentions a figure, none found': 'চিত্র পাওয়া যায়নি',
+  'figure not redrawn': 'চিত্র মেলেনি', 'option picture not redrawn': 'অপশনের চিত্র মেলেনি', 'read by OCR only': 'শুধু OCR',
+  'AI and OCR read this differently, check it against the paper': 'কাগজের সাথে মেলাও' };
+
 const CHECK_BADGE = {
-  agree: ['good', '✓ AI and OCR agree'],
-  rechecked: ['good', '✓ AI re-read it'],
-  differ: ['warn', 'AI and OCR differ'],
-  'no-ocr': ['gray', 'AI only (OCR saw no text)'],
-  'ocr-only': ['warn', 'OCR only'],
-  waiting: ['gray', 'cross-checking…'],
-  fixed: ['good', '✓ Fixed with AI'],
+  agree: ['good', '✓ মিলেছে'],
+  rechecked: ['good', '✓ আবার পড়া'],
+  differ: ['warn', 'কাগজের সাথে মেলাও'],
+  'no-ocr': ['gray', 'শুধু AI'],
+  'ocr-only': ['warn', 'শুধু OCR'],
+  waiting: ['gray', 'মেলানো হচ্ছে…'],
+  fixed: ['good', '✓ ঠিক করা'],
 };
 
 // Text box with a typeset preview of its LaTeX under it.
@@ -854,7 +928,7 @@ function renderQuestionsNow() {
   settleFaults();
   box.innerHTML = '';
   const L = labelsFor(ed.exam.option_labels);
-  if (!ed.qs.length) box.append(h('p', { class: 'muted' }, 'No questions yet. Upload a paper above.'));
+  if (!ed.qs.length) box.append(h('div', { class: 'empty' }, h('p', {}, 'এখনো প্রশ্ন নেই।')));
   for (const q of ed.qs) {
     if (ed.show === 'faulty' && !q._faults?.length) continue;
     if (ed.show === 'fixed' && !q._justFixed) continue;
@@ -865,51 +939,55 @@ function renderQuestionsNow() {
     const badge = CHECK_BADGE[q._check];
     const card = h('div', { class: `edq${warn.length ? ' has-warn' : ''}${q._keep === false ? ' dropped' : ''}${q._flash ? ' flash' : ''}${q._busy ? ' busy' : ''}${q._faults?.length ? ' faulty' : ''}`, id: `edq-${q.id}` },
       h('div', { class: 'edq-head' },
-        h('label', { class: 'keep', title: 'Keep this question' }, h('input', { type: 'checkbox', checked: q._keep !== false, onchange: ev => { q._keep = ev.target.checked; card.classList.toggle('dropped', !q._keep); dirty(); renderCounts(); } })),
-        h('b', {}, 'Q'), h('input', { type: 'number', value: q.number, onchange: ev => { q.number = Number(ev.target.value); dirty(); } }),
-        q._orig != null && q._orig !== q.number ? h('span', { class: 'small muted' }, `(printed ${q._orig})`) : null,
+        h('label', { class: 'keep', title: 'রাখো' }, h('input', { type: 'checkbox', checked: q._keep !== false, onchange: ev => { q._keep = ev.target.checked; card.classList.toggle('dropped', !q._keep); dirty(); renderCounts(); } })),
+        h('input', { type: 'number', 'aria-label': 'নম্বর', value: q.number, onchange: ev => { q.number = Number(ev.target.value); dirty(); } }),
+        q._orig != null && q._orig !== q.number ? h('span', { class: 'small muted' }, `(ছাপা ${bnNum(q._orig)})`) : null,
         h('select', { onchange: ev => { q.section_key = ev.target.value; dirty(); renderCounts(); } },
           ...sectionOptions().map(s => h('option', { value: s.key, selected: s.key === q.section_key }, s.label))),
-        q.saved ? null : h('span', { class: 'badge warn' }, 'not saved'),
+        q.saved ? null : h('span', { class: 'dot-unsaved', title: 'সেভ হয়নি' }),
+        ORIGIN[q.origin] ? h('span', { class: `badge ${q.origin === 'ai' ? 'ai' : 'gray'}` }, q.origin === 'bank' && q.source ? q.source : ORIGIN[q.origin]) : null,
         badge ? h('span', { class: `badge ${badge[0]}` }, badge[1]) : null,
-        warn.length ? h('span', { class: 'warnline' }, warn.join(', ')) : null,
+        warn.length ? h('span', { class: 'warnline' }, warn.map(w => WARN_BN[w] || w).join(', ')) : null,
         h('div', { class: 'spacer' })),
-      q._busy ? h('div', { class: 'busyline' }, h('span', { class: 'spin' }), 'Reading…') : null,
+      q._busy ? h('div', { class: 'busyline' }, h('span', { class: 'spin' }), 'কাজ চলছে…') : null,
       q._faults?.length ? h('div', { class: 'faultnote' }, h('b', {}, 'ত্রুটি: '), q._faults.join(' · '),
-        q._aiAnswer != null && q._aiAnswer !== q.correct ? h('button', { class: 'btn small', onclick: () => { q.correct = q._aiAnswer; q._faults = q._faults.filter(f => !/উত্তর/.test(f)); if (!q._faults.length) q._faults = null; dirty(); renderCounts(); renderQuestions(); } }, `Use ${L[q._aiAnswer]}`) : null) : null,
+        q._aiAnswer != null && q._aiAnswer !== q.correct ? h('button', { class: 'btn small', onclick: () => { q.correct = q._aiAnswer; q._faults = q._faults.filter(f => !/উত্তর/.test(f)); if (!q._faults.length) q._faults = null; dirty(); renderCounts(); renderQuestions(); } }, `${L[q._aiAnswer]} বসাও`) : null) : null,
       q._checkNote ? h('div', { class: `ainote${q._failed ? ' bad' : ''}` }, 'AI: ', q._checkNote,
-        q._undo && !q._busy ? h('button', { class: 'btn ghost small', onclick: () => undoFix(q) }, 'Undo') : null) : null,
-      ...mathBox('textarea', { placeholder: 'Question text (formulas in LaTeX between $ signs)' }, q.body, v => { q.body = v; dirty(); }),
-      q._figText ? h('div', { class: 'small muted' }, 'Figure: ', q._figText) : null,
-      h('div', { class: 'edq-opts' }, ...L.map((l, i) => h('label', { class: 'edq-opt' },
-        h('input', { type: 'radio', name: radioName, title: 'Correct answer', checked: q.correct === i, onchange: () => { q.correct = i; dirty(); const had = q._faults?.length; renderCounts(); if (had !== q._faults?.length) renderQuestions(); } }),
+        q._undo && !q._busy ? h('button', { class: 'btn ghost small', onclick: () => undoFix(q) }, 'ফেরাও') : null) : null,
+      ...mathBox('textarea', { placeholder: 'প্রশ্ন (সূত্র $…$ এর মধ্যে)' }, q.body, v => { q.body = v; dirty(); }),
+      q.qtype === 'written' ? h('label', { class: 'lab-row' }, h('span', { class: 'badge' }, 'লিখিত'), h('span', { class: 'small muted' }, 'পূর্ণমান'), h('input', { type: 'number', min: 0.25, step: 0.25, class: 'w-marks', value: q.marks || 1, onchange: ev => { q.marks = Math.max(0.25, Number(ev.target.value) || 1); dirty(); } }))
+        : h('div', { class: 'edq-opts' }, ...L.slice(0, Math.max(4, q.options.length)).map((l, i) => h('label', { class: 'edq-opt' },
+        h('input', { type: 'radio', name: radioName, title: 'সঠিক উত্তর', checked: q.correct === i, onchange: () => { q.correct = i; dirty(); const had = q._faults?.length; renderCounts(); if (had !== q._faults?.length) renderQuestions(); } }),
         h('b', {}, l),
         h('div', { style: 'flex:1;min-width:0' },
           q._optPreview?.[i] ? h('img', { class: 'optfig', src: q._optPreview[i], alt: '' }) : null,
-          ...mathBox('input', { type: 'text', placeholder: `Option ${l}`, class: /^\[fig:/.test(q.options[i] || '') ? 'figsrc' : '' }, q.options[i], v => { q.options[i] = v; dirty(); }))))),
+          ...mathBox('input', { type: 'text', placeholder: `অপশন ${l}`, class: /^\[fig:/.test(q.options[i] || '') ? 'figsrc' : '' }, q.options[i], v => { q.options[i] = v; dirty(); }))))),
       h('div', { class: 'edq-img' },
         img ? h('img', { src: img, alt: '' }) : null,
         h('div', { class: 'edq-tools' },
-          hasPaper(q) || hasText(q) ? h('button', { class: 'btn ai small', disabled: q._busy || ed.batch, onclick: () => fixWithAi(q) }, q._busy ? 'Reading…' : 'Fix with AI') : null,
+          hasPaper(q) || hasText(q) ? h('button', { class: 'btn ai small', disabled: q._busy || ed.batch, onclick: () => fixWithAi(q) }, 'AI দিয়ে ঠিক করো') : null,
           img && q.body_as_image ? h('label', { class: 'small switch' },
-            h('input', { type: 'checkbox', checked: q.body_as_image, onchange: ev => { q.body_as_image = ev.target.checked; dirty(); } }), 'Show as picture') : null,
+            h('input', { type: 'checkbox', checked: q.body_as_image, onchange: ev => { q.body_as_image = ev.target.checked; dirty(); } }), 'ছবি হিসেবে') : null,
           moreMenu([
             ...figButtons(q),
-            hasPaper(q) ? h('button', { class: 'more-item', disabled: q._busy || ed.batch, onclick: () => fixWithAi(q, { draw: true }) }, 'Redraw figure') : null,
-            ed.pages.length ? h('button', { class: 'more-item', onclick: () => cropDialog(q) }, 'Cut from the paper') : null,
-            h('label', { class: 'more-item' }, 'Picture from file', h('input', { type: 'file', accept: 'image/*', class: 'hidden', onchange: ev => {
+            hasPaper(q) ? h('button', { class: 'more-item', disabled: q._busy || ed.batch, onclick: () => fixWithAi(q, { draw: true }) }, 'চিত্র আবার আঁকো') : null,
+            ed.pages.length ? h('button', { class: 'more-item', onclick: () => cropDialog(q) }, 'চিত্রের জায়গা দেখাও') : null,
+            h('label', { class: 'more-item' }, 'ছবি দাও', h('input', { type: 'file', accept: 'image/*', class: 'hidden', onchange: ev => {
               const f = ev.target.files[0]; if (!f) return;
               q._blob = f; q._preview = URL.createObjectURL(f); q._userPic = true; dirty(); renderQuestions();
             } })),
-            img ? h('button', { class: 'more-item', onclick: () => { q._blob = null; q._preview = null; q.image_url = null; q.body_as_image = false; dirty(); renderQuestions(); } }, 'Remove picture') : null,
-            h('button', { class: 'more-item danger', onclick: () => {
-              if (!confirm(`Delete question ${q.number}?` + (ed.finished && !q.isNew ? ' Answers people gave to it will be removed too.' : ''))) return;
+            img ? h('button', { class: 'more-item', onclick: () => { q._blob = null; q._preview = null; q.image_url = null; q.body_as_image = false; dirty(); renderQuestions(); } }, 'ছবি সরাও') : null,
+            q.qtype === 'written' ? null : h('button', { class: 'more-item', disabled: q._busy || ed.batch, onclick: () => harder(q) }, 'আরও কঠিন করো'),
+            h('button', { class: 'more-item', onclick: () => { q.qtype = q.qtype === 'written' ? 'mcq' : 'written'; if (q.qtype === 'written') q.marks ||= 5; dirty(); renderCounts(); renderQuestions(); } }, q.qtype === 'written' ? 'MCQ বানাও' : 'লিখিত প্রশ্ন বানাও'),
+            q.qtype === 'written' ? null : h('button', { class: 'more-item', onclick: () => { q.options = q.options.length > 4 ? q.options.slice(0, 4) : [...q.options, '']; if (q.correct > q.options.length - 1) q.correct = null; dirty(); renderQuestions(); } }, q.options.length > 4 ? 'পঞ্চম অপশন সরাও' : 'পঞ্চম অপশন দাও'),
+            h('button', { class: 'more-item danger', onclick: async () => {
+              if (!await ask(`প্রশ্ন ${bnNum(q.number)} মুছবে?`, ed.finished && !q.isNew ? 'এর দেওয়া উত্তরগুলোও মুছে যাবে।' : '', 'মুছে দাও', { danger: true })) return;
               if (!q.isNew) ed.deleted.add(q.id);
               ed.qs = ed.qs.filter(x => x !== q); renderQuestions(); renderCounts();
-            } }, 'Delete question'),
+            } }, 'মুছে দাও'),
           ]))),
-      h('div', { class: 'small muted', style: 'margin-top:8px' }, 'Solution'),
-      ...mathBox('textarea', { class: 'solution', placeholder: 'Solution, one step per line, formulas in LaTeX' }, q.explanation, v => { q.explanation = v; dirty(); }));
+      h('div', { class: 'small muted', style: 'margin-top:8px' }, q.qtype === 'written' ? 'নমুনা উত্তর' : 'সমাধান'),
+      ...mathBox('textarea', { class: 'solution', placeholder: 'সমাধান, প্রতি লাইনে এক ধাপ' }, q.explanation, v => { q.explanation = v; dirty(); }));
     box.append(card);
   }
   // a question fixed on its own is shown once; then the page stays where the examiner is
@@ -922,17 +1000,14 @@ function renderQuestionsNow() {
   }
 }
 
-// Switch between the figure cut from the paper, the AI's redraw, and the whole question.
+// Go back to the drawing after another picture was put in its place. A cut of the page is never offered.
 function figButtons(q) {
-  const f = q._figs; if (!f) return [];
-  const use = (blob, asImage) => { q._blob = blob; q._preview = URL.createObjectURL(blob); q._userPic = blob !== f.drawn; q.body_as_image = asImage; q.saved = false; renderQuestions(); };
-  return [
-    f.drawn && q._blob !== f.drawn ? h('button', { class: 'more-item', onclick: () => use(f.drawn, false) }, 'Use LaTeX drawing') : null,
-    f.paper && q._blob !== f.paper ? h('button', { class: 'more-item', onclick: () => use(f.paper, false) }, 'Use figure from paper') : null,
-    f.whole && q._blob !== f.whole ? h('button', { class: 'more-item', onclick: () => use(f.whole, false) }, 'Use whole question') : null,
-  ].filter(Boolean);
+  const f = q._figs;
+  if (!f?.drawn || q._blob === f.drawn || isDrawn(q)) return [];
+  return [h('button', { class: 'more-item', onclick: () => { q._blob = f.drawn; q._preview = URL.createObjectURL(f.drawn); q._userPic = false; q.body_as_image = false; q.saved = false; renderQuestions(); } }, 'আঁকা চিত্রটি দাও')];
 }
 
+// The examiner shows where the figure is on the page; it is then redrawn and checked. The cut itself is never shown.
 function cropDialog(q) {
   let pageIdx = 0;
   const back = h('div', { class: 'modal-back' });
@@ -964,18 +1039,25 @@ function cropDialog(q) {
   });
   wrap.addEventListener('pointerup', () => { start = null; });
   back.append(h('div', { class: 'modal wide' },
-    h('h3', {}, `Cut the picture for question ${q.number}`),
-    h('p', { class: 'small muted' }, 'Drag a box around the question.'),
+    h('h3', {}, `প্রশ্ন ${bnNum(q.number)}-এর চিত্র`),
+    h('p', { class: 'small muted' }, 'শুধু চিত্রটির চারপাশে টেনে বাক্স আঁকো।'),
     pick, h('div', { style: 'margin-top:10px;max-height:65vh;overflow:auto' }, wrap),
     h('div', { class: 'actions' },
-      h('button', { class: 'btn ghost', onclick: () => back.remove() }, 'Cancel'),
-      h('button', { class: 'btn omr', onclick: async () => {
-        if (!box || box.x1 - box.x0 < 10) return toast('Drag a box first.', 'bad');
+      h('button', { class: 'btn ghost', onclick: () => back.remove() }, 'বাতিল'),
+      h('button', { class: 'btn', onclick: async () => {
+        if (!box || box.x1 - box.x0 < 10) return toast('আগে চিত্রের চারপাশে টেনে বাক্স আঁকো।', 'bad');
         const r = await loadReader();
-        q._blob = await r.cropToBlob(ed.pages[pageIdx].canvas, box, 4);
-        q._preview = URL.createObjectURL(q._blob); q._userPic = true; q.saved = false;
-        back.remove(); renderQuestions();
-      } }, 'Use this picture'))));
+        const cut = await r.cropToBlob(ed.pages[pageIdx].canvas, box, 4);
+        back.remove();
+        q._figs = { ...(q._figs || {}), paper: cut }; q._busy = true; renderQuestions();
+        try {
+          const png = await drawFigure(cut, q.body, ed.exam.id);
+          q.warnings = (q.warnings || []).filter(w => w !== 'figure not redrawn' && w !== 'mentions a figure, none found');
+          if (png) { q._figs.drawn = png; q._blob = png; q._preview = URL.createObjectURL(png); q._userPic = false; q.saved = false; }
+          else { q.warnings.push('figure not redrawn'); toast('আঁকা চিত্রটি মূলের সাথে মেলেনি। আবার চেষ্টা করো।', 'bad'); }
+        } catch (err) { toast(errText(err), 'bad'); }
+        q._busy = false; renderQuestions();
+      } }, 'আঁকো'))));
   document.body.append(back);
   show();
 }
@@ -983,10 +1065,10 @@ function cropDialog(q) {
 async function saveAll() {
   const btn = $('#saveall');
   const nums = ed.qs.map(q => q.number);
-  if (nums.some(n => !Number.isInteger(n) || n < 1)) return toast('Every question needs a number of 1 or more.', 'bad');
+  if (nums.some(n => !Number.isInteger(n) || n < 1)) return toast('সব প্রশ্নে ১ বা তার বেশি নম্বর দাও।', 'bad');
   const dup = nums.find((n, i) => nums.indexOf(n) !== i);
-  if (dup) return toast(`Question number ${dup} is used twice.`, 'bad');
-  btn.disabled = true; btn.textContent = 'Saving…';
+  if (dup) return toast(`${bnNum(dup)} নম্বর দুইবার আছে।`, 'bad');
+  btn.disabled = true; setLabel(btn, 'সেভ হচ্ছে…');
   try {
     const examId = ed.exam.id;
     // pictures
@@ -1017,50 +1099,54 @@ async function saveAll() {
       ed.deleted.clear();
     }
     const rows = ed.qs.map(q => ({ id: q.id, exam_id: examId, number: q.number, section_key: q.section_key, body: q.body || '',
-      options: [0, 1, 2, 3].map(i => q.options[i] || ''), image_url: q.image_url, body_as_image: !!q.body_as_image && !!q.image_url }));
+      options: fit(q.options), image_url: q.image_url, body_as_image: !!q.body_as_image && !!q.image_url, origin: q.origin || 'own', source: q.source || null, qtype: q.qtype || 'mcq', marks: q.qtype === 'written' ? q.marks || 1 : null }));
     if (rows.length) {
-      const { error } = await sb.from('ex_questions').upsert(rows, { onConflict: 'id' });
+      let { error } = await sb.from('ex_questions').upsert(rows, { onConflict: 'id' });
+      // a database without the newest updates has no origin, source, qtype and marks columns yet: save the rest rather than lose the work
+      if (error && /origin|source|qtype|marks/.test(rawError(error)) && /column/i.test(rawError(error)) && !rows.some(r => r.qtype === 'written')) {
+        ({ error } = await sb.from('ex_questions').upsert(rows.map(({ origin, source, qtype, marks, ...x }) => x), { onConflict: 'id' }));
+      }
       if (error) throw error;
     }
-    const keyRows = ed.qs.filter(q => q.correct != null).map(q => ({ question_id: q.id, correct: q.correct, explanation: q.explanation || null }));
+    const keyRows = ed.qs.filter(q => q.correct != null || (q.qtype === 'written' && (q.explanation || '').trim())).map(q => ({ question_id: q.id, correct: q.qtype === 'written' ? null : q.correct, explanation: q.explanation || null }));
     if (keyRows.length) {
       const { error } = await sb.from('ex_keys').upsert(keyRows, { onConflict: 'question_id' });
       if (error) throw error;
     }
-    const noKey = ed.qs.filter(q => q.correct == null && !q.isNew).map(q => q.id);
-    if (noKey.length) await sb.from('ex_keys').delete().in('question_id', noKey);
+    const noKey = ed.qs.filter(q => q.correct == null && !(q.qtype === 'written' && (q.explanation || '').trim()) && !q.isNew).map(q => q.id);
+    if (noKey.length) { const { error } = await sb.from('ex_keys').delete().in('question_id', noKey); if (error) throw error; }
     ed.qs.forEach(q => { q.saved = true; q.isNew = false; });
     if (ed.finished) await rescore();
-    toast('All saved', 'good');
+    toast('সেভ হয়েছে', 'good');
   } catch (err) {
-    toast('Save failed: ' + errText(err), 'bad');
+    toast('সেভ হয়নি: ' + errText(err), 'bad');
   } finally {
-    btn.disabled = false; btn.textContent = 'Save all';
+    btn.disabled = false; setLabel(btn, 'সেভ করো');
     renderQuestions(); renderCounts();
   }
 }
 
 async function rescore() {
   const { data, error } = await sb.rpc('ex_rescore_exam', { p_exam: ed.exam.id });
-  if (error) toast(errText(error), 'bad'); else if (data) toast(`Scores worked out again for ${data} submitted sheets.`, 'good');
+  if (error) toast(errText(error), 'bad'); else if (data) toast(`${bnNum(data)}টি উত্তরপত্রের নম্বর আবার হিসাব হয়েছে।`, 'good');
 }
 
 // ---------------------------------------------------------------- negative marking
 // "1 wrong = 25%" means a wrong answer cuts a quarter of a right answer's marks.
 const NEG_PRESETS = [
-  { v: 0, label: 'No negative marking' },
-  { v: 0.2, label: '20% (1 wrong cuts 1/5 of a right answer)' },
-  { v: 0.25, label: '25% (1 wrong cuts 1/4, e.g. −0.25 for a 1-mark question)' },
-  { v: 1 / 3, label: '33% (1 wrong cuts 1/3; 3 wrongs cancel 1 right)' },
-  { v: 0.5, label: '50% (1 wrong cuts half)' },
-  { v: 1, label: '100% (1 wrong cuts a full mark)' },
+  { v: 0, label: 'নম্বর কাটা নেই' },
+  { v: 0.2, label: '২০%' },
+  { v: 0.25, label: '২৫%' },
+  { v: 1 / 3, label: '৩৩%' },
+  { v: 0.5, label: '৫০%' },
+  { v: 1, label: '১০০%' },
 ];
 function negField(getRight, initialWrong) {
   const sel = h('select', {});
   const num = h('input', { type: 'number', step: '0.01', min: 0 });
   const note = h('div', { class: 'small muted' });
   for (const p of NEG_PRESETS) sel.append(h('option', { value: String(p.v) }, p.label));
-  sel.append(h('option', { value: 'custom' }, 'Custom amount'));
+  sel.append(h('option', { value: 'custom' }, 'নিজে লেখো'));
   const round = x => Math.round(x * 10000) / 10000;
   const refresh = () => {
     const right = getRight() || 0;
@@ -1068,7 +1154,7 @@ function negField(getRight, initialWrong) {
     num.disabled = sel.value !== 'custom';
     const w = Number(num.value) || 0;
     const pct = right ? Math.round((w / right) * 1000) / 10 : 0;
-    note.textContent = w > 0 ? `Each wrong answer cuts ${fmtMarks(w)} ${Number(w) === 1 ? "mark" : "marks"} (${pct}% of a right answer). A blank answer cuts nothing.` : 'Wrong answers cut nothing.';
+    note.textContent = w > 0 ? `প্রতি ভুলে ${bnNum(fmtMarks(w))} কাটবে (${bnNum(pct)}%)` : '';
   };
   const set = w => {
     const right = getRight() || 0;
@@ -1081,7 +1167,7 @@ function negField(getRight, initialWrong) {
   num.addEventListener('input', refresh);
   set(initialWrong);
   return {
-    el: h('div', { class: 'neg-field' }, h('label', { class: 'field' }, h('span', {}, 'Negative marking'), h('div', { class: 'row' }, sel, num)), note),
+    el: h('div', { class: 'neg-field' }, h('label', { class: 'field' }, h('span', {}, 'নেগেটিভ মার্কিং'), h('div', { class: 'row' }, sel, num)), note),
     value: () => Math.max(0, Number(num.value) || 0),
     set, refresh,
   };
@@ -1096,9 +1182,9 @@ function subjectEditor(exam) {
     const row = h('div', { class: 'subj-row', dataset: { key: s.key || '' } },
       h('input', { type: 'text', value: s.name_bn || '', placeholder: 'নাম (বাংলা)', class: 'nm-bn' }),
       h('input', { type: 'text', value: s.name || '', placeholder: 'Name (English)', class: 'nm-en' }),
-      h('input', { type: 'number', min: 0, value: s.count ?? 10, class: 'cnt', title: 'Questions' }),
-      h('label', { class: 'small', title: 'Examinee picks from the optional subjects' },
-        h('input', { type: 'checkbox', class: 'opt', checked: !!s.group }), ' optional'),
+      h('input', { type: 'number', min: 0, value: s.count ?? 10, class: 'cnt', title: 'প্রশ্নসংখ্যা' }),
+      h('label', { class: 'small', title: 'ঐচ্ছিক বিষয়' },
+        h('input', { type: 'checkbox', class: 'opt', checked: !!s.group }), ' ঐচ্ছিক'),
       h('button', { class: 'btn ghost small', onclick: () => row.remove() }, '✕'));
     rows.append(row);
   };
@@ -1107,8 +1193,8 @@ function subjectEditor(exam) {
   return {
     el: h('div', {}, rows,
       h('div', { class: 'row', style: 'align-items:center;margin-top:8px' },
-        h('button', { class: 'btn ghost small', style: 'flex:0 0 auto', onclick: () => add({ name: '', name_bn: '', count: 10, group: null }) }, '+ Add subject'),
-        h('label', { class: 'small', style: 'display:flex;gap:6px;align-items:center;flex:0 0 auto' }, 'Examinee picks', pickN, 'of the optional subjects'))),
+        h('button', { class: 'btn ghost small', style: 'flex:0 0 auto', onclick: () => add({ name: '', name_bn: '', count: 10, group: null }) }, '+ বিষয়'),
+        h('label', { class: 'small', style: 'display:flex;gap:6px;align-items:center;flex:0 0 auto' }, 'ঐচ্ছিক থেকে', pickN, 'টি বাছবে'))),
     read() {
       const used = new Set();
       const sections = [];
@@ -1121,10 +1207,10 @@ function subjectEditor(exam) {
         sections.push({ key, name: name || name_bn, name_bn: name_bn || null, count: Math.max(0, Number(r.querySelector('.cnt').value) || 0),
           group: r.querySelector('.opt').checked ? 'opt' : null });
       }
-      if (!sections.length) return { error: 'Add at least one subject.' };
+      if (!sections.length) return { error: 'অন্তত একটি বিষয় দাও।' };
       const opts = sections.filter(x => x.group).length;
       const need = Math.max(1, Number(pickN.value) || 1);
-      if (opts && need > opts) return { error: `Examinees can't pick ${need} of ${opts} optional subjects.` };
+      if (opts && need > opts) return { error: `${bnNum(opts)}টি ঐচ্ছিক থেকে ${bnNum(need)}টি বাছা যায় না।` };
       return { sections, pick_groups: opts ? { opt: need } : {} };
     },
   };

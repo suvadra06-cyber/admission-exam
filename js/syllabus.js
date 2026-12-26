@@ -1,6 +1,6 @@
 // HSC syllabus chapters used by the question bank and the practice page.
-export const SUBJECTS = { phy: 'পদার্থবিজ্ঞান', chem: 'রসায়ন', math: 'উচ্চতর গণিত', bio: 'জীববিজ্ঞান' };
-export const SUBJECT_ORDER = ['phy', 'chem', 'math', 'bio'];
+export const SUBJECTS = { phy: 'পদার্থবিজ্ঞান', chem: 'রসায়ন', math: 'উচ্চতর গণিত', bio: 'জীববিজ্ঞান', eng: 'ইংরেজি', ban: 'বাংলা', ict: 'আইসিটি', gk: 'সাধারণ জ্ঞান' };
+export const SUBJECT_ORDER = ['phy', 'chem', 'math', 'bio', 'eng', 'ban', 'ict', 'gk'];
 
 export const CHAPTERS = {
   phy: [
@@ -32,16 +32,31 @@ export const CHAPTERS = {
     ['b2-5', 'শ্বসন'], ['b2-6', 'বর্জ্য ও নিষ্কাশন'], ['b2-7', 'চলন ও অঙ্গচালনা'], ['b2-8', 'সমন্বয় ও নিয়ন্ত্রণ'],
     ['b2-9', 'মানব জীবনের ধারাবাহিকতা'], ['b2-10', 'মানবদেহের প্রতিরক্ষা'], ['b2-11', 'জিনতত্ত্ব ও বিবর্তন'], ['b2-12', 'প্রাণীর আচরণ'],
   ],
+  eng: [['e1-1', 'Grammar'], ['e1-2', 'Vocabulary'], ['e1-3', 'Comprehension'], ['e1-4', 'Literature']],
+  ban: [['n1-1', 'সাহিত্য'], ['n1-2', 'ব্যাকরণ'], ['n1-3', 'বানান ও শব্দ']],
+  ict: [['i1-1', 'বিশ্ব ও বাংলাদেশ প্রেক্ষিত'], ['i1-2', 'কমিউনিকেশন সিস্টেমস ও নেটওয়ার্কিং'], ['i1-3', 'সংখ্যা পদ্ধতি ও ডিজিটাল ডিভাইস'],
+    ['i1-4', 'ওয়েব ডিজাইন ও HTML'], ['i1-5', 'প্রোগ্রামিং ভাষা'], ['i1-6', 'ডেটাবেজ ম্যানেজমেন্ট সিস্টেম']],
+  gk: [['g1-1', 'বাংলাদেশ'], ['g1-2', 'আন্তর্জাতিক'], ['g1-3', 'মানবিক গুণাবলি']],
 };
 export const CHAPTER_NAME = Object.fromEntries(Object.values(CHAPTERS).flat());
 
-// Each test's pattern, from the 2025-26 circulars. Only the science part is practised here:
-// English, Bangla, ICT and general knowledge questions are not in the bank.
-// pick: the test lets the candidate answer one of these subjects.
+// The universities, in the order shown. Each pattern: questions per subject, marks, cut per wrong answer, minutes.
+// pick: the candidate answers one of these subjects. A past paper with its own rule (pattern in the bank) follows that rule instead.
+// A university with no paper in the bank shows "শীঘ্রই আসছে".
 export const UNIS = {
-  jnu: { name: 'জগন্নাথ বিশ্ববিদ্যালয় (A ইউনিট)', short: 'জবি', subj: { phy: 32, chem: 32, math: 32, bio: 32 }, pick: ['math', 'bio'], mark: 0.75, neg: 0, min: 60, of: 96 },
-  agri: { name: 'কৃষি গুচ্ছ', short: 'কৃষি গুচ্ছ', subj: { phy: 20, chem: 20, math: 20, bio: 30 }, mark: 1, neg: 0.25, min: 60, of: 100 },
-  gst: { name: 'GST গুচ্ছ (A ইউনিট)', short: 'GST', subj: { phy: 25, chem: 25, math: 25, bio: 25 }, pick: ['math', 'bio'], mark: 1, neg: 0.25, min: 60, of: 100 },
-  ju: { name: 'জাহাঙ্গীরনগর বিশ্ববিদ্যালয় (A ইউনিট)', short: 'জাবি', subj: { phy: 22, chem: 22, math: 22 }, mark: 1, neg: 0.2, min: 55, of: 80 },
-  med: { name: 'মেডিকেল (MBBS)', short: 'মেডিকেল', subj: { phy: 15, chem: 25, bio: 30 }, mark: 1, neg: 0.25, min: 75, of: 100 },
+  buet: { name: 'বাংলাদেশ প্রকৌশল বিশ্ববিদ্যালয়', short: 'BUET', session: 'প্রাক-নির্বাচনি', subj: { math: 34, phy: 33, chem: 33 }, mark: 1, neg: 0.25, min: 60, of: 100 },
+  du: { name: 'ঢাকা বিশ্ববিদ্যালয়', short: 'DU', session: 'ক ইউনিট', subj: { phy: 15, chem: 15, math: 15, bio: 15 }, mark: 1, neg: 0.25, min: 45, of: 60 },
+  ruet: { name: 'রাজশাহী প্রকৌশল ও প্রযুক্তি বিশ্ববিদ্যালয়', short: 'RUET', subj: { math: 35, phy: 35, chem: 30 }, mark: 1, neg: 0.25, min: 60, of: 100 },
+  kuet: { name: 'খুলনা প্রকৌশল ও প্রযুক্তি বিশ্ববিদ্যালয়', short: 'KUET', subj: { math: 30, phy: 30, chem: 30, eng: 10 }, mark: 1, neg: 0.25, min: 90, of: 100 },
+  cuet: { name: 'চট্টগ্রাম প্রকৌশল ও প্রযুক্তি বিশ্ববিদ্যালয়', short: 'CUET', subj: { math: 30, phy: 30, chem: 30, eng: 10 }, mark: 1, neg: 0.25, min: 105, of: 100 },
+  med: { name: 'মেডিকেল (MBBS)', short: 'মেডিকেল', session: '২০২৫-২৬', subj: { bio: 30, chem: 25, phy: 15, eng: 15, gk: 15 }, mark: 1, neg: 0.25, min: 75, of: 100 },
+  gst: { name: 'GST গুচ্ছ', short: 'GST', session: 'A ইউনিট', subj: { phy: 25, chem: 25, math: 25, bio: 25 }, mark: 1, neg: 0.25, min: 60, of: 100 },
+  ru: { name: 'রাজশাহী বিশ্ববিদ্যালয়', short: 'RU', session: 'C ইউনিট', subj: { phy: 25, chem: 25, math: 30 }, mark: 1.25, neg: 0.25, min: 60, of: 80 },
+  cu: { name: 'চট্টগ্রাম বিশ্ববিদ্যালয়', short: 'CU', session: 'A ইউনিট', subj: { ban: 10, eng: 15, phy: 25, chem: 25, math: 25, bio: 25 }, pick: ['math', 'bio'], mark: 1, neg: 0.25, min: 60, of: 100 },
+  ju: { name: 'জাহাঙ্গীরনগর বিশ্ববিদ্যালয়', short: 'JU', session: 'A ইউনিট', subj: { phy: 22, chem: 22, math: 22, ban: 3, eng: 3, ict: 8 }, mark: 1, neg: 0.2, min: 55, of: 80 },
+  sust: { name: 'শাহজালাল বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়', short: 'SUST', subj: { phy: 25, chem: 25, math: 25, eng: 10 }, mark: 1, neg: 0.25, min: 90, of: 85 },
+  agri: { name: 'কৃষি বিশ্ববিদ্যালয় (গুচ্ছ)', short: 'কৃষি', session: '২০২৫-২৬', subj: { eng: 10, bio: 30, phy: 20, chem: 20, math: 20 }, mark: 1, neg: 0.25, min: 60, of: 100 },
+  jnu: { name: 'জগন্নাথ বিশ্ববিদ্যালয়', short: 'JnU', session: 'A ইউনিট ২০২৬-২৭', subj: { phy: 24, chem: 24, math: 24, bio: 24 }, pick: ['math', 'bio'], mark: 1, neg: 0.25, min: 60, of: 72 },
 };
+export const LEVELS = [['easy', 'সহজ'], ['moderate', 'মাঝারি'], ['difficult', 'কঠিন']];
+export const QTYPES = [['', 'সব ধরন'], ['math', 'গাণিতিক'], ['concept', 'ধারণা'], ['formula', 'সূত্র'], ['fact', 'তথ্য'], ['multi', 'বহুপদী']];

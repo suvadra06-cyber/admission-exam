@@ -1,6 +1,6 @@
 import { mathEl } from './math.js';
 import { sb, configured, $, $$, h, getUser, getProfile, renderTopbar, notConfiguredBox, fmtMarks, toast, errText,
-  labelsFor, bnNum, qparam, sectionName } from './common.js';
+  labelsFor, bnNum, qparam, sectionName, icon } from './common.js';
 
 const app = $('#app');
 
@@ -14,7 +14,17 @@ async function main() {
     ? await sb.rpc('ex_join_result', { p_attempt: qparam('attempt'), p_token: t })
     : await sb.rpc('ex_get_result', { p_attempt: qparam('attempt') });
   app.innerHTML = '';
-  if (error) { app.append(h('div', { class: 'card warn' }, errText(error))); return; }
+  if (error) {
+    // a live exam: wait here, and open the result when it ends
+    const { data: live } = await sb.rpc('ex_live_ranks', { p_attempt: qparam('attempt'), p_token: t || null });
+    if (live?.ends_at) {
+      const off = new Date(live.now) - Date.now(), c = h('b', {});
+      app.append(h('div', { class: 'card center join-card live-wait' }, h('span', { class: 'badge live' }, 'লাইভ'), h('h2', {}, 'উত্তরপত্র জমা হয়েছে'), h('p', { class: 'muted' }, 'পরীক্ষা শেষ হলে ফল ও মেধাতালিকা দেখা যাবে।'), h('div', { class: 'count one' }, h('div', {}, c, h('span', {}, 'বাকি')))));
+      const run = setInterval(() => { const s = Math.ceil((new Date(live.ends_at) - Date.now() - off) / 1000); c.textContent = bnNum(`${Math.floor(Math.max(0, s) / 60)}:${String(Math.max(0, s) % 60).padStart(2, '0')}`); if (s < -1) { clearInterval(run); location.reload(); } }, 500);
+      return;
+    }
+    app.append(h('div', { class: 'card warn' }, errText(error))); return;
+  }
 
   const a = r.attempt, e = r.exam, L = labelsFor(e.option_labels);
   const items = r.items || [];
@@ -22,16 +32,27 @@ async function main() {
 
   app.append(
     h('div', { class: 'card' },
-      h('span', { class: 'badge omr' }, 'ফলাফল'),
+      h('span', { class: 'badge' }, 'ফলাফল'),
       h('h2', { style: 'margin-top:8px' }, e.title),
       h('p', { class: 'muted small', style: 'margin:0' },
         `সঠিকে +${bnNum(fmtMarks(e.marks_correct))}` + (Number(e.marks_wrong) > 0 ? `, ভুলে −${bnNum(fmtMarks(e.marks_wrong))}` : ', ভুলে কাটা নেই'))),
     h('div', { class: 'score-hero' },
-      h('div', { class: 'stat main' }, h('div', { class: 'v' }, `${fmtMarks(a.score)}`), h('div', { class: 'k' }, `${bnNum(fmtMarks(r.full_marks))} এর মধ্যে`)),
-      h('div', { class: 'stat' }, h('div', { class: 'v', style: 'color:var(--good)' }, a.correct), h('div', { class: 'k' }, 'সঠিক')),
-      h('div', { class: 'stat' }, h('div', { class: 'v', style: 'color:var(--bad)' }, a.wrong), h('div', { class: 'k' }, 'ভুল')),
-      h('div', { class: 'stat' }, h('div', { class: 'v' }, a.skipped), h('div', { class: 'k' }, 'উত্তর নেই')),
+      h('div', { class: 'stat main' }, h('div', { class: 'v' }, bnNum(fmtMarks(a.score))), h('div', { class: 'k' }, `${bnNum(fmtMarks(r.full_marks))} এর মধ্যে`)),
+      h('div', { class: 'stat' }, h('div', { class: 'v', style: 'color:var(--good)' }, bnNum(a.correct)), h('div', { class: 'k' }, 'সঠিক')),
+      h('div', { class: 'stat' }, h('div', { class: 'v', style: 'color:var(--bad)' }, bnNum(a.wrong)), h('div', { class: 'k' }, 'ভুল')),
+      h('div', { class: 'stat' }, h('div', { class: 'v' }, bnNum(a.skipped)), h('div', { class: 'k' }, 'উত্তর নেই')),
       h('div', { class: 'stat' }, h('div', { class: 'v' }, `${bnNum(r.rank)}`), h('div', { class: 'k' }, `মেধাক্রম (${bnNum(r.total_finished)} জন)`))));
+
+  const w = a.details?.written;
+  if (w && w.checked < w.total) app.append(h('div', { class: 'card notice' }, `লিখিত ${bnNum(w.total - w.checked)}টি উত্তর দেখা বাকি। দেখা হলে নম্বর যোগ হবে।`));
+  if (e.again && t) app.append(h('div', { class: 'row after' }, h('a', { class: 'btn ghost', href: `join.html?c=${e.code}&again=1`, onclick: () => { try { sessionStorage.removeItem(`join_${e.code}`); } catch { /* private mode */ } } }, 'আবার পরীক্ষা দাও')));
+  if (e.live) {
+    const { data: lr } = await sb.rpc('ex_live_ranks', { p_attempt: a.id, p_token: t || null });
+    if (lr?.list) app.append(h('h3', {}, 'মেধাতালিকা'), h('div', { class: 'card' }, ...lr.list.map(x => h('div', { class: `lb${x.me ? ' me' : ''}` }, h('b', { class: `lb-r r${x.rank}` }, bnNum(x.rank)), h('span', { class: 'grow name' }, x.name), h('b', { class: 'lb-p' }, bnNum(fmtMarks(x.score)))))));
+  }
+  // links to the written pages, marked ones first
+  let pics = {};
+  if (items.some(it => it.written?.pages)) { const { data: v } = await sb.functions.invoke('written', { body: { action: 'view', attempt: a.id, token: t || null } }); pics = Object.fromEntries((v?.items || []).map(x => [x.question, x])); }
 
   const secs = (a.details?.sections || []).sort((x, y) => e.sections.findIndex(s => s.key === x.section) - e.sections.findIndex(s => s.key === y.section));
   app.append(h('h3', {}, 'বিষয়ভিত্তিক'), h('div', { class: 'sec-list' }, ...secs.map(s =>
@@ -51,25 +72,35 @@ async function main() {
   app.append(h('h3', {}, 'তোমার উত্তরপত্র'), showKey ? filters : h('p', { class: 'muted' }, 'সঠিক উত্তর পরে দেখানো হবে।'), list);
 
   for (const it of items) {
+    if (it.qtype === 'written') { list.append(writtenCard(it, pics[it.id])); continue; }
     const kind = it.choice == null ? 'skipped' : (it.correct != null && it.choice === it.correct ? 'right' : 'wrong');
     const showImg = it.image_url && (it.body_as_image || !it.body);
     list.append(h('div', { class: 'qcard locked', dataset: { kind } },
       h('div', { class: 'qtop' },
         h('span', { class: 'qnum' }, `${bnNum(it.number)}.`),
-        h('div', { style: 'flex:1' },
+        h('div', { class: 'qtext' },
           showImg ? null : mathEl('div', { class: 'qbody' }, it.body),
           it.image_url ? h('img', { class: 'qimg', src: it.image_url, alt: '', loading: 'lazy' }) : null),
-        showKey ? h('span', { class: `badge ${kind === 'right' ? '' : kind === 'wrong' ? 'omr' : 'gray'}` },
+        showKey ? h('span', { class: `badge ${kind === 'right' ? '' : kind === 'wrong' ? 'bad' : 'gray'}` },
           kind === 'right' ? 'সঠিক' : kind === 'wrong' ? 'ভুল' : 'উত্তর নেই') : null),
-      h('div', { class: 'opts' }, ...L.map((l, i) => {
+      h('div', { class: 'opts' }, ...L.slice(0, Math.max(4, (it.options || []).length)).map((l, i) => {
         const isChoice = it.choice === i, isCorrect = it.correct === i;
         const cls = ['opt', isCorrect ? 'is-correct' : '', isChoice && !isCorrect && it.correct != null ? 'is-wrong' : '', isChoice && it.correct == null ? 'chosen' : ''].join(' ');
         const bcls = ['bubble', isChoice ? 'filled' : '', isCorrect ? 'correct' : '', isChoice && !isCorrect && it.correct != null ? 'wrong' : ''].join(' ');
         return h('div', { class: cls }, h('span', { class: bcls }, l), mathEl('span', {}, (it.options || [])[i] || ''));
       })),
-      it.explanation ? mathEl('p', { class: 'small muted', style: 'margin:8px 0 0' }, it.explanation) : null));
+      it.explanation ? mathEl('div', { class: 'small pr-sol' }, it.explanation) : null,
+      it.origin === 'ai' ? h('div', { class: 'small muted pr-src' }, 'AI-তৈরি প্রশ্ন') : it.origin === 'bank' && it.source ? h('div', { class: 'small muted pr-src' }, it.source) : null));
   }
   app.append(h('div', { class: 'center', style: 'margin-top:20px' }, h('a', { class: 'btn ghost', href: 'index.html' }, 'হোমে ফিরে যাও')));
+}
+
+function writtenCard(it, p) {
+  const done = it.written?.checked, shots = (p?.pages || []).map((u, i) => p.marked?.[i] || u);
+  return h('div', { class: 'qcard', dataset: { kind: it.written ? 'right' : 'skipped' } }, h('div', { class: 'qtop' }, h('span', { class: 'qnum' }, `${bnNum(it.number)}.`), h('div', { class: 'qtext' }, mathEl('div', { class: 'qbody' }, it.body), it.image_url ? h('img', { class: 'qimg', src: it.image_url, alt: '' }) : null),
+    h('span', { class: `badge ${done ? 'good' : 'gray'}` }, done ? `${bnNum(fmtMarks(it.written.marks))}/${bnNum(fmtMarks(it.marks || 1))}` : it.written ? 'দেখা বাকি' : 'উত্তর নেই')),
+  shots.length ? h('div', { class: 'w-pages big' }, ...shots.map(u => h('img', { class: 'qimg', src: u, alt: 'খাতার পাতা', loading: 'lazy' }))) : null,
+  it.written?.comment ? h('div', { class: 'ainote' }, icon('chat'), h('span', {}, it.written.comment)) : null, it.explanation ? h('details', { class: 'plain' }, h('summary', {}, 'নমুনা উত্তর'), mathEl('div', { class: 'small pr-sol' }, it.explanation)) : null);
 }
 
 main().catch(e => { app.innerHTML = ''; app.append(h('div', { class: 'card warn' }, errText(e))); toast(errText(e), 'bad'); });

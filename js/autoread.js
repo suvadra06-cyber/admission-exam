@@ -6,20 +6,22 @@
 // 2. The free OCR reads the same pages on this device, and every question is cross-checked
 //    against it. Questions where the two disagree go back to Gemini with both readings (check mode).
 // 3. Questions with no solution on the paper get one from Gemini, in the examiner's note style.
-//    At the same time every figure cut from the paper is redrawn by Gemini as a clean LaTeX (TikZ) style
-//    drawing, which the question then shows; the figure from the paper stays one tap away.
+//    Every figure is redrawn by Gemini as a clean LaTeX (TikZ) style drawing and checked against the paper,
+//    starting the moment its page has been read. A drawing that does not match is never shown.
 // A page Gemini cannot read falls back to OCR only, so the upload never comes back empty.
 // 4. Every question on the paper is kept (even 100 when the format wants 32) and numbered again
 //    1, 2, 3… in paper order, since guidebook numbers are often out of order; the examiner picks which to keep.
 import { toAsciiDigits } from './parser.js';
+import { bnNum, fit } from './common.js';
 import { callHelper, canvasToJpeg, boxToPx, figureJpeg, blobJpeg, svgToPng, drawFigure, FIGURE_WORDS } from './aihelper.js';
 
-const PARALLEL = 3;            // pages read by Gemini at the same time
-const CALLS_AT_ONCE = 2;       // second-look and solution calls sent at the same time
+const PARALLEL = 4;            // pages read by Gemini at the same time (the free tier allows about 10 calls a minute)
+const CALLS_AT_ONCE = 3;       // second-look and solution calls sent at the same time
 const RECHECK_MAX = 12;        // questions sent back for a second look per upload
 const CHECK_BATCH = 3;         // question pictures per second-look call
 const SOLVE_BATCH = 5;         // questions per solution call (small, so each call stays fast)
 const DRAWS_AT_ONCE = 2;       // figures redrawn at the same time (one figure per call)
+const OCR_WAIT = 45_000;       // one page of OCR on a slow phone takes 10 to 30 s
 const HALF_TOP = 0.58, HALF_BOTTOM = 0.42;   // a page read in two parts overlaps in the middle
 
 // Run fn on every item, at most n at a time, in order of start.
@@ -119,17 +121,23 @@ export async function autoRead({ ed, files, replaceAll, log, steps, loadReader, 
   const notes = [];
   const pageState = [];            // per page: 'reading' | 'done' | 'ocr' | 'failed'
   const first = ed.pages.length;
-  let total = 0;
 
   // OCR runs on this device while Gemini reads over the network, one page after another, so the
   // cross-check in step 2 mostly finds its OCR already done instead of starting it then.
   const ocrOf = new Map();
   let ocrChain = Promise.resolve();
+  // The cross-check is a help, not a must: when OCR can't load (weak internet) or hangs, it is left out after
+  // OCR_WAIT and the reading goes on without it.
+  let ocrDead = false;
+  const ocrTry = canvas => (ocrDead ? Promise.resolve([]) : Promise.race([
+    r.ocrPage(canvas, () => {}).catch(() => { ocrDead = true; return []; }),
+    new Promise(ok => setTimeout(() => { ocrDead = true; ok([]); }, OCR_WAIT)),
+  ]));
   const startOcr = (pageIdx, canvas) => {
-    const p = ocrChain.then(() => r.ocrPage(canvas, () => {})).catch(() => []);
+    const p = ocrChain.then(() => ocrTry(canvas)).catch(() => []);
     ocrChain = p; ocrOf.set(pageIdx, p);
   };
-  const showPages = () => steps.pages(pageState.map((s, i) => `${i + 1}: ${s}`).join(' · '));
+  const showPages = () => steps.pages(pageState.map((s, i) => `${bnNum(i + 1)}: ${s}`).join(' · '));
 
   async function addFromAi(a, pageIdx, canvas, seq) {
     let number = Number.isInteger(a.number) && a.number > 0 && !usedNums.has(a.number) ? a.number : ++n;
@@ -155,10 +163,10 @@ export async function autoRead({ ed, files, replaceAll, log, steps, loadReader, 
     if (a.answer == null) warnings.push('no answer');
     if (!a.options.every(o => String(o).trim())) warnings.push('an option is empty');
     const q = {
-      id: crypto.randomUUID(), number,
+      id: crypto.randomUUID(), number, origin: 'paper',
       section_key: validKeys.has(a.subject) ? a.subject : (ed.qs.at(-1)?.section_key || ed.exam.sections[0].key),
       body: a.uddipok ? `উদ্দীপক: ${a.uddipok}\n\n${a.stem}` : a.stem,
-      options: [0, 1, 2, 3].map(k => a.options[k] || ''), correct: a.answer, explanation: a.explanation || '',
+      options: fit(a.options), correct: a.answer, explanation: a.explanation || '',
       image_url: null, body_as_image: false, saved: false, isNew: true, warnings,
       // Nothing cut from the paper is shown: the figure appears once it is redrawn (step 3).
       _blob: null, _preview: null, _src: whole,
@@ -179,7 +187,7 @@ export async function autoRead({ ed, files, replaceAll, log, steps, loadReader, 
       usedNums.add(number); n = Math.max(n, number);
       const blob = p.bbox ? await r.cropToBlob(page.canvas, p.bbox) : null;
       const q = {
-        id: crypto.randomUUID(), number, section_key: ed.qs.at(-1)?.section_key || ed.exam.sections[0].key,
+        id: crypto.randomUUID(), number, origin: 'paper', section_key: ed.qs.at(-1)?.section_key || ed.exam.sections[0].key,
         body: p.body, options: p.options, correct: p.answer, explanation: '',
         image_url: null, body_as_image: false, saved: false, isNew: true, warnings: [...p.warnings, 'read by OCR only'],
         _blob: null, _preview: null, _src: blob, _page: pageIdx, _bbox: p.bbox || null, _check: 'ocr-only',
@@ -192,16 +200,44 @@ export async function autoRead({ ed, files, replaceAll, log, steps, loadReader, 
 
   // --- step 1: open pages, and send each to Gemini as soon as it is ready
   steps.set('read', 'working');
-  log('Opening the pages…', 0.02);
+  log('পাতা খোলা হচ্ছে…', 0.02);
+  // The time left comes from real work: a page counts 8, a figure 6, a check 3, a batch of solutions 4.
+  // Work that is found later (figures on a page) is added when it is found.
+  const work = { all: 0, done: 0 };
+  const plan = n => { work.all += n; };
+  const did = (n, msg) => { work.done += n; log(msg || null, 0.02 + 0.97 * work.done / Math.max(1, work.all)); };
   const queue = [];
-  let running = 0, doneCount = 0;
+  let running = 0;
   let wake = null;
   const pump = () => {
     while (running < PARALLEL && queue.length) {
       const job = queue.shift(); running++;
-      job().finally(() => { running--; doneCount++; log(null, 0.05 + 0.55 * doneCount / Math.max(1, total)); pump(); wake?.(); });
+      job().finally(() => { running--; did(8); pump(); wake?.(); });
     }
   };
+  // Figures are redrawn from the moment their page is read, DRAWS_AT_ONCE at a time, while other pages are still being read.
+  const figs = { total: 0, drew: 0, err: '', jobs: [], active: 0, waiting: [] };
+  const slot = async () => { while (figs.active >= DRAWS_AT_ONCE) await new Promise(ok => figs.waiting.push(ok)); figs.active++; };
+  const free = () => { figs.active--; figs.waiting.shift()?.(); };
+  const drawOne = (q, blob, text, k, use, flag) => {
+    figs.total++; plan(6); steps.set('draw', 'working');
+    figs.jobs.push((async () => {
+      await slot();
+      try {
+        const png = await drawFigure(blob, text, ed.exam.id, k, { tikz: ed.exam.id === 'bank' });
+        if (png) { use(png); figs.drew++; } else q.warnings.push(flag);
+      } catch (err) { figs.err = err.message; q.warnings.push(flag); }
+      finally { free(); did(6); refresh(); }
+    })());
+  };
+  function drawSoon(q) {
+    if (q._figs?.paper && q._figs.paper !== q._figs.whole) {
+      drawOne(q, q._figs.paper, q.body, 0, png => { q._figs.drawn = png; q._blob = png; q._preview = URL.createObjectURL(png); }, 'figure not redrawn');
+    }
+    (q._optSrc || []).forEach((b, k) => b && drawOne(q, b, `${q.body}\nOption ${k + 1}`, k,
+      png => { q._optFigs[k] = png; q._optPreview[k] = URL.createObjectURL(png); }, 'option picture not redrawn'));
+  }
+
   // One page: the whole page in one Gemini call. If that is too slow, cut off or busy, the page is
   // read again as a top part and a bottom part (smaller, faster calls), and the two are joined.
   async function aiReadPage(page) {
@@ -223,7 +259,7 @@ export async function autoRead({ ed, files, replaceAll, log, steps, loadReader, 
         throw lastErr;
       }).map(p => p.catch(e => ({ error: e }))));
       const ok = got.filter(g => g.out);
-      if (!ok.length) throw new Error(`${first} The page in two parts failed too: ${got[0].error?.message || 'no answer'}`);
+      if (!ok.length) throw new Error(got[0].error?.message || first);
       const questions = [];
       for (const g of ok) {
         for (const a of g.out.questions || []) {
@@ -243,7 +279,7 @@ export async function autoRead({ ed, files, replaceAll, log, steps, loadReader, 
       const key = q => q.question_box ? (q.question_box[1] > 450 ? 1e5 : 0) + q.question_box[0] : 5e4;
       questions.sort((x, y) => key(x) - key(y));
       const missed = got.find(g => g.error);
-      const message = `read in two parts (${first.replace(/\.$/, '')})` + (missed ? `; one part failed: ${missed.error.message}` : '');
+      const message = missed ? `এক অংশ পড়া যায়নি (${missed.error.message})` : '';
       return { questions, message, split: true };
     }
   }
@@ -266,37 +302,37 @@ export async function autoRead({ ed, files, replaceAll, log, steps, loadReader, 
         if (!a.figure_box && it.figure_box) { a.figure_box = it.figure_box; got++; }
       }
       return got;
-    } catch (err) { notes.push(`Finding figures: ${err.message || err}`); return 0; }
+    } catch (err) { notes.push(`চিত্র খোঁজা: ${err.message || err}`); return 0; }
   }
 
   const readPage = (page, k) => async () => {
     const idx = first + k;
-    pageState[k] = 'AI reading'; showPages();
+    pageState[k] = 'পড়ছে'; showPages();
     try {
       const out = await aiReadPage(page);
-      if (out.message) notes.push(`Page ${k + 1}: ${out.message}`);
-      pageState[k] = 'finding figures'; showPages();
+      if (out.message) notes.push(`পাতা ${bnNum(k + 1)}: ${out.message}`);
+      pageState[k] = 'চিত্র খুঁজছে'; showPages();
       await findBoxes(page, out.questions);
       let seq = 0;
-      for (const a of out.questions) await addFromAi(a, idx, page.canvas, seq++);
-      pageState[k] = `${out.questions.length} questions` + (out.split ? ' (in 2 parts)' : '');
+      for (const a of out.questions) drawSoon(await addFromAi(a, idx, page.canvas, seq++));
+      pageState[k] = `${bnNum(out.questions.length)}টি`;
     } catch (err) {
-      pageState[k] = 'AI failed, OCR only'; showPages();
-      notes.push(`Page ${k + 1}: AI could not read it (${err.message || err}). Its questions were read by OCR only, so check them.`);
-      try { const c = await ocrFallback(page, idx); pageState[k] = `${c} questions (OCR only)`; }
-      catch { pageState[k] = 'could not read'; }
+      pageState[k] = 'OCR দিয়ে পড়ছে'; showPages();
+      notes.push(`পাতা ${bnNum(k + 1)}: AI পড়তে পারেনি (${err.message || err}), OCR দিয়ে পড়া হয়েছে।`);
+      try { const c = await ocrFallback(page, idx); pageState[k] = `${bnNum(c)}টি (OCR)`; }
+      catch { pageState[k] = 'পড়া যায়নি'; }
     }
     ed.qs.sort((x, y) => x.number - y.number);
     showPages(); refresh();
   };
   const pages = await r.renderPages(files, {
-    log: m => log(m),
-    onPage: (page, k) => { total = k + 1; ed.pages.push({ ...page, method: 'ai' }); pageState[k] = 'waiting'; showPages(); queue.push(readPage(page, k)); pump(); startOcr(first + k, page.canvas); },
+    log: () => {},
+    onPage: (page, k) => { plan(8 + 1); ed.pages.push({ ...page, method: 'ai' }); pageState[k] = 'অপেক্ষায়'; showPages(); queue.push(readPage(page, k)); pump(); startOcr(first + k, page.canvas); },
   });
-  if (!pages.length) throw new Error('No pages found in the file.');
-  total = pages.length;
+  if (pages.cut) notes.push(`একবারে প্রথম ${bnNum(pages.length)} পাতা পড়া হয়েছে। বাকিগুলো পরের বার দাও।`);
+  if (!pages.length) throw new Error('ফাইলে কোনো পাতা পাওয়া যায়নি।');
   while (running || queue.length) await new Promise(ok => { wake = ok; });
-  steps.set('read', added.length ? 'done' : 'failed', `${added.length} questions`);
+  steps.set('read', added.length ? 'done' : 'failed', `${bnNum(added.length)}টি`);
 
   // --- step 2: cross-check every AI question with OCR, and send disagreements back to Gemini
   const aiQs = added.filter(q => q._check === 'waiting');
@@ -307,7 +343,7 @@ export async function autoRead({ ed, files, replaceAll, log, steps, loadReader, 
     let p = 0;
     for (const [pageIdx, qs] of byPage) {
       p++;
-      log(`Cross-checking with OCR: page ${p} of ${byPage.size}…`, 0.6 + 0.2 * (p - 1) / byPage.size);
+      log(`মিলিয়ে দেখা হচ্ছে: পাতা ${bnNum(p)}/${bnNum(byPage.size)}`);
       let lines = [];
       try { lines = await (ocrOf.get(pageIdx) || r.ocrPage(ed.pages[pageIdx].canvas, () => {})); } catch { /* OCR could not load: skip */ }
       for (const q of qs) {
@@ -322,13 +358,14 @@ export async function autoRead({ ed, files, replaceAll, log, steps, loadReader, 
         q._check = res.state; q._ocr = ocrText; q._sim = res.sim;
         if (res.state === 'differ' && res.missing?.length) q._missing = res.missing;
       }
-      refresh();
+      did(1); refresh();
     }
     const differ = aiQs.filter(q => q._check === 'differ').slice(0, RECHECK_MAX);
     const checkParts = [];
     for (let s = 0; s < differ.length; s += CHECK_BATCH) checkParts.push([s, differ.slice(s, s + CHECK_BATCH)]);
+    plan(3 * checkParts.length);
     await pool(checkParts, CALLS_AT_ONCE, async ([s, part]) => {
-      log(`Gemini is re-reading ${s + 1}–${s + part.length} of ${differ.length} questions where AI and OCR disagree…`, 0.8 + 0.08 * s / differ.length);
+      log(`আবার পড়া হচ্ছে ${bnNum(s + 1)}–${bnNum(s + part.length)}/${bnNum(differ.length)}`);
       try {
         const { questionCanvas } = await import('./aihelper.js');
         const images = [];
@@ -340,57 +377,28 @@ export async function autoRead({ ed, files, replaceAll, log, steps, loadReader, 
           const q = part[k]; if (!q) return;
           const before = questionText(q);
           q.body = a.uddipok ? `উদ্দীপক: ${a.uddipok}\n\n${a.stem}` : a.stem;
-          q.options = [0, 1, 2, 3].map(j => a.options[j] || q.options[j] || '');
+          q.options = fit(a.options).map((o, j) => o || q.options[j] || '');
           if (a.answer != null && q.correct == null) q.correct = a.answer;
           q._check = 'rechecked';
           q._changed = before !== questionText(q);
           q._checkNote = (lines[k] || '').replace(/^\s*\d+[.)]\s*/, '').slice(0, 200);
         });
-      } catch (err) { notes.push('Second look: ' + (err.message || err)); }
-      refresh();
+      } catch (err) { notes.push('দ্বিতীয়বার পড়া: ' + (err.message || err)); }
+      did(3); refresh();
     });
     for (const q of aiQs) if (q._check === 'differ') q.warnings = [...q.warnings, 'AI and OCR read this differently, check it against the paper'];
     const agree = aiQs.filter(q => q._check === 'agree').length;
     const rechecked = aiQs.filter(q => q._check === 'rechecked').length;
-    steps.set('check', 'done', `${agree} agree, ${rechecked} re-read by AI` +
-      (aiQs.filter(q => q._check === 'differ').length ? `, ${aiQs.filter(q => q._check === 'differ').length} to check` : ''));
+    steps.set('check', 'done', `মিলেছে ${bnNum(agree)}, আবার পড়া ${bnNum(rechecked)}`);
   } else steps.set('check', 'skipped');
 
-  // --- redraw figures in TikZ style, while the solutions are written
+  // --- the figures that are still being drawn
   const drawing = (async () => {
-    const figs = added.filter(q => q._figs?.paper && q._figs.paper !== q._figs.whole);
-    const optQs = added.filter(q => q._optSrc);
-    if (!figs.length && !optQs.length) { steps.set('draw', 'skipped', 'no figures'); return; }
-    steps.set('draw', 'working');
-    let drew = 0, lastErr = '';
-    const total = figs.length + optQs.reduce((n, q) => n + q._optSrc.filter(Boolean).length, 0);
-    await pool(optQs, DRAWS_AT_ONCE, async q => {
-      try {
-        await Promise.all(q._optSrc.map(async (b, k) => {
-          if (!b) return;
-          try {
-            const png = await drawFigure(b, `${q.body}\nOption ${k + 1}`, ed.exam.id, k);
-            if (!png) return;
-            q._optFigs[k] = png; q._optPreview[k] = URL.createObjectURL(png); drew++;
-          } catch (err) { lastErr = err.message; }
-        }));
-        refresh();
-      } catch (err) { lastErr = err.message; }
-    });
-    await pool(figs, DRAWS_AT_ONCE, async q => {
-      try {
-        const png = await drawFigure(q._figs.paper, q.body, ed.exam.id);
-        if (!png) return;
-        q._figs.drawn = png;
-        if (!q._blob || q._blob === q._figs.paper) { q._blob = png; q._preview = URL.createObjectURL(png); }
-        drew++; refresh();
-      } catch (err) { lastErr = err.message; }
-    });
-    // A figure that could not be redrawn is flagged, never shown as a cut of the page.
-    for (const q of figs) if (!q._figs.drawn) q.warnings.push('figure not redrawn');
-    for (const q of optQs) if (q._optSrc.some((b, k) => b && !q._optFigs[k])) q.warnings.push('option picture not redrawn');
-    if (drew < total) notes.push(`Figures: ${total - drew} of ${total} not redrawn, marked to check (⋯ › Redraw figure)${lastErr ? ` (${lastErr})` : ''}.`);
-    steps.set('draw', drew ? 'done' : 'failed', `${drew} of ${total} drawn`);
+    if (!figs.total) { steps.set('draw', 'skipped', ''); return; }
+    await Promise.all(figs.jobs);
+    // A figure whose drawing did not match the paper is flagged, never shown as a cut of the page.
+    if (figs.drew < figs.total) notes.push(`চিত্র: ${bnNum(figs.total - figs.drew)}টি মেলেনি, লাল দাগ দেওয়া আছে (⋯ › চিত্র আবার আঁকো)${figs.err ? ` (${figs.err})` : ''}।`);
+    steps.set('draw', figs.drew ? 'done' : 'failed', `${bnNum(figs.drew)}/${bnNum(figs.total)}`);
   })();
 
   // --- step 3: solutions for questions that have none
@@ -402,9 +410,10 @@ export async function autoRead({ ed, files, replaceAll, log, steps, loadReader, 
     const solveParts = [];
     for (let s = 0; s < todo.length; s += SOLVE_BATCH) solveParts.push([s, todo.slice(s, s + SOLVE_BATCH)]);
     let stop = false;
+    plan(4 * solveParts.length);
     await pool(solveParts, CALLS_AT_ONCE, async ([s, part]) => {
       if (stop) { failed.push(...part); return; }
-      log(`Gemini is writing solutions ${s + 1}–${s + part.length} of ${todo.length}…`, 0.88 + 0.12 * s / todo.length);
+      log(`সমাধান লেখা হচ্ছে ${bnNum(s + 1)}–${bnNum(s + part.length)}/${bnNum(todo.length)}`);
       const solve = async list => {
         const figures = await Promise.all(list.map(q => figureJpeg(q)));
         const out = await callHelper({ mode: 'explain', exam_id: ed.exam.id, sections,
@@ -424,12 +433,12 @@ export async function autoRead({ ed, files, replaceAll, log, steps, loadReader, 
           for (const q of part) { try { await solve([q]); } catch (e) { failed.push(q); lastErr = e.message; } }
         } else { failed.push(...part); lastErr = err.message; if (!err.retry) stop = true; }
       }
-      refresh();
+      did(4); refresh();
     });
     const left = todo.filter(q => !(q.explanation || '').trim()).length;
-    if (left) notes.push(`Solutions: ${left} could not be written${lastErr ? ` (${lastErr})` : ''}. You can write them later with "Write explanations".`);
-    steps.set('solve', wrote ? 'done' : 'failed', `${wrote} written`);
-  } else steps.set('solve', 'skipped', added.length ? 'the paper had them' : '');
+    if (left) notes.push(`${bnNum(left)}টি সমাধান লেখা যায়নি${lastErr ? ` (${lastErr})` : ''}।`);
+    steps.set('solve', wrote ? 'done' : 'failed', bnNum(wrote));
+  } else steps.set('solve', 'skipped', '');
 
   await drawing;
 

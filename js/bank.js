@@ -1,0 +1,65 @@
+// The question bank as the site reads it (tables ex_bank_sets and ex_bank_questions). Signed-in people only.
+// A question here is { id, set, n, s: subject, ch: chapter, lv: level, q: text, o: options, a: 0-4, x: solution, img: figure, w: written?, m: marks }.
+import { sb } from './common.js';
+
+const PAGE = 1000;   // the database gives at most 1000 rows at a time
+const COLS = 'id, set_id, number, subject, chapter, level, qtype, marks, body, options, answer, explanation, figure_svg, image_url, source';
+let setsP = null;
+const cache = new Map();
+
+export const svgUrl = svg => `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+
+export function bankSets() {
+  return (setsP ||= (async () => {
+    const { data, error } = await sb.from('ex_bank_sets').select('id, uni, unit, year, label, source, origin, pattern').eq('live', true).order('year', { ascending: false });
+    if (error) throw error;
+    return data.map(s => ({ ...s, src: s.source, ai: s.origin === 'ai' }));
+  })().catch(e => { setsP = null; throw e; }));
+}
+
+const shape = (q, ai) => ({ id: q.id, set: q.set_id, n: q.number, s: q.subject, ch: q.chapter, lv: q.level, q: q.body, o: q.options || [], a: q.answer, x: q.explanation || '',
+  img: q.image_url || (q.figure_svg ? svgUrl(q.figure_svg) : null), svg: q.figure_svg || null, src: q.source, ai: !!ai, w: q.qtype === 'written', m: q.marks });
+
+async function pull(build) {
+  const out = [];
+  for (let from = 0; ; from += PAGE) {
+    const { data, error } = await build().range(from, from + PAGE - 1);
+    if (error) throw error;
+    out.push(...data);
+    if (data.length < PAGE) return out;
+  }
+}
+
+// Everything in the given sets. Sets already fetched are not fetched again.
+export async function setQuestions(sets) {
+  const need = sets.filter(s => !cache.has(s.id));
+  if (need.length) {
+    const ids = need.map(s => s.id), got = new Map(ids.map(id => [id, []]));
+    const p = pull(() => sb.from('ex_bank_questions').select(COLS).in('set_id', ids).order('set_id').order('number'))
+      .then(rows => { const ai = new Set(need.filter(s => s.ai).map(s => s.id)); rows.forEach(q => got.get(q.set_id)?.push(shape(q, ai.has(q.set_id)))); return got; });
+    ids.forEach(id => cache.set(id, p.then(g => g.get(id))));
+    p.catch(() => ids.forEach(id => cache.delete(id)));
+  }
+  return (await Promise.all(sets.map(s => cache.get(s.id)))).flat();
+}
+
+// Multiple-choice questions of one university ('' = the whole bank) that have an answer.
+export async function bankQuestions(uni = '') {
+  return (await setQuestions((await bankSets()).filter(s => !uni || s.uni === uni))).filter(q => !q.w && q.a != null);
+}
+
+export async function questionsByIds(ids) {
+  const ai = new Set((await bankSets()).filter(s => s.ai).map(s => s.id)), out = [];
+  for (let i = 0; i < ids.length; i += 100) {
+    const { data, error } = await sb.from('ex_bank_questions').select(COLS).in('id', ids.slice(i, i + 100));
+    if (error) throw error;
+    out.push(...data.map(q => shape(q, ai.has(q.set_id))));
+  }
+  return out.filter(q => !q.w && q.a != null);
+}
+
+// What this student has already met: id -> { wrong, at }
+export async function seenMap() {
+  const rows = await pull(() => sb.from('ex_seen').select('question_id, wrong, last_at').order('question_id'));
+  return new Map(rows.map(r => [r.question_id, { wrong: r.wrong, at: r.last_at }]));
+}
