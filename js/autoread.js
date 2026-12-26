@@ -1,6 +1,6 @@
 // Automatic reading of an uploaded question paper.
 //
-// 1. Each page goes to Gemini as soon as it is opened (two pages at a time), which copies every
+// 1. Each page goes to Gemini as soon as it is opened (three pages at a time), which copies every
 //    question into the template (উদ্দীপক, question, four options) with formulas in LaTeX, and finds
 //    each figure's box so the figure is cut from the paper, with Gemini's description of it.
 // 2. The free OCR reads the same pages on this device, and every question is cross-checked
@@ -12,11 +12,19 @@
 import { toAsciiDigits } from './parser.js';
 import { callHelper, canvasToJpeg, boxToPx, figureJpeg, FIGURE_WORDS } from './aihelper.js';
 
-const PARALLEL = 2;            // pages read by Gemini at the same time
+const PARALLEL = 3;            // pages read by Gemini at the same time
+const CALLS_AT_ONCE = 2;       // second-look and solution calls sent at the same time
 const RECHECK_MAX = 12;        // questions sent back for a second look per upload
 const CHECK_BATCH = 3;         // question pictures per second-look call
 const SOLVE_BATCH = 5;         // questions per solution call (small, so each call stays fast)
 const HALF_TOP = 0.58, HALF_BOTTOM = 0.42;   // a page read in two parts overlaps in the middle
+
+// Run fn on every item, at most n at a time, in order of start.
+async function pool(items, n, fn) {
+  let next = 0;
+  const one = async () => { while (next < items.length) { const i = next++; await fn(items[i], i); } };
+  await Promise.all(Array.from({ length: Math.min(n, items.length) }, one));
+}
 
 // ---------------------------------------------------------------- text compare
 const SUP = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '-',
@@ -110,6 +118,14 @@ export async function autoRead({ ed, files, replaceAll, log, steps, loadReader, 
   const first = ed.pages.length;
   let total = 0;
 
+  // OCR runs on this device while Gemini reads over the network, one page after another, so the
+  // cross-check in step 2 mostly finds its OCR already done instead of starting it then.
+  const ocrOf = new Map();
+  let ocrChain = Promise.resolve();
+  const startOcr = (pageIdx, canvas) => {
+    const p = ocrChain.then(() => r.ocrPage(canvas, () => {})).catch(() => []);
+    ocrChain = p; ocrOf.set(pageIdx, p);
+  };
   const showPages = () => steps.pages(pageState.map((s, i) => `${i + 1}: ${s}`).join(' · '));
 
   async function addFromAi(a, pageIdx, canvas, seq) {
@@ -144,7 +160,7 @@ export async function autoRead({ ed, files, replaceAll, log, steps, loadReader, 
 
   async function ocrFallback(page, pageIdx) {
     const { parseQuestions } = await import('./parser.js');
-    const lines = (await r.ocrPage(page.canvas)).map(l => ({ ...l, page: pageIdx }));
+    const lines = (await (ocrOf.get(pageIdx) || r.ocrPage(page.canvas))).map(l => ({ ...l, page: pageIdx }));
     const parsed = parseQuestions(lines);
     for (const p of parsed.questions) {
       let number = usedNums.has(p.number) ? ++n : p.number;
@@ -263,7 +279,7 @@ export async function autoRead({ ed, files, replaceAll, log, steps, loadReader, 
   };
   const pages = await r.renderPages(files, {
     log: m => log(m),
-    onPage: (page, k) => { total = k + 1; ed.pages.push({ ...page, method: 'ai' }); pageState[k] = 'waiting'; showPages(); queue.push(readPage(page, k)); pump(); },
+    onPage: (page, k) => { total = k + 1; ed.pages.push({ ...page, method: 'ai' }); pageState[k] = 'waiting'; showPages(); queue.push(readPage(page, k)); pump(); startOcr(first + k, page.canvas); },
   });
   if (!pages.length) throw new Error('No pages found in the file.');
   total = pages.length;
@@ -281,7 +297,7 @@ export async function autoRead({ ed, files, replaceAll, log, steps, loadReader, 
       p++;
       log(`Cross-checking with OCR: page ${p} of ${byPage.size}…`, 0.6 + 0.2 * (p - 1) / byPage.size);
       let lines = [];
-      try { lines = await r.ocrPage(ed.pages[pageIdx].canvas, () => {}); } catch { /* OCR could not load: skip */ }
+      try { lines = await (ocrOf.get(pageIdx) || r.ocrPage(ed.pages[pageIdx].canvas, () => {})); } catch { /* OCR could not load: skip */ }
       for (const q of qs) {
         if (!q._bbox || !lines.length) { q._check = 'no-ocr'; continue; }
         const b = q._bbox;
@@ -297,8 +313,9 @@ export async function autoRead({ ed, files, replaceAll, log, steps, loadReader, 
       refresh();
     }
     const differ = aiQs.filter(q => q._check === 'differ').slice(0, RECHECK_MAX);
-    for (let s = 0; s < differ.length; s += CHECK_BATCH) {
-      const part = differ.slice(s, s + CHECK_BATCH);
+    const checkParts = [];
+    for (let s = 0; s < differ.length; s += CHECK_BATCH) checkParts.push([s, differ.slice(s, s + CHECK_BATCH)]);
+    await pool(checkParts, CALLS_AT_ONCE, async ([s, part]) => {
       log(`Gemini is re-reading ${s + 1}–${s + part.length} of ${differ.length} questions where AI and OCR disagree…`, 0.8 + 0.08 * s / differ.length);
       try {
         const { questionCanvas } = await import('./aihelper.js');
@@ -319,7 +336,7 @@ export async function autoRead({ ed, files, replaceAll, log, steps, loadReader, 
         });
       } catch (err) { notes.push('Second look: ' + (err.message || err)); }
       refresh();
-    }
+    });
     for (const q of aiQs) if (q._check === 'differ') q.warnings = [...q.warnings, 'AI and OCR read this differently, check it against the paper'];
     const agree = aiQs.filter(q => q._check === 'agree').length;
     const rechecked = aiQs.filter(q => q._check === 'rechecked').length;
@@ -333,8 +350,11 @@ export async function autoRead({ ed, files, replaceAll, log, steps, loadReader, 
     steps.set('solve', 'working');
     let wrote = 0, lastErr = '';
     const failed = [];
-    for (let s = 0; s < todo.length; s += SOLVE_BATCH) {
-      const part = todo.slice(s, s + SOLVE_BATCH);
+    const solveParts = [];
+    for (let s = 0; s < todo.length; s += SOLVE_BATCH) solveParts.push([s, todo.slice(s, s + SOLVE_BATCH)]);
+    let stop = false;
+    await pool(solveParts, CALLS_AT_ONCE, async ([s, part]) => {
+      if (stop) { failed.push(...part); return; }
       log(`Gemini is writing solutions ${s + 1}–${s + part.length} of ${todo.length}…`, 0.88 + 0.12 * s / todo.length);
       const solve = async list => {
         const figures = await Promise.all(list.map(q => figureJpeg(q)));
@@ -352,10 +372,10 @@ export async function autoRead({ ed, files, replaceAll, log, steps, loadReader, 
         if (err.retry && part.length > 1) {
           // too slow for this many: one question at a time
           for (const q of part) { try { await solve([q]); } catch (e) { failed.push(q); lastErr = e.message; } }
-        } else { failed.push(...part); lastErr = err.message; if (!err.retry) break; }
+        } else { failed.push(...part); lastErr = err.message; if (!err.retry) stop = true; }
       }
       refresh();
-    }
+    });
     const left = todo.filter(q => !(q.explanation || '').trim()).length;
     if (left) notes.push(`Solutions: ${left} could not be written${lastErr ? ` (${lastErr})` : ''}. You can write them later with "Write explanations".`);
     steps.set('solve', wrote ? 'done' : 'failed', `${wrote} written`);

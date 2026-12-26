@@ -215,7 +215,41 @@ async function setStatus(status) {
 
 // ---------------------------------------------------------------- upload + read
 function uploadCard() {
+  // Two pickers: "Photos" opens the phone's gallery, where many photos can be ticked at once;
+  // "Files" also takes PDFs. Picked pages wait in a list (add more, reorder, remove) until "Read".
   const input = h('input', { type: 'file', accept: 'image/*,application/pdf', multiple: true, class: 'hidden' });
+  const photoInput = h('input', { type: 'file', accept: 'image/*', multiple: true, class: 'hidden' });
+  const queue = [];
+  const queueList = h('div', { class: 'queue' });
+  const readBtn = h('button', { class: 'btn primary', onclick: () => { const files = queue.splice(0); renderQueue(); run(files); } }, 'Read');
+  const clearBtn = h('button', { class: 'btn ghost', onclick: () => { queue.length = 0; renderQueue(); } }, 'Clear');
+  const queueBox = h('div', { class: 'queue-box hidden' }, h('div', { class: 'small muted' }, 'Pages are read in this order. Add more, or press Read.'), queueList,
+    h('div', { class: 'row', style: 'gap:8px;margin-top:8px' }, readBtn, clearBtn));
+  const thumbUrls = new WeakMap();
+  function renderQueue() {
+    queueList.replaceChildren(...queue.map((f, i) => {
+      let thumb;
+      if (f.type.startsWith('image/')) {
+        if (!thumbUrls.has(f)) thumbUrls.set(f, URL.createObjectURL(f));
+        thumb = h('img', { src: thumbUrls.get(f), alt: '' });
+      } else thumb = h('span', { class: 'qthumb-pdf' }, 'PDF');
+      return h('div', { class: 'qitem' }, h('span', { class: 'qnum' }, String(i + 1)), thumb,
+        h('span', { class: 'qname small' }, f.name || `Page ${i + 1}`),
+        h('span', { class: 'qbtns' },
+          h('button', { class: 'btn ghost small', title: 'Move up', disabled: i === 0, onclick: () => { [queue[i - 1], queue[i]] = [queue[i], queue[i - 1]]; renderQueue(); } }, '↑'),
+          h('button', { class: 'btn ghost small', title: 'Move down', disabled: i === queue.length - 1, onclick: () => { [queue[i + 1], queue[i]] = [queue[i], queue[i + 1]]; renderQueue(); } }, '↓'),
+          h('button', { class: 'btn ghost small', title: 'Remove', onclick: () => { queue.splice(i, 1); renderQueue(); } }, '✕')));
+    }));
+    queueBox.classList.toggle('hidden', !queue.length);
+    readBtn.textContent = queue.length === 1 ? 'Read 1 file' : `Read ${queue.length} files`;
+  }
+  function addFiles(list) {
+    const ok = [...(list || [])].filter(f => f.type.startsWith('image/') || f.type === 'application/pdf' || /\.(pdf|jpe?g|png|webp|heic)$/i.test(f.name));
+    if (!ok.length) return;
+    queue.push(...ok);
+    renderQueue();
+    queueBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
   const mode = h('select', { class: 'mode-select' },
     h('option', { value: 'ai', selected: true }, 'Automatic: AI + OCR check (best)'),
     h('option', { value: 'auto' }, 'Without AI: PDF text or OCR'),
@@ -232,13 +266,17 @@ function uploadCard() {
   const bar = h('div', { class: 'bar' }, h('div', {}));
   const logEl = h('div', { class: 'small muted' });
   const prog = h('div', { class: 'hidden' }, bar, logEl);
-  const drop = h('div', { class: 'drop', onclick: () => input.click() },
-    h('b', {}, 'Upload question paper (JPG, PNG or PDF)'),
-    h('div', { class: 'small muted' }, 'Tap to choose, or drop files here. Several photos are read in the order you pick them.'));
+  const drop = h('div', { class: 'drop' },
+    h('b', {}, 'Upload question paper (photos or PDF)'),
+    h('div', { class: 'small muted' }, 'Pick as many pages as you like, in one go or a few at a time.'),
+    h('div', { class: 'row drop-btns' },
+      h('button', { class: 'btn primary', onclick: ev => { ev.stopPropagation(); photoInput.click(); } }, 'Photos'),
+      h('button', { class: 'btn', onclick: ev => { ev.stopPropagation(); input.click(); } }, 'Files or PDF')));
   drop.addEventListener('dragover', ev => { ev.preventDefault(); drop.classList.add('over'); });
   drop.addEventListener('dragleave', () => drop.classList.remove('over'));
-  drop.addEventListener('drop', ev => { ev.preventDefault(); drop.classList.remove('over'); run(ev.dataTransfer.files); });
-  input.addEventListener('change', () => run(input.files));
+  drop.addEventListener('drop', ev => { ev.preventDefault(); drop.classList.remove('over'); addFiles(ev.dataTransfer.files); });
+  input.addEventListener('change', () => { addFiles(input.files); input.value = ''; });
+  photoInput.addEventListener('change', () => { addFiles(photoInput.files); photoInput.value = ''; });
 
   async function run(files) {
     if (!files?.length) return;
@@ -281,7 +319,7 @@ function uploadCard() {
 
   return h('div', { class: 'card' },
     h('h2', {}, '1. Upload the question paper'),
-    drop, input,
+    drop, input, photoInput, queueBox,
     h('div', { class: 'row', style: 'margin-top:10px;align-items:center' },
       h('label', { class: 'small', style: 'display:flex;gap:8px;align-items:center;flex:0 0 auto' }, replace, 'Replace the questions below'),
       h('label', { class: 'small mode-label' }, h('span', {}, 'Reading:'), mode)),

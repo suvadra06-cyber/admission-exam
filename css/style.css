@@ -146,6 +146,18 @@ label.field > span { display: block; margin-bottom: 4px; }
 /* admin */
 .drop { border: 2px dashed var(--omr); border-radius: var(--radius); background: var(--omr-soft); padding: 26px; text-align: center; cursor: pointer; }
 .drop.over { background: #f8d3e1; }
+.drop { cursor: default; }
+.drop-btns { justify-content: center; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+.drop-btns .btn { min-width: 130px; }
+.queue-box { margin-top: 12px; }
+.queue { display: grid; gap: 6px; margin-top: 6px; max-height: 340px; overflow-y: auto; }
+.qitem { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 10px; background: #fff; min-width: 0; }
+.qitem .qnum { font-weight: 700; width: 22px; text-align: center; flex: 0 0 auto; }
+.qitem img, .qitem .qthumb-pdf { width: 44px; height: 56px; object-fit: cover; border-radius: 6px; flex: 0 0 auto; background: #f3f0ea; }
+.qitem .qthumb-pdf { display: grid; place-items: center; font-size: 12px; font-weight: 700; color: var(--omr); }
+.qitem .qname { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.qitem .qbtns { display: flex; gap: 4px; flex: 0 0 auto; }
+.qitem .qbtns .btn { padding: 4px 9px; min-width: 0; }
 .bar { height: 8px; background: #eee; border-radius: 99px; overflow: hidden; }
 .bar > div { height: 100%; background: var(--omr); width: 0; transition: width .2s; }
 .edq { border: 1px solid var(--line); border-radius: var(--radius); padding: 12px; background: #fff; margin-bottom: 10px; }

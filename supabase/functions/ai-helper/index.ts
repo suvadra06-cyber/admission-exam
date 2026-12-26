@@ -209,6 +209,14 @@ function cleanQuestion(q: any) {
 // When time runs out the request answers 504 with a clear message, and the site reads the page in halves.
 const REQUEST_BUDGET_MS = 62_000;
 const CALL_TIMEOUT_MS = 56_000;
+// A model that is not the last choice gets at most this long, so a hanging model leaves time for the next one.
+// The fast model reads a page in 3-7 s, the best one in about 12 s, so 26 s is plenty when the model is well.
+const FIRST_TRY_TIMEOUT_MS = 26_000;
+// The worker serves several requests: remember for a while which model is out of free uses (429) or hanging,
+// so the next pages go straight to a model that answers instead of waiting on the same failure again.
+const coolUntil = new Map<string, number>();
+const COOL_AFTER_LIMIT_MS = 5 * 60_000;
+const COOL_AFTER_SLOW_MS = 2 * 60_000;
 
 class TimeUp extends Error {}
 
@@ -217,7 +225,13 @@ async function callGemini(key: string, system: string, parts: any[], schema: any
   const models = (Deno.env.get('GEMINI_MODEL') || DEFAULT_MODELS).split(',').map((m) => m.trim()).filter(Boolean);
   let lastErr = 'No model answered';
   let timedOut = false;
-  for (const model of models) {
+  const now0 = Date.now();
+  const resting = (m: string) => (coolUntil.get(m) || 0) > now0;
+  // models resting after a recent failure go last, not first; if all rest, keep the usual order
+  const order = models.some((m) => !resting(m)) ? [...models.filter((m) => !resting(m)), ...models.filter(resting)] : models;
+  for (let mi = 0; mi < order.length; mi++) {
+    const model = order[mi];
+    const isLast = mi === order.length - 1;
     let left = opts.deadline - Date.now();
     if (left < 12_000) break;            // not enough time for another model
     let think: string | null = /^gemini-3/.test(model) ? 'minimal' : null;
@@ -227,7 +241,7 @@ async function callGemini(key: string, system: string, parts: any[], schema: any
       left = opts.deadline - Date.now();
       if (left < 8_000) break;
       const ctl = new AbortController();
-      const timer = setTimeout(() => ctl.abort(), Math.min(CALL_TIMEOUT_MS, left - 3_000));
+      const timer = setTimeout(() => ctl.abort(), Math.min(isLast ? CALL_TIMEOUT_MS : FIRST_TRY_TIMEOUT_MS, left - 3_000));
       try {
         res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
           method: 'POST',
@@ -251,7 +265,7 @@ async function callGemini(key: string, system: string, parts: any[], schema: any
       // a model that does not know thinkingLevel "minimal" or thinking at all: try "low", then none
       if (res && think && res.status === 400 && /think/i.test(body?.error?.message || '')) { think = think === 'minimal' ? 'low' : null; continue; }
       // the best model is often busy for a moment (503): wait a little and ask it once more before a weaker one
-      if (res && res.status === 503 && !busyRetried && model === models[0] && opts.deadline - Date.now() > 35_000) {
+      if (res && res.status === 503 && !busyRetried && mi === 0 && opts.deadline - Date.now() > 35_000) {
         busyRetried = true; await new Promise((ok) => setTimeout(ok, 2_500)); continue;
       }
       break;
@@ -259,7 +273,8 @@ async function callGemini(key: string, system: string, parts: any[], schema: any
     const usage = body?.usageMetadata || {};
     console.log(JSON.stringify({ tag: opts.tag, model, status: res?.status ?? 'none', ms: Date.now() - t0,
       out_tokens: usage.candidatesTokenCount, in_tokens: usage.promptTokenCount, finish: body?.candidates?.[0]?.finishReason, err: res ? undefined : lastErr }));
-    if (!res) continue;                  // timed out or network: next model if time is left
+    if (!res) { if (timedOut && !isLast) coolUntil.set(model, Date.now() + COOL_AFTER_SLOW_MS); continue; }   // next model if time is left
+    if (res.status === 429) coolUntil.set(model, Date.now() + COOL_AFTER_LIMIT_MS);
     if (res.ok) {
       const cand = body?.candidates?.[0];
       const text = (cand?.content?.parts || []).filter((p: any) => !p.thought).map((p: any) => p.text || '').join('');
