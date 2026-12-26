@@ -81,6 +81,50 @@ export async function svgToPng(svg) {
   } catch { return null; } finally { URL.revokeObjectURL(url); }
 }
 
+// An SVG without width and height draws at 300 wide: give it the size of its viewBox.
+function sizedSvg(svg) {
+  const head = svg.slice(0, svg.indexOf('>') + 1);
+  if (/\swidth=/.test(head) && /\sheight=/.test(head)) return svg;
+  const vb = head.match(/viewBox\s*=\s*["']\s*[-\d.]+[\s,]+[-\d.]+[\s,]+([\d.]+)[\s,]+([\d.]+)/);
+  if (!vb) return svg;
+  return svg.replace('<svg', `<svg${/\swidth=/.test(head) ? '' : ` width="${vb[1]}"`}${/\sheight=/.test(head) ? '' : ` height="${vb[2]}"`}`);
+}
+
+async function blobSize(blob) {
+  try { const b = await createImageBitmap(blob); const s = { w: b.width, h: b.height }; b.close?.(); return s; } catch { return null; }
+}
+
+// Redraw a figure cut from the paper in TikZ style, then show the AI its own drawing next to the original
+// so it can find and fix what it got wrong (a missing wire, a label in the wrong place, a wrong curve).
+export async function drawFigure(blob, body, examId, k = 0) {
+  const data = await blobJpeg(blob);
+  if (!data) return null;
+  const sz = await blobSize(blob);
+  const scale = sz ? Math.min(1, 900 / sz.w) : 1;
+  const w = sz ? Math.round(sz.w * scale) : undefined, hh = sz ? Math.round(sz.h * scale) : undefined;
+  const first = await callHelper({ mode: 'draw', exam_id: examId, questions: [{ i: k, body, figure: data, w, h: hh }] });
+  let svg = first.items?.[0]?.diagram_svg;
+  if (!svg) return null;
+  svg = sizedSvg(svg);
+  let png = await svgToPng(svg);
+  if (!png) return null;
+  try {
+    const drawn = (await blobJpegPng(png));
+    const second = await callHelper({ mode: 'draw', exam_id: examId, questions: [{ i: k, body, figure: data, w, h: hh, svg, drawn }] });
+    const svg2 = second.items?.[0]?.diagram_svg;
+    const png2 = svg2 ? await svgToPng(sizedSvg(svg2)) : null;
+    if (png2) png = png2;
+  } catch { /* keep the first drawing */ }
+  return png;
+}
+
+async function blobJpegPng(blob) {
+  const buf = new Uint8Array(await blob.arrayBuffer());
+  let bin = '';
+  for (let i = 0; i < buf.length; i += 0x8000) bin += String.fromCharCode(...buf.subarray(i, i + 0x8000));
+  return btoa(bin);
+}
+
 // Gemini boxes are [ymin, xmin, ymax, xmax] on a 0-1000 scale.
 export function boxToPx(b, canvas) {
   if (!b) return null;
@@ -228,16 +272,18 @@ export function aiCard(ctx) {
           q.explanation = it.explanation; q.saved = false; done++;
           if (q.correct == null && it.answer != null) {
             q.correct = it.answer;
-            q.warnings = [...(q.warnings || []).filter(w => !/no answer/i.test(w)), 'Answer by AI. Check it.'];
+            q.warnings = (q.warnings || []).filter(w => !/no answer/i.test(w));
+            q._checkNote = `উত্তর ${L()[it.answer]} দেওয়া হলো।`;
           } else if (it.answer != null && it.answer !== q.correct) {
-            q.warnings = [...(q.warnings || []), `Helper thinks the answer is ${L()[it.answer]}. Check it.`];
+            q._checkNote = `উত্তর ${L()[q.correct]} থেকে ${L()[it.answer]} করা হলো।`;
+            q.correct = it.answer;
             changed++;
           }
         }
         logEl.textContent = `Used today: ${out.used_today} of ${out.limit}.`;
       }
       ctx.refresh();
-      toast(`Wrote ${done} explanation(s)` + (changed ? `. ${changed} answer(s) need a look (marked in yellow).` : '.') + ' Press Save all to keep them.', 'good');
+      toast(`Wrote ${done} explanation(s)` + (changed ? `. ${changed} answer(s) corrected.` : '.') + ' Press Save all to keep them.', 'good');
     } catch (err) {
       msgEl.textContent = errText(err); toast(errText(err), 'bad');
     } finally { explainBtn.disabled = false; }

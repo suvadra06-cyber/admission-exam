@@ -1,7 +1,7 @@
 import { sb, configured, $, $$, h, getUser, getProfile, renderTopbar, etaClock, signIn, googleIcon, notConfiguredBox,
   fmtMarks, toast, errText, labelsFor, qparam, isAdmin, isExaminer, moreMenu } from './common.js';
 import { parseQuestions, assignByCount, toAsciiDigits } from './parser.js';
-import { aiCard, callHelper, canvasToJpeg, svgToPng, boxToPx, questionCanvas } from './aihelper.js';
+import { aiCard, callHelper, canvasToJpeg, svgToPng, drawFigure, boxToPx, questionCanvas } from './aihelper.js';
 import { setMath, hasMath } from './math.js';
 
 const app = $('#app');
@@ -426,9 +426,12 @@ async function fixWithAi(q, { draw = false } = {}) {
     q._undo ||= { body: q.body, options: [...q.options], correct: q.correct, faults: q._faultsWere || q._faults, check: q._check };
     q.body = a.uddipok ? `উদ্দীপক: ${a.uddipok}\n\n${a.stem}` : a.stem;
     q.options = [0, 1, 2, 3].map(k => a.options[k] || '');
-    if (a.answer != null && q.correct == null) q.correct = a.answer;
+    let keyNote = '';
+    if (a.answer != null && a.answer !== q.correct) { keyNote = q.correct == null ? `উত্তর ${L[a.answer]} দেওয়া হলো। ` : `উত্তর ${L[q.correct]} থেকে ${L[a.answer]} করা হলো। `; q.correct = a.answer; }
     if (a.figure_text) q._figText = a.figure_text;
     const fig = await figuresFor(a, canvas);
+    // a figure cut from the paper is redrawn, then checked against the original and corrected
+    if (draw && fig.paper) { try { const png = await drawFigure(fig.paper, q.body, ed.exam.id); if (png) fig.drawn = png; } catch { /* keep the first drawing */ } }
     const old = q._figs || {};
     q._figs = { paper: fig.paper || old.paper || null, drawn: fig.drawn || old.drawn || null, whole: old.whole || q._blob || null };
     // Only a LaTeX drawing (or a picture the examiner chose) is shown. A cut of the page never is:
@@ -444,10 +447,9 @@ async function fixWithAi(q, { draw = false } = {}) {
     q.body_as_image = false; q.saved = false;
     q.warnings = (q.warnings || []).filter(w => w === 'no answer' && q.correct == null);
     if (hasFig && !fig.drawn && !isDrawn(q) && !isChosen(q)) q.warnings.push('figure not redrawn');
-    if (a.answer != null && q.correct != null && a.answer !== q.correct) q.warnings.push(`AI thinks the answer is ${L[a.answer]}`);
     q._check = 'fixed'; q._faults = null;
     const same = before === [q.body, ...q.options].join('\n');
-    q._checkNote = figNote + (draw && hasFig && !fig.drawn ? 'Could not draw the figure. ' : '') + (String(out.message || '').replace(/\b(question|q\.?|প্রশ্ন)\s*(no\.?\s*)?#?\d+\b/gi, 'this question').replace(/^\s*\d+[.)]\s*/, '') || (same ? 'The text was already right.' : 'Text corrected.')) + ' Press Save all to keep it.';
+    q._checkNote = keyNote + figNote + (draw && hasFig && !fig.drawn ? 'Could not draw the figure. ' : '') + (String(out.message || '').replace(/\b(question|q\.?|প্রশ্ন)\s*(no\.?\s*)?#?\d+\b/gi, 'this question').replace(/^\s*\d+[.)]\s*/, '') || (same ? 'The text was already right.' : 'Text corrected.')) + ' Press Save all to keep it.';
     if (!ed.batch) q._flash = true;
     $('#saveall')?.classList.add('pulse');
   } catch (err) {
@@ -490,11 +492,11 @@ async function repairQs(list, { solo = false, onDone } = {}) {
             const dup = (q._faultsWere || q._faults || []).filter(f => /এর সাথে একই/.test(f));
             if (it.body?.trim()) q.body = it.body;
             q.options = [0, 1, 2, 3].map(k => it.options[k] ?? q.options[k] ?? '');
-            const askedAboutKey = (q._faultsWere || q._faults || []).some(f => ANSWER_FAULT.test(f));
+            // the AI is the supervisor: its answer is final
             if (it.answer != null && it.answer !== q.correct) {
-              if (q.correct == null || askedAboutKey) { notes.push(q.correct == null ? `উত্তর ${L[it.answer]} দেওয়া হলো` : `উত্তর ${L[q.correct]} থেকে ${L[it.answer]}`); q.correct = it.answer; }
-              else (q.warnings ||= []).push(`AI thinks the answer is ${L[it.answer]}`);
+              notes.push(q.correct == null ? `উত্তর ${L[it.answer]} দেওয়া হলো` : `উত্তর ${L[q.correct]} থেকে ${L[it.answer]}`); q.correct = it.answer;
             }
+            q.warnings = (q.warnings || []).filter(w => !/thinks the answer/i.test(w));
             const left = [...dup, ...it.left];
             q._faults = left.length ? left : null;
             q._check = 'fixed'; q._failed = false; q.saved = false;
@@ -733,8 +735,8 @@ async function findFaulty() {
         for (const it of out.items || []) {
           const q = part[it.i]; if (!q) continue;
           const probs = [...it.problems];
-          if (it.answer != null && q.correct != null && it.answer !== q.correct && !probs.some(p => /উত্তর|answer|key/i.test(p))) probs.unshift(`উত্তর সম্ভবত ${L[it.answer]}`);
-          if (it.answer != null && q.correct == null) probs.push(`উত্তর দেওয়া নেই, সম্ভবত ${L[it.answer]}`);
+          if (it.answer != null && q.correct != null && it.answer !== q.correct && !probs.some(p => /উত্তর|answer|key/i.test(p))) probs.unshift(`উত্তর ভুল, সঠিক উত্তর ${L[it.answer]}`);
+          if (it.answer != null && q.correct == null && !probs.some(p => /উত্তর/.test(p))) probs.push(`উত্তর দেওয়া নেই, সঠিক উত্তর ${L[it.answer]}`);
           q._faults = probs.length ? probs : null;
           q._aiAnswer = it.answer;
         }

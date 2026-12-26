@@ -127,8 +127,13 @@ const DRAW_SCHEMA = {
       type: 'ARRAY',
       items: {
         type: 'OBJECT',
-        properties: { i: { type: 'INTEGER' }, diagram_svg: { type: 'STRING', nullable: true } },
-        required: ['i'],
+        properties: {
+          i: { type: 'INTEGER' },
+          plan: { type: 'STRING' },
+          diagram_svg: { type: 'STRING', nullable: true },
+        },
+        propertyOrdering: ['i', 'plan', 'diagram_svg'],
+        required: ['i', 'plan'],
       },
     },
   },
@@ -146,7 +151,12 @@ const DRAW_RULES = 'You redraw figures from admission-test question papers as cl
   'capacitor as two parallel lines, ammeter and voltmeter as a circle with A or V, a connection dot as a small filled circle. ' +
   'Graphs: axes with arrow heads (a small filled triangle path at each end), the origin marked O, axis labels at the arrow ends, ' +
   'a short tick on the axis for every printed value with its number right beside that tick (a y value left of the y axis at the same height as its point, an x value under the x axis below its point), ' +
-  'dashed guide lines from the axes to the points where printed. Before you answer, check that every label sits next to the thing it names. ' +
+  'dashed guide lines from the axes to the points where printed. ' +
+  'Work in two steps. First, in plan, measure the picture: list every part (each line, wire, component, axis, curve, arrow, point, label) with its pixel position ' +
+  'in the picture\'s own size (for example "resistor R1 from (120,40) to (200,40)", "label 6 Ω at (160,25)", "curve from (40,300) bending up to (380,60)"), ' +
+  'and how the parts connect. Then draw the svg from that plan, with the picture\'s own size as the viewBox, so every part sits where it is in the picture. ' +
+  'Count before you finish: the same number of components, wires, junction dots, arrows and labels as the picture, every wire meeting where it meets in the picture, ' +
+  'every label next to the thing it names, no part drawn twice and none left out. A curve keeps its true shape (straight stays straight, a parabola stays a parabola). ' +
   'Every svg starts with <svg, has xmlns="http://www.w3.org/2000/svg", a viewBox with a 10 unit margin, and width and height; ' +
   'no scripts, no images, no external fonts or links, no CSS classes. Keep each svg under 12000 characters. ' +
   'If a picture is not a figure that can be drawn (a photo, or empty), give diagram_svg null.';
@@ -193,7 +203,8 @@ const BASE_RULES_LIST = [
   'Write the উদ্দীপক text once only: never repeat it, and never put the question, its options or any note inside uddipok. Write only in Bangla or English letters (উত্তর, never उत्तर); no other scripts.',
   'If a question has a figure (circuit, graph, ray diagram, apparatus, structure), describe it in figure_text in one or two short sentences with every label and value shown on it. When you are asked to draw, recreate it in diagram_svg as one clean SVG: start with <svg, include xmlns="http://www.w3.org/2000/svg" and a viewBox, use black strokes on a white background, simple shapes and short text labels, no scripts, no external images, no styles that load anything. Keep it under 15000 characters. Leave diagram_svg null when no figure is needed or you were not asked to draw.',
   'When copying from a page: copy the text exactly as printed, word for word, with the same numbers, units and symbols. Do not rephrase, shorten, translate, add or drop anything. Only fix what is clearly a misreading of the print.',
-  'Never invent an answer you are unsure of: if you cannot tell the correct option, set answer to null and say so in the explanation.',
+  'You are the supervisor of this exam, and your word is final: always give one definite answer. Never write সম্ভবত, হয়তো, probably, maybe, may be, likely, or ask the examiner to check. ' +
+  'Solve carefully first. If no option is exactly right, choose the option nearest to the correct result and give the correct value in one line.',
 ];
 const BASE_RULES = [...BASE_RULES_LIST, SOLUTION_RULE].join('\n');
 // Copying a page: no solving rules, so the model copies instead of solving.
@@ -309,7 +320,7 @@ const COOL_AFTER_SLOW_MS = 2 * 60_000;
 class TimeUp extends Error {}
 
 async function callGemini(key: string, system: string, parts: any[], schema: any,
-  opts: { deadline: number; maxTokens?: number; tag?: string }) {
+  opts: { deadline: number; maxTokens?: number; tag?: string; think?: string }) {
   const models = (Deno.env.get('GEMINI_MODEL') || DEFAULT_MODELS).split(',').map((m) => m.trim()).filter(Boolean);
   let lastErr = 'No model answered';
   let timedOut = false;
@@ -322,7 +333,7 @@ async function callGemini(key: string, system: string, parts: any[], schema: any
     const isLast = mi === order.length - 1;
     let left = opts.deadline - Date.now();
     if (left < 12_000) break;            // not enough time for another model
-    let think: string | null = /^gemini-3/.test(model) ? 'minimal' : null;
+    let think: string | null = /^gemini-3/.test(model) ? (opts.think || 'minimal') : null;
     let res: Response | null = null, body: any = null, busyRetried = false;
     const t0 = Date.now();
     for (let tries = 0; tries < 3; tries++) {
@@ -380,6 +391,11 @@ async function callGemini(key: string, system: string, parts: any[], schema: any
   if (timedOut) throw new TimeUp('Gemini took too long on this part. The site will try it in smaller pieces.');
   throw new Error(lastErr.includes('429') || /quota|rate/i.test(lastErr)
     ? 'Gemini\'s free limit is used up for now. Try again in a minute, or tomorrow.' : lastErr);
+}
+
+// The AI is the supervisor: its notes state facts, never "probably".
+function firm(t: string): string {
+  return t.replace(/\s*(সম্ভবত|হয়তো|সম্ভাব্য)\s*/g, ' ').replace(/\b(probably|possibly|maybe|likely)\s+/gi, '').replace(/\s{2,}/g, ' ').trim();
 }
 
 // Gemini sometimes writes LaTeX inside JSON with one backslash: "\\text" arrives as "\text", which JSON
@@ -488,13 +504,15 @@ Deno.serve(async (req) => {
       const prompt = 'You check multiple-choice questions for a university admission mock test before students take it. Solve each question yourself, then list what is wrong with it. ' +
         'A question is faulty when: the key is wrong, no option is right, two options are right, an option is empty or repeated, data needed to solve it is missing, ' +
         'the text is broken or garbled (bad OCR, broken LaTeX, stray symbols), units do not match, it talks about a figure that is not there, or it is in the wrong subject. ' +
-        'Write each problem as one short Bangla phrase (for example "উত্তর ভুল, সঠিক উত্তর গ", "দুটি অপশন সঠিক", "চিত্র নেই"). Give an empty problems list for a good question. ' +
-        'In answer give the index 0-3 of the option you find right, or null if none is right. Return one item for every # below.\n\n' + list;
+        'You are the supervisor: decide every point yourself. Write each problem as one short, definite Bangla phrase that also names the fix ' +
+        '(for example "উত্তর ভুল, সঠিক উত্তর গ", "ঘ খালি", "খ ও গ একই", "কোনো অপশন সঠিক নয়, সঠিক মান ২০ m/s", "চিত্র নেই"). Never write সম্ভবত, হয়তো, or ask to check. ' +
+        'Give an empty problems list for a good question. ' +
+        'In answer always give the index 0-3 of the right option; if none is right, give the index of the option that should be changed to the right value. Return one item for every # below.\n\n' + list;
       const out = await callGemini(key, BASE_RULES, [{ text: prompt }], AUDIT_SCHEMA, { deadline, maxTokens: 400 * qs.length + 1000, tag: 'audit' });
       const valid = new Set(qs.map((q: any) => Number(q.i)));
       const items = (out.data?.items || []).filter((it: any) => valid.has(Number(it?.i))).map((it: any) => ({
         i: Number(it.i),
-        problems: (Array.isArray(it.problems) ? it.problems : []).map((x: any) => String(x).slice(0, 120)).filter(Boolean).slice(0, 5),
+        problems: (Array.isArray(it.problems) ? it.problems : []).map((x: any) => firm(String(x)).slice(0, 120)).filter(Boolean).slice(0, 5),
         answer: Number.isInteger(it.answer) && it.answer >= 0 && it.answer < 4 ? it.answer : null,
       }));
       return json({ items, model: out.model, used_today: ctx.used_today, limit: ctx.limit });
@@ -511,12 +529,16 @@ Deno.serve(async (req) => {
         `\nkey: ${Number.isInteger(q.answer) ? L[q.answer] : 'none'}` +
         `\nproblems: ${(Array.isArray(q.problems) && q.problems.length ? q.problems : ['check it and clean broken text or LaTeX']).map((x: any) => String(x).slice(0, 120)).join('; ')}`).join('\n\n');
       const prompt = 'These are multiple-choice questions from a university admission mock test. A checker listed problems for each one. ' +
+        'You are the supervisor of this exam: decide and fix every problem yourself, and never leave a choice to the examiner. ' +
         'Fix each question with the smallest change that clears its problems, and keep everything else exactly as it is: same language, same wording, same numbers, ' +
-        'same order of options. Repair broken or garbled OCR text and broken LaTeX (formulas between $ signs). Fill an empty option only if the right text is certain from the question; ' +
-        'otherwise leave it and say so in left. Never invent data that is missing, never change a value in the question to make an option right, ' +
-        'and never reword a correct question. Option text that is a picture link like [fig:...] stays exactly as it is. ' +
-        'Solve the question and give answer as the index 0-3 of the right option (null only if no option is right). ' +
-        'In changed, list each change you made as one short Bangla phrase (empty if none). In left, list each problem you could not fix as one short Bangla phrase. ' +
+        'same order of options. Repair broken or garbled OCR text and broken LaTeX (formulas between $ signs). ' +
+        'Solve the question, then: if no option is right, change the option nearest to the right result into the right value (same form and unit) and make it the answer; ' +
+        'fill an empty option (with the right value if no other option is right, else with a believable wrong value of the same kind and unit); ' +
+        'if two options are the same, replace one with a believable wrong value; if data is missing or garbled, restore it from the standard form of this question. ' +
+        'Never reword a correct question. Option text that is a picture link like [fig:...] stays exactly as it is. ' +
+        'Always give answer as the index 0-3 of the right option. ' +
+        'In changed, list each change you made as one short, definite Bangla phrase (empty if none). Never write সম্ভবত, হয়তো, or ask to check. ' +
+        'In left, list only a problem that needs the printed paper, such as a missing figure, as one short Bangla phrase; leave it empty otherwise. ' +
         'Return body and all four options for every # below, with the same i.\n\n' + list;
       const out = await callGemini(key, BASE_RULES, [{ text: prompt }], REPAIR_SCHEMA, { deadline, maxTokens: 900 * qs.length + 1500, tag: 'repair' });
       const byI = new Map(qs.map((q: any) => [Number(q.i), q]));
@@ -532,8 +554,8 @@ Deno.serve(async (req) => {
           body: tidy(String(it.body || q.body || '')).slice(0, 6000),
           options: opts,
           answer: Number.isInteger(it.answer) && it.answer >= 0 && it.answer < 4 ? it.answer : null,
-          changed: (Array.isArray(it.changed) ? it.changed : []).map((x: any) => String(x).slice(0, 120)).filter(Boolean).slice(0, 6),
-          left: (Array.isArray(it.left) ? it.left : []).map((x: any) => String(x).slice(0, 120)).filter(Boolean).slice(0, 5),
+          changed: (Array.isArray(it.changed) ? it.changed : []).map((x: any) => firm(String(x)).slice(0, 120)).filter(Boolean).slice(0, 6),
+          left: (Array.isArray(it.left) ? it.left : []).map((x: any) => firm(String(x)).slice(0, 120)).filter(Boolean).slice(0, 5),
         };
       });
       return json({ items, model: out.model, used_today: ctx.used_today, limit: ctx.limit });
@@ -566,12 +588,22 @@ Deno.serve(async (req) => {
       const qs = (Array.isArray(body.questions) ? body.questions : []).filter((q: any) => typeof q?.figure === 'string' && q.figure.length < 1_500_000).slice(0, 4);
       if (!qs.length) return json({ error: 'No figures to draw' }, 400);
       const parts: any[] = [];
+      const size = (q: any) => (Number(q.w) > 0 && Number(q.h) > 0) ? ` It is ${Math.round(q.w)} by ${Math.round(q.h)} pixels: use viewBox="0 0 ${Math.round(q.w)} ${Math.round(q.h)}".` : '';
+      const checking = qs.some((q: any) => typeof q.drawn === 'string' && typeof q.svg === 'string');
       for (const q of qs) {
-        parts.push({ text: `Figure #${Number(q.i)} (question: ${String(q.body || '').slice(0, 300)})` });
+        parts.push({ text: `Figure #${Number(q.i)} (question: ${String(q.body || '').slice(0, 300)}).${size(q)}` });
         parts.push({ inline_data: { mime_type: 'image/jpeg', data: q.figure } });
+        if (checking && typeof q.drawn === 'string' && q.drawn.length < 1_500_000) {
+          parts.push({ text: `Your first drawing of figure #${Number(q.i)}, made from this SVG:\n${String(q.svg || '').slice(0, 14000)}\nIt looks like this:` });
+          parts.push({ inline_data: { mime_type: 'image/png', data: q.drawn } });
+        }
       }
-      parts.push({ text: 'Redraw each figure above as one SVG, following the rules. Return one item per figure, with the same i.' });
-      const out = await callGemini(key, DRAW_RULES, parts, DRAW_SCHEMA, { deadline, maxTokens: 6000 * qs.length, tag: 'draw' });
+      parts.push({ text: checking
+        ? 'Compare each first drawing with its original figure, part by part: a part missing or extra, a wire or line joined in the wrong place, a part in the wrong position or size, ' +
+          'a curve with the wrong shape, a wrong symbol, a label or value missing, wrong, or beside the wrong part, text overlapping a line. ' +
+          'In plan, list every difference you find, then return the corrected full SVG that matches the original. If it already matches, return the same SVG. One item per figure, with the same i.'
+        : 'Redraw each figure above as one SVG, following the rules. Return one item per figure, with the same i.' });
+      const out = await callGemini(key, DRAW_RULES, parts, DRAW_SCHEMA, { deadline, maxTokens: 9000 * qs.length, tag: checking ? 'draw-check' : 'draw', think: 'low' });
       const items = (out.data?.items || []).map((it: any) => ({ i: it.i, diagram_svg: cleanSvg(it.diagram_svg) }));
       return json({ items, model: out.model, used_today: ctx.used_today, limit: ctx.limit });
     }
@@ -597,7 +629,7 @@ Deno.serve(async (req) => {
       const out = await callGemini(key, system, [...figParts, { text: figNote + prompt }], EXPLAIN_SCHEMA, { deadline, maxTokens: 9000, tag: 'explain' });
       const items = (out.data?.items || []).map((it: any) => ({
         i: it.i, answer: Number.isInteger(it.answer) && it.answer >= 0 && it.answer <= 3 ? it.answer : null,
-        explanation: tidy(String(it.explanation || '')).slice(0, 3000),
+        explanation: firm(tidy(String(it.explanation || ''))).slice(0, 3000),
       }));
       return json({ items, model: out.model, used_today: ctx.used_today, limit: ctx.limit });
     }

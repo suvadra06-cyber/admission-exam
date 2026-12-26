@@ -12,7 +12,7 @@
 // 4. Every question on the paper is kept (even 100 when the format wants 32) and numbered again
 //    1, 2, 3… in paper order, since guidebook numbers are often out of order; the examiner picks which to keep.
 import { toAsciiDigits } from './parser.js';
-import { callHelper, canvasToJpeg, boxToPx, figureJpeg, blobJpeg, svgToPng, FIGURE_WORDS } from './aihelper.js';
+import { callHelper, canvasToJpeg, boxToPx, figureJpeg, blobJpeg, svgToPng, drawFigure, FIGURE_WORDS } from './aihelper.js';
 
 const PARALLEL = 3;            // pages read by Gemini at the same time
 const CALLS_AT_ONCE = 2;       // second-look and solution calls sent at the same time
@@ -366,25 +366,20 @@ export async function autoRead({ ed, files, replaceAll, log, steps, loadReader, 
     const total = figs.length + optQs.reduce((n, q) => n + q._optSrc.filter(Boolean).length, 0);
     await pool(optQs, DRAWS_AT_ONCE, async q => {
       try {
-        const items = [];
-        for (const [k, b] of q._optSrc.entries()) if (b) { const data = await blobJpeg(b); if (data) items.push({ i: k, body: `${q.body}\nOption ${k + 1}`, figure: data }); }
-        if (!items.length) return;
-        const out = await callHelper({ mode: 'draw', exam_id: ed.exam.id, questions: items });
-        for (const it of out.items || []) {
-          const png = it.diagram_svg ? await svgToPng(it.diagram_svg) : null;
-          if (!png || !(it.i >= 0 && it.i < 4)) continue;
-          q._optFigs[it.i] = png; q._optPreview[it.i] = URL.createObjectURL(png); drew++;
-        }
+        await Promise.all(q._optSrc.map(async (b, k) => {
+          if (!b) return;
+          try {
+            const png = await drawFigure(b, `${q.body}\nOption ${k + 1}`, ed.exam.id, k);
+            if (!png) return;
+            q._optFigs[k] = png; q._optPreview[k] = URL.createObjectURL(png); drew++;
+          } catch (err) { lastErr = err.message; }
+        }));
         refresh();
       } catch (err) { lastErr = err.message; }
     });
     await pool(figs, DRAWS_AT_ONCE, async q => {
       try {
-        const data = await blobJpeg(q._figs.paper);
-        if (!data) return;
-        const out = await callHelper({ mode: 'draw', exam_id: ed.exam.id, questions: [{ i: 0, body: q.body, figure: data }] });
-        const svg = out.items?.[0]?.diagram_svg;
-        const png = svg ? await svgToPng(svg) : null;
+        const png = await drawFigure(q._figs.paper, q.body, ed.exam.id);
         if (!png) return;
         q._figs.drawn = png;
         if (!q._blob || q._blob === q._figs.paper) { q._blob = png; q._preview = URL.createObjectURL(png); }
@@ -417,8 +412,9 @@ export async function autoRead({ ed, files, replaceAll, log, steps, loadReader, 
         for (const it of out.items || []) {
           const q = list[it.i]; if (!q || !it.explanation) continue;
           q.explanation = it.explanation; wrote++;
-          if (q.correct == null && it.answer != null) { q.correct = it.answer; q.warnings = [...q.warnings.filter(w => w !== 'no answer'), 'answer by AI, check it']; }
-          else if (it.answer != null && it.answer !== q.correct) q.warnings = [...q.warnings, `AI thinks the answer is ${labels[it.answer]}, check it`];
+          // the AI is the supervisor: its answer is final, and the change is noted on the card
+          if (q.correct == null && it.answer != null) { q.correct = it.answer; q.warnings = q.warnings.filter(w => w !== 'no answer'); q._checkNote = `উত্তর ${labels[it.answer]} দেওয়া হলো।`; }
+          else if (it.answer != null && it.answer !== q.correct) { q._checkNote = `উত্তর ${labels[q.correct]} থেকে ${labels[it.answer]} করা হলো।`; q.correct = it.answer; }
         }
       };
       try { await solve(part); }
