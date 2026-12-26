@@ -6,7 +6,8 @@ import { callHelper } from './aihelper.js';
 import { SUBJECTS, SUBJECT_ORDER, CHAPTERS, CHAPTER_NAME, UNIS } from './syllabus.js';
 
 const app = $('#app');
-const put = (...xs) => app.append(...xs.filter(x => x != null && x !== false));
+const add = (el, ...xs) => el.append(...xs.flat().filter(x => x != null && x !== false));
+const put = (...xs) => add(app, ...xs);
 const L = labelsFor('bn');
 const CUR = 'practice_cur', LAST = 'practice_last', HIST = 'practice_hist', PREF = 'practice_pref';
 const MODES = [['quick', 'দ্রুত পরীক্ষা'], ['set', 'পূর্ণ সেট'], ['chapter', 'অধ্যায়'], ['ai', 'AI নতুন প্রশ্ন']];
@@ -90,7 +91,7 @@ function quickPanel(panel, u) {
   const full = subs.reduce((t, s) => t + u.subj[s], 0);
   const sizes = [10, 25, 50, full].filter((v, i, a) => a.indexOf(v) === i);
   if (!sizes.includes(pref.n)) pref.n = 25;
-  panel.append(
+  add(panel, 
     optChooser(u, redo),
     fromChooser(redo),
     h('div', { class: 'chips' }, ...sizes.map(n => h('button', {
@@ -107,8 +108,8 @@ function quickPanel(panel, u) {
 
 function setPanel(panel, u) {
   const sets = bank.sets.filter(s => s.uni === pref.uni).sort((a, b) => b.year - a.year || a.label.localeCompare(b.label));
-  if (!sets.length) { panel.append(h('p', { class: 'muted' }, 'এই পরীক্ষার কোনো সেট এখনো নেই।')); return; }
-  panel.append(h('div', { class: 'pr-sets' }, ...sets.map(s => {
+  if (!sets.length) { add(panel, h('p', { class: 'muted' }, 'এই পরীক্ষার কোনো সেট এখনো নেই।')); return; }
+  add(panel, h('div', { class: 'pr-sets' }, ...sets.map(s => {
     const qs = bank.questions.filter(q => q.set === s.id);
     return h('div', { class: 'pr-set' },
       h('div', {}, h('b', {}, s.label), h('div', { class: 'small muted' }, `${bnNum(qs.length)}টি প্রশ্ন · `,
@@ -135,7 +136,7 @@ function chapterPicker(subs, counts) {
       boxes.forEach((b, i) => { b.querySelector('input').checked = chosen.has(list[i][0]); });
       pref.chapters = [...chosen]; savePref(); refreshCount();
     } }, 'সব');
-    box.append(h('details', { class: 'pr-subj', open: list.some(([c]) => chosen.has(c)) },
+    add(box, h('details', { class: 'pr-subj', open: list.some(([c]) => chosen.has(c)) },
       h('summary', {}, SUBJECTS[s], all), ...boxes));
   }
   let refreshCount = () => {};
@@ -172,13 +173,13 @@ function chapterPanel(panel, u) {
     picked.sort((a, b) => SUBJECT_ORDER.indexOf(a.s) - SUBJECT_ORDER.indexOf(b.s));
     startTest({ title: `${u.short}: অধ্যায় ভিত্তিক`, questions: picked });
   };
-  panel.append(fromChooser(() => renderSetup()), picker, sizeChips, info, start);
+  add(panel, fromChooser(() => renderSetup()), picker, sizeChips, info, start);
   upd();
 }
 
 function aiPanel(panel, u) {
   if (!configured || !user) {
-    panel.append(h('p', {}, 'AI দিয়ে নতুন প্রশ্নপত্র বানাতে সাইন ইন করুন।'),
+    add(panel, h('p', {}, 'AI দিয়ে নতুন প্রশ্নপত্র বানাতে সাইন ইন করুন।'),
       h('button', { class: 'btn big', onclick: () => signIn('examinee') }, googleIcon(), 'Sign in with Google'));
     return;
   }
@@ -201,7 +202,7 @@ function aiPanel(panel, u) {
   };
   picker.onCount(upd);
   start.onclick = () => makeAiPaper(u, subs, start, info);
-  panel.append(optChooser(u, () => renderSetup()), picker, sizeChips, info, start);
+  add(panel, optChooser(u, () => renderSetup()), picker, sizeChips, info, start);
   upd();
 }
 
@@ -295,16 +296,16 @@ function renderTest() {
     h('h4', {}, h('span', { class: 'small' }, test.title), h('span', { id: 'omr-count' })));
   for (const s of subs) {
     const list = test.qs.filter(q => q.s === s);
-    paper.append(h('h3', { class: 'sec-title', dataset: { sec: s } }, SUBJECTS[s], h('span', { class: 'badge gray' }, `${bnNum(list.length)}টি`)));
-    list.forEach(q => paper.append(questionCard(q)));
-    omr.append(h('div', { class: 'omr-sec' }, SUBJECTS[s]));
+    add(paper, h('h3', { class: 'sec-title', dataset: { sec: s } }, SUBJECTS[s], h('span', { class: 'badge gray' }, `${bnNum(list.length)}টি`)));
+    list.forEach(q => add(paper, questionCard(q)));
+    add(omr, h('div', { class: 'omr-sec' }, SUBJECTS[s]));
     const grid = h('div', { class: 'omr-grid', style: `--rows:${Math.min(25, Math.ceil(list.length / 2))}` });
     for (const q of list) {
-      grid.append(h('div', { class: 'omr-row', id: `omr-${q.n}` },
+      add(grid, h('div', { class: 'omr-row', id: `omr-${q.n}` },
         h('span', { class: 'n', onclick: () => document.getElementById(`q-${q.n}`)?.scrollIntoView({ behavior: 'smooth' }) }, bnNum(q.n)),
         ...L.map((l, i) => h('span', { class: 'bubble sm', dataset: { i }, onclick: () => choose(q, i) }, l))));
     }
-    omr.append(grid);
+    add(omr, grid);
   }
   app.innerHTML = '';
   put(head, ...(tabs ? [tabs] : []), h('div', { class: 'exam-layout' }, paper, omr));
