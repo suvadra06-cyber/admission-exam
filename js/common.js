@@ -1,6 +1,6 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.121.0';
 import { SUPABASE_URL, SUPABASE_KEY, APP_NAME } from './config.js';
-export const APP_VERSION = '5.5';   // shown beside the name, so anyone can see which version the phone runs
+export const APP_VERSION = '5.6';   // shown beside the name, so anyone can see which version the phone runs
 
 export const configured = !SUPABASE_URL.startsWith('YOUR_');
 export const sb = configured
@@ -283,3 +283,25 @@ export function qparam(name) {
     document.body.append(box);
   });
 })();
+
+// "About 1 min 20 s left" from how far a job has come. The estimate counts down every second
+// and is corrected each time the job reports progress (0 to 1).
+export function etaClock(el) {
+  const t0 = Date.now();
+  let left = null, timer = null;
+  const fmt = s => { if (s < 10) return 'almost done'; const r = Math.round(s / 5) * 5; return r < 60 ? `about ${r} s left` : `about ${Math.floor(r / 60)} min ${String(r % 60).padStart(2, '0')} s left`; };
+  const show = () => { el.textContent = left == null ? 'working out the time…' : fmt(left); };
+  const tick = () => { if (left != null) left = Math.max(5, left - 1); show(); };
+  timer = setInterval(tick, 1000); show();
+  return {
+    update(p) {
+      const spent = (Date.now() - t0) / 1000;
+      if (!(p > 0.04) || spent < 3) return;
+      const guess = spent * (1 - p) / p;
+      // smooth the jumps: move a third of the way toward the new guess, never more than 30 % up at once
+      left = left == null ? guess : Math.min(left * 1.3 + 5, left + (guess - left) / 3);
+      show();
+    },
+    stop(text = '') { clearInterval(timer); el.textContent = text; },
+  };
+}

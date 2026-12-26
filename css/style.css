@@ -487,3 +487,11 @@ img.optfig { display: block; max-width: min(100%, 220px); max-height: 150px; hei
 /* picture options stay two to a row, even on a narrow phone */
 .opts:has(img.optfig) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; }
 .opts:has(img.optfig) .opt { padding: 6px; gap: 6px; }
+/* v5.6: time left, and the bar for Fix all / Suggest questions */
+.barrow { display: flex; gap: 10px; align-items: center; }
+.barrow .bar { flex: 1; }
+.eta { font-size: 13px; font-weight: 600; color: var(--omr); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.jobbar { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin: 0 0 12px; }
+.job-top { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; font-size: 14px; }
+.job-t { font-weight: 600; }
+@media (max-width: 600px) { .jobbar { position: sticky; top: 58px; z-index: 19; } }

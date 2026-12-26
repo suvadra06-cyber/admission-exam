@@ -69,6 +69,15 @@ const BOX_SCHEMA = {
   },
   required: ['items'],
 };
+// Which questions make the best exam set, for someone in a rush.
+const SUGGEST_SCHEMA = {
+  type: 'OBJECT',
+  properties: {
+    picks: { type: 'ARRAY', items: { type: 'INTEGER' } },
+    message: { type: 'STRING', nullable: true },
+  },
+  required: ['picks'],
+};
 const DRAW_SCHEMA = {
   type: 'OBJECT',
   properties: {
@@ -423,6 +432,28 @@ Deno.serve(async (req) => {
         { deadline, maxTokens: 4000, tag: 'boxes' });
       const found = (out.data?.items || []).map((it: any) => ({ i: it.i, question_box: cleanBox(it.question_box), figure_box: cleanBox(it.figure_box) }));
       return json({ items: found, model: out.model, used_today: ctx.used_today, limit: ctx.limit });
+    }
+
+    if (body.mode === 'suggest') {
+      // Pick, from the questions read so far, the set that makes the best mock exam for this format.
+      const qs = Array.isArray(body.questions) ? body.questions.slice(0, 400) : [];
+      const secs = (Array.isArray(body.sections) ? body.sections : []).slice(0, 20)
+        .map((x: any) => ({ key: String(x?.key || ''), name: String(x?.name || x?.key || '').slice(0, 60), count: Math.max(0, Math.min(200, Number(x?.count) || 0)) }));
+      if (!qs.length || !secs.length) return json({ error: 'No questions to choose from' }, 400);
+      const list = secs.map((sec: any) => {
+        const mine = qs.filter((q: any) => String(q?.section) === sec.key);
+        return `Subject "${sec.name}": choose exactly ${Math.min(sec.count, mine.length)} of these ${mine.length}\n` +
+          mine.map((q: any) => `#${Number(q.i)}${q.answered ? '' : ' (no answer yet)'}${q.complete ? '' : ' (options missing)'}: ` +
+            String(q.body || '').replace(/\s+/g, ' ').slice(0, 220) + ' | ' + (q.options || []).slice(0, 4).map((o: string) => String(o).slice(0, 40)).join(' / ')).join('\n');
+      }).join('\n\n');
+      const prompt = 'You are setting a mock admission test from the question bank below. For each subject choose exactly the number asked for, ' +
+        'so the set feels like the real exam: cover as many different chapters and topics as possible, mix easy, medium and hard questions the way the real test does, ' +
+        'prefer questions the real test often asks, never take two questions that test the same thing, and prefer complete questions with all four options and a known answer. ' +
+        'Return the chosen # numbers in picks, and in message one short sentence in Bangla on how the set was chosen.\n\n' + list;
+      const out = await callGemini(key, BASE_RULES, [{ text: prompt }], SUGGEST_SCHEMA, { deadline, maxTokens: 3000, tag: 'suggest' });
+      const valid = new Set(qs.map((q: any) => Number(q.i)));
+      const picks = [...new Set((out.data?.picks || []).map(Number).filter((n: number) => valid.has(n)))];
+      return json({ picks, message: out.data?.message ? String(out.data.message).slice(0, 300) : null, model: out.model, used_today: ctx.used_today, limit: ctx.limit });
     }
 
     if (body.mode === 'draw') {

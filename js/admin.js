@@ -1,4 +1,4 @@
-import { sb, configured, $, $$, h, getUser, getProfile, renderTopbar, signIn, googleIcon, notConfiguredBox,
+import { sb, configured, $, $$, h, getUser, getProfile, renderTopbar, etaClock, signIn, googleIcon, notConfiguredBox,
   fmtMarks, toast, errText, labelsFor, qparam, isAdmin, isExaminer, moreMenu } from './common.js';
 import { parseQuestions, assignByCount, toAsciiDigits } from './parser.js';
 import { aiCard, callHelper, canvasToJpeg, svgToPng, boxToPx, questionCanvas } from './aihelper.js';
@@ -153,7 +153,7 @@ function renderEditor() {
 
   app.append(settingsCard(), uploadCard(), keyCard(),
     aiCard({ ed, loadReader, refresh: () => { renderCounts(); renderQuestions(); } }),
-    h('div', { id: 'counts' }), questionsToolbar(), h('div', { id: 'qlist' }), resultsCard());
+    h('div', { id: 'counts' }), questionsToolbar(), h('div', { id: 'jobbar', class: 'jobbar hidden' }), h('div', { id: 'qlist' }), resultsCard());
   renderCounts();
   renderQuestions();
 }
@@ -269,7 +269,8 @@ function uploadCard() {
   const replace = h('input', { type: 'checkbox', checked: ed.qs.length === 0 });
   const bar = h('div', { class: 'bar' }, h('div', {}));
   const logEl = h('div', { class: 'small muted' });
-  const prog = h('div', { class: 'hidden' }, bar, logEl);
+  const etaEl = h('div', { class: 'eta' });
+  const prog = h('div', { class: 'hidden' }, h('div', { class: 'barrow' }, bar, etaEl), logEl);
   const drop = h('div', { class: 'drop' },
     h('b', {}, 'Add pages'),
     h('div', { class: 'row drop-btns' },
@@ -286,7 +287,8 @@ function uploadCard() {
     if (ed.finished && replace.checked) { toast('People already took this exam, so I will add, not replace.', 'bad'); replace.checked = false; }
     prog.classList.remove('hidden');
     const fill = bar.firstChild;
-    const log = (msg, p) => { if (msg) logEl.textContent = msg; if (p != null) fill.style.width = `${Math.round(p * 100)}%`; };
+    const eta = etaClock(etaEl);
+    const log = (msg, p) => { if (msg) logEl.textContent = msg; if (p != null) { fill.style.width = `${Math.round(p * 100)}%`; if (p < 1) eta.update(p); } };
     try {
       if (mode.value === 'ai') {
         stepsBox.classList.remove('hidden');
@@ -317,6 +319,8 @@ function uploadCard() {
       console.error(err);
       log('Could not read the file: ' + errText(err));
       toast(errText(err), 'bad');
+    } finally {
+      eta.stop();
     }
   }
 
@@ -403,7 +407,8 @@ async function fixWithAi(q, { draw = false } = {}) {
     const fig = await figuresFor(a, canvas);
     const old = q._figs || {};
     q._figs = { paper: fig.paper || old.paper || null, drawn: fig.drawn || old.drawn || null, whole: old.whole || q._blob || null };
-    const pic = draw ? (fig.drawn || fig.paper) : (fig.paper || (q._blob ? null : fig.drawn));
+    // Keep the picture the question already has (often the redrawn figure); only fill one in when it has none.
+    const pic = draw ? (fig.drawn || fig.paper) : ((q._blob || q.image_url) ? null : (fig.drawn || fig.paper));
     if (pic) { q._blob = pic; q._preview = URL.createObjectURL(pic); }
     q.body_as_image = false; q.saved = false;
     q.warnings = (q.warnings || []).filter(w => w === 'no answer' && q.correct == null);
@@ -416,7 +421,7 @@ async function fixWithAi(q, { draw = false } = {}) {
   } catch (err) {
     q._checkNote = 'Fix with AI failed: ' + errText(err);
     q._flash = true;
-    toast(errText(err), 'bad');
+    if (!ed.batch) toast(errText(err), 'bad');
   } finally {
     q._busy = false;
     renderQuestions(); renderCounts();
@@ -475,6 +480,8 @@ function questionsToolbar() {
   const item = (text, fn, cls = '') => h('button', { class: `more-item ${cls}`, onclick: fn }, text);
   return h('div', { class: 'qtools' },
     moreMenu([
+      item('Fix all with AI', () => fixAll()),
+      item('Suggest questions', () => suggestSet()),
       item('Add a question', () => {
         const n = Math.max(0, ...ed.qs.map(q => q.number)) + 1;
         ed.qs.push({ id: crypto.randomUUID(), number: n, section_key: ed.qs.at(-1)?.section_key || ed.exam.sections[0].key, body: '', options: ['', '', '', ''], correct: null, explanation: '', image_url: null, body_as_image: false, saved: false, isNew: true, warnings: [] });
@@ -500,6 +507,85 @@ function questionsToolbar() {
     h('button', { class: 'btn omr', id: 'saveall', onclick: saveAll }, 'Save all'));
 }
 
+// ---------------------------------------------------------------- whole-list jobs
+// A bar above the list with progress, time left and Stop.
+function startJob(title) {
+  const bar = $('#jobbar');
+  const fill = h('div', {});
+  const etaEl = h('span', { class: 'eta' });
+  const label = h('span', { class: 'job-t' }, title);
+  const job = { stopped: false };
+  const stop = h('button', { class: 'btn ghost small', onclick: () => { job.stopped = true; stop.disabled = true; stop.textContent = 'Stopping…'; } }, 'Stop');
+  bar.innerHTML = '';
+  bar.append(h('div', { class: 'job-top' }, label, etaEl, h('div', { class: 'spacer' }), stop), h('div', { class: 'bar' }, fill));
+  bar.classList.remove('hidden');
+  const eta = etaClock(etaEl);
+  job.set = (text, p) => { if (text) label.textContent = text; if (p != null) { fill.style.width = `${Math.round(p * 100)}%`; eta.update(p); } };
+  job.end = text => { eta.stop(); stop.remove(); label.textContent = text; fill.style.width = '100%'; setTimeout(() => bar.classList.add('hidden'), 6000); };
+  return job;
+}
+
+async function fixAll() {
+  if (ed.batch) return toast('Already working on the list.');
+  const list = ed.qs.filter(q => q._keep !== false && !q._busy && (q._preview || q.image_url || (q._page != null && q._bbox)));
+  if (!list.length) return toast('No question has a picture from the paper to read again.', 'bad');
+  const job = startJob(`Fixing 0 of ${list.length}…`);
+  ed.batch = true;
+  let done = 0, failed = 0, next = 0;
+  const worker = async () => {
+    while (!job.stopped && next < list.length) {
+      const q = list[next++];
+      await fixWithAi(q);
+      done++;
+      if (/failed/i.test(q._checkNote || '')) failed++;
+      job.set(`Fixing ${done} of ${list.length}…`, done / list.length);
+    }
+  };
+  try { await Promise.all([worker(), worker(), worker()]); }
+  finally {
+    ed.batch = false; renderQuestionsNow(); renderCounts();
+    job.end(`${job.stopped ? 'Stopped. ' : ''}Fixed ${done - failed} of ${list.length}${failed ? `, ${failed} failed (marked)` : ''}. Press Save all to keep it.`);
+    $('#saveall')?.classList.add('pulse');
+  }
+}
+
+// The AI picks the questions that make the best set for this exam's format; the rest are unticked.
+async function suggestSet() {
+  if (ed.batch) return toast('Already working on the list.');
+  const secs = ed.exam.sections.filter(s => s.count > 0);
+  const pool = ed.qs.filter(q => (q.body || '').trim() || q.image_url || q._preview);
+  const extra = secs.filter(s => pool.filter(q => q.section_key === s.key).length > s.count);
+  if (!extra.length) return toast('Every subject has no more questions than the format needs, so nothing to choose.', '');
+  const job = startJob('Choosing questions…');
+  ed.batch = true;
+  let pct = 0.05; const creep = setInterval(() => { pct = Math.min(0.9, pct + 0.04); job.set(null, pct); }, 1000);
+  try {
+    const items = pool.map((q, i) => ({ i, section: q.section_key, body: q.body || '(picture question)', options: q.options,
+      answered: q.correct != null, complete: q.options.filter(o => (o || '').trim()).length === 4 }));
+    const out = await callHelper({ mode: 'suggest', exam_id: ed.exam.id, questions: items,
+      sections: secs.map(s => ({ key: s.key, name: s.name_bn || s.name, count: s.count })) });
+    const picked = new Set((out.picks || []).map(i => pool[i]).filter(Boolean));
+    // subjects that need all their questions keep all of them
+    for (const s of secs) if (!extra.includes(s)) pool.filter(q => q.section_key === s.key).forEach(q => picked.add(q));
+    // the AI may give too few or too many: fill up or cut down in paper order, so every subject has exactly its count
+    for (const s of extra) {
+      const mine = pool.filter(q => q.section_key === s.key);
+      let chosen = [...picked].filter(q => q.section_key === s.key);   // in the AI's order
+      for (const q of mine) { if (chosen.length >= s.count) break; if (!picked.has(q)) { picked.add(q); chosen.push(q); } }
+      chosen.slice(s.count).forEach(q => picked.delete(q));
+    }
+    let off = 0;
+    for (const q of ed.qs) { const keep = picked.has(q) || !secs.some(s => s.key === q.section_key); if (!keep) off++; q._keep = keep; }
+    job.end(`Suggested ${ed.qs.length - off}, unticked ${off}. ${out.message || ''} Check the ticks, then More › Remove unticked.`.replace(/\s+/g, ' '));
+  } catch (err) {
+    job.end('Could not choose: ' + errText(err));
+    toast(errText(err), 'bad');
+  } finally {
+    clearInterval(creep);
+    ed.batch = false; renderQuestionsNow();
+  }
+}
+
 const CHECK_BADGE = {
   agree: ['good', '✓ AI and OCR agree'],
   rechecked: ['good', '✓ AI re-read it'],
@@ -520,7 +606,13 @@ function mathBox(tag, attrs, value, onChange) {
   return [el, prev];
 }
 
+// During "Fix all" many questions finish one after another: draw the list at most every 700 ms.
+let renderLater = null;
 function renderQuestions() {
+  if (ed.batch) { renderLater ||= setTimeout(() => { renderLater = null; renderQuestionsNow(); }, 700); return; }
+  renderQuestionsNow();
+}
+function renderQuestionsNow() {
   const box = $('#qlist'); if (!box) return;
   box.innerHTML = '';
   const L = labelsFor(ed.exam.option_labels);
