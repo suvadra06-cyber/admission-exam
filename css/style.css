@@ -519,3 +519,6 @@ button.chipbtn.on { outline: 2px solid #c0392b; }
   .subj-row > button { grid-column: 2; grid-row: 2; justify-self: end; width: auto; min-width: 40px; }
   .subj-row label { padding-right: 52px; justify-content: flex-start; }
 }
+/* 5.8: a picture option keeps its link box, small and quiet under the picture */
+.edq-opt input.figsrc { font-size: 11px; padding: 4px 8px; min-height: 0; height: 28px; color: var(--muted); order: 2; }
+.edq-opt div:has(> input.figsrc) { display: flex; flex-direction: column; gap: 4px; }

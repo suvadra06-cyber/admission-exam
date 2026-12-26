@@ -416,7 +416,7 @@ async function fixWithAi(q, { draw = false } = {}) {
     const a = (out.questions || [])[0];
     if (!a) throw new Error('The AI could not read this question.');
     const before = [q.body, ...q.options].join('\n');
-    q._undo ||= { body: q.body, options: [...q.options], correct: q.correct };
+    q._undo ||= { body: q.body, options: [...q.options], correct: q.correct, faults: q._faultsWere || q._faults, check: q._check };
     q.body = a.uddipok ? `উদ্দীপক: ${a.uddipok}\n\n${a.stem}` : a.stem;
     q.options = [0, 1, 2, 3].map(k => a.options[k] || '');
     if (a.answer != null && q.correct == null) q.correct = a.answer;
@@ -478,7 +478,7 @@ async function repairQs(list, { solo = false, onDone } = {}) {
           part.forEach((q, i) => {
             const it = got.get(i);
             if (!it) { failed++; q._checkNote = 'The AI did not return this question. Try Fix with AI again.'; q._failed = true; return; }
-            q._undo ||= { body: q.body, options: [...q.options], correct: q.correct };
+            q._undo ||= { body: q.body, options: [...q.options], correct: q.correct, faults: q._faultsWere || q._faults, check: q._check };
             const notes = [...it.changed];
             const dup = (q._faultsWere || q._faults || []).filter(f => /এর সাথে একই/.test(f));
             if (it.body?.trim()) q.body = it.body;
@@ -516,6 +516,7 @@ async function repairQs(list, { solo = false, onDone } = {}) {
 function undoFix(q) {
   const u = q._undo; if (!u) return;
   q.body = u.body; q.options = [...u.options]; q.correct = u.correct;
+  q._faults = u.faults?.length ? [...u.faults] : null; q._check = u.check === 'fixed' ? null : u.check; q._justFixed = false;
   q._undo = null; q._checkNote = 'Changes undone.'; q.saved = false;
   renderQuestions(); renderCounts();
 }
@@ -576,6 +577,10 @@ function renderCounts() {
   const keyed = ed.qs.filter(q => q.correct != null).length;
   const faulty = ed.qs.filter(q => q._faults?.length).length;
   const fixedN = ed.qs.filter(q => q._justFixed).length;
+  // A repeated question is not something the AI can fix, so it gets its own button.
+  const onlyRepeat = q => q._faults.every(f => /এর সাথে একই/.test(f));
+  const repeats = ed.qs.filter(q => q._faults?.length && q._keep !== false && onlyRepeat(q));
+  const fixable = ed.qs.filter(q => q._faults?.length && q._keep !== false && !onlyRepeat(q)).length;
   if (ed.show === 'faulty' && !faulty) ed.show = null;
   if (ed.show === 'fixed' && !fixedN) ed.show = null;
   const viewChip = (kind, n, label, cls) => n ? h('button', { class: `badge ${cls} chipbtn${ed.show === kind ? ' on' : ''}`,
@@ -584,7 +589,10 @@ function renderCounts() {
   const faultChip = [viewChip('faulty', faulty, 'Faulty', 'bad'), viewChip('fixed', fixedN, 'Just fixed', '')];
   box.append(h('div', { class: 'card' }, h('h2', {}, '3. Check the questions'),
     h('div', { class: 'counts' }, ...chips, h('span', { class: `badge ${keyed === ed.qs.length && keyed ? '' : 'warn'}` }, `Answers set: ${keyed}/${ed.qs.length}`), faultChip),
-    faulty && !ed.batch ? h('div', { class: 'faultbar' }, h('button', { class: 'btn ai small', onclick: () => fixFaulty() }, `Fix all ${faulty} faulty with AI`)) : null));
+    (fixable || repeats.length) && !ed.batch ? h('div', { class: 'faultbar' },
+      fixable ? h('button', { class: 'btn ai small', onclick: () => fixFaulty() }, `Fix all ${fixable} faulty with AI`) : null,
+      repeats.length ? h('button', { class: 'btn ghost small', onclick: () => { repeats.forEach(q => { q._keep = false; }); dirty(); renderCounts(); renderQuestions();
+        toast(`Unticked ${repeats.length} repeated question(s). More › Remove unticked deletes them.`); } }, `Untick ${repeats.length} repeated`) : null) : null));
 }
 
 function questionsToolbar() {
@@ -682,7 +690,7 @@ async function fixAll(only, title = 'Fixing') {
 }
 
 async function fixFaulty() {
-  const bad = ed.qs.filter(q => q._faults?.length && q._keep !== false);
+  const bad = ed.qs.filter(q => q._faults?.length && q._keep !== false && !q._faults.every(f => /এর সাথে একই/.test(f)));
   if (!bad.length) return toast(ed.qs.some(q => q._faults) ? 'No faulty questions left.' : 'Find faulty questions first (More › Find faulty questions).', '');
   await fixAll(bad, 'Fixing faulty');
 }
@@ -840,7 +848,7 @@ function renderQuestionsNow() {
         h('b', {}, l),
         h('div', { style: 'flex:1;min-width:0' },
           q._optPreview?.[i] ? h('img', { class: 'optfig', src: q._optPreview[i], alt: '' }) : null,
-          ...mathBox('input', { type: 'text', placeholder: `Option ${l}` }, q.options[i], v => { q.options[i] = v; dirty(); }))))),
+          ...mathBox('input', { type: 'text', placeholder: `Option ${l}`, class: /^\[fig:/.test(q.options[i] || '') ? 'figsrc' : '' }, q.options[i], v => { q.options[i] = v; dirty(); }))))),
       h('div', { class: 'edq-img' },
         img ? h('img', { src: img, alt: '' }) : null,
         h('div', { class: 'edq-tools' },
