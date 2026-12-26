@@ -392,8 +392,18 @@ async function figuresFor(q, canvas) {
 const isDrawn = q => (q._blob && (q._blob === q._figs?.drawn)) || (!q._blob && /-tikz-/.test(q.image_url || ''));
 const isChosen = q => q._userPic || (!q._blob && /-pic-/.test(q.image_url || ''));
 
+// The question as printed is still at hand (a cut of the page, or the page itself): Fix with AI can read it again.
+const hasPaper = q => !!(q._src || (q._page != null && q._bbox && ed.pages[q._page]) ||
+  ((q._blob || q.image_url) && !isDrawn(q) && !isChosen(q)));
+const hasText = q => !!((q.body || '').trim() || (q.options || []).some(o => (o || '').trim()));
+
 async function fixWithAi(q, { draw = false } = {}) {
   if (q._busy) return;
+  // no picture of the printed question (typed, or only its drawn figure is left): fix the text itself
+  if (!hasPaper(q)) {
+    if (!hasText(q)) { q._checkNote = 'Nothing to fix yet: type the question or add its picture.'; renderQuestions(); return; }
+    return repairQs([q], { solo: true });
+  }
   if (!isDrawn(q) && !isChosen(q)) draw = true;
   q._busy = true; renderQuestions();
   try {
@@ -406,6 +416,7 @@ async function fixWithAi(q, { draw = false } = {}) {
     const a = (out.questions || [])[0];
     if (!a) throw new Error('The AI could not read this question.');
     const before = [q.body, ...q.options].join('\n');
+    q._undo ||= { body: q.body, options: [...q.options], correct: q.correct };
     q.body = a.uddipok ? `উদ্দীপক: ${a.uddipok}\n\n${a.stem}` : a.stem;
     q.options = [0, 1, 2, 3].map(k => a.options[k] || '');
     if (a.answer != null && q.correct == null) q.correct = a.answer;
@@ -430,16 +441,80 @@ async function fixWithAi(q, { draw = false } = {}) {
     q._check = 'fixed'; q._faults = null;
     const same = before === [q.body, ...q.options].join('\n');
     q._checkNote = figNote + (draw && hasFig && !fig.drawn ? 'Could not draw the figure. ' : '') + (String(out.message || '').replace(/\b(question|q\.?|প্রশ্ন)\s*(no\.?\s*)?#?\d+\b/gi, 'this question').replace(/^\s*\d+[.)]\s*/, '') || (same ? 'The text was already right.' : 'Text corrected.')) + ' Press Save all to keep it.';
-    q._flash = true;
+    if (!ed.batch) q._flash = true;
     $('#saveall')?.classList.add('pulse');
   } catch (err) {
     q._checkNote = 'Fix with AI failed: ' + errText(err);
-    q._flash = true;
+    q._failed = true;
+    if (!ed.batch) q._flash = true;
     if (!ed.batch) toast(errText(err), 'bad');
   } finally {
     q._busy = false;
     renderQuestions(); renderCounts();
   }
+}
+
+// Fix questions in their text with the AI: broken LaTeX or OCR, an empty option, the answer key.
+// Every change is listed on the card and can be undone; what could not be fixed stays marked in red.
+const ANSWER_FAULT = /উত্তর|answer|key|অপশন সঠিক|সঠিক উত্তর/i;
+async function repairQs(list, { solo = false, onDone } = {}) {
+  const L = labelsFor(ed.exam.option_labels);
+  const secName = Object.fromEntries(ed.exam.sections.map(s => [s.key, s.name_bn || s.name]));
+  list.forEach(q => { q._busy = true; });
+  renderQuestions();
+  let failed = 0;
+  try {
+    const parts = [];
+    for (let k = 0; k < list.length; k += 8) parts.push(list.slice(k, k + 8));
+    let next = 0;
+    const worker = async () => {
+      while (next < parts.length && !(ed.job?.stopped)) {
+        const part = parts[next++];
+        try {
+          const out = await callHelper({ mode: 'repair', exam_id: ed.exam.id, questions: part.map((q, i) => ({
+            i, section: secName[q.section_key] || '', body: q.body || '', options: q.options, answer: q.correct,
+            problems: q._faultsWere || q._faults || [], has_picture: !!(q._blob || q.image_url) })) });
+          const got = new Map((out.items || []).map(it => [it.i, it]));
+          part.forEach((q, i) => {
+            const it = got.get(i);
+            if (!it) { failed++; q._checkNote = 'The AI did not return this question. Try Fix with AI again.'; q._failed = true; return; }
+            q._undo ||= { body: q.body, options: [...q.options], correct: q.correct };
+            const notes = [...it.changed];
+            if (it.body?.trim()) q.body = it.body;
+            q.options = [0, 1, 2, 3].map(k => it.options[k] ?? q.options[k] ?? '');
+            const askedAboutKey = (q._faultsWere || q._faults || []).some(f => ANSWER_FAULT.test(f));
+            if (it.answer != null && it.answer !== q.correct) {
+              if (q.correct == null || askedAboutKey) { notes.push(q.correct == null ? `উত্তর ${L[it.answer]} দেওয়া হলো` : `উত্তর ${L[q.correct]} থেকে ${L[it.answer]}`); q.correct = it.answer; }
+              else (q.warnings ||= []).push(`AI thinks the answer is ${L[it.answer]}`);
+            }
+            q._faults = it.left.length ? it.left : null;
+            q._check = 'fixed'; q._failed = false; q.saved = false;
+            q._checkNote = (notes.length ? 'ঠিক করা হয়েছে: ' + notes.join(' · ') : 'কোনো পরিবর্তন লাগেনি।') +
+              (it.left.length ? ' বাকি আছে (লাল দাগে)।' : '');
+          });
+        } catch (err) {
+          failed += part.length;
+          part.forEach(q => { q._checkNote = 'Fix failed: ' + errText(err); q._failed = true; });
+          if (solo) toast(errText(err), 'bad');
+        }
+        onDone?.(part.length);
+      }
+    };
+    await Promise.all([worker(), worker(), worker()]);
+  } finally {
+    list.forEach(q => { q._busy = false; q._faultsWere = null; });
+    if (solo) list[0]._flash = true;
+    $('#saveall')?.classList.add('pulse');
+    renderQuestions(); renderCounts();
+  }
+  return failed;
+}
+
+function undoFix(q) {
+  const u = q._undo; if (!u) return;
+  q.body = u.body; q.options = [...u.options]; q.correct = u.correct;
+  q._undo = null; q._checkNote = 'Changes undone.'; q.saved = false;
+  renderQuestions(); renderCounts();
 }
 
 // ---------------------------------------------------------------- answer key
@@ -491,7 +566,8 @@ function renderCounts() {
     ed.onlyFaulty ? `Faulty: ${faulty} · show all` : `Faulty: ${faulty}`) : null;
   if (!faulty) ed.onlyFaulty = false;
   box.append(h('div', { class: 'card' }, h('h2', {}, '3. Check the questions'),
-    h('div', { class: 'counts' }, ...chips, h('span', { class: `badge ${keyed === ed.qs.length && keyed ? '' : 'warn'}` }, `Answers set: ${keyed}/${ed.qs.length}`), faultChip)));
+    h('div', { class: 'counts' }, ...chips, h('span', { class: `badge ${keyed === ed.qs.length && keyed ? '' : 'warn'}` }, `Answers set: ${keyed}/${ed.qs.length}`), faultChip),
+    faulty && !ed.batch ? h('div', { class: 'faultbar' }, h('button', { class: 'btn ai small', onclick: () => fixFaulty() }, `Fix all ${faulty} faulty with AI`)) : null));
 }
 
 function questionsToolbar() {
@@ -500,6 +576,7 @@ function questionsToolbar() {
     moreMenu([
       item('Fix all with AI', () => fixAll()),
       item('Find faulty questions', () => findFaulty()),
+      item('Fix faulty questions', () => fixFaulty()),
       item('Suggest questions', () => suggestSet()),
       item('Add a question', () => {
         const n = Math.max(0, ...ed.qs.map(q => q.number)) + 1;
@@ -510,8 +587,7 @@ function questionsToolbar() {
         ed.qs.sort((a, b) => a.number - b.number).forEach((q, i) => { if (q.number !== i + 1) { q.number = i + 1; q.saved = false; } });
         renderQuestions(); $('#saveall')?.classList.add('pulse');
       }),
-      item('All as picture', () => { ed.qs.forEach(q => { if (q.image_url || q._blob) { q.body_as_image = true; q.saved = false; } }); renderQuestions(); }),
-      item('All as text', () => { ed.qs.forEach(q => { q.body_as_image = false; q.saved = false; }); renderQuestions(); }),
+      item('All as text', () => { let n = 0; ed.qs.forEach(q => { if (q.body_as_image) { q.body_as_image = false; q.saved = false; n++; } }); renderQuestions(); toast(n ? `${n} question(s) now show their text. Press Save all.` : 'Every question already shows its text.', n ? 'good' : ''); }),
       h('a', { class: 'more-item', href: `print.html?exam=${ed.exam.id}`, target: '_blank' }, 'Printable PDF'),
       item('Remove unticked', () => {
         const drop = ed.qs.filter(q => q._keep === false);
@@ -534,38 +610,61 @@ function startJob(title) {
   const etaEl = h('span', { class: 'eta' });
   const label = h('span', { class: 'job-t' }, title);
   const job = { stopped: false };
+  ed.job = job;
   const stop = h('button', { class: 'btn ghost small', onclick: () => { job.stopped = true; stop.disabled = true; stop.textContent = 'Stopping…'; } }, 'Stop');
   bar.innerHTML = '';
   bar.append(h('div', { class: 'job-top' }, label, etaEl, h('div', { class: 'spacer' }), stop), h('div', { class: 'bar' }, fill));
   bar.classList.remove('hidden');
   const eta = etaClock(etaEl);
   job.set = (text, p) => { if (text) label.textContent = text; if (p != null) { fill.style.width = `${Math.round(p * 100)}%`; eta.update(p); } };
-  job.end = text => { eta.stop(); stop.remove(); label.textContent = text; fill.style.width = '100%'; setTimeout(() => bar.classList.add('hidden'), 6000); };
+  job.end = (text, action) => {
+    eta.stop(); stop.remove(); label.textContent = text; fill.style.width = '100%';
+    if (ed.job === job) ed.job = null;
+    const close = h('button', { class: 'btn ghost small', onclick: () => bar.classList.add('hidden') }, 'OK');
+    bar.querySelector('.job-top').append(...[action, close].filter(Boolean));
+    if (!action) setTimeout(() => { if (!ed.job) bar.classList.add('hidden'); }, 8000);
+  };
   return job;
 }
 
+// Questions with their printed picture are read again from it; typed ones (or ones with only a drawn
+// figure left) are fixed in their text. Faulty ones send their problems along.
 async function fixAll(only, title = 'Fixing') {
   if (ed.batch) return toast('Already working on the list.');
-  const list = (only || ed.qs).filter(q => q._keep !== false && !q._busy && (q._src || q._preview || q.image_url || (q._page != null && q._bbox)));
-  if (!list.length) return toast('No question has a picture from the paper to read again.', 'bad');
+  const list = (only || ed.qs).filter(q => q._keep !== false && !q._busy && (hasPaper(q) || hasText(q)));
+  if (!list.length) return toast(only ? 'Nothing to fix.' : 'No questions yet.', 'bad');
+  const paper = list.filter(hasPaper), text = list.filter(q => !hasPaper(q));
   const job = startJob(`${title} 0 of ${list.length}…`);
   ed.batch = true;
-  let done = 0, failed = 0, next = 0;
+  let finished = 0, failed = 0, next = 0;
+  const tick = n => { finished += n; job.set(`${title} ${finished} of ${list.length}…`, finished / list.length); };
+  list.forEach(q => { q._failed = false; });
   const worker = async () => {
-    while (!job.stopped && next < list.length) {
-      const q = list[next++];
+    while (!job.stopped && next < paper.length) {
+      const q = paper[next++];
+      const faults = q._faults;
       await fixWithAi(q);
-      done++;
-      if (/failed/i.test(q._checkNote || '')) failed++;
-      job.set(`${title} ${done} of ${list.length}…`, done / list.length);
+      if (q._failed) { failed++; tick(1); continue; }
+      // problems found before (a wrong key, a unit) go on to the text fix as well
+      if (faults?.length) { q._faultsWere = faults; text.push(q); } else tick(1);
     }
   };
-  try { await Promise.all([worker(), worker(), worker()]); }
-  finally {
+  try {
+    await Promise.all([worker(), worker(), worker()]);
+    if (!job.stopped && text.length) failed += await repairQs(text, { onDone: tick });
+  } finally {
     ed.batch = false; renderQuestionsNow(); renderCounts();
-    job.end(`${job.stopped ? 'Stopped. ' : ''}Fixed ${done - failed} of ${list.length}${failed ? `, ${failed} failed (marked)` : ''}. Press Save all to keep it.`);
+    const left = list.filter(q => q._faults?.length).length;
+    job.end(`${job.stopped ? 'Stopped. ' : ''}Fixed ${Math.max(0, finished - failed)} of ${list.length}` +
+      `${failed ? `, ${failed} failed (marked)` : ''}${left ? `, ${left} still faulty (red)` : ''}. Press Save all to keep it.`);
     $('#saveall')?.classList.add('pulse');
   }
+}
+
+async function fixFaulty() {
+  const bad = ed.qs.filter(q => q._faults?.length && q._keep !== false);
+  if (!bad.length) return toast(ed.qs.some(q => q._faults) ? 'No faulty questions left.' : 'Find faulty questions first (More › Find faulty questions).', '');
+  await fixAll(bad, 'Fixing faulty');
 }
 
 // The AI solves every question and marks the faulty ones: wrong key, two or no right options, missing data,
@@ -617,7 +716,8 @@ async function findFaulty() {
     ed.onlyFaulty = bad > 0;
     renderCounts(); renderQuestionsNow();
     job.end(`${job.stopped ? 'Stopped. ' : ''}${bad ? `${bad} faulty, shown in red.` : 'No faulty question found.'}` +
-      (failed ? ` ${failed} could not be checked${job.err ? ` (${job.err})` : ''}.` : '') + (bad ? ' Fix with AI or edit them; tap "Faulty" to see all again.' : ''));
+      (failed ? ` ${failed} could not be checked${job.err ? ` (${job.err})` : ''}.` : ''),
+      bad ? h('button', { class: 'btn ai small', onclick: () => fixFaulty() }, `Fix all ${bad}`) : null);
   }
 }
 
@@ -710,7 +810,8 @@ function renderQuestionsNow() {
       q._busy ? h('div', { class: 'busyline' }, h('span', { class: 'spin' }), 'Reading…') : null,
       q._faults?.length ? h('div', { class: 'faultnote' }, h('b', {}, 'ত্রুটি: '), q._faults.join(' · '),
         q._aiAnswer != null && q._aiAnswer !== q.correct ? h('button', { class: 'btn small', onclick: () => { q.correct = q._aiAnswer; q._faults = q._faults.filter(f => !/উত্তর/.test(f)); if (!q._faults.length) q._faults = null; dirty(); renderCounts(); renderQuestions(); } }, `Use ${L[q._aiAnswer]}`) : null) : null,
-      q._checkNote ? h('div', { class: 'ainote' }, 'AI: ', q._checkNote) : null,
+      q._checkNote ? h('div', { class: `ainote${q._failed ? ' bad' : ''}` }, 'AI: ', q._checkNote,
+        q._undo && !q._busy ? h('button', { class: 'btn ghost small', onclick: () => undoFix(q) }, 'Undo') : null) : null,
       ...mathBox('textarea', { placeholder: 'Question text (formulas in LaTeX between $ signs)' }, q.body, v => { q.body = v; dirty(); }),
       q._figText ? h('div', { class: 'small muted' }, 'Figure: ', q._figText) : null,
       h('div', { class: 'edq-opts' }, ...L.map((l, i) => h('label', { class: 'edq-opt' },
@@ -722,12 +823,12 @@ function renderQuestionsNow() {
       h('div', { class: 'edq-img' },
         img ? h('img', { src: img, alt: '' }) : null,
         h('div', { class: 'edq-tools' },
-          (img || q._src || (q._page != null && q._bbox)) ? h('button', { class: 'btn ai small', disabled: q._busy, onclick: () => fixWithAi(q) }, q._busy ? 'Reading…' : 'Fix with AI') : null,
-          img ? h('label', { class: 'small switch' },
+          hasPaper(q) || hasText(q) ? h('button', { class: 'btn ai small', disabled: q._busy || ed.batch, onclick: () => fixWithAi(q) }, q._busy ? 'Reading…' : 'Fix with AI') : null,
+          img && q.body_as_image ? h('label', { class: 'small switch' },
             h('input', { type: 'checkbox', checked: q.body_as_image, onchange: ev => { q.body_as_image = ev.target.checked; dirty(); } }), 'Show as picture') : null,
           moreMenu([
             ...figButtons(q),
-            (img || q._src || (q._page != null && q._bbox)) ? h('button', { class: 'more-item', disabled: q._busy, onclick: () => fixWithAi(q, { draw: true }) }, 'Redraw figure') : null,
+            hasPaper(q) ? h('button', { class: 'more-item', disabled: q._busy || ed.batch, onclick: () => fixWithAi(q, { draw: true }) }, 'Redraw figure') : null,
             ed.pages.length ? h('button', { class: 'more-item', onclick: () => cropDialog(q) }, 'Cut from the paper') : null,
             h('label', { class: 'more-item' }, 'Picture from file', h('input', { type: 'file', accept: 'image/*', class: 'hidden', onchange: ev => {
               const f = ev.target.files[0]; if (!f) return;
@@ -744,10 +845,13 @@ function renderQuestionsNow() {
       ...mathBox('textarea', { class: 'solution', placeholder: 'Solution, one step per line, formulas in LaTeX' }, q.explanation, v => { q.explanation = v; dirty(); }));
     box.append(card);
   }
-  const flashed = ed.qs.find(q => q._flash);
-  if (flashed) {
-    $(`#edq-${flashed.id}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    setTimeout(() => { flashed._flash = false; $(`#edq-${flashed.id}`)?.classList.remove('flash'); }, 2500);
+  // a question fixed on its own is shown once; then the page stays where the examiner is
+  const flashed = ed.qs.filter(q => q._flash);
+  flashed.forEach(q => { q._flash = false; });
+  if (flashed.length === 1 && !ed.batch) {
+    const el = $(`#edq-${flashed[0].id}`);
+    el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    setTimeout(() => el?.classList.remove('flash'), 2500);
   }
 }
 

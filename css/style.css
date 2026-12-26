@@ -502,3 +502,10 @@ img.optfig { display: block; max-width: min(100%, 220px); max-height: 150px; hei
 .badge.bad { background: #fdecea; color: #a93226; }
 button.chipbtn { border: 0; cursor: pointer; font: inherit; font-size: 12px; }
 button.chipbtn.on { outline: 2px solid #c0392b; }
+/* v5.8: menus float above the page and open upward near the bottom of the screen */
+.more-menu.floating { position: fixed; right: auto; bottom: auto; z-index: 300; overflow-y: auto; overscroll-behavior: contain;
+  max-width: calc(100vw - 16px); -webkit-overflow-scrolling: touch; animation: navin .1s ease-out; }
+.more-item { min-height: 40px; }
+.ainote .btn { margin-left: 8px; }
+.faultbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 10px; }
+.ainote.bad { background: #fdecea; color: #8e2a1f; }

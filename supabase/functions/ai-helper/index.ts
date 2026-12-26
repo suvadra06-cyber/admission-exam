@@ -89,6 +89,29 @@ const AUDIT_SCHEMA = {
   required: ['items'],
 };
 
+// Faulty questions fixed in text: the smallest change that clears each listed problem.
+const REPAIR_SCHEMA = {
+  type: 'OBJECT',
+  properties: {
+    items: {
+      type: 'ARRAY',
+      items: {
+        type: 'OBJECT',
+        properties: {
+          i: { type: 'INTEGER' },
+          body: { type: 'STRING' },
+          options: { type: 'ARRAY', items: { type: 'STRING' } },
+          answer: { type: 'INTEGER', nullable: true },
+          changed: { type: 'ARRAY', items: { type: 'STRING' } },
+          left: { type: 'ARRAY', items: { type: 'STRING' } },
+        },
+        required: ['i', 'body', 'options', 'changed', 'left'],
+      },
+    },
+  },
+  required: ['items'],
+};
+
 const SUGGEST_SCHEMA = {
   type: 'OBJECT',
   properties: {
@@ -474,6 +497,45 @@ Deno.serve(async (req) => {
         problems: (Array.isArray(it.problems) ? it.problems : []).map((x: any) => String(x).slice(0, 120)).filter(Boolean).slice(0, 5),
         answer: Number.isInteger(it.answer) && it.answer >= 0 && it.answer < 4 ? it.answer : null,
       }));
+      return json({ items, model: out.model, used_today: ctx.used_today, limit: ctx.limit });
+    }
+
+    if (body.mode === 'repair') {
+      // Fix faulty questions in their text: answer key, broken LaTeX or OCR, an empty or repeated option, a unit.
+      const qs = (Array.isArray(body.questions) ? body.questions : []).slice(0, 20);
+      if (!qs.length) return json({ error: 'No questions to fix' }, 400);
+      const L = ['ক', 'খ', 'গ', 'ঘ'];
+      const list = qs.map((q: any) => `#${Number(q.i)} [${String(q.section || '').slice(0, 40)}]${q.has_picture ? ' (has a figure picture)' : ''}\n` +
+        'body: ' + String(q.body || '').slice(0, 2500) + '\n' +
+        (q.options || []).slice(0, 4).map((o: string, k: number) => `option ${k} (${L[k]}): ${String(o || '(empty)').slice(0, 400)}`).join('\n') +
+        `\nkey: ${Number.isInteger(q.answer) ? L[q.answer] : 'none'}` +
+        `\nproblems: ${(Array.isArray(q.problems) && q.problems.length ? q.problems : ['check it and clean broken text or LaTeX']).map((x: any) => String(x).slice(0, 120)).join('; ')}`).join('\n\n');
+      const prompt = 'These are multiple-choice questions from a university admission mock test. A checker listed problems for each one. ' +
+        'Fix each question with the smallest change that clears its problems, and keep everything else exactly as it is: same language, same wording, same numbers, ' +
+        'same order of options. Repair broken or garbled OCR text and broken LaTeX (formulas between $ signs). Fill an empty option only if the right text is certain from the question; ' +
+        'otherwise leave it and say so in left. Never invent data that is missing, never change a value in the question to make an option right, ' +
+        'and never reword a correct question. Option text that is a picture link like [fig:...] stays exactly as it is. ' +
+        'Solve the question and give answer as the index 0-3 of the right option (null only if no option is right). ' +
+        'In changed, list each change you made as one short Bangla phrase (empty if none). In left, list each problem you could not fix as one short Bangla phrase. ' +
+        'Return body and all four options for every # below, with the same i.\n\n' + list;
+      const out = await callGemini(key, BASE_RULES, [{ text: prompt }], REPAIR_SCHEMA, { deadline, maxTokens: 900 * qs.length + 1500, tag: 'repair' });
+      const byI = new Map(qs.map((q: any) => [Number(q.i), q]));
+      const items = (out.data?.items || []).filter((it: any) => byI.has(Number(it?.i))).map((it: any) => {
+        const q: any = byI.get(Number(it.i));
+        const opts = [0, 1, 2, 3].map(k => {
+          const was = String((q.options || [])[k] || '');
+          const now = String((it.options || [])[k] ?? was);
+          return /^\[fig:/.test(was) ? was : tidy(now).slice(0, 2000);   // picture options never change
+        });
+        return {
+          i: Number(it.i),
+          body: tidy(String(it.body || q.body || '')).slice(0, 6000),
+          options: opts,
+          answer: Number.isInteger(it.answer) && it.answer >= 0 && it.answer < 4 ? it.answer : null,
+          changed: (Array.isArray(it.changed) ? it.changed : []).map((x: any) => String(x).slice(0, 120)).filter(Boolean).slice(0, 6),
+          left: (Array.isArray(it.left) ? it.left : []).map((x: any) => String(x).slice(0, 120)).filter(Boolean).slice(0, 5),
+        };
+      });
       return json({ items, model: out.model, used_today: ctx.used_today, limit: ctx.limit });
     }
 

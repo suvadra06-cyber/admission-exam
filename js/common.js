@@ -1,11 +1,11 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.121.0';
 import { SUPABASE_URL, SUPABASE_KEY, APP_NAME } from './config.js';
-export const APP_VERSION = '5.7';   // shown beside the name, so anyone can see which version the phone runs
+export const APP_VERSION = '5.8';   // shown beside the name, so anyone can see which version the phone runs
 
 export const configured = !SUPABASE_URL.startsWith('YOUR_');
-export const sb = configured
+export const sb = globalThis.__MOCK_SB__ || (configured
   ? createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: true, detectSessionInUrl: true } })
-  : null;
+  : null);
 
 export const $ = (sel, root = document) => root.querySelector(sel);
 export const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -166,20 +166,67 @@ export function renderTopbar(user, profile) {
 }
 
 // A small "⋯" menu, so a card shows one or two buttons and keeps the rest a tap away.
+// The list floats above the page (moved to <body> while open), so no card or sticky bar can hide it,
+// and it opens upward when there is no room below, e.g. a toolbar near the bottom of a phone screen.
+let openMenu = null;
 export function moreMenu(items, label = '⋯') {
-  const menu = h('div', { class: 'more-menu' }, ...items.filter(Boolean));
-  const d = h('details', { class: 'more' }, h('summary', { class: 'btn ghost small', 'aria-label': 'More' }, label), menu);
-  menu.addEventListener('click', ev => { if (ev.target.closest('.more-item')) setTimeout(() => { d.open = false; }, 0); });
+  const menu = h('div', { class: 'more-menu', role: 'menu' }, ...items.filter(Boolean));
+  const sum = h('summary', { class: 'btn ghost small', 'aria-label': 'More' }, label);
+  const d = h('details', { class: 'more' }, sum, menu);
+  const place = () => {
+    const vv = window.visualViewport;
+    const vh = vv ? vv.height : innerHeight, vw = vv ? vv.width : innerWidth;
+    const r = sum.getBoundingClientRect();
+    menu.style.maxHeight = '';
+    const full = menu.scrollHeight + 2, below = vh - r.bottom - 10, above = r.top - 10;
+    const down = full <= below || below >= above;
+    const room = Math.max(140, down ? below : above);
+    menu.style.maxHeight = `${Math.floor(room)}px`;
+    const mh = Math.min(full, room), mw = menu.offsetWidth;
+    let left = r.right - mw;
+    if (left < 8) left = r.left;
+    left = Math.max(8, Math.min(left, vw - mw - 8));
+    Object.assign(menu.style, { top: `${Math.round(down ? r.bottom + 4 : r.top - 4 - mh)}px`, left: `${Math.round(left)}px` });
+  };
+  const close = () => { if (d.open) d.open = false; };
+  d._close = close;
   d.addEventListener('toggle', () => {
-    if (!d.open) return;
-    Object.assign(menu.style, { left: 'auto', right: '0' });
-    if (menu.getBoundingClientRect().left < 8) Object.assign(menu.style, { left: '0', right: 'auto' });
+    if (d.open) {
+      if (openMenu && openMenu !== d) openMenu._close();
+      openMenu = d;
+      document.body.append(menu);
+      menu.classList.add('floating');
+      place();
+    } else {
+      menu.classList.remove('floating');
+      d.append(menu);
+      if (openMenu === d) openMenu = null;
+    }
+  });
+  d._place = place;
+  d._menu = menu;
+  menu.addEventListener('click', ev => {
+    const it = ev.target.closest('.more-item');
+    if (!it || it.disabled) return;
+    // a file picker needs its input in the page a moment longer
+    setTimeout(close, it.tagName === 'LABEL' ? 400 : 0);
   });
   return d;
 }
-if (typeof document !== 'undefined') document.addEventListener('click', ev => {
-  document.querySelectorAll('details.more[open]').forEach(d => { if (!d.contains(ev.target)) d.open = false; });
-});
+if (typeof document !== 'undefined') {
+  // tap outside closes; a scroll of the page moves the list with its button
+  document.addEventListener('click', ev => {
+    if (openMenu && !openMenu.contains(ev.target) && !openMenu._menu.contains(ev.target)) openMenu._close();
+  }, true);
+  const follow = ev => {
+    if (!openMenu || openMenu._menu.contains(ev.target)) return;
+    const r = openMenu.firstChild.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > innerHeight) openMenu._close(); else openMenu._place();
+  };
+  window.addEventListener('scroll', follow, true);
+  window.addEventListener('resize', () => openMenu?._place());
+  document.addEventListener('keydown', ev => { if (ev.key === 'Escape') openMenu?._close(); });
+}
 
 export function googleIcon() {
   const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
