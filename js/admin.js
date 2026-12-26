@@ -304,6 +304,9 @@ function uploadCard() {
           (want && ed.qs.length > want ? `. The format needs ${want}: untick the ones you don't want, then press "Remove unticked".` : '') +
           (need ? ` ${need} need a look (yellow).` : '') + (res.notes.length ? ' ' + res.notes.join(' ') : '') + ' Then press Save all.', 1);
         $('#qlist')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        // Pages the AI could not read came out by OCR only: have the AI fix those questions straight away.
+        const ocrOnly = res.added.filter(q => q._check === 'ocr-only');
+        if (ocrOnly.length) fixAll(ocrOnly, 'Fixing OCR-only questions');
         return;
       }
       const r = await loadReader();
@@ -360,13 +363,11 @@ async function addParsed(parsed, pages, replaceAll) {
     const q = {
       id: crypto.randomUUID(), number, section_key: p.section || ed.exam.sections[0].key,
       body: p.body, options: p.options, correct: p.answer, explanation: '',
-      image_url: null, body_as_image: fromOcr, saved: false, isNew: true, warnings: p.warnings,
+      image_url: null, body_as_image: false, saved: false, isNew: true, warnings: fromOcr ? [...p.warnings, 'read by OCR only'] : p.warnings,
       _page: page ? p.page : null, _bbox: p.bbox || null,
     };
-    if (page && p.bbox) {
-      q._blob = await r.cropToBlob(page.canvas, p.bbox);
-      q._preview = URL.createObjectURL(q._blob);
-    }
+    // kept only so Fix with AI can read it; never shown
+    if (page && p.bbox) q._src = await r.cropToBlob(page.canvas, p.bbox);
     ed.qs.push(q);
   }
   ed.qs.sort((a, b) => a.number - b.number);
@@ -387,8 +388,13 @@ async function figuresFor(q, canvas) {
   return out;
 }
 
+// A picture is a LaTeX drawing, or one the examiner chose; anything else was cut from the page.
+const isDrawn = q => (q._blob && (q._blob === q._figs?.drawn)) || (!q._blob && /-tikz-/.test(q.image_url || ''));
+const isChosen = q => q._userPic || (!q._blob && /-pic-/.test(q.image_url || ''));
+
 async function fixWithAi(q, { draw = false } = {}) {
   if (q._busy) return;
+  if (!isDrawn(q) && !isChosen(q)) draw = true;
   q._busy = true; renderQuestions();
   try {
     const canvas = await questionCanvas(q, ed.pages);
@@ -407,15 +413,23 @@ async function fixWithAi(q, { draw = false } = {}) {
     const fig = await figuresFor(a, canvas);
     const old = q._figs || {};
     q._figs = { paper: fig.paper || old.paper || null, drawn: fig.drawn || old.drawn || null, whole: old.whole || q._blob || null };
-    // Keep the picture the question already has (often the redrawn figure); only fill one in when it has none.
-    const pic = draw ? (fig.drawn || fig.paper) : ((q._blob || q.image_url) ? null : (fig.drawn || fig.paper));
-    if (pic) { q._blob = pic; q._preview = URL.createObjectURL(pic); }
+    // Only a LaTeX drawing (or a picture the examiner chose) is shown. A cut of the page never is:
+    // it is kept aside for reading and for ⋯ › Use figure from paper.
+    const hasFig = !!(a.figure_box || fig.drawn);
+    let figNote = '';
+    if (!q._src && !isDrawn(q) && !isChosen(q) && q._blob) q._src = q._blob;
+    if (fig.drawn) { q._blob = fig.drawn; q._preview = URL.createObjectURL(fig.drawn); }
+    else if (!isDrawn(q) && !isChosen(q) && (q._blob || q.image_url)) {
+      q._blob = null; q._preview = null; q.image_url = null;
+      figNote = hasFig ? 'Took away the page picture; the figure could not be drawn yet. ' : 'Took away the page picture. ';
+    }
     q.body_as_image = false; q.saved = false;
     q.warnings = (q.warnings || []).filter(w => w === 'no answer' && q.correct == null);
+    if (hasFig && !fig.drawn && !isDrawn(q) && !isChosen(q)) q.warnings.push('figure not redrawn');
     if (a.answer != null && q.correct != null && a.answer !== q.correct) q.warnings.push(`AI thinks the answer is ${L[a.answer]}`);
-    q._check = 'fixed';
+    q._check = 'fixed'; q._faults = null;
     const same = before === [q.body, ...q.options].join('\n');
-    q._checkNote = (draw && !fig.drawn ? 'Could not draw the figure. ' : '') + (String(out.message || '').replace(/\b(question|q\.?|প্রশ্ন)\s*(no\.?\s*)?#?\d+\b/gi, 'this question').replace(/^\s*\d+[.)]\s*/, '') || (same ? 'The text was already right.' : 'Text corrected.')) + ' Press Save all to keep it.';
+    q._checkNote = figNote + (draw && hasFig && !fig.drawn ? 'Could not draw the figure. ' : '') + (String(out.message || '').replace(/\b(question|q\.?|প্রশ্ন)\s*(no\.?\s*)?#?\d+\b/gi, 'this question').replace(/^\s*\d+[.)]\s*/, '') || (same ? 'The text was already right.' : 'Text corrected.')) + ' Press Save all to keep it.';
     q._flash = true;
     $('#saveall')?.classList.add('pulse');
   } catch (err) {
@@ -472,8 +486,12 @@ function renderCounts() {
     return h('span', { class: `badge ${n === s.count ? '' : 'warn'}` }, `${s.name_bn || s.name}: ${n}/${s.count}`);
   });
   const keyed = ed.qs.filter(q => q.correct != null).length;
+  const faulty = ed.qs.filter(q => q._faults?.length).length;
+  const faultChip = faulty ? h('button', { class: `badge bad chipbtn${ed.onlyFaulty ? ' on' : ''}`, onclick: () => { ed.onlyFaulty = !ed.onlyFaulty; renderCounts(); renderQuestionsNow(); } },
+    ed.onlyFaulty ? `Faulty: ${faulty} · show all` : `Faulty: ${faulty}`) : null;
+  if (!faulty) ed.onlyFaulty = false;
   box.append(h('div', { class: 'card' }, h('h2', {}, '3. Check the questions'),
-    h('div', { class: 'counts' }, ...chips, h('span', { class: `badge ${keyed === ed.qs.length && keyed ? '' : 'warn'}` }, `Answers set: ${keyed}/${ed.qs.length}`))));
+    h('div', { class: 'counts' }, ...chips, h('span', { class: `badge ${keyed === ed.qs.length && keyed ? '' : 'warn'}` }, `Answers set: ${keyed}/${ed.qs.length}`), faultChip)));
 }
 
 function questionsToolbar() {
@@ -481,6 +499,7 @@ function questionsToolbar() {
   return h('div', { class: 'qtools' },
     moreMenu([
       item('Fix all with AI', () => fixAll()),
+      item('Find faulty questions', () => findFaulty()),
       item('Suggest questions', () => suggestSet()),
       item('Add a question', () => {
         const n = Math.max(0, ...ed.qs.map(q => q.number)) + 1;
@@ -525,11 +544,11 @@ function startJob(title) {
   return job;
 }
 
-async function fixAll() {
+async function fixAll(only, title = 'Fixing') {
   if (ed.batch) return toast('Already working on the list.');
-  const list = ed.qs.filter(q => q._keep !== false && !q._busy && (q._preview || q.image_url || (q._page != null && q._bbox)));
+  const list = (only || ed.qs).filter(q => q._keep !== false && !q._busy && (q._src || q._preview || q.image_url || (q._page != null && q._bbox)));
   if (!list.length) return toast('No question has a picture from the paper to read again.', 'bad');
-  const job = startJob(`Fixing 0 of ${list.length}…`);
+  const job = startJob(`${title} 0 of ${list.length}…`);
   ed.batch = true;
   let done = 0, failed = 0, next = 0;
   const worker = async () => {
@@ -538,7 +557,7 @@ async function fixAll() {
       await fixWithAi(q);
       done++;
       if (/failed/i.test(q._checkNote || '')) failed++;
-      job.set(`Fixing ${done} of ${list.length}…`, done / list.length);
+      job.set(`${title} ${done} of ${list.length}…`, done / list.length);
     }
   };
   try { await Promise.all([worker(), worker(), worker()]); }
@@ -546,6 +565,59 @@ async function fixAll() {
     ed.batch = false; renderQuestionsNow(); renderCounts();
     job.end(`${job.stopped ? 'Stopped. ' : ''}Fixed ${done - failed} of ${list.length}${failed ? `, ${failed} failed (marked)` : ''}. Press Save all to keep it.`);
     $('#saveall')?.classList.add('pulse');
+  }
+}
+
+// The AI solves every question and marks the faulty ones: wrong key, two or no right options, missing data,
+// broken text, a figure that is not there. Repeated questions are found here on the device.
+async function findFaulty() {
+  if (ed.batch) return toast('Already working on the list.');
+  const list = ed.qs.filter(q => q._keep !== false && ((q.body || '').trim() || q.image_url || q._preview));
+  if (!list.length) return toast('No questions to check.', 'bad');
+  const L = labelsFor(ed.exam.option_labels);
+  const secName = Object.fromEntries(ed.exam.sections.map(s => [s.key, s.name_bn || s.name]));
+  const parts = [];
+  for (let s = 0; s < list.length; s += 15) parts.push(list.slice(s, s + 15));
+  const job = startJob(`Checking 0 of ${list.length}…`);
+  ed.batch = true;
+  let done = 0, failed = 0, next = 0;
+  for (const q of list) q._faults = null;
+  const worker = async () => {
+    while (!job.stopped && next < parts.length) {
+      const part = parts[next++];
+      try {
+        const out = await callHelper({ mode: 'audit', exam_id: ed.exam.id, questions: part.map((q, i) => ({
+          i, section: secName[q.section_key] || '', body: q.body || '(picture question)', options: q.options, answer: q.correct,
+          has_picture: !!(q._blob || q.image_url || q._optFigs?.some(Boolean) || (q.options || []).some(o => /^\[fig:/.test(o || ''))) })) });
+        for (const it of out.items || []) {
+          const q = part[it.i]; if (!q) continue;
+          const probs = [...it.problems];
+          if (it.answer != null && q.correct != null && it.answer !== q.correct && !probs.some(p => /উত্তর|answer|key/i.test(p))) probs.unshift(`উত্তর সম্ভবত ${L[it.answer]}`);
+          if (it.answer != null && q.correct == null) probs.push(`উত্তর দেওয়া নেই, সম্ভবত ${L[it.answer]}`);
+          q._faults = probs.length ? probs : null;
+          q._aiAnswer = it.answer;
+        }
+      } catch (err) { failed += part.length; job.err = errText(err); }
+      done += part.length;
+      job.set(`Checking ${done} of ${list.length}…`, done / list.length);
+    }
+  };
+  // same question twice (by its text)
+  const norm = q => (q.body || '').replace(/[\s$\\{}()।,.?]/g, '').toLowerCase();
+  const seen = new Map();
+  try {
+    await Promise.all([worker(), worker(), worker()]);
+    for (const q of list) {
+      const k = norm(q); if (k.length < 12) continue;
+      if (seen.has(k)) (q._faults ||= []).push(`প্রশ্ন ${seen.get(k).number} এর সাথে একই`); else seen.set(k, q);
+    }
+  } finally {
+    ed.batch = false;
+    const bad = list.filter(q => q._faults?.length).length;
+    ed.onlyFaulty = bad > 0;
+    renderCounts(); renderQuestionsNow();
+    job.end(`${job.stopped ? 'Stopped. ' : ''}${bad ? `${bad} faulty, shown in red.` : 'No faulty question found.'}` +
+      (failed ? ` ${failed} could not be checked${job.err ? ` (${job.err})` : ''}.` : '') + (bad ? ' Fix with AI or edit them; tap "Faulty" to see all again.' : ''));
   }
 }
 
@@ -618,12 +690,13 @@ function renderQuestionsNow() {
   const L = labelsFor(ed.exam.option_labels);
   if (!ed.qs.length) box.append(h('p', { class: 'muted' }, 'No questions yet. Upload a paper above.'));
   for (const q of ed.qs) {
+    if (ed.onlyFaulty && !q._faults?.length) continue;
     const dirty = () => { q.saved = false; $('#saveall')?.classList.add('pulse'); };
     const img = q._preview || q.image_url;
     const warn = (q.warnings || []).filter(w => !(w === 'no answer' && q.correct != null));
     const radioName = `c_${q.id}`;
     const badge = CHECK_BADGE[q._check];
-    const card = h('div', { class: `edq${warn.length ? ' has-warn' : ''}${q._keep === false ? ' dropped' : ''}${q._flash ? ' flash' : ''}${q._busy ? ' busy' : ''}`, id: `edq-${q.id}` },
+    const card = h('div', { class: `edq${warn.length ? ' has-warn' : ''}${q._keep === false ? ' dropped' : ''}${q._flash ? ' flash' : ''}${q._busy ? ' busy' : ''}${q._faults?.length ? ' faulty' : ''}`, id: `edq-${q.id}` },
       h('div', { class: 'edq-head' },
         h('label', { class: 'keep', title: 'Keep this question' }, h('input', { type: 'checkbox', checked: q._keep !== false, onchange: ev => { q._keep = ev.target.checked; card.classList.toggle('dropped', !q._keep); } })),
         h('b', {}, 'Q'), h('input', { type: 'number', value: q.number, onchange: ev => { q.number = Number(ev.target.value); dirty(); } }),
@@ -635,6 +708,8 @@ function renderQuestionsNow() {
         warn.length ? h('span', { class: 'warnline' }, warn.join(', ')) : null,
         h('div', { class: 'spacer' })),
       q._busy ? h('div', { class: 'busyline' }, h('span', { class: 'spin' }), 'Reading…') : null,
+      q._faults?.length ? h('div', { class: 'faultnote' }, h('b', {}, 'ত্রুটি: '), q._faults.join(' · '),
+        q._aiAnswer != null && q._aiAnswer !== q.correct ? h('button', { class: 'btn small', onclick: () => { q.correct = q._aiAnswer; q._faults = q._faults.filter(f => !/উত্তর/.test(f)); if (!q._faults.length) q._faults = null; dirty(); renderCounts(); renderQuestions(); } }, `Use ${L[q._aiAnswer]}`) : null) : null,
       q._checkNote ? h('div', { class: 'ainote' }, 'AI: ', q._checkNote) : null,
       ...mathBox('textarea', { placeholder: 'Question text (formulas in LaTeX between $ signs)' }, q.body, v => { q.body = v; dirty(); }),
       q._figText ? h('div', { class: 'small muted' }, 'Figure: ', q._figText) : null,
@@ -647,16 +722,16 @@ function renderQuestionsNow() {
       h('div', { class: 'edq-img' },
         img ? h('img', { src: img, alt: '' }) : null,
         h('div', { class: 'edq-tools' },
-          (img || (q._page != null && q._bbox)) ? h('button', { class: 'btn ai small', disabled: q._busy, onclick: () => fixWithAi(q) }, q._busy ? 'Reading…' : 'Fix with AI') : null,
+          (img || q._src || (q._page != null && q._bbox)) ? h('button', { class: 'btn ai small', disabled: q._busy, onclick: () => fixWithAi(q) }, q._busy ? 'Reading…' : 'Fix with AI') : null,
           img ? h('label', { class: 'small switch' },
             h('input', { type: 'checkbox', checked: q.body_as_image, onchange: ev => { q.body_as_image = ev.target.checked; dirty(); } }), 'Show as picture') : null,
           moreMenu([
             ...figButtons(q),
-            (img || (q._page != null && q._bbox)) ? h('button', { class: 'more-item', disabled: q._busy, onclick: () => fixWithAi(q, { draw: true }) }, 'Redraw figure') : null,
+            (img || q._src || (q._page != null && q._bbox)) ? h('button', { class: 'more-item', disabled: q._busy, onclick: () => fixWithAi(q, { draw: true }) }, 'Redraw figure') : null,
             ed.pages.length ? h('button', { class: 'more-item', onclick: () => cropDialog(q) }, 'Cut from the paper') : null,
             h('label', { class: 'more-item' }, 'Picture from file', h('input', { type: 'file', accept: 'image/*', class: 'hidden', onchange: ev => {
               const f = ev.target.files[0]; if (!f) return;
-              q._blob = f; q._preview = URL.createObjectURL(f); dirty(); renderQuestions();
+              q._blob = f; q._preview = URL.createObjectURL(f); q._userPic = true; dirty(); renderQuestions();
             } })),
             img ? h('button', { class: 'more-item', onclick: () => { q._blob = null; q._preview = null; q.image_url = null; q.body_as_image = false; dirty(); renderQuestions(); } }, 'Remove picture') : null,
             h('button', { class: 'more-item danger', onclick: () => {
@@ -679,7 +754,7 @@ function renderQuestionsNow() {
 // Switch between the figure cut from the paper, the AI's redraw, and the whole question.
 function figButtons(q) {
   const f = q._figs; if (!f) return [];
-  const use = (blob, asImage) => { q._blob = blob; q._preview = URL.createObjectURL(blob); q.body_as_image = asImage; q.saved = false; renderQuestions(); };
+  const use = (blob, asImage) => { q._blob = blob; q._preview = URL.createObjectURL(blob); q._userPic = blob !== f.drawn; q.body_as_image = asImage; q.saved = false; renderQuestions(); };
   return [
     f.drawn && q._blob !== f.drawn ? h('button', { class: 'more-item', onclick: () => use(f.drawn, false) }, 'Use LaTeX drawing') : null,
     f.paper && q._blob !== f.paper ? h('button', { class: 'more-item', onclick: () => use(f.paper, false) }, 'Use figure from paper') : null,
@@ -727,7 +802,7 @@ function cropDialog(q) {
         if (!box || box.x1 - box.x0 < 10) return toast('Drag a box first.', 'bad');
         const r = await loadReader();
         q._blob = await r.cropToBlob(ed.pages[pageIdx].canvas, box, 4);
-        q._preview = URL.createObjectURL(q._blob); q.saved = false;
+        q._preview = URL.createObjectURL(q._blob); q._userPic = true; q.saved = false;
         back.remove(); renderQuestions();
       } }, 'Use this picture'))));
   document.body.append(back);
@@ -746,11 +821,12 @@ async function saveAll() {
     // pictures
     for (const q of ed.qs) {
       if (!q._blob) continue;
-      const path = `${examId}/${q.id}-${Date.now()}.png`;
+      const kind = q._blob === q._figs?.drawn ? 'tikz-' : q._userPic ? 'pic-' : '';
+      const path = `${examId}/${q.id}-${kind}${Date.now()}.png`;
       const { error } = await sb.storage.from(BUCKET).upload(path, q._blob, { contentType: q._blob.type || 'image/png' });
       if (error) throw error;
       q.image_url = sb.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
-      q._blob = null;
+      q._blob = null; q._userPic = false;
     }
     // options that are pictures: each picture is saved and the option becomes [fig:link]
     for (const q of ed.qs) {

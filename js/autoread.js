@@ -160,9 +160,10 @@ export async function autoRead({ ed, files, replaceAll, log, steps, loadReader, 
       body: a.uddipok ? `উদ্দীপক: ${a.uddipok}\n\n${a.stem}` : a.stem,
       options: [0, 1, 2, 3].map(k => a.options[k] || ''), correct: a.answer, explanation: a.explanation || '',
       image_url: null, body_as_image: false, saved: false, isNew: true, warnings,
-      _blob: paper, _preview: paper ? URL.createObjectURL(paper) : null,
+      // Nothing cut from the paper is shown: the figure appears once it is redrawn (step 3).
+      _blob: null, _preview: null, _src: whole,
       _figs: { paper, drawn: null, whole }, _figText: a.figure_text || '',
-      _optFigs: optFigs, _optPreview: optFigs ? optFigs.map(b => b ? URL.createObjectURL(b) : null) : null,
+      _optSrc: optFigs, _optFigs: optFigs ? optFigs.map(() => null) : null, _optPreview: optFigs ? optFigs.map(() => null) : null,
       _page: pageIdx, _bbox: qbox, _check: 'waiting', _fromPaper: !!a.explanation, _seq: seq, _orig: Number.isInteger(a.number) ? a.number : null,
     };
     ed.qs.push(q); added.push(q);
@@ -180,8 +181,8 @@ export async function autoRead({ ed, files, replaceAll, log, steps, loadReader, 
       const q = {
         id: crypto.randomUUID(), number, section_key: ed.qs.at(-1)?.section_key || ed.exam.sections[0].key,
         body: p.body, options: p.options, correct: p.answer, explanation: '',
-        image_url: null, body_as_image: !!blob, saved: false, isNew: true, warnings: [...p.warnings, 'read by OCR only'],
-        _blob: blob, _preview: blob ? URL.createObjectURL(blob) : null, _page: pageIdx, _bbox: p.bbox || null, _check: 'ocr-only',
+        image_url: null, body_as_image: false, saved: false, isNew: true, warnings: [...p.warnings, 'read by OCR only'],
+        _blob: null, _preview: null, _src: blob, _page: pageIdx, _bbox: p.bbox || null, _check: 'ocr-only',
         _seq: p.bbox ? p.bbox.y0 + (p.bbox.x0 > page.canvas.width / 2 ? 1e5 : 0) : 0, _orig: p.number,
       };
       ed.qs.push(q); added.push(q);
@@ -358,15 +359,15 @@ export async function autoRead({ ed, files, replaceAll, log, steps, loadReader, 
   // --- redraw figures in TikZ style, while the solutions are written
   const drawing = (async () => {
     const figs = added.filter(q => q._figs?.paper && q._figs.paper !== q._figs.whole);
-    const optQs = added.filter(q => q._optFigs);
+    const optQs = added.filter(q => q._optSrc);
     if (!figs.length && !optQs.length) { steps.set('draw', 'skipped', 'no figures'); return; }
     steps.set('draw', 'working');
     let drew = 0, lastErr = '';
-    const total = figs.length + optQs.reduce((n, q) => n + q._optFigs.filter(Boolean).length, 0);
+    const total = figs.length + optQs.reduce((n, q) => n + q._optSrc.filter(Boolean).length, 0);
     await pool(optQs, DRAWS_AT_ONCE, async q => {
       try {
         const items = [];
-        for (const [k, b] of q._optFigs.entries()) if (b) { const data = await blobJpeg(b); if (data) items.push({ i: k, body: `${q.body}\nOption ${k + 1}`, figure: data }); }
+        for (const [k, b] of q._optSrc.entries()) if (b) { const data = await blobJpeg(b); if (data) items.push({ i: k, body: `${q.body}\nOption ${k + 1}`, figure: data }); }
         if (!items.length) return;
         const out = await callHelper({ mode: 'draw', exam_id: ed.exam.id, questions: items });
         for (const it of out.items || []) {
@@ -386,11 +387,14 @@ export async function autoRead({ ed, files, replaceAll, log, steps, loadReader, 
         const png = svg ? await svgToPng(svg) : null;
         if (!png) return;
         q._figs.drawn = png;
-        if (q._blob === q._figs.paper) { q._blob = png; q._preview = URL.createObjectURL(png); }
+        if (!q._blob || q._blob === q._figs.paper) { q._blob = png; q._preview = URL.createObjectURL(png); }
         drew++; refresh();
       } catch (err) { lastErr = err.message; }
     });
-    if (drew < total) notes.push(`Figures: ${total - drew} of ${total} kept as cut from the paper${lastErr ? ` (${lastErr})` : ''}.`);
+    // A figure that could not be redrawn is flagged, never shown as a cut of the page.
+    for (const q of figs) if (!q._figs.drawn) q.warnings.push('figure not redrawn');
+    for (const q of optQs) if (q._optSrc.some((b, k) => b && !q._optFigs[k])) q.warnings.push('option picture not redrawn');
+    if (drew < total) notes.push(`Figures: ${total - drew} of ${total} not redrawn, marked to check (⋯ › Redraw figure)${lastErr ? ` (${lastErr})` : ''}.`);
     steps.set('draw', drew ? 'done' : 'failed', `${drew} of ${total} drawn`);
   })();
 

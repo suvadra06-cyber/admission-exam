@@ -98,7 +98,9 @@ export async function questionCanvas(q, pages) {
     c.getContext('2d').drawImage(page.canvas, x0, y0, c.width, c.height, 0, 0, c.width, c.height);
     return c;
   }
-  const src = q._preview || q.image_url;
+  // The question as cut from the paper is kept only for reading (never shown); otherwise read its picture.
+  const srcUrl = q._src ? (q._srcUrl ||= URL.createObjectURL(q._src)) : null;
+  const src = srcUrl || q._preview || q.image_url;
   if (!src) return null;
   const img = new Image(); img.crossOrigin = 'anonymous';
   await new Promise((ok, bad) => { img.onload = ok; img.onerror = () => bad(new Error('Could not open the question picture')); img.src = src; });
@@ -194,7 +196,7 @@ export function aiCard(ctx) {
         options: [0, 1, 2, 3].map(k => q.options[k] || ''), correct: q.answer, explanation: q.explanation || '',
         image_url: null, body_as_image: false, saved: false, isNew: true,
         warnings: q.answer == null ? ['No answer set'] : [],
-        _blob: r.pngBlob || null, _preview: r.pngUrl || null });
+        _blob: r.pngBlob || null, _preview: r.pngUrl || null, _figs: r.pngBlob ? { drawn: r.pngBlob } : undefined });
     }
     results.splice(0, results.length, ...results.filter(r => !r.keep));
     renderResults();

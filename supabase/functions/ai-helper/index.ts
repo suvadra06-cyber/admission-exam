@@ -70,6 +70,25 @@ const BOX_SCHEMA = {
   required: ['items'],
 };
 // Which questions make the best exam set, for someone in a rush.
+const AUDIT_SCHEMA = {
+  type: 'OBJECT',
+  properties: {
+    items: {
+      type: 'ARRAY',
+      items: {
+        type: 'OBJECT',
+        properties: {
+          i: { type: 'INTEGER' },
+          problems: { type: 'ARRAY', items: { type: 'STRING' } },
+          answer: { type: 'INTEGER', nullable: true },
+        },
+        required: ['i', 'problems'],
+      },
+    },
+  },
+  required: ['items'],
+};
+
 const SUGGEST_SCHEMA = {
   type: 'OBJECT',
   properties: {
@@ -432,6 +451,30 @@ Deno.serve(async (req) => {
         { deadline, maxTokens: 4000, tag: 'boxes' });
       const found = (out.data?.items || []).map((it: any) => ({ i: it.i, question_box: cleanBox(it.question_box), figure_box: cleanBox(it.figure_box) }));
       return json({ items: found, model: out.model, used_today: ctx.used_today, limit: ctx.limit });
+    }
+
+    if (body.mode === 'audit') {
+      // Find faulty questions: wrong key, no or two right options, missing data, broken text, a figure that is missing.
+      const qs = (Array.isArray(body.questions) ? body.questions : []).slice(0, 40);
+      if (!qs.length) return json({ error: 'No questions to check' }, 400);
+      const L = ['ক', 'খ', 'গ', 'ঘ'];
+      const list = qs.map((q: any) => `#${Number(q.i)} [${String(q.section || '').slice(0, 40)}]${q.has_picture ? ' (has a figure picture)' : ''}: ` +
+        String(q.body || '').replace(/\s+/g, ' ').slice(0, 600) + '\n' +
+        (q.options || []).slice(0, 4).map((o: string, k: number) => `  ${L[k]}) ${String(o || '(empty)').slice(0, 160)}`).join('\n') +
+        `\n  key: ${Number.isInteger(q.answer) ? L[q.answer] : 'none'}`).join('\n\n');
+      const prompt = 'You check multiple-choice questions for a university admission mock test before students take it. Solve each question yourself, then list what is wrong with it. ' +
+        'A question is faulty when: the key is wrong, no option is right, two options are right, an option is empty or repeated, data needed to solve it is missing, ' +
+        'the text is broken or garbled (bad OCR, broken LaTeX, stray symbols), units do not match, it talks about a figure that is not there, or it is in the wrong subject. ' +
+        'Write each problem as one short Bangla phrase (for example "উত্তর ভুল, সঠিক উত্তর গ", "দুটি অপশন সঠিক", "চিত্র নেই"). Give an empty problems list for a good question. ' +
+        'In answer give the index 0-3 of the option you find right, or null if none is right. Return one item for every # below.\n\n' + list;
+      const out = await callGemini(key, BASE_RULES, [{ text: prompt }], AUDIT_SCHEMA, { deadline, maxTokens: 400 * qs.length + 1000, tag: 'audit' });
+      const valid = new Set(qs.map((q: any) => Number(q.i)));
+      const items = (out.data?.items || []).filter((it: any) => valid.has(Number(it?.i))).map((it: any) => ({
+        i: Number(it.i),
+        problems: (Array.isArray(it.problems) ? it.problems : []).map((x: any) => String(x).slice(0, 120)).filter(Boolean).slice(0, 5),
+        answer: Number.isInteger(it.answer) && it.answer >= 0 && it.answer < 4 ? it.answer : null,
+      }));
+      return json({ items, model: out.model, used_today: ctx.used_today, limit: ctx.limit });
     }
 
     if (body.mode === 'suggest') {

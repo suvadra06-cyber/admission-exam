@@ -30,17 +30,18 @@
         h('label', { class: 'small mode-label' }, h('span', {}, 'Mode'), h('select', { class: 'mode-select' }, h('option', {}, 'AI (best)')))),
       h('div', { class: 'barrow', style: 'margin-top:10px' }, h('div', { class: 'bar' }, h('div', { style: 'width:42%' })), etaA = h('div', { class: 'eta' })),
       h('div', { class: 'small muted' }, 'Reading page 3 of 7…')),
-    h('div', { class: 'card' }, h('h2', {}, '3. Check the questions'), h('div', { class: 'counts' }, h('span', { class: 'badge' }, 'পদার্থবিজ্ঞান: 15/15'))),
-    h('div', { class: 'qtools' }, moreMenu(['Fix all with AI', 'Suggest questions', 'Add a question', 'Number 1, 2, 3…', 'All as picture', 'All as text', 'Printable PDF'].map(item), 'More'), h('div', { class: 'spacer' }), h('button', { class: 'btn omr' }, 'Save all')),
+    h('div', { class: 'card' }, h('h2', {}, '3. Check the questions'), h('div', { class: 'counts' }, h('span', { class: 'badge' }, 'পদার্থবিজ্ঞান: 15/15'), h('button', { class: 'badge bad chipbtn' }, 'Faulty: 3'))),
+    h('div', { class: 'qtools' }, moreMenu(['Fix all with AI', 'Find faulty questions', 'Suggest questions', 'Add a question', 'Number 1, 2, 3…', 'All as picture', 'All as text', 'Printable PDF'].map(item), 'More'), h('div', { class: 'spacer' }), h('button', { class: 'btn omr' }, 'Save all')),
     h('div', { class: 'jobbar' }, h('div', { class: 'job-top' }, h('span', { class: 'job-t' }, 'Fixing 9 of 22…'), etaB = h('span', { class: 'eta' }), h('div', { class: 'spacer' }), h('button', { class: 'btn ghost small' }, 'Stop')),
       h('div', { class: 'bar' }, h('div', { style: 'width:41%' }))));
   // fake progress so the time-left text shows as it would after a few seconds
   const fake = (el, secs) => { el.textContent = `about ${Math.floor(secs/60)} min ${String(secs%60).padStart(2,'0')} s left`; };
   fake(etaA, 95); fake(etaB, 140);
   const prev = h('div', { class: 'mathprev' }); setMath(prev, 'চিত্রে $R_1 = 6\\,\\Omega$ ও $R_2 = 3\\,\\Omega$ সমান্তরালে যুক্ত। $A$ ও $B$ এর মধ্যে তুল্য রোধ কত?');
-  app.append(h('div', { class: 'edq' },
+  app.append(h('div', { class: 'edq faulty' },
     h('div', { class: 'edq-head' }, h('label', { class: 'keep' }, h('input', { type: 'checkbox', checked: true })), h('b', {}, 'Q'), h('input', { type: 'number', value: 24 }),
       h('span', { class: 'small muted' }, '(printed 27)'), h('select', {}, h('option', {}, 'পদার্থবিজ্ঞান')), h('span', { class: 'badge good' }, '✓ Fixed with AI'), h('div', { class: 'spacer' })),
+    h('div', { class: 'faultnote' }, h('b', {}, 'ত্রুটি: '), 'উত্তর সম্ভবত খ · চিত্রে মান অস্পষ্ট', h('button', { class: 'btn small' }, 'Use খ')),
     h('div', { class: 'ainote' }, 'AI: Fixed OCR text and formatted formulas for this question.'),
     h('textarea', {}, 'চিত্রে $R_1 = 6\\,\\Omega$ ও $R_2 = 3\\,\\Omega$ সমান্তরালে যুক্ত। $A$ ও $B$ এর মধ্যে তুল্য রোধ কত?'), prev,
     h('div', { class: 'edq-img' }, h('img', { src: 'fig-circuit.jpg', alt: '' }),

@@ -495,3 +495,10 @@ img.optfig { display: block; max-width: min(100%, 220px); max-height: 150px; hei
 .job-top { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; font-size: 14px; }
 .job-t { font-weight: 600; }
 @media (max-width: 600px) { .jobbar { position: sticky; top: 58px; z-index: 19; } }
+/* v5.7: faulty questions */
+.edq.faulty { border-color: #e0a3a3; box-shadow: inset 3px 0 0 #c0392b; }
+.faultnote { background: #fdecea; color: #8e2a1f; border-radius: 8px; padding: 8px 10px; margin: 6px 0; font-size: 14px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.faultnote .btn { margin-left: auto; }
+.badge.bad { background: #fdecea; color: #a93226; }
+button.chipbtn { border: 0; cursor: pointer; font: inherit; font-size: 12px; }
+button.chipbtn.on { outline: 2px solid #c0392b; }
