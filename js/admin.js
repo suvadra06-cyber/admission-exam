@@ -617,6 +617,7 @@ function questionsToolbar() {
         const n = Math.max(0, ...ed.qs.map(q => q.number)) + 1;
         ed.qs.push({ id: crypto.randomUUID(), number: n, section_key: ed.qs.at(-1)?.section_key || ed.exam.sections[0].key, body: '', options: ['', '', '', ''], correct: null, explanation: '', image_url: null, body_as_image: false, saved: false, isNew: true, warnings: [], _flash: true });
         ed.show = null; renderQuestions(); renderCounts();
+        setTimeout(() => $(`#edq-${ed.qs.at(-1).id} textarea`)?.focus({ preventScroll: true }), 400);
       }),
       item('Number 1, 2, 3…', () => {
         ed.qs.sort((a, b) => a.number - b.number).forEach((q, i) => { if (q.number !== i + 1) { q.number = i + 1; q.saved = false; } });
