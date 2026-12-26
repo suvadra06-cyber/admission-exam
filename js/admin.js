@@ -216,8 +216,8 @@ async function setStatus(status) {
 // ---------------------------------------------------------------- upload + read
 function uploadCard() {
   const input = h('input', { type: 'file', accept: 'image/*,application/pdf', multiple: true, class: 'hidden' });
-  const mode = h('select', { style: 'width:auto' },
-    h('option', { value: 'ai', selected: true }, 'Automatic: AI + OCR cross-check, solutions (best)'),
+  const mode = h('select', { class: 'mode-select' },
+    h('option', { value: 'ai', selected: true }, 'Automatic: AI + OCR check (best)'),
     h('option', { value: 'auto' }, 'Without AI: PDF text or OCR'),
     h('option', { value: 'ocr' }, 'Without AI: always OCR'));
   const stepDefs = [['read', 'AI copies every question (LaTeX formulas, figures)'], ['check', 'Cross-check with OCR, AI re-reads disagreements'], ['solve', 'Solutions: from the paper, or written by AI'], ['number', 'Number the questions 1, 2, 3…']];
@@ -284,7 +284,7 @@ function uploadCard() {
     drop, input,
     h('div', { class: 'row', style: 'margin-top:10px;align-items:center' },
       h('label', { class: 'small', style: 'display:flex;gap:8px;align-items:center;flex:0 0 auto' }, replace, 'Replace the questions below'),
-      h('label', { class: 'small', style: 'display:flex;gap:8px;align-items:center' }, 'Reading:', mode)),
+      h('label', { class: 'small mode-label' }, h('span', {}, 'Reading:'), mode)),
     h('p', { class: 'small muted' }, 'Automatic sends each page to Google Gemini, which copies every question word for word with formulas in LaTeX and cuts each figure from the paper. The free OCR reads the same pages and every question is cross-checked; where they disagree, Gemini looks again. Questions without a solution on the paper get one in your note style. Every question is kept, even more than the format needs, and numbered 1, 2, 3… "Fix with AI" on a question is a second check.'),
     prog, stepsBox, pagesEl);
 }
