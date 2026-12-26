@@ -321,7 +321,7 @@ const COOL_AFTER_SLOW_MS = 2 * 60_000;
 class TimeUp extends Error {}
 
 async function callGemini(key: string, system: string, parts: any[], schema: any,
-  opts: { deadline: number; maxTokens?: number; tag?: string; think?: string; firstTry?: number }) {
+  opts: { deadline: number; maxTokens?: number; tag?: string; think?: string; firstTry?: number; patient?: boolean }) {
   const models = (Deno.env.get('GEMINI_MODEL') || DEFAULT_MODELS).split(',').map((m) => m.trim()).filter(Boolean);
   let lastErr = 'No model answered';
   let timedOut = false;
@@ -335,9 +335,11 @@ async function callGemini(key: string, system: string, parts: any[], schema: any
     let left = opts.deadline - Date.now();
     if (left < 12_000) break;            // not enough time for another model
     let think: string | null = /^gemini-3/.test(model) ? (opts.think || 'minimal') : null;
-    let res: Response | null = null, body: any = null, busyRetried = false;
+    let res: Response | null = null, body: any = null, busyTries = 0;
+    // drawing needs a full Flash model: when one is only busy (503), wait and ask it again before a Lite one
+    const busyMax = opts.patient && !/lite/.test(model) ? 2 : (mi === 0 ? 1 : 0);
     const t0 = Date.now();
-    for (let tries = 0; tries < 3; tries++) {
+    for (let tries = 0; tries < 4; tries++) {
       left = opts.deadline - Date.now();
       if (left < 8_000) break;
       const ctl = new AbortController();
@@ -365,8 +367,8 @@ async function callGemini(key: string, system: string, parts: any[], schema: any
       // a model that does not know thinkingLevel "minimal" or thinking at all: try "low", then none
       if (res && think && res.status === 400 && /think/i.test(body?.error?.message || '')) { think = think === 'minimal' ? 'low' : null; continue; }
       // the best model is often busy for a moment (503): wait a little and ask it once more before a weaker one
-      if (res && res.status === 503 && !busyRetried && mi === 0 && opts.deadline - Date.now() > 35_000) {
-        busyRetried = true; await new Promise((ok) => setTimeout(ok, 2_500)); continue;
+      if (res && res.status === 503 && busyTries < busyMax && opts.deadline - Date.now() > 35_000) {
+        busyTries++; await new Promise((ok) => setTimeout(ok, 2_500 * busyTries)); continue;
       }
       break;
     }
@@ -604,7 +606,7 @@ Deno.serve(async (req) => {
           'a curve with the wrong shape, a wrong symbol, a label or value missing, wrong, or beside the wrong part, text overlapping a line. ' +
           'In plan, list every difference you find, then return the corrected full SVG that matches the original. If it already matches, return the same SVG. One item per figure, with the same i.'
         : 'Redraw each figure above as one SVG, following the rules. Return one item per figure, with the same i.' });
-      const out = await callGemini(key, DRAW_RULES, parts, DRAW_SCHEMA, { deadline, maxTokens: 9000 * qs.length, tag: checking ? 'draw-check' : 'draw', think: 'low', firstTry: 40_000 });
+      const out = await callGemini(key, DRAW_RULES, parts, DRAW_SCHEMA, { deadline, maxTokens: 9000 * qs.length, tag: checking ? 'draw-check' : 'draw', think: 'low', firstTry: 40_000, patient: true });
       const items = (out.data?.items || []).map((it: any) => ({ i: it.i, diagram_svg: cleanSvg(it.diagram_svg) }));
       return json({ items, model: out.model, used_today: ctx.used_today, limit: ctx.limit });
     }
