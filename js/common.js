@@ -1,6 +1,6 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.121.0';
 import { SUPABASE_URL, SUPABASE_KEY, APP_NAME } from './config.js';
-export const APP_VERSION = '5.3';   // shown beside the name, so anyone can see which version the phone runs
+export const APP_VERSION = '5.4';   // shown beside the name, so anyone can see which version the phone runs
 
 export const configured = !SUPABASE_URL.startsWith('YOUR_');
 export const sb = configured
@@ -100,7 +100,7 @@ export async function signOut() {
 
 // Install as an app (Android Chrome shows this when the site can be installed)
 let installPrompt = null;
-const installBtn = h('button', { class: 'btn ghost small hidden', title: 'Add to your home screen',
+const installBtn = h('button', { class: 'nav-link hidden', title: 'Add to your home screen',
   onclick: async () => {
     if (!installPrompt) return;
     installPrompt.prompt();
@@ -133,19 +133,29 @@ export function renderTopbar(user, profile) {
   const bar = $('#topbar');
   if (!bar) return;
   bar.innerHTML = '';
+  const name = profile?.full_name || user?.user_metadata?.full_name || 'Signed in';
+  const avatar = user?.user_metadata?.avatar_url
+    ? h('img', { class: 'avatar', src: user.user_metadata.avatar_url, alt: '', referrerpolicy: 'no-referrer' })
+    : user ? h('span', { class: 'avatar letter' }, (name.trim()[0] || '?').toUpperCase()) : null;
+  const here = location.pathname.split('/').pop() || 'index.html';
+  const link = (href, text) => h('a', { class: `nav-link${here === href ? ' on' : ''}`, href }, text);
+  const nav = h('nav', { class: 'nav' }, ...[
+    user ? h('div', { class: 'nav-who' }, avatar?.cloneNode(true), h('div', {}, h('div', { class: 'nav-name' }, name),
+      profile?.role ? h('span', { class: `badge role-${profile.suspended ? 'suspended' : profile.role}` }, profile.suspended ? 'Suspended' : ROLE_NAME[profile.role]) : null)) : null,
+    link('index.html', 'Exams'),
+    isExaminer(profile) ? link('admin.html', 'My exams') : null,
+    isAdmin(profile) ? link('panel.html', 'Admin') : null,
+    installBtn,
+    user ? h('button', { class: 'nav-link nav-out', onclick: signOut }, 'Sign out') : null,
+  ].filter(Boolean));
+  const toggle = h('button', { class: 'menu-btn', 'aria-label': 'Menu', onclick: ev => { ev.stopPropagation(); bar.classList.toggle('open'); } },
+    avatar || h('span', { class: 'burger' }, h('i'), h('i'), h('i')));
+  document.addEventListener('click', ev => { if (!nav.contains(ev.target)) bar.classList.remove('open'); });
   bar.append(...[
     h('a', { class: 'brand', href: 'index.html' }, h('span', { class: 'brand-dot' }), APP_NAME, h('small', { class: 'ver' }, 'v' + APP_VERSION)),
     h('div', { class: 'spacer' }),
-    installBtn,
-    isExaminer(profile) ? h('a', { class: 'btn ghost small', href: 'admin.html' }, 'My exams') : null,
-    isAdmin(profile) ? h('a', { class: 'btn ghost small', href: 'panel.html' }, 'Admin panel') : null,
-    user
-      ? h('div', { class: 'who' },
-          user.user_metadata?.avatar_url ? h('img', { src: user.user_metadata.avatar_url, alt: '', referrerpolicy: 'no-referrer' }) : null,
-          h('span', { class: 'who-name' }, profile?.full_name || user.user_metadata?.full_name || 'Signed in'),
-          profile?.role ? h('span', { class: `badge role-${profile.suspended ? 'suspended' : profile.role}` }, profile.suspended ? 'Suspended' : ROLE_NAME[profile.role]) : null,
-          h('button', { class: 'btn ghost small', onclick: signOut }, 'Sign out'))
-      : h('button', { class: 'btn small', onclick: () => signIn() }, googleIcon(), 'Sign in'),
+    user ? nav : null,
+    user ? toggle : h('button', { class: 'btn small', onclick: () => signIn() }, googleIcon(), 'Sign in'),
   ].filter(Boolean));
   if (profile?.suspended && !$('#suspended-note')) {
     bar.after(h('div', { class: 'card warn', id: 'suspended-note', style: 'max-width:1100px;margin:12px auto 0' },

@@ -413,3 +413,65 @@ select, input, textarea, .btn { max-width: 100%; }
 
 /* v5: version number beside the name */
 .brand .ver { font-size: 11px; font-weight: 500; color: var(--muted, #6b7280); margin-left: 6px; letter-spacing: 0; }
+
+/* ---- v5.4: quieter, cleaner look; one menu in the top bar ---- */
+:root { --bg: #f7f6f3; --line: #e8e5de; --shadow: 0 1px 2px rgba(0,0,0,.04); --radius: 12px; }
+body { -webkit-font-smoothing: antialiased; }
+h1 { font-weight: 700; letter-spacing: -.01em; }
+.card { box-shadow: var(--shadow); }
+.card h2 { font-size: 18px; font-weight: 700; }
+.btn { border-radius: 9px; font-weight: 600; }
+.btn.ghost { background: #fff; }
+.badge { font-weight: 600; }
+
+#topbar { position: sticky; flex-wrap: nowrap; padding: 10px 20px; background: rgba(255,255,255,.9); }
+.brand { font-size: 17px; letter-spacing: -.01em; }
+.menu-btn { flex: 0 0 auto; width: 38px; height: 38px; padding: 0; border: 1px solid var(--line); border-radius: 50%;
+  background: #fff; display: grid; place-items: center; cursor: pointer; overflow: hidden; }
+.menu-btn .avatar { width: 100%; height: 100%; }
+.avatar { border-radius: 50%; object-fit: cover; }
+.avatar.letter { display: grid; place-items: center; background: var(--brand); color: #fff; font-weight: 700; font-size: 15px; }
+.burger i { display: block; width: 16px; height: 2px; background: var(--ink); margin: 3px 0; border-radius: 2px; }
+.nav { position: absolute; top: calc(100% + 6px); right: 14px; width: 240px; max-width: calc(100vw - 20px); display: none; flex-direction: column;
+  background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 14px 40px rgba(0,0,0,.14); padding: 6px; z-index: 50; }
+#topbar.open .nav { display: flex; animation: navin .12s ease-out; }
+@keyframes navin { from { opacity: 0; transform: translateY(-4px); } }
+.nav-who { display: flex; gap: 10px; align-items: center; padding: 8px 10px 12px; margin-bottom: 4px; border-bottom: 1px solid var(--line); }
+.nav-who .avatar { width: 38px; height: 38px; flex: 0 0 auto; }
+.nav-name { font-weight: 600; font-size: 15px; max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nav-link { display: block; width: 100%; text-align: left; padding: 10px 12px; border: 0; border-radius: 9px; background: none;
+  font: inherit; font-size: 15px; color: var(--ink); text-decoration: none; cursor: pointer; }
+.nav-link:hover { background: #f3f1ec; }
+.nav-link.on { font-weight: 700; background: #f3f1ec; }
+.nav-out { color: var(--bad); margin-top: 4px; border-top: 1px solid var(--line); border-radius: 0 0 9px 9px; }
+
+/* "⋯" menus */
+details.more { position: relative; flex: 0 0 auto; }
+details.more > summary { list-style: none; min-width: 38px; }
+details.more > summary::-webkit-details-marker { display: none; }
+.more-menu { position: absolute; right: 0; top: calc(100% + 4px); z-index: 40; min-width: 210px; display: flex; flex-direction: column;
+  background: #fff; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 12px 32px rgba(0,0,0,.14); padding: 5px; }
+.more-item { display: block; width: 100%; text-align: left; padding: 9px 12px; border: 0; border-radius: 8px; background: none;
+  font: inherit; font-size: 14px; color: var(--ink); text-decoration: none; cursor: pointer; white-space: nowrap; }
+.more-item:hover { background: #f3f1ec; }
+.more-item:disabled { opacity: .5; }
+.more-item.danger { color: var(--bad); }
+
+.qtools { display: flex; gap: 8px; align-items: center; margin: 0 0 12px; }
+.edq-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.switch { display: inline-flex; gap: 6px; align-items: center; }
+.edq-img { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.edq-img img { max-height: 220px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+.backlink { display: inline-block; margin: 0 0 10px; font-size: 14px; color: var(--muted); text-decoration: none; }
+.admin-exam > details.more .more-menu { right: 0; }
+
+@media (max-width: 600px) {
+  #topbar { position: relative; padding: 8px 12px; }
+  #topbar .brand { font-size: 16px; }
+  .nav { right: 10px; }
+  .qtools { position: sticky; top: 0; z-index: 20; background: var(--bg); padding: 8px 0; margin: 0 0 8px; }
+  .qtools .btn.omr { padding: 10px 22px; }
+  .edq-img img { max-height: 180px; }
+  .admin-exam .t { flex: 1 1 calc(100% - 140px); }
+  .admin-exam > .btn, .admin-exam > a.btn, .admin-exam > details.more { flex: 0 0 auto; }
+}

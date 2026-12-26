@@ -241,9 +241,8 @@ export function aiCard(ctx) {
   }
 
   return h('details', { class: 'card' },
-    h('summary', {}, h('b', {}, 'AI helper'), h('span', { class: 'small muted' }, ' write new questions, or explanations')),
+    h('summary', {}, h('b', {}, 'AI helper'), null),
     h('div', { style: 'margin-top:12px' },
-      h('p', { class: 'small muted' }, 'To copy a question paper, use "AI reading" in step 1 above. Here you can ask for new questions or for explanations. Check everything before you save: AI can be wrong.'),
       h('label', { class: 'field' }, h('span', {}, 'Request'), ask),
       h('div', { class: 'row', style: 'align-items:center' },
         h('label', { class: 'small', style: 'display:flex;gap:8px;align-items:center;flex:0 0 auto' }, 'How many questions', count),

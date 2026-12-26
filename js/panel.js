@@ -80,9 +80,7 @@ async function overview() {
       tile(o.published, 'Open now', 'exams'),
       tile(o.finished, 'Answer sheets submitted', null),
       tile(o.today, 'Exams started in the last 24 hours', null)),
-    h('p', { class: 'small muted' }, o.needs_approval
-      ? 'New examiners need approval from the owner or an admin.'
-      : 'New examiners are approved straight away (the owner can change this in Settings).'));
+    h('p', { class: 'small muted' }, o.needs_approval ? 'New examiners need approval.' : 'New examiners are approved straight away.'));
 }
 
 // ---------------------------------------------------------------- people
@@ -176,7 +174,7 @@ async function requests() {
 // ---------------------------------------------------------------- exams
 async function exams() {
   const rows = await rpc('ex_admin_exams') || [];
-  const wrap = h('div', {}, h('p', { class: 'small muted' }, 'Every exam on the site, from every examiner. ', h('a', { href: 'admin.html' }, 'Make a new exam')));
+  const wrap = h('div', {}, h('p', { class: 'small' }, h('a', { href: 'admin.html' }, '+ New exam')));
   if (!rows.length) { wrap.append(h('div', { class: 'card muted' }, 'No exams yet.')); return wrap; }
   const badge = { draft: ['gray', 'Draft'], published: ['', 'Open'], closed: ['warn', 'Closed'] };
   for (const e of rows) {
@@ -208,7 +206,7 @@ async function notices() {
   const body = h('textarea', { rows: 3, placeholder: 'More detail (optional)' });
   const wrap = h('div', {},
     h('div', { class: 'card' }, h('h2', {}, 'New notice'),
-      h('p', { class: 'small muted' }, 'Active notices show at the top of the home page for everyone.'),
+      
       title, h('div', { style: 'height:8px' }), body,
       h('button', { class: 'btn', style: 'margin-top:10px', onclick: async () => {
         if (!title.value.trim()) return toast('Write a title first.', 'bad');
@@ -249,7 +247,6 @@ async function settings() {
   });
   return h('div', { class: 'card' }, h('h2', {}, 'Owner settings'),
     h('label', { style: 'display:flex;gap:8px;align-items:center' }, box, 'New examiners need approval before they can set exams'),
-    h('p', { class: 'small muted' }, 'When this is off, anyone who signs in as an examiner can set exams straight away.'),
     h('p', { class: 'small muted' }, 'You are the owner. Nobody can remove, demote or suspend the owner, and only the owner can add or remove admins.'));
 }
 
@@ -289,7 +286,7 @@ async function ai() {
   const wrap = h('div', {});
   wrap.append(h('div', { class: 'card' },
     h('h2', {}, 'AI helper'),
-    h('p', { class: 'small muted' }, `Used today: ${st.used_today} times. It reads question papers with Google Gemini, fixes OCR mistakes and keeps figures. The Gemini key is kept in Supabase, not here.`),
+    h('p', { class: 'small muted' }, `Used today: ${st.used_today}`),
     h('label', { class: 'field' }, h('span', {}, 'House rules the AI follows'), rules),
     h('div', { class: 'row' },
       h('label', { class: 'field' }, h('span', {}, 'Uses per examiner per day'), daily),
@@ -332,7 +329,7 @@ async function ai() {
   const b = h('textarea', { rows: 4, placeholder: 'Formulas, facts or a sample explanation in the style you want' });
   wrap.append(h('div', { class: 'card' },
     h('h2', {}, 'Notes the AI reads'),
-    h('p', { class: 'small muted' }, 'The newest 12 notes that are on go with every request, so explanations follow your style and facts.'),
+    
     h('label', { class: 'field' }, h('span', {}, 'Title'), t),
     h('label', { class: 'field' }, h('span', {}, 'Subject'), subj),
     h('label', { class: 'field' }, h('span', {}, 'Note'), b),

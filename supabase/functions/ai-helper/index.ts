@@ -92,7 +92,9 @@ const DRAW_RULES = 'You redraw figures from admission-test question papers as cl
   'and numbers and units upright, a minus sign as \u2212, Greek letters as Unicode (\u03a9, \u03b8, \u03bc). ' +
   'Use standard symbols: resistor as a rectangle or a zigzag (as printed), cell or battery as a long and a short line, ' +
   'capacitor as two parallel lines, ammeter and voltmeter as a circle with A or V, a connection dot as a small filled circle. ' +
-  'Graphs: axes with arrow heads, axis labels at the arrow ends, tick marks with their numbers, dashed guide lines where printed. ' +
+  'Graphs: axes with arrow heads (a small filled triangle path at each end), the origin marked O, axis labels at the arrow ends, ' +
+  'a short tick on the axis for every printed value with its number right beside that tick (a y value left of the y axis at the same height as its point, an x value under the x axis below its point), ' +
+  'dashed guide lines from the axes to the points where printed. Before you answer, check that every label sits next to the thing it names. ' +
   'Every svg starts with <svg, has xmlns="http://www.w3.org/2000/svg", a viewBox with a 10 unit margin, and width and height; ' +
   'no scripts, no images, no external fonts or links, no CSS classes. Keep each svg under 12000 characters. ' +
   'If a picture is not a figure that can be drawn (a photo, or empty), give diagram_svg null.';

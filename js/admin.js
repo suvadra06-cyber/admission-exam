@@ -62,13 +62,13 @@ async function listView() {
     h('input', { type: 'radio', name: 'fmt', checked: i === 0, onchange: () => { picked = f; neg.set(Number(f.marks_wrong)); } }),
     h('b', {}, ` ${f.name_bn || f.name}`),
     h('div', { class: 'small muted' }, f.info),
-    h('div', { class: 'small muted' }, `Source: ${f.source || 'n/a'}`))));
+    )));
 
   app.append(
     h('h1', {}, admin ? 'All exams' : 'My exams'),
     h('div', { class: 'card' },
       h('h2', {}, 'New exam'),
-      h('p', { class: 'muted small' }, 'Pick a template. The subjects, number of questions, time and marking follow it, and you can change all of them after.'),
+      
       fmtCards,
       h('div', { style: 'margin-top:12px' }, neg.el),
       h('div', { class: 'row', style: 'margin-top:12px' }, title,
@@ -85,7 +85,7 @@ async function listView() {
         } }, 'Create'))));
 
   const list = h('div', {});
-  app.append(h('h2', {}, admin ? 'Every exam on the site' : 'Your exams'), list);
+  app.append(h('h2', {}, admin ? 'Every exam' : 'Your exams'), list);
   if (!exams?.length) list.append(h('p', { class: 'muted' }, 'No exams yet.'));
   for (const e of exams || []) {
     const s = st[e.id] || {};
@@ -93,17 +93,18 @@ async function listView() {
       h('div', { class: 't' },
         h('b', {}, e.title), ' ',
         h('span', { class: `badge ${e.status === 'published' ? '' : e.status === 'draft' ? 'warn' : 'gray'}` }, e.status),
-        h('div', { class: 'small muted' }, `${s.questions ?? 0} questions, ${s.keyed ?? 0} with answers, ${s.attempts ?? 0} attempts (${s.finished ?? 0} submitted)`
+        h('div', { class: 'small muted' }, `${s.questions ?? 0} questions · ${s.keyed ?? 0} keyed · ${s.finished ?? 0} submitted`
           + (admin && e.created_by && e.created_by !== me.profile.id ? `. Made by ${names[e.created_by] || 'someone else'}` : ''))),
       h('a', { class: 'btn small', href: `admin.html?exam=${e.id}` }, 'Edit'),
-      e.status === 'published' ? h('a', { class: 'btn small ghost', href: `exam.html?id=${e.id}` }, 'Open') : null,
-      h('button', { class: 'btn small danger', onclick: async () => {
+      moreMenu([
+      e.status === 'published' ? h('a', { class: 'more-item', href: `exam.html?id=${e.id}` }, 'Open as examinee') : null,
+      h('button', { class: 'more-item danger', onclick: async () => {
         if (!confirm(`Delete "${e.title}" with all its questions and results?`)) return;
         await removeImages(e.id);
         const { error } = await sb.from('ex_exams').delete().eq('id', e.id);
         if (error) return toast(errText(error), 'bad');
         location.reload();
-      } }, 'Delete')));
+      } }, 'Delete exam')])));
   }
 }
 
@@ -135,7 +136,7 @@ function sectionOptions() { return ed.exam.sections.map(s => ({ key: s.key, labe
 function renderEditor() {
   const e = ed.exam;
   app.innerHTML = '';
-  app.append(h('p', {}, h('a', { href: 'admin.html' }, '← All exams')));
+  app.append(h('a', { class: 'backlink', href: 'admin.html' }, '← Exams'));
 
   // status bar
   const statusBtn = e.status === 'published'
@@ -144,8 +145,11 @@ function renderEditor() {
   app.append(h('div', { class: 'card admin-exam' },
     h('div', { class: 't' }, h('h2', { style: 'margin:0' }, e.title), h('span', { class: `badge ${e.status === 'published' ? '' : 'warn'}` }, e.status),
       ed.finished ? h('span', { class: 'small muted' }, ` ${ed.finished} submitted`) : null),
-    e.status === 'published' ? h('a', { class: 'btn ghost', href: `exam.html?id=${e.id}`, target: '_blank' }, 'Open exam page') : null,
-    statusBtn));
+    statusBtn,
+    moreMenu([
+      e.status === 'published' ? h('a', { class: 'more-item', href: `exam.html?id=${e.id}`, target: '_blank' }, 'Open exam page') : null,
+      h('a', { class: 'more-item', href: `print.html?exam=${e.id}`, target: '_blank' }, 'Printable PDF'),
+    ])));
 
   app.append(settingsCard(), uploadCard(), keyCard(),
     aiCard({ ed, loadReader, refresh: () => { renderCounts(); renderQuestions(); } }),
@@ -223,7 +227,7 @@ function uploadCard() {
   const queueList = h('div', { class: 'queue' });
   const readBtn = h('button', { class: 'btn primary', onclick: () => { const files = queue.splice(0); renderQueue(); run(files); } }, 'Read');
   const clearBtn = h('button', { class: 'btn ghost', onclick: () => { queue.length = 0; renderQueue(); } }, 'Clear');
-  const queueBox = h('div', { class: 'queue-box hidden' }, h('div', { class: 'small muted' }, 'Pages are read in this order. Add more, or press Read.'), queueList,
+  const queueBox = h('div', { class: 'queue-box hidden' }, queueList,
     h('div', { class: 'row', style: 'gap:8px;margin-top:8px' }, readBtn, clearBtn));
   const thumbUrls = new WeakMap();
   function renderQueue() {
@@ -251,10 +255,10 @@ function uploadCard() {
     queueBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
   const mode = h('select', { class: 'mode-select' },
-    h('option', { value: 'ai', selected: true }, 'Automatic: AI + OCR check (best)'),
-    h('option', { value: 'auto' }, 'Without AI: PDF text or OCR'),
-    h('option', { value: 'ocr' }, 'Without AI: always OCR'));
-  const stepDefs = [['read', 'AI copies every question (LaTeX formulas, figures)'], ['check', 'Cross-check with OCR, AI re-reads disagreements'], ['solve', 'Solutions: from the paper, or written by AI'], ['draw', 'Figures redrawn in LaTeX (TikZ) style'], ['number', 'Number the questions 1, 2, 3…']];
+    h('option', { value: 'ai', selected: true }, 'AI (best)'),
+    h('option', { value: 'auto' }, 'PDF text or OCR'),
+    h('option', { value: 'ocr' }, 'OCR only'));
+  const stepDefs = [['read', 'Read questions'], ['check', 'Cross-check'], ['solve', 'Solutions'], ['draw', 'Draw figures'], ['number', 'Number']];
   const stepEls = Object.fromEntries(stepDefs.map(([k, t]) => [k, h('li', { class: 'step', dataset: { state: 'todo' } }, h('span', { class: 'dot' }), h('span', {}, t), h('span', { class: 'small muted note' }))]));
   const pagesEl = h('div', { class: 'small muted' });
   const stepsBox = h('ol', { class: 'steps hidden' }, ...Object.values(stepEls));
@@ -267,11 +271,10 @@ function uploadCard() {
   const logEl = h('div', { class: 'small muted' });
   const prog = h('div', { class: 'hidden' }, bar, logEl);
   const drop = h('div', { class: 'drop' },
-    h('b', {}, 'Upload question paper (photos or PDF)'),
-    h('div', { class: 'small muted' }, 'Pick as many pages as you like, in one go or a few at a time.'),
+    h('b', {}, 'Add pages'),
     h('div', { class: 'row drop-btns' },
       h('button', { class: 'btn primary', onclick: ev => { ev.stopPropagation(); photoInput.click(); } }, 'Photos'),
-      h('button', { class: 'btn', onclick: ev => { ev.stopPropagation(); input.click(); } }, 'Files or PDF')));
+      h('button', { class: 'btn', onclick: ev => { ev.stopPropagation(); input.click(); } }, 'PDF or files')));
   drop.addEventListener('dragover', ev => { ev.preventDefault(); drop.classList.add('over'); });
   drop.addEventListener('dragleave', () => drop.classList.remove('over'));
   drop.addEventListener('drop', ev => { ev.preventDefault(); drop.classList.remove('over'); addFiles(ev.dataTransfer.files); });
@@ -321,9 +324,8 @@ function uploadCard() {
     h('h2', {}, '1. Upload the question paper'),
     drop, input, photoInput, queueBox,
     h('div', { class: 'row', style: 'margin-top:10px;align-items:center' },
-      h('label', { class: 'small', style: 'display:flex;gap:8px;align-items:center;flex:0 0 auto' }, replace, 'Replace the questions below'),
-      h('label', { class: 'small mode-label' }, h('span', {}, 'Reading:'), mode)),
-    h('p', { class: 'small muted' }, 'Automatic sends each page to Google Gemini, which copies every question word for word with formulas in LaTeX and cuts each figure from the paper. The free OCR reads the same pages and every question is cross-checked; where they disagree, Gemini looks again. Questions without a solution on the paper get one in your note style. Every question is kept, even more than the format needs, and numbered 1, 2, 3… "Fix with AI" on a question is a second check.'),
+      h('label', { class: 'small', style: 'display:flex;gap:8px;align-items:center;flex:0 0 auto' }, replace, 'Replace current questions'),
+      h('label', { class: 'small mode-label' }, h('span', {}, 'Mode'), mode)),
     prog, stepsBox, pagesEl);
 }
 
@@ -408,7 +410,7 @@ async function fixWithAi(q, { draw = false } = {}) {
     if (a.answer != null && q.correct != null && a.answer !== q.correct) q.warnings.push(`AI thinks the answer is ${L[a.answer]}`);
     q._check = 'fixed';
     const same = before === [q.body, ...q.options].join('\n');
-    q._checkNote = (draw && !fig.drawn ? 'Could not draw the figure. ' : '') + (out.message || (same ? 'The text was already right.' : 'Text corrected.')) + ' Press Save all to keep it.';
+    q._checkNote = (draw && !fig.drawn ? 'Could not draw the figure. ' : '') + (String(out.message || '').replace(/\b(question|q\.?|প্রশ্ন)\s*(no\.?\s*)?#?\d+\b/gi, 'this question').replace(/^\s*\d+[.)]\s*/, '') || (same ? 'The text was already right.' : 'Text corrected.')) + ' Press Save all to keep it.';
     q._flash = true;
     $('#saveall')?.classList.add('pulse');
   } catch (err) {
@@ -425,7 +427,7 @@ async function fixWithAi(q, { draw = false } = {}) {
 function keyCard() {
   const ta = h('textarea', { placeholder: 'Paste an answer key, e.g.  1.ক 2.গ 3.খ   or   1-a, 2-c, 3-b' });
   return h('details', { class: 'card' },
-    h('summary', {}, h('b', {}, '2. Answer key'), h('span', { class: 'small muted' }, ' paste it, or tap the bubbles in the key sheet')),
+    h('summary', {}, h('b', {}, '2. Answer key'), null),
     h('div', { style: 'margin-top:10px' }, ta,
       h('div', { class: 'row', style: 'margin-top:8px' },
         h('button', { class: 'btn', style: 'flex:0', onclick: () => {
@@ -451,7 +453,7 @@ function showKeySheet() {
       ...L.map((l, i) => h('span', { class: `bubble sm${q.correct === i ? ' filled' : ''}`, onclick: () => { q.correct = q.correct === i ? null : i; q.saved = false; draw(); } }, l))));
   };
   draw();
-  back.append(h('div', { class: 'modal wide' }, h('h3', {}, 'Answer key sheet'), h('p', { class: 'small muted' }, 'Tap the right bubble for each question. Tap again to clear.'), grid,
+  back.append(h('div', { class: 'modal wide' }, h('h3', {}, 'Answer key sheet'), grid,
     h('div', { class: 'actions' }, h('button', { class: 'btn', onclick: () => { back.remove(); renderQuestions(); } }, 'Done'))));
   document.body.append(back);
 }
@@ -470,30 +472,49 @@ function renderCounts() {
 }
 
 function questionsToolbar() {
-  return h('div', { class: 'row', style: 'margin:0 0 12px;align-items:center' },
-    h('button', { class: 'btn ghost small', style: 'flex:0 0 auto', onclick: () => { ed.qs.forEach(q => { if (q.image_url || q._blob) { q.body_as_image = true; q.saved = false; } }); renderQuestions(); } }, 'Show all as picture'),
-    h('button', { class: 'btn ghost small', style: 'flex:0 0 auto', onclick: () => { ed.qs.forEach(q => { q.body_as_image = false; q.saved = false; }); renderQuestions(); } }, 'Show all as text'),
-    h('button', { class: 'btn ghost small', style: 'flex:0 0 auto', onclick: () => {
-      const n = Math.max(0, ...ed.qs.map(q => q.number)) + 1;
-      ed.qs.push({ id: crypto.randomUUID(), number: n, section_key: ed.qs.at(-1)?.section_key || ed.exam.sections[0].key, body: '', options: ['', '', '', ''], correct: null, explanation: '', image_url: null, body_as_image: false, saved: false, isNew: true, warnings: [] });
-      renderQuestions(); renderCounts();
-    } }, '+ Add question'),
-    h('button', { class: 'btn ghost small', style: 'flex:0 0 auto', onclick: () => {
-      const drop = ed.qs.filter(q => q._keep === false);
-      if (!drop.length) return toast('Untick the questions you do not want first.', '');
-      if (!confirm(`Remove ${drop.length} unticked question(s)? Saved ones are deleted when you press Save all.`)) return;
-      drop.forEach(q => { if (!q.isNew) ed.deleted.add(q.id); });
-      ed.qs = ed.qs.filter(q => q._keep !== false);
-      renderQuestions(); renderCounts(); $('#saveall')?.classList.add('pulse');
-    } }, 'Remove unticked'),
-    h('button', { class: 'btn ghost small', style: 'flex:0 0 auto', onclick: () => {
-      ed.qs.sort((a, b) => a.number - b.number).forEach((q, i) => { if (q.number !== i + 1) { q.number = i + 1; q.saved = false; } });
-      renderQuestions(); $('#saveall')?.classList.add('pulse');
-    } }, 'Number 1, 2, 3…'),
-    h('a', { class: 'btn ghost small', style: 'flex:0 0 auto', href: `print.html?exam=${ed.exam.id}`, target: '_blank' }, 'Printable PDF'),
+  const item = (text, fn, cls = '') => h('button', { class: `more-item ${cls}`, onclick: fn }, text);
+  return h('div', { class: 'qtools' },
+    moreMenu([
+      item('Add a question', () => {
+        const n = Math.max(0, ...ed.qs.map(q => q.number)) + 1;
+        ed.qs.push({ id: crypto.randomUUID(), number: n, section_key: ed.qs.at(-1)?.section_key || ed.exam.sections[0].key, body: '', options: ['', '', '', ''], correct: null, explanation: '', image_url: null, body_as_image: false, saved: false, isNew: true, warnings: [] });
+        renderQuestions(); renderCounts();
+      }),
+      item('Number 1, 2, 3…', () => {
+        ed.qs.sort((a, b) => a.number - b.number).forEach((q, i) => { if (q.number !== i + 1) { q.number = i + 1; q.saved = false; } });
+        renderQuestions(); $('#saveall')?.classList.add('pulse');
+      }),
+      item('All as picture', () => { ed.qs.forEach(q => { if (q.image_url || q._blob) { q.body_as_image = true; q.saved = false; } }); renderQuestions(); }),
+      item('All as text', () => { ed.qs.forEach(q => { q.body_as_image = false; q.saved = false; }); renderQuestions(); }),
+      h('a', { class: 'more-item', href: `print.html?exam=${ed.exam.id}`, target: '_blank' }, 'Printable PDF'),
+      item('Remove unticked', () => {
+        const drop = ed.qs.filter(q => q._keep === false);
+        if (!drop.length) return toast('Untick the questions you do not want first.', '');
+        if (!confirm(`Remove ${drop.length} unticked question(s)? Saved ones are deleted when you press Save all.`)) return;
+        drop.forEach(q => { if (!q.isNew) ed.deleted.add(q.id); });
+        ed.qs = ed.qs.filter(q => q._keep !== false);
+        renderQuestions(); renderCounts(); $('#saveall')?.classList.add('pulse');
+      }, 'danger'),
+    ], 'More'),
     h('div', { class: 'spacer' }),
-    h('button', { class: 'btn omr', style: 'flex:0 0 auto', id: 'saveall', onclick: saveAll }, 'Save all'));
+    h('button', { class: 'btn omr', id: 'saveall', onclick: saveAll }, 'Save all'));
 }
+
+// A small "⋯" menu, so a card shows one or two buttons and keeps the rest a tap away.
+function moreMenu(items, label = '⋯') {
+  const menu = h('div', { class: 'more-menu' }, ...items.filter(Boolean));
+  const d = h('details', { class: 'more' }, h('summary', { class: 'btn ghost small', 'aria-label': 'More' }, label), menu);
+  menu.addEventListener('click', ev => { if (ev.target.closest('.more-item')) setTimeout(() => { d.open = false; }, 0); });
+  d.addEventListener('toggle', () => {
+    if (!d.open) return;
+    Object.assign(menu.style, { left: 'auto', right: '0' });
+    if (menu.getBoundingClientRect().left < 8) Object.assign(menu.style, { left: '0', right: 'auto' });
+  });
+  return d;
+}
+if (typeof document !== 'undefined') document.addEventListener('click', ev => {
+  document.querySelectorAll('details.more[open]').forEach(d => { if (!d.contains(ev.target)) d.open = false; });
+});
 
 const CHECK_BADGE = {
   agree: ['good', '✓ AI and OCR agree'],
@@ -536,13 +557,8 @@ function renderQuestions() {
         q.saved ? null : h('span', { class: 'badge warn' }, 'not saved'),
         badge ? h('span', { class: `badge ${badge[0]}` }, badge[1]) : null,
         warn.length ? h('span', { class: 'warnline' }, warn.join(', ')) : null,
-        h('div', { class: 'spacer' }),
-        h('button', { class: 'btn ghost small', onclick: () => {
-          if (!confirm(`Delete question ${q.number}?` + (ed.finished && !q.isNew ? ' Answers people gave to it will be removed too.' : ''))) return;
-          if (!q.isNew) ed.deleted.add(q.id);
-          ed.qs = ed.qs.filter(x => x !== q); renderQuestions(); renderCounts();
-        } }, 'Delete')),
-      q._busy ? h('div', { class: 'busyline' }, h('span', { class: 'spin' }), 'AI is reading this question from the paper…') : null,
+        h('div', { class: 'spacer' })),
+      q._busy ? h('div', { class: 'busyline' }, h('span', { class: 'spin' }), 'Reading…') : null,
       q._checkNote ? h('div', { class: 'ainote' }, 'AI: ', q._checkNote) : null,
       ...mathBox('textarea', { placeholder: 'Question text (formulas in LaTeX between $ signs)' }, q.body, v => { q.body = v; dirty(); }),
       q._figText ? h('div', { class: 'small muted' }, 'Figure: ', q._figText) : null,
@@ -551,20 +567,27 @@ function renderQuestions() {
         h('b', {}, l),
         h('div', { style: 'flex:1;min-width:0' }, ...mathBox('input', { type: 'text', placeholder: `Option ${l}` }, q.options[i], v => { q.options[i] = v; dirty(); }))))),
       h('div', { class: 'edq-img' },
-        img ? h('img', { src: img, alt: '' }) : h('span', { class: 'small muted' }, 'No picture'),
-        h('div', { style: 'display:grid;gap:6px' },
-          img ? h('label', { class: 'small', style: 'display:flex;gap:6px;align-items:center' },
-            h('input', { type: 'checkbox', checked: q.body_as_image, onchange: ev => { q.body_as_image = ev.target.checked; dirty(); } }), 'Show the picture instead of the text') : null,
-          (img || (q._page != null && q._bbox)) ? h('button', { class: 'btn ai small', disabled: q._busy, onclick: () => fixWithAi(q) }, q._busy ? 'AI is reading…' : 'Fix with AI') : null,
-          (img || (q._page != null && q._bbox)) ? h('button', { class: 'btn ghost small', disabled: q._busy, onclick: () => fixWithAi(q, { draw: true }) }, 'Draw figure with AI') : null,
-          ...figButtons(q),
-          ed.pages.length ? h('button', { class: 'btn ghost small', onclick: () => cropDialog(q) }, img ? 'Cut again from the paper' : 'Cut from the paper') : null,
-          h('label', { class: 'btn ghost small' }, 'Picture from file', h('input', { type: 'file', accept: 'image/*', class: 'hidden', onchange: ev => {
-            const f = ev.target.files[0]; if (!f) return;
-            q._blob = f; q._preview = URL.createObjectURL(f); dirty(); renderQuestions();
-          } })),
-          img ? h('button', { class: 'btn ghost small', onclick: () => { q._blob = null; q._preview = null; q.image_url = null; q.body_as_image = false; dirty(); renderQuestions(); } }, 'Remove picture') : null)),
-      h('div', { class: 'small muted', style: 'margin-top:8px' }, 'Solution (shown after the exam)'),
+        img ? h('img', { src: img, alt: '' }) : null,
+        h('div', { class: 'edq-tools' },
+          (img || (q._page != null && q._bbox)) ? h('button', { class: 'btn ai small', disabled: q._busy, onclick: () => fixWithAi(q) }, q._busy ? 'Reading…' : 'Fix with AI') : null,
+          img ? h('label', { class: 'small switch' },
+            h('input', { type: 'checkbox', checked: q.body_as_image, onchange: ev => { q.body_as_image = ev.target.checked; dirty(); } }), 'Show as picture') : null,
+          moreMenu([
+            ...figButtons(q),
+            (img || (q._page != null && q._bbox)) ? h('button', { class: 'more-item', disabled: q._busy, onclick: () => fixWithAi(q, { draw: true }) }, 'Redraw figure') : null,
+            ed.pages.length ? h('button', { class: 'more-item', onclick: () => cropDialog(q) }, 'Cut from the paper') : null,
+            h('label', { class: 'more-item' }, 'Picture from file', h('input', { type: 'file', accept: 'image/*', class: 'hidden', onchange: ev => {
+              const f = ev.target.files[0]; if (!f) return;
+              q._blob = f; q._preview = URL.createObjectURL(f); dirty(); renderQuestions();
+            } })),
+            img ? h('button', { class: 'more-item', onclick: () => { q._blob = null; q._preview = null; q.image_url = null; q.body_as_image = false; dirty(); renderQuestions(); } }, 'Remove picture') : null,
+            h('button', { class: 'more-item danger', onclick: () => {
+              if (!confirm(`Delete question ${q.number}?` + (ed.finished && !q.isNew ? ' Answers people gave to it will be removed too.' : ''))) return;
+              if (!q.isNew) ed.deleted.add(q.id);
+              ed.qs = ed.qs.filter(x => x !== q); renderQuestions(); renderCounts();
+            } }, 'Delete question'),
+          ]))),
+      h('div', { class: 'small muted', style: 'margin-top:8px' }, 'Solution'),
       ...mathBox('textarea', { class: 'solution', placeholder: 'Solution, one step per line, formulas in LaTeX' }, q.explanation, v => { q.explanation = v; dirty(); }));
     box.append(card);
   }
@@ -580,9 +603,9 @@ function figButtons(q) {
   const f = q._figs; if (!f) return [];
   const use = (blob, asImage) => { q._blob = blob; q._preview = URL.createObjectURL(blob); q.body_as_image = asImage; q.saved = false; renderQuestions(); };
   return [
-    f.paper && q._blob !== f.paper ? h('button', { class: 'btn ghost small', onclick: () => use(f.paper, false) }, 'Use figure from the paper') : null,
-    f.drawn && q._blob !== f.drawn ? h('button', { class: 'btn ghost small', onclick: () => use(f.drawn, false) }, 'Use LaTeX-style drawing') : null,
-    f.whole && q._blob !== f.whole ? h('button', { class: 'btn ghost small', onclick: () => use(f.whole, false) }, 'Use picture of the whole question') : null,
+    f.drawn && q._blob !== f.drawn ? h('button', { class: 'more-item', onclick: () => use(f.drawn, false) }, 'Use LaTeX drawing') : null,
+    f.paper && q._blob !== f.paper ? h('button', { class: 'more-item', onclick: () => use(f.paper, false) }, 'Use figure from paper') : null,
+    f.whole && q._blob !== f.whole ? h('button', { class: 'more-item', onclick: () => use(f.whole, false) }, 'Use whole question') : null,
   ].filter(Boolean);
 }
 
@@ -618,7 +641,7 @@ function cropDialog(q) {
   wrap.addEventListener('pointerup', () => { start = null; });
   back.append(h('div', { class: 'modal wide' },
     h('h3', {}, `Cut the picture for question ${q.number}`),
-    h('p', { class: 'small muted' }, 'Drag a box around the question (and its options if you want them in the picture).'),
+    h('p', { class: 'small muted' }, 'Drag a box around the question.'),
     pick, h('div', { style: 'margin-top:10px;max-height:65vh;overflow:auto' }, wrap),
     h('div', { class: 'actions' },
       h('button', { class: 'btn ghost', onclick: () => back.remove() }, 'Cancel'),
@@ -646,7 +669,7 @@ async function saveAll() {
     for (const q of ed.qs) {
       if (!q._blob) continue;
       const path = `${examId}/${q.id}-${Date.now()}.png`;
-      const { error } = await sb.storage.from(BUCKET).upload(path, q._blob, { contentType: q._blob.type || 'image/png', upsert: true });
+      const { error } = await sb.storage.from(BUCKET).upload(path, q._blob, { contentType: q._blob.type || 'image/png' });
       if (error) throw error;
       q.image_url = sb.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
       q._blob = null;
@@ -774,7 +797,7 @@ function subjectEditor(exam) {
 function resultsCard() {
   const body = h('div', { class: 'small muted' }, 'Loading…');
   const card = h('details', { class: 'card', ontoggle: () => { if (card.open) load(); } },
-    h('summary', {}, h('b', {}, '4. Results'), h('span', { class: 'small muted' }, ' who took this exam and their marks')), body);
+    h('summary', {}, h('b', {}, '4. Results'), null), body);
   async function load() {
     const { data, error } = await sb.rpc('ex_exam_results', { p_exam: ed.exam.id });
     body.innerHTML = '';
