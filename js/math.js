@@ -43,17 +43,37 @@ export function splitMath(text) {
     plain += s[i++];
   }
   if (plain) out.push({ t: plain });
-  return out;
+  return out.flatMap(p => p.t != null ? bare(p.t) : [p]);
 }
 
-export const hasMath = text => splitMath(text).some(p => p.m != null);
+// Formulas the AI (or a person) forgot to put between $ signs, like L^2 or T_1 or \frac{1}{2}, and
+// figures in an option written as [fig:https://...]: both are found in the plain text.
+const BARE = /\[fig:(https:\/\/[^\]\s]+)\]|(?<![A-Za-z0-9\\])((?:[A-Za-z][A-Za-z0-9]*|\d+(?:\.\d+)?)(?:[\^_](?:\{[^{}\n]{1,30}\}|-?[A-Za-z0-9.]{1,6}))+|\\(?:frac|dfrac|sqrt|pi|theta|alpha|beta|gamma|omega|Omega|mu|lambda|Delta|times|cdot|propto|circ|infty|rho|sigma|phi)(?![A-Za-z])(?:\{[^{}\n]{0,30}\})*)/g;
+// In Bangla text a lone Latin letter is a quantity (g, m, T), so it is set in italic like the rest.
+const LONE = /(^|[\s(,।])([A-Za-z])(?=$|[\s),।?])/g;
+function bare(t) {
+  if (/[\u0980-\u09FF]/.test(t)) t = t.replace(LONE, (_, pre, x) => `${pre}\u0001${x}\u0002`);
+  const out = [];
+  let last = 0;
+  const push = x => { for (const [k, piece] of x.split(/\u0001(.)\u0002/).entries()) if (piece) out.push(k % 2 ? { m: piece, display: false } : { t: piece }); };
+  for (const m of t.matchAll(BARE)) {
+    if (m.index > last) push(t.slice(last, m.index));
+    out.push(m[1] ? { img: m[1] } : { m: m[2], display: false });
+    last = m.index + m[0].length;
+  }
+  if (last < t.length) push(t.slice(last));
+  return out.length ? out : [{ t }];
+}
+
+export const hasMath = text => splitMath(text).some(p => p.m != null || p.img);
 
 // Fill an element with the text; formulas are typeset as soon as KaTeX has loaded.
 export function setMath(el, text) {
   const parts = splitMath(text);
   el.textContent = '';
-  if (!parts.some(p => p.m != null)) { el.textContent = String(text ?? ''); return el; }
+  if (!parts.some(p => p.m != null || p.img)) { el.textContent = String(text ?? ''); return el; }
   const slots = parts.map(p => {
+    if (p.img) return h('img', { class: 'optfig', src: p.img, alt: '', loading: 'lazy' });
     if (p.m == null) return document.createTextNode(p.t);
     const span = h('span', { class: p.display ? 'math math-block' : 'math' }, p.m);
     return span;
@@ -63,6 +83,7 @@ export function setMath(el, text) {
     parts.forEach((p, k) => {
       if (p.m == null) return;
       try {
+        // (images and plain text are already in place)
         // trust:false and no \href etc: KaTeX output is plain markup, safe to insert
         slots[k].innerHTML = katex.renderToString(p.m, { displayMode: p.display, throwOnError: false, strict: 'ignore', trust: false, output: 'html' });
       } catch { /* keep the raw formula */ }

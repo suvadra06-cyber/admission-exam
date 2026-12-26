@@ -36,6 +36,7 @@ const QUESTION_SCHEMA = {
     page: { type: 'INTEGER', nullable: true },
     figure_box: { type: 'ARRAY', items: { type: 'INTEGER' }, nullable: true },
     question_box: { type: 'ARRAY', items: { type: 'INTEGER' }, nullable: true },
+    option_boxes: { type: 'ARRAY', items: { type: 'ARRAY', items: { type: 'INTEGER' } }, nullable: true },
   },
   required: ['stem', 'options'],
 };
@@ -120,7 +121,10 @@ const EXPLAIN_SCHEMA = {
 
 const BOX_RULE = 'Boxes: question_box is the area of the whole question (with its options) and figure_box the area of its figure only, ' +
   'each as [ymin, xmin, ymax, xmax] scaled 0 to 1000 on its page. page is the 0-based index of the picture the question is on. ' +
-  'Leave figure_box null when the question has no figure.';
+  'Leave figure_box null when the question has no figure. A figure belongs to a question only if it is printed inside that question, above its options: ' +
+  'never take it from another question, from a solution or answer box, or from the same question printed again in another language. ' +
+  'When the options themselves are pictures (graphs, circuits, figures) instead of words, give option_boxes: four boxes in option order, each tight around one option\'s picture without its letter, ' +
+  'and write each option as a short description in the question\'s language (for example $T^2$ বনাম $g$ সরলরেখা); otherwise leave option_boxes null.';
 
 const SOLUTION_RULE = 'Solutions (the explanation field) follow the examiner\'s own note style, one step per line, never several steps on one line, short and in the question\'s language. ' +
     'For a math question: first a line "এখানে," then each given value on its own line ($u = 0$, $a = 9.8\\,\\text{m s}^{-2}$); then a line "আমরা জানি," then the main formula on its own line, written in full; ' +
@@ -232,6 +236,8 @@ function cleanQuestion(q: any) {
     page: Number.isInteger(q?.page) && q.page >= 0 && q.page < 10 ? q.page : null,
     figure_box: cleanBox(q?.figure_box),
     question_box: cleanBox(q?.question_box),
+    option_boxes: Array.isArray(q?.option_boxes) && q.option_boxes.length === 4 && q.option_boxes.every((b: any) => cleanBox(b))
+      ? q.option_boxes.map((b: any) => cleanBox(b)) : null,
   };
 }
 
@@ -421,7 +427,7 @@ Deno.serve(async (req) => {
 
     if (body.mode === 'draw') {
       // Redraw figures (already cut from the paper) as clean TikZ-style SVG.
-      const qs = (Array.isArray(body.questions) ? body.questions : []).filter((q: any) => typeof q?.figure === 'string' && q.figure.length < 1_500_000).slice(0, 3);
+      const qs = (Array.isArray(body.questions) ? body.questions : []).filter((q: any) => typeof q?.figure === 'string' && q.figure.length < 1_500_000).slice(0, 4);
       if (!qs.length) return json({ error: 'No figures to draw' }, 400);
       const parts: any[] = [];
       for (const q of qs) {

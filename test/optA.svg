@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 140" width="170" height="140" font-family="Latin Modern Roman, CMU Serif, Times New Roman, serif">
+<line x1="30" y1="120" x2="160" y2="120" stroke="#000" stroke-width="1.2"/><path d="M160 120 l-7 -3 v6 z"/>
+<line x1="30" y1="120" x2="30" y2="12" stroke="#000" stroke-width="1.2"/><path d="M30 12 l-3 7 h6 z"/>
+<path d="M30 25 Q45 95 150 100" fill="none" stroke="#000" stroke-width="1.6"/>
+<text x="20" y="134" font-style="italic" font-size="13">O</text>
+<text x="150" y="136" font-style="italic" font-size="14">g</text>
+<text x="6" y="22" font-style="italic" font-size="14">T<tspan dy="-6" font-size="10" font-style="normal">2</tspan></text>
+</svg>

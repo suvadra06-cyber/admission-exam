@@ -5,7 +5,7 @@ import { sb, configured, $, $$, h, getUser, getProfile, renderTopbar, signIn, go
 const app = $('#app');
 const state = {
   exam: null, attempt: null, questions: [], answers: new Map(), pending: new Set(),
-  offset: 0, timerId: null, finishing: false, confirmEach: localStorage.getItem('omr_confirm') === '1',
+  offset: 0, timerId: null, finishing: false,
 };
 
 function modal(title, body, buttons) {
@@ -129,15 +129,11 @@ function renderPaper() {
   const total = state.questions.length;
 
   const progress = h('span', { class: 'progress', id: 'progress' });
-  const confirmToggle = h('label', { class: 'small muted', style: 'display:flex;gap:6px;align-items:center' },
-    h('input', { type: 'checkbox', checked: state.confirmEach, onchange: ev => { state.confirmEach = ev.target.checked; localStorage.setItem('omr_confirm', ev.target.checked ? '1' : '0'); } }),
-    'Ask before locking');
   const head = h('div', { class: 'exam-head' },
     h('span', { class: 'title' }, e.title),
     h('span', { class: 'timer', id: 'timer' }, '--:--'),
     progress,
     h('div', { class: 'spacer' }),
-    confirmToggle,
     h('button', { class: 'btn omr', onclick: () => askSubmit() }, 'Submit'));
 
   const tabs = h('div', { class: 'tabs' },
@@ -234,12 +230,6 @@ async function choose(q, i) {
   if (state.finishing) return;
   if (state.answers.has(q.id) || state.pending.has(q.id)) { toast('This answer is locked.'); return; }
   if (remainingMs() <= 0) { toast('Time is over.', 'bad'); return; }
-  const L = labelsFor(state.exam.option_labels);
-  if (state.confirmEach) {
-    const ok = await modal(`Lock ${L[i]} for question ${bnNum(q.number)}?`, h('p', {}, 'You can not change it after this.'),
-      [{ label: 'Cancel', cls: 'ghost', value: false }, { label: `Lock ${L[i]}`, cls: 'omr', value: true }]);
-    if (!ok) return;
-  }
   state.pending.add(q.id);
   for (const root of [document.getElementById(`q-${q.id}`), document.getElementById(`omr-${q.id}`)]) if (root) root.dataset.pendingChoice = i;
   refreshQuestion(q);

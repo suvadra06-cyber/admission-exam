@@ -549,7 +549,9 @@ function renderQuestions() {
       h('div', { class: 'edq-opts' }, ...L.map((l, i) => h('label', { class: 'edq-opt' },
         h('input', { type: 'radio', name: radioName, title: 'Correct answer', checked: q.correct === i, onchange: () => { q.correct = i; dirty(); renderCounts(); } }),
         h('b', {}, l),
-        h('div', { style: 'flex:1;min-width:0' }, ...mathBox('input', { type: 'text', placeholder: `Option ${l}` }, q.options[i], v => { q.options[i] = v; dirty(); }))))),
+        h('div', { style: 'flex:1;min-width:0' },
+          q._optPreview?.[i] ? h('img', { class: 'optfig', src: q._optPreview[i], alt: '' }) : null,
+          ...mathBox('input', { type: 'text', placeholder: `Option ${l}` }, q.options[i], v => { q.options[i] = v; dirty(); }))))),
       h('div', { class: 'edq-img' },
         img ? h('img', { src: img, alt: '' }) : null,
         h('div', { class: 'edq-tools' },
@@ -657,6 +659,18 @@ async function saveAll() {
       if (error) throw error;
       q.image_url = sb.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
       q._blob = null;
+    }
+    // options that are pictures: each picture is saved and the option becomes [fig:link]
+    for (const q of ed.qs) {
+      if (!q._optFigs) continue;
+      for (const [k, b] of q._optFigs.entries()) {
+        if (!b) continue;
+        const path = `${examId}/${q.id}-opt${k}-${Date.now()}.png`;
+        const { error } = await sb.storage.from(BUCKET).upload(path, b, { contentType: b.type || 'image/png' });
+        if (error) throw error;
+        q.options[k] = `[fig:${sb.storage.from(BUCKET).getPublicUrl(path).data.publicUrl}]`;
+      }
+      q._optFigs = null; q._optPreview = null;
     }
     if (ed.deleted.size) {
       const { error } = await sb.from('ex_questions').delete().in('id', [...ed.deleted]);

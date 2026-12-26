@@ -479,3 +479,8 @@ details.more > summary::-webkit-details-marker { display: none; }
   .signin-choice .btn { width: 100%; }
   .hero-sheet { padding: 14px; }
 }
+
+/* v5.5: options that are pictures, and drawn figures */
+img.optfig { display: block; max-width: min(100%, 220px); max-height: 150px; height: auto; margin: 2px 0; background: #fff; border-radius: 6px; }
+.opt img.optfig { pointer-events: none; }
+@media (max-width: 600px) { img.optfig { max-width: min(100%, 180px); max-height: 130px; } }

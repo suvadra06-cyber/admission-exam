@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="robots" content="noindex">
+<title>Exam check | Admission OMR</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<main id="app"></main>
+<script type="module">
+  // Test page only: exam question cards built the way exam.js builds them, with sample data.
+  import { h } from '../js/common.js';
+  import { mathEl } from '../js/math.js';
+  const L = ['ক', 'খ', 'গ', 'ঘ'];
+  const qs = [
+    { n: '১৫', body: 'সরল দোলকের ক্ষেত্রে কোন লেখচিত্রটি মূলবিন্দুগামী সরলরেখা?', options: ['L^2 বনাম g গ্রাফ', 'T^2 বনাম L গ্রাফ', 'T বনাম L গ্রাফ', 'T^2 বনাম m গ্রাফ'] },
+    { n: '১৬', body: '$(g - T^2)$ লেখচিত্রটির প্রকৃতি কীরূপ হবে?', options: ['A', 'B', 'C', 'D'].map(k => `[fig:${new URL(`opt${k}.svg`, location.href).href}]`) },
+    { n: '১৭', body: 'একটি সরল দোলকের দৈর্ঘ্য 4 গুণ করলে পর্যায়কাল কত হবে?', options: ['$2T$', '$4T$', '\\frac{T}{2}', '\\sqrt{2}T'] },
+  ];
+  const app = document.getElementById('app');
+  app.append(h('div', { class: 'exam-head' }, h('span', { class: 'title' }, 'JnU A unit'), h('span', { class: 'timer' }, '58:12'), h('span', { class: 'progress' }, 'Answered 0 of 3'), h('div', { class: 'spacer' }), h('button', { class: 'btn omr' }, 'Submit')));
+  for (const q of qs) app.append(h('div', { class: 'qcard' },
+    h('div', { class: 'qtop' }, h('span', { class: 'qnum' }, `${q.n}.`), h('div', { style: 'flex:1' }, mathEl('div', { class: 'qbody' }, q.body))),
+    h('div', { class: 'opts' }, ...L.map((l, i) => h('div', { class: 'opt' }, h('span', { class: 'bubble' }, l), mathEl('span', {}, q.options[i]))))));
+</script>
+</body>
+</html>

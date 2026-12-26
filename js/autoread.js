@@ -139,11 +139,18 @@ export async function autoRead({ ed, files, replaceAll, log, steps, loadReader, 
     let paper = fbox && fbox.x1 - fbox.x0 > 8 && fbox.y1 - fbox.y0 > 8 ? await r.cropToBlob(canvas, fbox, 10) : null;
     const whole = qbox ? await r.cropToBlob(canvas, qbox, 10) : null;
     const warnings = [];
-    // The question speaks of a figure but Gemini gave no figure box: show the whole question's picture,
-    // so the figure is never lost.
-    if (!paper && whole && FIGURE_WORDS.test([a.uddipok, a.stem].join(' '))) {
-      paper = whole;
-      warnings.push('figure: the whole question picture is shown, crop it if needed');
+    // No picture of the page is ever shown in place of a figure: when the question speaks of a figure
+    // and none was found, it is flagged, and "Cut from the paper" or "Redraw figure" fixes it.
+    if (!paper && FIGURE_WORDS.test([a.uddipok, a.stem].join(' ')) && !a.option_boxes) warnings.push('mentions a figure, none found');
+    // Options that are pictures (graphs, circuits): each is cut out here and redrawn in step 3.
+    let optFigs = null;
+    if (Array.isArray(a.option_boxes) && a.option_boxes.length === 4) {
+      optFigs = [];
+      for (const b of a.option_boxes) {
+        const px = b ? boxToPx(b, canvas) : null;
+        optFigs.push(px && px.x1 - px.x0 > 8 && px.y1 - px.y0 > 8 ? await r.cropToBlob(canvas, px, 6) : null);
+      }
+      if (!optFigs.some(Boolean)) optFigs = null;
     }
     if (a.answer == null) warnings.push('no answer');
     if (!a.options.every(o => String(o).trim())) warnings.push('an option is empty');
@@ -155,6 +162,7 @@ export async function autoRead({ ed, files, replaceAll, log, steps, loadReader, 
       image_url: null, body_as_image: false, saved: false, isNew: true, warnings,
       _blob: paper, _preview: paper ? URL.createObjectURL(paper) : null,
       _figs: { paper, drawn: null, whole }, _figText: a.figure_text || '',
+      _optFigs: optFigs, _optPreview: optFigs ? optFigs.map(b => b ? URL.createObjectURL(b) : null) : null,
       _page: pageIdx, _bbox: qbox, _check: 'waiting', _fromPaper: !!a.explanation, _seq: seq, _orig: Number.isInteger(a.number) ? a.number : null,
     };
     ed.qs.push(q); added.push(q);
@@ -350,9 +358,25 @@ export async function autoRead({ ed, files, replaceAll, log, steps, loadReader, 
   // --- redraw figures in TikZ style, while the solutions are written
   const drawing = (async () => {
     const figs = added.filter(q => q._figs?.paper && q._figs.paper !== q._figs.whole);
-    if (!figs.length) { steps.set('draw', 'skipped', 'no figures'); return; }
+    const optQs = added.filter(q => q._optFigs);
+    if (!figs.length && !optQs.length) { steps.set('draw', 'skipped', 'no figures'); return; }
     steps.set('draw', 'working');
     let drew = 0, lastErr = '';
+    const total = figs.length + optQs.reduce((n, q) => n + q._optFigs.filter(Boolean).length, 0);
+    await pool(optQs, DRAWS_AT_ONCE, async q => {
+      try {
+        const items = [];
+        for (const [k, b] of q._optFigs.entries()) if (b) { const data = await blobJpeg(b); if (data) items.push({ i: k, body: `${q.body}\nOption ${k + 1}`, figure: data }); }
+        if (!items.length) return;
+        const out = await callHelper({ mode: 'draw', exam_id: ed.exam.id, questions: items });
+        for (const it of out.items || []) {
+          const png = it.diagram_svg ? await svgToPng(it.diagram_svg) : null;
+          if (!png || !(it.i >= 0 && it.i < 4)) continue;
+          q._optFigs[it.i] = png; q._optPreview[it.i] = URL.createObjectURL(png); drew++;
+        }
+        refresh();
+      } catch (err) { lastErr = err.message; }
+    });
     await pool(figs, DRAWS_AT_ONCE, async q => {
       try {
         const data = await blobJpeg(q._figs.paper);
@@ -366,8 +390,8 @@ export async function autoRead({ ed, files, replaceAll, log, steps, loadReader, 
         drew++; refresh();
       } catch (err) { lastErr = err.message; }
     });
-    if (drew < figs.length) notes.push(`Figures: ${figs.length - drew} of ${figs.length} kept as cut from the paper${lastErr ? ` (${lastErr})` : ''}.`);
-    steps.set('draw', drew ? 'done' : 'failed', `${drew} of ${figs.length} drawn`);
+    if (drew < total) notes.push(`Figures: ${total - drew} of ${total} kept as cut from the paper${lastErr ? ` (${lastErr})` : ''}.`);
+    steps.set('draw', drew ? 'done' : 'failed', `${drew} of ${total} drawn`);
   })();
 
   // --- step 3: solutions for questions that have none
