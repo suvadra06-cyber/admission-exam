@@ -136,3 +136,30 @@ export function cropToBlob(canvas, box, pad = 14) {
   out.getContext('2d').drawImage(canvas, x0, y0, w, hgt, 0, 0, w, hgt);
   return new Promise(res => out.toBlob(res, 'image/png'));
 }
+
+// Pages as pictures only (no OCR), for the AI helper.
+// returns [{canvas, name}]
+export async function renderPages(files, { log = () => {}, maxPages = 30 } = {}) {
+  const out = [];
+  for (const file of files) {
+    if (out.length >= maxPages) break;
+    const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
+    if (isPdf) {
+      const pdfjs = await getPdfjs();
+      const doc = await pdfjs.getDocument({ data: await file.arrayBuffer() }).promise;
+      for (let p = 1; p <= doc.numPages && out.length < maxPages; p++) {
+        log(`${file.name}: page ${p} of ${doc.numPages}`);
+        const page = await doc.getPage(p);
+        const base = page.getViewport({ scale: 1 });
+        const viewport = page.getViewport({ scale: TARGET_WIDTH / base.width });
+        const canvas = blankCanvas(viewport.width, viewport.height);
+        await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
+        out.push({ canvas, name: `${file.name} p${p}` });
+      }
+    } else {
+      log(`${file.name}`);
+      out.push({ canvas: await imageToCanvas(file), name: file.name });
+    }
+  }
+  return out;
+}

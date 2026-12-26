@@ -47,11 +47,22 @@ All of this is enforced in the database (row-level security and functions in `su
 
 **Negative marking:** each exam picks none, 20%, 25%, 33%, 50%, 100% or a custom amount. The percent is of one right answer's marks, so 25% on a 1-mark question cuts 0.25. A blank answer cuts nothing. Subjects, counts and optional subjects ("pick 1 of Mathematics or Biology") are editable per exam.
 
+## AI helper
+
+OCR is free and runs on the phone, but it misreads Bangla and can't copy figures. The AI helper fixes that with Google Gemini:
+
+- **AI reading** (step 1, "Reading" menu): sends each page to Gemini, which copies every question word for word with its উদ্দীপক, options and answer. Each figure is cut from the paper exactly, and Gemini also redraws it, so you can pick either.
+- **Fix with AI** (on each question): re-reads one question that OCR got wrong, from its picture.
+- **AI helper card**: writes new questions from a request or a উদ্দীপক, and writes short explanations.
+- **Admin panel → AI helper**: house rules, daily limits and notes the AI reads.
+
+The server part is the Edge Function `supabase/functions/ai-helper` (verify JWT on). It needs one secret, `GEMINI_API_KEY`, a free key from aistudio.google.com, pasted by the owner in Supabase → Edge Functions → Secrets. Optional `GEMINI_MODEL` (comma list) changes which models it tries. Pages sent to the free Gemini tier may be used by Google to improve its models.
+
 ## Files
 
 - `index.html`, `exam.html`, `result.html`, `admin.html` (examiner), `panel.html` (admin panel): the pages.
 - `js/`: `common.js` (Supabase client, helpers), `home.js`, `exam.js`, `result.js`, `admin.js`, and the paper reader: `reader.js` (PDF/photo → lines), `layout.js` (two-column detection), `parser.js` (lines → questions).
-- `supabase/schema.sql`: tables, security rules and functions. `supabase/storage.sql`: the picture bucket. `supabase/update-2.sql`: roles, admin panel, templates. Run the three in that order in the Supabase SQL editor; each can be run again safely.
+- `supabase/schema.sql`: tables, security rules and functions. `supabase/storage.sql`: the picture bucket. `supabase/update-2.sql`: roles, admin panel, templates. `supabase/update-3.sql`: AI helper limits and notes. Run them in that order in the Supabase SQL editor; each can be run again safely.
 
 ## Setup
 

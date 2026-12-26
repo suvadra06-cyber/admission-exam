@@ -1,0 +1,210 @@
+// AI helper card for the examiner's exam editor.
+// Sends page pictures or a written request to the ai-helper Edge Function (Gemini),
+// shows what comes back, and adds the chosen questions to the exam.
+import { sb, h, toast, errText, labelsFor } from './common.js';
+
+const PAGES_PER_CALL = 2;
+const SEND_WIDTH = 1400;
+
+export async function callHelper(body) {
+  const { data, error } = await sb.functions.invoke('ai-helper', { body });
+  if (error) {
+    let msg = error.message;
+    try { const j = await error.context?.json(); if (j?.error) msg = j.error; } catch { /* keep message */ }
+    if (/Failed to send a request|Failed to fetch|not found/i.test(msg)) msg = 'The AI helper is not set up on the server yet.';
+    throw new Error(msg);
+  }
+  if (data?.error) throw new Error(data.error);
+  return data;
+}
+
+export function canvasToJpeg(canvas) {
+  const scale = Math.min(1, SEND_WIDTH / canvas.width);
+  const c = document.createElement('canvas');
+  c.width = Math.round(canvas.width * scale); c.height = Math.round(canvas.height * scale);
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+  ctx.drawImage(canvas, 0, 0, c.width, c.height);
+  return c.toDataURL('image/jpeg', 0.85).split(',')[1];
+}
+
+// Turn the helper's SVG into a PNG, so only plain pictures are stored.
+export async function svgToPng(svg) {
+  const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
+  try {
+    const img = new Image();
+    await new Promise((ok, bad) => { img.onload = ok; img.onerror = () => bad(new Error('bad svg')); img.src = url; });
+    const w0 = img.naturalWidth || 600, h0 = img.naturalHeight || 400;
+    const scale = Math.max(1, Math.min(3, 1200 / w0));
+    const c = document.createElement('canvas');
+    c.width = Math.round(w0 * scale); c.height = Math.round(h0 * scale);
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+    ctx.drawImage(img, 0, 0, c.width, c.height);
+    return await new Promise(ok => c.toBlob(ok, 'image/png'));
+  } catch { return null; } finally { URL.revokeObjectURL(url); }
+}
+
+// Gemini boxes are [ymin, xmin, ymax, xmax] on a 0-1000 scale.
+export function boxToPx(b, canvas) {
+  if (!b) return null;
+  return { x0: b[1] / 1000 * canvas.width, y0: b[0] / 1000 * canvas.height, x1: b[3] / 1000 * canvas.width, y1: b[2] / 1000 * canvas.height };
+}
+
+// Picture of one question: from the paper page if we still have it, else from its saved picture.
+export async function questionCanvas(q, pages) {
+  const page = q._page != null ? pages[q._page] : null;
+  if (page && q._bbox) {
+    const b = q._bbox, pad = 30;
+    const x0 = Math.max(0, b.x0 - pad), y0 = Math.max(0, b.y0 - pad);
+    const x1 = Math.min(page.canvas.width, b.x1 + pad), y1 = Math.min(page.canvas.height, b.y1 + pad);
+    const c = document.createElement('canvas');
+    c.width = Math.max(1, x1 - x0); c.height = Math.max(1, y1 - y0);
+    c.getContext('2d').drawImage(page.canvas, x0, y0, c.width, c.height, 0, 0, c.width, c.height);
+    return c;
+  }
+  const src = q._preview || q.image_url;
+  if (!src) return null;
+  const img = new Image(); img.crossOrigin = 'anonymous';
+  await new Promise((ok, bad) => { img.onload = ok; img.onerror = () => bad(new Error('Could not open the question picture')); img.src = src; });
+  const c = document.createElement('canvas');
+  c.width = img.naturalWidth; c.height = img.naturalHeight;
+  c.getContext('2d').drawImage(img, 0, 0);
+  return c;
+}
+
+// ctx: { ed, loadReader, refresh }
+export function aiCard(ctx) {
+  const { ed } = ctx;
+  const sections = () => ed.exam.sections.map(s => ({ key: s.key, name: s.name_bn || s.name }));
+  const results = [];   // { q, keep, pngBlob, pngUrl }
+
+  const ask = h('textarea', { rows: 3, placeholder: 'For example: "Write 5 MCQs from this উদ্দীপক: …" or "10 physics questions on projectile motion, JnU style".' });
+  const count = h('input', { type: 'number', min: 1, max: 30, placeholder: 'Any', style: 'width:90px' });
+  const logEl = h('div', { class: 'small muted' });
+  const msgEl = h('div', { class: 'small' });
+  const list = h('div', {});
+  const addBtn = h('button', { class: 'btn omr hidden', onclick: addChosen }, 'Add chosen to the exam');
+  const goBtn = h('button', { class: 'btn', onclick: run }, 'Ask the helper');
+  const explainBtn = h('button', { class: 'btn ghost', onclick: explainAll }, 'Write explanations for the questions below');
+
+  const L = () => labelsFor(ed.exam.option_labels);
+  const secName = k => sections().find(s => s.key === k)?.name || k;
+
+  function renderResults() {
+    list.innerHTML = '';
+    addBtn.classList.toggle('hidden', !results.length);
+    const keys = new Set(sections().map(s => s.key));
+    results.forEach((r, i) => {
+      const q = r.q;
+      const box = h('input', { type: 'checkbox', checked: r.keep, onchange: ev => { r.keep = ev.target.checked; } });
+      const sel = h('select', { style: 'width:auto', onchange: ev => { r.section = ev.target.value; } },
+        ...sections().map(s => h('option', { value: s.key, selected: s.key === r.section }, s.name)));
+      if (!keys.has(r.section)) r.section = sel.value;
+      list.append(h('div', { class: 'ai-q' },
+        h('div', { class: 'row', style: 'align-items:center;margin:0' },
+          h('label', { class: 'small', style: 'display:flex;gap:8px;align-items:center;flex:0 0 auto' }, box, `#${q.number ?? i + 1}`),
+          sel),
+        q.uddipok ? h('div', { class: 'ai-uddipok' }, h('b', {}, 'উদ্দীপক: '), q.uddipok) : null,
+        h('div', { class: 'qbody' }, q.stem),
+        r.pngUrl ? h('img', { class: 'qimg', src: r.pngUrl, alt: 'Diagram' }) : null,
+        h('ol', { class: 'ai-opts' }, ...q.options.map((o, k) =>
+          h('li', { class: k === q.answer ? 'right' : '' }, h('b', {}, L()[k] + ' '), o || '—'))),
+        q.answer == null ? h('div', { class: 'small', style: 'color:var(--bad)' }, 'No answer: set it after adding.') : null,
+        q.explanation ? h('div', { class: 'small muted' }, q.explanation) : null));
+    });
+  }
+
+  async function addResult(q) {
+    const r = { q, keep: true, section: q.subject || ed.qs.at(-1)?.section_key || ed.exam.sections[0].key };
+    if (q.diagram_svg) {
+      r.pngBlob = await svgToPng(q.diagram_svg);
+      if (r.pngBlob) r.pngUrl = URL.createObjectURL(r.pngBlob);
+    }
+    results.push(r);
+  }
+
+  async function run() {
+    const text = ask.value.trim();
+    if (!text) return toast('Write what you want first.', 'bad');
+    goBtn.disabled = true; msgEl.textContent = '';
+    results.length = 0; renderResults();
+    const base = { mode: 'make', exam_id: ed.exam.id, sections: sections(), text, count: Number(count.value) || undefined };
+    const notes = [];
+    try {
+      logEl.textContent = 'Writing… (this can take a minute)';
+      const out = await callHelper(base);
+      for (const q of out.questions || []) await addResult(q);
+      if (out.message) notes.push(out.message);
+      logEl.textContent = `Used today: ${out.used_today} of ${out.limit}.`;
+      msgEl.textContent = notes.join(' ');
+      if (!results.length && !notes.length) msgEl.textContent = 'The helper found no questions.';
+      renderResults();
+    } catch (err) {
+      logEl.textContent = '';
+      msgEl.textContent = errText(err);
+      toast(errText(err), 'bad');
+      renderResults();
+    } finally { goBtn.disabled = false; }
+  }
+
+  function addChosen() {
+    const chosen = results.filter(r => r.keep);
+    if (!chosen.length) return toast('Tick the questions to add.', 'bad');
+    let n = Math.max(0, ...ed.qs.map(q => q.number));
+    for (const r of chosen) {
+      const q = r.q;
+      const body = q.uddipok ? `উদ্দীপক: ${q.uddipok}\n\n${q.stem}` : q.stem;
+      ed.qs.push({ id: crypto.randomUUID(), number: ++n, section_key: r.section, body,
+        options: [0, 1, 2, 3].map(k => q.options[k] || ''), correct: q.answer, explanation: q.explanation || '',
+        image_url: null, body_as_image: false, saved: false, isNew: true,
+        warnings: q.answer == null ? ['No answer set'] : [],
+        _blob: r.pngBlob || null, _preview: r.pngUrl || null });
+    }
+    results.splice(0, results.length, ...results.filter(r => !r.keep));
+    renderResults();
+    ctx.refresh();
+    toast(`Added ${chosen.length} question(s). Check them, then press Save all.`, 'good');
+  }
+
+  async function explainAll() {
+    const todo = ed.qs.map((q, i) => ({ q, i })).filter(x => (x.q.body || '').trim() && !(x.q.explanation || '').trim());
+    if (!todo.length) return toast('Every question with text already has an explanation.', '');
+    explainBtn.disabled = true;
+    let done = 0, changed = 0;
+    try {
+      for (let s = 0; s < todo.length; s += 20) {
+        const part = todo.slice(s, s + 20);
+        logEl.textContent = `Explaining ${s + 1}–${s + part.length} of ${todo.length}…`;
+        const out = await callHelper({ mode: 'explain', exam_id: ed.exam.id, sections: sections(),
+          questions: part.map(x => ({ i: x.i, body: x.q.body, options: x.q.options, correct: x.q.correct })) });
+        for (const it of out.items || []) {
+          const q = ed.qs[it.i]; if (!q || !it.explanation) continue;
+          q.explanation = it.explanation; q.saved = false; done++;
+          if (it.answer != null && it.answer !== q.correct) {
+            q.warnings = [...(q.warnings || []), `Helper thinks the answer is ${L()[it.answer]}. Check it.`];
+            changed++;
+          }
+        }
+        logEl.textContent = `Used today: ${out.used_today} of ${out.limit}.`;
+      }
+      ctx.refresh();
+      toast(`Wrote ${done} explanation(s)` + (changed ? `. ${changed} answer(s) need a look (marked in yellow).` : '.') + ' Press Save all to keep them.', 'good');
+    } catch (err) {
+      msgEl.textContent = errText(err); toast(errText(err), 'bad');
+    } finally { explainBtn.disabled = false; }
+  }
+
+  return h('details', { class: 'card' },
+    h('summary', {}, h('b', {}, 'AI helper'), h('span', { class: 'small muted' }, ' write new questions, or explanations')),
+    h('div', { style: 'margin-top:12px' },
+      h('p', { class: 'small muted' }, 'To copy a question paper, use "AI reading" in step 1 above. Here you can ask for new questions or for explanations. Check everything before you save: AI can be wrong.'),
+      h('label', { class: 'field' }, h('span', {}, 'Request'), ask),
+      h('div', { class: 'row', style: 'align-items:center' },
+        h('label', { class: 'small', style: 'display:flex;gap:8px;align-items:center;flex:0 0 auto' }, 'How many questions', count),
+        goBtn),
+      logEl, msgEl, list, addBtn,
+      h('hr', {}),
+      explainBtn,
+      h('p', { class: 'small muted' }, 'Pages and requests go to Google Gemini to be read. Don\'t send anything private.')));
+}

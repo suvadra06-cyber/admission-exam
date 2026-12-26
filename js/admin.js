@@ -1,6 +1,7 @@
 import { sb, configured, $, $$, h, getUser, getProfile, renderTopbar, signIn, googleIcon, notConfiguredBox,
   fmtMarks, toast, errText, labelsFor, qparam, isAdmin, isExaminer } from './common.js';
 import { parseQuestions, assignByCount, toAsciiDigits } from './parser.js';
+import { aiCard, callHelper, canvasToJpeg, svgToPng, boxToPx, questionCanvas } from './aihelper.js';
 
 const app = $('#app');
 const me = { profile: null };
@@ -145,7 +146,9 @@ function renderEditor() {
     e.status === 'published' ? h('a', { class: 'btn ghost', href: `exam.html?id=${e.id}`, target: '_blank' }, 'Open exam page') : null,
     statusBtn));
 
-  app.append(settingsCard(), uploadCard(), keyCard(), h('div', { id: 'counts' }), questionsToolbar(), h('div', { id: 'qlist' }), resultsCard());
+  app.append(settingsCard(), uploadCard(), keyCard(),
+    aiCard({ ed, loadReader, refresh: () => { renderCounts(); renderQuestions(); } }),
+    h('div', { id: 'counts' }), questionsToolbar(), h('div', { id: 'qlist' }), resultsCard());
   renderCounts();
   renderQuestions();
 }
@@ -212,7 +215,7 @@ async function setStatus(status) {
 // ---------------------------------------------------------------- upload + read
 function uploadCard() {
   const input = h('input', { type: 'file', accept: 'image/*,application/pdf', multiple: true, class: 'hidden' });
-  const mode = h('select', { style: 'width:auto' }, h('option', { value: 'auto' }, 'Auto (use the PDF text when it is good)'), h('option', { value: 'ocr' }, 'Always read the picture (OCR)'));
+  const mode = h('select', { style: 'width:auto' }, h('option', { value: 'auto' }, 'Auto (use the PDF text when it is good)'), h('option', { value: 'ocr' }, 'Always read the picture (OCR)'), h('option', { value: 'ai' }, 'AI reading: copies exactly, with figures (best)'));
   const replace = h('input', { type: 'checkbox', checked: ed.qs.length === 0 });
   const bar = h('div', { class: 'bar' }, h('div', {}));
   const logEl = h('div', { class: 'small muted' });
@@ -232,6 +235,7 @@ function uploadCard() {
     const fill = bar.firstChild;
     const log = (msg, p) => { if (msg) logEl.textContent = msg; if (p != null) fill.style.width = `${Math.round(p * 100)}%`; };
     try {
+      if (mode.value === 'ai') { await aiRead([...files], replace.checked, log); return; }
       const r = await loadReader();
       const { pages, lines } = await r.readFiles([...files], { mode: mode.value, log, startPage: ed.pages.length });
       ed.pages.push(...pages);
@@ -254,7 +258,7 @@ function uploadCard() {
     h('div', { class: 'row', style: 'margin-top:10px;align-items:center' },
       h('label', { class: 'small', style: 'display:flex;gap:8px;align-items:center;flex:0 0 auto' }, replace, 'Replace the questions below'),
       h('label', { class: 'small', style: 'display:flex;gap:8px;align-items:center' }, 'Reading:', mode)),
-    h('p', { class: 'small muted' }, 'Everything is read on this device with free tools. Bangla OCR is not perfect: each question also keeps a picture cut from the paper, so formulas and figures still look right.'),
+    h('p', { class: 'small muted' }, 'Auto and OCR read on this device with free tools. Bangla OCR is not perfect: each question also keeps a picture cut from the paper, and a question that came out wrong has a "Fix with AI" button. AI reading sends the pages to Google Gemini, copies every question word for word and keeps each figure.'),
     prog);
 }
 
@@ -286,6 +290,7 @@ async function addParsed(parsed, pages, replaceAll) {
       id: crypto.randomUUID(), number, section_key: p.section || ed.exam.sections[0].key,
       body: p.body, options: p.options, correct: p.answer, explanation: '',
       image_url: null, body_as_image: fromOcr, saved: false, isNew: true, warnings: p.warnings,
+      _page: page ? p.page : null, _bbox: p.bbox || null,
     };
     if (page && p.bbox) {
       q._blob = await r.cropToBlob(page.canvas, p.bbox);
@@ -295,6 +300,101 @@ async function addParsed(parsed, pages, replaceAll) {
   }
   ed.qs.sort((a, b) => a.number - b.number);
   renderCounts(); renderQuestions();
+}
+
+// ---------------------------------------------------------------- AI reading
+async function cropBox(canvas, px, pad) {
+  if (!px || px.x1 - px.x0 < 8 || px.y1 - px.y0 < 8) return null;
+  return (await loadReader()).cropToBlob(canvas, px, pad);
+}
+
+// Figure for a question the AI read: the figure cut from the paper (exact), and the AI's redraw as a second choice.
+async function figuresFor(q, canvas) {
+  const out = {};
+  if (q.figure_box) out.paper = await cropBox(canvas, boxToPx(q.figure_box, canvas), 10);
+  if (q.diagram_svg) out.drawn = await svgToPng(q.diagram_svg);
+  return out;
+}
+
+async function aiRead(files, replaceAll, log) {
+  const r = await loadReader();
+  log('Opening the pages…', 0);
+  const pages = await r.renderPages(files, { log: m => log(m) });
+  if (!pages.length) throw new Error('No pages found in the file.');
+  const first = ed.pages.length;
+  ed.pages.push(...pages.map(p => ({ ...p, method: 'ai' })));
+  if (replaceAll) {
+    ed.qs.forEach(q => { if (q.id && !q.isNew) ed.deleted.add(q.id); });
+    ed.qs = [];
+  }
+  const validKeys = new Set(ed.exam.sections.map(s => s.key));
+  const sections = ed.exam.sections.map(s => ({ key: s.key, name: s.name_bn || s.name }));
+  let n = Math.max(0, ...ed.qs.map(q => q.number));
+  const usedNums = new Set(ed.qs.map(q => q.number));
+  let found = 0, noAns = 0;
+  const notes = [];
+  for (let i = 0; i < pages.length; i += 2) {
+    const chunk = pages.slice(i, i + 2);
+    log(`AI is reading page ${i + 1}${chunk.length > 1 ? `–${i + chunk.length}` : ''} of ${pages.length}… (about a minute)`, i / pages.length);
+    const out = await callHelper({ mode: 'make', exam_id: ed.exam.id, sections, images: chunk.map(p => ({ mime: 'image/jpeg', data: canvasToJpeg(p.canvas) })) });
+    if (out.message) notes.push(out.message);
+    for (const a of out.questions || []) {
+      const pi = Math.min(chunk.length - 1, a.page ?? 0);
+      const canvas = chunk[pi].canvas;
+      let number = Number.isInteger(a.number) && a.number > 0 && !usedNums.has(a.number) ? a.number : ++n;
+      usedNums.add(number); n = Math.max(n, number);
+      const fig = await figuresFor(a, canvas);
+      const whole = await cropBox(canvas, boxToPx(a.question_box, canvas), 10);
+      const pic = fig.paper || fig.drawn || null;
+      const warnings = [];
+      if (a.answer == null) { warnings.push('no answer'); noAns++; }
+      if (!a.options.every(o => o.trim())) warnings.push('an option is empty');
+      ed.qs.push({
+        id: crypto.randomUUID(), number, section_key: validKeys.has(a.subject) ? a.subject : (ed.qs.at(-1)?.section_key || ed.exam.sections[0].key),
+        body: a.uddipok ? `উদ্দীপক: ${a.uddipok}\n\n${a.stem}` : a.stem,
+        options: [0, 1, 2, 3].map(k => a.options[k] || ''), correct: a.answer, explanation: a.explanation || '',
+        image_url: null, body_as_image: false, saved: false, isNew: true, warnings,
+        _blob: pic, _preview: pic ? URL.createObjectURL(pic) : null,
+        _figs: { paper: fig.paper || null, drawn: fig.drawn || null, whole },
+        _page: first + i + pi, _bbox: a.question_box ? boxToPx(a.question_box, canvas) : null,
+      });
+      found++;
+    }
+    ed.qs.sort((x, y) => x.number - y.number);
+    renderCounts(); renderQuestions();
+    log(null, (i + chunk.length) / pages.length);
+  }
+  log(`AI copied ${found} questions` + (noAns ? `. ${noAns} have no answer yet (marked in yellow).` : '.') +
+    (notes.length ? ' ' + notes.join(' ') : '') + ' Check them, then press Save all.', 1);
+}
+
+async function fixWithAi(q, btn) {
+  btn.disabled = true; btn.textContent = 'AI is reading…';
+  try {
+    const canvas = await questionCanvas(q, ed.pages);
+    if (!canvas) throw new Error('This question has no picture from the paper. Cut one first.');
+    const ocr = [q.body, ...q.options.map((o, i) => `${labelsFor(ed.exam.option_labels)[i]}) ${o}`)].join('\n');
+    const out = await callHelper({ mode: 'fix', exam_id: ed.exam.id, sections: ed.exam.sections.map(s => ({ key: s.key, name: s.name_bn || s.name })),
+      images: [{ mime: 'image/jpeg', data: canvasToJpeg(canvas) }], ocr });
+    const a = (out.questions || [])[0];
+    if (!a) throw new Error('The AI could not read this question.');
+    q.body = a.uddipok ? `উদ্দীপক: ${a.uddipok}\n\n${a.stem}` : a.stem;
+    q.options = [0, 1, 2, 3].map(k => a.options[k] || '');
+    if (a.answer != null && q.correct == null) q.correct = a.answer;
+    const fig = await figuresFor(a, canvas);
+    const whole = q._blob || null;
+    const pic = fig.paper || fig.drawn;
+    if (pic) { q._blob = pic; q._preview = URL.createObjectURL(pic); }
+    q._figs = { paper: fig.paper || null, drawn: fig.drawn || null, whole };
+    q.body_as_image = false; q.saved = false;
+    q.warnings = (q.warnings || []).filter(w => w === 'no answer' && q.correct == null);
+    if (a.answer != null && q.correct != null && a.answer !== q.correct) q.warnings.push(`AI thinks the answer is ${labelsFor(ed.exam.option_labels)[a.answer]}`);
+    toast(`Question ${q.number} fixed` + (out.message ? `: ${out.message}` : '.') + ' Press Save all to keep it.', 'good');
+  } catch (err) {
+    toast(errText(err), 'bad');
+  } finally {
+    renderQuestions(); renderCounts();
+  }
 }
 
 // ---------------------------------------------------------------- answer key
@@ -391,6 +491,8 @@ function renderQuestions() {
         h('div', { style: 'display:grid;gap:6px' },
           img ? h('label', { class: 'small', style: 'display:flex;gap:6px;align-items:center' },
             h('input', { type: 'checkbox', checked: q.body_as_image, onchange: ev => { q.body_as_image = ev.target.checked; dirty(); } }), 'Show the picture instead of the text') : null,
+          (img || (q._page != null && q._bbox)) ? h('button', { class: 'btn ai small', onclick: ev => fixWithAi(q, ev.currentTarget) }, 'Fix with AI') : null,
+          ...figButtons(q),
           ed.pages.length ? h('button', { class: 'btn ghost small', onclick: () => cropDialog(q) }, img ? 'Cut again from the paper' : 'Cut from the paper') : null,
           h('label', { class: 'btn ghost small' }, 'Picture from file', h('input', { type: 'file', accept: 'image/*', class: 'hidden', onchange: ev => {
             const f = ev.target.files[0]; if (!f) return;
@@ -399,6 +501,17 @@ function renderQuestions() {
           img ? h('button', { class: 'btn ghost small', onclick: () => { q._blob = null; q._preview = null; q.image_url = null; q.body_as_image = false; dirty(); renderQuestions(); } }, 'Remove picture') : null)),
       h('input', { type: 'text', placeholder: 'Explanation shown after the exam (optional)', value: q.explanation || '', style: 'margin-top:8px', oninput: ev => { q.explanation = ev.target.value; dirty(); } })));
   }
+}
+
+// Switch between the figure cut from the paper, the AI's redraw, and the whole question.
+function figButtons(q) {
+  const f = q._figs; if (!f) return [];
+  const use = (blob, asImage) => { q._blob = blob; q._preview = URL.createObjectURL(blob); q.body_as_image = asImage; q.saved = false; renderQuestions(); };
+  return [
+    f.paper && q._blob !== f.paper ? h('button', { class: 'btn ghost small', onclick: () => use(f.paper, false) }, 'Use figure from the paper') : null,
+    f.drawn && q._blob !== f.drawn ? h('button', { class: 'btn ghost small', onclick: () => use(f.drawn, false) }, 'Use AI-drawn figure') : null,
+    f.whole && q._blob !== f.whole ? h('button', { class: 'btn ghost small', onclick: () => use(f.whole, false) }, 'Use picture of the whole question') : null,
+  ].filter(Boolean);
 }
 
 function cropDialog(q) {

@@ -219,3 +219,13 @@ label.field > span { display: block; margin-bottom: 4px; }
 .res-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; padding: 8px 0; border-bottom: 1px dashed var(--line); }
 .res-row .rank { font-weight: 700; width: 36px; }
 .res-row .nm { flex: 1; min-width: 120px; }
+
+/* AI helper */
+.btn.ai { background: #6d4aff; color: #fff; border-color: #6d4aff; }
+.btn.ai:disabled { opacity: .6; }
+.ai-q { border: 1px solid var(--line, #ddd); border-radius: 10px; padding: 10px 12px; margin: 10px 0; }
+.ai-uddipok { background: rgba(109, 74, 255, .07); border-radius: 8px; padding: 8px 10px; margin: 8px 0; white-space: pre-wrap; }
+.ai-opts { margin: 6px 0; padding-left: 0; list-style: none; }
+.ai-opts li { padding: 2px 0; }
+.ai-opts li.right { color: var(--good, #1a7f37); font-weight: 600; }
+.ai-note { border-bottom: 1px solid var(--line, #ddd); padding: 8px 0; }

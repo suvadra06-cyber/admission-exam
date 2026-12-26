@@ -6,7 +6,7 @@ const app = $('#app');
 const me = { profile: null, owner: false };
 const TABS = [
   ['overview', 'Overview'], ['users', 'People'], ['requests', 'Examiner requests'],
-  ['exams', 'Exams'], ['notices', 'Notices'], ['settings', 'Settings'], ['log', 'Activity log'],
+  ['exams', 'Exams'], ['notices', 'Notices'], ['ai', 'AI helper'], ['settings', 'Settings'], ['log', 'Activity log'],
 ];
 
 const when = t => t ? new Date(t).toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
@@ -258,7 +258,7 @@ async function log() {
   const rows = await rpc('ex_admin_log_list', { p_limit: 200 }) || [];
   const words = {
     set_role: 'changed the role of', approve_examiner: 'approved examiner', reject_examiner: 'turned down examiner',
-    suspend: 'suspended', unsuspend: 'unsuspended', settings: 'changed settings',
+    suspend: 'suspended', unsuspend: 'unsuspended', settings: 'changed settings', ai_settings: 'changed the AI helper settings',
   };
   const wrap = h('div', { class: 'card' });
   if (!rows.length) { wrap.append(h('p', { class: 'muted', style: 'margin:0' }, 'Nothing yet.')); return wrap; }
@@ -281,6 +281,72 @@ function detailText(r) {
   return '';
 }
 
-const VIEWS = { overview, users, requests, exams, notices, settings, log };
+async function ai() {
+  const st = await rpc('ex_ai_settings_get');
+  const rules = h('textarea', { rows: 6, placeholder: 'For example: Keep Bangla questions in Bangla. Write explanations formula first, in 2 or 3 lines.' }, st.rules || '');
+  const daily = h('input', { type: 'number', min: 0, max: 1000, value: st.daily_limit, disabled: !me.owner });
+  const site = h('input', { type: 'number', min: 0, max: 5000, value: st.site_limit, disabled: !me.owner });
+  const wrap = h('div', {});
+  wrap.append(h('div', { class: 'card' },
+    h('h2', {}, 'AI helper'),
+    h('p', { class: 'small muted' }, `Used today: ${st.used_today} times. It reads question papers with Google Gemini, fixes OCR mistakes and keeps figures. The Gemini key is kept in Supabase, not here.`),
+    h('label', { class: 'field' }, h('span', {}, 'House rules the AI follows'), rules),
+    h('div', { class: 'row' },
+      h('label', { class: 'field' }, h('span', {}, 'Uses per examiner per day'), daily),
+      h('label', { class: 'field' }, h('span', {}, 'Uses for the whole site per day'), site)),
+    me.owner ? null : h('p', { class: 'small muted' }, 'Only the owner can change the limits.'),
+    h('button', { class: 'btn', onclick: async () => {
+      try {
+        await rpc('ex_ai_settings_set', { p_rules: rules.value, p_daily: me.owner ? Number(daily.value) : null, p_site: me.owner ? Number(site.value) : null });
+        toast('AI settings saved', 'good');
+      } catch (e) { toast(errText(e), 'bad'); }
+    } }, 'Save')));
+
+  // notes library
+  const list = h('div', {});
+  const load = async () => {
+    const { data, error } = await sb.from('ex_ai_notes').select('*').order('created_at', { ascending: false });
+    if (error) throw error;
+    list.innerHTML = '';
+    if (!data.length) list.append(h('p', { class: 'small muted' }, 'No notes yet.'));
+    for (const n of data) {
+      list.append(h('div', { class: 'ai-note' },
+        h('div', { class: 'row', style: 'align-items:center;margin:0' },
+          h('b', {}, n.title), n.subject ? h('span', { class: 'badge' }, n.subject) : null,
+          n.active ? null : h('span', { class: 'badge warn' }, 'off'),
+          h('div', { class: 'spacer' }),
+          h('button', { class: 'btn ghost small', style: 'flex:0 0 auto', onclick: async () => {
+            const { error } = await sb.from('ex_ai_notes').update({ active: !n.active }).eq('id', n.id);
+            if (error) return toast(errText(error), 'bad'); load();
+          } }, n.active ? 'Turn off' : 'Turn on'),
+          h('button', { class: 'btn ghost small', style: 'flex:0 0 auto', onclick: async () => {
+            if (!confirm(`Delete the note "${n.title}"? This can't be undone.`)) return;
+            const { error } = await sb.from('ex_ai_notes').delete().eq('id', n.id);
+            if (error) return toast(errText(error), 'bad'); load();
+          } }, 'Delete')),
+        h('div', { class: 'small', style: 'white-space:pre-wrap' }, n.body)));
+    }
+  };
+  const t = h('input', { type: 'text', placeholder: 'Title, e.g. Projectile motion formulas' });
+  const subj = h('input', { type: 'text', placeholder: 'Subject (optional), e.g. physics' });
+  const b = h('textarea', { rows: 4, placeholder: 'Formulas, facts or a sample explanation in the style you want' });
+  wrap.append(h('div', { class: 'card' },
+    h('h2', {}, 'Notes the AI reads'),
+    h('p', { class: 'small muted' }, 'The newest 12 notes that are on go with every request, so explanations follow your style and facts.'),
+    h('label', { class: 'field' }, h('span', {}, 'Title'), t),
+    h('label', { class: 'field' }, h('span', {}, 'Subject'), subj),
+    h('label', { class: 'field' }, h('span', {}, 'Note'), b),
+    h('button', { class: 'btn', onclick: async () => {
+      if (!t.value.trim() || !b.value.trim()) return toast('Write a title and the note.', 'bad');
+      const { error } = await sb.from('ex_ai_notes').insert({ title: t.value.trim(), subject: subj.value.trim() || null, body: b.value.trim() });
+      if (error) return toast(errText(error), 'bad');
+      t.value = ''; subj.value = ''; b.value = ''; load();
+    } }, 'Add note'),
+    list));
+  await load();
+  return wrap;
+}
+
+const VIEWS = { overview, users, requests, exams, notices, ai, settings, log };
 
 main().catch(e => { app.innerHTML = ''; app.append(h('div', { class: 'card warn' }, errText(e))); });
