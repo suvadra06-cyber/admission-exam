@@ -1,0 +1,65 @@
+# Admission OMR: university admission mock exams
+
+A small web app where students sign in with Google and sit a timed mock admission test on a virtual OMR sheet. An admin uploads a question paper as JPG, PNG or PDF, and the app turns it into questions with OMR bubbles.
+
+## What it does
+
+- **Google sign-in** through Supabase Auth.
+- **Exam styles:** Jagannath University A unit and the Agri guccho (combined agricultural universities) test, with their time, marks and negative marking built in. Every number can be changed per exam.
+- **Upload to OMR sheet:** the admin page reads a PDF's text layer, or reads photos and scanned pages with OCR (Bangla and English), finds the questions, the four options, subject headings and any answer key, and cuts a picture of each question from the paper so formulas and figures look right. The admin checks and fixes everything before publishing.
+- **Answers lock:** once a bubble is filled it cannot be changed. The database refuses any change, not just the page, and refuses answers after the time ends.
+- **Result page:** score with negative marking, right/wrong/not answered, subject-wise marks, rank among everyone who sat the exam, and the answer sheet with correct answers and explanations.
+
+Everything runs on free tools: static pages (GitHub Pages works), Supabase free plan, pdf.js and Tesseract.js in the browser.
+
+## Exam formats used (2025-26 session, the latest published)
+
+**Jagannath University A unit:** 96 MCQ (Physics 32, Chemistry 32, then Mathematics 32 or Biology 32), 0.75 marks each (72 total), 0.25 cut per wrong answer, 1 hour.
+
+**Agri guccho:** 100 MCQ (English 10, Zoology 15, Botany 15, Physics 20, Chemistry 20, Mathematics 20), 1 mark each, 0.25 cut per wrong answer, 1 hour.
+
+Sources:
+- JnU A unit: Prothom Alo, 22 Nov 2025 (https://www.prothomalo.com/education/admission/xoi686hw20) and 4 Dec 2025 (https://www.prothomalo.com/education/admission/zg861mbogd); Khobor Sangjog, 13 and 14 Nov 2025 (https://www.khoborsangjog.com/97791, https://www.khoborsangjog.com/education/97866). Khobor Sangjog's first report said there was no negative marking; both Prothom Alo reports say 0.25 is cut, so the app uses 0.25 by default.
+- Agri guccho: bdnews24, 24 Nov 2025 (https://bangla.bdnews24.com/campus/5923a47764cc); Prothom Alo (https://www.prothomalo.com/education/admission/50e3ceqp39); The Daily Star Bangla (https://bangla.thedailystar.net/youth/education/news-728081).
+- The 2026-27 JnU A unit test is on 1 Jan 2027 (Dhaka Tribune, https://www.dhakatribune.com/bangladesh/campus1/424358/jnu-announces-admission-test-schedule-for-2026-27); its question pattern was not published when this was built.
+
+## Files
+
+- `index.html`, `exam.html`, `result.html`, `admin.html`: the four pages.
+- `js/`: `common.js` (Supabase client, helpers), `home.js`, `exam.js`, `result.js`, `admin.js`, and the paper reader: `reader.js` (PDF/photo → lines), `layout.js` (two-column detection), `parser.js` (lines → questions).
+- `supabase/schema.sql`: tables, security rules and functions. `supabase/storage.sql`: the picture bucket.
+
+## Setup
+
+1. **Database.** In the Supabase project, open SQL Editor and run `supabase/schema.sql`, then `supabase/storage.sql`. All tables start with `ex_`, so they can live in a project that already has other tables. Running them again is safe.
+2. **Keys.** In `js/config.js`, put the project URL and the publishable (anon) key from Supabase → Project Settings → API.
+3. **Google sign-in** (only the Google account owner can do this):
+   1. Go to https://console.cloud.google.com, create a project (any name, e.g. "Admission OMR").
+   2. APIs & Services → OAuth consent screen: choose External, fill the app name and your email, add the scopes `email`, `profile`, `openid`, save. Then press **Publish app** so anyone can sign in (these basic scopes need no Google review).
+   3. APIs & Services → Credentials → Create credentials → OAuth client ID → Web application.
+      - Authorized JavaScript origins: the site address, e.g. `https://<your-github-name>.github.io` (and `http://localhost:8000` for testing).
+      - Authorized redirect URIs: `https://<project-ref>.supabase.co/auth/v1/callback`
+   4. Copy the Client ID and Client secret into Supabase → Authentication → Sign In / Providers → Google, turn it on, save.
+   5. Supabase → Authentication → URL Configuration: Site URL = the site address; add the same address (with `/**`) to Redirect URLs.
+4. **Make yourself admin.** Sign in once on the site, then in SQL Editor run:
+   ```sql
+   update public.ex_profiles set is_admin = true
+    where id = (select id from auth.users order by created_at limit 1);
+   ```
+   (or pick your row by its id from Authentication → Users).
+5. **Host.** Any static host works. For GitHub Pages: push this folder to a repository, Settings → Pages → Deploy from branch → `main` / root. To test on your computer: `python3 -m http.server 8000` in this folder, then open http://localhost:8000.
+
+## Making an exam
+
+1. Admin → pick the format → Create.
+2. Upload the paper (several photos in order, or a PDF). Two-column papers are handled.
+3. Check each question: number, subject, text, options, the right answer (radio), the picture. Yellow cards need a look. Paste or tap the answer key if the paper had none.
+4. Save all → Publish. Signed-in users then see it on the home page.
+
+If you change the key or the marking after people have submitted, the app works out every score again.
+
+## How the lock works
+
+- Questions only reach a student after they start, and only for the subjects they chose. Correct answers are in a separate table students can never read.
+- Answers are saved through one database function that only inserts. A second click returns the first answer; a database trigger refuses any update, even from the owner's dashboard.
+- The deadline is kept on the server (with 10 seconds of grace for slow networks), so changing the phone's clock or the page doesn't add time.

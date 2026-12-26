@@ -1,0 +1,480 @@
+import { sb, configured, $, $$, h, getUser, getProfile, renderTopbar, signIn, googleIcon, notConfiguredBox,
+  fmtMarks, toast, errText, labelsFor, qparam } from './common.js';
+import { parseQuestions, assignByCount, toAsciiDigits } from './parser.js';
+
+const app = $('#app');
+const BUCKET = 'exam-images';
+let reader = null; // loaded only when needed
+const loadReader = async () => (reader ||= await import('./reader.js'));
+
+async function main() {
+  if (!configured) { renderTopbar(null, null); app.innerHTML = ''; app.append(notConfiguredBox()); return; }
+  const user = await getUser();
+  const profile = await getProfile(user);
+  renderTopbar(user, profile);
+  app.innerHTML = '';
+  if (!user) {
+    app.append(h('div', { class: 'card center' }, h('h2', {}, 'Admin'), h('button', { class: 'btn big', onclick: signIn }, googleIcon(), 'Sign in with Google')));
+    return;
+  }
+  if (!profile?.is_admin) {
+    app.append(h('div', { class: 'card warn' }, h('h2', {}, 'This account is not an admin'),
+      h('p', {}, 'Only admins can upload question papers. The owner can make an account admin from Supabase (see README.md).')));
+    return;
+  }
+  const examId = qparam('exam');
+  if (examId) await editor(examId); else await listView();
+}
+
+// ---------------------------------------------------------------- list
+async function listView() {
+  const [{ data: formats }, { data: exams }, { data: stats }] = await Promise.all([
+    sb.from('ex_formats').select('*').order('sort_order'),
+    sb.from('ex_exams').select('*').order('created_at', { ascending: false }),
+    sb.rpc('ex_exam_stats'),
+  ]);
+  const st = Object.fromEntries((stats || []).map(s => [s.exam_id, s]));
+
+  let picked = formats?.[0];
+  const title = h('input', { type: 'text', placeholder: 'Exam title, e.g. JnU A unit Model Test 1' });
+  const fmtCards = h('div', { class: 'row' }, ...(formats || []).map((f, i) => h('label', { class: 'card', style: 'cursor:pointer;margin:0' },
+    h('input', { type: 'radio', name: 'fmt', checked: i === 0, onchange: () => { picked = f; } }),
+    h('b', {}, ` ${f.name_bn || f.name}`),
+    h('div', { class: 'small muted' }, f.info),
+    h('div', { class: 'small muted' }, `Source: ${f.source || 'n/a'}`))));
+
+  app.append(
+    h('h1', {}, 'Admin'),
+    h('div', { class: 'card' },
+      h('h2', {}, 'New exam'),
+      h('p', { class: 'muted small' }, 'Pick the admission format. The questions, time and marking follow that exam, and you can still change them.'),
+      fmtCards,
+      h('div', { class: 'row', style: 'margin-top:12px' }, title,
+        h('button', { class: 'btn', style: 'flex:0', onclick: async () => {
+          if (!picked) return;
+          const row = {
+            format_id: picked.id, title: title.value.trim() || `${picked.name_bn || picked.name} মডেল টেস্ট`,
+            duration_min: picked.duration_min, marks_correct: picked.marks_correct, marks_wrong: picked.marks_wrong,
+            sections: picked.sections, pick_groups: picked.pick_groups, option_labels: picked.option_labels || 'bn',
+          };
+          const { data, error } = await sb.from('ex_exams').insert(row).select().single();
+          if (error) return toast(errText(error), 'bad');
+          location.href = `admin.html?exam=${data.id}`;
+        } }, 'Create'))));
+
+  const list = h('div', {});
+  app.append(h('h2', {}, 'Your exams'), list);
+  if (!exams?.length) list.append(h('p', { class: 'muted' }, 'No exams yet.'));
+  for (const e of exams || []) {
+    const s = st[e.id] || {};
+    list.append(h('div', { class: 'card admin-exam' },
+      h('div', { class: 't' },
+        h('b', {}, e.title), ' ',
+        h('span', { class: `badge ${e.status === 'published' ? '' : e.status === 'draft' ? 'warn' : 'gray'}` }, e.status),
+        h('div', { class: 'small muted' }, `${s.questions ?? 0} questions, ${s.keyed ?? 0} with answers, ${s.attempts ?? 0} attempts (${s.finished ?? 0} submitted)`)),
+      h('a', { class: 'btn small', href: `admin.html?exam=${e.id}` }, 'Edit'),
+      e.status === 'published' ? h('a', { class: 'btn small ghost', href: `exam.html?id=${e.id}` }, 'Open') : null,
+      h('button', { class: 'btn small danger', onclick: async () => {
+        if (!confirm(`Delete "${e.title}" with all its questions and results?`)) return;
+        await removeImages(e.id);
+        const { error } = await sb.from('ex_exams').delete().eq('id', e.id);
+        if (error) return toast(errText(error), 'bad');
+        location.reload();
+      } }, 'Delete')));
+  }
+}
+
+async function removeImages(examId) {
+  const { data } = await sb.storage.from(BUCKET).list(examId, { limit: 1000 });
+  if (data?.length) await sb.storage.from(BUCKET).remove(data.map(f => `${examId}/${f.name}`));
+}
+
+// ---------------------------------------------------------------- editor
+const ed = { exam: null, qs: [], pages: [], deleted: new Set(), finished: 0 };
+
+async function editor(examId) {
+  const [{ data: exam, error }, { data: qs }, { data: stats }] = await Promise.all([
+    sb.from('ex_exams').select('*').eq('id', examId).single(),
+    sb.from('ex_questions').select('*').eq('exam_id', examId).order('number'),
+    sb.rpc('ex_exam_stats'),
+  ]);
+  if (error) { app.append(h('div', { class: 'card warn' }, errText(error))); return; }
+  const { data: keys } = qs?.length ? await sb.from('ex_keys').select('*').in('question_id', qs.map(q => q.id)) : { data: [] };
+  ed.exam = exam;
+  const k = Object.fromEntries((keys || []).map(x => [x.question_id, x]));
+  ed.qs = (qs || []).map(q => ({ ...q, correct: k[q.id]?.correct ?? null, explanation: k[q.id]?.explanation ?? '', saved: true }));
+  ed.finished = (stats || []).find(s => s.exam_id === examId)?.finished || 0;
+  renderEditor();
+}
+
+function sectionOptions() { return ed.exam.sections.map(s => ({ key: s.key, label: s.name_bn || s.name })); }
+
+function renderEditor() {
+  const e = ed.exam;
+  app.innerHTML = '';
+  app.append(h('p', {}, h('a', { href: 'admin.html' }, '← All exams')));
+
+  // status bar
+  const statusBtn = e.status === 'published'
+    ? h('button', { class: 'btn ghost', onclick: () => setStatus('closed') }, 'Close exam')
+    : h('button', { class: 'btn omr', onclick: () => setStatus('published') }, e.status === 'closed' ? 'Open again' : 'Publish');
+  app.append(h('div', { class: 'card admin-exam' },
+    h('div', { class: 't' }, h('h2', { style: 'margin:0' }, e.title), h('span', { class: `badge ${e.status === 'published' ? '' : 'warn'}` }, e.status),
+      ed.finished ? h('span', { class: 'small muted' }, ` ${ed.finished} submitted`) : null),
+    e.status === 'published' ? h('a', { class: 'btn ghost', href: `exam.html?id=${e.id}`, target: '_blank' }, 'Open exam page') : null,
+    statusBtn));
+
+  app.append(settingsCard(), uploadCard(), keyCard(), h('div', { id: 'counts' }), questionsToolbar(), h('div', { id: 'qlist' }));
+  renderCounts();
+  renderQuestions();
+}
+
+function settingsCard() {
+  const e = ed.exam;
+  const f = {
+    title: h('input', { type: 'text', value: e.title }),
+    instructions: h('textarea', {}, e.instructions || ''),
+    duration: h('input', { type: 'number', min: 1, value: e.duration_min }),
+    right: h('input', { type: 'number', step: '0.01', min: 0.01, value: e.marks_correct }),
+    wrong: h('input', { type: 'number', step: '0.01', min: 0, value: e.marks_wrong }),
+    labels: h('select', {}, h('option', { value: 'bn', selected: e.option_labels === 'bn' }, 'ক খ গ ঘ'), h('option', { value: 'en', selected: e.option_labels === 'en' }, 'A B C D')),
+    show: h('input', { type: 'checkbox', checked: e.show_answers_after }),
+  };
+  const counts = ed.exam.sections.map(s => h('label', { class: 'field' }, h('span', {}, `${s.name_bn || s.name}${s.group ? ' (optional)' : ''}`),
+    h('input', { type: 'number', min: 0, value: s.count, dataset: { key: s.key } })));
+  return h('details', { class: 'card' },
+    h('summary', {}, h('b', {}, 'Exam settings'), h('span', { class: 'small muted' }, ` ${e.duration_min} min, +${fmtMarks(e.marks_correct)} / −${fmtMarks(e.marks_wrong)}`)),
+    h('div', { style: 'margin-top:12px' },
+      h('label', { class: 'field' }, h('span', {}, 'Title'), f.title),
+      h('label', { class: 'field' }, h('span', {}, 'Instructions shown before the exam'), f.instructions),
+      h('div', { class: 'row' },
+        h('label', { class: 'field' }, h('span', {}, 'Time (minutes)'), f.duration),
+        h('label', { class: 'field' }, h('span', {}, 'Marks for a right answer'), f.right),
+        h('label', { class: 'field' }, h('span', {}, 'Marks cut for a wrong answer'), f.wrong),
+        h('label', { class: 'field' }, h('span', {}, 'Option letters'), f.labels)),
+      h('div', { class: 'small muted', style: 'margin-bottom:6px' }, 'Questions in each subject'),
+      h('div', { class: 'row' }, ...counts),
+      h('label', { class: 'small', style: 'display:flex;gap:8px;align-items:center;margin:6px 0 12px' }, f.show, 'Show correct answers on the result page'),
+      h('button', { class: 'btn', onclick: async () => {
+        const sections = ed.exam.sections.map(s => ({ ...s, count: Number(counts.find(c => c.querySelector('input').dataset.key === s.key).querySelector('input').value) || 0 }));
+        const patch = { title: f.title.value.trim() || e.title, instructions: f.instructions.value.trim() || null,
+          duration_min: Number(f.duration.value), marks_correct: Number(f.right.value), marks_wrong: Number(f.wrong.value),
+          option_labels: f.labels.value, show_answers_after: f.show.checked, sections };
+        const { data, error } = await sb.from('ex_exams').update(patch).eq('id', e.id).select().single();
+        if (error) return toast(errText(error), 'bad');
+        ed.exam = data;
+        if (ed.finished && (patch.marks_correct !== Number(e.marks_correct) || patch.marks_wrong !== Number(e.marks_wrong))) await rescore();
+        toast('Settings saved', 'good');
+        renderEditor();
+      } }, 'Save settings')));
+}
+
+async function setStatus(status) {
+  if (status === 'published') {
+    const unsaved = ed.qs.some(q => !q.saved);
+    if (unsaved) return toast('Save the questions first.', 'bad');
+    if (!ed.qs.length) return toast('Add questions first.', 'bad');
+    const noKey = ed.qs.filter(q => q.correct == null).length;
+    if (noKey && !confirm(`${noKey} question(s) have no correct answer set. They will not count for anyone. Publish anyway?`)) return;
+  }
+  const patch = { status, ...(status === 'published' && !ed.exam.published_at ? { published_at: new Date().toISOString() } : {}) };
+  const { data, error } = await sb.from('ex_exams').update(patch).eq('id', ed.exam.id).select().single();
+  if (error) return toast(errText(error), 'bad');
+  ed.exam = data; renderEditor();
+  toast(status === 'published' ? 'Published: signed-in users can now take it.' : 'Exam closed.', 'good');
+}
+
+// ---------------------------------------------------------------- upload + read
+function uploadCard() {
+  const input = h('input', { type: 'file', accept: 'image/*,application/pdf', multiple: true, class: 'hidden' });
+  const mode = h('select', { style: 'width:auto' }, h('option', { value: 'auto' }, 'Auto (use the PDF text when it is good)'), h('option', { value: 'ocr' }, 'Always read the picture (OCR)'));
+  const replace = h('input', { type: 'checkbox', checked: ed.qs.length === 0 });
+  const bar = h('div', { class: 'bar' }, h('div', {}));
+  const logEl = h('div', { class: 'small muted' });
+  const prog = h('div', { class: 'hidden' }, bar, logEl);
+  const drop = h('div', { class: 'drop', onclick: () => input.click() },
+    h('b', {}, 'Upload question paper (JPG, PNG or PDF)'),
+    h('div', { class: 'small muted' }, 'Tap to choose, or drop files here. Several photos are read in the order you pick them.'));
+  drop.addEventListener('dragover', ev => { ev.preventDefault(); drop.classList.add('over'); });
+  drop.addEventListener('dragleave', () => drop.classList.remove('over'));
+  drop.addEventListener('drop', ev => { ev.preventDefault(); drop.classList.remove('over'); run(ev.dataTransfer.files); });
+  input.addEventListener('change', () => run(input.files));
+
+  async function run(files) {
+    if (!files?.length) return;
+    if (ed.finished && replace.checked) { toast('People already took this exam, so I will add, not replace.', 'bad'); replace.checked = false; }
+    prog.classList.remove('hidden');
+    const fill = bar.firstChild;
+    const log = (msg, p) => { if (msg) logEl.textContent = msg; if (p != null) fill.style.width = `${Math.round(p * 100)}%`; };
+    try {
+      const r = await loadReader();
+      const { pages, lines } = await r.readFiles([...files], { mode: mode.value, log, startPage: ed.pages.length });
+      ed.pages.push(...pages);
+      log('Finding questions…', 1);
+      const parsed = parseQuestions(lines);
+      await addParsed(parsed, pages, replace.checked);
+      const withWarn = parsed.questions.filter(q => q.warnings.length).length;
+      log(`Found ${parsed.questions.length} questions` + (parsed.keyFound ? `, and an answer key for ${parsed.keyFound}` : '') +
+        (withWarn ? `. ${withWarn} need a look (marked in yellow).` : '.') + ' Check them, then press Save all.', 1);
+    } catch (err) {
+      console.error(err);
+      log('Could not read the file: ' + errText(err));
+      toast(errText(err), 'bad');
+    }
+  }
+
+  return h('div', { class: 'card' },
+    h('h2', {}, '1. Upload the question paper'),
+    drop, input,
+    h('div', { class: 'row', style: 'margin-top:10px;align-items:center' },
+      h('label', { class: 'small', style: 'display:flex;gap:8px;align-items:center;flex:0 0 auto' }, replace, 'Replace the questions below'),
+      h('label', { class: 'small', style: 'display:flex;gap:8px;align-items:center' }, 'Reading:', mode)),
+    h('p', { class: 'small muted' }, 'Everything is read on this device with free tools. Bangla OCR is not perfect: each question also keeps a picture cut from the paper, so formulas and figures still look right.'),
+    prog);
+}
+
+async function addParsed(parsed, pages, replaceAll) {
+  const r = await loadReader();
+  const validKeys = new Set(ed.exam.sections.map(s => s.key));
+  let list = parsed.questions.map(q => ({ ...q, section: validKeys.has(q.section) ? q.section : null }));
+  if (!list.some(q => q.section)) {
+    // no subject headings found: split by the format's question counts, in paper order
+    const order = ed.exam.sections.filter(s => !s.group).concat(ed.exam.sections.filter(s => s.group));
+    assignByCount(list, order);
+  } else {
+    let last = list.find(q => q.section)?.section;
+    for (const q of list) { if (q.section) last = q.section; else q.section = last; }
+  }
+  if (replaceAll) {
+    ed.qs.forEach(q => { if (q.id && q.saved !== 'new') ed.deleted.add(q.id); });
+    ed.qs = [];
+  }
+  const startNum = replaceAll ? 0 : Math.max(0, ...ed.qs.map(q => q.number));
+  const usedNums = new Set(ed.qs.map(q => q.number));
+  for (const p of list) {
+    let number = p.number;
+    if (usedNums.has(number)) number = startNum + p.number;
+    usedNums.add(number);
+    const page = ed.pages[p.page];
+    const fromOcr = page?.method === 'ocr';
+    const q = {
+      id: crypto.randomUUID(), number, section_key: p.section || ed.exam.sections[0].key,
+      body: p.body, options: p.options, correct: p.answer, explanation: '',
+      image_url: null, body_as_image: fromOcr, saved: false, isNew: true, warnings: p.warnings,
+    };
+    if (page && p.bbox) {
+      q._blob = await r.cropToBlob(page.canvas, p.bbox);
+      q._preview = URL.createObjectURL(q._blob);
+    }
+    ed.qs.push(q);
+  }
+  ed.qs.sort((a, b) => a.number - b.number);
+  renderCounts(); renderQuestions();
+}
+
+// ---------------------------------------------------------------- answer key
+function keyCard() {
+  const ta = h('textarea', { placeholder: 'Paste an answer key, e.g.  1.ক 2.গ 3.খ   or   1-a, 2-c, 3-b' });
+  return h('details', { class: 'card' },
+    h('summary', {}, h('b', {}, '2. Answer key'), h('span', { class: 'small muted' }, ' paste it, or tap the bubbles in the key sheet')),
+    h('div', { style: 'margin-top:10px' }, ta,
+      h('div', { class: 'row', style: 'margin-top:8px' },
+        h('button', { class: 'btn', style: 'flex:0', onclick: () => {
+          const map = { 'ক': 0, 'খ': 1, 'গ': 2, 'ঘ': 3, a: 0, b: 1, c: 2, d: 3, A: 0, B: 1, C: 2, D: 3 };
+          let n = 0;
+          for (const m of toAsciiDigits(ta.value).matchAll(/(\d{1,3})\s*[.):\-–]?\s*\(?\s*([কখগঘa-dA-D])(?![a-zA-Z])/g)) {
+            const q = ed.qs.find(x => x.number === Number(m[1]));
+            if (q) { q.correct = map[m[2]]; q.saved = false; n++; }
+          }
+          toast(`Answer set for ${n} questions. Press Save all.`, n ? 'good' : 'bad');
+          renderQuestions();
+        } }, 'Apply key'),
+        h('button', { class: 'btn ghost', style: 'flex:0', onclick: () => showKeySheet() }, 'Open key sheet'))));
+}
+
+function showKeySheet() {
+  const L = labelsFor(ed.exam.option_labels);
+  const back = h('div', { class: 'modal-back' });
+  const grid = h('div', { class: 'keysheet' });
+  const draw = () => {
+    grid.innerHTML = '';
+    for (const q of ed.qs) grid.append(h('div', { class: 'omr-row' }, h('span', { class: 'n' }, q.number),
+      ...L.map((l, i) => h('span', { class: `bubble sm${q.correct === i ? ' filled' : ''}`, onclick: () => { q.correct = q.correct === i ? null : i; q.saved = false; draw(); } }, l))));
+  };
+  draw();
+  back.append(h('div', { class: 'modal wide' }, h('h3', {}, 'Answer key sheet'), h('p', { class: 'small muted' }, 'Tap the right bubble for each question. Tap again to clear.'), grid,
+    h('div', { class: 'actions' }, h('button', { class: 'btn', onclick: () => { back.remove(); renderQuestions(); } }, 'Done'))));
+  document.body.append(back);
+}
+
+// ---------------------------------------------------------------- questions
+function renderCounts() {
+  const box = $('#counts'); if (!box) return;
+  box.innerHTML = '';
+  const chips = ed.exam.sections.map(s => {
+    const n = ed.qs.filter(q => q.section_key === s.key).length;
+    return h('span', { class: `badge ${n === s.count ? '' : 'warn'}` }, `${s.name_bn || s.name}: ${n}/${s.count}`);
+  });
+  const keyed = ed.qs.filter(q => q.correct != null).length;
+  box.append(h('div', { class: 'card' }, h('h2', {}, '3. Check the questions'),
+    h('div', { class: 'counts' }, ...chips, h('span', { class: `badge ${keyed === ed.qs.length && keyed ? '' : 'warn'}` }, `Answers set: ${keyed}/${ed.qs.length}`))));
+}
+
+function questionsToolbar() {
+  return h('div', { class: 'row', style: 'margin:0 0 12px;align-items:center' },
+    h('button', { class: 'btn ghost small', style: 'flex:0 0 auto', onclick: () => { ed.qs.forEach(q => { if (q.image_url || q._blob) { q.body_as_image = true; q.saved = false; } }); renderQuestions(); } }, 'Show all as picture'),
+    h('button', { class: 'btn ghost small', style: 'flex:0 0 auto', onclick: () => { ed.qs.forEach(q => { q.body_as_image = false; q.saved = false; }); renderQuestions(); } }, 'Show all as text'),
+    h('button', { class: 'btn ghost small', style: 'flex:0 0 auto', onclick: () => {
+      const n = Math.max(0, ...ed.qs.map(q => q.number)) + 1;
+      ed.qs.push({ id: crypto.randomUUID(), number: n, section_key: ed.qs.at(-1)?.section_key || ed.exam.sections[0].key, body: '', options: ['', '', '', ''], correct: null, explanation: '', image_url: null, body_as_image: false, saved: false, isNew: true, warnings: [] });
+      renderQuestions(); renderCounts();
+    } }, '+ Add question'),
+    h('div', { class: 'spacer' }),
+    h('button', { class: 'btn omr', style: 'flex:0 0 auto', id: 'saveall', onclick: saveAll }, 'Save all'));
+}
+
+function renderQuestions() {
+  const box = $('#qlist'); if (!box) return;
+  box.innerHTML = '';
+  const L = labelsFor(ed.exam.option_labels);
+  if (!ed.qs.length) box.append(h('p', { class: 'muted' }, 'No questions yet. Upload a paper above.'));
+  for (const q of ed.qs) {
+    const dirty = () => { q.saved = false; $('#saveall')?.classList.add('pulse'); };
+    const img = q._preview || q.image_url;
+    const warn = (q.warnings || []).filter(w => !(w === 'no answer' && q.correct != null));
+    const radioName = `c_${q.id}`;
+    box.append(h('div', { class: `edq${warn.length ? ' has-warn' : ''}` },
+      h('div', { class: 'edq-head' },
+        h('b', {}, 'Q'), h('input', { type: 'number', value: q.number, onchange: ev => { q.number = Number(ev.target.value); dirty(); } }),
+        h('select', { onchange: ev => { q.section_key = ev.target.value; dirty(); renderCounts(); } },
+          ...sectionOptions().map(s => h('option', { value: s.key, selected: s.key === q.section_key }, s.label))),
+        q.saved ? null : h('span', { class: 'badge warn' }, 'not saved'),
+        warn.length ? h('span', { class: 'warnline' }, warn.join(', ')) : null,
+        h('div', { class: 'spacer' }),
+        h('button', { class: 'btn ghost small', onclick: () => {
+          if (!confirm(`Delete question ${q.number}?` + (ed.finished && !q.isNew ? ' Answers people gave to it will be removed too.' : ''))) return;
+          if (!q.isNew) ed.deleted.add(q.id);
+          ed.qs = ed.qs.filter(x => x !== q); renderQuestions(); renderCounts();
+        } }, 'Delete')),
+      h('textarea', { placeholder: 'Question text', oninput: ev => { q.body = ev.target.value; dirty(); } }, q.body || ''),
+      h('div', { class: 'edq-opts' }, ...L.map((l, i) => h('label', { class: 'edq-opt' },
+        h('input', { type: 'radio', name: radioName, title: 'Correct answer', checked: q.correct === i, onchange: () => { q.correct = i; dirty(); renderCounts(); } }),
+        h('b', {}, l),
+        h('input', { type: 'text', value: q.options[i] || '', placeholder: `Option ${l}`, oninput: ev => { q.options[i] = ev.target.value; dirty(); } })))),
+      h('div', { class: 'edq-img' },
+        img ? h('img', { src: img, alt: '' }) : h('span', { class: 'small muted' }, 'No picture'),
+        h('div', { style: 'display:grid;gap:6px' },
+          img ? h('label', { class: 'small', style: 'display:flex;gap:6px;align-items:center' },
+            h('input', { type: 'checkbox', checked: q.body_as_image, onchange: ev => { q.body_as_image = ev.target.checked; dirty(); } }), 'Show the picture instead of the text') : null,
+          ed.pages.length ? h('button', { class: 'btn ghost small', onclick: () => cropDialog(q) }, img ? 'Cut again from the paper' : 'Cut from the paper') : null,
+          h('label', { class: 'btn ghost small' }, 'Picture from file', h('input', { type: 'file', accept: 'image/*', class: 'hidden', onchange: ev => {
+            const f = ev.target.files[0]; if (!f) return;
+            q._blob = f; q._preview = URL.createObjectURL(f); dirty(); renderQuestions();
+          } })),
+          img ? h('button', { class: 'btn ghost small', onclick: () => { q._blob = null; q._preview = null; q.image_url = null; q.body_as_image = false; dirty(); renderQuestions(); } }, 'Remove picture') : null)),
+      h('input', { type: 'text', placeholder: 'Explanation shown after the exam (optional)', value: q.explanation || '', style: 'margin-top:8px', oninput: ev => { q.explanation = ev.target.value; dirty(); } })));
+  }
+}
+
+function cropDialog(q) {
+  let pageIdx = 0;
+  const back = h('div', { class: 'modal-back' });
+  const sel = h('div', { class: 'cropsel hidden' });
+  const wrap = h('div', { class: 'cropwrap' });
+  const pick = h('select', { style: 'width:auto', onchange: ev => { pageIdx = Number(ev.target.value); show(); } },
+    ...ed.pages.map((p, i) => h('option', { value: i }, p.name)));
+  let box = null, start = null;
+  const show = () => {
+    wrap.innerHTML = '';
+    const c = ed.pages[pageIdx].canvas;
+    const view = document.createElement('canvas');
+    view.width = c.width; view.height = c.height;
+    view.getContext('2d').drawImage(c, 0, 0);
+    wrap.append(view, sel);
+    sel.classList.add('hidden'); box = null;
+  };
+  const toPage = ev => {
+    const cv = wrap.querySelector('canvas'); const r = cv.getBoundingClientRect();
+    return { x: (ev.clientX - r.left) * cv.width / r.width, y: (ev.clientY - r.top) * cv.height / r.height, sx: ev.clientX - r.left, sy: ev.clientY - r.top };
+  };
+  wrap.addEventListener('pointerdown', ev => { start = toPage(ev); wrap.setPointerCapture(ev.pointerId); });
+  wrap.addEventListener('pointermove', ev => {
+    if (!start) return;
+    const p = toPage(ev);
+    Object.assign(sel.style, { left: `${Math.min(start.sx, p.sx)}px`, top: `${Math.min(start.sy, p.sy)}px`, width: `${Math.abs(p.sx - start.sx)}px`, height: `${Math.abs(p.sy - start.sy)}px` });
+    sel.classList.remove('hidden');
+    box = { x0: Math.min(start.x, p.x), y0: Math.min(start.y, p.y), x1: Math.max(start.x, p.x), y1: Math.max(start.y, p.y) };
+  });
+  wrap.addEventListener('pointerup', () => { start = null; });
+  back.append(h('div', { class: 'modal wide' },
+    h('h3', {}, `Cut the picture for question ${q.number}`),
+    h('p', { class: 'small muted' }, 'Drag a box around the question (and its options if you want them in the picture).'),
+    pick, h('div', { style: 'margin-top:10px;max-height:65vh;overflow:auto' }, wrap),
+    h('div', { class: 'actions' },
+      h('button', { class: 'btn ghost', onclick: () => back.remove() }, 'Cancel'),
+      h('button', { class: 'btn omr', onclick: async () => {
+        if (!box || box.x1 - box.x0 < 10) return toast('Drag a box first.', 'bad');
+        const r = await loadReader();
+        q._blob = await r.cropToBlob(ed.pages[pageIdx].canvas, box, 4);
+        q._preview = URL.createObjectURL(q._blob); q.saved = false;
+        back.remove(); renderQuestions();
+      } }, 'Use this picture'))));
+  document.body.append(back);
+  show();
+}
+
+async function saveAll() {
+  const btn = $('#saveall');
+  const nums = ed.qs.map(q => q.number);
+  if (nums.some(n => !Number.isInteger(n) || n < 1)) return toast('Every question needs a number of 1 or more.', 'bad');
+  const dup = nums.find((n, i) => nums.indexOf(n) !== i);
+  if (dup) return toast(`Question number ${dup} is used twice.`, 'bad');
+  btn.disabled = true; btn.textContent = 'Saving…';
+  try {
+    const examId = ed.exam.id;
+    // pictures
+    for (const q of ed.qs) {
+      if (!q._blob) continue;
+      const path = `${examId}/${q.id}-${Date.now()}.png`;
+      const { error } = await sb.storage.from(BUCKET).upload(path, q._blob, { contentType: q._blob.type || 'image/png', upsert: true });
+      if (error) throw error;
+      q.image_url = sb.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
+      q._blob = null;
+    }
+    if (ed.deleted.size) {
+      const { error } = await sb.from('ex_questions').delete().in('id', [...ed.deleted]);
+      if (error) throw error;
+      ed.deleted.clear();
+    }
+    const rows = ed.qs.map(q => ({ id: q.id, exam_id: examId, number: q.number, section_key: q.section_key, body: q.body || '',
+      options: [0, 1, 2, 3].map(i => q.options[i] || ''), image_url: q.image_url, body_as_image: !!q.body_as_image && !!q.image_url }));
+    if (rows.length) {
+      const { error } = await sb.from('ex_questions').upsert(rows, { onConflict: 'id' });
+      if (error) throw error;
+    }
+    const keyRows = ed.qs.filter(q => q.correct != null).map(q => ({ question_id: q.id, correct: q.correct, explanation: q.explanation || null }));
+    if (keyRows.length) {
+      const { error } = await sb.from('ex_keys').upsert(keyRows, { onConflict: 'question_id' });
+      if (error) throw error;
+    }
+    const noKey = ed.qs.filter(q => q.correct == null && !q.isNew).map(q => q.id);
+    if (noKey.length) await sb.from('ex_keys').delete().in('question_id', noKey);
+    ed.qs.forEach(q => { q.saved = true; q.isNew = false; });
+    if (ed.finished) await rescore();
+    toast('All saved', 'good');
+  } catch (err) {
+    toast('Save failed: ' + errText(err), 'bad');
+  } finally {
+    btn.disabled = false; btn.textContent = 'Save all';
+    renderQuestions(); renderCounts();
+  }
+}
+
+async function rescore() {
+  const { data, error } = await sb.rpc('ex_rescore_exam', { p_exam: ed.exam.id });
+  if (error) toast(errText(error), 'bad'); else if (data) toast(`Scores worked out again for ${data} submitted sheets.`, 'good');
+}
+
+window.addEventListener('beforeunload', ev => { if (ed.qs.some(q => !q.saved)) { ev.preventDefault(); ev.returnValue = ''; } });
+
+main().catch(e => { app.innerHTML = ''; app.append(h('div', { class: 'card warn' }, errText(e))); });

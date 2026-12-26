@@ -1,0 +1,126 @@
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+import { SUPABASE_URL, SUPABASE_KEY, APP_NAME } from './config.js';
+
+export const configured = !SUPABASE_URL.startsWith('YOUR_');
+export const sb = configured
+  ? createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: true, detectSessionInUrl: true } })
+  : null;
+
+export const $ = (sel, root = document) => root.querySelector(sel);
+export const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+
+export function h(tag, attrs = {}, ...children) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v == null || v === false) continue;
+    if (k === 'class') el.className = v;
+    else if (k === 'html') el.innerHTML = v;
+    else if (k.startsWith('on') && typeof v === 'function') el.addEventListener(k.slice(2), v);
+    else if (k === 'dataset') Object.assign(el.dataset, v);
+    else el.setAttribute(k, v === true ? '' : v);
+  }
+  for (const c of children.flat()) {
+    if (c == null || c === false) continue;
+    el.append(c instanceof Node ? c : document.createTextNode(String(c)));
+  }
+  return el;
+}
+
+export const BN = ['ক', 'খ', 'গ', 'ঘ'];
+export const EN = ['A', 'B', 'C', 'D'];
+export const labelsFor = style => (style === 'en' ? EN : BN);
+
+const BN_DIGITS = '০১২৩৪৫৬৭৮৯';
+export const bnNum = n => String(n).replace(/[0-9]/g, d => BN_DIGITS[d]);
+
+export function fmtMarks(x) {
+  const n = Number(x);
+  return Number.isInteger(n) ? String(n) : n.toFixed(2).replace(/0$/, '');
+}
+
+export function toast(msg, kind = '') {
+  let box = $('#toasts');
+  if (!box) { box = h('div', { id: 'toasts' }); document.body.append(box); }
+  const t = h('div', { class: `toast ${kind}` }, msg);
+  box.append(t);
+  setTimeout(() => t.classList.add('gone'), 3200);
+  setTimeout(() => t.remove(), 3800);
+}
+
+export function errText(e) {
+  return (e && (e.message || e.error_description || e.msg)) || String(e);
+}
+
+export async function getUser() {
+  if (!sb) return null;
+  const { data } = await sb.auth.getSession();
+  return data.session ? data.session.user : null;
+}
+
+export async function getProfile(user) {
+  if (!user) return null;
+  const { data } = await sb.from('ex_profiles').select('*').eq('id', user.id).maybeSingle();
+  return data;
+}
+
+export async function signIn() {
+  const redirectTo = location.href.split('#')[0];
+  const { error } = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo } });
+  if (error) toast(errText(error), 'bad');
+}
+
+export async function signOut() {
+  await sb.auth.signOut();
+  location.href = 'index.html';
+}
+
+// Header with app name, user and sign in/out
+export function renderTopbar(user, profile) {
+  const bar = $('#topbar');
+  if (!bar) return;
+  bar.innerHTML = '';
+  bar.append(
+    h('a', { class: 'brand', href: 'index.html' }, h('span', { class: 'brand-dot' }), APP_NAME),
+    h('div', { class: 'spacer' }),
+    profile && profile.is_admin ? h('a', { class: 'btn ghost small', href: 'admin.html' }, 'Admin') : null,
+    user
+      ? h('div', { class: 'who' },
+          user.user_metadata?.avatar_url ? h('img', { src: user.user_metadata.avatar_url, alt: '', referrerpolicy: 'no-referrer' }) : null,
+          h('span', { class: 'who-name' }, profile?.full_name || user.user_metadata?.full_name || 'Signed in'),
+          h('button', { class: 'btn ghost small', onclick: signOut }, 'Sign out'))
+      : h('button', { class: 'btn small', onclick: signIn }, googleIcon(), 'Sign in with Google'),
+  );
+}
+
+export function googleIcon() {
+  const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  s.setAttribute('viewBox', '0 0 48 48');
+  s.setAttribute('class', 'gicon');
+  s.innerHTML = '<path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/>';
+  return s;
+}
+
+export function notConfiguredBox() {
+  return h('div', { class: 'card warn' },
+    h('h2', {}, 'Almost ready'),
+    h('p', {}, 'The app is not connected to its database yet. Put the Supabase URL and publishable key in js/config.js (see README.md).'));
+}
+
+// Server clock offset in ms (server - local)
+export async function serverOffset() {
+  try {
+    const t0 = Date.now();
+    const { data } = await sb.rpc('ex_server_time');
+    const t1 = Date.now();
+    return new Date(data).getTime() - (t0 + t1) / 2;
+  } catch { return 0; }
+}
+
+export function sectionName(sections, key) {
+  const s = (sections || []).find(x => x.key === key);
+  return s ? (s.name_bn ? `${s.name_bn}` : s.name) : key;
+}
+
+export function qparam(name) {
+  return new URLSearchParams(location.search).get(name);
+}
