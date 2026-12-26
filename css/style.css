@@ -522,3 +522,4 @@ button.chipbtn.on { outline: 2px solid #c0392b; }
 /* 5.8: a picture option keeps its link box, small and quiet under the picture */
 .edq-opt input.figsrc { font-size: 11px; padding: 4px 8px; min-height: 0; height: 28px; color: var(--muted); order: 2; }
 .edq-opt div:has(> input.figsrc) { display: flex; flex-direction: column; gap: 4px; }
+.badge.muted { background: var(--soft, #eee); color: var(--muted); }

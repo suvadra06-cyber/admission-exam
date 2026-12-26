@@ -214,7 +214,14 @@ async function setStatus(status) {
   const { data, error } = await sb.from('ex_exams').update(patch).eq('id', ed.exam.id).select().single();
   if (error) return toast(errText(error), 'bad');
   ed.exam = data; renderEditor();
-  toast(status === 'published' ? 'Published: signed-in users can now take it.' : 'Exam closed.', 'good');
+  // Say what still looks wrong, so it can be fixed while the exam is live.
+  const notes = [];
+  if (status === 'published') {
+    const blank = ed.qs.filter(q => (q.options || []).some(o => !String(o || '').trim())).length;
+    if (blank) notes.push(`${blank} question(s) have an empty option`);
+    for (const s of ed.exam.sections) { const n = ed.qs.filter(q => q.section_key === s.key).length; if (s.count && n !== s.count) notes.push(`${s.name_bn || s.name} has ${n} of ${s.count}`); }
+  }
+  toast(status === 'published' ? `Published: signed-in users can now take it.${notes.length ? ' Check: ' + notes.join(', ') + '.' : ''}` : 'Exam closed.', notes.length ? '' : 'good');
 }
 
 // ---------------------------------------------------------------- upload + read
@@ -570,11 +577,13 @@ function renderCounts() {
   const box = $('#counts'); if (!box) return;
   box.innerHTML = '';
   const chips = ed.exam.sections.map(s => {
-    const n = ed.qs.filter(q => q.section_key === s.key).length;
+    const n = ed.qs.filter(q => q.section_key === s.key && q._keep !== false).length;
     return h('span', { class: `badge ${n === s.count ? '' : 'warn'}` }, `${s.name_bn || s.name}: ${n}/${s.count}`);
   });
   settleFaults();
-  const keyed = ed.qs.filter(q => q.correct != null).length;
+  const kept = ed.qs.filter(q => q._keep !== false);
+  const keyed = kept.filter(q => q.correct != null).length;
+  const offN = ed.qs.length - kept.length;
   const faulty = ed.qs.filter(q => q._faults?.length).length;
   const fixedN = ed.qs.filter(q => q._justFixed).length;
   // A repeated question is not something the AI can fix, so it gets its own button.
@@ -588,10 +597,11 @@ function renderCounts() {
     ed.show === kind ? `${label}: ${n} · show all` : `${label}: ${n}`) : null;
   const faultChip = [viewChip('faulty', faulty, 'Faulty', 'bad'), viewChip('fixed', fixedN, 'Just fixed', '')];
   box.append(h('div', { class: 'card' }, h('h2', {}, '3. Check the questions'),
-    h('div', { class: 'counts' }, ...chips, h('span', { class: `badge ${keyed === ed.qs.length && keyed ? '' : 'warn'}` }, `Answers set: ${keyed}/${ed.qs.length}`), faultChip),
+    h('div', { class: 'counts' }, ...chips, h('span', { class: `badge ${keyed === kept.length && keyed ? '' : 'warn'}` }, `Answers set: ${keyed}/${kept.length}`), faultChip,
+      offN ? h('span', { class: 'badge muted' }, `Unticked: ${offN}`) : null),
     (fixable || repeats.length) && !ed.batch ? h('div', { class: 'faultbar' },
       fixable ? h('button', { class: 'btn ai small', onclick: () => fixFaulty() }, `Fix all ${fixable} faulty with AI`) : null,
-      repeats.length ? h('button', { class: 'btn ghost small', onclick: () => { repeats.forEach(q => { q._keep = false; }); dirty(); renderCounts(); renderQuestions();
+      repeats.length ? h('button', { class: 'btn ghost small', onclick: () => { repeats.forEach(q => { q._keep = false; }); renderCounts(); renderQuestions();
         toast(`Unticked ${repeats.length} repeated question(s). More › Remove unticked deletes them.`); } }, `Untick ${repeats.length} repeated`) : null) : null));
 }
 
@@ -690,8 +700,11 @@ async function fixAll(only, title = 'Fixing') {
 }
 
 async function fixFaulty() {
-  const bad = ed.qs.filter(q => q._faults?.length && q._keep !== false && !q._faults.every(f => /এর সাথে একই/.test(f)));
-  if (!bad.length) return toast(ed.qs.some(q => q._faults) ? 'No faulty questions left.' : 'Find faulty questions first (More › Find faulty questions).', '');
+  const pick = () => ed.qs.filter(q => q._faults?.length && q._keep !== false && !q._faults.every(f => /এর সাথে একই/.test(f)));
+  // Not checked yet: find the faulty ones first, then fix them in the same go.
+  if (!ed.qs.some(q => q._faults) && !ed.checked) { await findFaulty(); if (ed.batch) return; }
+  const bad = pick();
+  if (!bad.length) return toast(ed.qs.some(q => q._faults) ? 'Only repeated questions are left. Untick them to remove.' : 'No faulty question found.', '');
   await fixAll(bad, 'Fixing faulty');
 }
 
@@ -739,7 +752,7 @@ async function findFaulty() {
       if (seen.has(k)) (q._faults ||= []).push(`প্রশ্ন ${seen.get(k).number} এর সাথে একই`); else seen.set(k, q);
     }
   } finally {
-    ed.batch = false;
+    ed.batch = false; ed.checked = true;
     const bad = list.filter(q => q._faults?.length).length;
     ed.show = bad > 0 ? 'faulty' : null;
     renderCounts(); renderQuestionsNow();
@@ -781,7 +794,7 @@ async function suggestSet() {
     toast(errText(err), 'bad');
   } finally {
     clearInterval(creep);
-    ed.batch = false; renderQuestionsNow();
+    ed.batch = false; renderCounts(); renderQuestionsNow();
   }
 }
 
@@ -827,7 +840,7 @@ function renderQuestionsNow() {
     const badge = CHECK_BADGE[q._check];
     const card = h('div', { class: `edq${warn.length ? ' has-warn' : ''}${q._keep === false ? ' dropped' : ''}${q._flash ? ' flash' : ''}${q._busy ? ' busy' : ''}${q._faults?.length ? ' faulty' : ''}`, id: `edq-${q.id}` },
       h('div', { class: 'edq-head' },
-        h('label', { class: 'keep', title: 'Keep this question' }, h('input', { type: 'checkbox', checked: q._keep !== false, onchange: ev => { q._keep = ev.target.checked; card.classList.toggle('dropped', !q._keep); } })),
+        h('label', { class: 'keep', title: 'Keep this question' }, h('input', { type: 'checkbox', checked: q._keep !== false, onchange: ev => { q._keep = ev.target.checked; card.classList.toggle('dropped', !q._keep); dirty(); renderCounts(); } })),
         h('b', {}, 'Q'), h('input', { type: 'number', value: q.number, onchange: ev => { q.number = Number(ev.target.value); dirty(); } }),
         q._orig != null && q._orig !== q.number ? h('span', { class: 'small muted' }, `(printed ${q._orig})`) : null,
         h('select', { onchange: ev => { q.section_key = ev.target.value; dirty(); renderCounts(); } },
