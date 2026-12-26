@@ -224,22 +224,28 @@ Deno.serve(async (req) => {
   const deadline = Date.now() + REQUEST_BUDGET_MS;
   try {
     const auth = req.headers.get('Authorization') || '';
-    if (!auth.startsWith('Bearer ')) return json({ error: 'Sign in first' }, 401);
     const body = await req.json().catch(() => null);
+    if (!body?.test_image && !auth.startsWith('Bearer ')) return json({ error: 'Sign in first' }, 401);
     if (!body?.exam_id) return json({ error: 'Missing exam' }, 400);
     const mode = body.mode === 'explain' ? 'explain' : 'make'; // 'fix' and 'check' are handled inside 'make'
 
     const key = Deno.env.get('GEMINI_API_KEY');
     if (!key) return json({ error: 'The AI helper has no Gemini key yet. The owner pastes it in Supabase > Edge Functions > Secrets as GEMINI_API_KEY.' }, 503);
 
-    // Owner's self-test from the Supabase dashboard (Test button, service role key only):
-    // reads one of the site's own sample pages, so the AI path can be checked without a sign-in.
-    const bearer = auth.slice(7).trim();
-    const serviceKeys = [Deno.env.get('SUPABASE_SERVICE_ROLE_KEY'), ...((Deno.env.get('SUPABASE_SECRET_KEYS') || '').match(/sb_secret_[A-Za-z0-9_-]+/g) || [])]
-      .filter((k): k is string => !!k && k.length > 20);
-    const isService = serviceKeys.some((k) => k === bearer || k === req.headers.get('apikey'));
+    // Owner's self-test from the Supabase dashboard Test button: reads one of the site's own
+    // sample pages. It needs no key; instead each run uses up one of the few runs the owner
+    // allows in the database (table ex_selftest, set from the SQL editor), so it can't be abused.
+    async function selfTestAllowed(): Promise<boolean> {
+      const sk = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
+      const u = Deno.env.get('SUPABASE_URL');
+      if (!sk || !u) return false;
+      const r = await fetch(`${u}/rest/v1/rpc/ex_selftest_take`, {
+        method: 'POST', headers: { apikey: sk, Authorization: `Bearer ${sk}`, 'Content-Type': 'application/json' }, body: '{}',
+      });
+      return r.ok && (await r.json().catch(() => false)) === true;
+    }
     if (body.test_image) {
-      if (!isService) return json({ error: 'Not allowed' }, 403);
+      if (!(await selfTestAllowed())) return json({ error: 'Not allowed' }, 403);
       const path = String(body.test_image);
       if (!/^[a-z0-9_-]+\.(jpg|png)$/.test(path)) return json({ error: 'Bad test image name' }, 400);
       const img = await fetch(`https://suvadra06-cyber.github.io/admission-exam/test/${path}`);
