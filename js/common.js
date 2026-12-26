@@ -79,7 +79,7 @@ export function renderTopbar(user, profile) {
   const bar = $('#topbar');
   if (!bar) return;
   bar.innerHTML = '';
-  bar.append(
+  bar.append(...[
     h('a', { class: 'brand', href: 'index.html' }, h('span', { class: 'brand-dot' }), APP_NAME),
     h('div', { class: 'spacer' }),
     profile && profile.is_admin ? h('a', { class: 'btn ghost small', href: 'admin.html' }, 'Admin') : null,
@@ -89,7 +89,7 @@ export function renderTopbar(user, profile) {
           h('span', { class: 'who-name' }, profile?.full_name || user.user_metadata?.full_name || 'Signed in'),
           h('button', { class: 'btn ghost small', onclick: signOut }, 'Sign out'))
       : h('button', { class: 'btn small', onclick: signIn }, googleIcon(), 'Sign in with Google'),
-  );
+  ].filter(Boolean));
 }
 
 export function googleIcon() {
