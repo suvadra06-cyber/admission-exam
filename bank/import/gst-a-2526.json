@@ -1,1 +1,2017 @@
-{"set":{"id":"gst-a-2526","uni":"gst","unit":"A","year":2025,"label":"GST A ইউনিট ২০২৫-২৬","source":"https://sattacademy.com/গুচ্ছ-বিশ্ববিদ্যালয়-a-ইউনিট-বিজ্ঞান-শাখা-শিক্ষাবর্ষ-২০২৫২০২৬/all/mcq-questions","origin":"past","live":true},"questions":[{"subject":"phy","chapter":"p2-9","body":"কোনো তেজস্ক্রিয় পদার্থের অর্ধায়ু 10 দিন। কত দিনে এর $75\\%$ ক্ষয় হবে?","options":["$20$ দিন","$30$ দিন","$40$ দিন","$50$ দিন"],"answer":0},{"subject":"phy","chapter":"p1-3","body":"সরণ $x=(4t^2+3t)$ m হলে 2 s পরে বেগ কত?","options":["$3$ m s$^{-1}$","$8$ m s$^{-1}$","$19$ m s$^{-1}$","$22$ m s$^{-1}$"],"answer":2},{"subject":"phy","chapter":"p2-10","body":"সক্রিয় অঞ্চলে ট্রানজিস্টরের কোন সংযোগে বিপরীত ঝোঁক দেওয়া হয়?","options":["নিঃসারক-সংগ্রাহক","পীঠ-নিঃসারক","পীঠ-সংগ্রাহক","সবগুলো"],"answer":2},{"subject":"phy","chapter":"p1-7","body":"2 m দৈর্ঘ্য ও 5 mm ব্যাসের তারে টান দেওয়ায় ব্যাস 0.01 mm কমে এবং দৈর্ঘ্য $5\\%$ বাড়ে। পয়সনের অনুপাত কত?","options":["$0.04$","$0.4$","$0.49$","$4.0$"],"answer":0},{"subject":"phy","chapter":"p1-3","body":"ব্যাটে আঘাতের পর বল উল্লম্বের সাথে $30^\\circ$ কোণে 30 m s$^{-1}$ বেগে ওঠে। বলটি কতক্ষণ শূন্যে থাকবে? ($g=9.8$ m s$^{-2}$)","options":["$5.302$ s","$3.061$ s","$6.122$ s","$10.00$ s"],"answer":0},{"subject":"phy","chapter":"p2-8","body":"কম্পটন ক্রিয়ায় ফোটন ইলেকট্রনের সাথে সংঘর্ষের পর ফোটনের তরঙ্গদৈর্ঘ্যের কী হয়?","options":["কমে যায়","বেড়ে যায়","অসীম হয়","কোনোটিই নয়"],"answer":1},{"subject":"phy","chapter":"p1-2","body":"$\\vec F=(2x+y)\\hat i+(x-3y)\\hat j+4z\\hat k$ হলে $\\vec\\nabla\\cdot\\vec F$ = কত?","options":["$3$","$6$","$-5$","$-1$"],"answer":0},{"subject":"phy","chapter":"p1-7","body":"কোনো পদার্থের পয়সনের অনুপাত 0.3 হলে আয়তন গুণাঙ্ক ও ইয়ং গুণাঙ্কের অনুপাত কত?","options":["$\\frac53$","$\\frac75$","$\\frac56$","$\\frac32$"],"answer":2},{"subject":"phy","chapter":"p2-7","body":"বৃষ্টির দিনে পানির উপর তেলের পাতলা স্তরে রং দেখা যায় কেন?","options":["বিচ্ছুরণ","সমবর্তন","ব্যতিচার","অপবর্তন"],"answer":2},{"subject":"phy","chapter":"p1-5","body":"কোনো বস্তুর গতিশক্তি $300\\%$ বাড়ালে ভরবেগ কত শতাংশ বাড়বে?","options":["$75\\%$","$89\\%$","$95\\%$","$100\\%$"],"answer":3},{"subject":"phy","chapter":"p1-4","body":"1 m s$^{-2}$ ত্বরণে নিচে নামা লিফটে 65 kg ভরের ব্যক্তির আপাত ওজন কত? ($g=9.8$ m s$^{-2}$)","options":["$350$ N","$572$ N","$250$ N","কোনোটিই নয়"],"answer":1},{"subject":"phy","chapter":"p2-1","body":"রুদ্ধতাপীয় প্রসারণে গ্যাস ঠান্ডা হয় কেন?","options":["অন্তঃস্থ শক্তি বাড়ে","অন্তঃস্থ শক্তি কমে","অন্তঃস্থ শক্তি অপরিবর্তিত থাকে","তাপমাত্রা বাড়ে"],"answer":1},{"subject":"phy","chapter":"p2-3","body":"$R$ রোধের তামার তারের দৈর্ঘ্য দ্বিগুণ করলে আপেক্ষিক রোধ কী হবে?","options":["দ্বিগুণ","এক-চতুর্থাংশ","চারগুণ","একই থাকবে"],"answer":3},{"subject":"phy","chapter":"p1-6","body":"কোনো গ্রহের ব্যাসার্ধ পৃথিবীর দ্বিগুণ এবং পৃষ্ঠে অভিকর্ষজ ত্বরণ পৃথিবীর চারগুণ। গ্রহটির মুক্তিবেগ পৃথিবীর কত গুণ?","options":["$\\sqrt2$","$2$","$\\sqrt8$","$\\sqrt4$"],"answer":2},{"subject":"phy","chapter":"p2-2","body":"বায়ুতে দুটি আধানের মধ্যে বল $F$। এদের 4 পরাবৈদ্যুতিক ধ্রুবকের মাধ্যমে একই দূরত্বে রাখলে বল কত?","options":["$\\frac F{16}$","$4F$","$\\frac F4$","$F$"],"answer":2},{"subject":"chem","chapter":"c1-4","body":"অম্লীয় $\\mathrm{KMnO_4}$ ও $\\mathrm{H_2C_2O_4}$ এর বিক্রিয়ায় স্বপ্রভাবক কোনটি?","options":["$\\mathrm{MnO_4^-}$","$\\mathrm{K^+}$","$\\mathrm{Mn^{2+}}$","$\\mathrm{C_2O_4^{2-}}$"],"answer":2},{"subject":"chem","chapter":"c1-3","body":"কোন আয়নের ব্যাসার্ধ সবচেয়ে কম?","options":["$\\mathrm{Mg^{2+}}$","$\\mathrm{Al^{3+}}$","$\\mathrm{P^{3-}}$","$\\mathrm{S^{2-}}$"],"answer":1},{"subject":"chem","chapter":"c2-2","body":"$\\mathrm{C_4H_9^+}$ কার্বোক্যাটায়নের কয়টি সমাণু সম্ভব?","options":["$2$","$3$","$4$","$5$"],"answer":2},{"subject":"chem","chapter":"c1-5","body":"কোনটি গ্রিন দ্রাবক?","options":["$\\mathrm{CHCl_3(l)}$","$\\mathrm{CH_2Cl_2(l)}$","$\\mathrm{CCl_4(l)}$","$\\mathrm{CO_2(l)}$"],"answer":3},{"subject":"chem","chapter":"c2-3","body":"কোন গ্যাস সবচেয়ে সহজে তরলীকরণ করা যায়?","options":["$\\mathrm{N_2}$","$\\mathrm{O_2}$","$\\mathrm{CH_4}$","$\\mathrm{NH_3}$"],"answer":3},{"subject":"chem","chapter":"c1-3","body":"কোন মৌলের দ্বিতীয় আয়নীকরণ শক্তি সর্বোচ্চ?","options":["Mg","Al","K","Ca"],"answer":2},{"subject":"chem","chapter":"c2-2","body":"কোন বিক্রিয়ায় প্রোপানোনকে প্রোপেনে রূপান্তর করা যায়?","options":["ক্যানিজারো বিক্রিয়া","অ্যালডল ঘনীভবন","ক্লিমেনসন বিজারণ","উর্টজ বিক্রিয়া"],"answer":2},{"subject":"chem","chapter":"c2-2","body":"কোন পরীক্ষায় মিথানল ও ইথানলকে আলাদা করা যায়?","options":["আয়োডোফর্ম পরীক্ষা","কার্বিল অ্যামিন পরীক্ষা","বেয়ার পরীক্ষা","লুকাস পরীক্ষা"],"answer":0},{"subject":"chem","chapter":"c2-3","body":"A এর ব্যাপন হার B এর 5 গুণ হলে A ও B এর ঘনত্বের অনুপাত কত?","options":["$\\frac1{25}$","$\\frac15$","$25$","$5$"],"answer":0},{"subject":"chem","chapter":"c2-2","body":"কোনটি সবচেয়ে বেশি অম্লীয়?","options":["প্যারা-নাইট্রোফেনল","ফেনল","ইথানল","মিথানল"],"answer":0},{"subject":"chem","chapter":"c1-3","body":"কোন আয়নের জলীয় দ্রবণ বর্ণহীন?","options":["$\\mathrm{Cu^{2+}}$","$\\mathrm{Ni^{2+}}$","$\\mathrm{Fe^{3+}}$","$\\mathrm{Sc^{3+}}$"],"answer":3},{"subject":"chem","chapter":"c1-4","body":"কোন মিশ্রণ বাফার দ্রবণ তৈরি করে?","options":["20 mL 0.1 M $\\mathrm{CH_3COOH}$ + 10 mL 0.1 M NaOH","10 mL 0.1 M $\\mathrm{CH_3COOH}$ + 20 mL 0.1 M NaOH","20 mL 0.1 M $\\mathrm{CH_3COOH}$ + 20 mL 0.1 M NaOH","সবগুলো"],"answer":0},{"subject":"math","chapter":"m1-4","body":"$(2x-ky)^2+8xy+16x-20y=0$ একটি বৃত্ত নির্দেশ করলে $k$ = কত?","options":["$3$","$2$","$4$","$1$"],"answer":1},{"subject":"math","chapter":"m1-10","body":"$y=2x$ রেখা ও $x^2=4y$ পরাবৃত্ত দ্বারা আবদ্ধ ক্ষেত্রের ক্ষেত্রফল কত?","options":["$\\frac{32}3$","$\\frac{64}3$","$\\frac{128}3$","$64$"],"answer":1},{"subject":"math","chapter":"m2-7","body":"$\\sin^{-1}x+\\sin^{-1}y=\\frac{2\\pi}3$ এবং $\\cos^{-1}x-\\cos^{-1}y=\\frac\\pi3$ হলে $x^2+y^2$ = কত?","options":["$1$","$\\frac54$","$2$","$\\frac32$"],"answer":1},{"subject":"math","chapter":"m2-3","body":"$z=x+iy$ এবং $|z-i|=2$ হলে $z$ এর সঞ্চারপথ কী?","options":["বৃত্ত","সরলরেখা","পরাবৃত্ত","উপবৃত্ত"],"answer":0},{"subject":"math","chapter":"m1-8","body":"$f(x)=\\sqrt{196-4x^2}$ এর রেঞ্জ কোনটি?","options":["$[0,7]$","$[0,\\infty)$","$(0,14)$","$[0,14]$"],"answer":3},{"subject":"math","chapter":"m2-4","body":"$x^3-x^2+x-1=0$ এর দুটি মূল 1 ও $i$ হলে অপর মূলটি কত?","options":["$-1$","$0$","$-i^2$","$i^3$"],"answer":3},{"subject":"math","chapter":"m2-6","body":"$x^2=-10y$ পরাবৃত্তের উপকেন্দ্রিক লম্বের দৈর্ঘ্য কত?","options":["$5$","$10$","$20$","$25$"],"answer":1},{"subject":"math","chapter":"m1-8","body":"$f(x)=\\frac{x-3}{2x+1}$, $x\\ne-\\frac12$ হলে $f^{-1}(2)$ = কত?","options":["$\\frac13$","$-\\frac15$","$\\frac15$","$-\\frac53$"],"answer":3},{"subject":"math","chapter":"m2-4","body":"$bx^2+cx+a=0$ এর মূলদ্বয় পরস্পরের বিপরীত সংখ্যা (অন্যোন্যক) ও বিপরীত চিহ্নযুক্ত হলে কোনটি সঠিক?","options":["$a+b=0$","$c+a=0$","$c-a=0$","$b=0$"],"answer":0},{"subject":"math","chapter":"m1-7","body":"$\\sin(3x+10)^\\circ=\\cos(2x-5)^\\circ$ এবং কোণগুলো সূক্ষ্মকোণ হলে $x$ = কত?","options":["$7$","$27$","$17$","$9$"],"answer":2},{"subject":"math","chapter":"m2-3","body":"$1,\\omega,\\omega^2$ এককের তিনটি ঘনমূল হলে $\\frac1\\omega+\\frac1{\\omega^2}+\\frac1{\\omega^3}$ = কত?","options":["$-2$","$-1$","$0$","$1$"],"answer":2}]}
+{
+ "set": {
+  "id": "gst-a-2526",
+  "uni": "gst",
+  "unit": "A",
+  "year": 2025,
+  "label": "GST A ইউনিট ২০২৫-২৬",
+  "source": "https://admissionnotice.com/en/gst-admission-test-question-solution-a-unit-2025-26/",
+  "origin": "past",
+  "live": true,
+  "pattern": {
+   "mark": 1,
+   "neg": 0.25,
+   "min": 90,
+   "of": 150
+  }
+ },
+ "questions": [
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "body": "একটি বস্তুর উপর $(5\\hat i-3\\hat j-2\\hat k)$ N বল প্রয়োগ করায় 7 s সময় পর বেগ $(3\\hat i+2\\hat j+\\hat k)$ m s$^{-1}$ হলে বস্তুটির ক্ষমতা কত?",
+   "options": [
+    "$1$ W",
+    "$3.3$ W",
+    "$7.0$ W",
+    "$23.19$ W"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "ক্ষমতা P = F⃗·v⃗ = 5×3 + (−3)×2 + (−2)×1 = 7 W।"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "body": "কোনো বস্তুর গতিশক্তি $300\\%$ বাড়ালে ভরবেগ কত শতাংশ বাড়বে?",
+   "options": [
+    "$75\\%$",
+    "$89\\%$",
+    "$95\\%$",
+    "$100\\%$"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "p = √(2mK)। K চারগুণ (৩০০% বৃদ্ধি) হলে p দ্বিগুণ, অর্থাৎ ১০০% বৃদ্ধি।"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-3",
+   "body": "একটি গতিশীল বস্তুর সরণের সমীকরণ $x=(4t^2+3t)$ m, 2 s পর বস্তুটির বেগ কত?",
+   "options": [
+    "$3$ m s$^{-1}$",
+    "$8$ m s$^{-1}$",
+    "$19$ m s$^{-1}$",
+    "$22$ m s$^{-1}$"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "v = dx/dt = 8t + 3; t = 2 s এ v = 19 m/s।"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-3",
+   "body": "যদি $R$ রোধ বিশিষ্ট একটি তামার তারের দৈর্ঘ্য দ্বিগুণ করা হয়, তাহলে তার আপেক্ষিক রোধ হবে–",
+   "options": [
+    "দ্বিগুণ",
+    "এক-চতুর্থাংশ",
+    "চারগুণ",
+    "একই"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-10",
+   "body": "ট্রানজিস্টরে বিমুখী ঝোঁক (Reverse bias) প্রদান করা হয় কোন জাংশনে?",
+   "options": [
+    "নিঃসারক-সংগ্রাহক (Emitter-Collector)",
+    "পীঠ-নিঃসারক (Base-Emitter)",
+    "পীঠ-সংগ্রাহক (Base-Collector)",
+    "সবগুলো"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-7",
+   "body": "একটি তারের দৈর্ঘ্য 2 m এবং ব্যাস 5 mm। তারের দৈর্ঘ্য বরাবর একটি বল প্রয়োগ করায় এর ব্যাস 0.01 mm হ্রাস পায় এবং দৈর্ঘ্য $5\\%$ বৃদ্ধি পায়। পয়সনের অনুপাত কত?",
+   "options": [
+    "$0.04$",
+    "$0.4$",
+    "$0.49$",
+    "$4.0$"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "পয়সনের অনুপাত = (Δd/d) ÷ (ΔL/L) = (0.01/5) ÷ 0.05 = 0.04।"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "রুদ্ধতাপীয় সম্প্রসারণের সময় গ্যাস ঠান্ডা হয়, কারণ–",
+   "options": [
+    "অন্তঃস্থ শক্তি বৃদ্ধি পায়",
+    "অন্তঃস্থ শক্তি হ্রাস পায়",
+    "অন্তঃস্থ শক্তি অপরিবর্তিত থাকে",
+    "তাপমাত্রা বৃদ্ধি পায়"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-8",
+   "body": "সরল ছন্দিত গতিতে স্পন্দনরত দুটি কণার সরণ $x_1=A\\sin\\omega t$ এবং $x_2=A\\cos\\omega t$। যেকোনো সময়ে এদের দশা পার্থক্য কত হবে?",
+   "options": [
+    "$2\\pi$",
+    "$\\pi$",
+    "$\\frac{\\pi}{2}$",
+    "$\\frac{\\pi}{4}$"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "body": "80 m উচ্চতা থেকে যদি কোনো বল মেঝেতে পড়ে এবং বলটি $20\\%$ শক্তি মেঝের সাথে প্রতিঘাতে হ্রাস পায়, তবে বলটি মেঝেতে বাড়ি খেয়ে যে উচ্চতায় উঠবে–",
+   "options": [
+    "$60$ m",
+    "$64$ m",
+    "$68$ m",
+    "$72$ m"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "20% শক্তি হারালে বাকি থাকে 80%, তাই mgh₂ = 0.8 mgh₁, h₂ = 0.8 × 80 = 64 m। উৎসের PDF-এ খ অপশন 46 m ছাপা ছিল এবং সেটিই উত্তর দেওয়া ছিল, যা হিসাবের সাথে মেলে না; অপশনটি 64 m করা হয়েছে।"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-8",
+   "body": "কোনো সেকেন্ড দোলকের কার্যকরী দৈর্ঘ্য 1.96 গুণ করলে এর দোলনকাল হবে–",
+   "options": [
+    "$2.8$ s",
+    "$3.4$ s",
+    "$3.92$ s",
+    "$1.44$ s"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "T ∝ √L। সেকেন্ড দোলকের T = 2 s, তাই T' = 2 × √1.96 = 2.8 s।"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-2",
+   "body": "বায়ু মাধ্যমে দুটি চার্জের মধ্যবর্তী বল $F$। এদের 4 পরাবৈদ্যুতিক ধ্রুবক বিশিষ্ট মাধ্যমে স্থাপন করা হলে বল কত হবে?",
+   "options": [
+    "$\\frac{F}{16}$",
+    "$4F$",
+    "$\\frac{F}{4}$",
+    "$F$"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "একটি লিফট 1 m s$^{-2}$ ত্বরণে নিচে নামছে। লিফটের মধ্যে দাঁড়ানো একজন ব্যক্তির ভর 65 kg হলে তিনি যে বল অনুভব করবেন তা হলো– ($g=9.8$ m s$^{-2}$)",
+   "options": [
+    "$350$ N",
+    "$572$ N",
+    "$250$ N",
+    "কোনোটিই নয়"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "নিচে নামা লিফটে অনুভূত বল = m(g − a) = 65 × 8.8 = 572 N।"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-7",
+   "body": "হাইগেনসের তরঙ্গ তত্ত্বের সাহায্যে আলোর কোন ধর্মটি ব্যাখ্যা করা যায় না?",
+   "options": [
+    "প্রতিসরণ",
+    "ব্যতিচার",
+    "অপবর্তন",
+    "সমবর্তন"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-7",
+   "body": "বৃষ্টির দিনে পানির উপর তেলের পাতলা ফিল্ম সুন্দর রং দেখায়। এর কারণ–",
+   "options": [
+    "বিচ্ছুরণ",
+    "সমবর্তন",
+    "ব্যতিচার",
+    "অপবর্তন"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-7",
+   "body": "কোন তরঙ্গের সমবর্তন হয় না?",
+   "options": [
+    "এক্স-রে",
+    "শব্দ তরঙ্গ",
+    "রেডিও তরঙ্গ",
+    "সাধারণ আলো"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-3",
+   "body": "একজন ব্যাটসম্যান একটি ক্রিকেট বলকে ব্যাট দ্বারা আঘাত করলে এটি উল্লম্বের সাথে $30^\\circ$ কোণে 30 m s$^{-1}$ বেগে শূন্যে বিচরণ শুরু করে। বলটি কতক্ষণ শূন্যে থাকবে?",
+   "options": [
+    "$5.302$ s",
+    "$3.061$ s",
+    "$6.122$ s",
+    "$10.00$ s"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "উল্লম্ব উপাংশ = 30 cos30° = 25.98 m/s। উড্ডয়নকাল T = 2u_y/g = 2 × 25.98 ÷ 9.8 ≈ 5.302 s। উৎসের PDF-এ খ (3.061 s, যা আনুভূমিকের সাথে 30° ধরে পাওয়া) দাগানো ছিল; প্রশ্নে কোণ উল্লম্বের সাথে, তাই সঠিক উত্তর ক (sattacademy-ও একই)।"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-8",
+   "body": "একটি ফোটন ও একটি ইলেকট্রনের সংঘর্ষের ফলে ফোটনের তরঙ্গদৈর্ঘ্য–",
+   "options": [
+    "কমে যায়",
+    "বৃদ্ধি পায়",
+    "অসীম হয়",
+    "কোনোটিই নয়"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-6",
+   "body": "একটি গ্রহের ব্যাসার্ধ পৃথিবীর ব্যাসার্ধের দ্বিগুণ। উক্ত গ্রহের পৃষ্ঠে অভিকর্ষজ ত্বরণ পৃথিবীর অভিকর্ষজ ত্বরণের চারগুণ। উক্ত গ্রহের মুক্তিবেগ পৃথিবীর তুলনায় কত গুণ?",
+   "options": [
+    "$\\sqrt2$",
+    "$2$",
+    "$\\sqrt8$",
+    "$\\sqrt4$"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "v_e = √(2gR)। g চারগুণ ও R দ্বিগুণ হলে v_e = √8 গুণ।"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "body": "ধনাত্মক কাজের ক্ষেত্রে বল ও সরণের মধ্যবর্তী কোণ $\\theta$ এর মান–",
+   "options": [
+    "$0^\\circ\\le\\theta<90^\\circ$",
+    "$0^\\circ<\\theta\\le180^\\circ$",
+    "$0^\\circ\\le\\theta<180^\\circ$",
+    "$90^\\circ<\\theta\\le180^\\circ$"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-3",
+   "body": "একটি $3\\,\\Omega$ রোধের তারকে সমবাহু ত্রিভুজের আকারে বাঁকানো হলো। একটি বাহুর দুই প্রান্তের মধ্যে রোধের মান–",
+   "options": [
+    "$1\\,\\Omega$",
+    "$2\\,\\Omega$",
+    "$\\frac32\\,\\Omega$",
+    "$\\frac23\\,\\Omega$"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "প্রতি বাহুর রোধ 1 Ω। এক বাহু (1 Ω) বাকি দুই বাহুর (2 Ω) সাথে সমান্তরালে: 1×2/(1+2) = 2/3 Ω।"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-10",
+   "body": "একটি পাত্রে $0^\\circ$C তাপমাত্রায় কিছু গ্যাস রক্ষিত আছে। আয়তন স্থির রেখে কত তাপমাত্রায় গ্যাসের চাপ $0^\\circ$C তাপমাত্রার চাপের এক-তৃতীয়াংশ হবে?",
+   "options": [
+    "$91$ K",
+    "$71$ K",
+    "$51$ K",
+    "$111$ K"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "স্থির আয়তনে P ∝ T। P এক-তৃতীয়াংশ হলে T = 273/3 = 91 K।"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-8",
+   "body": "সরলছন্দিত স্পন্দন সম্পন্ন কণার সর্বোচ্চ বেগ ও সর্বোচ্চ ত্বরণ যথাক্রমে 16 m s$^{-1}$ এবং 24 m s$^{-2}$ হলে কৌণিক কম্পাঙ্ক কত?",
+   "options": [
+    "$\\frac23$ rad s$^{-1}$",
+    "$\\frac32$ rad s$^{-1}$",
+    "$\\frac{4\\pi}{3}$ rad s$^{-1}$",
+    "$\\frac{3\\pi}{4}$ rad s$^{-1}$"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "v_max = Aω, a_max = Aω², তাই ω = 24/16 = 3/2 rad/s।"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-9",
+   "body": "কোনো একটি তেজস্ক্রিয় পদার্থের অর্ধায়ু 10 দিন। কত দিনে ঐ পদার্থের $75\\%$ ক্ষয়প্রাপ্ত হয়?",
+   "options": [
+    "$20$ দিন",
+    "$30$ দিন",
+    "$40$ দিন",
+    "$50$ দিন"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "75% ক্ষয় মানে বাকি 25% = দুইটি অর্ধায়ু = 20 দিন।"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-2",
+   "body": "যদি $\\vec F=(2x+y)\\hat i+(x-3y)\\hat j+(4z)\\hat k$ হয়, তবে তার ডাইভারজেন্স কত?",
+   "options": [
+    "$3$",
+    "$6$",
+    "$-5$",
+    "$-1$"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "∇·F⃗ = ∂(2x+y)/∂x + ∂(x−3y)/∂y + ∂(4z)/∂z = 2 − 3 + 4 = 3।"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-7",
+   "body": "একটি পদার্থের পয়সনের অনুপাত 0.3 হলে, এর আয়তন স্থিতিস্থাপক গুণাঙ্ক ও ইয়ং গুণাঙ্কের অনুপাত কত?",
+   "options": [
+    "$\\frac53$",
+    "$\\frac75$",
+    "$\\frac56$",
+    "$\\frac32$"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "K = Y/[3(1 − 2σ)], তাই K/Y = 1/(3 × 0.4) = 5/6।"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "কোন অণুর শূন্য ডাইপোল মোমেন্ট আছে?",
+   "options": [
+    "$\\mathrm{NH_3}$",
+    "$\\mathrm{H_2O}$",
+    "$\\mathrm{BF_3}$",
+    "$\\mathrm{SO_2}$"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "অম্লীয় $\\mathrm{KMnO_4}$ এবং $\\mathrm{H_2C_2O_4}$ এর বিক্রিয়ায় কোনটি স্বপ্রভাবক হিসাবে কাজ করে?",
+   "options": [
+    "$\\mathrm{MnO_4^-}$",
+    "$\\mathrm{K^+}$",
+    "$\\mathrm{Mn^{2+}}$",
+    "$\\mathrm{C_2O_4^{2-}}$"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "কোন আয়নের আয়নিক ব্যাসার্ধ সবচেয়ে কম?",
+   "options": [
+    "$\\mathrm{Mg^{2+}}$",
+    "$\\mathrm{Al^{3+}}$",
+    "$\\mathrm{P^{3-}}$",
+    "$\\mathrm{S^{2-}}$"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "$\\mathrm{C_4H_9^+}$ আয়নটি কয়টি আইসোমারিক আয়ন দেয়?",
+   "options": [
+    "$2$",
+    "$3$",
+    "$4$",
+    "$5$"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "C₄H₉⁺ এর চারটি গঠন: n-বিউটাইল, sec-বিউটাইল, আইসোবিউটাইল ও tert-বিউটাইল ক্যাটায়ন।"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "$\\mathrm{3H_2(g)+N_2(g)\\rightleftharpoons 2NH_3(g)}$, এই তাপোৎপাদী বিক্রিয়ায় নিচের কোন পরিবর্তনে সাম্যাবস্থা ডানদিকে যাবে?",
+   "options": [
+    "তাপ বৃদ্ধি করলে",
+    "চাপ কমালে",
+    "$\\mathrm{NH_3}$ যোগ করলে",
+    "HCl যোগ করলে"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "HCl যোগ করলে NH₃ এর সাথে বিক্রিয়া করে NH₄Cl হয়, NH₃ কমে যায়, তাই সাম্যাবস্থা ডানে সরে।"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-5",
+   "body": "কোনটি গ্রিন দ্রাবক?",
+   "options": [
+    "$\\mathrm{CHCl_3}(l)$",
+    "$\\mathrm{CH_2Cl_2}(l)$",
+    "$\\mathrm{CCl_4}(l)$",
+    "$\\mathrm{CO_2}(l)$"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "কোন গ্যাসটি সবচেয়ে সহজে তরলীকরণ করা যায়?",
+   "options": [
+    "$\\mathrm{N_2}$",
+    "$\\mathrm{O_2}$",
+    "$\\mathrm{CH_4}$",
+    "$\\mathrm{NH_3}$"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "$K_{IP}$ এবং $K_{SP}$ যথাক্রমে আয়নিক গুণফল এবং দ্রাব্যতা গুণফল হলে অধঃক্ষেপণের জন্য কোন সম্পর্কটি সঠিক?",
+   "options": [
+    "$K_{IP}<K_{SP}$",
+    "$K_{IP}>K_{SP}$",
+    "$K_{IP}=K_{SP}$",
+    "কোনোটিই নয়"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "কোন মৌলের দ্বিতীয় আয়নীকরণ শক্তি সর্বোচ্চ?",
+   "options": [
+    "Mg",
+    "Al",
+    "K",
+    "Ca"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "$\\mathrm{[Cu(NH_3)_4]^{2+}}$ আয়নে $\\mathrm{Cu^{2+}}$ এবং $\\mathrm{NH_3}$ এর মধ্যে কোন বন্ধন বিদ্যমান?",
+   "options": [
+    "সমযোজী বন্ধন",
+    "আয়নিক বন্ধন",
+    "সন্নিবেশ বন্ধন",
+    "হাইড্রোজেন বন্ধন"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "নিচের কোন বিক্রিয়ার মাধ্যমে প্রোপানোনকে প্রোপেনে পরিবর্তন করা যায়?",
+   "options": [
+    "ক্যানিজারো বিক্রিয়া",
+    "অ্যালডল ঘনীভবন",
+    "ক্লিমেনসন বিজারণ",
+    "উর্টজ বিক্রিয়া"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "কোন পরীক্ষা মিথানল ও ইথানলের মধ্যে পার্থক্য করতে পারে?",
+   "options": [
+    "আয়োডোফর্ম",
+    "কার্বিল-অ্যামিন",
+    "বেয়ার",
+    "লুকাস বিকারক"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "যদি A এর ব্যাপনহার B এর ব্যাপনহারের 5 গুণ হয়, A এবং B এর ঘনত্বের অনুপাত কত?",
+   "options": [
+    "$\\frac{1}{25}$",
+    "$\\frac15$",
+    "$25$",
+    "$5$"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "r ∝ 1/√ρ, তাই ρ_A/ρ_B = (r_B/r_A)² = 1/25।"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "কোন যৌগটি সবচেয়ে বেশি অম্লীয়?",
+   "options": [
+    "প্যারা-নাইট্রোফেনল",
+    "ফেনল",
+    "ইথানল",
+    "মিথানল"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "কোন আয়নটির জলীয় দ্রবণ বর্ণহীন?",
+   "options": [
+    "$\\mathrm{Cu^{2+}}$",
+    "$\\mathrm{Ni^{2+}}$",
+    "$\\mathrm{Fe^{3+}}$",
+    "$\\mathrm{Sc^{3+}}$"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "নিচের কোন মিশ্রণ বাফার দ্রবণ তৈরি করে?",
+   "options": [
+    "20 mL 0.1 M $\\mathrm{CH_3COOH}$ + 10 mL 0.1 M NaOH",
+    "10 mL 0.1 M $\\mathrm{CH_3COOH}$ + 20 mL 0.1 M NaOH",
+    "20 mL 0.1 M $\\mathrm{CH_3COOH}$ + 20 mL 0.1 M NaOH",
+    "সবগুলো"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "কোন যৌগে কাইরাল কেন্দ্র আছে?",
+   "options": [
+    "2-মিথাইল-2-বিউটানল",
+    "2-মিথাইল-1-বিউটানল",
+    "3-পেন্টানল",
+    "3-মিথাইল-1-বিউটানল"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "কাইরাল কার্বনে চারটি ভিন্ন গ্রুপ থাকে। 2-মিথাইল-1-বিউটানলের C-2 এ H, CH₃, C₂H₅ ও CH₂OH আছে। উৎসের PDF-এ গ অপশন 2-পেন্টানল ছিল, যাও কাইরাল (দুইটি সঠিক উত্তর হয়ে যায়); তাই গ অপশন 3-পেন্টানল করা হয়েছে, যা কাইরাল নয়।"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-4",
+   "body": "আলোক রাসায়নিক স্মগ তৈরিতে কোনটি ভূমিকা রাখে না?",
+   "options": [
+    "$\\mathrm{O_3}$",
+    "$\\mathrm{CO_2}$",
+    "$\\mathrm{NO_2}$",
+    "CFC"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "আলোক রাসায়নিক স্মগে O₃, NO₂ ও হাইড্রোকার্বন অংশ নেয়। CFC ওজোন স্তর ক্ষয় করে, স্মগে ভূমিকা রাখে না (CO₂-ও সরাসরি অংশ নেয় না; উৎসের উত্তর রাখা হয়েছে)।"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-5",
+   "body": "কোন অক্সাইডকে হাইড্রোজেন গ্যাস দ্বারা বিজারিত করা যায়?",
+   "options": [
+    "$\\mathrm{Na_2O}$",
+    "MgO",
+    "PbO",
+    "CuO"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "H₂ কম সক্রিয় ধাতুর অক্সাইড বিজারিত করে: CuO + H₂ → Cu + H₂O। (উত্তপ্ত PbO-ও বিজারিত হয়; উৎসের উত্তর রাখা হয়েছে।)"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-5",
+   "body": "কোনটি ন্যানোকণা নয়?",
+   "options": [
+    "গ্রাফাইট",
+    "গ্রাফিন",
+    "কার্বন ন্যানোটিউব",
+    "ফুলারিন"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "হ্যালোজেনের ভৌত অবস্থা পরিবর্তনের জন্য কোনটি দায়ী?",
+   "options": [
+    "সমযোজী বন্ধন",
+    "সন্নিবেশ বন্ধন",
+    "হাইড্রোজেন বন্ধন",
+    "ভ্যান্ডারওয়ালস বন্ধন"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-5",
+   "body": "কোনটি জারক ও বিজারক উভয়রূপে কাজ করে?",
+   "options": [
+    "$\\mathrm{H_2S}$",
+    "KI",
+    "$\\mathrm{SO_2}$",
+    "$\\mathrm{H_2SO_4}$"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "40 mL 0.1 M $\\mathrm{Fe^{2+}}$ এর জলীয় দ্রবণকে টাইট্রেশন করতে 0.1 M $\\mathrm{KMnO_4}$ এর জলীয় দ্রবণের আয়তন কত লাগবে?",
+   "options": [
+    "$4$ mL",
+    "$5$ mL",
+    "$8$ mL",
+    "$10$ mL"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "MnO₄⁻ + 5Fe²⁺: 40 × 0.1 = 4 mmol Fe²⁺ এর জন্য 0.8 mmol MnO₄⁻, অর্থাৎ 0.8 ÷ 0.1 = 8 mL।"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "কোন যৌগে আয়নিক, সমযোজী এবং সন্নিবেশ বন্ধন আছে?",
+   "options": [
+    "$\\mathrm{CH_4}$",
+    "$\\mathrm{CS_2}$",
+    "$\\mathrm{KBF_4}$",
+    "KCN"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "KBF₄ এ K⁺ ও BF₄⁻ এর মধ্যে আয়নিক, B–F সমযোজী এবং F⁻ → BF₃ সন্নিবেশ বন্ধন।"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "কোন যৌগটিতে $\\mathrm{CH_3\\text{-}X}$ বন্ধন এনথালপি সবচেয়ে কম?",
+   "options": [
+    "$\\mathrm{CH_3F}$",
+    "$\\mathrm{CH_3Cl}$",
+    "$\\mathrm{CH_3Br}$",
+    "$\\mathrm{CH_3I}$"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-1",
+   "body": "$\\lvert5-2x\\rvert\\le4$ অসমতাটির সমাধান হবে–",
+   "options": [
+    "$-1\\le x\\le9$",
+    "$-\\frac12\\le x\\le\\frac92$",
+    "$\\frac92\\ge x\\ge\\frac12$",
+    "$-\\frac12<x<\\frac92$"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "−4 ≤ 5 − 2x ≤ 4, তাই 1/2 ≤ x ≤ 9/2।"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-8",
+   "body": "$f(x)=\\lvert\\sin x\\rvert$ হলে $f(x)$ এর সর্বোচ্চ ও সর্বনিম্ন মান যথাক্রমে–",
+   "options": [
+    "$0,\\,-1$",
+    "$1,\\,-1$",
+    "$1,\\,0$",
+    "$2,\\,-2$"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-4",
+   "body": "$k$ এর মান কত হলে $(2x-ky)^2+8xy+16x-20y=0$ সমীকরণটি একটি বৃত্ত নির্দেশ করবে?",
+   "options": [
+    "$3$",
+    "$2$",
+    "$4$",
+    "$1$"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "বৃত্তে x² ও y² এর সহগ সমান: k² = 4, এবং xy পদ শূন্য: 8 − 4k = 0, তাই k = 2।"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-5",
+   "body": "$\\left(2x^2-\\frac{1}{4x}\\right)^{11}$ এর বিস্তৃতিতে $x^7$ এর সহগ হবে–",
+   "options": [
+    "$-\\frac{231}{8}$",
+    "$231$",
+    "$\\frac{231}{4}$",
+    "$\\frac{231}{8}$"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "সাধারণ পদে x এর ঘাত 22 − 3r = 7, তাই r = 5। সহগ = ¹¹C₅ × 2⁶ × (−1/4)⁵ = −231/8। উৎসের PDF-এ রাশিটি (2x − 1/(4x))¹¹ ছাপা ছিল, যাতে x⁷ পদই আসে না; উত্তরের সাথে মিলিয়ে 2x² করা হয়েছে।"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-9",
+   "body": "যদি $y=\\cos^2x\\tan x$ হয়, তবে $x=\\pi$ বিন্দুতে $\\frac{dy}{dx}$ এর মান হবে–",
+   "options": [
+    "$1$",
+    "$-1$",
+    "$2$",
+    "$-2$"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "y = cos²x·tan x = sin x·cos x = ½ sin 2x, তাই dy/dx = cos 2x। x = π এ cos 2π = 1। উৎসের PDF-এ x = 1 ছাপা ছিল (তাতে কোনো অপশন মেলে না) এবং উত্তর দাগানো ছিল না; তাই x = π করা হয়েছে।"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-10",
+   "body": "সরলরেখা $y=2x$ এবং পরাবৃত্ত $x^2=4y$ দ্বারা আবদ্ধ অংশের ক্ষেত্রফল হবে–",
+   "options": [
+    "$\\frac{32}{3}$",
+    "$\\frac{64}{3}$",
+    "$\\frac{128}{3}$",
+    "$64$"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "ছেদবিন্দু x = 0 ও 8। ক্ষেত্রফল = ∫₀⁸ (2x − x²/4) dx = 64 − 128/3 = 64/3।"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-7",
+   "body": "যদি $\\sin^{-1}x+\\sin^{-1}y=\\frac{2\\pi}{3}$ এবং $\\cos^{-1}x-\\cos^{-1}y=\\frac{\\pi}{3}$ হয়, তবে $x^2+y^2$ এর মান হবে–",
+   "options": [
+    "$1$",
+    "$\\frac54$",
+    "$2$",
+    "$\\frac32$"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "দ্বিতীয় সমীকরণ থেকে sin⁻¹y − sin⁻¹x = π/3। দুটি মিলিয়ে sin⁻¹y = π/2, sin⁻¹x = π/6; x = ½, y = 1, তাই x² + y² = 5/4।"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-6",
+   "body": "পরাবৃত্ত $y^2=4ax\\;(a>0)$ এবং বৃত্ত $x^2+y^2+2bx=0\\;(b>0)$ পরস্পরকে কোন বিন্দুতে স্পর্শ করে?",
+   "options": [
+    "$(0,\\,0)$",
+    "$(a,\\,2a)$",
+    "$(-b,\\,0)$",
+    "$(-2b,\\,0)$"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "পরাবৃত্তের শীর্ষ মূলবিন্দুতে এবং সেখানে স্পর্শক y-অক্ষ। বৃত্তটিও মূলবিন্দু দিয়ে যায় এবং এর কেন্দ্র (−b, 0) x-অক্ষে, তাই সেখানে এর স্পর্শকও y-অক্ষ। উৎসের PDF-এ প্রশ্নটি ছিল a ও b এর সম্পর্ক নিয়ে, কিন্তু বক্ররেখা দুটি যেকোনো a, b তে মূলবিন্দুতে স্পর্শ করে, তাই কোনো একটি সম্পর্ক বের হয় না; প্রশ্নটি স্পর্শবিন্দু নিয়ে করা হয়েছে।"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-10",
+   "body": "$\\int_0^4 f(x)\\,dx=6$ হলে $\\int_{-1}^{3} f(x+1)\\,dx$ এর মান হবে–",
+   "options": [
+    "$5$",
+    "$7$",
+    "$0$",
+    "$6$"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "x + 1 = t ধরলে সীমা 0 থেকে 4, তাই মান 6।"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-9",
+   "body": "কোন ব্যবধিতে ফাংশন $f(x)=\\frac{x}{x^2+1}$ ক্রমবর্ধমান?",
+   "options": [
+    "$(-\\infty,0)$",
+    "$(-1,1)$",
+    "$(0,\\infty)$",
+    "$(-1,\\infty)$"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "f'(x) = (1 − x²)/(x² + 1)² > 0 যখন −1 < x < 1।"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-4",
+   "body": "$3x+4y=k$ রেখাটি $x^2+y^2=10x$ বৃত্তকে স্পর্শ করলে $k$ এর মান হবে–",
+   "options": [
+    "$40,\\,-10$",
+    "$40,\\,10$",
+    "$-40,\\,11$",
+    "$25,\\,-6$"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "কেন্দ্র (5, 0), ব্যাসার্ধ 5। |15 − k|/5 = 5, তাই k = 40 বা −10।"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-3",
+   "body": "$z=1-\\dfrac{i}{1-\\frac{1}{1+i}}$ জটিল সংখ্যার মডুলাস ও আর্গুমেন্ট হবে–",
+   "options": [
+    "$1,\\,0$",
+    "$1,\\,\\frac{\\pi}{2}$",
+    "$1,\\,\\pi$",
+    "$1,\\,\\frac{3\\pi}{2}$"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "1/(1+i) = (1−i)/2, 1 − (1−i)/2 = (1+i)/2, i ÷ (1+i)/2 = 1 + i, তাই z = −i। মডুলাস 1, আর্গুমেন্ট −π/2 অর্থাৎ 3π/2।"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-4",
+   "body": "$r=2a\\cos\\theta$ বৃত্তের কেন্দ্র হবে–",
+   "options": [
+    "$(-a,\\,a)$",
+    "$(0,\\,0)$",
+    "$(a,\\,0)$",
+    "$(-a,\\,0)$"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-3",
+   "body": "যদি $z=x+iy$ এবং $\\lvert z-i\\rvert=2$ হয়, তাহলে এটি কোন জ্যামিতিক স্থান নির্দেশ করে?",
+   "options": [
+    "বৃত্ত",
+    "সরলরেখা",
+    "পরাবৃত্ত",
+    "উপবৃত্ত"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-3",
+   "body": "যদি $a=\\frac{1+i}{\\sqrt2}$ হয়, তবে $a^6$ হবে–",
+   "options": [
+    "$1$",
+    "$-1$",
+    "$i$",
+    "$-i$"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "a = cos(π/4) + i sin(π/4), a⁶ = cos(3π/2) + i sin(3π/2) = −i।"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-5",
+   "body": "${}^{2m}P_3=2\\times{}^{m}P_4$ হলে $m$ এর মান হবে–",
+   "options": [
+    "$4$",
+    "$6$",
+    "$8$",
+    "$10$"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "4m(2m−1)(m−1) = 2m(m−1)(m−2)(m−3) থেকে m² − 9m + 8 = 0, m = 8।"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-8",
+   "body": "$f(x)=\\sqrt{196-4x^2}$ ফাংশনের রেঞ্জ হবে–",
+   "options": [
+    "$[0,\\,7]$",
+    "$[0,\\,\\infty)$",
+    "$(0,\\,14)$",
+    "$[0,\\,14]$"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-4",
+   "body": "$x^3-x^2+x-1=0$ সমীকরণের দুইটি মূল 1 ও $i$ হলে অন্য মূলের মান হবে–",
+   "options": [
+    "$-1$",
+    "$0$",
+    "$-i^2$",
+    "$i^3$"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "মূলগুলোর গুণফল = 1, তাই 1 × i × r = 1, r = −i = i³।"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-6",
+   "body": "$x^2=-10y$ পরাবৃত্তের উপকেন্দ্রিক লম্বের দৈর্ঘ্য হবে–",
+   "options": [
+    "$5$",
+    "$10$",
+    "$20$",
+    "$25$"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-4",
+   "body": "$x^2+y^2=\\alpha(x+2y)$ বৃত্তের ব্যাসার্ধ হবে–",
+   "options": [
+    "$\\frac{\\alpha}{2}$",
+    "$\\sqrt{\\alpha}$",
+    "$\\frac{\\sqrt5}{2}\\alpha$",
+    "$\\alpha^2$"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "x² + y² − αx − 2αy = 0, কেন্দ্র (α/2, α), ব্যাসার্ধ √(α²/4 + α²) = (√5/2)α। উৎসের PDF-এ সমীকরণ ও অপশন অস্পষ্ট ছাপা ছিল; এভাবে লেখা হয়েছে।"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-8",
+   "body": "যদি $f(x)=\\frac{x-3}{2x+1}$ এবং $x\\ne-\\frac12$ হয়, তাহলে $f^{-1}(2)$ এর মান–",
+   "options": [
+    "$\\frac13$",
+    "$-\\frac15$",
+    "$\\frac15$",
+    "$-\\frac53$"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "(x − 3)/(2x + 1) = 2 থেকে x = −5/3।"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-4",
+   "body": "$bx^2+cx+a=0$ সমীকরণটির মূলদ্বয় একটি অপরটির উল্টো ও বিপরীত চিহ্নযুক্ত হলে নিচের কোনটি সঠিক?",
+   "options": [
+    "$a+b=0$",
+    "$c+a=0$",
+    "$c-a=0$",
+    "$b=0$"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "মূলদ্বয় α ও −1/α হলে গুণফল −1 = a/b, তাই a + b = 0।"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "$y=mx+c$ কার্তেসীয় সমীকরণটির পোলার সমীকরণ হবে–",
+   "options": [
+    "$r=mc$",
+    "$r\\tan\\theta=c$",
+    "$r(\\tan\\theta-m)=c\\sec\\theta$",
+    "$r\\sin2\\theta=3$"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "x = r cosθ, y = r sinθ বসালে r(sinθ − m cosθ) = c, cosθ দিয়ে ভাগ করলে r(tanθ − m) = c secθ।"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-7",
+   "body": "যদি $\\sin(3x+10)^\\circ=\\cos(2x-5)^\\circ$ হয় এবং কোণগুলো সূক্ষ্মকোণ হয়, তবে $x$ এর মান হবে–",
+   "options": [
+    "$7$",
+    "$27$",
+    "$17$",
+    "$9$"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "sin A = cos B এবং কোণ সূক্ষ্ম হলে A + B = 90°: 5x + 5 = 90, x = 17।"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-3",
+   "body": "$1,\\omega,\\omega^2$ এককের তিনটি ঘনমূল হলে, $\\frac1\\omega+\\frac1{\\omega^2}-\\frac1{\\omega^3}$ এর মান হবে–",
+   "options": [
+    "$-2$",
+    "$-1$",
+    "$0$",
+    "$1$"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "1/ω = ω², 1/ω² = ω, 1/ω³ = 1; তাই ω² + ω − 1 = −1 − 1 = −2।"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-2",
+   "body": "হাফিজের উচ্চতা ৫ ফুট ৪ ইঞ্চি এবং ওজন ৬৫ কেজি। তার BMI প্রায় কত?",
+   "options": [
+    "২৩.৫",
+    "২৪.০১",
+    "২৪.৮",
+    "২৫.১৫"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-12",
+   "body": "XX-XO পদ্ধতিতে লিঙ্গ নির্ধারণ হয় কোন প্রাণীতে?",
+   "options": [
+    "ঘাসফড়িং",
+    "ড্রসোফিলা",
+    "গিনিপিগ",
+    "মানুষ"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "হেপাটাইটিস নির্ণয়ে কোন পরীক্ষাটি করা হয়?",
+   "options": [
+    "এইচবি সারফেস অ্যান্টিজেন",
+    "প্লাটিলেট",
+    "অ্যান্টিবডি",
+    "সবগুলোই"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "ঘাসফড়িং-এর ম্যাক্সিলার কাজ নয় কোনটি?",
+   "options": [
+    "খাবারের স্বাদ গ্রহণ",
+    "খাবার ধরে রাখা",
+    "খাদ্য চূর্ণকরণ",
+    "খাদ্য লালার সাথে মেশানো"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "প্রাণীজগতের বৃহত্তম Phylum কোনটি?",
+   "options": [
+    "Arthropoda",
+    "Porifera",
+    "Mollusca",
+    "Annelida"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-6",
+   "body": "পুষ্পপুট পাওয়া যায় কোনটিতে?",
+   "options": [
+    "সরিষাফুল",
+    "পেঁয়াজ",
+    "ধুতুরা",
+    "জবা"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "ইন্টারফেরন প্রধানত কোন ধরনের সংক্রমণের বিরুদ্ধে দেহকে সাহায্য করে?",
+   "options": [
+    "ব্যাকটেরিয়া সংক্রমণ",
+    "ভাইরাস সংক্রমণ",
+    "ছত্রাক সংক্রমণ",
+    "পরজীবী সংক্রমণ"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-6",
+   "body": "Malvaceae গোত্রের বৈশিষ্ট্য নয় কোনটি?",
+   "options": [
+    "পাতা সরল, একান্তর",
+    "পরাগধানী একপ্রকোষ্ঠী ও বৃক্কাকার",
+    "পরাগরেণু বৃহৎ ও কণ্টকিত",
+    "মূল অস্থানিক ও গুচ্ছাকার"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "‘Suicidal bag of the cell’ কোনটি?",
+   "options": [
+    "গলজি বডি",
+    "লাইসোজোম",
+    "মাইটোকন্ড্রিয়া",
+    "ভ্যাকুয়োল"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "অক্সিডেটিভ ফসফোরাইলেশন সংঘটিত হয়–",
+   "options": [
+    "ক্লোরোপ্লাস্টে",
+    "প্লাস্টিডে",
+    "মাইটোকন্ড্রিয়ায়",
+    "সাইটোপ্লাজমে"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-2",
+   "body": "কোনটি অগ্ন্যাশয় রসের এনজাইম নয়?",
+   "options": [
+    "ট্রিপসিন",
+    "লাইপেজ",
+    "টায়ালিন",
+    "মল্টেজ"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-11",
+   "body": "কোন হরমোন রক্তের ক্যালসিয়ামের মাত্রা নিয়ন্ত্রণ করে?",
+   "options": [
+    "গ্লুকাগন",
+    "ইনসুলিন",
+    "থাইরক্সিন",
+    "থাইরোক্যালসিটোনিন"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-6",
+   "body": "কোনটি Poaceae গোত্রের ফল?",
+   "options": [
+    "সিলিকুয়া",
+    "ক্যাপসিউল",
+    "লোমেন্টাম",
+    "ক্যারিঅপসিস"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "হাইড্রার কোন ধরনের চলনকে অ্যামিবয়েড চলন বলা হয়?",
+   "options": [
+    "লুপিং",
+    "সমারসল্টিং",
+    "গ্লাইডিং",
+    "সুইমিং"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "body": "মানবদেহের হৃদযন্ত্রের কোনটিকে পেসমেকার বলে?",
+   "options": [
+    "AVN",
+    "SAN",
+    "BOH",
+    "PF"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-6",
+   "body": "পদ্ম ফুলের বৈজ্ঞানিক নাম কোনটি?",
+   "options": [
+    "*Nelumbo nucifera*",
+    "*Nymphaea nouchali*",
+    "*Rosa centifolia*",
+    "*Hibiscus rosa-sinensis*"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-11",
+   "body": "কোন উদ্ভিদ হরমোনকে স্ট্রেস-হরমোন বলা হয়?",
+   "options": [
+    "Auxin",
+    "Cytokinin",
+    "Abscisic acid",
+    "Gibberellin"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-5",
+   "body": "কোনটি ভাইরাসজনিত রোগ?",
+   "options": [
+    "যক্ষ্মা (Tuberculosis)",
+    "কলেরা (Cholera)",
+    "জলাতঙ্ক (Rabies)",
+    "ধনুষ্টংকার (Tetanus)"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-12",
+   "body": "*Homo sapiens* প্রজাতির ক্ষেত্রে কোনটি সত্য নয়?",
+   "options": [
+    "অটোসোম ক্রোমোজোম ৪৪টি",
+    "হ্যাপ্লয়েড ক্রোমোজোম ২৩ জোড়া",
+    "হ্যাপ্লয়েড ক্রোমোজোম ২৩টি",
+    "ডিপ্লয়েড ক্রোমোজোম ২৩ জোড়া"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "body": "হেপারিন কী ধরনের রাসায়নিক উপাদান?",
+   "options": [
+    "লিপোপ্রোটিন",
+    "মিউকোপ্রোটিন",
+    "ফসফোপ্রোটিন",
+    "ফ্ল্যাভোপ্রোটিন"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "কোনটি ত্রিস্তরীয় ও অ্যাসিলোমেট প্রাণী?",
+   "options": [
+    "কেঁচো",
+    "গোলকৃমি",
+    "ফিতাকৃমি",
+    "শামুক"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-10",
+   "body": "পার্থেনোজেনেসিসের ক্ষেত্রে স্ত্রীরেণু মাতৃকোষ বিভাজিত হয় কোন প্রক্রিয়ায়?",
+   "options": [
+    "মাইটোসিস",
+    "মিয়োসিস",
+    "অ্যামাইটোসিস",
+    "দ্বিবিভাজন"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-12",
+   "body": "কোনটি জিনের বৈশিষ্ট্য প্রকাশ করে?",
+   "options": [
+    "অ্যালিল",
+    "ক্রোমোজোম",
+    "জিনোটাইপ",
+    "ফিনোটাইপ"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "মানুষের দেহে দাদরোগ সৃষ্টি হয় কোন ছত্রাকের আক্রমণে?",
+   "options": [
+    "*Trichophyton rubrum*",
+    "*Absidia corymbifera*",
+    "*Microsporum*",
+    "*Candida albicans*"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-2",
+   "body": "Kupffer কোষের কাজ কী?",
+   "options": [
+    "ইনসুলিন নিঃসরণ",
+    "ফ্যাগোসাইটোসিস",
+    "পিত্ত উৎপাদন",
+    "ইউরিয়া সংশ্লেষণ"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-1",
+   "body": "‘মহত্ত্বের কাহিনি আমাদের অনেক আছে।’ ‘বিলাসী’ গল্পের এই বাক্য কোন ভাব প্রকাশ করছে?",
+   "options": [
+    "ব্যঙ্গ",
+    "প্রশংসা",
+    "ক্ষোভ",
+    "নিন্দা"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-2",
+   "body": "কোন শব্দটি উপসর্গযোগে গঠিত নয়?",
+   "options": [
+    "পরাজয়",
+    "পরাধীন",
+    "পরাকাষ্ঠা",
+    "পরাভব"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "পর + অধীন = পরাধীন, এখানে উপসর্গ নেই। পরাজয়, পরাকাষ্ঠা, পরাভব ‘পরা’ উপসর্গযোগে গঠিত। উৎসের PDF-এ ঘ অপশন ‘পরাভয়’ ছাপা ছিল; সঠিক শব্দ ‘পরাভব’।"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-3",
+   "body": "‘নিদাঘ’ বলতে কোন কাল বোঝায়?",
+   "options": [
+    "গ্রীষ্ম",
+    "বর্ষা",
+    "শীত",
+    "হেমন্ত"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-3",
+   "body": "‘গোকুলের ষাঁড়’ বাগ্‌ধারাটির অর্থ–",
+   "options": [
+    "দুর্লভ বস্তু",
+    "অপদার্থ",
+    "স্বেচ্ছাচারী",
+    "একগুঁয়ে"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-1",
+   "body": "‘লালসালু’ কী ধরনের উপন্যাস?",
+   "options": [
+    "সামাজিক সমস্যামূলক",
+    "রাজনৈতিক সমস্যামূলক",
+    "ঐতিহাসিক সত্যানুসন্ধানমূলক",
+    "ধর্মচিন্তাশ্রয়মূলক"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-1",
+   "body": "আল মাহমুদের কোন গল্প অবলম্বনে চলচ্চিত্র নির্মিত হয়েছে?",
+   "options": [
+    "পানকৌড়ির রক্ত",
+    "জলবেশ্যা",
+    "উপমহাদেশ",
+    "কাবিলের বোন"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-1",
+   "body": "‘ফেব্রুয়ারি ১৯৬৯’ কবিতায় মানবিকতা, সুন্দর ও কল্যাণের জগৎ বোঝাতে কবি কোন প্রতীক ব্যবহার করেছেন?",
+   "options": [
+    "হরিৎ উপত্যকা",
+    "কমলবন",
+    "মানবিক চত্বর",
+    "আলোচিত ঢাকা"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-3",
+   "body": "‘খোলা করা’ অর্থ কী?",
+   "options": [
+    "খেলানো",
+    "গুণকীর্তন করা",
+    "গালমন্দ করা",
+    "অপদস্থ করা"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-1",
+   "body": "‘আমি ___ গভীর রাগিণী, বেণু-বীণে গান গাওয়া।’ শূন্যস্থানে কী বসবে?",
+   "options": [
+    "প্রেমিক কবির",
+    "অর্ফিয়াসের",
+    "পথিক-কবির",
+    "শ্যামের বাঁশির"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-1",
+   "body": "কাজী নজরুল ইসলামের মতে কোনটি মিথ্যা বিনয়ের চেয়ে ভালো?",
+   "options": [
+    "আত্মনির্ভরতা",
+    "অহংকারের পৌরুষ",
+    "সহজ স্বীকারোক্তি",
+    "রাজভয়"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-1",
+   "body": "‘যাহা লয়ে ছিনু ভুলে’ - এই পঙ্‌ক্তির মধ্যে কোন ভাব প্রচ্ছন্ন রয়েছে?",
+   "options": [
+    "অনুনয়",
+    "আক্ষেপ",
+    "আশঙ্কা",
+    "অনুকম্পা"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-2",
+   "body": "কোন শব্দে প্রত্যয়ের নিয়ম অনুসারে আদিস্বরের বৃদ্ধি ঘটেছে?",
+   "options": [
+    "মনোযোগ",
+    "ষোড়শ",
+    "ভৌগোলিক",
+    "দুর্বিষহ"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-1",
+   "body": "‘রেইনকোট’ গল্পটি কোন গল্পগ্রন্থ থেকে সংকলিত?",
+   "options": [
+    "জাল স্বপ্ন স্বপ্নের জাল",
+    "দোজখের ওম",
+    "দুধভাতে উৎপাত",
+    "অন্যঘরে অন্যস্বর"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-2",
+   "body": "দ্বিস্বরধ্বনিযুক্ত শব্দ কোনটি?",
+   "options": [
+    "লাউ",
+    "চিনি",
+    "বিশ্বাস",
+    "আজি"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-3",
+   "body": "কোন গুচ্ছের শব্দ প্রমিত বানানে লেখা?",
+   "options": [
+    "দুঃস্থ, নিঃশ্বাস",
+    "সমীচীন, বিভীষিকা",
+    "মুহূর্ত, মুমুর্ষু",
+    "অংক, বঙ্কিম"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-3",
+   "body": "‘পাশরি’ শব্দের অর্থ–",
+   "options": [
+    "প্রবেশ করা",
+    "স্মরণে রাখা",
+    "প্রশান্ত করা",
+    "ভুলে যাওয়া"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-2",
+   "body": "‘অনতিবৃহৎ বনে মৃগ অনুসন্ধান ও সংহার করা দুঃসাধ্য হবে কেন?’ বাক্যে উপসর্গের সংখ্যা–",
+   "options": [
+    "৪",
+    "৫",
+    "৬",
+    "৭"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "অনতি (অন্ + অতি একসাথে একটি ধরে), অনু ও সম্ (অনুসন্ধান), সম্ (সংহার), দুঃ (দুঃসাধ্য) মিলিয়ে ৫টি। অন্ ও অতি আলাদা ধরলে ৬টি হয়; উৎসের উত্তর রাখা হয়েছে।"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-2",
+   "body": "কোনটি অনুজ্ঞাসূচক বাক্য?",
+   "options": [
+    "তুমি গিয়েছিলে",
+    "তুমি যাও",
+    "তুমি আছ?",
+    "তুমি যাচ্ছ?"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-3",
+   "body": "‘Corrigendum’ শব্দের বাংলা পরিভাষা–",
+   "options": [
+    "শুদ্ধিপত্র",
+    "অনুরোধপত্র",
+    "পুনঃবিজ্ঞপ্তি",
+    "পুনর্বিন্যাস"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-3",
+   "body": "‘চিনে জোঁক’ বাগ্‌ধারার অর্থ কী?",
+   "options": [
+    "সামান্য ব্যক্তি",
+    "নাছোড়বান্দা",
+    "বিশ্বস্ত লোক",
+    "কেউকেটা"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-1",
+   "body": "‘যে মোরে দিয়েছে বিষে-ভরা বাণ, আমি দেই তারে বুকভরা গান’– এখানে ‘বিষে-ভরা বাণ’ বলতে কী বোঝানো হয়েছে?",
+   "options": [
+    "কটুকথা",
+    "দুঃসংবাদ",
+    "মন্ত্রণা",
+    "স্তুতিবাক্য"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-2",
+   "body": "কোন বাক্যে যৌগিক ক্রিয়া রয়েছে?",
+   "options": [
+    "মাথা ঝিমঝিম করছে",
+    "তোমার পরিশ্রম বৃথা যায়নি",
+    "সাপুড়ে সাপ খেলায়",
+    "তিনি চলে গেছেন"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-2",
+   "body": "‘চিকিৎসাশাস্ত্র’ কোন সমাস?",
+   "options": [
+    "কর্মধারয়",
+    "বহুব্রীহি",
+    "অব্যয়ীভাব",
+    "তৎপুরুষ"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-3",
+   "body": "‘বিস্ময়’ শব্দের উচ্চারণ কোনটি?",
+   "options": [
+    "বিশ্‌ময়্",
+    "বিশ্‌শয়্",
+    "বিশ্‌শঁয়্",
+    "বিস্‌শঁয়্"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-2",
+   "body": "খণ্ড বাক্যগুলো যোজক শব্দযোগে একে অপরের সঙ্গে যুক্ত হয় কোন শ্রেণির বাক্যে?",
+   "options": [
+    "সরল বাক্য",
+    "জটিল বাক্য",
+    "যৌগিক বাক্য",
+    "অধীন বাক্য"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "The antonym of ‘feeble’ is–",
+   "options": [
+    "frail",
+    "scanty",
+    "fain",
+    "vigorous"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "The passive form of the sentence ‘The bird made the wind blow.’ is–",
+   "options": [
+    "The wind was made blown by the bird.",
+    "The wind was made blow by the bird.",
+    "The wind was made to blow by the bird.",
+    "The wind was blown to be made by the bird."
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "He was overwhelmed ___ his kindness.",
+   "options": [
+    "by",
+    "of",
+    "for",
+    "with"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "‘I saw him leaving the house.’ The passive voice of the sentence is–",
+   "options": [
+    "Leaving the house he was seen by me.",
+    "He was seen leaving the house by me.",
+    "The house was seen leaving him by me.",
+    "Leaving the house was seen him by me."
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Who came ___ you in the test result?",
+   "options": [
+    "on",
+    "above",
+    "against",
+    "for"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Dancing is ___ more interesting activity than reading. Fill in the blank with the correct article.",
+   "options": [
+    "a",
+    "the",
+    "an",
+    "no article"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "‘মেধার বলে একজন শিক্ষার্থী জীবনে সফল হয়’ – The correct translation is–",
+   "options": [
+    "A student succeed in life by dint of merit.",
+    "A student success in life by merit.",
+    "A student succeeds in life by dint of merit.",
+    "A student succeeds at life by dint of merit."
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "What is the feminine gender of ‘Czar’?",
+   "options": [
+    "Czarinine",
+    "Czareen",
+    "Czarina",
+    "None of them"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Identify the parts of speech of the underlined word: He is <u>quite</u> sure about the result.",
+   "options": [
+    "Adverb",
+    "Conjunction",
+    "Adjective",
+    "Preposition"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "I don’t know the reason <u>why she left early</u>. The underlined clause is a/an ___.",
+   "options": [
+    "Noun clause",
+    "Adverbial clause",
+    "Adjective clause",
+    "Main clause"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "The clause \"why she left early\" describes the noun \"reason\", so it is an adjective clause."
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "Choose the correct synonym of the word ‘Adhere’.",
+   "options": [
+    "Comply",
+    "Condemn",
+    "Disjoin",
+    "Abandoned"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "Identify the word that remains the same in its singular and plural forms.",
+   "options": [
+    "Aircraft",
+    "Intension",
+    "Mouse",
+    "Thesis"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "She looked <u>perplexed</u> after reading the instructions. Identify the parts of speech of the underlined word.",
+   "options": [
+    "Noun",
+    "Adverb",
+    "Adjective",
+    "Verb"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "The adjective of the word ‘variety’ is ___",
+   "options": [
+    "vary",
+    "variance",
+    "various",
+    "variation"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "“If you speak the truth, I will let you go.” The compound form of the sentence is–",
+   "options": [
+    "Speak the truth or I will let you go.",
+    "Speak the truth and I will let you go.",
+    "In your speaking the truth, I will let you go.",
+    "Unless you speak the truth, I will not let you go."
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "___ a taxi, we wouldn’t have missed the train.",
+   "options": [
+    "If we took",
+    "If we had taken",
+    "If we take",
+    "If we will take"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Choose the correct indirect speech of the sentence– “You can’t bathe in the sea,” he said to me, “it’s very rough.”",
+   "options": [
+    "He said that I can’t bathe in the sea because it’s very rough.",
+    "He said that you couldn’t bathe in the sea if it was rough.",
+    "He said that I couldn’t bathe in the sea as it was very rough.",
+    "He said that you can’t bathe in the sea since it was very rough."
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-4",
+   "body": "‘If Winter comes, can Spring be far behind?’ Who wrote this?",
+   "options": [
+    "William Blake",
+    "S. T. Coleridge",
+    "Lord Byron",
+    "P. B. Shelley"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "Appropriate antonym of the word ‘labyrinth’ is ___.",
+   "options": [
+    "maze",
+    "network",
+    "simplicity",
+    "confusion"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "What does the idiom ‘Bite the bullet’ mean?",
+   "options": [
+    "To face a difficult situation bravely",
+    "To avoid a challenging task",
+    "To physically bite a bullet",
+    "To complain excessively"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "The teacher was known for his <u>meticulous</u> attention to detail. Choose the closest meaning of the underlined word.",
+   "options": [
+    "Careless",
+    "Thorough",
+    "Quick",
+    "Doubtful"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "Choose the correct verb form of ‘Sad’.",
+   "options": [
+    "Sad",
+    "Sadden",
+    "Sadness",
+    "Sadding"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "Which spelling is not correct?",
+   "options": [
+    "Peripheral",
+    "Pernicious",
+    "Permisive",
+    "Perpendicular"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "Correct spelling: Permissive (double s). উৎসের PDF-এ বানানটি ঠিকভাবে ছাপা হওয়ায় চারটিই শুদ্ধ দেখাচ্ছিল; প্রশ্নের উদ্দেশ্য অনুযায়ী গ অপশনে ভুল বানান রাখা হয়েছে।"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-4",
+   "body": "The phrase ‘colour of the spirit’ means–",
+   "options": [
+    "feeling of the observer",
+    "changing season",
+    "weather",
+    "rainbow"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Mahreen had better ___ if she wants to reduce her punishment.",
+   "options": [
+    "confess",
+    "to confess",
+    "confessed",
+    "confessing"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  }
+ ]
+}
