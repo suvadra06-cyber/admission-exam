@@ -1,0 +1,1083 @@
+{
+ "set": {
+  "id": "agri-cvasu-1718-en",
+  "uni": "agri",
+  "unit": "CVASU",
+  "year": 2017,
+  "label": "Chittagong Veterinary (CVASU) 2017-18",
+  "source": "Agri, BAU, CVASU, SAU, SylaU Question Bank (students.bd)",
+  "origin": "past",
+  "live": true,
+  "pattern": {
+   "lang": "en"
+  }
+ },
+ "questions": [
+  {
+   "subject": "phy",
+   "chapter": "p1-3",
+   "body": "When a projectile reaches its highest point, its velocity-",
+   "options": [
+    "Is least",
+    "Is greatest",
+    "Is uniform",
+    "Infinite"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৭"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "The moment of inertia of a solid cylinder of mass 500 grams and radius 10 cm about its axis is-",
+   "options": [
+    "2.5 x $10^{-3}$ kg-m${}^{2}$",
+    "2.5 x $10^{-3}$ kg-m",
+    "5 $x10^{-3}$ kg-m${}^{2}$",
+    "$5\\times 10^{-3}$ kg-m"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৩"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "Which is the weakest force?",
+   "options": [
+    "Nuclear force",
+    "Weak force",
+    "Electromagnetic force",
+    "Gravitational force"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৩"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "body": "The SI unit of energy-",
+   "options": [
+    "Newton",
+    "Watt",
+    "Joule",
+    "Volt"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৮"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-6",
+   "body": "If R is the radius of the earth, at what height above the earth's surface will the value of g be zero?",
+   "options": [
+    "R",
+    "2R",
+    "R/2",
+    "3R"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২২"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-7",
+   "body": "What process takes place when air bubbles form?",
+   "options": [
+    "Melting point",
+    "Boiling point",
+    "Evaporation",
+    "Condensation"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৫"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-9",
+   "body": "The distance between a node and the next antinode-",
+   "options": [
+    "λ",
+    "λ/2",
+    "λ/4",
+    "2λ"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৩২"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-9",
+   "body": "Which is a mechanical wave?",
+   "options": [
+    "Light wave",
+    "Radio wave",
+    "X-ray",
+    "Sound wave"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৩২"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-9",
+   "body": "Which phenomenon is not possible with sound waves?",
+   "options": [
+    "Reflection",
+    "Interference",
+    "Diffraction",
+    "Polarisation"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৩২"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-10",
+   "body": "The velocities of three molecules are $\\mathrm{20ms^{-1}}$, $\\mathrm{25ms^{-1}}$ and $\\mathrm{30ms^{-1}}$ respectively. What is their root mean square velocity?",
+   "options": [
+    "$\\mathrm{25.33ms^{-1}}$",
+    "$\\mathrm{30.27ms^{-1}}$",
+    "$\\mathrm{25ms^{-1}}$",
+    "$\\mathrm{29.5ms^{-1}}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৩৫"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-10",
+   "body": "The energy of a given mass of an ideal gas depends only on its-",
+   "options": [
+    "Volume",
+    "Temperature",
+    "Density",
+    "Pressure"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৩৫"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "Into how many equal parts is the fundamental interval divided on the Celsius scale?",
+   "options": [
+    "180 parts",
+    "80 parts",
+    "273 parts",
+    "100 parts"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৩৮"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "The efficiency of a Carnot engine working between 127°C and 27°C will be-",
+   "options": [
+    "20%",
+    "25%",
+    "30%",
+    "50%"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৩৮"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "The unit of entropy is-",
+   "options": [
+    "$JK^{-1}$",
+    "JK",
+    "$\\mathrm{Jkg^{-1k}}$ -1",
+    "$\\mathrm{Jkg^{-1}}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৩৮"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-9",
+   "body": "Is deflected in an electric field -",
+   "options": [
+    "X-ray",
+    "Neutron",
+    "Alpha particle",
+    "Gamma ray"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৬৩"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-9",
+   "body": "Electron-volt is the unit of what-",
+   "options": [
+    "Work",
+    "Charge",
+    "Electricity",
+    "Potential difference"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৬৩"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-9",
+   "body": "The amount of charge in X-rays-",
+   "options": [
+    "Zero",
+    "$\\mathrm{1.602\\times 10^{-19}C}$",
+    "1C",
+    "2C"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৬৩"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "Which of the following quantum numbers stand for the 4f orbital?",
+   "options": [
+    "n=3, l=1",
+    "m=3, l=2",
+    "n=4, l=2",
+    "n=4, l=3"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৭০"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "If $\\mathrm{H_{2}S}$ is passed through an acidic solution of a mixture of $\\mathrm{Cu^{++}}$ and $\\mathrm{Zn^{++}}$, what will precipitate?",
+   "options": [
+    "ZnS",
+    "CuS",
+    "CuS and ZnS",
+    "No precipitate will form"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৭০"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "When elements have the same atomic weight but different atomic numbers, they are called-",
+   "options": [
+    "Isotope",
+    "Isotones",
+    "Isobar",
+    "Isomer"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৭০"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which of the following is a complex compound?",
+   "options": [
+    "$\\mathrm{CH_{3}COCl}$",
+    "$\\mathrm{Ag(NH_{3})_{2}Cl}$",
+    "CA(OCl)Cl",
+    "$\\mathrm{CH_{3}COOCH_{3}}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৭৭"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which is the most electronegative element in the periodic table?",
+   "options": [
+    "Chlorine",
+    "Iodine",
+    "Fluorine",
+    "Oxygen"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৭৭"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which of the following compounds is an amphoteric oxide?",
+   "options": [
+    "$\\mathrm{CO_{2}}$",
+    "$\\mathrm{NO_{2}}$",
+    "$\\mathrm{B_{2}O_{3}}$",
+    "$\\mathrm{SO_{2}}$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৭৭"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "What will be the value of $p^{H}$ of a 0.001M HCl solution?",
+   "options": [
+    "3.0",
+    "4.0",
+    "3.5",
+    "2.5"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৮৭"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-5",
+   "body": "Which of the following is not used as a food preservative?",
+   "options": [
+    "Ethanol",
+    "Methanol",
+    "Citric acid",
+    "Sorbic acid"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৯৩"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-5",
+   "body": "In which solution is the particle size smallest?",
+   "options": [
+    "True solution",
+    "Colloidal solution",
+    "Suspension",
+    "Emulsion"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৯৩"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "Which of the following compounds is not a Lewis acid?",
+   "options": [
+    "$\\mathrm{BF_{3}}$",
+    "$\\mathrm{AlCl_{3}}$",
+    "$\\mathrm{BeCl_{2}}$",
+    "$\\mathrm{BaCl_{2}}$"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৯৬"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Formalin is-",
+   "options": [
+    "A 37% solution of methanol",
+    "A 37% solution of formaldehyde",
+    "Formaldehyde",
+    "Methyl alcohol"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১০৪"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "The name of the amino acid $\\mathrm{H_{2}NCH_{2}COOH}$-",
+   "options": [
+    "Glycine",
+    "Alanine",
+    "Proline",
+    "Glutamine"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১০৪"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which of the following is used in the saponification reaction?",
+   "options": [
+    "Strong acid",
+    "Strong base",
+    "Salt",
+    "Hydrogen"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১০৫"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which of the following compounds is obtained as a by-product in the soap industry?",
+   "options": [
+    "Oil",
+    "Fat",
+    "Oxalic acid",
+    "Glycerine"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১০৫"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which of the following compounds shows both aromatic and aliphatic properties?",
+   "options": [
+    "Benzene side chain (aliphatic)",
+    "Cyclohexane",
+    "Toluene",
+    "Chlorobenzene"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১০৫"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "How many grams of glucose are there in 100 ml of 0.1 M glucose solution?",
+   "options": [
+    "10 grams",
+    "1.8 grams",
+    "180 grams",
+    "18.5 grams"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১১৮"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "Which of the following factors is not needed to calculate the molarity of a molar solution?",
+   "options": [
+    "Molecular/atomic weight of the solute",
+    "Amount of solute",
+    "Molecular weight of the solvent",
+    "Total volume of the solution"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১১৯"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "The colour of the methyl orange indicator in acidic medium is-",
+   "options": [
+    "Red",
+    "Yellow",
+    "Orange",
+    "Pink"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১১৯"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "The equation of the x-axis is-",
+   "options": [
+    "$x= 0$",
+    "$x= 1$",
+    "$x= y$",
+    "$y= 0$"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৩৬"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-4",
+   "body": "What is the intercept made on the x-axis by the circle $2x^{2}+2y^{2}-4x+6y+1=0$?",
+   "options": [
+    "$4\\sqrt{2}$",
+    "$2\\sqrt{2}$",
+    "$\\sqrt{2}$",
+    "$1/\\sqrt{2}$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৪৩"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-5",
+   "body": "In how many ways can the letters of the word DIGITAL be arranged so that the vowels stay together?",
+   "options": [
+    "180",
+    "360",
+    "80",
+    "240"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৪৬"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-6",
+   "body": "What angle in radians will an arc 4 cm long of a circle of radius 16 cm make at the centre of the circle?",
+   "options": [
+    "0.25",
+    "0.5",
+    "4",
+    "45"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৪৯"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-2",
+   "body": "If x,y≥ 0 and x+y≤ 5, the greatest value of $z=3x+5y$ is-",
+   "options": [
+    "15",
+    "25",
+    "20",
+    "18"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৭৩"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-4",
+   "body": "The condition for the roots of the equation $x^{2}-2x+p+1=0$ to be real and unequal is-",
+   "options": [
+    "$p=0$",
+    "p>1",
+    "p<1",
+    "p<0"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৭৭"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-5",
+   "body": "The solution of the equation $4^{2X+1}= 2^{X-1}$ is-",
+   "options": [
+    "$x= 2$",
+    "$x= -1$",
+    "$x= 1$",
+    "$x= -3$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৮২"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-6",
+   "body": "What is the eccentricity of the ellipse $2x^{2}+y^{2}-8y-2x+1=0$?",
+   "options": [
+    "2",
+    "1/2",
+    "$\\sqrt{2}$",
+    "$1/\\sqrt{2}$"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৮৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "The chromosome number (2n) of jute is-",
+   "options": [
+    "20",
+    "40",
+    "28",
+    "14"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৯৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-4",
+   "body": "The capsid is-",
+   "options": [
+    "Nucleic acid",
+    "The protein coat of a virus",
+    "A mutant virus",
+    "A carbohydrate coat"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২০৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-5",
+   "body": "What is a spore with flagella called?",
+   "options": [
+    "Hypnospore",
+    "Chlamydospore",
+    "Basidiospore",
+    "Zoospore"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২১২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-6",
+   "body": "Which group of plants is amphibious in nature?",
+   "options": [
+    "Bryophyta",
+    "Pteridophyta",
+    "Algae",
+    "Fungus"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২১৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "Double fertilisation is a feature of which plants?",
+   "options": [
+    "Bryophyta",
+    "Pteridophyta",
+    "Gymnosperm",
+    "Angiosperm"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২১৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "The endosperm of angiosperm plants is-",
+   "options": [
+    "Haploid",
+    "Diploid",
+    "Triploid",
+    "Tetraploid"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২১৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "The legume is the fruit of which of the following families-",
+   "options": [
+    "Poasceae",
+    "Liliaceae",
+    "Fabaceae",
+    "Solanaceae"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২১৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "Which plant is called a 'living fossil'?",
+   "options": [
+    "Pinus",
+    "Cycas",
+    "Seleginella",
+    "Equisetum"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২১৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-8",
+   "body": "The vascular bundle of the root is-",
+   "options": [
+    "Collateral",
+    "Bicollateral",
+    "Radial",
+    "Concentric"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২২২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-8",
+   "body": "Which of the following is not part of xylem?",
+   "options": [
+    "Tracheid",
+    "Xylem fibre",
+    "Companion cell",
+    "Xylem parenchyma"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২২২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "The assimilatory power produced in photosynthesis is-",
+   "options": [
+    "ATP & NADPH2",
+    "RuDP & RuMP",
+    "Water and oxygen",
+    "Glucose and water"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২২৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "Which is a C4 plant?",
+   "options": [
+    "Rice",
+    "Wheat",
+    "Jute",
+    "Sugarcane"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২২৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "Which of the following acids is not linked to the Krebs cycle?",
+   "options": [
+    "Citric acid",
+    "Fumaric acid",
+    "Oxaloacetic acid",
+    "Nitric acid"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২২৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-10",
+   "body": "Preserving dried plant specimens is called -",
+   "options": [
+    "Herbarium",
+    "Arboretum",
+    "Orchidarium",
+    "Cryopreservation"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৩২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "In which fish are placoid scales found?",
+   "options": [
+    "Rui",
+    "Koi",
+    "Hilsa",
+    "Shark"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৪২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "Which phylum belongs to Porifera?",
+   "options": [
+    "Amoeba",
+    "Spongilla",
+    "Paramaecium",
+    "Plasmodium"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৪২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "Which is an acoelomate animal?",
+   "options": [
+    "Tapeworm",
+    "Cockroach",
+    "Earthworm",
+    "Rui fish"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৪২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "Taxonomy is-",
+   "options": [
+    "The study of the outer position and structure of the organs of an animal body",
+    "The study of the naming and classification of animals",
+    "The study of the position and structure of the inner organs of an animal body",
+    "The study of the origin and development of animals"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৪২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-2",
+   "body": "What kind of image does the compound eye form in bright light?",
+   "options": [
+    "Binocular image",
+    "Superposition image",
+    "Apposition image",
+    "Monocular image"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৪৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-2",
+   "body": "Which is part of the hearing organ of the rui fish?",
+   "options": [
+    "Operculum",
+    "Barbel",
+    "Air bladder",
+    "Gill opening"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৪৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-2",
+   "body": "What is the change of the zygote into a many-celled ball by cleavage called?",
+   "options": [
+    "Morula",
+    "Blastula",
+    "Gastrulation",
+    "Gastrula"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৪৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-5",
+   "body": "From which wall is surfactant secreted?",
+   "options": [
+    "Trachea",
+    "Bronchus",
+    "Bronchiole",
+    "Alveolus"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৫৯"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-6",
+   "body": "In which part of the human body is the loop of Henle located?",
+   "options": [
+    "Stomach",
+    "Lungs",
+    "Heart",
+    "Kidney"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৬০"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-7",
+   "body": "Which is the longest bone of the human body?",
+   "options": [
+    "Backbone",
+    "Sacral vertebra",
+    "Humerus",
+    "Femur"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৬১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "From which embryonic layer does the nervous system arise?",
+   "options": [
+    "Epidermis",
+    "Mesoderm",
+    "Ectoderm",
+    "Endoderm"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৬৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "In which part of the brain is the cerebellum located?",
+   "options": [
+    "In the forebrain",
+    "In the midbrain",
+    "In the hindbrain",
+    "On the upper surface of the brain"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৬৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "Which gland is the master gland?",
+   "options": [
+    "Pituitary",
+    "Thymus",
+    "Thyroid",
+    "Hypothalamus"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৬৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-9",
+   "body": "What is made by the process of oogenesis?",
+   "options": [
+    "Sperm",
+    "Egg cell",
+    "Neuron",
+    "Osteoblast cell"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৬৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-11",
+   "body": "The reason for getting the 12:3:1 ratio in the F2 generation-",
+   "options": [
+    "Epistasis",
+    "Complementary gene",
+    "Incomplete dominance",
+    "None of these"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৭১"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Generally speaking _____boys are physically stronger than girls.",
+   "options": [
+    "the",
+    "no article",
+    "a",
+    "an"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৭৫"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "My cousin earns ___",
+   "options": [
+    "three times than I",
+    "three times then I",
+    "Thrice than I",
+    "Thrice as much as I"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৭৮"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "The antonym of 'Joyful' is ___.",
+   "options": [
+    "depressed",
+    "careful",
+    "hilarious",
+    "mirthful"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৮২"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Have you corresponded ____ any of your friends recently?",
+   "options": [
+    "to",
+    "after",
+    "with",
+    "from"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৮২"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Which of your possessions are you most closely attached ---?",
+   "options": [
+    "to",
+    "at",
+    "for",
+    "with"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৮৩"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "I'm very happy: my favorite singer___ to my town next October for a big concert.",
+   "options": [
+    "has come",
+    "isn't going to come",
+    "doesn't come",
+    "is going to come"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৮৪"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "The tortoise ageed that the hhare ran as fast as the wind but claimed that he could easily ___him in a race.",
+   "options": [
+    "hit",
+    "strike",
+    "beat",
+    "knock"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৮৪"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "I can't hear you because your dog _____too much noise.",
+   "options": [
+    "made",
+    "has made",
+    "makes",
+    "is making"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৮৪"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Would you mind ____?",
+   "options": [
+    "talking to me over telephone",
+    "talking to me by telephone",
+    "talk to me over telephone",
+    "talk"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৮৪"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "I saw an expatriate ___his motherland.",
+   "options": [
+    "to cry",
+    "crying",
+    "crying for",
+    "cry"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৮৪"
+  }
+ ]
+}

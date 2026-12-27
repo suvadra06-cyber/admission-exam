@@ -1,0 +1,966 @@
+{
+ "set": {
+  "id": "agri-cvasu-1819-en",
+  "uni": "agri",
+  "unit": "CVASU",
+  "year": 2018,
+  "label": "Chittagong Veterinary (CVASU) 2018-19",
+  "source": "Agri, BAU, CVASU, SAU, SylaU Question Bank (students.bd)",
+  "origin": "past",
+  "live": true,
+  "pattern": {
+   "lang": "en"
+  }
+ },
+ "questions": [
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "Which force is responsible for molecular structure?",
+   "options": [
+    "Gravitational force",
+    "Weak nuclear force",
+    "Strong nuclear force",
+    "Electromagnetic force"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৩"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "body": "If a body of mass 2kg is dropped from a height of 0.5m, its gravitational potential energy will be -",
+   "options": [
+    "100J",
+    "10J",
+    "98J",
+    "50J"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৮"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-6",
+   "body": "What is the period of revolution of a geostationary satellite?",
+   "options": [
+    "12 hours",
+    "24 hours",
+    "1 month",
+    "365 days"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২১"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-7",
+   "body": "If a wire 1 m long is stretched by 0.01 percent, its longitudinal strain will be -",
+   "options": [
+    "0.0001m",
+    "0.01m",
+    "0.1m",
+    "0.001m"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৫"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-8",
+   "body": "If the acceleration due to gravity g= $9.8m/s^{2}$, what is the length of a seconds pendulum?",
+   "options": [
+    "99.29cm",
+    "98.28cm",
+    "100.00cm",
+    "90.25cm"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৯"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-9",
+   "body": "The unit of sound intensity is -",
+   "options": [
+    "Joule",
+    "$JS^{-1}$",
+    "$JM^{-2}$",
+    "$\\mathrm{Wm^{-2}}$"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৩১"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-10",
+   "body": "When the density of a gas increases, the mean free path of the gas molecules -",
+   "options": [
+    "It will stay the same",
+    "Increase",
+    "It will decrease",
+    "Will change in a complex way"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৩৫"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-10",
+   "body": "Which of the following causes real gases to deviate from the properties of an ideal gas?",
+   "options": [
+    "Error due to the weight of real gases",
+    "Error due to the mass of real gases",
+    "Error due to the volume of real gases",
+    "Error due to the components of real gases"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৩৫"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-3",
+   "body": "The current in the galvanometer of a circuit will be zero when the resistance of the shunt -",
+   "options": [
+    "0Ω",
+    "0.1Ω",
+    "ɑΩ",
+    "0.5Ω"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৪৬"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-3",
+   "body": "If two 40 watt electric bulbs are connected in a parallel circuit, their combined power will be-",
+   "options": [
+    "20 watts",
+    "60 watts",
+    "80 watts",
+    "100 watts"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৪৬"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-3",
+   "body": "One kilowatt-hour is -",
+   "options": [
+    "$36\\times 10^{5}$ joules",
+    "$36\\times 10^{3}$ joules",
+    "$10^{3}$ joules",
+    "$10^{5}$ joules"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৪৬"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-3",
+   "body": "If the temperature of a conductor falls, the resistance -",
+   "options": [
+    "Decreases",
+    "Increases",
+    "Becomes zero",
+    "Stays unchanged"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৪৬"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-8",
+   "body": "If the wavelength of a photon is 3000 Å, its frequency will be -",
+   "options": [
+    "$10^{15}$ Hz",
+    "$10^{10}$ Hz",
+    "$10^{5}$ Hz",
+    "$10^{8}$ Hz"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৬০"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which of the following elements together are called chalcogens?",
+   "options": [
+    "F,Cl,Br,I",
+    "F,O,N,C",
+    "F,Cl,O,S",
+    "O,S,Se,Te"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৭৭"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "The position of the transition elements in the periodic table is -",
+   "options": [
+    "At the bottom of the periodic table",
+    "In the middle of the periodic table",
+    "On the right of the periodic table",
+    "On the left of the periodic table"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৭৭"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "What will be the volume of 15g of $\\mathrm{N_{2}}$ gas at 0.526 atm pressure and 27°C?",
+   "options": [
+    "26L",
+    "25L",
+    "24L",
+    "27L"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৯৫"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "For what value of the pH of rainwater is it called acid rain?",
+   "options": [
+    "Less than 7",
+    "Less than 5.6",
+    "Less than 4.2",
+    "More than 7"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৯৬"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "According to the Lewis theory of acids and bases, an acid is -",
+   "options": [
+    "One that can give $\\mathrm{H^{+}}$ ions in water",
+    "One that can give a proton",
+    "One that can give a pair of electrons",
+    "One that can accept a pair of electrons"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৯৬"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "If a molecule of an organic compound has two different kinds of asymmetric carbon atoms, how many optically active isomers of that compound are possible?",
+   "options": [
+    "2",
+    "1",
+    "3",
+    "4"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১০৩"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which of the following compounds forms a precipitate when it reacts with Fehling's solution–",
+   "options": [
+    "$\\mathrm{CH_{3}CHO}$",
+    "$\\mathrm{CH_{3}COOH}$",
+    "$\\mathrm{CH_{3}-CO-C_{3}H}$",
+    "$\\mathrm{(CH_{3}-CO)_{2}O}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১০৩"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which is the group reagent of group III basic radicals?",
+   "options": [
+    "$\\mathrm{NH_{4}Cl}$ + $\\mathrm{HNO_{3}}$",
+    "$\\mathrm{H_{2}S}$ + $\\mathrm{NH_{4}OH}$",
+    "$\\mathrm{H_{2}S}$ + HCl",
+    "$\\mathrm{NH_{4}Cl}$ + $\\mathrm{NH_{4}OH}$"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১০৩"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which is the main product of the Hofmann degradation reaction?",
+   "options": [
+    "$\\mathrm{R-CONH_{2}}$",
+    "$\\mathrm{R-NH_{2}}$",
+    "R-COCI",
+    "R-COBr"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১০৩"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "The structural formula -C-O-C- is -",
+   "options": [
+    "Of the functional group of esters",
+    "Of the functional group of anhydrides",
+    "The functional group of ethers",
+    "Of the functional group of ketones"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১০৩"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Ethanol is identified-",
+   "options": [
+    "By the Fehling's solution test",
+    "By the Tollens' reagent test",
+    "By the iodoform test",
+    "By the Reimer-Tiemann test"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১০৪"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "The name of the test for identifying N in an organic compound -",
+   "options": [
+    "Liebermann test",
+    "Mirror test",
+    "Lassaigne's test",
+    "Fehling's solution test"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১০৪"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "If benzene reacts with concentrated nitric acid and concentrated sulphuric acid, benzene undergoes -",
+   "options": [
+    "Sulphonation",
+    "Nitration.",
+    "No change",
+    "Both sulphonation and nitration"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১০৪"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "What is the oxidation number of C in the compound $\\mathrm{C_{2}H_{2}}$?",
+   "options": [
+    "+2",
+    "+1",
+    "-2",
+    "-1"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১১৭"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "How many grams of $\\mathrm{K_{2}Cr_{2}O_{7}}$ are needed to make 250ml of a 0.1N solution of $\\mathrm{K_{2}Cr_{2}O_{7}}$?",
+   "options": [
+    "1.3321g",
+    "1.3251g",
+    "1.3521g",
+    "1.2257g"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১১৭"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "If A=(2,-4), B=(7,1) and C=(-1,5) are three vertices of the parallelogram ABCD, what are the coordinates of D?",
+   "options": [
+    "(0,-6)",
+    "(-6,0)",
+    "(6,0)",
+    "(3,2)"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৩৫"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-4",
+   "body": "If the line $3x+by-1=0$ touches the circle $x^{2}+ y^{2}-8x-2y+4=$, what is the value of b?",
+   "options": [
+    "3 or ½",
+    "2 or -⅙",
+    "-2 or -⅕",
+    "3 or 2"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৪৩"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-4",
+   "body": "Which is the equation of the diameter of the circle $x^{2}+y^{2}-8x+6y+21=0$ that passes through the point (3,4)?",
+   "options": [
+    "$7x+y=31$",
+    "$x+7y=31$",
+    "$7x+y=25$",
+    "$7x-y=17$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৪৩"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-5",
+   "body": "In how many ways can the letters of the word MATHEMATICS be arranged so that the vowels stay together?",
+   "options": [
+    "120960",
+    "129060",
+    "15000",
+    "120060"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৪৫"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-5",
+   "body": "$\\mathrm{{}^{18}C_{r}} = \\mathrm{{}^{18}C_{r+2}}$; r=?",
+   "options": [
+    "5",
+    "6",
+    "7",
+    "8"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৪৫"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-8",
+   "body": "If f : x⇒x+3 and g: x⇒$x^{2} + 3x+4$, then gof(2) =?",
+   "options": [
+    "44",
+    "55",
+    "66",
+    "22"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৫৫"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-8",
+   "body": "What is the value of 2 log 6 + 6 log 2 over 4 log 2 + log 27 − log 9?",
+   "options": [
+    "5",
+    "-2",
+    "2",
+    "6"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৫৫"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-9",
+   "body": "Find the slope of the tangent to $3x^{2}+ 2y^{2} = 2xy + 23$ at the point (3,2).",
+   "options": [
+    "5",
+    "-7",
+    "6",
+    "7"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৫৯"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-5",
+   "body": "If $y=x-x^{2}+x^{3}-x^{4} +$......., then (1+x)= ?",
+   "options": [
+    "$(1+y)^{-1}$",
+    "$(1-y)^{-1}$",
+    "$(1+y)^{-2}$",
+    "$(1-y)^{-2}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৮১"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-5",
+   "body": "If the coefficients of $x^{3}$ and $x^{4}$ in the binomial expansion $(3+tx)^{9}$ are equal, what is the value of t?",
+   "options": [
+    "3",
+    "5",
+    "7",
+    "2"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৮১"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-5",
+   "body": "If the 1st term of an arithmetic progression is 3, the nth term is 23 and the sum of the first n terms is 351, what is the value of n?",
+   "options": [
+    "72",
+    "27",
+    "76",
+    "67"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৮১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "The main chemical component of the cell wall is",
+   "options": [
+    "Cellulose",
+    "Protein",
+    "Lipid",
+    "Histone"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৯৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-4",
+   "body": "Which disease does the smallest virus cause?",
+   "options": [
+    "Hepatitis B",
+    "Hepatitis C",
+    "Tobacco mosaic disease",
+    "Foot and mouth disease"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২০৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-5",
+   "body": "In which alga is the coenobium found",
+   "options": [
+    "chara",
+    "Volvox",
+    "Chladophora",
+    "Ulothroix"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২১২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-5",
+   "body": "Which is called reindeer moss",
+   "options": [
+    "Algae",
+    "Fungus",
+    "Lichen",
+    "Fern"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২১২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-5",
+   "body": "A single thread of a fungus is called-",
+   "options": [
+    "Hypha",
+    "Thallus",
+    "Hilum",
+    "Mycelium"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২১২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-5",
+   "body": "The edible fleshy basidiocarp is-",
+   "options": [
+    "Phycobiont",
+    "Rhizomorph",
+    "Yeast",
+    "Mushroom"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২১২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "Coralloid roots are seen in",
+   "options": [
+    "Cycas",
+    "Cycas",
+    "Fern",
+    "Gnetum"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২১৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "Which of the following is the inflorescence of rice?",
+   "options": [
+    "Raceme",
+    "Spikelet",
+    "Spadix",
+    "Umbel"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২১৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "Mung bean is a plant of which family?",
+   "options": [
+    "Poaceae",
+    "Fabaceae",
+    "Solananceae",
+    "Asteraceae"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২১৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-8",
+   "body": "What kind of vascular bundle is found in the stem of a monocot plant?",
+   "options": [
+    "Bicollateral",
+    "Open collateral",
+    "Closed collateral",
+    "Radial"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২২২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "What is the source of the oxygen given off in photosynthesis?",
+   "options": [
+    "Water",
+    "Ozone",
+    "Carbon dioxide",
+    "Glucose"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২২৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "Kranz anatomy is seen in-",
+   "options": [
+    "CAM plants",
+    "C4 plants",
+    "C3 plants",
+    "All of them"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২২৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "The main pigment of photosynthesis is-",
+   "options": [
+    "Chlorophyll a",
+    "Carotene",
+    "Xanthophyll",
+    "Phycobilins"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২২৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "Glycolysis takes place-",
+   "options": [
+    "Cytoplasm",
+    "Nucleus",
+    "Mitochondria",
+    "In the grana"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২২৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "Which part of light does chlorophyll absorb?",
+   "options": [
+    "Ion",
+    "Neutron",
+    "Photon",
+    "Electron"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২২৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-10",
+   "body": "The process of forming an embryo in plants without fertilisation is called-",
+   "options": [
+    "Apospory",
+    "Apogamy",
+    "Parthenogenesis",
+    "Parthenocarpy"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৩২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "Who proposed the five-kingdom classification?",
+   "options": [
+    "Theophrastus",
+    "Linnaeus",
+    "Bentham and Hooker",
+    "Whittaker"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৪১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-2",
+   "body": "The labrum of the grasshopper is like which part of a human?",
+   "options": [
+    "Tongue",
+    "Mouth",
+    "Upper lip",
+    "Lower lip"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৪৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-2",
+   "body": "The afferent branchial artery of the rui fish is rich in which blood?",
+   "options": [
+    "Oxygen",
+    "Carbon dioxide",
+    "Nitrogen",
+    "Carbon monoxide"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৪৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-3",
+   "body": "Which enzymes are in the saliva secreted from the salivary glands?",
+   "options": [
+    "Pepsin and prorennin",
+    "Ptyalin and maltase",
+    "Pepsin and rennin",
+    "Rennin and maltase"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৪৯"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "body": "How many days does a human red blood cell live",
+   "options": [
+    "110",
+    "120",
+    "130",
+    "140"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৫৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "body": "The pacemaker of the heart is",
+   "options": [
+    "Bundle of His",
+    "S.A. node",
+    "Purkinje fibre",
+    "A.V. node"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৫৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-6",
+   "body": "How many nephrons are there in one kidney of an adult human?",
+   "options": [
+    "8-10 lakh",
+    "10-12 lakh",
+    "12-14 lakh",
+    "14-16 lakh"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৫৯"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-7",
+   "body": "The head held in the glenoid cavity is that of the-",
+   "options": [
+    "Humerus",
+    "Radio-ulna",
+    "Femur",
+    "Manubrium"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৬১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "Secretin, secreted in the human digestive tract, is-",
+   "options": [
+    "Hormone",
+    "An enzyme",
+    "An acid",
+    "A bile pigment"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৬৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "The order in which the bones of the middle ear lie -",
+   "options": [
+    "Incus, malleus, stapes",
+    "Malleus, incus, stapes",
+    "Stapes, incus, malleus",
+    "Incus, stapes, malleus"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৬৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-9",
+   "body": "The one with chromosomes in its head is",
+   "options": [
+    "Sperm",
+    "Ovum",
+    "Fallopian tube",
+    "Placenta"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৬৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-11",
+   "body": "What is the ratio of dominant epistasis in Mendel's laws?",
+   "options": [
+    "13:3",
+    "9:7",
+    "12:4",
+    "15:1"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৭০"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Reza is crazy about reading...... history books.",
+   "options": [
+    "a",
+    "an",
+    "the",
+    "No article"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৭৫"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-3",
+   "body": "We are improving the ....... in many ways.",
+   "options": [
+    "Curricular",
+    "Curriculum",
+    "Central",
+    "Circular"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৭৫"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-3",
+   "body": "Animals...... love and care.",
+   "options": [
+    "should be treated with",
+    "should not be treated with",
+    "should treat with",
+    "should be treat with"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৭৫"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "In the past women were deprived.................",
+   "options": [
+    "Of there basic rights",
+    "Of their basic rights.",
+    "from their basic rights",
+    "From there basic rights."
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৮২"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Look forward to .... from you soon.",
+   "options": [
+    "Hear",
+    "Hearing",
+    "Listen",
+    "Learn"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৮৪"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "His speech as well as his manner ........ objectionable.",
+   "options": [
+    "did",
+    "is",
+    "are",
+    "were"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৮৮"
+  }
+ ]
+}

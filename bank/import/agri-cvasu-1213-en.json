@@ -1,0 +1,1070 @@
+{
+ "set": {
+  "id": "agri-cvasu-1213-en",
+  "uni": "agri",
+  "unit": "CVASU",
+  "year": 2012,
+  "label": "Chittagong Veterinary (CVASU) 2012-13",
+  "source": "Agri, BAU, CVASU, SAU, SylaU Question Bank (students.bd)",
+  "origin": "past",
+  "live": true,
+  "pattern": {
+   "lang": "en"
+  }
+ },
+ "questions": [
+  {
+   "subject": "phy",
+   "chapter": "p1-3",
+   "body": "The velocity of a body moving at 20 m/s decreases by 3m/s every second. How far will the body travel before it stops?",
+   "options": [
+    "69.25 m",
+    "65.37 m",
+    "66.67 m",
+    "67.32 m"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১০"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "The dimension of angular momentum is-",
+   "options": [
+    "$[M^{2}L^{2}T^{-1}]$",
+    "$[ML^{2}T^{-2}]$",
+    "$[MLT^{-1}]$",
+    "$[ML^{2}T^{-1}]$"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৬"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "A particle goes round a circular path of radius 2.5 m 120 times a minute. What is its linear velocity?",
+   "options": [
+    "31.40 m/s",
+    "25.60 m/s",
+    "40.45m/s",
+    "36.62 m/s"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৭"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "body": "If 5 calories of heat are fully turned into work, how many joules of work are done?",
+   "options": [
+    "12 J",
+    "21 J",
+    "24 J",
+    "24.52 J"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২০"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-6",
+   "body": "What is the escape velocity for Mars?",
+   "options": [
+    "3.1 $kms^{-1}$",
+    "4.1 $kms^{-1}$",
+    "5.1 $kms^{-1}$",
+    "6.1 $kms^{-1}$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৪"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-6",
+   "body": "What is the value of the acceleration due to gravity (g) in the tropics?",
+   "options": [
+    "9.78039 $m.s^{-2}$",
+    "9.80665 $m.s^{-2}$",
+    "9.83217 $m.s^{-2}$",
+    "9.78918 $m.s^{-2}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৪"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-6",
+   "body": "What was the name of the first artificial satellite launched by the former Soviet Union on 4 October 1957?",
+   "options": [
+    "Vostok-1",
+    "Explorer-1",
+    "Apollo-1.",
+    "Sputnik-1"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৪"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-7",
+   "body": "What is the volume expansion coefficient of water?",
+   "options": [
+    "$2.1\\times 10^{8}$ $N.m^{-2}$",
+    "$2.1\\times 10^{9}$ $N.m^{-2}$",
+    "$2.1\\times 10^{10}$ $N.m^{-2}$",
+    "$2.1\\times 10^{11}$ $N.m^{-2}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৮"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-9",
+   "body": "The wavelength in water is 5.4 metres. If the speed of sound in water is 145 metres/second, what is the frequency?",
+   "options": [
+    "26.85",
+    "50",
+    "75",
+    "100"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৩৪"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-10",
+   "body": "What is the pressure of saturated water vapour at 30°C?",
+   "options": [
+    "28.35 mmHgP",
+    "31.83 mmHgP",
+    "35.83 mmHgP",
+    "39.90mm HgP"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৩৬"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "What is the dielectric constant of glass?",
+   "options": [
+    "2.30",
+    "2.80",
+    "2.95",
+    "5.10"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৪২"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "A clinical thermometer is marked from 95°F to 110°F. What are these values on the Celsius scale?",
+   "options": [
+    "30°C and 43.33°C",
+    "32°C and 40°C",
+    "35°C and 43.33°C",
+    "35°C and 45°C"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৪২"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-3",
+   "body": "The length of the wire of a metre bridge is-",
+   "options": [
+    "2 m",
+    "0.50 m",
+    "1 m",
+    "0.75 m"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৪৯"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-3",
+   "body": "What is measured in killo Watt-",
+   "options": [
+    "Power",
+    "Time",
+    "Resistance",
+    "Energy"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৪৯"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-3",
+   "body": "At a fixed temperature, for a conductor of a given material and fixed length, the resistance is-to the area of cross-section",
+   "options": [
+    "Directly proportional",
+    "Inversely proportional",
+    "Equal",
+    "Does not depend on it"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৪৯"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-7",
+   "body": "Which phenomenon of light cannot be explained by the wave theory?",
+   "options": [
+    "Reflection",
+    "Polarisation",
+    "Interference",
+    "Diffraction"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৫৯"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-8",
+   "body": "The wavelengths at which two stars radiate the most energy are 3.6 x $\\mathrm{10^{-7}m}$ and 4.8 x $\\mathrm{10^{-7}m}$. The ratio of their temperatures will be-",
+   "options": [
+    "5:4",
+    "4:3",
+    "6:5",
+    "3:2"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৬২"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-9",
+   "body": "The charge of alpha rays is-",
+   "options": [
+    "Neutral",
+    "negative",
+    "positive",
+    "Zero"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৬৫"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "If an atom has 17 protons and 20 neutrons, the symbol of this isotope will be-",
+   "options": [
+    "$\\mathrm{{}^{20}_{17}Cl}$",
+    "$\\mathrm{{}^{37}_{17}Cl}$",
+    "$\\mathrm{{}^{37}_{20}Cl}$",
+    "$\\mathrm{{}^{35}_{17}Cl}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৭৩"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "The temperature of a mixture of \"table salt and ice\" will be-",
+   "options": [
+    "$-50^{o}$ C",
+    "$-54^{o}$ C",
+    "$-25^{o}$ C",
+    "$-20^{o}$ C"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৭৩"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "Which method separates pure components from a mixture of two or more liquids with different boiling points?",
+   "options": [
+    "Fractional distillation",
+    "Filtration",
+    "Crystallisation",
+    "Sublimation"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৭৩"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "What increases when beta rays are emitted from the nucleus of a radioactive element?",
+   "options": [
+    "Electron",
+    "Proton",
+    "Neutron",
+    "None of these"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৭৩"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which of the following compounds has the highest melting point?",
+   "options": [
+    "$\\mathrm{CaI_{2}}$",
+    "$\\mathrm{CaCl_{2}}$",
+    "$\\mathrm{CaBr_{2}}$",
+    "$\\mathrm{CaF_{2}}$"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৮৩"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which is the most electropositive and reactive of the alkali metals?",
+   "options": [
+    "Li",
+    "Na",
+    "K",
+    "Cs"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৮৩"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "What is anhydrous sodium carbonate called?",
+   "options": [
+    "Soda crystal",
+    "Soda ash",
+    "Brine",
+    "Dry soda"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৮৪"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-5",
+   "body": "What is the compound NaOCl used for?",
+   "options": [
+    "As a bleach",
+    "To remove bad smells",
+    "As a germicide",
+    "In all the uses mentioned"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৯৪"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "What is the vapour density of sulphur trioxide?",
+   "options": [
+    "64",
+    "40",
+    "32",
+    "48"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১০০"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "What is the total number of amino acids in insulin?",
+   "options": [
+    "30",
+    "21",
+    "51",
+    "57"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১১২"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which of the following compounds produces a diazonium salt?",
+   "options": [
+    "$\\mathrm{CH_{3}CH_{2}NH_{2}}$",
+    "$\\mathrm{C_{6}H_{5}NO_{2}}$",
+    "$\\mathrm{C_{6}H_{5}CONH_{2}}$",
+    "$\\mathrm{C_{6}H_{5}NH_{2}}$"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১১২"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which of the following compounds does not give the iodoform reaction-",
+   "options": [
+    "$\\mathrm{CH_{3}COCH_{3}}$",
+    "$\\mathrm{CH_{3}OCH_{2}CH_{3}}$",
+    "$\\mathrm{CH_{3}CH_{2}OH}$",
+    "$\\mathrm{CH_{3}CHOHCH_{3}}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১১৩"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which of the following polymers is used as a non-stick coating on cooking pans?",
+   "options": [
+    "Orlon",
+    "Teflon",
+    "Polyethylene",
+    "P.V.C."
+   ],
+   "answer": 1,
+   "source": "পৃ. ১১৩"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Distilling phenol with zinc dust gives-",
+   "options": [
+    "Toluene",
+    "Aniline",
+    "Benzene",
+    "Xylene"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১১৩"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which alcohol, after oxidation, does not react with Fehling's solution?",
+   "options": [
+    "Propanol-1",
+    "Butanol-2",
+    "Propanal",
+    "2-methyl propanol-2"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১১৩"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which indicator is suitable for the titration of ethanoic acid with caustic soda solution?",
+   "options": [
+    "Methyl orange",
+    "Methyl red",
+    "Phenolphthalein",
+    "Litmus"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১১৩"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which of the following methods can be used to find the position of a carbon-carbon double bond in an organic compound?",
+   "options": [
+    "Addition of hydrogen",
+    "Hydrolysis",
+    "Epoxidation",
+    "Ozonolysis"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১১৪"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "20 mL of caustic soda solution is neutralised by 20.5 mL of 0.5 M $\\mathrm{H_{2}SO_{4}}$ acid. What is the molarity of that alkali solution?",
+   "options": [
+    "1.025 mol $\\mathrm{L^{-1}}$",
+    "0.1025 mol $\\mathrm{L^{-1}}$",
+    "0.5125 mol $\\mathrm{L^{-1}}$",
+    "0.025 mol $\\mathrm{L^{-1}}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১২৫"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-5",
+   "body": "How much $\\mathrm{P_{2}O_{5}}$ is there in T.S.P?",
+   "options": [
+    "30-35%",
+    "35-40%",
+    "40-45%",
+    "45-50%"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৩০"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "If the midpoint of diagonal AC of rhombus ABCD is (1,2), what is the midpoint of diagonal BD?",
+   "options": [
+    "(1,2)",
+    "(-1,-2)",
+    "(0,0)",
+    "(1,-2)"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৪১"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "If the Cartesian coordinates of a point are $(\\sqrt{3},1)$, what are its polar coordinates?",
+   "options": [
+    "(2,π/4)",
+    "(2,π/6)",
+    "(π/6,2)",
+    "(π/4,2)"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৪১"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "The angle that the line $x = y - 10$ makes with the positive direction of the x axis is-",
+   "options": [
+    "0°",
+    "45°",
+    "90°",
+    "60°"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৪১"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-4",
+   "body": "Which is the radius of the circle given by $x^{2} + y^{2} -4x +6y -12= 0$?",
+   "options": [
+    "10 units",
+    "5 units",
+    "$\\sqrt{5}$ units",
+    "$\\sqrt{10}$ units"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৪৪"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-4",
+   "body": "Which of the following does the equation $r=a$ represent in polar coordinates?",
+   "options": [
+    "Straight line",
+    "Circle",
+    "Ellipse",
+    "Parabola"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৪৪"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-5",
+   "body": "If $\\mathrm{{}^{n}C_{49}} = \\mathrm{{}^{n}C_{51}}$, what is the value of $\\mathrm{{}^{n}C_{99}}$?",
+   "options": [
+    "49",
+    "98",
+    "100",
+    "99"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৪৮"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-7",
+   "body": "If $x = \\tan^{-1} (1/7)$, which is the value of sin x?",
+   "options": [
+    "1/7",
+    "$1/\\sqrt{50}$",
+    "$\\sqrt{50}$",
+    "$-1/\\sqrt{50}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৫৪"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-7",
+   "body": "What is the period of sin 3x?",
+   "options": [
+    "2π",
+    "π",
+    "π/6",
+    "2π/3"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৫৪"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-7",
+   "body": "What is the greatest value of 4 cosx + 3 sin x?",
+   "options": [
+    "4",
+    "3",
+    "$\\sqrt{5}$",
+    "5"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৫৪"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-9",
+   "body": "If $x =am^{2}$ ; $y = 2am$, which is the value of dy/dx?",
+   "options": [
+    "m",
+    "-m",
+    "-1/m",
+    "1/m"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৬৬"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-9",
+   "body": "If $y = \\ln  (\\sec  x)$, what is the value of dy/dx?",
+   "options": [
+    "sec x",
+    "secx tan x",
+    "-tan x",
+    "tan x"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৬৬"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-4",
+   "body": "If one root of the equation $x^{2}+10x+a=0$ is the reciprocal of the other, what is the value of a?",
+   "options": [
+    "1",
+    "-1",
+    "10",
+    "-5"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৭৯"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-5",
+   "body": "What is the coefficient of $x^{3}$ in the expansion of $(1-x)^{-3}$?",
+   "options": [
+    "6",
+    "-10",
+    "10",
+    "-6"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৮৩"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-6",
+   "body": "Which is the equation of the directrix of the parabola $y^{2} = 4ax$?",
+   "options": [
+    "$x + a = 0$",
+    "$x-a=0$",
+    "$x=0$",
+    "$x=4a$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৮৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "Who discovered the nucleus?",
+   "options": [
+    "Robert Brown",
+    "Fontana",
+    "Fleming",
+    "Stanley"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২০১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "Which is the powerhouse of the cell?",
+   "options": [
+    "Golgi body",
+    "Mitochondria",
+    "Ribosome",
+    "Centriole"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২০১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "Where in the cell is the DNA that carries heredity found?",
+   "options": [
+    "In the nucleus",
+    "In the mitochondria",
+    "In both the nucleus and the mitochondria",
+    "In the cell wall"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২০১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "What is the scientific name of our national flower?",
+   "options": [
+    "Oryza sativa",
+    "Artocarpus heterophyllus",
+    "Nymphaea stellata",
+    "Nymphaea nouchali"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২০১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-2",
+   "body": "In which sub-stage of meiosis does crossing over take place?",
+   "options": [
+    "Leptotene",
+    "Zygotene",
+    "Pachytene",
+    "Diplotene"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২০৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-4",
+   "body": "Which virus causes rabies in humans?",
+   "options": [
+    "Rubeola",
+    "Variola",
+    "Flavivirus",
+    "Rabies virus"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২১১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-4",
+   "body": "Who is the father of microbiology?",
+   "options": [
+    "Robert Hooke",
+    "Carolus Linnaeus",
+    "Antony Van Leeuwenhoek",
+    "Gregor Johan Mendel"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২১১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-4",
+   "body": "The processes of the malaria parasite that take place in the female mosquito's body are-",
+   "options": [
+    "Schizogony and gametogony",
+    "Gametogony and sporogony",
+    "Sporogony and schizogony",
+    "Schizogony and gametogony"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২১১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-8",
+   "body": "The tip of a leaf of a flowering plant is mainly made of which tissue?",
+   "options": [
+    "Apical meristem",
+    "Ground meristem",
+    "Lateral meristem",
+    "Cambium"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২২৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-8",
+   "body": "By what does the sweet potato plant mainly reproduce?",
+   "options": [
+    "Leaf",
+    "The plant's stem",
+    "Root",
+    "Seed"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২২৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-8",
+   "body": "Which of the following is not a part of xylem tissue?",
+   "options": [
+    "Tracheid",
+    "Sieve tube",
+    "Vessel",
+    "Xylem fibre"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২২৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-8",
+   "body": "What kind of tissue is the sap that comes out of the stem of the rubber tree?",
+   "options": [
+    "Parenchyma",
+    "Collenchyma",
+    "Sclerenchyma",
+    "Secretory"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২২৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "Yeast is mostly used-",
+   "options": [
+    "In making vaccines",
+    "In making antibiotics",
+    "In making cosmetics",
+    "In the bread industry"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৩০"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-10",
+   "body": "The flowers of the peanut (Pea nut) plant grow on the stem or branches above the soil, but where is the ripe fruit?",
+   "options": [
+    "Above the soil",
+    "Under the soil",
+    "In between",
+    "On the stem or branch where the flower grows"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৩৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-10",
+   "body": "In which plant does a new plant grow from a leaf?",
+   "options": [
+    "Patharkuchi (Bryophyllum)",
+    "Banana",
+    "Hibiscus",
+    "Cactus"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৩৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-10",
+   "body": "What are the two essential parts of a bisexual flower?",
+   "options": [
+    "Calyx and corolla",
+    "Corolla and stamen",
+    "Stamen and carpel",
+    "Stalk and bract"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৩৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-10",
+   "body": "What does an ovule become after fertilisation?",
+   "options": [
+    "Fruit",
+    "Embryo",
+    "Endosperm",
+    "Seed"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৩৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-11",
+   "body": "What is the method of keeping honeybees to produce honey called?",
+   "options": [
+    "Pisciculture",
+    "Sericulture",
+    "Mariculture",
+    "Apiculture"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৩৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-11",
+   "body": "What is Rauvolfia serpentina the name of?",
+   "options": [
+    "A venomous snake",
+    "A medicinal plant",
+    "A woody plant",
+    "None of these"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৩৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-11",
+   "body": "An embryo produced by the tissue culture method is called-",
+   "options": [
+    "Microspore",
+    "Somatic embryo",
+    "Zygotic embryo",
+    "Callus"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৩৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-12",
+   "body": "The branch of science that studies the relationship between living things and their environment is called -",
+   "options": [
+    "Evolution",
+    "Ecology",
+    "Taxonomy",
+    "Physiology"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৪০"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "body": "In the human body, the arterial system starts-",
+   "options": [
+    "From the left ventricle",
+    "From the right atrium",
+    "From the left atrium",
+    "From the right ventricle"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৫৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-5",
+   "body": "The exchange of O2 and CO2 between blood and air takes place in the human body's-",
+   "options": [
+    "Trachea",
+    "Bronchiole",
+    "Bronchus",
+    "Alveoli"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৫৯"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "From which embryonic layer does the nervous system of the adult animal body develop?",
+   "options": [
+    "Ectoderm",
+    "Mesoderm",
+    "Endoderm",
+    "Epiderm"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৬৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "The long thread-like part of a neuron is called-",
+   "options": [
+    "Dendrite",
+    "Axon",
+    "Auxin",
+    "Atlas"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৬৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "Which organ is both exocrine and endocrine in nature?",
+   "options": [
+    "Liver",
+    "Salivary gland",
+    "Pituitary gland",
+    "Pancreas"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৬৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-9",
+   "body": "The union of sperm and egg is called-",
+   "options": [
+    "Gametogenesis",
+    "Parthenogenesis",
+    "Fertilisation",
+    "Spermiogenesis"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৬৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-11",
+   "body": "Who discovered the Law of segregation?",
+   "options": [
+    "Mendel",
+    "Crick",
+    "Watson",
+    "Watson & Crick"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৭৩"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-3",
+   "body": "I don’t play tennis and my brother ----",
+   "options": [
+    "Neither",
+    "Doesn’t either",
+    "Also",
+    "Either"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৭৭"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-3",
+   "body": "____ in history when remarkable progress was made within a relatively short span of time.",
+   "options": [
+    "Periods",
+    "throughout periods",
+    "There have been periods",
+    "Periods have been"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৭৭"
+  }
+ ]
+}

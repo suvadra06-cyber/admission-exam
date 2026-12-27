@@ -1,0 +1,1057 @@
+{
+ "set": {
+  "id": "agri-cvasu-1114-en",
+  "uni": "agri",
+  "unit": "CVASU",
+  "year": 2011,
+  "label": "Chittagong Veterinary (CVASU) 2011-14",
+  "source": "Agri, BAU, CVASU, SAU, SylaU Question Bank (students.bd)",
+  "origin": "past",
+  "live": true,
+  "pattern": {
+   "lang": "en"
+  }
+ },
+ "questions": [
+  {
+   "subject": "phy",
+   "chapter": "p1-1",
+   "body": "The charge of 1 electron is-",
+   "options": [
+    "$1.602\\times 10^{-17}$ C",
+    "$1.902\\times 10^{-19}$ C",
+    "$1.602\\times 10^{-19}$ C",
+    "$\\mathrm{1.702\\times 10^{-18}C}$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৪"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-1",
+   "body": "1eV is equal to -",
+   "options": [
+    "$1.642\\times 10^{-19}$ j",
+    "$1.602\\times 10^{-19}$ j",
+    "$1.342\\times 10^{-19}$ j",
+    "$1.652\\times 10^{-19}$ j"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৪"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-3",
+   "body": "Which is the dimensional equation of acceleration?",
+   "options": [
+    "$[LT^{-2}]$",
+    "$[LT^{2}]$",
+    "$[L^{2}T^{2}]$",
+    "$[LT^{-1}]$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১০"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-3",
+   "body": "A body is thrown upward at 64 ft/sec. To what greatest height in feet will it rise?",
+   "options": [
+    "16 ft",
+    "32 ft",
+    "64 ft",
+    "128 ft"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১০"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-3",
+   "body": "A car moves with a uniform acceleration of 4 $m/s^{2}$. Its initial velocity is 10m/s. After the car covers 100m, its velocity will be -",
+   "options": [
+    "32 m/s",
+    "22 m/s",
+    "30 m/s",
+    "25 m/s"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১০"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-3",
+   "body": "A plane is rising straight up at constant velocity. What is its acceleration?",
+   "options": [
+    "g",
+    "0",
+    "-g",
+    "$\\sqrt{g}$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১১"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "A particle goes round a circular path of radius 1.0 m 120 times a minute. What is its linear velocity?",
+   "options": [
+    "15.12 m/s",
+    "10.20 m/s",
+    "16.25 m/s",
+    "12.56 m/s"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৭"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "A bullet of mass 10 g is fired at 10 m/s from a gun of mass 40 kg. What is the gun's recoil velocity?",
+   "options": [
+    "$5\\times 10^{-2}$ m/s",
+    "$2\\times 10^{-2}$",
+    "$5\\times 10^{-3}$",
+    "$4\\times 10^{-4}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৭"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "What is the relation between angular velocity (ω), the radius of the circle (r) and the linear velocity (V)?",
+   "options": [
+    "ω=vr",
+    "r=ωv",
+    "$v=\\omega r^{2}$",
+    "v=ωr"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৭"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "body": "At what angle between force and displacement will the work done be positive?",
+   "options": [
+    "30°",
+    "45°",
+    "60°",
+    "All of these"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২১"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "body": "One kilowatt hour equals how many joules?",
+   "options": [
+    "$36\\times 10^{5}$ j",
+    "$36\\times 10^{6}$ j",
+    "$36\\times 10^{7}$ j",
+    "$36\\times 10^{8}$ j"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২১"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "body": "1 calorie is equal to -",
+   "options": [
+    "4.3j",
+    "4.5j",
+    "4.0 j",
+    "4.2 j"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২১"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-6",
+   "body": "Where is the value of g greatest?",
+   "options": [
+    "At the centre of the earth",
+    "At the earth's surface",
+    "Above the earth's surface",
+    "At the equator"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৪"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-8",
+   "body": "Which is true if the effective length of a simple pendulum is increased?",
+   "options": [
+    "The time period will increase",
+    "The time period will decrease",
+    "The time period will stay the same",
+    "None of these"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৩১"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-2",
+   "body": "The capacitance of a capacitor is 40 F. How much charge must be given to it for its potential to be 10 v?",
+   "options": [
+    "400 C",
+    "320 C",
+    "410 C",
+    "380 C"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৪৫"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "What is the valency of Fe in $\\mathrm{Na_{4}[Fe(CN)_{6}]}$?",
+   "options": [
+    "2",
+    "3",
+    "4",
+    "6"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৮৪"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which of the following pairs of elements has a diagonal relationship?",
+   "options": [
+    "Be and B",
+    "N and O",
+    "Be and Al",
+    "S and Cl"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৮৪"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which is a mild anaesthetic substance -",
+   "options": [
+    "$\\mathrm{CHCl_{3}}$",
+    "$\\mathrm{SO_{2}}$",
+    "$\\mathrm{N_{2}O}$",
+    "$\\mathrm{CH_{4+}}$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৮৪"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which is the correct formula of rust?",
+   "options": [
+    "$\\mathrm{Fe_{2}O_{3}.H_{2}O}$",
+    "$\\mathrm{Fe_{2}O_{3}.2H_{2}O}$",
+    "$\\mathrm{Fe_{2}O_{3}.3H_{2}O}$",
+    "$\\mathrm{Fe_{2}O_{3}.4H_{2}O}$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৮৪"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which molecule's polarity is not ionic in nature?",
+   "options": [
+    "HF",
+    "$\\mathrm{CH_{3}Cl}$",
+    "HCl",
+    "$\\mathrm{N_{2}}$"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৮৫"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "The formula of hydrazoic acid is–",
+   "options": [
+    "$\\mathrm{N_{2}H_{4}}$",
+    "$\\mathrm{HN_{3}}$",
+    "$\\mathrm{NH_{4}N_{3}}$",
+    "$\\mathrm{NH_{3}}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৮৫"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "At room temperature $\\mathrm{H_{2}S}$ is a gas but $\\mathrm{H_{2}O}$ is a liquid because of the presence of which bond?",
+   "options": [
+    "Ionic bond",
+    "Hydrogen bond",
+    "Covalent bond",
+    "Coordinate bond"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৮৫"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "If the pH of a solution changes from 5 to 4, how does the concentration of $\\mathrm{H^{+}}$ ions change?",
+   "options": [
+    "It will decrease 1 time",
+    "It will increase 10 times",
+    "It will increase 1 time",
+    "It will decrease 10 times"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৯২"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "Which is the heat of neutralisation of a strong acid and a strong base?",
+   "options": [
+    "77.32 kilocalories",
+    "157.32 kilojoules",
+    "–57.32 kilojoules",
+    "–67.32 kilocalories"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৯২"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "What acts as the buffer solution of human blood–",
+   "options": [
+    "A mixture of $\\mathrm{NH_{4}OH}$ and $\\mathrm{NH_{4}Cl}$",
+    "A mixture of $\\mathrm{CH_{3}COOH}$ and $\\mathrm{CH_{3}COONa}$",
+    "A mixture of NaOH and $\\mathrm{Na_{2}SO_{4}}$",
+    "A mixture of $\\mathrm{HCO_{3}^{–}}$ and $\\mathrm{H_{2}CO_{3}}$"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৯২"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which is unable to show the Cannizzaro reaction?",
+   "options": [
+    "HCHO",
+    "$\\mathrm{CH_{3}}$ CHO",
+    "$\\mathrm{C_{6}H_{5–}CHO}$",
+    "$\\mathrm{(CH_{3})_{3}CCHO}$"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১১৫"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which of the following groups substituted on a benzene ring is meta-directing for substitution reactions?",
+   "options": [
+    "–$\\mathrm{NH_{2}}$",
+    "–$\\mathrm{CH_{3}}$",
+    "–$\\mathrm{NO_{2}}$",
+    "–OH"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১১৫"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "What is protein?",
+   "options": [
+    "A polymer of glucose",
+    "A polymer of fatty acids",
+    "A polymer of amino acids",
+    "A polymer of sucrose"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১১৬"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which is used in tear gas shells?",
+   "options": [
+    "Picric acid",
+    "TNT",
+    "CFC",
+    "Trichloronitromethane"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১১৬"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which compound has an alcoholic group?",
+   "options": [
+    "Butanal",
+    "Cholesterol",
+    "Phenol",
+    "Bakelite"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১১৬"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-1",
+   "body": "If A is a square matrix and I is the unit matrix of the same order, what is the value of AI?",
+   "options": [
+    "$A^{2}$",
+    "A",
+    "I",
+    "0"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৩২"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "Which are the coordinates of the point where the line joining the points P(2,3) and Q(4,5) meets the perpendicular through its midpoint?",
+   "options": [
+    "(4,3)",
+    "(2,3)",
+    "(3,2)",
+    "(3,4)"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৪২"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "What is the area of the triangle that the line $x+y=2$ forms with the axes?",
+   "options": [
+    "1 square unit",
+    "2 square units",
+    "3 square units",
+    "4 square units"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৪২"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "Which is the angle between the lines $x = 2$ and $y = x$?",
+   "options": [
+    "45°",
+    "90°",
+    "30°",
+    "120°"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৪২"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-4",
+   "body": "Where is the point (1,1) with respect to the circle $x^{2}+y^{2}=25$?",
+   "options": [
+    "Outside the circle",
+    "On the circle",
+    "At the centre of the circle",
+    "Inside the circle"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৪৫"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-5",
+   "body": "How many diagonals does a decagon have?",
+   "options": [
+    "$\\mathrm{{}^{10}C_{2}} -10$",
+    "10",
+    "$\\mathrm{{}^{10}C_{2}}$",
+    "20"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৪৮"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-5",
+   "body": "How many numbers can be formed with the four digits 0,7,8,9?",
+   "options": [
+    "18",
+    "229",
+    "28",
+    "None of these"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৪৮"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-8",
+   "body": "What kind of function is f(x)=x?",
+   "options": [
+    "Identity function",
+    "Constant function",
+    "Composite function",
+    "Inverse function"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৫৮"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-4",
+   "body": "What is the sum of the roots of the equation $x^{3} - px^{2} + qx - r = 0$?",
+   "options": [
+    "-p",
+    "p",
+    "r",
+    "-r"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৮০"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-6",
+   "body": "What is the vertex of the parabola $y^{2} = 4x + 4$?",
+   "options": [
+    "(-1,0)",
+    "(1/2,0)",
+    "(1,2)",
+    "(-1,1)"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৮৭"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-7",
+   "body": "What is the value of $\\sec^{2} (\\tan^{-1} 2)$?",
+   "options": [
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৯০"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-7",
+   "body": "What is the general solution of the equation cosθ = -1? (n ε Z)",
+   "options": [
+    "nπ",
+    "nπ/2",
+    "(2n+1)π",
+    "2nπ"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৯০"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-9",
+   "body": "A projectile moves horizontally at a height of 100 metres. What is the greatest height of the projectile?",
+   "options": [
+    "50 metres",
+    "100 metres",
+    "200 metres",
+    "120 metres"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৯৫"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-9",
+   "body": "A projectile is thrown with velocity u. At what angle of projection will its horizontal range be greatest?",
+   "options": [
+    "90°",
+    "45°",
+    "60°",
+    "30°"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৯৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "What kind of plant classification system is that of Bentham and Hooker?",
+   "options": [
+    "Artificial",
+    "Modern",
+    "Phylogenetic",
+    "Natural"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২০২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "DNA is not found in -",
+   "options": [
+    "Nucleus",
+    "Ribosome",
+    "In mitochondria",
+    "Chloroplast"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২০২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-2",
+   "body": "Metacentric chromosomes are seen -",
+   "options": [
+    "In the diplotene stage",
+    "In the anaphase stage",
+    "In the diakinesis stage",
+    "In the metaphase-1 stage"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২০৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-3",
+   "body": "What kind of sugar is found in a DNA molecule?",
+   "options": [
+    "Deoxyribose",
+    "Erythrose",
+    "Glucose",
+    "Ribose"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২০৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-3",
+   "body": "What is responsible for turning sucrose into glucose–",
+   "options": [
+    "Lipase",
+    "Oxidase",
+    "Sucrase",
+    "Urease"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২০৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-3",
+   "body": "Ribose is a -",
+   "options": [
+    "Oligosaccharide",
+    "Monosaccharide",
+    "Polysaccharide",
+    "None of these"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২০৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-3",
+   "body": "Folic acid is a -",
+   "options": [
+    "Protein",
+    "Carbohydrate",
+    "Polymer",
+    "Lipid"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২০৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-4",
+   "body": "What causes the disease bird flu?",
+   "options": [
+    "virus",
+    "Bacteria",
+    "Fungi",
+    "Parasite"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২১১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-4",
+   "body": "In which part of the human body does schizogony of the malaria parasite (P. Vivax) take place?",
+   "options": [
+    "Kidney",
+    "Red blood cells",
+    "Liver",
+    "Liver and red blood cells"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২১১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-4",
+   "body": "Which microbe causes the tungro disease of rice?",
+   "options": [
+    "Bacteria",
+    "Virus",
+    "Algae",
+    "Nematode"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২১১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-5",
+   "body": "Who discovered penicillin?",
+   "options": [
+    "S A Waksman",
+    "Crick",
+    "Edward Jenner",
+    "Alexander Fleming"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২১৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "The placentation in the datura flower (Datura metel) is-",
+   "options": [
+    "Axile",
+    "Marginal",
+    "Free central",
+    "Basal"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২২১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-8",
+   "body": "Interfascicular cambium is-",
+   "options": [
+    "Lateral meristematic tissue",
+    "Secondary meristematic tissue",
+    "Primary meristematic tissue",
+    "Intercalary meristematic tissue"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২২৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "With which part of the root does a plant absorb water from the soil?",
+   "options": [
+    "Branch root",
+    "Root cap",
+    "Root hair",
+    "Main root"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৩১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "What is responsible for opening and closing the stomata–",
+   "options": [
+    "Iron",
+    "Cytochrome",
+    "pH",
+    "K+ ion"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৩১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "As a result of photosynthesis-",
+   "options": [
+    "Ions are absorbed",
+    "Water is absorbed",
+    "ADP is produced",
+    "Carbohydrate is produced"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৩১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-11",
+   "body": "In which year did Watson and Crick win the Nobel Prize for the double helix model of DNA?",
+   "options": [
+    "In 1953",
+    "In 1952",
+    "In 1963",
+    "In 1875"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৩৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-11",
+   "body": "Which enzyme can cut a specific part of a DNA molecule?",
+   "options": [
+    "Restriction enzyme",
+    "Ligase",
+    "Protease",
+    "Galactosidase"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৩৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "Which is the largest phylum?",
+   "options": [
+    "Chordata",
+    "Arthropoda",
+    "Mollusca",
+    "Protozoa"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৪৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "Which would be wrong not to call a fish?",
+   "options": [
+    "Seahorse",
+    "Prawn",
+    "Whale",
+    "Starfish"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৪৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-3",
+   "body": "Which is not an endocrine gland?",
+   "options": [
+    "Liver",
+    "Pituitary gland",
+    "Thyroid gland",
+    "Pineal gland"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৫৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "body": "The liquid part of blood is called-",
+   "options": [
+    "Serum",
+    "Plasma",
+    "Lymph",
+    "Blood cells"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৫৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "body": "What is the normal temperature of blood in the human body?",
+   "options": [
+    "20-22°C",
+    "24-26°C",
+    "36-38°C",
+    "40-42°C"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৫৯"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-6",
+   "body": "The organ where urea is made is called-",
+   "options": [
+    "Skin",
+    "Liver",
+    "Kidney",
+    "Urinary bladder"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৬০"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-6",
+   "body": "Which of the following does the work of excretion?",
+   "options": [
+    "Malpighian tubule",
+    "Trachea",
+    "Cnidoblast",
+    "Nematocyst"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৬০"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "Where is the pituitary gland in the human body?",
+   "options": [
+    "Windpipe",
+    "Brain",
+    "Throat",
+    "Pancreas"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৬৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-9",
+   "body": "In which kind of animal is the placenta seen?",
+   "options": [
+    "Human",
+    "Earthworm",
+    "Bird",
+    "Reptile"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৬৯"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-11",
+   "body": "Which blood group is called the universal donor?",
+   "options": [
+    "O group",
+    "A group",
+    "B group",
+    "AB group"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৭৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-11",
+   "body": "How many pairs of sex chromosomes are there in the human body?",
+   "options": [
+    "1 pair",
+    "2 pairs",
+    "4 pairs",
+    "6 pairs"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৭৩"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-3",
+   "body": "Mr. Sarwar is a noted chemist _______ .",
+   "options": [
+    "as well as an effective teacher",
+    "and too a very efficient teacher",
+    "but he teaches very good in addition",
+    "however he teaches very good also"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৭৭"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-3",
+   "body": "Mint contains aromatic oils ____ stems and roots.",
+   "options": [
+    "its leaves",
+    "in its leaves",
+    "are is its leaves",
+    "they are is its leaves"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৭৭"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-3",
+   "body": "A good student must know ______ .",
+   "options": [
+    "to study hard",
+    "how to study effectively",
+    "how to study hardly",
+    "to study hardly"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৭৮"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "If you like this new dress I've bought, _____ it to you.",
+   "options": [
+    "I'll have given",
+    "I've given",
+    "I'll give",
+    "I gave"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৭৮"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "He asked me what I ____ if I'd been him.",
+   "options": [
+    "was saying",
+    "had said",
+    "would have said",
+    "said"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৭৮"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "She takes ______ her mother.",
+   "options": [
+    "on",
+    "again",
+    "after",
+    "against"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৭৯"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Some bacteria are extremely harmful, but _____ regularly used in producing cheeses and many other foods.",
+   "options": [
+    "another",
+    "the others",
+    "another's",
+    "others"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৮৩"
+  }
+ ]
+}

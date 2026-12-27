@@ -335,10 +335,24 @@
   "count": 80
  },
  {
+  "id": "agri-cvasu-1114-en",
+  "uni": "agri",
+  "label": "Chittagong Veterinary (CVASU) 2011-14 (English)",
+  "file": "agri-cvasu-1114-en.json",
+  "count": 80
+ },
+ {
   "id": "agri-cvasu-1213",
   "uni": "agri",
   "label": "চট্টগ্রাম ভেটেরিনারি (CVASU) ২০১২-১৩",
   "file": "agri-cvasu-1213.json",
+  "count": 81
+ },
+ {
+  "id": "agri-cvasu-1213-en",
+  "uni": "agri",
+  "label": "Chittagong Veterinary (CVASU) 2012-13 (English)",
+  "file": "agri-cvasu-1213-en.json",
   "count": 81
  },
  {
@@ -349,10 +363,24 @@
   "count": 166
  },
  {
+  "id": "agri-cvasu-1314-en",
+  "uni": "agri",
+  "label": "Chittagong Veterinary (CVASU) 2013-14 (English)",
+  "file": "agri-cvasu-1314-en.json",
+  "count": 166
+ },
+ {
   "id": "agri-cvasu-1415",
   "uni": "agri",
   "label": "চট্টগ্রাম ভেটেরিনারি (CVASU) ২০১৪-১৫",
   "file": "agri-cvasu-1415.json",
+  "count": 80
+ },
+ {
+  "id": "agri-cvasu-1415-en",
+  "uni": "agri",
+  "label": "Chittagong Veterinary (CVASU) 2014-15 (English)",
+  "file": "agri-cvasu-1415-en.json",
   "count": 80
  },
  {
@@ -363,10 +391,24 @@
   "count": 78
  },
  {
+  "id": "agri-cvasu-1516-en",
+  "uni": "agri",
+  "label": "Chittagong Veterinary (CVASU) 2015-16 (English)",
+  "file": "agri-cvasu-1516-en.json",
+  "count": 78
+ },
+ {
   "id": "agri-cvasu-1617",
   "uni": "agri",
   "label": "চট্টগ্রাম ভেটেরিনারি (CVASU) ২০১৬-১৭",
   "file": "agri-cvasu-1617.json",
+  "count": 74
+ },
+ {
+  "id": "agri-cvasu-1617-en",
+  "uni": "agri",
+  "label": "Chittagong Veterinary (CVASU) 2016-17 (English)",
+  "file": "agri-cvasu-1617-en.json",
   "count": 74
  },
  {
@@ -377,10 +419,24 @@
   "count": 82
  },
  {
+  "id": "agri-cvasu-1718-en",
+  "uni": "agri",
+  "label": "Chittagong Veterinary (CVASU) 2017-18 (English)",
+  "file": "agri-cvasu-1718-en.json",
+  "count": 82
+ },
+ {
   "id": "agri-cvasu-1819",
   "uni": "agri",
   "label": "চট্টগ্রাম ভেটেরিনারি (CVASU) ২০১৮-১৯",
   "file": "agri-cvasu-1819.json",
+  "count": 73
+ },
+ {
+  "id": "agri-cvasu-1819-en",
+  "uni": "agri",
+  "label": "Chittagong Veterinary (CVASU) 2018-19 (English)",
+  "file": "agri-cvasu-1819-en.json",
   "count": 73
  },
  {

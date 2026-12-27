@@ -1,0 +1,1031 @@
+{
+ "set": {
+  "id": "agri-cvasu-1516-en",
+  "uni": "agri",
+  "unit": "CVASU",
+  "year": 2015,
+  "label": "Chittagong Veterinary (CVASU) 2015-16",
+  "source": "Agri, BAU, CVASU, SAU, SylaU Question Bank (students.bd)",
+  "origin": "past",
+  "live": true,
+  "pattern": {
+   "lang": "en"
+  }
+ },
+ "questions": [
+  {
+   "subject": "phy",
+   "chapter": "p1-1",
+   "body": "1 picometre equals-",
+   "options": [
+    "$\\mathrm{10^{-12}m}$",
+    "$\\mathrm{10^{-14}m}$",
+    "$\\mathrm{10^{-15}m}$",
+    "$\\mathrm{10^{-9}m}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৩"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-2",
+   "body": "Which is not a vector quantity?",
+   "options": [
+    "Displacement",
+    "Electric field",
+    "Acceleration",
+    "Energy"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৫"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-3",
+   "body": "A body is dropped from the roof of a building 60 m high. At what velocity will it hit the ground?",
+   "options": [
+    "$\\mathrm{34.29ms^{-1}}$",
+    "$\\mathrm{35ms^{-1}}$",
+    "$\\mathrm{32ms^{-1}}$",
+    "$\\mathrm{33.90ms^{-1}}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৮"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "Two bodies of mass 40kg and 60kg, moving in opposite directions at $\\mathrm{10ms^{-1}}$ and $\\mathrm{5ms^{-1}}$ respectively, collide. After the collision the two bodies stick together. At what velocity will they move?",
+   "options": [
+    "$\\mathrm{5ms^{-1}}$",
+    "$\\mathrm{1ms^{-1}}$",
+    "$\\mathrm{3ms^{-1}}$",
+    "$\\mathrm{4ms^{-1}}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৪"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "The unit of angular velocity-",
+   "options": [
+    "rad $\\mathrm{s^{-1}}$",
+    "rad $\\mathrm{s^{-2}}$",
+    "$\\mathrm{ms^{-1}}$",
+    "rad"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৪"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "body": "If the momentum of a body of mass 100kg is 200kg $\\mathrm{ms^{-1}}$, its kinetic energy is-",
+   "options": [
+    "150J",
+    "200J",
+    "230J",
+    "180J"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৯"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-6",
+   "body": "The acceleration due to gravity at the centre of the earth-",
+   "options": [
+    "$\\mathrm{10ms^{-2}}$",
+    "$\\mathrm{0ms^{-2}}$",
+    "$\\mathrm{9.8ms^{-2}}$",
+    "$\\mathrm{5ms^{-2}}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২২"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "Some gas at normal temperature and pressure is suddenly compressed to one third of its volume. The final temperature will be-",
+   "options": [
+    "$\\mathrm{150^{o}C}$",
+    "$\\mathrm{153.25^{o}C}$",
+    "$\\mathrm{155.33^{o}C}$",
+    "$\\mathrm{120^{o}C}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৩৯"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "100g of water at $\\mathrm{70^{o}C}$ is mixed well with 200g of cold water at $\\mathrm{10^{o}C}$. What is the final temperature of the mixture?",
+   "options": [
+    "$\\mathrm{30^{o}C}$",
+    "$\\mathrm{40^{o}C}$",
+    "$\\mathrm{50^{o}C}$",
+    "$\\mathrm{60^{o}C}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৩৯"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-3",
+   "body": "1 ampere of current is-",
+   "options": [
+    "1 $Cs^{-2}$",
+    "1 $Cs^{-1}$",
+    "1 $C^{2}s^{-1}$",
+    "1 $C^{2}s^{-2}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৪৭"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-6",
+   "body": "The critical angle between air and diamond is $25^{o}$. What is the refractive index of diamond?",
+   "options": [
+    "1.663",
+    "3.452",
+    "2.239",
+    "2.366"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৫৪"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-7",
+   "body": "What kind of wave is light?",
+   "options": [
+    "Stationary wave",
+    "Mechanical wave",
+    "Electromagnetic wave",
+    "Longitudinal wave"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৫৯"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-9",
+   "body": "The amount of charge in X-rays-",
+   "options": [
+    "1C",
+    "0.5C",
+    "0C",
+    "2C"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৬৪"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "The wavelength of the ultraviolet region is-",
+   "options": [
+    "10nm- 380nm",
+    "0.1nm- 10nm",
+    "380nm- 780nm",
+    "0.005nm- 0.1nm"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৭১"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "Which of the following ions can be precipitated as a sulphide salt in acidic medium?",
+   "options": [
+    "$\\mathrm{Cu^{2+}}$",
+    "$\\mathrm{Ni^{2+}}$",
+    "$\\mathrm{Fe^{2+}}$",
+    "$\\mathrm{Zn^{2+}}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৭১"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "Thin layer chromatography is a kind of-",
+   "options": [
+    "Adsorption chromatography",
+    "Partition chromatography",
+    "Paper chromatography",
+    "Liquid chromatography"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৭১"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "Two atoms have the same number of neutrons and different numbers of protons. They are called-",
+   "options": [
+    "Isotopes",
+    "Isobar",
+    "Isomers",
+    "None of these"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৭১"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which of the following compounds has the highest boiling point?",
+   "options": [
+    "$\\mathrm{H_{2}Se}$",
+    "$\\mathrm{H_{2}O}$",
+    "$\\mathrm{H_{2}S}$",
+    "$\\mathrm{H_{2}Te}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৭৯"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "If 1.0 $\\mathrm{cm^{3}}$ of 10.0M HCl is added to $\\mathrm{499cm^{3}}$ of pure water, what is the pH of the resulting solution?",
+   "options": [
+    "4.0",
+    "7.0",
+    "1.69",
+    "5.6"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৮৯"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "The pH range of mother's milk is-",
+   "options": [
+    "4.8-7.5",
+    "6.4-6.7",
+    "6.6-6.9",
+    "7.1-7.8"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৮৯"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "Which of the following is the strongest acid?",
+   "options": [
+    "HF",
+    "HCl",
+    "HI",
+    "HBr"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৮৯"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "The raw materials used in industrial production by the Haber process-",
+   "options": [
+    "$\\mathrm{N_{2}}$ and $\\mathrm{H_{2}}$",
+    "$\\mathrm{R-NH_{2}}$ and NaOH",
+    "Air and $\\mathrm{R-NH_{2}}$",
+    "Air and natural gas"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৮৯"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "The buffer system of blood is-",
+   "options": [
+    "$\\mathrm{NaHCO_{3}/H_{2}CO_{3}}$",
+    "$\\mathrm{NH_{4}Cl/NH_{4}OH}$",
+    "$\\mathrm{NaHCO_{3}/Na_{2}CO_{3}}$",
+    "$\\mathrm{NH_{4}Cl/NH_{4}HCO_{3}}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৮৯"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "The acetate concentration of an acetate buffer solution (acetic acid + sodium acetate) is doubled. How much will the pH change?",
+   "options": [
+    "The pH will not change",
+    "- log2",
+    "+2",
+    "log2"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৮৯"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-5",
+   "body": "Which of the following compounds is used as an approved food preservative?",
+   "options": [
+    "Formalin",
+    "Sodium carbonate",
+    "Sodium benzoate",
+    "Sodium stearate"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৯৩"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "According to WHO, the standard level of arsenic in water is-",
+   "options": [
+    "0.05ppm",
+    "0.001ppm",
+    "0.01ppm",
+    "0.005ppm"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৯৮"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "The number of atoms in a drop of water is about- [Given- volume of a drop of pure water at room temperature= 0.05 $\\mathrm{cm^{3}}$ and density of pure water $1g/cm^{3}$; molar mass of water 18g/mol; Avogadro's number= $6\\times 10^{23}]$",
+   "options": [
+    "$6\\times 10^{25}$",
+    "$5\\times 10^{21}$",
+    "2",
+    "None of these"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৯৮"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which of the following compounds is produced when ethanol is heated to $\\mathrm{180^{o}C}$ in the presence of concentrated $\\mathrm{H_{2}SO_{4}}$?",
+   "options": [
+    "$\\mathrm{CH_{3}-CHO}$",
+    "$\\mathrm{CH_{3}COOH}$",
+    "$\\mathrm{CH_{2}=CH_{2}}$",
+    "$\\mathrm{CH_{3}-CO-CH_{3}}$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১০৭"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which of the following reagents is used to make diazonium salt?",
+   "options": [
+    "$\\mathrm{NaNO_{2}}$ + dilute HCl",
+    "Sn + concentrated HCl",
+    "$\\mathrm{CH_{3}}$ COCl + anhydrous $\\mathrm{AlCl_{3}}$",
+    "$\\mathrm{NaNO_{2}}$ + concentrated HCl"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১০৭"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "An oxidising agent is a substance that-",
+   "options": [
+    "Donates protons",
+    "Accepts protons",
+    "Donates electrons",
+    "Accepts electrons"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১২১"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "What angle does the straight line $x+y= 0$ make with the positive direction of the x-axis?",
+   "options": [
+    "$45^{o}$",
+    "$0^{o}$",
+    "$90^{o}$",
+    "$135^{o}$"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৩৭"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "For what value of m will the straight lines $3y-2x= 4$ and $4y-(m+1)x= 2$ be perpendicular to each other?",
+   "options": [
+    "6",
+    "5",
+    "7",
+    "-7"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৩৭"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-4",
+   "body": "The centre of a circle is at (-2,-3). The circle touches the y-axis. What is the radius of the circle in units?",
+   "options": [
+    "3",
+    "4",
+    "2",
+    "-2"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৪৩"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-7",
+   "body": "What is the value of $\\sin 10^{o} \\sin 50^{o} \\sin 70^{o}$?",
+   "options": [
+    "1/8",
+    "0",
+    "1/2",
+    "1/4"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৫১"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-8",
+   "body": "If $f(x)= x^{2}+4$ and g(x)= 3x+1, then g(f(0))= ?",
+   "options": [
+    "4",
+    "6",
+    "7",
+    "13"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৫৬"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-1",
+   "body": "A= {1,5,6}, B= Φ. Which is the value of A∩B?",
+   "options": [
+    "{0}",
+    "Φ",
+    "{1,5,6}",
+    "{1,4}"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৭৩"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-4",
+   "body": "If the roots of the equation $px^{2}+qx+r=0$ are complex, which will be true?",
+   "options": [
+    "$q^{2}= 4pq$",
+    "$(q^{2}-4pr)< 0$",
+    "$q^{2}> 4pr$",
+    "None of these"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৭৮"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-4",
+   "body": "If one root of a quadratic equation is (3+2i), the equation will be-",
+   "options": [
+    "$x^{2}+6x-13= 0$",
+    "$x^{2}-6x-13= 0$",
+    "$x^{2}-6x+13= 0$",
+    "$x^{2}-6x+15= 0$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৭৮"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-7",
+   "body": "Which is the value of $\\sin^{2} (\\cos^{-1} 1/3)- \\cos^{2} (\\sin^{-1} 1/\\sqrt{3})$?",
+   "options": [
+    "1/9",
+    "2/9",
+    "0",
+    "None of these"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৮৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "Which protein is attached to DNA?",
+   "options": [
+    "Prolamin",
+    "Histone",
+    "Histidine",
+    "Albumin"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৯৯"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "Which is a day-neutral plant?",
+   "options": [
+    "Potato",
+    "Jute",
+    "Wheat",
+    "Tomato"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৯৯"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "The folded part inside the mitochondrion is called-",
+   "options": [
+    "Grana",
+    "Thylakoids",
+    "Cristae",
+    "Stroma"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৯৯"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-2",
+   "body": "The chromosome number (2n) of onion is-",
+   "options": [
+    "10",
+    "25",
+    "40",
+    "16"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২০৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-4",
+   "body": "Who carries the germ of dengue?",
+   "options": [
+    "Rat",
+    "Aedes mosquito",
+    "Roundworm",
+    "Hookworm"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২০৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-6",
+   "body": "Gemma cups are found-",
+   "options": [
+    "Anthoceros",
+    "Marchantia",
+    "Riccia",
+    "Semibarbula"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২১৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "⊕...... This is the floral formula of which family?",
+   "options": [
+    "Malvaceae",
+    "Brassicaceae",
+    "Solanaceae",
+    "Liliaceae"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২১৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "Which plant does not give oil?",
+   "options": [
+    "Sunflower",
+    "Mustard",
+    "Sesame",
+    "Radish"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২১৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-8",
+   "body": "The outermost layer of meristematic tissue is called-",
+   "options": [
+    "Procambium",
+    "Protoderm",
+    "Cambium",
+    "Pericycle"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২২৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-8",
+   "body": "The vascular bundle in the stem of a monocot plant is-",
+   "options": [
+    "Radial",
+    "Collateral open",
+    "Collateral closed",
+    "Collateral"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২২৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "Which colours of light are used most in photosynthesis?",
+   "options": [
+    "Red and green",
+    "Red and orange",
+    "Red and blue",
+    "Red and violet"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২২৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "What kind of membrane applies in osmosis?",
+   "options": [
+    "Permeable",
+    "Selectively permeable",
+    "Impermeable",
+    "None of these"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২২৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "Which acid is not linked to the Krebs cycle?",
+   "options": [
+    "Citric acid",
+    "Fumaric acid",
+    "Oxaloacetic acid",
+    "Nitric acid"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২২৯"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-11",
+   "body": "The work of a restriction enzyme is-",
+   "options": [
+    "Cutting DNA",
+    "Joining DNA",
+    "Synthesising DNA",
+    "Stopping DNA synthesis"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৩৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-11",
+   "body": "Which is the vector in recombinant DNA technology?",
+   "options": [
+    "Plasmid",
+    "Ribosome",
+    "Viroids",
+    "Prion"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৩৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "Which is a species of tapeworm?",
+   "options": [
+    "Ascaris lumbricoides",
+    "Taenia solium",
+    "Fasciola hepatica",
+    "Wuchereria bancrofti"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৪৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "Which is the international body for naming animals?",
+   "options": [
+    "FAO",
+    "IUCN",
+    "ICZN",
+    "ICBN"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৪৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "Who proposed the five-kingdom system for classifying living things?",
+   "options": [
+    "Margulis",
+    "Whittaker",
+    "Linnaeus",
+    "Hoker"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৪৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-2",
+   "body": "Which is the feeding habit of Hydra?",
+   "options": [
+    "Herbivorous",
+    "Omnivorous",
+    "Carnivorous",
+    "Drinks only water"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৪৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-2",
+   "body": "In which river of Bangladesh does the rui fish spawn naturally?",
+   "options": [
+    "Halda river",
+    "Buriganga river",
+    "Surma river",
+    "Karnaphuli river"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৪৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-2",
+   "body": "In which animal is the lateral line sense organ found?",
+   "options": [
+    "Hydra",
+    "Grasshopper",
+    "Rui fish",
+    "Human"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৪৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-3",
+   "body": "Which enzyme is secreted from the salivary glands?",
+   "options": [
+    "Pepsin",
+    "Trypsin",
+    "Sucrose",
+    "Ptyalin"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৫১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-3",
+   "body": "What kind of food is digested to produce amino acids?",
+   "options": [
+    "Protein",
+    "Carbohydrate",
+    "Fat",
+    "Vitamin"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৫১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-5",
+   "body": "What is the name of the body cavity in which the lungs lie?",
+   "options": [
+    "Peritoneal cavity",
+    "Peritinial cavity",
+    "Pleural cavity",
+    "Pericardial cavity"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৫৯"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-7",
+   "body": "What is the total number of bones in the human body?",
+   "options": [
+    "303",
+    "250",
+    "206",
+    "500"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৬২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "Lack of which hormone causes goitre?",
+   "options": [
+    "Thyroxine",
+    "Insulin",
+    "Glucagon",
+    "Cortisol"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৬৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "Which is not part of the hearing organ?",
+   "options": [
+    "Tympanum",
+    "Retina",
+    "Malleus",
+    "Incus"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৬৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-9",
+   "body": "Which is not part of a sperm?",
+   "options": [
+    "Acrosome",
+    "Yolk",
+    "Mitochondrion",
+    "Axial filament"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৬৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-11",
+   "body": "Mendel discovered the laws of heredity by researching on which organism?",
+   "options": [
+    "Drosophila fly",
+    "Guinea pig",
+    "Pea plant",
+    "Maize"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৭১"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-3",
+   "body": "Unfortunately, most of our students-",
+   "options": [
+    "are not taught English by Linguistic experts.",
+    "do not teach English by Linguistic experts.",
+    "are not teach English by Linguistic experts.",
+    "are taught English by Linguistic experts."
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৭৬"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "If she ____ that he was coming, she would have prepared the guest room.",
+   "options": [
+    "knew",
+    "has know",
+    "had known",
+    "knows"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৭৮"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "The older you get, ____ difficult it becomes to find a job.",
+   "options": [
+    "more",
+    "the more",
+    "much",
+    "the most"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৭৮"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Which of the following words is in singular form?",
+   "options": [
+    "foci",
+    "crises",
+    "radii",
+    "erratum"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৮১"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "I would like to be admitted ___ renowned university.",
+   "options": [
+    "in",
+    "for",
+    "at",
+    "to"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৮৪"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Would you mind ___ me a ball-point pen?",
+   "options": [
+    "lend",
+    "lent",
+    "to lend",
+    "lending"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৮৪"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "We must save wild lives and care livestock with a view to ____ ecological balance.",
+   "options": [
+    "maintaining",
+    "maintain",
+    "maintenance",
+    "be maintained"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৮৪"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "We look forward to ____ a habitable world for all species.",
+   "options": [
+    "see",
+    "seeing",
+    "to have seen",
+    "to be seen"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৮৫"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Which of the following sentences is correct?",
+   "options": [
+    "Little learning is the dangerous thing.",
+    "A little learning is the dangerous thing.",
+    "The little learning is a dangerous thing.",
+    "A little learning is a dangerous thing."
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৮৬"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "I'm tired,___?",
+   "options": [
+    "am I",
+    "am not I",
+    "aren’t I",
+    "isn’t it"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৮৮"
+  }
+ ]
+}

@@ -1,0 +1,979 @@
+{
+ "set": {
+  "id": "agri-cvasu-1617-en",
+  "uni": "agri",
+  "unit": "CVASU",
+  "year": 2016,
+  "label": "Chittagong Veterinary (CVASU) 2016-17",
+  "source": "Agri, BAU, CVASU, SAU, SylaU Question Bank (students.bd)",
+  "origin": "past",
+  "live": true,
+  "pattern": {
+   "lang": "en"
+  }
+ },
+ "questions": [
+  {
+   "subject": "phy",
+   "chapter": "p1-1",
+   "body": "One nanometre equals how many metres?",
+   "options": [
+    "$\\mathrm{10^{-8}m}$",
+    "$\\mathrm{10^{-7}m}$",
+    "$\\mathrm{10^{-14}m}$",
+    "$\\mathrm{10^{-9}m}$"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৩"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-3",
+   "body": "Which is the path of a projectile?",
+   "options": [
+    "Parabola",
+    "Hyperbola",
+    "Elliptical",
+    "Circular"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৮"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-3",
+   "body": "If a stone is thrown straight up, its velocity at the highest point will be-",
+   "options": [
+    "Greatest",
+    "Infinite",
+    "Equal to the initial velocity",
+    "Zero"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৮"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "body": "A person of mass 60kg climbs a peak 180m high in 20 minutes. What is their potential energy?",
+   "options": [
+    "$\\mathrm{10.58\\times 10^{4}J}$",
+    "$\\mathrm{5.63\\times 10^{-3}J}$",
+    "$\\mathrm{6.84\\times 10^{16}J}$",
+    "$\\mathrm{9.82\\times 10^{3}J}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৯"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "body": "A 500gm bomb is dropped from a plane 1km high. What will its kinetic energy be just before it touches the ground?",
+   "options": [
+    "4900J",
+    "4500J",
+    "3900J",
+    "5100J"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৯"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "body": "What is the unit of work?",
+   "options": [
+    "Newton",
+    "Joule",
+    "Watt",
+    "No unit"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৯"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-6",
+   "body": "What is the period of revolution of a geostationary satellite?",
+   "options": [
+    "12 hours",
+    "1 month",
+    "24 hours",
+    "12 months"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২২"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-10",
+   "body": "The kinetic energy of a gas molecule (one molecule) is-",
+   "options": [
+    "1/2 KT",
+    "3/2 KT",
+    "1/3 KT",
+    "2/3 KT"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৩৫"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "1 calorie of heat equals-",
+   "options": [
+    "4.2 J",
+    "4.5 J",
+    "4.8 J",
+    "4.0 J"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৩৮"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "Absolute zero temperature is-",
+   "options": [
+    "32K",
+    "0 °C",
+    "-273 °C",
+    "-273K"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৩৯"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "At which temperature are the centigrade and Fahrenheit scales the same?",
+   "options": [
+    "-90 °C",
+    "-45 °C",
+    "68 °C",
+    "-40 °C"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৩৯"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-3",
+   "body": "At constant temperature, if the cross-sectional area of a conductor is increased, the resistance will-",
+   "options": [
+    "Increase",
+    "It will stay the same",
+    "Decrease",
+    "Become zero"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৪৭"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-5",
+   "body": "What is the frequency of direct current (dc)?",
+   "options": [
+    "10 Hz",
+    "20Hz",
+    "0HZ",
+    "$10^{4}Hz$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৫২"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-6",
+   "body": "What is the critical angle of diamond?",
+   "options": [
+    "32°",
+    "28°",
+    "24°30'",
+    "20°20'"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৫৩"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-8",
+   "body": "A person's mass is 90 kg. At what velocity of a flying rocket they are in will their mass be 100 kg to an observer on the ground?",
+   "options": [
+    "$4.23\\times 10^{7}$ $\\mathrm{ms^{-1}}$",
+    "$12\\times 10^{10}$ $\\mathrm{ms^{-1}}$",
+    "$6.03\\times 10^{10}$ $\\mathrm{ms^{-1}}$",
+    "$7.05\\times 10^{9}$ $\\mathrm{ms^{-1}}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৬০"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-9",
+   "body": "The charge of an alpha particle is-",
+   "options": [
+    "+2C",
+    "-2C",
+    "+4C",
+    "-4C"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৬৩"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-9",
+   "body": "How many kinds of nuclear reactor are there?",
+   "options": [
+    "Three kinds",
+    "Four kinds",
+    "Five kinds",
+    "Six kinds"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৬৪"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "Which of the following elements is not radioactive?",
+   "options": [
+    "Plutonium (Pu)",
+    "Neptunium (Np)",
+    "Rhodium (Rh)",
+    "Neodymium (Nd)"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৭০"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "Which of the following series of lines is not seen in the hydrogen atom spectrum-",
+   "options": [
+    "Brackett series",
+    "Balmer series",
+    "Paschen series",
+    "Fraunhofer series"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৭০"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which of the following acids can form hydrogen bonds?",
+   "options": [
+    "HF",
+    "HI",
+    "HBr",
+    "HCl"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৭৮"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-5",
+   "body": "Curing is-",
+   "options": [
+    "The process of peeling food",
+    "The process of sorting food",
+    "The process of canning food",
+    "The process of preserving food with salt"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৯৩"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "Which of the following laws is not used in liquefying gases?",
+   "options": [
+    "Van der Waals law",
+    "Boyle's law",
+    "Charles's law",
+    "Joule-Thomson effect"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৯৭"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "The ozone layer is in the-",
+   "options": [
+    "Mesosphere",
+    "Stratosphere",
+    "Ionosphere",
+    "Troposphere"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৯৮"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "The name of the reagent used to identify the carbonyl group-",
+   "options": [
+    "$\\mathrm{CHCI_{3}}$ + KOH",
+    "2,4-dinitrophenylhydrazine",
+    "β-naphthol",
+    "$\\mathrm{FeCl_{3}}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১০৫"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "The name of the enzyme by which animals can digest cellulose-type food is-",
+   "options": [
+    "β-glucosidase",
+    "α-glycoside",
+    "Amylopectin",
+    "Insulin"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১০৫"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "In the addition reaction with an alkene in the presence of peroxide, the exception to Markovnikov's rule happens only-",
+   "options": [
+    "With HI",
+    "With HF",
+    "With HBr",
+    "With HCl"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১০৫"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Cyclohexane is a kind of-",
+   "options": [
+    "Alicyclic",
+    "Aromatic",
+    "Heterocyclic",
+    "Aliphatic organic compound"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১০৬"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "In the ozonolysis reaction of an alkene, Zn is used-",
+   "options": [
+    "As an oxidising agent",
+    "As a reducing agent",
+    "As a catalyst promoter",
+    "As a catalyst"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১০৬"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which of the following organic compounds is not aromatic?",
+   "options": [
+    "Naphthalene",
+    "Pyrrole",
+    "Toluene",
+    "Cyclopropane"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১০৬"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which of the following is not a property of polymers?",
+   "options": [
+    "Polymers will not dissolve in water",
+    "Polymers will have a fixed melting point",
+    "The viscosity of polymers will be high.",
+    "The density of polymers is lower than that of metals"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১০৬"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-4",
+   "body": "The negative electrode of a lithium-ion battery is-",
+   "options": [
+    "Lithium iron phosphate",
+    "Lithium cobalt oxide",
+    "Graphite",
+    "Lead"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১২৭"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "If the equations of two sides of a square are $y-4=0$ and $y-8=0$, which is the area of the square?",
+   "options": [
+    "16 square units",
+    "32 square units",
+    "64 square units",
+    "24 square units"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৩৬"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-5",
+   "body": "How many diagonals does a polygon with 11 sides have?",
+   "options": [
+    "44",
+    "66",
+    "55",
+    "60"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৪৬"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-1",
+   "body": "Which is the value of the binary number 11010011?",
+   "options": [
+    "199",
+    "203",
+    "212",
+    "211"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৭৩"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-4",
+   "body": "If one root of a quadratic equation is 2-3i, the equation is-",
+   "options": [
+    "$x^{2}-4x+13=0$",
+    "$x^{2}+4x+13=0$",
+    "$x^{2}-4x-17=0$",
+    "$x^{2}-4x-13=0$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৭৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "Which is not part of the chloroplast?",
+   "options": [
+    "Stroma",
+    "Cristae",
+    "Grana",
+    "Thylakoid"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৯৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-2",
+   "body": "In which sub-stage of meiosis are bivalents formed?",
+   "options": [
+    "Zygotene",
+    "Pachytene",
+    "Diplotene",
+    "Leptotene"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২০৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-5",
+   "body": "Which genus of fungus is known as yeast?",
+   "options": [
+    "Saprolegnia",
+    "Saccharomyces",
+    "Agaricus",
+    "Penicillium"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২১২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-5",
+   "body": "Which is not part of Agaricus?",
+   "options": [
+    "Pileus",
+    "Annulus",
+    "Lamelae",
+    "Medula"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২১২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-6",
+   "body": "The coiled leaf of a fern is called?",
+   "options": [
+    "Frond",
+    "Crozier",
+    "Rachis",
+    "Pinna"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২১৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "The spikelet type of inflorescence is seen-",
+   "options": [
+    "In Araceae",
+    "In Arecaceae",
+    "In Poaceae",
+    "In Malvaceae"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২১৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "Which plant has coralloid roots?",
+   "options": [
+    "Cycas",
+    "Pinus",
+    "Fern",
+    "Coconut tree"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২১৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "The chromosome number (2n) of rice is-",
+   "options": [
+    "6",
+    "12",
+    "24",
+    "48"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২১৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-8",
+   "body": "The Casparian strip is seen-",
+   "options": [
+    "In the root",
+    "In the stem",
+    "In the leaf",
+    "In the fruit"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২২২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-8",
+   "body": "Which of the following has no nucleus?",
+   "options": [
+    "Sieve tube",
+    "Companion cell",
+    "Tracheid",
+    "Sieve cell"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২২২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-8",
+   "body": "The number of xylem or phloem bundles in the root of a dicot plant-",
+   "options": [
+    "Three",
+    "Five",
+    "Fewer than five",
+    "More than five"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২২২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "The wavelength range of the visible light spectrum used in photosynthesis is-",
+   "options": [
+    "360-790nm",
+    "390-760nm",
+    "460-970nm",
+    "630-980nm"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২২৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-10",
+   "body": "Which is a short-day plant?",
+   "options": [
+    "Wheat",
+    "Tobacco",
+    "Radish",
+    "Pea"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৩২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-11",
+   "body": "Who is the father of tissue culture?",
+   "options": [
+    "Borlaug",
+    "John Ray",
+    "Haberlandt",
+    "Hutchinson"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৩৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "Which animal has a closed blood circulatory system?",
+   "options": [
+    "Hirudinaria manillensis",
+    "Carcinus manius",
+    "Perpaneta americana",
+    "Culexpippiens"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৪২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "The mantle is a feature of which animal?",
+   "options": [
+    "Fish",
+    "Octopus",
+    "Leech",
+    "Cockroach"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৪২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "Which is true for amphibians and reptiles?",
+   "options": [
+    "Both lay eggs in water",
+    "Both are four-legged animals",
+    "Both live in water to keep the body wet",
+    "Both have scales on the body"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৪২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "The binomial naming system was first introduced by-",
+   "options": [
+    "Theophrastus",
+    "Gasper Bauhin",
+    "Carolus Linnaus",
+    "Robert Brown"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৪২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "Which is the scientific name of the national bird of Bangladesh?",
+   "options": [
+    "Tenuslosa ilisha",
+    "Gavialis gangenticus",
+    "Copsychus saularis",
+    "Panthera tigris"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৪২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-2",
+   "body": "What kind of blood flows in the heart of the rui fish?",
+   "options": [
+    "Pure blood",
+    "Impure blood",
+    "White blood",
+    "Thin blood"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৪৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-3",
+   "body": "Where is bile produced?",
+   "options": [
+    "In the intestine",
+    "Liver",
+    "In the gall bladder",
+    "In the pancreas"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৫০"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-3",
+   "body": "Where is glycogen stored most?",
+   "options": [
+    "In the skin",
+    "In fat",
+    "In the gall bladder",
+    "In the liver"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৫০"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-3",
+   "body": "Which hormone controls calcium metabolism in the blood?",
+   "options": [
+    "Insulin",
+    "Parathormone",
+    "Glucagon",
+    "Adrenaline"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৫০"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-3",
+   "body": "What is secreted from the hepatic caeca?",
+   "options": [
+    "Digestive juice",
+    "Hormone",
+    "Saliva",
+    "HCl acid"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৫০"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "body": "The basophil is part of which?",
+   "options": [
+    "Platelets",
+    "Red blood cells",
+    "Plasma",
+    "Granulocyte"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৫৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "body": "What is the work of oxyhaemoglobin?",
+   "options": [
+    "Carrying oxygen in the blood",
+    "Carrying carbon dioxide in the blood",
+    "Blocking the carrying of oxygen in the blood",
+    "Blocking the carrying of carbon dioxide in the blood"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৫৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-7",
+   "body": "Which bone is not part of the cranium?",
+   "options": [
+    "Occipital bone",
+    "Sphenoid bone",
+    "Palatine bone",
+    "Ethmoid bone"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৬১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-7",
+   "body": "Which is not found in the human body?",
+   "options": [
+    "Hair",
+    "Nail",
+    "Homodont teeth",
+    "Sacrum"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৬১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-7",
+   "body": "Which is the largest bone of the leg in the human body?",
+   "options": [
+    "Tibia",
+    "Fibula",
+    "Tarsus",
+    "Femur"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৬১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-11",
+   "body": "Which disease is caused by a lethal gene?",
+   "options": [
+    "Haemophilia",
+    "Night blindness",
+    "AIDS",
+    "Gonorrhoea"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৭১"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-3",
+   "body": "He'll give you a call as soon as he-",
+   "options": [
+    "is arrive",
+    "arrives",
+    "is going to arrive",
+    "will arrive"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৭৬"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-3",
+   "body": "Would you please remind me _ the book before the expiry date?",
+   "options": [
+    "of returning",
+    "returning",
+    "to return",
+    "for returning"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৭৬"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-3",
+   "body": "We're going to have our house--.",
+   "options": [
+    "painted",
+    "paint",
+    "being painted",
+    "painting"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৭৬"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-3",
+   "body": "Though cats are known for being unfriendly most of the cats I know are--and--.",
+   "options": [
+    "skillful, furry",
+    "strong, athletic",
+    "lovely, ugly",
+    "kind, gentle"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৭৬"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Deforestation is contributing alarmingly-the extinction of wild lives.",
+   "options": [
+    "by",
+    "at",
+    "to",
+    "for"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৮৩"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "____I went to university.",
+   "options": [
+    "Having had breakfast",
+    "To be had breakfast",
+    "To having breakfast",
+    "Having have breakfast"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৮৪"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Environmental pollution- with a view to saving livestock.",
+   "options": [
+    "must be prevent",
+    "must be preventing",
+    "must be prevented",
+    "must prevent"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৮৪"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "A renowned vet said the he- a good number of people the previous day.",
+   "options": [
+    "was motivated",
+    "motivate",
+    "motivates",
+    "had motivated"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৮৪"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "We are getting used to---",
+   "options": [
+    "write English",
+    "speaking English",
+    "speaking english",
+    "speak English"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৮৪"
+  }
+ ]
+}
