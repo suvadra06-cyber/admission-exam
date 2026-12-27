@@ -1,0 +1,1352 @@
+{
+ "set": {
+  "id": "med-2425-en",
+  "uni": "med",
+  "unit": "MBBS",
+  "year": 2024,
+  "label": "Medical 2024-25",
+  "source": "https://admissiontestbd.com/bn/medical-admission/past-questions/2025",
+  "origin": "past",
+  "live": true,
+  "pattern": {
+   "mark": 1,
+   "neg": 0.25,
+   "min": 60,
+   "of": 100,
+   "lang": "en"
+  }
+ },
+ "questions": [
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "What is the acceptable level of arsenic (As) in drinking water in Bangladesh?",
+   "options": [
+    "0.01 ppm",
+    "0.05 ppm",
+    "0.5 g/L",
+    "0.1 ppm"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com",
+   "explanation": "The Bangladesh standard is 0.05 ppm (the WHO standard is 0.01 ppm)."
+  },
+  {
+   "subject": "gk",
+   "chapter": "g1-1",
+   "body": "Which mosque is pictured on Bangladesh's 100 taka note?",
+   "options": [
+    "Model Mosque",
+    "Sixty Dome Mosque",
+    "Atia Mosque",
+    "Star Mosque"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Which of the following sentences is correct?",
+   "options": [
+    "Can you run as fast as he could?",
+    "Can you run as fast as he runs?",
+    "Can you run as fast as he?",
+    "Can you run as fast as he can?"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "Which of the following is an endothermic reaction?",
+   "options": [
+    "C + O$_2$ = CO$_2$",
+    "N$_2$ + O$_2$ = 2NO",
+    "CH$_4$ + 2O$_2$ = CO$_2$ + 2H$_2$O",
+    "2H$_2$ + O$_2$ = 2H$_2$O"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com",
+   "explanation": "The other three are combustion reactions, so they are exothermic."
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "\"If you succeed, I shall be happy.\" The correct simple form of the sentence is-",
+   "options": [
+    "I am happy when you succeed.",
+    "I am happy for your success.",
+    "Your success makes me happy.",
+    "Your success will make me happy."
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "gk",
+   "chapter": "g1-1",
+   "body": "Which was the first Muslim-majority state to recognize independent Bangladesh?",
+   "options": [
+    "Indonesia",
+    "Iraq",
+    "Malaysia",
+    "Senegal"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Which of the following is the active form of the statement \"My book has been lost by me.\"?",
+   "options": [
+    "I had lost my book.",
+    "I lost my book.",
+    "I have lost my book.",
+    "A book of mine is lost."
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-9",
+   "body": "Which of the following is used in making improved varieties of seed?",
+   "options": [
+    "X-ray",
+    "Laser ray",
+    "Hydrogen",
+    "Radioisotope"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which of the following can cause cancer?",
+   "options": [
+    "CH$_3$COOH",
+    "HCHO",
+    "C$_2$H$_5$OH",
+    "CH$_3$OH"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com",
+   "explanation": "HCHO (formaldehyde) is carcinogenic."
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-2",
+   "body": "Two vectors have magnitudes 8 and 6 units respectively. If they act at an angle of 30° to each other, what is the magnitude of their vector product?",
+   "options": [
+    "16",
+    "20",
+    "48",
+    "24"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com",
+   "explanation": "$|\\vec A\\times\\vec B|=AB\\sin\\theta=8\\times6\\times\\tfrac12=24$"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "Which organelle helps form the cell plate during cell division?",
+   "options": [
+    "Lysosome",
+    "Golgi body",
+    "Microtubules",
+    "Ribosome"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "Which of the following is the main greenhouse gas?",
+   "options": [
+    "CO$_2$",
+    "CH$_4$",
+    "O$_3$",
+    "N$_2$O"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Which of the following is the passive form of the statement \"You have to admit this.\"?",
+   "options": [
+    "You are to have admitted this.",
+    "This has to be admitted by you.",
+    "This had to be admitted by you.",
+    "This is to be admitted by you."
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-11",
+   "body": "The function of restriction enzymes is-",
+   "options": [
+    "Amplifying the DNA molecule",
+    "Joining DNA fragments",
+    "Inserting recombinant DNA into a particular organism",
+    "Cutting the desired DNA at a specific site"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "gk",
+   "chapter": "g1-2",
+   "body": "Who is the father of antiseptic surgery?",
+   "options": [
+    "Theodor Billroth",
+    "Joseph Lister",
+    "Robert Koch",
+    "Louis Pasteur"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-12",
+   "body": "Which type of plants are called ephemerals?",
+   "options": [
+    "Drought tolerant",
+    "Salt tolerant",
+    "Drought escaping",
+    "Drought resistant"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com",
+   "explanation": "They escape drought by finishing their life cycle in a short time during the rains."
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-2",
+   "body": "In which does the extracellular digestion of Hydra take place?",
+   "options": [
+    "Gastrodermis",
+    "Hypostome",
+    "Coelenteron",
+    "Tentacle"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "Which part of the brain controls human hunger?",
+   "options": [
+    "Medulla oblongata",
+    "Cerebellum",
+    "Hypothalamus",
+    "Cerebrum"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-2",
+   "body": "In which case does Coulomb's law apply?",
+   "options": [
+    "Point charges",
+    "Small charges",
+    "Any charges",
+    "Large charges"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "The solubility of O$_2$ in water at 35°C is $2.3\\times10^{-4}$ mol/L. What is it in ppm?",
+   "options": [
+    "6.90",
+    "0.74",
+    "7.01",
+    "7.36"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com",
+   "explanation": "$2.3\\times10^{-4}\\times32=7.36\\times10^{-3}$ g/L $=7.36$ mg/L $=7.36$ ppm"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-6",
+   "body": "What is the power of a convex lens of focal length 1000 cm?",
+   "options": [
+    "+10 D",
+    "+100 D",
+    "+0.1 D",
+    "−0.1 D"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com",
+   "explanation": "$f=10$ m, $P=1/f=+0.1$ D"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "The word 'anybody' is an example of-",
+   "options": [
+    "distributive pronoun",
+    "relative pronoun",
+    "reciprocal pronoun",
+    "indefinite pronoun"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "Which of the following is a plant of the family Malvaceae?",
+   "options": [
+    "Cotton (karpas tula)",
+    "Sugarcane",
+    "Barley",
+    "Lovegrass (chorkanta)"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which of the following can be produced by the Dow process?",
+   "options": [
+    "Phenol",
+    "Toluene",
+    "Chlorobenzene",
+    "Benzene"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com",
+   "explanation": "Phenol is made from chlorobenzene and NaOH at high temperature and pressure."
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-4",
+   "body": "Which of the following is called a complete infectious virus particle?",
+   "options": [
+    "Prion",
+    "Virion",
+    "Viroid",
+    "Nucleocapsid"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which of the following causes the smell of rotten fish?",
+   "options": [
+    "Amide",
+    "Fatty acid",
+    "Amine",
+    "Ketone"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-7",
+   "body": "The deltoid tuberosity is part of which bone?",
+   "options": [
+    "Ulna",
+    "Scapula",
+    "Radius",
+    "Humerus"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "The barium sulphate mixture used for intestinal imaging belongs to which class?",
+   "options": [
+    "Colloid",
+    "Suspension",
+    "Precipitate",
+    "Coagulant"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-3",
+   "body": "A particle starts from rest and moves with uniform acceleration along a horizontal straight line. The ratio of the distances it covers in the fourth and third seconds will be-",
+   "options": [
+    "26 : 9",
+    "4 : 3",
+    "7 : 5",
+    "2 : 1"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com",
+   "explanation": "$s_{n\\text{th}}\\propto(2n-1)$, so $7:5$"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-10",
+   "body": "If the saturated vapour pressure of water at 0°C is 4.5 mm of mercury, what is the saturated vapour pressure at 40°C?",
+   "options": [
+    "55 mm of mercury",
+    "35 mm of mercury",
+    "25 mm of mercury",
+    "9 mm of mercury"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com",
+   "explanation": "The saturated vapour pressure at 40°C is about 55 mm of mercury (table value)."
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-9",
+   "body": "At what sound intensity does pain in the ear begin?",
+   "options": [
+    "180 dB",
+    "120 dB",
+    "80 dB",
+    "150 dB"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "gk",
+   "chapter": "g1-2",
+   "body": "When did the recent conflict in Gaza begin?",
+   "options": [
+    "December 2023",
+    "October 2023",
+    "September 2023",
+    "November 2023"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "What is the main benefit of recycling waste?",
+   "options": [
+    "Pollution is reduced",
+    "Electricity use falls",
+    "Use of raw materials rises",
+    "Production cost of goods falls"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which of the following groups is ortho-para directing on the benzene ring?",
+   "options": [
+    "–CH$_3$",
+    "–NO$_2$",
+    "–CHO",
+    "–CN"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-5",
+   "body": "What is the covering of the lungs called?",
+   "options": [
+    "Glisson's capsule",
+    "Pericardium",
+    "Diaphragm",
+    "Pleura"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "Where does the Krebs cycle take place?",
+   "options": [
+    "Mitochondria",
+    "Cytoplasm",
+    "Ribosome",
+    "Chloroplast"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "Which of the following is known as the second brain of humans?",
+   "options": [
+    "Spinal cord",
+    "Enteric nervous system",
+    "Extrinsic nervous system",
+    "Medulla oblongata"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-11",
+   "body": "The main living tool of genetic engineering is-",
+   "options": [
+    "F-factor",
+    "Restriction enzyme",
+    "Explant",
+    "Plasmid"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "Which part of the ear works to maintain balance?",
+   "options": [
+    "Organ of Corti",
+    "Vestibular apparatus",
+    "Tympanic membrane",
+    "Cochlear body"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "Where is entropy higher?",
+   "options": [
+    "In methane gas",
+    "In a liquid",
+    "In a solid",
+    "In oxygen gas"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com",
+   "explanation": "Gases have higher entropy; the standard molar entropy of O$_2$ (≈205) > CH$_4$ (≈186) J mol$^{-1}$K$^{-1}$."
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "The chairperson ______. Complete the sentence with the parts given below:",
+   "options": [
+    "gave a good speech",
+    "uttered a good speech",
+    "pronounced a good speech",
+    "made a good speech"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com",
+   "explanation": "The source site's answer is \"made a good speech\"; \"gave a speech\" is also common, so the question is disputed."
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "Which of the following hormones is secreted by the human ovary?",
+   "options": [
+    "Oxytocin",
+    "Prolactin",
+    "Progesterone",
+    "Thyroxine"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-11",
+   "body": "One light year is equal to-",
+   "options": [
+    "$9.4\\times10^{16}$ km",
+    "$9.4\\times10^{14}$ km",
+    "$9.4\\times10^{12}$ km",
+    "$9.4\\times10^{9}$ km"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com",
+   "explanation": "$3\\times10^5$ km/s × $3.15\\times10^7$ s ≈ $9.46\\times10^{12}$ km"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-6",
+   "body": "Through which cycle is urea made in the liver?",
+   "options": [
+    "Carbon cycle",
+    "Ornithine cycle",
+    "Krebs cycle",
+    "Nitrogen cycle"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "He got the prize ______ hard work. Complete the sentence with the parts given below:",
+   "options": [
+    "by dint of",
+    "by engaging in",
+    "by",
+    "by using"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-10",
+   "body": "Which antibody is mainly associated with allergy?",
+   "options": [
+    "IgA",
+    "IgM",
+    "IgG",
+    "IgE"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-4",
+   "body": "During virus multiplication, in which organelle of the host is protein made?",
+   "options": [
+    "Nucleus",
+    "Cell membrane",
+    "Ribosome",
+    "Mitochondria"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-3",
+   "body": "A body starting from rest covers 167.5 m in 5 s. What is its acceleration?",
+   "options": [
+    "13.4 m s$^{-2}$",
+    "25 m s$^{-2}$",
+    "7.5 m s$^{-2}$",
+    "5 m s$^{-2}$"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com",
+   "explanation": "$s=\\tfrac12at^2\\Rightarrow a=\\dfrac{2\\times167.5}{25}=13.4$ m s$^{-2}$"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-11",
+   "body": "The primary aim of tissue culture is-",
+   "options": [
+    "Making improved seed",
+    "Making new kinds of tissue",
+    "Making more tissue",
+    "Producing a large number of new seedlings"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-3",
+   "body": "If a body is thrown vertically upward at 4.9 m s$^{-1}$, how long will it stay in the air?",
+   "options": [
+    "2 s",
+    "1 s",
+    "4 s",
+    "3 s"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com",
+   "explanation": "$T=\\dfrac{2u}{g}=\\dfrac{2\\times4.9}{9.8}=1$ s"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "Which chemical process is essential to the existence of animal life on earth?",
+   "options": [
+    "Biological fixation",
+    "Ostwald process",
+    "Natural N-fixation in soil",
+    "Haber process"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Complete the sentence with one of the words given below: You may accept the gift ______ you may refuse it.",
+   "options": [
+    "or",
+    "and",
+    "but",
+    "as"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-4",
+   "body": "Which of the following is a property of a reducing agent?",
+   "options": [
+    "Lowering the oxidation number of the atom concerned",
+    "Being reduced itself",
+    "Losing electrons",
+    "Causing oxidation"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com",
+   "explanation": "A reducing agent gives up electrons and is itself oxidized."
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-4",
+   "body": "Which of the following is a redox reaction?",
+   "options": [
+    "2H$_2$S + SO$_2$ → 2H$_2$O + 3S",
+    "CaCO$_3$ → CaO + CO$_2$",
+    "NaOH + HCl → NaCl + H$_2$O",
+    "CaF$_2$ + 2AgNO$_3$ → 2AgF + Ca(NO$_3$)$_2$"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com",
+   "explanation": "The oxidation number of S goes from −2 to 0 in H$_2$S (oxidation) and from +4 to 0 in SO$_2$ (reduction)."
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-3",
+   "body": "Which of the following is a purine base?",
+   "options": [
+    "Uracil",
+    "Cytosine",
+    "Thymine",
+    "Adenine"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "What is the name of the seventh cranial nerve in the human body?",
+   "options": [
+    "Trochlear nerve",
+    "Facial nerve",
+    "Vagus nerve",
+    "Optic nerve"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "If the OH$^-$ ion concentration of a solution is $3.5\\times10^{-4}$ M, what is its pH?",
+   "options": [
+    "12.50",
+    "13.55",
+    "10.54",
+    "3.55"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com",
+   "explanation": "pOH $=-\\log(3.5\\times10^{-4})=3.46$, pH $=14-3.46=10.54$"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "body": "Which of the following is a non-conservative force?",
+   "options": [
+    "Gravitational force",
+    "Spring force",
+    "Electric force",
+    "Viscous force"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "The sentence \"He seems to have acted rightly\" contains a-",
+   "options": [
+    "Past Continuous",
+    "Simple Past",
+    "Past Perfect",
+    "Perfect infinitive"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com",
+   "explanation": "\"to have acted\" is a perfect infinitive."
+  },
+  {
+   "subject": "gk",
+   "chapter": "g1-2",
+   "body": "What happens when angioplasty is done?",
+   "options": [
+    "Heart rate increases",
+    "A narrow artery is widened",
+    "Heart rate slows down",
+    "Speed of blood circulation increases"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "What is the molarity of a 10% Na$_2$CO$_3$ solution?",
+   "options": [
+    "0.95",
+    "9.15",
+    "1.94",
+    "0.94"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com",
+   "explanation": "100 g in 1 L, $100/106=0.94$ M"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "Which air pollutant causes acid rain?",
+   "options": [
+    "SO$_2$",
+    "CO$_2$",
+    "N$_2$O",
+    "CO"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-5",
+   "body": "Which is used to control the pH of collected milk?",
+   "options": [
+    "KHCO$_3$",
+    "Na$_2$CO$_3$",
+    "NaHCO$_3$",
+    "H$_2$O"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com",
+   "explanation": "The source site showed both B and C as correct; here the more common NaHCO$_3$ is taken."
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "The unit of the mechanical equivalent of heat is-",
+   "options": [
+    "calorie/joule",
+    "joule/calorie",
+    "joule-calorie",
+    "calorie/gram"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com",
+   "explanation": "$J=W/H$, unit J/cal"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "Which of the following is a primary standard substance?",
+   "options": [
+    "Na$_2$CO$_3$",
+    "NaOH",
+    "HCl",
+    "KMnO$_4$"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "body": "Which cell makes and secretes heparin?",
+   "options": [
+    "Neutrophil",
+    "Lymphocyte",
+    "Monocyte",
+    "Basophil"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-1",
+   "body": "If the radius of a sphere is $r=10\\pm0.1$ cm, what is the percentage error in its volume?",
+   "options": [
+    "3%",
+    "2%",
+    "1%",
+    "4%"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com",
+   "explanation": "$V\\propto r^3$, so the error is $3\\times1\\%=3\\%$"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-2",
+   "body": "The dogfish clavicle of rohu fish is part of which system?",
+   "options": [
+    "Respiratory system",
+    "Venous system",
+    "Excretory system",
+    "Arterial system"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-2",
+   "body": "What do you get when you divide a non-zero vector by its magnitude?",
+   "options": [
+    "Unit vector",
+    "Null vector",
+    "Coplanar vector",
+    "Position vector"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "gk",
+   "chapter": "g1-2",
+   "body": "What is the function of a pacemaker?",
+   "options": [
+    "Keeps the blood fluid",
+    "Increases blood circulation",
+    "Prevents heart disease",
+    "Controls a slow heartbeat"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "The term 'Bravo' is-",
+   "options": [
+    "a conjunction",
+    "an interjection",
+    "an adverb",
+    "a preposition"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "Which of the following is an amphoteric compound?",
+   "options": [
+    "H$_2$O",
+    "H$_3$O$^+$",
+    "NH$_3$",
+    "NH$_4^+$"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-9",
+   "body": "If the ratio of the frequencies of two sounds is 5 : 6, what is the ratio of their wavelengths?",
+   "options": [
+    "6 : 5",
+    "5 : 6",
+    "11 : 6",
+    "6 : 11"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com",
+   "explanation": "$\\lambda\\propto1/f$"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "\"I have a cow which is red.\" The principal clause in the sentence is-",
+   "options": [
+    "which is red",
+    "cow which is red",
+    "I have a cow",
+    "a cow which is red"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-6",
+   "body": "If the earth did not rotate, the weight of a body on the earth's surface would be-",
+   "options": [
+    "Increased",
+    "Zero",
+    "Infinite",
+    "The same as normal"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com",
+   "explanation": "$g'=g-\\omega^2R\\cos^2\\lambda$; if $\\omega=0$, $g$ increases."
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "The adverb of the noun 'rotation' is-",
+   "options": [
+    "rotary",
+    "rotating",
+    "rotationally",
+    "rotational"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "Which light does the cobalt blue glass used in the flame test completely absorb?",
+   "options": [
+    "Light violet",
+    "Pinkish red",
+    "Golden yellow",
+    "Bluish green"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com",
+   "explanation": "It absorbs the golden yellow light of Na and helps see the violet flame of K."
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Complete the sentence as a generic statement with a word given below: ______ Bengalis are intelligent.",
+   "options": [
+    "All",
+    "Most",
+    "Some",
+    "The"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "He ______ when the teacher entered the room. Complete the sentence with the parts given below:",
+   "options": [
+    "will have studied",
+    "had studied",
+    "was studying",
+    "has studied"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "gk",
+   "chapter": "g1-1",
+   "body": "In which year was Dhaka Medical College founded?",
+   "options": [
+    "1945",
+    "1936",
+    "1942",
+    "1946"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "An excess of which metal in the human body blocks the production of haemoglobin?",
+   "options": [
+    "As",
+    "Fe",
+    "Cr",
+    "Cd"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-1",
+   "body": "Which of the following colours is the symbol of \"environmental pollutant\"?",
+   "options": [
+    "O",
+    "T",
+    "C",
+    "N"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com",
+   "explanation": "N = Dangerous for the environment।"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-2",
+   "body": "What is genetically controlled cell death called?",
+   "options": [
+    "Apoptosis",
+    "Necrosis",
+    "Metastasis",
+    "Apophysis"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "gk",
+   "chapter": "g1-2",
+   "body": "Which of the following enzymes is used to dissolve blood clots?",
+   "options": [
+    "Trypsin",
+    "Urease",
+    "Urokinase",
+    "Pepsin"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "gk",
+   "chapter": "g1-1",
+   "body": "To go from Teknaf to Tetulia by the shortest road route, which of the following districts must be crossed?",
+   "options": [
+    "Naogaon",
+    "Lakshmipur",
+    "Kurigram",
+    "Sirajganj"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-5",
+   "body": "What is the main ingredient of Dettol?",
+   "options": [
+    "Chloro-xylene",
+    "Isopropyl alcohol",
+    "Chloral",
+    "Chloro-xylenol"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-6",
+   "body": "Which of the following is a nitrogen-free substance?",
+   "options": [
+    "Lactic acid",
+    "Creatinine",
+    "Ammonia",
+    "Urea"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "gk",
+   "chapter": "g1-1",
+   "body": "Who was the captain of the Swadhin Bangla Football Team in 1971?",
+   "options": [
+    "Enayetur Rahman Khan",
+    "Pratap Shankar Hazra",
+    "Major Hafiz Uddin Ahmed",
+    "Zakaria Pintu"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-3",
+   "body": "Which substance from carbohydrate food is stored in the liver?",
+   "options": [
+    "Fructose",
+    "Glycogen",
+    "Sucrose",
+    "Glucose"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "gk",
+   "chapter": "g1-1",
+   "body": "Who started the field hospital in Bangladesh during the Liberation War?",
+   "options": [
+    "Captain Akhtar Ahmed",
+    "Dr. M A Mobin",
+    "Captain Sitara Begum",
+    "Dr. Zafrullah Chowdhury"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com",
+   "explanation": "The source site noted doubt about the answer to this question; many also name Dr. Zafrullah Chowdhury and Dr. Mobin."
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-8",
+   "body": "At the equilibrium position of a simple pendulum, which is maximum?",
+   "options": [
+    "Velocity",
+    "Restoring force",
+    "Displacement",
+    "Acceleration"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "Which is a property of sodium chloride solution?",
+   "options": [
+    "Its particles are visible in any medium",
+    "It shows the Tyndall effect",
+    "It has Brownian motion",
+    "The mixture is stable"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com",
+   "explanation": "A true solution is stable; the Tyndall effect and Brownian motion are properties of colloids."
+  },
+  {
+   "subject": "gk",
+   "chapter": "g1-1",
+   "body": "By defeating which ruler did Ikhtiyar Uddin Muhammad bin Bakhtiyar Khilji conquer Nabadwip, the capital of Bengal?",
+   "options": [
+    "Pratapaditya",
+    "Ballal Sen",
+    "Lakshman Sen",
+    "Isa Khan"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-6",
+   "body": "The total blood flow through the two kidneys of a healthy adult per minute is-",
+   "options": [
+    "250 mL",
+    "150 mL",
+    "375 mL",
+    "1200 mL"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "The word 'artisan' means-",
+   "options": [
+    "an artist",
+    "a producer",
+    "a craftsperson",
+    "a craft"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-3",
+   "body": "In the presence of which does emulsification of fats take place?",
+   "options": [
+    "Bile salt",
+    "Enzyme",
+    "Vitamin",
+    "Hormone"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-4",
+   "body": "The purpose of using a shunt in a galvanometer circuit is-",
+   "options": [
+    "To reduce the current",
+    "To increase the current",
+    "To reduce the potential difference",
+    "To increase the potential difference"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com",
+   "explanation": "The shunt protects the galvanometer by reducing the current through it."
+  },
+  {
+   "subject": "gk",
+   "chapter": "g1-1",
+   "body": "When was Abu Sayeed martyred during the anti-discrimination movement?",
+   "options": [
+    "21 July 2024",
+    "16 July 2024",
+    "20 July 2024",
+    "15 July 2024"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-4",
+   "body": "How many basic elements of terrestrial magnetism are there?",
+   "options": [
+    "4",
+    "3",
+    "2",
+    "5"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com",
+   "explanation": "Declination, dip (inclination) and horizontal component."
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-11",
+   "body": "What is a plant created through recombinant DNA technology called?",
+   "options": [
+    "Hybrid",
+    "Cybrid",
+    "Clone",
+    "Transgenic"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  }
+ ]
+}

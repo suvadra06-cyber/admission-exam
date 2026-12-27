@@ -1,0 +1,1736 @@
+{
+ "set": {
+  "id": "jnu-a-2526-en",
+  "uni": "jnu",
+  "unit": "A",
+  "year": 2025,
+  "label": "JnU A Unit 2025-26",
+  "source": "https://exambd.net/2025/12/jnu-a-unit-2025-26.html",
+  "origin": "past",
+  "live": true,
+  "pattern": {
+   "mark": 0.75,
+   "neg": 0,
+   "min": 60,
+   "of": 96,
+   "must": [
+    "phy",
+    "chem"
+   ],
+   "choose": 1,
+   "from": [
+    "math",
+    "bio"
+   ],
+   "lang": "en"
+  }
+ },
+ "questions": [
+  {
+   "subject": "phy",
+   "chapter": "p2-10",
+   "body": "If temperature is increased, the resistance of a semiconductor will-",
+   "options": [
+    "Decrease",
+    "Increase",
+    "Remain unchanged",
+    "Become zero"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-7",
+   "body": "Which has the highest viscosity?",
+   "options": [
+    "Water",
+    "Kerosene",
+    "Glycerine",
+    "Air"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-1",
+   "body": "The circular scale of a screw gauge has 50 divisions and the pitch is 1 mm. What is its least count?",
+   "options": [
+    "0.1 mm",
+    "0.01 mm",
+    "0.2 mm",
+    "0.02 mm"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "Least count = pitch ÷ number of divisions = 1 mm ÷ 50 = 0.02 mm."
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "body": "What minimum power of pump is needed to lift 10 L of water 10 m up every second?",
+   "options": [
+    "9.8 W",
+    "98 W",
+    "980 W",
+    "0.98 W"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "P = mgh/t = 10 kg × 9.8 × 10 m ÷ 1 s = 980 W।"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-5",
+   "body": "At very high frequency, what does a capacitor act as?",
+   "options": [
+    "Open circuit",
+    "Short circuit",
+    "Amplifier",
+    "Semiconductor"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-3",
+   "body": "The four arms of a Wheatstone bridge have resistances of 6, 3, 4 and 6 Ω respectively. What resistance should be connected in parallel with the fourth arm to balance the bridge?",
+   "options": [
+    "3 Ω",
+    "4 Ω",
+    "5 Ω",
+    "6 Ω"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "At balance 6/3 = 4/R, so R = 2 Ω is needed. 3 Ω in parallel with 6 Ω gives 6×3/(6+3) = 2 Ω."
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-3",
+   "body": "If a resistor's bands are red, red, brown, what is its value?",
+   "options": [
+    "240 Ω",
+    "470 Ω",
+    "220 Ω",
+    "450 Ω"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "Red = 2, red = 2, brown = ×10, so 22 × 10 = 220 Ω."
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "body": "The momentum of a body is P. If its kinetic energy is doubled, what will its momentum be?",
+   "options": [
+    "2P",
+    "8P",
+    "√2 P",
+    "4P"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "p = √(2mK). If K doubles, p becomes √2 times."
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-4",
+   "body": "The magnitude of the force on a charge q moving with velocity v⃗ parallel to a uniform magnetic field B⃗ is-",
+   "options": [
+    "Bqv",
+    "q/(Bv)",
+    "0",
+    "qv/B"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-7",
+   "body": "In Young's double-slit experiment, if the slit separation is halved and the slit-to-screen distance is doubled, what happens to the fringe width?",
+   "options": [
+    "It doubles",
+    "It halves",
+    "It becomes four times",
+    "None of these"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "Fringe width β = λD/d. With D doubled and d halved, β becomes four times."
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "The equation of the parallel axis theorem for moment of inertia is-",
+   "options": [
+    "I_G = I + Mh²",
+    "I = I_G + Mh²",
+    "I = I_G + M²h",
+    "I_G = I + M²h"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-9",
+   "body": "The equation for the energy of the n-th orbit of hydrogen is-",
+   "options": [
+    "E_n = (1/n)×(−13.6 eV)",
+    "E_n = (1/n)×(13.6 eV)",
+    "E_n = (1/n²)×(−13.6 eV)",
+    "E_n = (1/n²)×(13.6 eV)"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-10",
+   "body": "(1101)₂ = (?)₁₀",
+   "options": [
+    "13",
+    "14",
+    "15",
+    "16"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-6",
+   "body": "Which gives the unit of the gravitational constant?",
+   "options": [
+    "Nm²kg⁻²",
+    "m³kg⁻¹s⁻¹",
+    "m²kg⁻²s⁻¹",
+    "Nm⁻¹kg⁻¹"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-10",
+   "body": "What is the phase difference in degrees between the input and output signals of a common emitter amplifier transistor?",
+   "options": [
+    "0°",
+    "180°",
+    "90°",
+    "360°"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-2",
+   "body": "The scalar product of a vector r⃗ = 5î + 2ĵ + 3k̂ with its unit vector r̂ is-",
+   "options": [
+    "√10",
+    "1/√10",
+    "√38",
+    "1/√38"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "r⃗·r̂ = |r⃗| = √(25 + 9 + 4) = √38. The source PDF printed the ĵ coefficient as 2, which does not match the options; by another source (sattacademy) the vector is one whose magnitude is √38."
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "When the resultant of external forces on a body is zero, then-",
+   "options": [
+    "a⃗ = 0",
+    "v⃗ = 0",
+    "a⃗ = constant",
+    "All of these"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-10",
+   "body": "If the pressure of a gas at 27°C is 4.5×10⁵ Pa, what will the pressure be at 127°C?",
+   "options": [
+    "6×10⁵ Pa",
+    "4.5×10⁵ Pa",
+    "9×10⁵ Pa",
+    "6.5×10⁵ Pa"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "At constant volume P/T is constant: P₂ = 4.5×10⁵ × 400/300 = 6×10⁵ Pa."
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "The equation of an ideal gas in an adiabatic process is-",
+   "options": [
+    "PV^γ = constant",
+    "TV^(γ−1) = constant",
+    "Both A and B",
+    "None of these"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-2",
+   "body": "A sphere contains a charge of 4×10⁻³ C. What is the total electric flux through the surface of the sphere? [ε₀ = 8.854×10⁻¹² C²N⁻¹m⁻²]",
+   "options": [
+    "4.5×10⁸ Nm²/C",
+    "4.5×10⁻⁸ Nm²/C",
+    "4.9×10⁻⁹ Nm²/C",
+    "1.2×10⁻⁸ Nm²/C"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "Gauss's law: φ = q/ε₀ = 4×10⁻³ ÷ 8.854×10⁻¹² ≈ 4.5×10⁸ Nm²/C."
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "What happens in the fourth step of the Carnot cycle?",
+   "options": [
+    "Isothermal expansion",
+    "Isothermal compression",
+    "Adiabatic compression",
+    "Adiabatic expansion"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-7",
+   "body": "The dimensional formula of Young's modulus is-",
+   "options": [
+    "[MLT⁻²]",
+    "[ML⁻¹T⁻²]",
+    "[ML⁻¹T⁻¹]",
+    "[MLT⁻³]"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-6",
+   "body": "At what depth inside the earth will the acceleration due to gravity be half of its value at the surface?",
+   "options": [
+    "R/2",
+    "R/3",
+    "R/4",
+    "R/6"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "At depth g' = g(1 − d/R). If g' = g/2, d = R/2."
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-10",
+   "body": "The relation between root mean square velocity and temperature is-",
+   "options": [
+    "c = (3/2)RT",
+    "c = √(3RT/M)",
+    "c = √(3RT/2M)",
+    "c = √(3RT/4M)"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-8",
+   "body": "From which is the photon of highest energy emitted?",
+   "options": [
+    "Blue light",
+    "Yellow light",
+    "Radio waves",
+    "X-rays"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-6",
+   "body": "A small fish is 2.0 m below the surface of a still pond. How deep will the fish appear to a kingfisher? The refractive index of water relative to air is 1.33.",
+   "options": [
+    "1.75 m",
+    "1.45 m",
+    "1.50 m",
+    "1.65 m"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "Apparent depth = real depth ÷ μ = 2.0 ÷ 1.33 ≈ 1.50 m."
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-3",
+   "body": "The internal resistance of a battery is 1Ω. Measuring the emf of the battery with a voltmeter gives a 1% error. What is the resistance of the voltmeter?",
+   "options": [
+    "89 Ω",
+    "87 Ω",
+    "97 Ω",
+    "99 Ω"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "The voltmeter reads E·Rv/(Rv + r). If the error r/(Rv + r) = 1%, Rv + r = 100 Ω, so Rv = 99 Ω."
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "body": "Work done is maximum when the angle between the applied force and displacement is-",
+   "options": [
+    "0°",
+    "45°",
+    "90°",
+    "30°"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-6",
+   "body": "If the earth did not rotate, the weight of a body at any place on the earth's surface would-",
+   "options": [
+    "Increase",
+    "Become zero",
+    "Be infinite",
+    "Remain unchanged"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-9",
+   "body": "If the frequency of a wave is 2 Hz, how many waves are produced in 2 minutes?",
+   "options": [
+    "2×60",
+    "2×120",
+    "120/2",
+    "2/60"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "Number of waves = frequency × time = 2 × 120 s = 240."
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-7",
+   "body": "Which ray is used in making holography?",
+   "options": [
+    "Cathode ray",
+    "Gamma ray",
+    "Laser ray",
+    "X-ray"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-9",
+   "body": "If the intensity of a wave at distance d from the source is I, what will the intensity be at distance 2d from the source?",
+   "options": [
+    "I/2",
+    "I/4",
+    "4I",
+    "2I"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "Intensity ∝ 1/d², so doubling the distance gives I/4."
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which gaseous ion in the ground state has the most unpaired electrons?",
+   "options": [
+    "Cr³⁺",
+    "Co³⁺",
+    "Ni²⁺",
+    "Cu²⁺"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "Co³⁺ (3d⁶) has 4 unpaired electrons, Cr³⁺ has 3, Ni²⁺ has 2, Cu²⁺ has 1."
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "In a chemical reaction, when is ΔH = ΔE?",
+   "options": [
+    "When temperature is constant",
+    "When volume is constant",
+    "When pressure is constant",
+    "When the number of moles is equal"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "ΔH = ΔE + ΔnRT, so if the number of gaseous moles is unchanged (Δn = 0), ΔH = ΔE. The source PDF gave \"When volume is constant\"; by another source (sattacademy) and the formula, this is the correct answer."
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "Which is a secondary air pollutant?",
+   "options": [
+    "CO",
+    "NO",
+    "PAN",
+    "Hydrocarbon"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which compound is the least polar?",
+   "options": [
+    "H₂O",
+    "NH₃",
+    "CO₂",
+    "HF"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which is a meso compound?",
+   "options": [
+    "2,3-Butanediol",
+    "Lactic acid",
+    "2-Butanol",
+    "1-Propanol"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which carbocation is the most stable?",
+   "options": [
+    "Methyl",
+    "Allyl",
+    "Benzyl",
+    "Vinyl"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which acid has the highest pKa value?",
+   "options": [
+    "CH₃COOH",
+    "Cl₂CHCOOH",
+    "ClCH₂COOH",
+    "C₆H₅COOH"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-1",
+   "body": "Which compound is used as a dehydrating agent?",
+   "options": [
+    "KCl",
+    "MgSO₄",
+    "MgSO₄.7H₂O",
+    "Al₂O₃"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "Which element plays a role in diagnosing diseases of the human body with an MRI machine?",
+   "options": [
+    "Neon",
+    "Oxygen",
+    "Hydrogen",
+    "Silicon"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which indicates the highest electronegativity?",
+   "options": [
+    "1s²2s²3s¹",
+    "1s²2s²2p⁴",
+    "1s²2s²2p⁵",
+    "1s²2s²2p⁶3s²2p⁵"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which is used to detect the aldehyde group?",
+   "options": [
+    "AgNO₃ + NH₄OH",
+    "10% NaHCO₃",
+    "Br₂ + CCl₄",
+    "2,4-DNPH"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "In which reaction is the enzyme zymase effective?",
+   "options": [
+    "Oil + H₂ → artificial ghee",
+    "2H₂O₂ → 2H₂O + O₂",
+    "C₆H₁₂O₆ (aq) → 2C₂H₅OH (aq) + 2CO₂ (g)",
+    "2NO₂ (g) + H₂O (l) → HNO₃ (aq) + HNO₂ (aq)"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-4",
+   "body": "Which is a redox reaction?",
+   "options": [
+    "CaCO₃ + Heat → CaO + CO₂",
+    "NaOH + HCl → NaCl + H₂O",
+    "CaF₂ + 2AgNO₃ → 2AgF + Ca(NO₃)₂",
+    "2H₂S + SO₂ → 2H₂O + 3S"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "With which acid is the heat of neutralization with NaOH the highest?",
+   "options": [
+    "HNO₃",
+    "HF",
+    "HCl",
+    "H₂SO₄"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "How many moles are in 11.2 litres of CO₂ at STP?",
+   "options": [
+    "0.25 mole",
+    "0.50 mole",
+    "1.25 mole",
+    "2.00 mole"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "Which is not a self-indicator?",
+   "options": [
+    "K₂CO₃",
+    "KMnO₄",
+    "Iodine",
+    "All of these"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "According to WHO, what is the permissible level of arsenic in drinking water in ppm?",
+   "options": [
+    "0.05",
+    "0.01",
+    "0.005",
+    "0.001"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-4",
+   "body": "Which is not produced in the electrolysis of aqueous NaCl?",
+   "options": [
+    "Na",
+    "Cl₂",
+    "H₂",
+    "NaOH"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "Due to the common-ion effect in a buffer solution-",
+   "options": [
+    "The solubility of the weak electrolyte decreases",
+    "The solubility of the strong electrolyte decreases",
+    "Both A and B",
+    "None of these"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-5",
+   "body": "What is the amount of lactose in mother's milk?",
+   "options": [
+    "4.1%",
+    "5.0%",
+    "7.0%",
+    "6.4%"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "Which is the relation between Kp and Kc for the reaction NH₄SH(s) ⇌ NH₃(g) + H₂S(g)?",
+   "options": [
+    "Kp = Kc(RT)⁻²",
+    "Kp = Kc(RT)²",
+    "Kp = Kc RT",
+    "Kp = Kc(RT)⁻¹"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "If the solubility of CaSO₄ in water at 25°C is 0.68 gL⁻¹, what is its solubility product?",
+   "options": [
+    "2.5×10⁻⁵ mol²L⁻²",
+    "3.5×10⁻⁵ mol²L⁻²",
+    "1.25×10⁻⁵ mol²L⁻²",
+    "3.75×10⁻⁴ mol²L⁻²"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "Solubility s = 0.68 ÷ 136 = 0.005 mol/L, Ksp = s² = 2.5×10⁻⁵."
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-4",
+   "body": "In which reaction does the oxidation number not change?",
+   "options": [
+    "Zn + CuSO₄ → ZnSO₄ + Cu",
+    "HCl + NaOH → NaCl + H₂O",
+    "2Fe³⁺ + 2I⁻ → 2Fe²⁺ + I₂",
+    "2H₂O₂ → 2H₂O + O₂"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "The source PDF printed 2H₂O in option (d); it should be 2H₂O₂."
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "The colour of [Cu(NH₃)₄]²⁺ is-",
+   "options": [
+    "Green",
+    "Blue",
+    "Pink",
+    "Yellow"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "At 300°C in the presence of Ni, what is the product of CO + H₂?",
+   "options": [
+    "Ethane",
+    "Methane",
+    "Methanol",
+    "Formaldehyde"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which compound does not show the Cannizzaro reaction?",
+   "options": [
+    "HCHO",
+    "CH₃CHO",
+    "C₆H₅CHO",
+    "(CH₃)₃CCHO"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "An aldehyde with α-hydrogen (CH₃CHO) does not give the Cannizzaro reaction."
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which species has the smallest size?",
+   "options": [
+    "Na⁺",
+    "F⁻",
+    "Ne",
+    "O²⁻"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "What is the molar concentration of a 10% Na₂CO₃ solution?",
+   "options": [
+    "0.9434 mol kg⁻¹",
+    "0.9434 mol L⁻¹",
+    "0.9434 mol L⁻²",
+    "9.4340 mol L⁻¹"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "10% (w/v) means 100 g/L; 100 ÷ 106 = 0.9434 mol/L."
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "The oxidation number and coordination number of the central atom in the [Fe(CN)₆]⁴⁻ ion are-",
+   "options": [
+    "+4, 6",
+    "+2, −6",
+    "+2, 6",
+    "−2, −6"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "What is the pH of a 0.5% aqueous NaOH solution?",
+   "options": [
+    "12.5",
+    "11.25",
+    "13.09",
+    "10.23"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "0.5% NaOH = 5 g/L = 0.125 M, pOH = 0.90, pH ≈ 13.09।"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "At 25°C, 2 moles of H₂ and 1 mole of O₂ react to release 54 kJ of energy. What is ΔH per mole?",
+   "options": [
+    "−27 kJ/mol",
+    "−54 kJ/mol",
+    "−108 kJ/mol",
+    "−13.5 kJ/mol"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "2H₂ + O₂ → 2H₂O releases 54 kJ; per mole of water formed, −27 kJ/mol."
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which is paramagnetic?",
+   "options": [
+    "CH₄",
+    "CO",
+    "O₂",
+    "N₂"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-2",
+   "body": "For what value of α are αî − 2ĵ + k̂ and 2αî − αĵ − 4k̂ perpendicular to each other?",
+   "options": [
+    "−2, 1",
+    "−4, 1",
+    "−2, −1",
+    "4, 1"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "If perpendicular, the dot product is zero: 2α² + 2α − 4 = 0, so α = 1 or −2."
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-5",
+   "body": "In how many ways can the letters of the word MATHEMATICS be arranged with T in the first and last places?",
+   "options": [
+    "10080",
+    "9680",
+    "50720",
+    "90720"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "With T at both ends, the remaining 9 letters (M and A twice each): 9!/(2!·2!) = 90720."
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-1",
+   "body": "The solution set of the inequality ∣3 − 1/x∣ < 1/2 is-",
+   "options": [
+    "2/7 < x < 2/5",
+    "−4/7 < x < −2/5",
+    "1/8 < x < 1/7",
+    "1/5 > x > 1/7"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "5/2 < 1/x < 7/2, so 2/7 < x < 2/5."
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-4",
+   "body": "For what values of a and b will ax² + 2bxy − 2y² + 8x + 12y + 6 = 0 be the equation of a circle?",
+   "options": [
+    "(−2, 1)",
+    "(2, 0)",
+    "(0, −2)",
+    "(−2, 0)"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "In a circle the coefficients of x² and y² are equal (a = −2) and there is no xy term (b = 0)."
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-9",
+   "body": "lim(x→0) ln(1 + x)/x = ?",
+   "options": [
+    "0",
+    "0.5",
+    "−1",
+    "1"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "If the three lines x + y = 6, x − y = −2 and px − y + 13 = 0 are concurrent, what is the value of p?",
+   "options": [
+    "2",
+    "−9/2",
+    "0",
+    "1"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "The first two lines meet at the point (2, 4); 2p − 4 + 13 = 0, so p = −9/2."
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-9",
+   "body": "If y = 1/x, what is the 20th derivative of y?",
+   "options": [
+    "20!/x²⁰",
+    "21!/x²¹",
+    "20!/x²¹",
+    "22!/x²²"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "The n-th derivative of 1/x is (−1)ⁿ n!/xⁿ⁺¹; for n = 20 it is 20!/x²¹."
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-10",
+   "body": "What is the area of the region bounded by y = x² and y = 4?",
+   "options": [
+    "16/3",
+    "8/3",
+    "32/3",
+    "4/3"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "∫₋₂² (4 − x²) dx = 16 − 16/3 = 32/3।"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-1",
+   "body": "If $A=\\begin{bmatrix}2x&0\\\\x&x\\end{bmatrix}$ and $A^{-1}=\\begin{bmatrix}1&0\\\\-1&2\\end{bmatrix}$, what is the value of x?",
+   "options": [
+    "1/2",
+    "1",
+    "3/2",
+    "0"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "A⁻¹ = [[1/(2x), 0], [−1/(2x), 1/x]]; setting it equal to the given matrix gives x = 1/2."
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-8",
+   "body": "If f(x) = (3x − 5)/(x − 2), what is the value of f⁻¹(2)?",
+   "options": [
+    "1",
+    "2",
+    "4",
+    "1/2"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "From (3x − 5)/(x − 2) = 2, x = 1."
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-10",
+   "body": "What is the value of ∫₀¹⁰ ∣x − 5∣ dx?",
+   "options": [
+    "5",
+    "25/2",
+    "25",
+    "50"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "The area of two triangles: 2 × (½ × 5 × 5) = 25."
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-9",
+   "body": "Which is the maximum value of x + 1/x?",
+   "options": [
+    "−2",
+    "−1",
+    "1",
+    "2"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-9",
+   "body": "For a body falling vertically downward from rest, what is the time of fall?",
+   "options": [
+    "√(h/g)",
+    "√(2h/g)",
+    "√(h/2g)",
+    "√(g/h)"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "What angle in degrees does the line through the points (0, 2) and (−2, 0) make with the positive direction of the x axis?",
+   "options": [
+    "120°",
+    "90°",
+    "60°",
+    "45°"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-10",
+   "body": "∫ 1/(x ln x) dx = ?",
+   "options": [
+    "ln(ln x) + c",
+    "1/(ln x) + c",
+    "ln x + c",
+    "x ln x + c"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-9",
+   "body": "What is the slope of the tangent to the curve y = ln(1 + x²) at x = 1?",
+   "options": [
+    "1",
+    "2/3",
+    "1/2",
+    "2"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-1",
+   "body": "If $A=\\begin{bmatrix}\\cos\\theta&-\\sin\\theta\\\\\\sin\\theta&\\cos\\theta\\end{bmatrix}$ and $|A^2|=1$, what is the value of θ?",
+   "options": [
+    "0°, 45°",
+    "30°, 0°",
+    "0°, 60°",
+    "0°, 30°"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "The determinant of this matrix is always 1, so |A²| = 1 holds for every θ. The question is faulty; the source's answer (a) is kept."
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-4",
+   "body": "If the circle x² + y² − 4x − 6y + c = 0 touches the x-axis, what is the value of c?",
+   "options": [
+    "2",
+    "4",
+    "1",
+    "−2"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-9",
+   "body": "A body is thrown at 40 ms⁻¹ at an angle of 30° with the horizontal. After how long will it return to the ground?",
+   "options": [
+    "2 seconds",
+    "4 seconds",
+    "5 seconds",
+    "2.4 seconds"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "T = 2u sinθ/g = 2 × 40 × ½ ÷ 9.8 ≈ 4 s।"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-6",
+   "body": "What are the coordinates of the vertex of the parabola y² = 4x + 8y?",
+   "options": [
+    "(−4, 4)",
+    "(4, 4)",
+    "(4, −4)",
+    "(−4, −4)"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "(y − 4)² = 4(x + 4), vertex (−4, 4)."
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-7",
+   "body": "What is the value of sin(3sin⁻¹x)?",
+   "options": [
+    "3x − x²",
+    "3x − 4x³",
+    "4x³ − 3x",
+    "3x − 4x²"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-5",
+   "body": "If in the expansion of (1 + x)²⁰ the coefficient of xʳ is twice the coefficient of xʳ⁻¹, what is the value of r?",
+   "options": [
+    "7",
+    "8",
+    "9",
+    "10"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "From C(20, r) = 2·C(20, r−1), (21 − r)/r = 2, so r = 7."
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-6",
+   "body": "What is the eccentricity of the ellipse 25x² + 16y² = 400?",
+   "options": [
+    "3/5",
+    "4/5",
+    "5/4",
+    "5/3"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "x²/16 + y²/25 = 1, e = √(1 − 16/25) = 3/5।"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-7",
+   "body": "If 2cosθ − 1 = 0, what is the value of θ?",
+   "options": [
+    "2nπ ± π/6; n ∈ Z",
+    "nπ ± π/6; n ∈ Z",
+    "nπ ± π/3; n ∈ Z",
+    "2nπ ± π/3; n ∈ Z"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-10",
+   "body": "A box has 5 black, 4 red and 3 white balls. If 1 ball is drawn at random, what is the probability that it is not red?",
+   "options": [
+    "3/8",
+    "1/6",
+    "3/4",
+    "2/3"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-6",
+   "body": "If tanθ = 3/4, what is the value of (sinθ − cosθ)/(sinθ + cosθ)?",
+   "options": [
+    "7",
+    "1/7",
+    "−1/7",
+    "−7"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-10",
+   "body": "What is the value of ∫₀^(π/2) √(1 + sin x) dx?",
+   "options": [
+    "π/2",
+    "2",
+    "√2",
+    "1/2"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "√(1 + sin x) = sin(x/2) + cos(x/2); integrating from 0 to π/2 gives 2."
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-3",
+   "body": "What is the value of √i + √(−i)?",
+   "options": [
+    "√2",
+    "−√2",
+    "1",
+    "2"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-4",
+   "body": "If α and β are the roots of 6x² − 5x + 1 = 0, which equation has roots 1/α and 1/β?",
+   "options": [
+    "x² − 5x − 1 = 0",
+    "x² − 5x + 6 = 0",
+    "x² − x + 5 = 0",
+    "x² − x − 5 = 0"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "Taking reciprocals of the roots reverses the coefficients: x² − 5x + 6 = 0. In the source PDF no option was correct and no answer was marked; option (b) was corrected."
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-8",
+   "body": "What is the domain of the function g(x) = √(1 − x²)?",
+   "options": [
+    "(−∞, 1]",
+    "[−1, ∞)",
+    "[0, 1]",
+    "[−1, 1]"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-7",
+   "body": "If (1 + tanA)(1 − tanB) = 2, then A − B = ?",
+   "options": [
+    "π/2",
+    "−π/4",
+    "π/4",
+    "π/6"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "From 1 + tanA − tanB − tanA·tanB = 2, tan(A − B) = 1, so A − B = π/4."
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-8",
+   "body": "Two forces act at a point at an angle of 120°. The larger force is 12 N and their resultant is perpendicular to the smaller force. What is the smaller force?",
+   "options": [
+    "43 N",
+    "6 N",
+    "8 N",
+    "63 N"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "If the resultant is perpendicular to the smaller force P, then P + 12 cosα = 0. This is impossible at 60°; the source PDF marked no answer. Taking the angle as 120° gives P = 6 N, so the angle in the question was made 120°."
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "Which scientist first introduced the floral diagram?",
+   "options": [
+    "JH Barnhart",
+    "MFX Bichart",
+    "V Honert",
+    "A W Eichler"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "Which is a complex tissue?",
+   "options": [
+    "Parenchyma",
+    "Collenchyma",
+    "Xylem",
+    "Sclerenchyma"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "Which applies to protein synthesis?",
+   "options": [
+    "Ribosome + mRNA + tRNA",
+    "Mitochondria + cristae + ETS",
+    "Chloroplast + Thylakoid + Granum",
+    "Lysozyme + Enzyme + Granule"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-6",
+   "body": "Which is not part of the nephron?",
+   "options": [
+    "Renal pelvis",
+    "Glomerulus",
+    "Loop of Henle",
+    "Collecting duct"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "Which part of the brain controls the body's balance and coordination?",
+   "options": [
+    "The brain",
+    "Spinal cord",
+    "Cerebellum",
+    "Pons"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-8",
+   "body": "In which plant does cross-pollination occur?",
+   "options": [
+    "Silk cotton (Shimul)",
+    "Mustard",
+    "Datura",
+    "Yardlong bean (Borboti)"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-5",
+   "body": "Which is an aquatic fungus?",
+   "options": [
+    "Agaricus",
+    "Helminthosporium",
+    "Penicillium",
+    "Saprolegnia"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "Which hormone controls blood pressure in the human body?",
+   "options": [
+    "ADH",
+    "Insulin",
+    "Thyroxine",
+    "Glucagon"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-11",
+   "body": "Which scientist is the father of tissue culture?",
+   "options": [
+    "Gottlieb Haberlandt",
+    "Carl Nageli",
+    "S. J. Singer",
+    "Stephen Hales"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-6",
+   "body": "Who is the author of the book de Historia Plantarum?",
+   "options": [
+    "Theophrastus",
+    "Linnaeus",
+    "Aristotle",
+    "Bentham"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "What is discussed in Malacology?",
+   "options": [
+    "Birds",
+    "Snails and mussels (molluscs)",
+    "Worms",
+    "Fish"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "Flame cells are a feature of which animal?",
+   "options": [
+    "Flatworm",
+    "Roundworm",
+    "Earthworm",
+    "Grasshopper"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-10",
+   "body": "Which molecule gives immunity in the human body?",
+   "options": [
+    "Lysosome",
+    "Myosin",
+    "Immunoglobulin",
+    "Insulin"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "Which hormone controls the sodium level in the blood?",
+   "options": [
+    "Renin",
+    "Insulin",
+    "Aldosterone",
+    "Angiotensin"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-10",
+   "body": "The HIV virus mainly attacks which cell?",
+   "options": [
+    "CD8+",
+    "B cells",
+    "Macrophage",
+    "T cell"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-3",
+   "body": "What is called the 'natural gene bank' of rohu fish?",
+   "options": [
+    "Padma river",
+    "Halda river",
+    "Hakaluki haor",
+    "Tanguar haor"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-10",
+   "body": "Which step of respiration takes place in the absence of oxygen?",
+   "options": [
+    "Krebs cycle",
+    "Acetyl CoA",
+    "Glycolysis",
+    "Electron Transport System"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-6",
+   "body": "The coralloid roots of Cycas contain-",
+   "options": [
+    "Azolla + Nostoc",
+    "Anabaena + Azolla",
+    "Anabaena + Nostoc",
+    "Nostoc + Mycorrhizae"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-2",
+   "body": "By secretion of which chemical substance does the osmotic pressure inside the nematocyst sac of Hydra increase?",
+   "options": [
+    "Poly-β-glutinant",
+    "Poly-γ-glutamate",
+    "Poly-γ-glutinant",
+    "Poly-β-glutamate"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-10",
+   "body": "What type of immunoglobulin is found in mother's milk?",
+   "options": [
+    "IgA",
+    "IgE",
+    "IgG",
+    "IgM"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-11",
+   "body": "If the sequence of one helix of DNA is ATGC, what is the sequence of the complementary strand?",
+   "options": [
+    "TACG",
+    "ATCG",
+    "TUCG",
+    "UACG"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-12",
+   "body": "Which is a connecting fossil?",
+   "options": [
+    "Archaeopteryx",
+    "Eohippus",
+    "Mesohippus",
+    "Pliohippus"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-2",
+   "body": "What is the main way gases are transported in the respiratory system of the grasshopper?",
+   "options": [
+    "Active transport",
+    "Circulation of haemolymph",
+    "Direct diffusion into tissues",
+    "Countercurrent mechanism"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-5",
+   "body": "What is the total air-holding capacity of the lungs called?",
+   "options": [
+    "Vital capacity",
+    "Water tide",
+    "Tidal volume",
+    "Residual volume"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-4",
+   "body": "Which bacterium helps break down petroleum in the sea?",
+   "options": [
+    "Clostridium butyricum",
+    "Agrobacterium tumefaciens",
+    "Pseudomonas aeruginosa",
+    "Bacillus subtilis"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "The source PDF printed \"Agrobacterium trillium\"; the correct name is Agrobacterium tumefaciens."
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "body": "Which white blood cell contains heparin?",
+   "options": [
+    "Basophil",
+    "Neutrophil",
+    "Eosinophil",
+    "Lymphocyte"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-7",
+   "body": "The xiphoid process is part of which?",
+   "options": [
+    "Pectoral girdle",
+    "Pelvic girdle",
+    "Sternum",
+    "Vertebral column"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-12",
+   "body": "Who gave the theory \"ontogeny recapitulates phylogeny\"?",
+   "options": [
+    "Aristotle",
+    "Johann Mendel",
+    "William Harvey",
+    "Ernst Haeckel"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "Which is used to repair cracks and holes in the beehive?",
+   "options": [
+    "Pheromone",
+    "Propolis",
+    "Wax",
+    "Royal jelly"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "In which animal are cells called choanocytes found?",
+   "options": [
+    "Obelia",
+    "Taenia",
+    "Sycon",
+    "Hydra"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-4",
+   "body": "Which is a single-stranded DNA virus?",
+   "options": [
+    "Vaccinia",
+    "Ebola",
+    "Coliphage",
+    "Influenza"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-2",
+   "body": "In which phase of cell division is the tetrad stage formed?",
+   "options": [
+    "Pachytene",
+    "Leptotene",
+    "Diakinesis",
+    "Synapsis"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  }
+ ]
+}

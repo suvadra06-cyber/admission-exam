@@ -28,6 +28,13 @@
   "count": 100
  },
  {
+  "id": "med-2425-en",
+  "uni": "med",
+  "label": "Medical 2024-25 (English)",
+  "file": "med-2425-en.json",
+  "count": 100
+ },
+ {
   "id": "med-2526",
   "uni": "med",
   "label": "মেডিকেল ২০২৫-২৬",
@@ -38,6 +45,20 @@
    "neg": 0.25,
    "min": 75,
    "of": 100
+  }
+ },
+ {
+  "id": "med-2526-en",
+  "uni": "med",
+  "label": "Medical 2025-26 (English)",
+  "file": "med-2526-en.json",
+  "count": 100,
+  "pattern": {
+   "mark": 1,
+   "neg": 0.25,
+   "min": 75,
+   "of": 100,
+   "lang": "en"
   }
  },
  {
@@ -83,10 +104,46 @@
   }
  },
  {
+  "id": "gst-a-2526-en",
+  "uni": "gst",
+  "label": "GST A Unit 2025-26 (English)",
+  "file": "gst-a-2526-en.json",
+  "count": 150,
+  "pattern": {
+   "mark": 1,
+   "neg": 0.25,
+   "min": 60,
+   "of": 100,
+   "must": [
+    "phy",
+    "chem"
+   ],
+   "choose": 2,
+   "from": [
+    "math",
+    "bio",
+    "ban",
+    "eng"
+   ],
+   "need": [
+    "math",
+    "bio"
+   ],
+   "lang": "en"
+  }
+ },
+ {
   "id": "cu-a-2425-01",
   "uni": "cu",
   "label": "চবি A ইউনিট ২০২৪-২৫",
   "file": "cu-a-2425-01.json",
+  "count": 114
+ },
+ {
+  "id": "cu-a-2425-01-en",
+  "uni": "cu",
+  "label": "CU A Unit 2024-25 (English)",
+  "file": "cu-a-2425-01-en.json",
   "count": 114
  },
  {
@@ -107,6 +164,20 @@
    "neg": 0.25,
    "min": 60,
    "of": 100
+  }
+ },
+ {
+  "id": "agri-2526-en",
+  "uni": "agri",
+  "label": "Agri Cluster 2025-26 (English)",
+  "file": "agri-2526-en.json",
+  "count": 100,
+  "pattern": {
+   "mark": 1,
+   "neg": 0.25,
+   "min": 60,
+   "of": 100,
+   "lang": "en"
   }
  },
  {
@@ -519,6 +590,29 @@
     "math",
     "bio"
    ]
+  }
+ },
+ {
+  "id": "jnu-a-2526-en",
+  "uni": "jnu",
+  "label": "JnU A Unit 2025-26 (English)",
+  "file": "jnu-a-2526-en.json",
+  "count": 128,
+  "pattern": {
+   "mark": 0.75,
+   "neg": 0,
+   "min": 60,
+   "of": 96,
+   "must": [
+    "phy",
+    "chem"
+   ],
+   "choose": 1,
+   "from": [
+    "math",
+    "bio"
+   ],
+   "lang": "en"
   }
  },
  {

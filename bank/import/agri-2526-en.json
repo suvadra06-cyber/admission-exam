@@ -1,0 +1,1371 @@
+{
+ "set": {
+  "id": "agri-2526-en",
+  "uni": "agri",
+  "unit": "A",
+  "year": 2025,
+  "label": "Agri Cluster 2025-26",
+  "source": "https://admissionnotice.com/en/gst-agricultural-university-admission-question-solve-2025-26/",
+  "origin": "past",
+  "live": true,
+  "pattern": {
+   "mark": 1,
+   "neg": 0.25,
+   "min": 60,
+   "of": 100,
+   "lang": "en"
+  }
+ },
+ "questions": [
+  {
+   "subject": "phy",
+   "chapter": "p1-3",
+   "body": "A CD rotates 45 times per minute. What is the speed of a point 9 cm from the centre?",
+   "options": [
+    "$0.21$ m s$^{-1}$",
+    "$0.42$ m s$^{-1}$",
+    "$0.62$ m s$^{-1}$",
+    "$0.82$ m s$^{-1}$"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy",
+   "explanation": "f = 45/60 = 0.75 Hz, v = 2πfr = 2π × 0.75 × 0.09 ≈ 0.42 m/s।"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-1",
+   "body": "A force F is applied on a cube of side L. If the error in length is $2\\%$ and the error in force is $4\\%$, the acceptable error in pressure will be–",
+   "options": [
+    "$2\\%$",
+    "$4\\%$",
+    "$6\\%$",
+    "$8\\%$"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy",
+   "explanation": "P = F/L², so the error in pressure = 4% + 2 × 2% = 8%."
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "A lift is moving up at $15$ m s$^{-1}$. A person of mass $60$ kg is inside the lift. The apparent weight of the person on the lift will be–",
+   "options": [
+    "$900$ N",
+    "$800$ N",
+    "$750$ N",
+    "$588$ N"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy",
+   "explanation": "The lift moves at constant velocity, so acceleration is zero and apparent weight = mg = 60 × 9.8 = 588 N."
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "body": "A body is dropped from a height of $30$ m. At what height above the ground will its kinetic energy be twice its potential energy?",
+   "options": [
+    "$10$ m",
+    "$15$ m",
+    "$20$ m",
+    "$30$ m"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy",
+   "explanation": "If K = 2U, total energy = 3U = mg × 30, so U = mg × 10 and the height is 10 m."
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-6",
+   "body": "At what height above the earth's surface will the acceleration due to gravity be $25\\%$ of its value at the surface?",
+   "options": [
+    "$100$ km",
+    "$1600$ km",
+    "$3200$ km",
+    "$6400$ km"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy",
+   "explanation": "g' = g R²/(R + h)². If g' = g/4, then R + h = 2R, so h = R = 6400 km."
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-7",
+   "body": "For what value of the contact angle between a liquid and a solid will the liquid not wet the solid?",
+   "options": [
+    "$40^\\circ$",
+    "$80^\\circ$",
+    "$120^\\circ$",
+    "$0^\\circ$"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-4",
+   "body": "At a place the earth's magnetic field is $30\\ \\mu$T and its horizontal component is $26\\ \\mu$T. Find the angle of dip at that place.",
+   "options": [
+    "$90^\\circ$",
+    "$60^\\circ$",
+    "$45^\\circ$",
+    "$30^\\circ$"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy",
+   "explanation": "cos δ = 26/30 ≈ 0.866, so the dip δ ≈ 30°."
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "A hammer of mass 1 kg moving at $10$ m s$^{-1}$ strikes the head of a nail. The nail moves 2 cm. For how long was the hammer in contact with the nail?",
+   "options": [
+    "$4\\times10^{-3}$ s",
+    "$2\\times10^{-3}$ s",
+    "$1\\times10^{-3}$ s",
+    "$0.5\\times10^{-3}$ s"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy",
+   "explanation": "Average velocity = (10 + 0)/2 = 5 m/s, time = 0.02 ÷ 5 = 4 × 10⁻³ s."
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-6",
+   "body": "When light enters glass from air, what changes in the light wave?",
+   "options": [
+    "Colour and wavelength",
+    "Frequency and wavelength",
+    "Velocity and wavelength",
+    "Only velocity"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-6",
+   "body": "The power of a lens is +4D. How far from the lens should an object be placed to form an image half the size of the object?",
+   "options": [
+    "$0.10$ m",
+    "$0.25$ m",
+    "$0.50$ m",
+    "$0.75$ m"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy",
+   "explanation": "f = 1/P = 0.25 m. For a half-size (real) image v = u/2; from 1/u + 2/u = 1/f, u = 3f = 0.75 m. The source PDF printed the options in cm and marked no answer; the unit was changed to m and the answer given."
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-3",
+   "body": "Which of the following does not affect the maximum height of a projectile?",
+   "options": [
+    "Magnitude of initial velocity",
+    "Acceleration of the projectile",
+    "Angle of projection",
+    "Mass of the projectile"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-3",
+   "body": "The range of a projectile is 0.5 km when it is projected at $75^\\circ$ to the horizontal. What will be the range if it is projected at $45^\\circ$?",
+   "options": [
+    "$0.5$ km",
+    "$1.0$ km",
+    "$1.5$ km",
+    "$2.0$ km"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy",
+   "explanation": "R = u² sin2θ/g. At 75°, sin150° = ½, so u²/g = 1 km; at 45°, R = 1.0 km."
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-8",
+   "body": "The graph of velocity versus displacement of a body in simple harmonic motion is drawn. The graph will be–",
+   "options": [
+    "A straight line",
+    "A parabola",
+    "A circle",
+    "An ellipse"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy",
+   "explanation": "v² = ω²(A² − x²), i.e. v²/(ωA)² + x²/A² = 1, which is an ellipse."
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-6",
+   "body": "Two satellites are at distances R and 7R from the earth's surface. The ratio of their periods of revolution is:",
+   "options": [
+    "$1:7$",
+    "$1:8$",
+    "$1:49$",
+    "$1:7^{3/2}$"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy",
+   "explanation": "The orbit radii are 2R and 8R. T ∝ r^{3/2}, so T₁:T₂ = (2/8)^{3/2} = 1:8."
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-7",
+   "body": "What is the unit of modulus of elasticity?",
+   "options": [
+    "N/m",
+    "GPa",
+    "kg/m$^2$",
+    "J s"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-7",
+   "body": "What are bodies called whose elastic properties are the same in all directions?",
+   "options": [
+    "Isotropic body",
+    "Brittle body",
+    "Homogeneous body",
+    "Rigid body"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "body": "How much work is needed to increase the speed of a 1500 kg car from $30$ km h$^{-1}$ to $60$ km h$^{-1}$?",
+   "options": [
+    "$156250$ J",
+    "$800$ J",
+    "$156650$ J",
+    "None of these"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy",
+   "explanation": "30 km/h = 8.33 m/s, 60 km/h = 16.67 m/s. Work = ½ × 1500 × (16.67² − 8.33²) = 156250 J."
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "body": "If the kinetic energy of a body becomes 256 times its initial kinetic energy, its new momentum will be–",
+   "options": [
+    "Equal to the initial momentum",
+    "8 times the initial momentum",
+    "16 times the initial momentum",
+    "4 times the initial momentum"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy",
+   "explanation": "p = √(2mK). If K becomes 256 times, p becomes √256 = 16 times. The source PDF wrote the options as \"… times the initial kinetic energy\", which does not match the question; changed to \"initial momentum\"."
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-9",
+   "body": "Nuclei with the same number of neutrons but different mass numbers are called–",
+   "options": [
+    "Isotopes",
+    "Isobars",
+    "Isotones",
+    "Isotherms"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy",
+   "explanation": "Equal neutron number but different mass number means isotones."
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-9",
+   "body": "One atomic mass unit (a.m.u.) is equal to which of the following?",
+   "options": [
+    "$1.66\\times10^{-20}$ g",
+    "$1.66\\times10^{-22}$ g",
+    "$1.66\\times10^{-24}$ g",
+    "$1.66\\times10^{-26}$ g"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "Which of the following is not formed when sodium iodide is heated with concentrated sulphuric acid?",
+   "options": [
+    "S",
+    "SO$_2$",
+    "SO$_3$",
+    "H$_2$S"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy",
+   "explanation": "NaI reduces conc. H₂SO₄ to SO₂, S and H₂S, and itself becomes I₂. SO₃ is not formed."
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "Under what conditions of pressure (P) and temperature (T) does a real gas behave ideally?",
+   "options": [
+    "at low T, low P",
+    "at high T, high P",
+    "at low T, high P",
+    "at high T, low P"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy",
+   "explanation": "At high temperature and low pressure, the volume of the molecules and their attractions become negligible, so a real gas behaves ideally."
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "Which radiation do greenhouse gases absorb?",
+   "options": [
+    "Infrared",
+    "Microwave",
+    "Ultraviolet",
+    "Visible"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "Which graph describes the behaviour of a fixed mass of an ideal gas?",
+   "options": [
+    "P vs V at constant T: a downward straight line",
+    "pV vs P at constant T: an upward straight line",
+    "pV vs V at constant T: an upward straight line through the origin",
+    "V vs T at constant P: an upward straight line through the origin"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy",
+   "explanation": "Charles's law: at constant pressure V ∝ T, so the V vs T graph is a straight line through the origin. The source PDF gave the options as graphs; here they are written in words."
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "Which is the correct order of orbital energies?",
+   "options": [
+    "$3s<3p<4s<3d$",
+    "$3s<3p<3d<4s$",
+    "$3p<3s<3d<4s$",
+    "$3p<3s<4s<3d$"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy",
+   "explanation": "(n + l) rule: 3s (3) < 3p (4) < 4s (4, smaller n) < 3d (5)."
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which is a biodegradable polymer?",
+   "options": [
+    "Polyethene",
+    "Polystyrene",
+    "Polyvinyl chloride",
+    "Polylactic acid"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-5",
+   "body": "Which is not a preservative?",
+   "options": [
+    "Sodium methylparaben",
+    "SO$_2$",
+    "CO$_2$",
+    "Potassium sulfate"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "Which of the following reagents is used in the flame test?",
+   "options": [
+    "HCl",
+    "H$_2$SO$_4$",
+    "HNO$_3$",
+    "NaOH"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which of the following compounds can form hydrogen bonds?",
+   "options": [
+    "HCl",
+    "CH$_4$",
+    "CCl$_4$",
+    "NH$_3$"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "Nessler's reagent is used to detect which ion?",
+   "options": [
+    "NH$_4^+$",
+    "Na$^+$",
+    "Ca$^{2+}$",
+    "Hg$^+$"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "Which of the following acts as a Lewis acid?",
+   "options": [
+    "NH$_3$",
+    "H$_2$O",
+    "Cl$^-$",
+    "Fe$^{3+}$"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "What is the shape of the NH$_3$ molecule?",
+   "options": [
+    "Tetrahedral",
+    "Trigonal planar",
+    "Trigonal pyramidal",
+    "Bipyramidal"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-4",
+   "body": "In which of the following molecules is the oxidation state of oxygen positive?",
+   "options": [
+    "H$_2$O",
+    "H$_2$O$_2$",
+    "Cl$_2$O",
+    "OF$_2$"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy",
+   "explanation": "In OF₂, F is more electronegative, so the oxidation number of O is +2."
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "The boiling point of water in a pressure cooker is:",
+   "options": [
+    "$100^\\circ$C",
+    "Less than $100^\\circ$C",
+    "More than $100^\\circ$C",
+    "None of these"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy",
+   "explanation": "The pressure in a pressure cooker is higher, so the boiling point is above 100°C."
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "If the number of moles of reactants and products are equal, what is the relation between $K_p$ and $K_c$?",
+   "options": [
+    "$K_p=0.5K_c$",
+    "$K_p=K_c$",
+    "$K_p=\\sqrt{K_c}$",
+    "None of these"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy",
+   "explanation": "K_p = K_c(RT)^{Δn}. If Δn = 0, K_p = K_c."
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "What is the ionic product of water at $25^\\circ$C?",
+   "options": [
+    "$1\\times10^{-14}$",
+    "$1\\times10^{-12}$",
+    "$1\\times10^{14}$",
+    "$1\\times10^{-15}$"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "How many rare earth elements are there?",
+   "options": [
+    "17",
+    "16",
+    "15",
+    "18"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy",
+   "explanation": "There are 17 rare earth elements: the 15 lanthanides plus scandium and yttrium. The source PDF's question said \"stable, found in nature as minerals\"; counting that way gives 16 since promethium is radioactive. The question was changed to \"how many\" and the source's answer kept."
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which compound is formed in Friedel-Crafts alkylation?",
+   "options": [
+    "Alkyl benzene",
+    "Aniline",
+    "Phenol",
+    "Nitrobenzene"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "What is the major product of the nitration of aniline?",
+   "options": [
+    "p-Nitroaniline",
+    "o-Nitroaniline",
+    "m-Nitroaniline",
+    "None of these"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy",
+   "explanation": "In strongly acidic mixture aniline becomes the anilinium ion (–NH₃⁺), which is meta-directing, so a large amount of m-nitroaniline is obtained. In the lab the p-compound forms in about equal amount; the source's answer is kept."
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "What is a Grignard reagent?",
+   "options": [
+    "RMgX",
+    "AlCl$_3$",
+    "Zn/Hg (conc. HCl)",
+    "ZnCl$_2$ + HCl"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "Identify the correct spelling:",
+   "options": [
+    "Thundrous",
+    "Goverment",
+    "Percussion",
+    "Consience"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-4",
+   "body": "Which figure of speech has been used in this sentence: “Life is a broken-winged bird”",
+   "options": [
+    "Simile",
+    "Paradox",
+    "Refrain",
+    "Metaphor"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Choose the grammatically correct sentence:",
+   "options": [
+    "You can either be good scholar and a fine athlete.",
+    "Rima crossing the road hurriedly.",
+    "I stand quietly under the tree waiting for the bus.",
+    "I look up at him like my guardian."
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy",
+   "explanation": "The other sentences have errors: either…and, a sentence without a verb, as in place of like."
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Sports is fun ___. It’s a great way to socialize.",
+   "options": [
+    "In contrast",
+    "Since",
+    "However",
+    "Moreover"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy",
+   "explanation": "Moreover adds new information to what was said before."
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "The adverb of ‘various’ is:",
+   "options": [
+    "Verily",
+    "Variety",
+    "Variously",
+    "Vary"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "‘En route’ means:",
+   "options": [
+    "On the way",
+    "By the way",
+    "Passing by",
+    "As a matter of fact"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Choose the correct sentence.",
+   "options": [
+    "He was hung for murder.",
+    "He was hanged for murder.",
+    "He was hunged for murder.",
+    "He had been hung for murder."
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy",
+   "explanation": "In the sense of executing a person, the past participle of hang is hanged."
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "What does ‘Capital punishment’ mean?",
+   "options": [
+    "Severe punishment",
+    "Death sentence",
+    "Life-time sentence",
+    "Huge monetary fine"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "If you practiced well, ___ the test.",
+   "options": [
+    "you will pass",
+    "you passed",
+    "you would pass",
+    "you had passed"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy",
+   "explanation": "Second conditional: if + past, would + verb।"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "The antonym of ‘concise’ is ___",
+   "options": [
+    "Clear",
+    "Precise",
+    "Verbose",
+    "Coherent"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-10",
+   "body": "In a class of 100 students, 50 like mathematics and 45 like physics. If 20 students like both mathematics and physics, how many students like neither subject?",
+   "options": [
+    "15 students",
+    "20 students",
+    "25 students",
+    "30 students"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy",
+   "explanation": "At least one = 50 + 45 − 20 = 75, so neither = 100 − 75 = 25."
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-4",
+   "body": "If the difference of the roots of $x^2-px+q=0$ is 1, which is correct?",
+   "options": [
+    "$p^2=4q+1$",
+    "$q^2=4p-1$",
+    "$q^2=4p+1$",
+    "$p^2=q+4$"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy",
+   "explanation": "(α − β)² = (α + β)² − 4αβ = p² − 4q = 1, so p² = 4q + 1."
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-5",
+   "body": "How many 4-digit numbers can be formed from the digits 1 to 5 without repetition?",
+   "options": [
+    "120",
+    "60",
+    "24",
+    "125"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy",
+   "explanation": "⁵P₄ = 5 × 4 × 3 × 2 = 120।"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-1",
+   "body": "The infinite sum of $1+\\frac{1}{2}+\\frac{1}{4}+\\cdots$ is:",
+   "options": [
+    "$1.5$",
+    "$2.0$",
+    "$2.5$",
+    "$\\infty$"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy",
+   "explanation": "Geometric series, a = 1, r = ½; sum = 1/(1 − ½) = 2."
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-7",
+   "body": "If $\\tan\\theta=\\frac{3}{4}$, what is $\\sin2\\theta$?",
+   "options": [
+    "$\\frac{24}{25}$",
+    "$\\frac{7}{25}$",
+    "$\\frac{12}{25}$",
+    "$\\frac{3}{5}$"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy",
+   "explanation": "sin2θ = 2tanθ/(1 + tan²θ) = (3/2)/(25/16) = 24/25।"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "The slope of a line perpendicular to $3x-4y+10=0$ is:",
+   "options": [
+    "$\\frac{3}{4}$",
+    "$-\\frac{4}{3}$",
+    "$\\frac{4}{3}$",
+    "$-\\frac{3}{4}$"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy",
+   "explanation": "The slope of the given line is 3/4, so the perpendicular slope is −4/3."
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-6",
+   "body": "What is the eccentricity (e) of a rectangular hyperbola?",
+   "options": [
+    "$1$",
+    "$\\sqrt2$",
+    "$2$",
+    "$0$"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy",
+   "explanation": "In a rectangular hyperbola a = b, so e = √(1 + b²/a²) = √2."
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-10",
+   "body": "The area of the region bounded by $y=x$, $x=0$, $x=2$ and the X axis is:",
+   "options": [
+    "$4$",
+    "$1$",
+    "$2$",
+    "$3$"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy",
+   "explanation": "∫₀² x dx = 2।"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-9",
+   "body": "What is the minimum value of $f(x)=x^2-4x+5$?",
+   "options": [
+    "$1$",
+    "$5$",
+    "$0$",
+    "$2$"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy",
+   "explanation": "f(x) = (x − 2)² + 1, so the minimum value is 1."
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-9",
+   "body": "If $x,y>0$ and $x+y=10$, what is the minimum value of $\\frac{1}{x}+\\frac{1}{y}$?",
+   "options": [
+    "$\\frac{1}{5}$",
+    "$\\frac{2}{5}$",
+    "$\\frac{4}{5}$",
+    "$\\frac{1}{10}$"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy",
+   "explanation": "1/x + 1/y = 10/(xy). xy is greatest when x = y = 5, so the minimum value is 10/25 = 2/5."
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-10",
+   "body": "If a card is drawn at random, what is the probability that it is neither a heart nor a king?",
+   "options": [
+    "$\\frac{11}{26}$",
+    "$\\frac{10}{13}$",
+    "$\\frac{9}{13}$",
+    "$\\frac{12}{13}$"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy",
+   "explanation": "Heart or king = 13 + 4 − 1 = 16 cards, probability 16/52 = 4/13. Probability of neither is 9/13."
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-10",
+   "body": "$\\int\\frac{2x^2}{\\sqrt{1-x^2}}\\,dx=?$",
+   "options": [
+    "$\\sin^{-1}x-x\\sqrt{1-x^2}+c$",
+    "$-\\sqrt{1-x^2}+c$",
+    "$\\tan^{-1}x+c$",
+    "$\\sqrt{1-x^2}+c$"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy",
+   "explanation": "Putting x = sinθ, ∫2sin²θ dθ = θ − sinθ cosθ = sin⁻¹x − x√(1 − x²) + c."
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-1",
+   "body": "If $A^2=I$ for a $2\\times2$ square matrix A, then $\\lvert A\\rvert=?$",
+   "options": [
+    "$0$",
+    "$1$",
+    "$\\pm1$",
+    "$2$"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy",
+   "explanation": "|A²| = |A|² = |I| = 1, so |A| = ±1."
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-10",
+   "body": "If $\\int_0^a(a-x)\\,x\\,dx=36$, then $a=?$",
+   "options": [
+    "$4$",
+    "$5$",
+    "$6$",
+    "$3$"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy",
+   "explanation": "∫₀ᵃ(ax − x²)dx = a³/2 − a³/3 = a³/6 = 36, so a = 6."
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-9",
+   "body": "If $\\lim_{x\\to a}\\left(\\frac{x^2-a^2}{x-a}\\right)=k$, then $k=?$",
+   "options": [
+    "$a$",
+    "$2a$",
+    "$a^2$",
+    "$0$"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy",
+   "explanation": "(x² − a²)/(x − a) = x + a; as x → a the value is 2a."
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-4",
+   "body": "If the roots of $x^2+ax+1=0$ are real and distinct, then $a=?$",
+   "options": [
+    "$\\lvert a\\rvert<2$",
+    "$\\lvert a\\rvert=2$",
+    "$\\lvert a\\rvert>2$",
+    "$a=0$"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy",
+   "explanation": "For real and distinct roots a² − 4 > 0, i.e. |a| > 2."
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "What is the equation of the line through the intersection of $x+y=2$ and $2x-y=1$ and perpendicular to $x-3y+5=0$?",
+   "options": [
+    "$3x+y-4=0$",
+    "$x+3y+4=0$",
+    "$3x-y-4=0$",
+    "$x-3y+4=0$"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy",
+   "explanation": "The intersection is (1, 1). The given line has slope 1/3, so the perpendicular slope is −3: y − 1 = −3(x − 1), i.e. 3x + y − 4 = 0."
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-7",
+   "body": "$\\tan^{-1}1+\\sin^{-1}\\frac{1}{2}=?$",
+   "options": [
+    "$\\frac{\\pi}{6}$",
+    "$\\frac{\\pi}{3}$",
+    "$\\frac{5\\pi}{12}$",
+    "$\\frac{\\pi}{2}$"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy",
+   "explanation": "π/4 + π/6 = 5π/12. The source PDF printed π/3 in both (b) and (d); option (d) was changed to π/2."
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-7",
+   "body": "If $\\sin^{-1}x=\\cos^{-1}x$, then $x=?$",
+   "options": [
+    "$0$",
+    "$\\frac{1}{2}$",
+    "$\\frac{1}{\\sqrt2}$",
+    "$1$"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy",
+   "explanation": "If sin⁻¹x = cos⁻¹x, both equal π/4, so x = 1/√2. The source PDF printed the condition as sin⁻¹x + cos⁻¹x = π/2, which is true for every x and has no single answer; the question was written to match the answer."
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-10",
+   "body": "Data whose mean, median and mode are equal is:",
+   "options": [
+    "Positively skewed",
+    "Negatively skewed",
+    "Symmetric",
+    "Random"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy",
+   "explanation": "In a symmetric distribution the mean, median and mode are equal."
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-8",
+   "body": "Upward transport of water in plants takes place through which?",
+   "options": [
+    "Phloem",
+    "Cortex",
+    "Xylem",
+    "Cambium"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-10",
+   "body": "Double fertilization is a feature of which plant group?",
+   "options": [
+    "Gymnosperms",
+    "Algae",
+    "Angiosperms",
+    "Bryophytes"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-2",
+   "body": "In which stage of mitosis do chromosomes line up on the equatorial plate?",
+   "options": [
+    "Prophase",
+    "Metaphase",
+    "Anaphase",
+    "Telophase"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "Transpiration mainly takes place through which route?",
+   "options": [
+    "Lenticels",
+    "Cuticle",
+    "Stomata",
+    "Root hairs"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "Where does the light reaction of photosynthesis take place?",
+   "options": [
+    "Stroma",
+    "Cytoplasm",
+    "Thylakoid",
+    "Matrix"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "Which element is essential for the formation of chlorophyll?",
+   "options": [
+    "Phosphorus",
+    "Magnesium",
+    "Nitrogen",
+    "Calcium"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-8",
+   "body": "Which plant tissue provides mechanical strength?",
+   "options": [
+    "Parenchyma",
+    "Sclerenchyma",
+    "Meristem",
+    "Phloem"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-8",
+   "body": "Where is intercalary meristem usually found?",
+   "options": [
+    "At the root tip",
+    "At the shoot tip",
+    "At the base of internodes",
+    "In vascular bundles"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-10",
+   "body": "Which of the following is an example of a false fruit?",
+   "options": [
+    "Mango",
+    "Tomato",
+    "Banana",
+    "Apple"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-11",
+   "body": "On which plant did Mendel carry out his experiments?",
+   "options": [
+    "Wheat",
+    "Maize",
+    "Pea",
+    "Rice"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "Capitulum (head) type inflorescence is a feature of which family?",
+   "options": [
+    "Poaceae",
+    "Brassicaceae",
+    "Fabaceae",
+    "Asteraceae"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "Which organelle is responsible for protein synthesis?",
+   "options": [
+    "Ribosome",
+    "Lysosome",
+    "Golgi apparatus",
+    "Vacuole"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "Which compound enters the TCA cycle?",
+   "options": [
+    "Glucose",
+    "Pyruvic acid",
+    "Acetyl-CoA",
+    "Oxaloacetic acid"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "Which of the following is found in the coloured parts of plants?",
+   "options": [
+    "Chloroplast",
+    "Chromoplast",
+    "Leucoplast",
+    "Amyloplast"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "What is DNA called when it is bound to histone proteins?",
+   "options": [
+    "Nucleosome",
+    "Nucleolus",
+    "Heterochromatin",
+    "Nucleoplasm"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-4",
+   "body": "Which of the following is not a zoonotic virus?",
+   "options": [
+    "$T_2$ Virus",
+    "SARS-CoV",
+    "MERS-CoV",
+    "SARS-CoV-2"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-4",
+   "body": "Which antibiotic stops the production of peptidoglycan in bacteria?",
+   "options": [
+    "Tetracycline",
+    "Metronidazole",
+    "Streptomycin",
+    "Penicillin"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-10",
+   "body": "By secreting which chemical messenger do macrophages gather the needed cells and help in wound healing?",
+   "options": [
+    "Antibody",
+    "Cytokine",
+    "Enzyme",
+    "Hormone"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-2",
+   "body": "The mesenteron or midgut of the grasshopper originates from-",
+   "options": [
+    "Ectoderm",
+    "Mesoderm",
+    "Mesoglea",
+    "Endoderm"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-2",
+   "body": "At which stage of development does the rohu fish start eating zooplankton?",
+   "options": [
+    "Spawn (renu pona)",
+    "Fry (dhani pona)",
+    "Fingerling (anguli pona)",
+    "Brood fish"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-3",
+   "body": "Which part of the small intestine receives bile and pancreatic juice?",
+   "options": [
+    "Jejunum",
+    "Ileum",
+    "Duodenum",
+    "Caecum"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-3",
+   "body": "Which hormone is responsible for suppressing the secretion of gastric juice?",
+   "options": [
+    "Gastrin",
+    "Secretin",
+    "Cholecystokinin",
+    "Enterogastrone"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy",
+   "explanation": "Enterogastrone is secreted from the small intestine and reduces gastric juice secretion and movement."
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-7",
+   "body": "What is the main function of red bone marrow?",
+   "options": [
+    "Fat storage",
+    "Muscle attachment",
+    "Formation of blood cells",
+    "Calcium storage"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "body": "Which blood vessel carries oxygenated blood from the lungs to the heart?",
+   "options": [
+    "Pulmonary artery",
+    "Aorta",
+    "Pulmonary vein",
+    "Superior vena cava"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-6",
+   "body": "The loop of Henle is part of which organ of the body?",
+   "options": [
+    "Liver",
+    "Kidney",
+    "Spleen",
+    "Heart"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "body": "In which animal is a venous heart found?",
+   "options": [
+    "Fish",
+    "Crocodile",
+    "Platypus",
+    "Monitor lizard"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-11",
+   "body": "Which of the following is not a sex-linked disorder?",
+   "options": [
+    "Red-green colour blindness",
+    "Thalassemia",
+    "Haemophilia",
+    "Duchenne muscular dystrophy"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy",
+   "explanation": "Thalassemia is an autosomal recessive disease; the others are X-linked."
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "body": "A donor of blood group AB can give blood to which group?",
+   "options": [
+    "Group O",
+    "Group B",
+    "Group AB",
+    "Group A"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-9",
+   "body": "Which arises from the mesoderm layer?",
+   "options": [
+    "Stomach and blood vessels",
+    "Heart and kidney",
+    "Reproductive organs and connective tissue",
+    "Hair and lungs"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-11",
+   "body": "Which of the following is not a living fossil?",
+   "options": [
+    "*Limulus*",
+    "*Latimeria*",
+    "*Platypus*",
+    "*Myxine*"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy",
+   "explanation": "Myxine (hagfish) is not considered a living fossil; Limulus, Latimeria and Platypus are examples of living fossils."
+  }
+ ]
+}

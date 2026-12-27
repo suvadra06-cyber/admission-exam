@@ -1,0 +1,2033 @@
+{
+ "set": {
+  "id": "gst-a-2526-en",
+  "uni": "gst",
+  "unit": "A",
+  "year": 2025,
+  "label": "GST A Unit 2025-26",
+  "source": "https://admissionnotice.com/en/gst-admission-test-question-solution-a-unit-2025-26/",
+  "origin": "past",
+  "live": true,
+  "pattern": {
+   "mark": 1,
+   "neg": 0.25,
+   "min": 60,
+   "of": 100,
+   "must": [
+    "phy",
+    "chem"
+   ],
+   "choose": 2,
+   "from": [
+    "math",
+    "bio",
+    "ban",
+    "eng"
+   ],
+   "need": [
+    "math",
+    "bio"
+   ],
+   "lang": "en"
+  }
+ },
+ "questions": [
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "body": "A force of $(5\\hat i-3\\hat j-2\\hat k)$ N acts on a body, and after 7 s its velocity is $(3\\hat i+2\\hat j+\\hat k)$ m s$^{-1}$. What is the power?",
+   "options": [
+    "$1$ W",
+    "$3.3$ W",
+    "$7.0$ W",
+    "$23.19$ W"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "Power P = F⃗·v⃗ = 5×3 + (−3)×2 + (−2)×1 = 7 W."
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "body": "If the kinetic energy of a body increases by $300\\%$, by what percentage does its momentum increase?",
+   "options": [
+    "$75\\%$",
+    "$89\\%$",
+    "$95\\%$",
+    "$100\\%$"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "p = √(2mK). If K becomes four times (a 300% increase), p doubles, i.e. a 100% increase."
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-3",
+   "body": "The displacement of a moving body is $x=(4t^2+3t)$ m. What is its velocity after 2 s?",
+   "options": [
+    "$3$ m s$^{-1}$",
+    "$8$ m s$^{-1}$",
+    "$19$ m s$^{-1}$",
+    "$22$ m s$^{-1}$"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "v = dx/dt = 8t + 3; at t = 2 s, v = 19 m/s."
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-3",
+   "body": "If the length of a copper wire of resistance $R$ is doubled, its resistivity will be–",
+   "options": [
+    "Doubled",
+    "One-fourth",
+    "Four times",
+    "The same"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-10",
+   "body": "In a transistor, reverse bias is applied at which junction?",
+   "options": [
+    "Emitter-Collector",
+    "Base-Emitter",
+    "Base-Collector",
+    "All of these"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-7",
+   "body": "A wire is 2 m long and 5 mm in diameter. When a force is applied along its length, its diameter decreases by 0.01 mm and its length increases by $5\\%$. What is Poisson's ratio?",
+   "options": [
+    "$0.04$",
+    "$0.4$",
+    "$0.49$",
+    "$4.0$"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "Poisson's ratio = (Δd/d) ÷ (ΔL/L) = (0.01/5) ÷ 0.05 = 0.04."
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "A gas cools during adiabatic expansion because–",
+   "options": [
+    "Internal energy increases",
+    "Internal energy decreases",
+    "Internal energy stays unchanged",
+    "Temperature increases"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-8",
+   "body": "The displacements of two particles in simple harmonic motion are $x_1=A\\sin\\omega t$ and $x_2=A\\cos\\omega t$. What is their phase difference at any time?",
+   "options": [
+    "$2\\pi$",
+    "$\\pi$",
+    "$\\frac{\\pi}{2}$",
+    "$\\frac{\\pi}{4}$"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "body": "A ball falls to the floor from a height of 80 m and loses $20\\%$ of its energy on impact. The height to which it rises after bouncing is–",
+   "options": [
+    "$60$ m",
+    "$64$ m",
+    "$68$ m",
+    "$72$ m"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "Losing 20% of the energy leaves 80%, so mgh₂ = 0.8 mgh₁, h₂ = 0.8 × 80 = 64 m. The source PDF printed option (b) as 46 m and marked it as the answer, which does not match the calculation; the option was changed to 64 m."
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-8",
+   "body": "If the effective length of a seconds pendulum is made 1.96 times, its period will be–",
+   "options": [
+    "$2.8$ s",
+    "$3.4$ s",
+    "$3.92$ s",
+    "$1.44$ s"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "T ∝ √L. A seconds pendulum has T = 2 s, so T' = 2 × √1.96 = 2.8 s."
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-2",
+   "body": "The force between two charges in air is $F$. What will the force be if they are placed in a medium of dielectric constant 4?",
+   "options": [
+    "$\\frac{F}{16}$",
+    "$4F$",
+    "$\\frac{F}{4}$",
+    "$F$"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "A lift is going down with an acceleration of 1 m s$^{-2}$. If a person standing in the lift has a mass of 65 kg, the force they feel is– ($g=9.8$ m s$^{-2}$)",
+   "options": [
+    "$350$ N",
+    "$572$ N",
+    "$250$ N",
+    "None of these"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "In a descending lift the felt force = m(g − a) = 65 × 8.8 = 572 N."
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-7",
+   "body": "Which property of light cannot be explained by Huygens' wave theory?",
+   "options": [
+    "Refraction",
+    "Interference",
+    "Diffraction",
+    "Polarization"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-7",
+   "body": "On a rainy day a thin film of oil on water shows beautiful colours. This is due to–",
+   "options": [
+    "Dispersion",
+    "Polarization",
+    "Interference",
+    "Diffraction"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-7",
+   "body": "Which wave cannot be polarized?",
+   "options": [
+    "X-rays",
+    "Sound waves",
+    "Radio waves",
+    "Ordinary light"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-3",
+   "body": "A batsman hits a cricket ball, and it starts flying at 30 m s$^{-1}$ at an angle of $30^\\circ$ with the vertical. How long will the ball stay in the air?",
+   "options": [
+    "$5.302$ s",
+    "$3.061$ s",
+    "$6.122$ s",
+    "$10.00$ s"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "Vertical component = 30 cos30° = 25.98 m/s. Time of flight T = 2u_y/g = 2 × 25.98 ÷ 9.8 ≈ 5.302 s. The source PDF marked (b) (3.061 s, which is found by taking 30° with the horizontal); the question says the angle is with the vertical, so the correct answer is (a) (sattacademy agrees)."
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-8",
+   "body": "When a photon collides with an electron, the wavelength of the photon–",
+   "options": [
+    "Decreases",
+    "Increases",
+    "Becomes infinite",
+    "None of these"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-6",
+   "body": "The radius of a planet is twice the earth's radius. The acceleration due to gravity at its surface is four times that on earth. How many times the earth's escape velocity is the escape velocity of the planet?",
+   "options": [
+    "$\\sqrt2$",
+    "$2$",
+    "$\\sqrt8$",
+    "$\\sqrt4$"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "v_e = √(2gR). If g is four times and R is twice, v_e is √8 times."
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "body": "For positive work, the angle $\\theta$ between force and displacement is–",
+   "options": [
+    "$0^\\circ\\le\\theta<90^\\circ$",
+    "$0^\\circ<\\theta\\le180^\\circ$",
+    "$0^\\circ\\le\\theta<180^\\circ$",
+    "$90^\\circ<\\theta\\le180^\\circ$"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-3",
+   "body": "A wire of resistance $3\\,\\Omega$ is bent into an equilateral triangle. The resistance between the two ends of one side is–",
+   "options": [
+    "$1\\,\\Omega$",
+    "$2\\,\\Omega$",
+    "$\\frac32\\,\\Omega$",
+    "$\\frac23\\,\\Omega$"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "Each side has 1 Ω. One side (1 Ω) is in parallel with the other two sides (2 Ω): 1×2/(1+2) = 2/3 Ω."
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-10",
+   "body": "Some gas is kept in a container at $0^\\circ$C. Keeping the volume constant, at what temperature will the pressure of the gas be one-third of its pressure at $0^\\circ$C?",
+   "options": [
+    "$91$ K",
+    "$71$ K",
+    "$51$ K",
+    "$111$ K"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "At constant volume P ∝ T. If P becomes one-third, T = 273/3 = 91 K."
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-8",
+   "body": "The maximum velocity and maximum acceleration of a particle in simple harmonic motion are 16 m s$^{-1}$ and 24 m s$^{-2}$ respectively. What is the angular frequency?",
+   "options": [
+    "$\\frac23$ rad s$^{-1}$",
+    "$\\frac32$ rad s$^{-1}$",
+    "$\\frac{4\\pi}{3}$ rad s$^{-1}$",
+    "$\\frac{3\\pi}{4}$ rad s$^{-1}$"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "v_max = Aω, a_max = Aω², so ω = 24/16 = 3/2 rad/s."
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-9",
+   "body": "The half-life of a radioactive substance is 10 days. In how many days will $75\\%$ of it decay?",
+   "options": [
+    "$20$ days",
+    "$30$ days",
+    "$40$ days",
+    "$50$ days"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "75% decayed means 25% left = two half-lives = 20 days."
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-2",
+   "body": "If $\\vec F=(2x+y)\\hat i+(x-3y)\\hat j+(4z)\\hat k$, what is its divergence?",
+   "options": [
+    "$3$",
+    "$6$",
+    "$-5$",
+    "$-1$"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "∇·F⃗ = ∂(2x+y)/∂x + ∂(x−3y)/∂y + ∂(4z)/∂z = 2 − 3 + 4 = 3।"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-7",
+   "body": "If Poisson's ratio of a substance is 0.3, what is the ratio of its bulk modulus to Young's modulus?",
+   "options": [
+    "$\\frac53$",
+    "$\\frac75$",
+    "$\\frac56$",
+    "$\\frac32$"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "K = Y/[3(1 − 2σ)], so K/Y = 1/(3 × 0.4) = 5/6."
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which molecule has zero dipole moment?",
+   "options": [
+    "$\\mathrm{NH_3}$",
+    "$\\mathrm{H_2O}$",
+    "$\\mathrm{BF_3}$",
+    "$\\mathrm{SO_2}$"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "In the reaction of acidic $\\mathrm{KMnO_4}$ and $\\mathrm{H_2C_2O_4}$, which acts as an autocatalyst?",
+   "options": [
+    "$\\mathrm{MnO_4^-}$",
+    "$\\mathrm{K^+}$",
+    "$\\mathrm{Mn^{2+}}$",
+    "$\\mathrm{C_2O_4^{2-}}$"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which ion has the smallest ionic radius?",
+   "options": [
+    "$\\mathrm{Mg^{2+}}$",
+    "$\\mathrm{Al^{3+}}$",
+    "$\\mathrm{P^{3-}}$",
+    "$\\mathrm{S^{2-}}$"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "How many isomeric ions does the $\\mathrm{C_4H_9^+}$ ion give?",
+   "options": [
+    "$2$",
+    "$3$",
+    "$4$",
+    "$5$"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "C₄H₉⁺ has four structures: n-butyl, sec-butyl, isobutyl and tert-butyl cations."
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "For the exothermic reaction $\\mathrm{3H_2(g)+N_2(g)\\rightleftharpoons 2NH_3(g)}$, which change will shift the equilibrium to the right?",
+   "options": [
+    "Increasing the temperature",
+    "Decreasing the pressure",
+    "Adding $\\mathrm{NH_3}$",
+    "Adding HCl"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "Added HCl reacts with NH₃ to form NH₄Cl, so NH₃ decreases and the equilibrium shifts to the right."
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-5",
+   "body": "Which is a green solvent?",
+   "options": [
+    "$\\mathrm{CHCl_3}(l)$",
+    "$\\mathrm{CH_2Cl_2}(l)$",
+    "$\\mathrm{CCl_4}(l)$",
+    "$\\mathrm{CO_2}(l)$"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "Which gas can be liquefied most easily?",
+   "options": [
+    "$\\mathrm{N_2}$",
+    "$\\mathrm{O_2}$",
+    "$\\mathrm{CH_4}$",
+    "$\\mathrm{NH_3}$"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "If $K_{IP}$ and $K_{SP}$ are the ionic product and solubility product respectively, which relation is correct for precipitation?",
+   "options": [
+    "$K_{IP}<K_{SP}$",
+    "$K_{IP}>K_{SP}$",
+    "$K_{IP}=K_{SP}$",
+    "None of these"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which element has the highest second ionization energy?",
+   "options": [
+    "Mg",
+    "Al",
+    "K",
+    "Ca"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "What bond exists between $\\mathrm{Cu^{2+}}$ and $\\mathrm{NH_3}$ in the $\\mathrm{[Cu(NH_3)_4]^{2+}}$ ion?",
+   "options": [
+    "Covalent bond",
+    "Ionic bond",
+    "Coordinate bond",
+    "Hydrogen bond"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "By which reaction can propanone be converted to propane?",
+   "options": [
+    "Cannizzaro reaction",
+    "Aldol condensation",
+    "Clemmensen reduction",
+    "Wurtz reaction"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which test can distinguish between methanol and ethanol?",
+   "options": [
+    "Iodoform",
+    "Carbylamine",
+    "Baeyer",
+    "Lucas reagent"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "If the rate of diffusion of A is 5 times that of B, what is the ratio of the densities of A and B?",
+   "options": [
+    "$\\frac{1}{25}$",
+    "$\\frac15$",
+    "$25$",
+    "$5$"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "r ∝ 1/√ρ, so ρ_A/ρ_B = (r_B/r_A)² = 1/25."
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which compound is the most acidic?",
+   "options": [
+    "para-Nitrophenol",
+    "Phenol",
+    "Ethanol",
+    "Methanol"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "The aqueous solution of which ion is colourless?",
+   "options": [
+    "$\\mathrm{Cu^{2+}}$",
+    "$\\mathrm{Ni^{2+}}$",
+    "$\\mathrm{Fe^{3+}}$",
+    "$\\mathrm{Sc^{3+}}$"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "Which of the following mixtures forms a buffer solution?",
+   "options": [
+    "20 mL 0.1 M $\\mathrm{CH_3COOH}$ + 10 mL 0.1 M NaOH",
+    "10 mL 0.1 M $\\mathrm{CH_3COOH}$ + 20 mL 0.1 M NaOH",
+    "20 mL 0.1 M $\\mathrm{CH_3COOH}$ + 20 mL 0.1 M NaOH",
+    "All of these"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which compound has a chiral centre?",
+   "options": [
+    "2-Methyl-2-butanol",
+    "2-Methyl-1-butanol",
+    "3-Pentanol",
+    "3-Methyl-1-butanol"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "A chiral carbon carries four different groups. C-2 of 2-methyl-1-butanol has H, CH₃, C₂H₅ and CH₂OH. In the source PDF option (c) was 2-pentanol, which is also chiral (giving two correct answers); so option (c) was changed to 3-pentanol, which is not chiral."
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-4",
+   "body": "Which does not play a role in forming photochemical smog?",
+   "options": [
+    "$\\mathrm{O_3}$",
+    "$\\mathrm{CO_2}$",
+    "$\\mathrm{NO_2}$",
+    "CFC"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "O₃, NO₂ and hydrocarbons take part in photochemical smog. CFCs deplete the ozone layer and play no role in smog (CO₂ also takes no direct part; the source's answer is kept)."
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-5",
+   "body": "Which oxide can be reduced by hydrogen gas?",
+   "options": [
+    "$\\mathrm{Na_2O}$",
+    "MgO",
+    "PbO",
+    "CuO"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "H₂ reduces oxides of less reactive metals: CuO + H₂ → Cu + H₂O. (Heated PbO is also reduced; the source's answer is kept.)"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-5",
+   "body": "Which is not a nanoparticle?",
+   "options": [
+    "Graphite",
+    "Graphene",
+    "Carbon nanotube",
+    "Fullerene"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "What is responsible for the change in physical state of the halogens?",
+   "options": [
+    "Covalent bond",
+    "Coordinate bond",
+    "Hydrogen bond",
+    "Van der Waals bond"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-5",
+   "body": "Which acts as both an oxidizing and a reducing agent?",
+   "options": [
+    "$\\mathrm{H_2S}$",
+    "KI",
+    "$\\mathrm{SO_2}$",
+    "$\\mathrm{H_2SO_4}$"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "What volume of 0.1 M aqueous $\\mathrm{KMnO_4}$ is needed to titrate 40 mL of 0.1 M aqueous $\\mathrm{Fe^{2+}}$?",
+   "options": [
+    "$4$ mL",
+    "$5$ mL",
+    "$8$ mL",
+    "$10$ mL"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "MnO₄⁻ + 5Fe²⁺: 40 × 0.1 = 4 mmol Fe²⁺ needs 0.8 mmol MnO₄⁻, i.e. 0.8 ÷ 0.1 = 8 mL."
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which compound has ionic, covalent and coordinate bonds?",
+   "options": [
+    "$\\mathrm{CH_4}$",
+    "$\\mathrm{CS_2}$",
+    "$\\mathrm{KBF_4}$",
+    "KCN"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "In KBF₄ the bond between K⁺ and BF₄⁻ is ionic, B–F is covalent, and F⁻ → BF₃ is a coordinate bond."
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "In which compound is the $\\mathrm{CH_3\\text{-}X}$ bond enthalpy the lowest?",
+   "options": [
+    "$\\mathrm{CH_3F}$",
+    "$\\mathrm{CH_3Cl}$",
+    "$\\mathrm{CH_3Br}$",
+    "$\\mathrm{CH_3I}$"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-1",
+   "body": "The solution of the inequality $\\lvert5-2x\\rvert\\le4$ is–",
+   "options": [
+    "$-1\\le x\\le9$",
+    "$-\\frac12\\le x\\le\\frac92$",
+    "$\\frac92\\ge x\\ge\\frac12$",
+    "$-\\frac12<x<\\frac92$"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "−4 ≤ 5 − 2x ≤ 4, so 1/2 ≤ x ≤ 9/2."
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-8",
+   "body": "If $f(x)=\\lvert\\sin x\\rvert$, the maximum and minimum values of $f(x)$ are respectively–",
+   "options": [
+    "$0,\\,-1$",
+    "$1,\\,-1$",
+    "$1,\\,0$",
+    "$2,\\,-2$"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-4",
+   "body": "For what value of $k$ does the equation $(2x-ky)^2+8xy+16x-20y=0$ represent a circle?",
+   "options": [
+    "$3$",
+    "$2$",
+    "$4$",
+    "$1$"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "In a circle the coefficients of x² and y² are equal: k² = 4, and the xy term is zero: 8 − 4k = 0, so k = 2."
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-5",
+   "body": "The coefficient of $x^7$ in the expansion of $\\left(2x^2-\\frac{1}{4x}\\right)^{11}$ is–",
+   "options": [
+    "$-\\frac{231}{8}$",
+    "$231$",
+    "$\\frac{231}{4}$",
+    "$\\frac{231}{8}$"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "In the general term the power of x is 22 − 3r = 7, so r = 5. Coefficient = ¹¹C₅ × 2⁶ × (−1/4)⁵ = −231/8. The source PDF printed the expression as (2x − 1/(4x))¹¹, which has no x⁷ term; it was changed to 2x² to match the answer."
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-9",
+   "body": "If $y=\\cos^2x\\tan x$, the value of $\\frac{dy}{dx}$ at $x=\\pi$ is–",
+   "options": [
+    "$1$",
+    "$-1$",
+    "$2$",
+    "$-2$"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "y = cos²x·tan x = sin x·cos x = ½ sin 2x, so dy/dx = cos 2x. At x = π, cos 2π = 1. The source PDF printed x = 1 (which matches no option) and marked no answer; so it was changed to x = π."
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-10",
+   "body": "The area bounded by the line $y=2x$ and the parabola $x^2=4y$ is–",
+   "options": [
+    "$\\frac{32}{3}$",
+    "$\\frac{64}{3}$",
+    "$\\frac{128}{3}$",
+    "$64$"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "They meet at x = 0 and 8. Area = ∫₀⁸ (2x − x²/4) dx = 64 − 128/3 = 64/3."
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-7",
+   "body": "If $\\sin^{-1}x+\\sin^{-1}y=\\frac{2\\pi}{3}$ and $\\cos^{-1}x-\\cos^{-1}y=\\frac{\\pi}{3}$, the value of $x^2+y^2$ is–",
+   "options": [
+    "$1$",
+    "$\\frac54$",
+    "$2$",
+    "$\\frac32$"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "From the second equation sin⁻¹y − sin⁻¹x = π/3. Combining both, sin⁻¹y = π/2 and sin⁻¹x = π/6; x = ½, y = 1, so x² + y² = 5/4."
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-6",
+   "body": "At which point do the parabola $y^2=4ax\\;(a>0)$ and the circle $x^2+y^2+2bx=0\\;(b>0)$ touch each other?",
+   "options": [
+    "$(0,\\,0)$",
+    "$(a,\\,2a)$",
+    "$(-b,\\,0)$",
+    "$(-2b,\\,0)$"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "The vertex of the parabola is at the origin, and its tangent there is the y-axis. The circle also passes through the origin and its centre (−b, 0) is on the x-axis, so its tangent there is also the y-axis. In the source PDF the question asked for a relation between a and b, but the two curves touch at the origin for any a, b, so no single relation follows; the question was changed to ask for the point of contact."
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-10",
+   "body": "If $\\int_0^4 f(x)\\,dx=6$, the value of $\\int_{-1}^{3} f(x+1)\\,dx$ is–",
+   "options": [
+    "$5$",
+    "$7$",
+    "$0$",
+    "$6$"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "Putting x + 1 = t, the limits become 0 to 4, so the value is 6."
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-9",
+   "body": "On which interval is the function $f(x)=\\frac{x}{x^2+1}$ increasing?",
+   "options": [
+    "$(-\\infty,0)$",
+    "$(-1,1)$",
+    "$(0,\\infty)$",
+    "$(-1,\\infty)$"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "f'(x) = (1 − x²)/(x² + 1)² > 0 when −1 < x < 1."
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-4",
+   "body": "If the line $3x+4y=k$ touches the circle $x^2+y^2=10x$, the value of $k$ is–",
+   "options": [
+    "$40,\\,-10$",
+    "$40,\\,10$",
+    "$-40,\\,11$",
+    "$25,\\,-6$"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "Centre (5, 0), radius 5. |15 − k|/5 = 5, so k = 40 or −10."
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-3",
+   "body": "The modulus and argument of the complex number $z=1-\\dfrac{i}{1-\\frac{1}{1+i}}$ are–",
+   "options": [
+    "$1,\\,0$",
+    "$1,\\,\\frac{\\pi}{2}$",
+    "$1,\\,\\pi$",
+    "$1,\\,\\frac{3\\pi}{2}$"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "1/(1+i) = (1−i)/2, 1 − (1−i)/2 = (1+i)/2, i ÷ (1+i)/2 = 1 + i, so z = −i. Modulus 1, argument −π/2, i.e. 3π/2."
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-4",
+   "body": "The centre of the circle $r=2a\\cos\\theta$ is–",
+   "options": [
+    "$(-a,\\,a)$",
+    "$(0,\\,0)$",
+    "$(a,\\,0)$",
+    "$(-a,\\,0)$"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-3",
+   "body": "If $z=x+iy$ and $\\lvert z-i\\rvert=2$, what locus does it represent?",
+   "options": [
+    "Circle",
+    "Straight line",
+    "Parabola",
+    "Ellipse"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-3",
+   "body": "If $a=\\frac{1+i}{\\sqrt2}$, then $a^6$ is–",
+   "options": [
+    "$1$",
+    "$-1$",
+    "$i$",
+    "$-i$"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "a = cos(π/4) + i sin(π/4), a⁶ = cos(3π/2) + i sin(3π/2) = −i।"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-5",
+   "body": "If ${}^{2m}P_3=2\\times{}^{m}P_4$, the value of $m$ is–",
+   "options": [
+    "$4$",
+    "$6$",
+    "$8$",
+    "$10$"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "From 4m(2m−1)(m−1) = 2m(m−1)(m−2)(m−3), m² − 9m + 8 = 0, m = 8."
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-8",
+   "body": "The range of the function $f(x)=\\sqrt{196-4x^2}$ is–",
+   "options": [
+    "$[0,\\,7]$",
+    "$[0,\\,\\infty)$",
+    "$(0,\\,14)$",
+    "$[0,\\,14]$"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-4",
+   "body": "If two roots of $x^3-x^2+x-1=0$ are 1 and $i$, the other root is–",
+   "options": [
+    "$-1$",
+    "$0$",
+    "$-i^2$",
+    "$i^3$"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "The product of the roots = 1, so 1 × i × r = 1, r = −i = i³."
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-6",
+   "body": "The length of the latus rectum of the parabola $x^2=-10y$ is–",
+   "options": [
+    "$5$",
+    "$10$",
+    "$20$",
+    "$25$"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-4",
+   "body": "The radius of the circle $x^2+y^2=\\alpha(x+2y)$ is–",
+   "options": [
+    "$\\frac{\\alpha}{2}$",
+    "$\\sqrt{\\alpha}$",
+    "$\\frac{\\sqrt5}{2}\\alpha$",
+    "$\\alpha^2$"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "x² + y² − αx − 2αy = 0, centre (α/2, α), radius √(α²/4 + α²) = (√5/2)α. The source PDF printed the equation and options unclearly; it is written this way."
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-8",
+   "body": "If $f(x)=\\frac{x-3}{2x+1}$ and $x\\ne-\\frac12$, the value of $f^{-1}(2)$ is–",
+   "options": [
+    "$\\frac13$",
+    "$-\\frac15$",
+    "$\\frac15$",
+    "$-\\frac53$"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "From (x − 3)/(2x + 1) = 2, x = −5/3."
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-4",
+   "body": "If the roots of $bx^2+cx+a=0$ are reciprocals of each other with opposite signs, which of the following is correct?",
+   "options": [
+    "$a+b=0$",
+    "$c+a=0$",
+    "$c-a=0$",
+    "$b=0$"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "If the roots are α and −1/α, the product −1 = a/b, so a + b = 0."
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "The polar equation of the Cartesian equation $y=mx+c$ is–",
+   "options": [
+    "$r=mc$",
+    "$r\\tan\\theta=c$",
+    "$r(\\tan\\theta-m)=c\\sec\\theta$",
+    "$r\\sin2\\theta=3$"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "Putting x = r cosθ, y = r sinθ gives r(sinθ − m cosθ) = c; dividing by cosθ, r(tanθ − m) = c secθ."
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-7",
+   "body": "If $\\sin(3x+10)^\\circ=\\cos(2x-5)^\\circ$ and the angles are acute, the value of $x$ is–",
+   "options": [
+    "$7$",
+    "$27$",
+    "$17$",
+    "$9$"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "If sin A = cos B and the angles are acute, A + B = 90°: 5x + 5 = 90, x = 17."
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-3",
+   "body": "If $1,\\omega,\\omega^2$ are the three cube roots of unity, the value of $\\frac1\\omega+\\frac1{\\omega^2}-\\frac1{\\omega^3}$ is–",
+   "options": [
+    "$-2$",
+    "$-1$",
+    "$0$",
+    "$1$"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "1/ω = ω², 1/ω² = ω, 1/ω³ = 1; so ω² + ω − 1 = −1 − 1 = −2."
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-2",
+   "body": "Hafiz is 5 feet 4 inches tall and weighs 65 kg. What is his BMI approximately?",
+   "options": [
+    "23.5",
+    "24.01",
+    "24.8",
+    "25.15"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-12",
+   "body": "In which animal is sex determined by the XX-XO method?",
+   "options": [
+    "Grasshopper",
+    "Drosophila",
+    "Guinea pig",
+    "Human"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "Which test is done to diagnose hepatitis?",
+   "options": [
+    "HB surface antigen",
+    "Platelet",
+    "Antibody",
+    "All of these"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "Which is not a function of the maxilla of the grasshopper?",
+   "options": [
+    "Tasting food",
+    "Holding food",
+    "Grinding food",
+    "Mixing food with saliva"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "Which is the largest phylum of the animal kingdom?",
+   "options": [
+    "Arthropoda",
+    "Porifera",
+    "Mollusca",
+    "Annelida"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-6",
+   "body": "In which is a perianth (tepals) found?",
+   "options": [
+    "Mustard flower",
+    "Onion",
+    "Datura",
+    "China rose (Jaba)"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "Interferon mainly helps the body against which type of infection?",
+   "options": [
+    "Bacterial infection",
+    "Viral infection",
+    "Fungal infection",
+    "Parasitic infection"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-6",
+   "body": "Which is not a feature of the family Malvaceae?",
+   "options": [
+    "Leaves simple, alternate",
+    "Anthers one-celled and kidney-shaped",
+    "Pollen grains large and spiny",
+    "Roots adventitious and fasciculated"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "Which is the 'Suicidal bag of the cell'?",
+   "options": [
+    "Golgi body",
+    "Lysosome",
+    "Mitochondria",
+    "Vacuole"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "Oxidative phosphorylation takes place–",
+   "options": [
+    "In the chloroplast",
+    "In plastids",
+    "In mitochondria",
+    "In the cytoplasm"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-2",
+   "body": "Which is not an enzyme of pancreatic juice?",
+   "options": [
+    "Trypsin",
+    "Lipase",
+    "Ptyalin",
+    "Maltase"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-11",
+   "body": "Which hormone controls the calcium level of the blood?",
+   "options": [
+    "Glucagon",
+    "Insulin",
+    "Thyroxine",
+    "Thyrocalcitonin"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-6",
+   "body": "Which is the fruit of the family Poaceae?",
+   "options": [
+    "Siliqua",
+    "Capsule",
+    "Lomentum",
+    "Caryopsis"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "Which type of movement of Hydra is called amoeboid movement?",
+   "options": [
+    "Looping",
+    "Somersaulting",
+    "Gliding",
+    "Swimming"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "body": "Which part of the human heart is called the pacemaker?",
+   "options": [
+    "AVN",
+    "SAN",
+    "BOH",
+    "PF"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-6",
+   "body": "What is the scientific name of the lotus?",
+   "options": [
+    "*Nelumbo nucifera*",
+    "*Nymphaea nouchali*",
+    "*Rosa centifolia*",
+    "*Hibiscus rosa-sinensis*"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-11",
+   "body": "Which plant hormone is called the stress hormone?",
+   "options": [
+    "Auxin",
+    "Cytokinin",
+    "Abscisic acid",
+    "Gibberellin"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-5",
+   "body": "Which is a viral disease?",
+   "options": [
+    "Tuberculosis",
+    "Cholera",
+    "Rabies",
+    "Tetanus"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-12",
+   "body": "Which is not true for the species *Homo sapiens*?",
+   "options": [
+    "44 autosomes",
+    "23 pairs of haploid chromosomes",
+    "23 haploid chromosomes",
+    "23 pairs of diploid chromosomes"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "body": "What kind of chemical substance is heparin?",
+   "options": [
+    "Lipoprotein",
+    "Mucoprotein",
+    "Phosphoprotein",
+    "Flavoprotein"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "Which is a triploblastic and acoelomate animal?",
+   "options": [
+    "Earthworm",
+    "Roundworm",
+    "Tapeworm",
+    "Snail"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-10",
+   "body": "In parthenogenesis, by which process does the megaspore mother cell divide?",
+   "options": [
+    "Mitosis",
+    "Meiosis",
+    "Amitosis",
+    "Binary fission"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-12",
+   "body": "Which expresses the trait of a gene?",
+   "options": [
+    "Allele",
+    "Chromosome",
+    "Genotype",
+    "Phenotype"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "Ringworm in humans is caused by the attack of which fungus?",
+   "options": [
+    "*Trichophyton rubrum*",
+    "*Absidia corymbifera*",
+    "*Microsporum*",
+    "*Candida albicans*"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-2",
+   "body": "What is the function of Kupffer cells?",
+   "options": [
+    "Insulin secretion",
+    "Phagocytosis",
+    "Bile production",
+    "Urea synthesis"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-1",
+   "body": "‘মহত্ত্বের কাহিনি আমাদের অনেক আছে।’ ‘বিলাসী’ গল্পের এই বাক্য কোন ভাব প্রকাশ করছে?",
+   "options": [
+    "ব্যঙ্গ",
+    "প্রশংসা",
+    "ক্ষোভ",
+    "নিন্দা"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-2",
+   "body": "কোন শব্দটি উপসর্গযোগে গঠিত নয়?",
+   "options": [
+    "পরাজয়",
+    "পরাধীন",
+    "পরাকাষ্ঠা",
+    "পরাভব"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "পর + অধীন = পরাধীন, এখানে উপসর্গ নেই। পরাজয়, পরাকাষ্ঠা, পরাভব ‘পরা’ উপসর্গযোগে গঠিত। উৎসের PDF-এ ঘ অপশন ‘পরাভয়’ ছাপা ছিল; সঠিক শব্দ ‘পরাভব’।"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-3",
+   "body": "‘নিদাঘ’ বলতে কোন কাল বোঝায়?",
+   "options": [
+    "গ্রীষ্ম",
+    "বর্ষা",
+    "শীত",
+    "হেমন্ত"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-3",
+   "body": "‘গোকুলের ষাঁড়’ বাগ্‌ধারাটির অর্থ–",
+   "options": [
+    "দুর্লভ বস্তু",
+    "অপদার্থ",
+    "স্বেচ্ছাচারী",
+    "একগুঁয়ে"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-1",
+   "body": "‘লালসালু’ কী ধরনের উপন্যাস?",
+   "options": [
+    "সামাজিক সমস্যামূলক",
+    "রাজনৈতিক সমস্যামূলক",
+    "ঐতিহাসিক সত্যানুসন্ধানমূলক",
+    "ধর্মচিন্তাশ্রয়মূলক"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-1",
+   "body": "আল মাহমুদের কোন গল্প অবলম্বনে চলচ্চিত্র নির্মিত হয়েছে?",
+   "options": [
+    "পানকৌড়ির রক্ত",
+    "জলবেশ্যা",
+    "উপমহাদেশ",
+    "কাবিলের বোন"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-1",
+   "body": "‘ফেব্রুয়ারি ১৯৬৯’ কবিতায় মানবিকতা, সুন্দর ও কল্যাণের জগৎ বোঝাতে কবি কোন প্রতীক ব্যবহার করেছেন?",
+   "options": [
+    "হরিৎ উপত্যকা",
+    "কমলবন",
+    "মানবিক চত্বর",
+    "আলোচিত ঢাকা"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-3",
+   "body": "‘খোলা করা’ অর্থ কী?",
+   "options": [
+    "খেলানো",
+    "গুণকীর্তন করা",
+    "গালমন্দ করা",
+    "অপদস্থ করা"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-1",
+   "body": "‘আমি ___ গভীর রাগিণী, বেণু-বীণে গান গাওয়া।’ শূন্যস্থানে কী বসবে?",
+   "options": [
+    "প্রেমিক কবির",
+    "অর্ফিয়াসের",
+    "পথিক-কবির",
+    "শ্যামের বাঁশির"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-1",
+   "body": "কাজী নজরুল ইসলামের মতে কোনটি মিথ্যা বিনয়ের চেয়ে ভালো?",
+   "options": [
+    "আত্মনির্ভরতা",
+    "অহংকারের পৌরুষ",
+    "সহজ স্বীকারোক্তি",
+    "রাজভয়"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-1",
+   "body": "‘যাহা লয়ে ছিনু ভুলে’ - এই পঙ্‌ক্তির মধ্যে কোন ভাব প্রচ্ছন্ন রয়েছে?",
+   "options": [
+    "অনুনয়",
+    "আক্ষেপ",
+    "আশঙ্কা",
+    "অনুকম্পা"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-2",
+   "body": "কোন শব্দে প্রত্যয়ের নিয়ম অনুসারে আদিস্বরের বৃদ্ধি ঘটেছে?",
+   "options": [
+    "মনোযোগ",
+    "ষোড়শ",
+    "ভৌগোলিক",
+    "দুর্বিষহ"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-1",
+   "body": "‘রেইনকোট’ গল্পটি কোন গল্পগ্রন্থ থেকে সংকলিত?",
+   "options": [
+    "জাল স্বপ্ন স্বপ্নের জাল",
+    "দোজখের ওম",
+    "দুধভাতে উৎপাত",
+    "অন্যঘরে অন্যস্বর"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-2",
+   "body": "দ্বিস্বরধ্বনিযুক্ত শব্দ কোনটি?",
+   "options": [
+    "লাউ",
+    "চিনি",
+    "বিশ্বাস",
+    "আজি"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-3",
+   "body": "কোন গুচ্ছের শব্দ প্রমিত বানানে লেখা?",
+   "options": [
+    "দুঃস্থ, নিঃশ্বাস",
+    "সমীচীন, বিভীষিকা",
+    "মুহূর্ত, মুমুর্ষু",
+    "অংক, বঙ্কিম"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-3",
+   "body": "‘পাশরি’ শব্দের অর্থ–",
+   "options": [
+    "প্রবেশ করা",
+    "স্মরণে রাখা",
+    "প্রশান্ত করা",
+    "ভুলে যাওয়া"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-2",
+   "body": "‘অনতিবৃহৎ বনে মৃগ অনুসন্ধান ও সংহার করা দুঃসাধ্য হবে কেন?’ বাক্যে উপসর্গের সংখ্যা–",
+   "options": [
+    "৪",
+    "৫",
+    "৬",
+    "৭"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "অনতি (অন্ + অতি একসাথে একটি ধরে), অনু ও সম্ (অনুসন্ধান), সম্ (সংহার), দুঃ (দুঃসাধ্য) মিলিয়ে ৫টি। অন্ ও অতি আলাদা ধরলে ৬টি হয়; উৎসের উত্তর রাখা হয়েছে।"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-2",
+   "body": "কোনটি অনুজ্ঞাসূচক বাক্য?",
+   "options": [
+    "তুমি গিয়েছিলে",
+    "তুমি যাও",
+    "তুমি আছ?",
+    "তুমি যাচ্ছ?"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-3",
+   "body": "‘Corrigendum’ শব্দের বাংলা পরিভাষা–",
+   "options": [
+    "শুদ্ধিপত্র",
+    "অনুরোধপত্র",
+    "পুনঃবিজ্ঞপ্তি",
+    "পুনর্বিন্যাস"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-3",
+   "body": "‘চিনে জোঁক’ বাগ্‌ধারার অর্থ কী?",
+   "options": [
+    "সামান্য ব্যক্তি",
+    "নাছোড়বান্দা",
+    "বিশ্বস্ত লোক",
+    "কেউকেটা"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-1",
+   "body": "‘যে মোরে দিয়েছে বিষে-ভরা বাণ, আমি দেই তারে বুকভরা গান’– এখানে ‘বিষে-ভরা বাণ’ বলতে কী বোঝানো হয়েছে?",
+   "options": [
+    "কটুকথা",
+    "দুঃসংবাদ",
+    "মন্ত্রণা",
+    "স্তুতিবাক্য"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-2",
+   "body": "কোন বাক্যে যৌগিক ক্রিয়া রয়েছে?",
+   "options": [
+    "মাথা ঝিমঝিম করছে",
+    "তোমার পরিশ্রম বৃথা যায়নি",
+    "সাপুড়ে সাপ খেলায়",
+    "তিনি চলে গেছেন"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-2",
+   "body": "‘চিকিৎসাশাস্ত্র’ কোন সমাস?",
+   "options": [
+    "কর্মধারয়",
+    "বহুব্রীহি",
+    "অব্যয়ীভাব",
+    "তৎপুরুষ"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-3",
+   "body": "‘বিস্ময়’ শব্দের উচ্চারণ কোনটি?",
+   "options": [
+    "বিশ্‌ময়্",
+    "বিশ্‌শয়্",
+    "বিশ্‌শঁয়্",
+    "বিস্‌শঁয়্"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-2",
+   "body": "খণ্ড বাক্যগুলো যোজক শব্দযোগে একে অপরের সঙ্গে যুক্ত হয় কোন শ্রেণির বাক্যে?",
+   "options": [
+    "সরল বাক্য",
+    "জটিল বাক্য",
+    "যৌগিক বাক্য",
+    "অধীন বাক্য"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "The antonym of ‘feeble’ is–",
+   "options": [
+    "frail",
+    "scanty",
+    "fain",
+    "vigorous"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "The passive form of the sentence ‘The bird made the wind blow.’ is–",
+   "options": [
+    "The wind was made blown by the bird.",
+    "The wind was made blow by the bird.",
+    "The wind was made to blow by the bird.",
+    "The wind was blown to be made by the bird."
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "He was overwhelmed ___ his kindness.",
+   "options": [
+    "by",
+    "of",
+    "for",
+    "with"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "‘I saw him leaving the house.’ The passive voice of the sentence is–",
+   "options": [
+    "Leaving the house he was seen by me.",
+    "He was seen leaving the house by me.",
+    "The house was seen leaving him by me.",
+    "Leaving the house was seen him by me."
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Who came ___ you in the test result?",
+   "options": [
+    "on",
+    "above",
+    "against",
+    "for"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Dancing is ___ more interesting activity than reading. Fill in the blank with the correct article.",
+   "options": [
+    "a",
+    "the",
+    "an",
+    "no article"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "‘মেধার বলে একজন শিক্ষার্থী জীবনে সফল হয়’ – The correct translation is–",
+   "options": [
+    "A student succeed in life by dint of merit.",
+    "A student success in life by merit.",
+    "A student succeeds in life by dint of merit.",
+    "A student succeeds at life by dint of merit."
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "What is the feminine gender of ‘Czar’?",
+   "options": [
+    "Czarinine",
+    "Czareen",
+    "Czarina",
+    "None of them"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Identify the parts of speech of the underlined word: He is <u>quite</u> sure about the result.",
+   "options": [
+    "Adverb",
+    "Conjunction",
+    "Adjective",
+    "Preposition"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "I don’t know the reason <u>why she left early</u>. The underlined clause is a/an ___.",
+   "options": [
+    "Noun clause",
+    "Adverbial clause",
+    "Adjective clause",
+    "Main clause"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "The clause \"why she left early\" describes the noun \"reason\", so it is an adjective clause."
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "Choose the correct synonym of the word ‘Adhere’.",
+   "options": [
+    "Comply",
+    "Condemn",
+    "Disjoin",
+    "Abandoned"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "Identify the word that remains the same in its singular and plural forms.",
+   "options": [
+    "Aircraft",
+    "Intension",
+    "Mouse",
+    "Thesis"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "She looked <u>perplexed</u> after reading the instructions. Identify the parts of speech of the underlined word.",
+   "options": [
+    "Noun",
+    "Adverb",
+    "Adjective",
+    "Verb"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "The adjective of the word ‘variety’ is ___",
+   "options": [
+    "vary",
+    "variance",
+    "various",
+    "variation"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "“If you speak the truth, I will let you go.” The compound form of the sentence is–",
+   "options": [
+    "Speak the truth or I will let you go.",
+    "Speak the truth and I will let you go.",
+    "In your speaking the truth, I will let you go.",
+    "Unless you speak the truth, I will not let you go."
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "___ a taxi, we wouldn’t have missed the train.",
+   "options": [
+    "If we took",
+    "If we had taken",
+    "If we take",
+    "If we will take"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Choose the correct indirect speech of the sentence– “You can’t bathe in the sea,” he said to me, “it’s very rough.”",
+   "options": [
+    "He said that I can’t bathe in the sea because it’s very rough.",
+    "He said that you couldn’t bathe in the sea if it was rough.",
+    "He said that I couldn’t bathe in the sea as it was very rough.",
+    "He said that you can’t bathe in the sea since it was very rough."
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-4",
+   "body": "‘If Winter comes, can Spring be far behind?’ Who wrote this?",
+   "options": [
+    "William Blake",
+    "S. T. Coleridge",
+    "Lord Byron",
+    "P. B. Shelley"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "Appropriate antonym of the word ‘labyrinth’ is ___.",
+   "options": [
+    "maze",
+    "network",
+    "simplicity",
+    "confusion"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "What does the idiom ‘Bite the bullet’ mean?",
+   "options": [
+    "To face a difficult situation bravely",
+    "To avoid a challenging task",
+    "To physically bite a bullet",
+    "To complain excessively"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "The teacher was known for his <u>meticulous</u> attention to detail. Choose the closest meaning of the underlined word.",
+   "options": [
+    "Careless",
+    "Thorough",
+    "Quick",
+    "Doubtful"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "Choose the correct verb form of ‘Sad’.",
+   "options": [
+    "Sad",
+    "Sadden",
+    "Sadness",
+    "Sadding"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "Which spelling is not correct?",
+   "options": [
+    "Peripheral",
+    "Pernicious",
+    "Permisive",
+    "Perpendicular"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "Correct spelling: Permissive (double s). In the source PDF the spelling was printed correctly so all four looked right; following the aim of the question, option (c) keeps the wrong spelling."
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-4",
+   "body": "The phrase ‘colour of the spirit’ means–",
+   "options": [
+    "feeling of the observer",
+    "changing season",
+    "weather",
+    "rainbow"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Mahreen had better ___ if she wants to reduce her punishment.",
+   "options": [
+    "confess",
+    "to confess",
+    "confessed",
+    "confessing"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  }
+ ]
+}

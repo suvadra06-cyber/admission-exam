@@ -1,0 +1,1340 @@
+{
+ "set": {
+  "id": "med-2526-en",
+  "uni": "med",
+  "unit": "MBBS",
+  "year": 2025,
+  "label": "Medical 2025-26",
+  "source": "https://admissiontestbd.com/bn/medical-admission/past-questions/2026",
+  "pattern": {
+   "mark": 1,
+   "neg": 0.25,
+   "min": 75,
+   "of": 100,
+   "lang": "en"
+  },
+  "origin": "past",
+  "live": true
+ },
+ "questions": [
+  {
+   "subject": "bio",
+   "chapter": "b1-4",
+   "body": "The organ affected by viral hepatitis is-",
+   "options": [
+    "Liver",
+    "Brain",
+    "Heart",
+    "Kidney"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "What connects glycolysis and the Krebs cycle?",
+   "options": [
+    "Citric acid",
+    "Succinic acid",
+    "Acetyl CoA",
+    "Malic acid"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com",
+   "explanation": "Acetyl CoA made from pyruvic acid enters the Krebs cycle."
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-4",
+   "body": "One of the cancer-causing DNA viruses in the human body is-",
+   "options": [
+    "Simian virus",
+    "Flavivirus",
+    "Adenovirus",
+    "Rhabdovirus"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "The name of the world's smallest angiosperm is-",
+   "options": [
+    "Pistia",
+    "Azolla",
+    "Eucalyptus",
+    "Wolffia"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-10",
+   "body": "The process of producing seedless fruit by applying hormones is called-",
+   "options": [
+    "Apogamy",
+    "Hybridization",
+    "Emasculation",
+    "Parthenocarpy"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-12",
+   "body": "The zoogeographical region in which Bangladesh lies is-",
+   "options": [
+    "Nearctic region",
+    "Neotropical region",
+    "Palearctic region",
+    "Oriental region"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-12",
+   "body": "The class of aquatic plant to which the water lily belongs is-",
+   "options": [
+    "Rooted with floating leaves",
+    "Rooted submerged",
+    "Rooted emergent",
+    "Free floating"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "One of the essential micronutrients of plants is-",
+   "options": [
+    "Phosphorus",
+    "Magnesium",
+    "Zinc",
+    "Sulphur"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com",
+   "explanation": "P, Mg and S are macronutrients; Zn is a micronutrient."
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "The name of the enzyme that controls the process of glycolysis is-",
+   "options": [
+    "aldolase",
+    "phosphoglucokinase",
+    "phosphofructokinase",
+    "enolase"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-10",
+   "body": "The process of forming an embryo from an egg cell without fertilization in plants is called-",
+   "options": [
+    "Agamospermy",
+    "Androgenesis",
+    "Apospory",
+    "Parthenogenesis"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-8",
+   "body": "What is absent in the structure of a monocot root?",
+   "options": [
+    "Pericycle",
+    "Hypodermis",
+    "Endodermis",
+    "Cortex"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-8",
+   "body": "The name of the ground tissue of the leaf is-",
+   "options": [
+    "Palisade",
+    "Endodermis",
+    "Cortex",
+    "Mesophyll"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-3",
+   "body": "The part of the tooth that contains blood vessels is-",
+   "options": [
+    "Pulp",
+    "Enamel",
+    "Cementum",
+    "Dentine"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-3",
+   "body": "The vitamin made by bacteria in the large intestine is-",
+   "options": [
+    "Vitamin-D",
+    "Vitamin-K",
+    "Vitamin-A",
+    "Vitamin-E"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-5",
+   "body": "Inflammation of which sinus causes pain between the two eyes?",
+   "options": [
+    "Maxillary sinus",
+    "Ethmoid sinus",
+    "Sphenoid sinus",
+    "Frontal sinus"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-3",
+   "body": "Chymotrypsin mainly digests which food?",
+   "options": [
+    "Butter",
+    "Lentils (dal)",
+    "Bread",
+    "Leafy vegetables"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com",
+   "explanation": "Chymotrypsin is a protein-digesting enzyme; lentils are rich in protein."
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-2",
+   "body": "The function of the cnidocytes of Hydra is-",
+   "options": [
+    "Catching prey",
+    "Intracellular digestion",
+    "Rebuilding the ovary",
+    "Secreting enzymes"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-9",
+   "body": "The development of the heart in the human embryo begins in the-",
+   "options": [
+    "Tenth week",
+    "Eighth week",
+    "Fourth week",
+    "Fifth week"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "The phylum to which the jellyfish belongs is-",
+   "options": [
+    "Mollusca",
+    "Platyhelminthes",
+    "Cnidaria",
+    "Arthropoda"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-9",
+   "body": "The source of stem cells is-",
+   "options": [
+    "yolk sac",
+    "amnion",
+    "chorion",
+    "allantois"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-7",
+   "body": "The type of muscle that forms the diaphragm is-",
+   "options": [
+    "Smooth",
+    "Involuntary",
+    "Voluntary",
+    "Mixed"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "The cranial nerve related to taste is-",
+   "options": [
+    "Hypoglossal",
+    "Facial",
+    "Vagus",
+    "Optic"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "The phylum whose animals show bilateral cleavage is-",
+   "options": [
+    "chordata",
+    "arthropoda",
+    "annelida",
+    "mollusca"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-9",
+   "body": "Which of these is transported from the foetus to the mother's body?",
+   "options": [
+    "Glucose",
+    "Oxygen",
+    "Carbon dioxide",
+    "Lipid"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com",
+   "explanation": "The waste of the foetus (CO$_2$, urea) passes through the placenta into the mother's blood."
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-6",
+   "body": "Erythropoietin is produced in the-",
+   "options": [
+    "Lungs",
+    "Liver",
+    "Bone marrow",
+    "Kidney"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "Secreted from the alpha cells of the pancreas-",
+   "options": [
+    "Glucagon",
+    "Insulin",
+    "Pancreatic polypeptide",
+    "Lipase"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-3",
+   "body": "The hardest covering in the human body is-",
+   "options": [
+    "Pericardium",
+    "Perichondrium",
+    "Tooth enamel",
+    "Periosteum"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-9",
+   "body": "Compared with the inside of the body, the temperature of the scrotum is-",
+   "options": [
+    "3°C lower",
+    "2°C higher",
+    "3°C higher",
+    "2°C lower"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "Which of these animals have air-filled (pneumatic) bones?",
+   "options": [
+    "Birds",
+    "Frog",
+    "Fish",
+    "Snake"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "body": "The name of the ion that helps blood to clot is-",
+   "options": [
+    "Na$^+$",
+    "K$^+$",
+    "Ca$^{2+}$",
+    "Fe$^{2+}$"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "Atoms with the same mass number but different atomic numbers are called-",
+   "options": [
+    "Isotopes",
+    "Isotones",
+    "Isomers",
+    "Isobars"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "An example of a composite particle is-",
+   "options": [
+    "quark",
+    "deuteron",
+    "lepton",
+    "electron"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com",
+   "explanation": "A deuteron is made of a proton and a neutron, so it is a composite particle."
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-1",
+   "body": "A highly flammable substance is-",
+   "options": [
+    "BaCl$_2$",
+    "lindane",
+    "LPG",
+    "NH$_3$ gas"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "The wavelength of ultraviolet rays used as a germicide is-",
+   "options": [
+    "230 nm–265 nm",
+    "230 nm–380 nm",
+    "240 nm–280 nm",
+    "200 nm–400 nm"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "Used as a positive catalyst-",
+   "options": [
+    "H$_3$PO$_4$",
+    "Na$_2$SO$_3$",
+    "MnO$_2$",
+    "KMnO$_4$"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com",
+   "explanation": "In the decomposition of KClO$_3$, MnO$_2$ is a positive catalyst."
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-1",
+   "body": "One of the effects on the environment of H$_2$SO$_4$ used in the laboratory is-",
+   "options": [
+    "Erosion of the mineral components of soil",
+    "Air pollution",
+    "Destruction of soil microorganisms",
+    "Overgrowth of plants"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "The main component of optical fibre is-",
+   "options": [
+    "SiO$_2$",
+    "CuO",
+    "MgO",
+    "CaO"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "The amount of NaOH in 1000 mL of 5% NaOH solution is-",
+   "options": [
+    "50 mg",
+    "5 g",
+    "5 mg",
+    "50 g"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com",
+   "explanation": "5% means 5 g in 100 mL, so 50 g in 1000 mL."
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "Depending on conditions, acts as both an oxidizing and a reducing agent-",
+   "options": [
+    "FeO",
+    "KMnO$_4$",
+    "FeCl$_3$",
+    "H$_2$S"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com",
+   "explanation": "In FeO, Fe$^{2+}$ can be oxidized to Fe$^{3+}$ or reduced to Fe."
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "A primary air pollutant is-",
+   "options": [
+    "SO$_3$",
+    "SO$_2$",
+    "HNO$_3$",
+    "H$_2$SO$_4$"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "The name of a substance produced from melamine that is harmful to the kidneys is-",
+   "options": [
+    "Urea",
+    "Melatur",
+    "Cyanuric acid",
+    "Nylon"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "The inert gas present in the highest concentration in air is-",
+   "options": [
+    "Radon",
+    "Neon",
+    "Helium",
+    "Argon"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com",
+   "explanation": "Argon is about 0.93% of air."
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "An example of a monoprotic acid is-",
+   "options": [
+    "H$_2$CO$_3$",
+    "H$_2$SO$_4$",
+    "H$_3$PO$_3$",
+    "HClO$_4$"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "The name of the reaction by which a symmetrical higher alkane is produced is-",
+   "options": [
+    "Grignard reaction",
+    "Clemmensen reduction",
+    "Decarboxylation",
+    "Wurtz reaction"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "If the earth's ozone layer is depleted, the result may be-",
+   "options": [
+    "Cancer of the digestive tract",
+    "Skin cancer",
+    "Joint pain",
+    "Heart disease"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-5",
+   "body": "Judged by calorific value, the best coal is-",
+   "options": [
+    "Lignite",
+    "Bituminous",
+    "Anthracite",
+    "Peat"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "The symbol of the heavy metal that causes black-foot disease is-",
+   "options": [
+    "As",
+    "Cr",
+    "Cd",
+    "Pb"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "The percentage of methane gas in the CNG used in motor vehicles is-",
+   "options": [
+    "95–97",
+    "95–99",
+    "90–95",
+    "93–98"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "The molar volume of a gas at STP is-",
+   "options": [
+    "24.8 L",
+    "24.4 L",
+    "22.8 L",
+    "22.4 L"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Can be identified with FeCl$_3$ solution-",
+   "options": [
+    "Phenol",
+    "Aldehyde",
+    "Ketone",
+    "Ester"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com",
+   "explanation": "Phenol gives a violet colour with FeCl$_3$."
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-5",
+   "body": "Acts as both a drying agent and a dehydrating agent-",
+   "options": [
+    "SiO$_2$",
+    "Al$_2$O$_3$",
+    "KHSO$_4$",
+    "P$_2$O$_5$"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "The chemical used to detect the presence of formalin in food is-",
+   "options": [
+    "ZnCl$_2$",
+    "PCl$_5$",
+    "2,4-DNPH",
+    "NaHCO$_3$"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com",
+   "explanation": "Formaldehyde gives a yellow-orange precipitate with 2,4-DNPH."
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "The layer of the atmosphere in which natural disasters originate is-",
+   "options": [
+    "Mesosphere",
+    "Ionosphere",
+    "Stratosphere",
+    "Troposphere"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-4",
+   "body": "In a chemical reaction, the change that occurs in an atom is in the-",
+   "options": [
+    "Number of protons",
+    "Number of electrons",
+    "Number of nucleons",
+    "Number of neutrons"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "The wind speed per hour in a super cyclone in Bangladesh is-",
+   "options": [
+    "More than 220 km",
+    "118–219 km",
+    "89–117 km",
+    "62–88 km"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "body": "If a crane lifts a load of mass 220 kg at a constant velocity of 0.1 m s$^{-1}$, the power applied is ($g=9.8$ m s$^{-2}$)-",
+   "options": [
+    "200.8 W",
+    "215.6 W",
+    "245 W",
+    "196 W"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com",
+   "explanation": "$P=mgv=220\\times9.8\\times0.1=215.6$ W"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-7",
+   "body": "The gas with the lowest viscosity is-",
+   "options": [
+    "Xenon",
+    "Hydrogen",
+    "Ethane",
+    "Methane"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-8",
+   "body": "With the help of a simple pendulum one can determine-",
+   "options": [
+    "Gravitational potential",
+    "Gravitational constant",
+    "Escape velocity",
+    "Acceleration due to gravity"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com",
+   "explanation": "$g$ can be found from $T=2\\pi\\sqrt{L/g}$."
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-6",
+   "body": "The escape velocity of the earth is-",
+   "options": [
+    "12.1 km s$^{-1}$",
+    "11.6 km s$^{-1}$",
+    "11.2 km s$^{-1}$",
+    "11.8 km s$^{-1}$"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-7",
+   "body": "The name of the instrument for measuring blood pressure is-",
+   "options": [
+    "Sphygmomanometer",
+    "Barometer",
+    "Altimeter",
+    "Lactometer"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "Made on the basis of the zeroth law of thermodynamics-",
+   "options": [
+    "Calorimeter",
+    "Refrigerator",
+    "Carnot engine",
+    "Thermometer"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-3",
+   "body": "If a 100 W bulb is lit for 5 hours a day for 30 days, the electrical energy used is-",
+   "options": [
+    "15 kWh",
+    "12 kWh",
+    "20 kWh",
+    "10 kWh"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com",
+   "explanation": "$W=0.1\\times5\\times30=15$ kWh"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-7",
+   "body": "The difference in colours of light is due to a difference in-",
+   "options": [
+    "Source",
+    "Amplitude",
+    "Wavelength",
+    "Intensity"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "The value of 30°C on the Kelvin scale is-",
+   "options": [
+    "219.15 K",
+    "405.15 K",
+    "325.15 K",
+    "303.15 K"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com",
+   "explanation": "$T=30+273.15=303.15$ K"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "The process in which heat is produced by the friction of two bodies is-",
+   "options": [
+    "Irreversible",
+    "Adiabatic",
+    "Reversible",
+    "Isothermal"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-4",
+   "body": "According to Fleming's left-hand rule, the thumb indicates-",
+   "options": [
+    "Magnetic moment",
+    "Magnetic induction field",
+    "Electric current",
+    "Deflection of the conductor"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com",
+   "explanation": "Forefinger field, middle finger current, thumb force or motion."
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-2",
+   "body": "The force felt by a unit positive charge placed at a point in an electric field is-",
+   "options": [
+    "Electric force",
+    "Electric flux",
+    "Electric field intensity",
+    "Electric potential"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-10",
+   "body": "The symbol of a metalloid used as a semiconductor is-",
+   "options": [
+    "Cu",
+    "Al",
+    "Ge",
+    "Zn"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "The temperature at which the Fahrenheit and Celsius scales give the same reading is-",
+   "options": [
+    "4°",
+    "−40°",
+    "40°",
+    "−4°"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com",
+   "explanation": "$\\frac{C}{5}=\\frac{F-32}{9}$; with $C=F=x$, $x=-40$."
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-8",
+   "body": "The slowing of a clock in a moving frame compared with a stationary frame is called-",
+   "options": [
+    "Length contraction",
+    "Time dilation",
+    "Time contraction",
+    "Relativity of mass"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "A prefix containing word is-",
+   "options": [
+    "immoral",
+    "immediate",
+    "immense",
+    "important"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com",
+   "explanation": "im + moral; the others are not prefix + root."
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "The word without a prefix is-",
+   "options": [
+    "irrational",
+    "irritable",
+    "irresponsible",
+    "irregular"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "\"I know you.\" The complex form of the sentence is-",
+   "options": [
+    "I know who you were.",
+    "I know who you be.",
+    "I know who you are.",
+    "I know who are you."
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "I heard the story from the horse's mouth. The underlined phrase means-",
+   "options": [
+    "from an authentic source",
+    "from a doubtful source",
+    "from an open source",
+    "from an unreliable source"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "The team is ____ eleven players. The correct phrase to fill in the gap is-",
+   "options": [
+    "made by",
+    "made out of",
+    "made up of",
+    "made of"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "\"He had to suffer for his sins.\" Keeping the same meaning, the negative form of the statement is-",
+   "options": [
+    "He had no alternative to suffer for his sins",
+    "He has no way but to suffer for his sins",
+    "He would not but suffer for his sins",
+    "He could not but suffer for his sins"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "You should never look down the poor. The corrected sentence is-",
+   "options": [
+    "You should never look down at the poor.",
+    "You should never look down to the poor.",
+    "You should never look down about the poor.",
+    "You should never look down upon the poor."
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "A person unable to pay back debts is called-",
+   "options": [
+    "poor",
+    "cheat",
+    "miser",
+    "bankrupt"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "The synonym of 'ideal' is-",
+   "options": [
+    "correct",
+    "perfect",
+    "good",
+    "appropriate"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "\"I could hardly make out the traffic signs through the fog.\" The underlined phrase means-",
+   "options": [
+    "recognize",
+    "distinguish",
+    "locate",
+    "obey"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "The supervisor took him ____ task for his negligence. The correct preposition to fill in the gap is-",
+   "options": [
+    "for",
+    "at",
+    "to",
+    "by"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com",
+   "explanation": "take someone to task = scold."
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "All his dreams were shattered ____ the event. The correct preposition to fill in the gap is-",
+   "options": [
+    "with",
+    "after",
+    "on",
+    "by"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "\"We mobilized funds for his treatment.\" Here mobilized means-",
+   "options": [
+    "spent",
+    "gave",
+    "allocated",
+    "collected"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "The phrase that expresses humility is-",
+   "options": [
+    "Yours respectfully",
+    "Faithfully yours",
+    "Sincerely yours",
+    "Yours in appreciation"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "The verb of the word 'habit' is-",
+   "options": [
+    "habitual",
+    "habituate",
+    "habitable",
+    "habitat"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "gk",
+   "chapter": "g1-3",
+   "body": "When many problems arise at the same time, the way to solve them is-",
+   "options": [
+    "Ignoring them",
+    "Setting priorities",
+    "Starting with the hardest",
+    "Starting with the easiest"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "gk",
+   "chapter": "g1-1",
+   "body": "Among the UNESCO World Heritage Sites in Bangladesh is-",
+   "options": [
+    "Mosque City of Bagerhat",
+    "Mainamati Buddhist Vihara",
+    "Baitul Mukarram Mosque",
+    "Lalbagh Fort"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "gk",
+   "chapter": "g1-1",
+   "body": "Air humidity in Bangladesh is highest-",
+   "options": [
+    "In Mymensingh in October",
+    "In Rangpur in June",
+    "In Sylhet in May",
+    "In Chattogram in August"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "gk",
+   "chapter": "g1-1",
+   "body": "The year in which the Battle of Plassey took place-",
+   "options": [
+    "1919",
+    "1526",
+    "1757",
+    "1857"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "gk",
+   "chapter": "g1-1",
+   "body": "The main cause of death in acute diarrhoea is-",
+   "options": [
+    "Anaemia",
+    "Liver failure",
+    "Indigestion",
+    "Dehydration"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "gk",
+   "chapter": "g1-2",
+   "body": "The infectious disease that vaccination has completely eradicated is-",
+   "options": [
+    "Chickenpox",
+    "Rabies",
+    "Smallpox",
+    "Measles"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "gk",
+   "chapter": "g1-2",
+   "body": "Earthquakes occur-",
+   "options": [
+    "Due to temperature differences inside the earth",
+    "Due to an increase in the earth's speed of rotation",
+    "At the boundaries of tectonic plates",
+    "When the earth's inner and outer cores combine"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "gk",
+   "chapter": "g1-1",
+   "body": "The name of the district in Bangladesh that produces the most sugarcane is-",
+   "options": [
+    "Khagrachhari",
+    "Madaripur",
+    "Rajshahi",
+    "Narsingdi"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "gk",
+   "chapter": "g1-1",
+   "body": "The name of one of the districts of Bangladesh next to India's 'Chicken Neck' corridor is-",
+   "options": [
+    "Panchagarh",
+    "Kurigram",
+    "Sylhet",
+    "Thakurgaon"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "gk",
+   "chapter": "g1-3",
+   "body": "A medical student, halfway through the course, becomes seriously depressed by the pressure of study. They should have-",
+   "options": [
+    "Avoided overwork",
+    "Taken help from teachers",
+    "Been careful about rest",
+    "Been aware of the pressure of this education before admission"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "gk",
+   "chapter": "g1-2",
+   "body": "The year in which the Human Genome Project was declared complete-",
+   "options": [
+    "2015",
+    "2003",
+    "2009",
+    "2020"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "gk",
+   "chapter": "g1-3",
+   "body": "A student who failed an exam still congratulated a friend on their success. They are a-",
+   "options": [
+    "Neutral person",
+    "Courteous person",
+    "Sympathetic person",
+    "Honest person"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "gk",
+   "chapter": "g1-1",
+   "body": "The 'July martyr' who was killed in Chattogram is-",
+   "options": [
+    "Wasim Akram",
+    "Abu Sayeed",
+    "Mir Mugdho",
+    "Farhan Faiyaz"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "gk",
+   "chapter": "g1-3",
+   "body": "Two brothers, Arman and Salman, are in a dispute over property. As a good friend, one should-",
+   "options": [
+    "Mediate to settle the dispute",
+    "Take the side of the weaker",
+    "Take the side of the stronger",
+    "Avoid them"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "gk",
+   "chapter": "g1-3",
+   "body": "Cricketer Mushfiqur Rahim scored a century in his hundredth Test match. Behind this success is his-",
+   "options": [
+    "Knowledge of cricket",
+    "Team support",
+    "Hard practice",
+    "Natural talent"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com"
+  }
+ ]
+}

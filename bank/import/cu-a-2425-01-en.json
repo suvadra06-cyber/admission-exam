@@ -1,0 +1,1487 @@
+{
+ "set": {
+  "id": "cu-a-2425-01-en",
+  "uni": "cu",
+  "unit": "A",
+  "year": 2024,
+  "label": "CU A Unit 2024-25",
+  "source": "চবি 'ক' প্রশ্নব্যাংক (উদ্ভাস), পৃ. ১-৯",
+  "pattern": {
+   "mark": 1,
+   "neg": 0.25,
+   "min": 60,
+   "of": 100,
+   "lang": "en"
+  },
+  "origin": "past",
+  "live": true
+ },
+ "questions": [
+  {
+   "subject": "ban",
+   "chapter": "n1-1",
+   "body": "“গরিবের জন্য বড়লোকের দরদটা মাছের মায়ের পুত্রশোকের মতোই”-এই বাক্যে মাছের মায়ের পুত্রশোক কথাটি কোন অর্থে ব্যবহৃত হয়েছে?",
+   "options": [
+    "নিষ্ঠুর",
+    "শোকে পাথর",
+    "মমত্ববোধ",
+    "মিথ্যাশোক"
+   ],
+   "answer": 3,
+   "explanation": "বাগ্‌ধারাটির অর্থ লোকদেখানো বা মিথ্যা শোক"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-1",
+   "body": "লালসালু উপন্যাস সম্পর্কে নিচের কোন বক্তব্যটি সঠিক?",
+   "options": [
+    "উপন্যাসে জমিলার উপস্থিতি মজিদের স্ত্রী হিসেবে",
+    "সাংস্কৃতিক বৈচিত্র্যের উজ্জ্বল নিদর্শন হিসেবে মাজারের ইতিবাচক ভূমিকা দেখানো হয়েছে",
+    "মজিদকে একজন বরেণ্য ভাবুক হিসেবে চিত্রিত করা হয়েছে",
+    "উপন্যাসে রহিমা চরিত্রটি মজিদের শাশুড়ি হিসেবে উপস্থিত"
+   ],
+   "answer": 0,
+   "explanation": "জমিলা মজিদের দ্বিতীয় স্ত্রী, রহিমা প্রথম স্ত্রী"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-1",
+   "body": "কোন বাক্যে ঢাকঢাক গুড়গুড় কথাটির উপযুক্ত প্রয়োগ হয়েছে?",
+   "options": [
+    "ডাকাডাক গুড়গুড় করে কী লাভ, কাজে লেগে যাও",
+    "ডাকডাক গুড়গুড় করে কী লাভ, নিজের পায়ে দাঁড়াও",
+    "ঢাকঢাক গুড়গুড় করে কী লাভ, আসল কথাটি বল",
+    "ঢাকঢাক গুড়গুড় করে কী লাভ, স্কুলে যাও"
+   ],
+   "answer": 2,
+   "explanation": "বাগ্‌ধারাটির অর্থ লুকোচুরি বা গোপন রাখার চেষ্টা"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-1",
+   "body": "নিচের কোন বক্তব্যটি বিলাসী গল্পের প্রেক্ষাপটে অসত্য?",
+   "options": [
+    "শ্বশুরের সাথে মৃত্যুঞ্জয়ের সম্পর্কের কোনো টানাপোড়েনের কথা গল্পে নেই",
+    "উত্তম পুরুষের ভাষ্যে গল্পটি বর্ণিত হয়েছে",
+    "জাত-পাত বা ধনী-দরিদ্র নির্বিশেষে রীতিভঙ্গকারীর প্রতি সমাজের তীব্র প্রতিক্রিয়া দেখা যায়",
+    "মৃত্যুঞ্জয়ের খুড়ার কথাবার্তা ও কার্যকলাপ গল্পে প্রায়ই শ্লেষাত্মকভাবে উপস্থাপিত হয়েছে"
+   ],
+   "answer": 3
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-1",
+   "body": "নিচের কোন জোড়াটি অন্যগুলোর সাথে সবচেয়ে বেমানান?",
+   "options": [
+    "সিরাজউদ্দৌলা- আবু জাফর ওবায়দুল্লাহ",
+    "রেইনকোট- আখতারুজ্জামান ইলিয়াস",
+    "প্রতিদান- জসীমউদ্‌দীন",
+    "মাসি-পিসি- মানিক বন্দ্যোপাধ্যায়"
+   ],
+   "answer": 0,
+   "explanation": "সিরাজউদ্দৌলা নাটকের রচয়িতা সিকান্‌দার আবু জাফর"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-1",
+   "body": "‘তাহারেই মনে পড়ে’ কবিতা প্রসঙ্গে নিচের কোনটি সঠিক নয়?",
+   "options": [
+    "বসন্ত-প্রকৃতির সৌন্দর্য নিয়ে নির্ভার কবিমনের উদ্দীপনা কবিতাটির উপজীব্য",
+    "গঠনরীতির দিক থেকে এটি সংলাপনির্ভর রচনা",
+    "কবিতাটিতে কবির ব্যক্তিজীবনের কষ্টকর ঘটনার ছায়াপাত ঘটেছে",
+    "রিক্ততার সুর কবিতাটিকে আচ্ছন্ন করে আছে"
+   ],
+   "answer": 0,
+   "explanation": "কবিতায় বসন্তের আগমনেও কবি উদাসীন, শীতের রিক্ততায় মগ্ন"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-2",
+   "body": "সুসংহত একটি অনুচ্ছেদ গঠন করতে নিচের বাক্যগুলো কোন ক্রমে বিন্যস্ত করতে হবে?\n১) একটি দৃশ্য থেকে অপর দৃশ্যে তিনি চলে গেছেন অনায়াসে দ্রুততার সঙ্গে।\n২) এই চিন্তা সিকান্দার পূর্বাপর বজায় রেখেছেন।\n৩) নাটক মূলত ক্রিয়াশীলতার সৃজনভূমি।\n৪) ফলে দীর্ঘ বর্ণনার ভার কখনোই নাটকটিকে আক্রান্ত করেনি।",
+   "options": [
+    "৩ ১ ২ ৪",
+    "১ ৪ ৩ ২",
+    "৩ ২ ১ ৪",
+    "২ ৩ ৪ ১"
+   ],
+   "answer": 2
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-3",
+   "body": "নিচের কোন বাক্যটি সবচেয়ে অর্থপূর্ণভাবে গঠিত হয়েছে?",
+   "options": [
+    "সপরিবারে পলাতক নেতাদের সনামে-বেনামে বিপুল সম্পত্তি আছে",
+    "সপরিবারে পলাতক নেতাদের স্বনামে-বেনামে বিপুল সম্পত্তি আছে",
+    "স্বপরিবারে পলাতক নেতাদের স্বনামে-বেনামে বিপুল সম্পত্তি আছে",
+    "স্বপরিবারে পলাতক নেতাদের সনামে-বেনামে বিপুল সম্পত্তি আছে"
+   ],
+   "answer": 1,
+   "explanation": "শুদ্ধ রূপ: সপরিবারে, স্বনামে"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-3",
+   "body": "নিচের কোন বাক্যটি সবচেয়ে অর্থপূর্ণভাবে গঠিত হয়েছে?",
+   "options": [
+    "বাঁধা পেয়েছিলাম বলেই আমার আর যাওয়া হয়নি",
+    "বাধা পেয়েছিলাম বলেই আমার আর যাওয়া হয়নি",
+    "বাঁধা পেয়েছিলাম বলেই আমার আর যাওয়া হইনি",
+    "বাধা পেয়েছিলাম বলেই আমার আর যাওয়া হইনি"
+   ],
+   "answer": 1,
+   "explanation": "বাধা = প্রতিবন্ধকতা, বাঁধা = বন্ধন\nক্রিয়ার শুদ্ধ রূপ ‘হয়নি’"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "I'm ready to do ______ I can do to help you ______ your hardship.",
+   "options": [
+    "that/to have overcome",
+    "what/to be overcoming",
+    "anything/overcome",
+    "whatever/overcoming"
+   ],
+   "answer": 2,
+   "explanation": "help + object + base verb"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "Most people felt the punishment was far too ______ for the crime; what the culprit did was so ______, even as to warrant a far more severe reprimand.",
+   "options": [
+    "tolerant/pompous",
+    "lenient/heinous",
+    "draconian/nefarious",
+    "permissive/dormant"
+   ],
+   "answer": 1,
+   "explanation": "A more severe reprimand was needed, so the punishment was too lenient."
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Nobody knows why ______ postponed until next week.",
+   "options": [
+    "was the match",
+    "the match",
+    "the match was",
+    "did the match"
+   ],
+   "answer": 2,
+   "explanation": "Embedded question: WH-word + subject + verb"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "We have to do things by the book. What does the underlined phrase (by the book) mean?",
+   "options": [
+    "hit with the book",
+    "use the book while doing things",
+    "follow the rules exactly, without improvising",
+    "follow rules partially"
+   ],
+   "answer": 2
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Scientists estimate that the wildlife will be ______ danger of extinction within forty years as long as numbers diminish ______ this rate.",
+   "options": [
+    "by/on",
+    "under/from",
+    "over/from",
+    "in/at"
+   ],
+   "answer": 3,
+   "explanation": "in danger of; at this rate"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "Choose the word that is most nearly opposite in meaning to the word ASSUAGE.",
+   "options": [
+    "inhibit",
+    "mitigate",
+    "inflame",
+    "conciliate"
+   ],
+   "answer": 2,
+   "explanation": "assuage = to make less severe"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Would you mind ______ simply a cup of tea?",
+   "options": [
+    "for having taken",
+    "to take",
+    "for taking",
+    "taking"
+   ],
+   "answer": 3,
+   "explanation": "mind + verb-ing"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Choose the word or phrase that must be changed for the sentence to be correct:\nAlthough we are concerned (a) about the problem of energy sources, we must not (b) fail recognizing (c) the need for (d) environmental protection.",
+   "options": [
+    "concerned",
+    "must not",
+    "recognizing",
+    "for"
+   ],
+   "answer": 2,
+   "explanation": "fail + to-infinitive: fail to recognize"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Choose the word or phrase that must be changed for the sentence to be correct:\nIt is (a) imperative that a graduate student maintains (b) a grade point average of (c) ‘B’ in his (d) major field.",
+   "options": [
+    "It is",
+    "maintains",
+    "of",
+    "his"
+   ],
+   "answer": 1,
+   "explanation": "Subjunctive: It is imperative that + subject + base verb (maintain)"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Choose the word or phrase that must be changed for the sentence to be correct:\nThe most common (a) form of (b) treatment it is (c) mass inoculation and chlorination of water sources (d).",
+   "options": [
+    "The most common",
+    "of",
+    "it is",
+    "of water sources"
+   ],
+   "answer": 2,
+   "explanation": "The subject is already there, so “it” is extra."
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-7",
+   "body": "A fixed amount of water is slowly warmed from $2^\\circ\\text{C}$ to $7^\\circ\\text{C}$. Which is correct about the change in its volume?",
+   "options": [
+    "It keeps contracting",
+    "It first expands and then contracts",
+    "It keeps expanding",
+    "It first contracts and then expands"
+   ],
+   "answer": 3,
+   "explanation": "The volume of water is minimum at $4^\\circ\\text C$"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-8",
+   "body": "At what speed must a spaceship travel in space for a rod inside it to appear half its real length? (speed of light $c$)",
+   "options": [
+    "$\\frac c4$",
+    "$\\frac c2$",
+    "$\\frac32c$",
+    "$\\frac{\\sqrt3}2c$"
+   ],
+   "answer": 3,
+   "explanation": "$\\frac12=\\sqrt{1-\\frac{v^2}{c^2}}$\n$v=\\frac{\\sqrt3}2c$"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-8",
+   "body": "Electron volt (eV) is a unit of what?",
+   "options": [
+    "Unit of electric current",
+    "Unit of energy",
+    "Unit of potential difference",
+    "Unit of charge"
+   ],
+   "answer": 1,
+   "explanation": "$1\\,\\text{eV}=1.6\\times10^{-19}\\,\\text J$"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-7",
+   "body": "If the length and radius of a wire are halved, what will its Young's modulus be?",
+   "options": [
+    "Half the previous value",
+    "No change",
+    "Four times the previous value",
+    "Twice the previous value"
+   ],
+   "answer": 1,
+   "explanation": "Young's modulus depends only on the material"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "What is a very large force applied for a very short time called?",
+   "options": [
+    "Torque",
+    "Nuclear force",
+    "Impulsive force",
+    "Cohesive force"
+   ],
+   "answer": 2
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-5",
+   "body": "Which of the following is an example of an alternating voltage?",
+   "options": [
+    "Graph (a)",
+    "Graph (b)",
+    "Graph (c)",
+    "All of these"
+   ],
+   "answer": 3,
+   "explanation": "In all three the direction of voltage changes periodically",
+   "figure_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 602 112\" width=\"602\" height=\"112\" font-family=\"'Hind Siliguri','Noto Sans Bengali',serif\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><text x=\"20.0\" y=\"67.6\" font-size=\"16\" text-anchor=\"middle\" fill=\"#111\">(ক)</text><polyline points=\"50.0,106.0 50.0,14.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polygon points=\"50.0,14.0 46.8,22.0 53.2,22.0\" fill=\"#111\"/><polyline points=\"50.0,62.0 182.0,62.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polygon points=\"182.0,62.0 174.0,58.8 174.0,65.2\" fill=\"#111\"/><text x=\"190.0\" y=\"68.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">t</text><text x=\"40.0\" y=\"22.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">V</text><polyline points=\"50.0,62.0 66.0,30.0 98.0,94.0 130.0,30.0 146.0,62.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.95\" stroke-linejoin=\"round\"/><text x=\"220.0\" y=\"67.6\" font-size=\"16\" text-anchor=\"middle\" fill=\"#111\">(খ)</text><polyline points=\"250.0,106.0 250.0,14.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polygon points=\"250.0,14.0 246.8,22.0 253.2,22.0\" fill=\"#111\"/><polyline points=\"250.0,62.0 382.0,62.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polygon points=\"382.0,62.0 374.0,58.8 374.0,65.2\" fill=\"#111\"/><text x=\"390.0\" y=\"68.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">t</text><text x=\"240.0\" y=\"22.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">V</text><polyline points=\"250.0,30.0 278.0,30.0 278.0,94.0 306.0,94.0 306.0,30.0 334.0,30.0 334.0,94.0 354.0,94.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.95\" stroke-linejoin=\"round\"/><text x=\"420.0\" y=\"67.6\" font-size=\"16\" text-anchor=\"middle\" fill=\"#111\">(গ)</text><polyline points=\"450.0,106.0 450.0,14.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polygon points=\"450.0,14.0 446.8,22.0 453.2,22.0\" fill=\"#111\"/><polyline points=\"450.0,62.0 582.0,62.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polygon points=\"582.0,62.0 574.0,58.8 574.0,65.2\" fill=\"#111\"/><text x=\"590.0\" y=\"68.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">t</text><text x=\"440.0\" y=\"22.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">V</text><polyline points=\"450.0,62.0 452.0,54.9 454.0,48.1 456.0,42.0 458.0,37.0 460.0,33.2 462.0,30.8 464.0,30.0 466.0,30.8 468.0,33.2 470.0,37.0 472.0,42.0 474.0,48.1 476.0,54.9 478.0,62.0 480.0,69.1 482.0,75.9 484.0,82.0 486.0,87.0 488.0,90.8 490.0,93.2 492.0,94.0 494.0,93.2 496.0,90.8 498.0,87.0 500.0,82.0 502.0,75.9 504.0,69.1 506.0,62.0 508.0,54.9 510.0,48.1 512.0,42.0 514.0,37.0 516.0,33.2 518.0,30.8 520.0,30.0 522.0,30.8 524.0,33.2 526.0,37.0 528.0,42.0 530.0,48.1 532.0,54.9 534.0,62.0 536.0,69.1 538.0,75.9 540.0,82.0 542.0,87.0 544.0,90.8 546.0,93.2 548.0,94.0 550.0,93.2 552.0,90.8 554.0,87.0 556.0,82.0 558.0,75.9 560.0,69.1 562.0,62.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.95\" stroke-linejoin=\"round\"/></svg>",
+   "figure_tikz": "\\begin{tikzpicture}\n\\node at (-0.75,0) {(ক)};\n\\draw[->,>=stealth] (0,-1.1) -- (0,1.2);\n\\draw[->,>=stealth] (0,0) -- (3.3,0);\n\\node at (3.5,-0.05) {t};\n\\node at (-0.25,1.1) {V};\n\\draw (0,0) -- (0.4,0.8) -- (1.2,-0.8) -- (2,0.8) -- (2.4,0);\n\\node at (4.25,0) {(খ)};\n\\draw[->,>=stealth] (5,-1.1) -- (5,1.2);\n\\draw[->,>=stealth] (5,0) -- (8.3,0);\n\\node at (8.5,-0.05) {t};\n\\node at (4.75,1.1) {V};\n\\draw (5,0.8) -- (5.7,0.8) -- (5.7,-0.8) -- (6.4,-0.8) -- (6.4,0.8) -- (7.1,0.8) -- (7.1,-0.8) -- (7.6,-0.8);\n\\node at (9.25,0) {(গ)};\n\\draw[->,>=stealth] (10,-1.1) -- (10,1.2);\n\\draw[->,>=stealth] (10,0) -- (13.3,0);\n\\node at (13.5,-0.05) {t};\n\\node at (9.75,1.1) {V};\n\\draw (10,0) -- (10.05,0.18) -- (10.1,0.35) -- (10.15,0.5) -- (10.2,0.63) -- (10.25,0.72) -- (10.3,0.78) -- (10.35,0.8) -- (10.4,0.78) -- (10.45,0.72) -- (10.5,0.63) -- (10.55,0.5) -- (10.6,0.35) -- (10.65,0.18) -- (10.7,0) -- (10.75,-0.18) -- (10.8,-0.35) -- (10.85,-0.5) -- (10.9,-0.63) -- (10.95,-0.72) -- (11,-0.78) -- (11.05,-0.8) -- (11.1,-0.78) -- (11.15,-0.72) -- (11.2,-0.63) -- (11.25,-0.5) -- (11.3,-0.35) -- (11.35,-0.18) -- (11.4,-0) -- (11.45,0.18) -- (11.5,0.35) -- (11.55,0.5) -- (11.6,0.63) -- (11.65,0.72) -- (11.7,0.78) -- (11.75,0.8) -- (11.8,0.78) -- (11.85,0.72) -- (11.9,0.63) -- (11.95,0.5) -- (12,0.35) -- (12.05,0.18) -- (12.1,0) -- (12.15,-0.18) -- (12.2,-0.35) -- (12.25,-0.5) -- (12.3,-0.63) -- (12.35,-0.72) -- (12.4,-0.78) -- (12.45,-0.8) -- (12.5,-0.78) -- (12.55,-0.72) -- (12.6,-0.63) -- (12.65,-0.5) -- (12.7,-0.35) -- (12.75,-0.18) -- (12.8,-0);\n\\end{tikzpicture}"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-3",
+   "body": "A person goes to a place at $4$ miles per hour and comes back at $5$ miles per hour. What is their average speed?",
+   "options": [
+    "$5$",
+    "$4.50$",
+    "$4.54$",
+    "$4.44$"
+   ],
+   "answer": 3,
+   "explanation": "$\\bar v=\\frac{2v_1v_2}{v_1+v_2}$\n$=\\frac{2\\times4\\times5}{9}=4.44$"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-9",
+   "body": "If the phase difference of two waves is $90^\\circ$, what is the path difference?",
+   "options": [
+    "$\\frac\\lambda4$",
+    "$\\frac\\lambda2$",
+    "$2\\lambda$",
+    "$\\lambda$"
+   ],
+   "answer": 0,
+   "explanation": "$\\Delta x=\\frac\\lambda{2\\pi}\\times\\frac\\pi2=\\frac\\lambda4$"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-9",
+   "body": "In the figure shown, which wave has the equation $y=a\\sin(x+90^\\circ)$?",
+   "options": [
+    "b",
+    "a",
+    "c",
+    "None of these"
+   ],
+   "answer": 0,
+   "explanation": "$y=a\\sin(x+90^\\circ)=a\\cos x$\nAt $x=0$, $y=a$; this is wave b",
+   "figure_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 402 148\" width=\"402\" height=\"148\" font-family=\"'Hind Siliguri','Noto Sans Bengali',serif\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><polyline points=\"6.0,82.0 310.0,82.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polygon points=\"310.0,82.0 302.0,78.8 302.0,85.2\" fill=\"#111\"/><polyline points=\"46.0,142.0 46.0,14.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polygon points=\"46.0,14.0 42.8,22.0 49.2,22.0\" fill=\"#111\"/><text x=\"320.0\" y=\"86.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">x</text><text x=\"34.8\" y=\"22.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">y</text><polyline points=\"14.0,50.4 21.0,56.3 28.0,62.9 35.0,70.1 42.0,77.6 49.0,85.3 56.0,92.9 63.0,100.1 70.0,106.8 77.0,112.8 84.0,117.8 91.0,121.7 98.0,124.4 105.0,125.8 112.0,125.9 119.0,124.6 126.0,122.0 133.0,118.2 140.0,113.3 147.0,107.4 154.0,100.8 161.0,93.6 168.0,86.0 175.0,78.3 182.0,70.8 189.0,63.5 196.0,56.9 203.0,50.9 210.0,46.0 217.0,42.1 224.0,39.5 231.0,38.2 238.0,38.2 245.0,39.5 252.0,42.1 259.0,46.0 266.0,51.0 273.0,56.9 280.0,63.5 287.0,70.8 294.0,78.3\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.95\" stroke-linejoin=\"round\" stroke-dasharray=\"2 4\"/><polyline points=\"14.0,51.3 21.0,46.3 28.0,42.4 35.0,39.7 42.0,38.2 49.0,38.1 56.0,39.4 63.0,41.9 70.0,45.7 77.0,50.6 84.0,56.4 91.0,63.0 98.0,70.2 105.0,77.8 112.0,85.5 119.0,93.1 126.0,100.3 133.0,107.0 140.0,112.9 147.0,117.9 154.0,121.8 161.0,124.4 168.0,125.8 175.0,125.8 182.0,124.5 189.0,121.9 196.0,118.1 203.0,113.2 210.0,107.3 217.0,100.6 224.0,93.4 231.0,85.8 238.0,78.2 245.0,70.6 252.0,63.4 259.0,56.7 266.0,50.8 273.0,45.9 280.0,42.1 287.0,39.5 294.0,38.2\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.95\" stroke-linejoin=\"round\" stroke-dasharray=\"7 5\"/><polyline points=\"14.0,113.6 21.0,107.7 28.0,101.1 35.0,93.9 42.0,86.4 49.0,78.7 56.0,71.1 63.0,63.9 70.0,57.2 77.0,51.2 84.0,46.2 91.0,42.3 98.0,39.6 105.0,38.2 112.0,38.1 119.0,39.4 126.0,42.0 133.0,45.8 140.0,50.7 147.0,56.6 154.0,63.2 161.0,70.4 168.0,78.0 175.0,85.7 182.0,93.2 189.0,100.5 196.0,107.1 203.0,113.1 210.0,118.0 217.0,121.9 224.0,124.5 231.0,125.8 238.0,125.8 245.0,124.5 252.0,121.9 259.0,118.0 266.0,113.0 273.0,107.1 280.0,100.5 287.0,93.2 294.0,85.7\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.95\" stroke-linejoin=\"round\"/><polyline points=\"342.0,46.0 378.0,46.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.95\" stroke-linejoin=\"round\" stroke-dasharray=\"2 4\"/><text x=\"390.0\" y=\"50.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">a</text><polyline points=\"342.0,70.0 378.0,70.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.95\" stroke-linejoin=\"round\" stroke-dasharray=\"7 5\"/><text x=\"390.0\" y=\"74.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">b</text><polyline points=\"342.0,94.0 378.0,94.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.95\" stroke-linejoin=\"round\"/><text x=\"390.0\" y=\"98.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">c</text></svg>",
+   "figure_tikz": "\\begin{tikzpicture}\n\\draw[->,>=stealth] (-1,0) -- (6.6,0);\n\\draw[->,>=stealth] (0,-1.5) -- (0,1.7);\n\\node at (6.85,0) {x};\n\\node at (-0.28,1.6) {y};\n\\draw[dotted] (-0.8,0.79) -- (-0.62,0.64) -- (-0.45,0.48) -- (-0.28,0.3) -- (-0.1,0.11) -- (0.07,-0.08) -- (0.25,-0.27) -- (0.43,-0.45) -- (0.6,-0.62) -- (0.77,-0.77) -- (0.95,-0.89) -- (1.12,-0.99) -- (1.3,-1.06) -- (1.47,-1.09) -- (1.65,-1.1) -- (1.82,-1.06) -- (2,-1) -- (2.17,-0.91) -- (2.35,-0.78) -- (2.53,-0.64) -- (2.7,-0.47) -- (2.88,-0.29) -- (3.05,-0.1) -- (3.23,0.09) -- (3.4,0.28) -- (3.58,0.46) -- (3.75,0.63) -- (3.92,0.78) -- (4.1,0.9) -- (4.28,1) -- (4.45,1.06) -- (4.62,1.1) -- (4.8,1.1) -- (4.98,1.06) -- (5.15,1) -- (5.33,0.9) -- (5.5,0.78) -- (5.67,0.63) -- (5.85,0.46) -- (6.03,0.28) -- (6.2,0.09);\n\\draw[dashed] (-0.8,0.77) -- (-0.62,0.89) -- (-0.45,0.99) -- (-0.28,1.06) -- (-0.1,1.09) -- (0.07,1.1) -- (0.25,1.07) -- (0.43,1) -- (0.6,0.91) -- (0.77,0.79) -- (0.95,0.64) -- (1.12,0.47) -- (1.3,0.29) -- (1.47,0.11) -- (1.65,-0.09) -- (1.82,-0.28) -- (2,-0.46) -- (2.17,-0.62) -- (2.35,-0.77) -- (2.53,-0.9) -- (2.7,-0.99) -- (2.88,-1.06) -- (3.05,-1.1) -- (3.23,-1.1) -- (3.4,-1.06) -- (3.58,-1) -- (3.75,-0.9) -- (3.92,-0.78) -- (4.1,-0.63) -- (4.28,-0.47) -- (4.45,-0.29) -- (4.62,-0.1) -- (4.8,0.1) -- (4.98,0.29) -- (5.15,0.47) -- (5.33,0.63) -- (5.5,0.78) -- (5.67,0.9) -- (5.85,1) -- (6.03,1.06) -- (6.2,1.1);\n\\draw (-0.8,-0.79) -- (-0.62,-0.64) -- (-0.45,-0.48) -- (-0.28,-0.3) -- (-0.1,-0.11) -- (0.07,0.08) -- (0.25,0.27) -- (0.43,0.45) -- (0.6,0.62) -- (0.77,0.77) -- (0.95,0.89) -- (1.12,0.99) -- (1.3,1.06) -- (1.47,1.09) -- (1.65,1.1) -- (1.82,1.06) -- (2,1) -- (2.17,0.91) -- (2.35,0.78) -- (2.53,0.64) -- (2.7,0.47) -- (2.88,0.29) -- (3.05,0.1) -- (3.23,-0.09) -- (3.4,-0.28) -- (3.58,-0.46) -- (3.75,-0.63) -- (3.92,-0.78) -- (4.1,-0.9) -- (4.28,-1) -- (4.45,-1.06) -- (4.62,-1.1) -- (4.8,-1.1) -- (4.98,-1.06) -- (5.15,-1) -- (5.33,-0.9) -- (5.5,-0.78) -- (5.67,-0.63) -- (5.85,-0.46) -- (6.03,-0.28) -- (6.2,-0.09);\n\\draw[dotted] (7.4,0.9) -- (8.3,0.9);\n\\node at (8.6,0.9) {a};\n\\draw[dashed] (7.4,0.3) -- (8.3,0.3);\n\\node at (8.6,0.3) {b};\n\\draw (7.4,-0.3) -- (8.3,-0.3);\n\\node at (8.6,-0.3) {c};\n\\end{tikzpicture}"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "What is the efficiency of a Carnot engine working between $20^\\circ\\text{C}$ and $100^\\circ\\text{C}$?",
+   "options": [
+    "$0.8$",
+    "$4$",
+    "$0.214$",
+    "$-0.8$"
+   ],
+   "answer": 2,
+   "explanation": "$\\eta=1-\\frac{T_2}{T_1}$\n$=1-\\frac{293}{373}=0.214$"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-2",
+   "body": "By the quantization of charge, which of the following charges can a body have? (charge of electron $=1.6\\times10^{-19}\\,\\text{C}$)",
+   "options": [
+    "$6\\times10^9\\,\\text{C}$",
+    "$4.9\\times10^{-17}\\,\\text{C}$",
+    "$3.0\\times10^{-19}\\,\\text{C}$",
+    "$3.2\\times10^{-19}\\,\\text{C}$"
+   ],
+   "answer": 3,
+   "explanation": "$q=ne$\n$n=\\frac{3.2\\times10^{-19}}{1.6\\times10^{-19}}=2$, a whole number"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-8",
+   "body": "To make the period of a simple pendulum three times, how much must its length be made?",
+   "options": [
+    "$\\frac13$ times",
+    "$9$ times",
+    "$\\frac19$ times",
+    "$3$ times"
+   ],
+   "answer": 1,
+   "explanation": "$L\\propto T^2$\n$\\frac{L_2}{L_1}=3^2=9$"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "body": "A stone of mass $m$ is thrown vertically upward from the ground at velocity $v$. Which of the following statements is not correct?",
+   "options": [
+    "The kinetic energy of the stone is maximum at the point of projection",
+    "The total energy is the same at all positions from the point of projection to the highest point",
+    "The potential energy of the stone is zero at the highest point",
+    "The kinetic energy of the stone is zero at the highest point"
+   ],
+   "answer": 2,
+   "explanation": "At the highest point the potential energy is maximum, $E_p=\\frac12mv^2$"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-8",
+   "body": "When ultraviolet rays fall on a metal surface, which particle is emitted?",
+   "options": [
+    "Proton",
+    "Neutron",
+    "Electron",
+    "Alpha particle"
+   ],
+   "answer": 2,
+   "explanation": "Photoelectric effect"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-7",
+   "body": "Which of the following waves cannot be polarized?",
+   "options": [
+    "Radio waves",
+    "Sound waves",
+    "Water waves",
+    "Light waves"
+   ],
+   "answer": 1,
+   "explanation": "Sound is a longitudinal wave, so it cannot be polarized"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-3",
+   "body": "A metre bridge works on the basis of which of the following?",
+   "options": [
+    "Wheatstone bridge principle",
+    "Biot-Savart law",
+    "Ampere's law",
+    "Kirchhoff's law"
+   ],
+   "answer": 0
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-3",
+   "body": "The main meter of a house is marked 5 amp-220 volt. How many 100 watt bulbs can be used safely in that house?",
+   "options": [
+    "$11$",
+    "$22$",
+    "$20$",
+    "$10$"
+   ],
+   "answer": 0,
+   "explanation": "$n\\times P=VI$\n$n=\\frac{220\\times5}{100}=11$"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-3",
+   "body": "What is the angular velocity of the second hand of a clock?",
+   "options": [
+    "$60\\pi$",
+    "$\\frac\\pi{30}$",
+    "$30\\pi$",
+    "$\\frac\\pi{60}$"
+   ],
+   "answer": 1,
+   "explanation": "$\\omega=\\frac{2\\pi}T=\\frac{2\\pi}{60}=\\frac\\pi{30}\\,\\text{rad\\,s}^{-1}$"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-6",
+   "body": "At least at what speed must a body of mass $m$ be thrown straight up from the earth's surface so that it never comes back?",
+   "options": [
+    "$\\sqrt{2gR}$",
+    "$2\\sqrt{gR}$",
+    "$gR$",
+    "$\\sqrt2gR$"
+   ],
+   "answer": 0,
+   "explanation": "$\\frac12mv_e^2=\\frac{GMm}R$\n$v_e=\\sqrt{2gR}$"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-6",
+   "body": "If the earth's radius is $R$, at what depth below the earth's surface will the acceleration due to gravity be one-third of its value at the surface?",
+   "options": [
+    "$\\frac23R$",
+    "$\\frac R4$",
+    "$\\frac R3$",
+    "$\\frac R2$"
+   ],
+   "answer": 0,
+   "explanation": "$g'=g\\left(1-\\frac dR\\right)$\n$1-\\frac dR=\\frac13$\n$d=\\frac23R$"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "If a force of $2$ newton acts for $6$ seconds on a body of mass $6\\,\\text{kg}$ at rest, how much will its velocity change?",
+   "options": [
+    "$4.0\\,\\text{ms}^{-1}$",
+    "$2.0\\,\\text{ms}^{-1}$",
+    "$0.5\\,\\text{ms}^{-1}$",
+    "$8.0\\,\\text{ms}^{-1}$"
+   ],
+   "answer": 1,
+   "explanation": "$Ft=m\\Delta v$\n$\\Delta v=\\frac{2\\times6}6=2\\,\\text{ms}^{-1}$"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "Heat is produced by the friction of two bodies. What kind of process is this?",
+   "options": [
+    "Reversible process",
+    "Adiabatic process",
+    "Isothermal process",
+    "Irreversible process"
+   ],
+   "answer": 3
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "body": "A body of mass $500\\,\\text{gm}$ is moved $1\\,\\text{m}$ from rest by a force of $2\\,\\text{N}$. How much work is done on the body?",
+   "options": [
+    "$4.9\\,\\text{J}$",
+    "$2.0\\,\\text{J}$",
+    "$0.5\\,\\text{J}$",
+    "$9.8\\,\\text{J}$"
+   ],
+   "answer": 1,
+   "explanation": "$W=Fs=2\\times1=2\\,\\text J$"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "If the solubility product of $\\text{PbCl}_2$ is $1.6\\times10^{-5}$, what is the concentration of $\\text{Pb}^{2+}$ ions?",
+   "options": [
+    "$3.2\\times10^{-5}$",
+    "$3.2\\times10^{-2}$",
+    "$1.6\\times10^{-5}$",
+    "$1.6\\times10^{-2}$"
+   ],
+   "answer": 3,
+   "explanation": "$K_{sp}=4s^3$\n$s=\\left(\\frac{1.6\\times10^{-5}}4\\right)^{1/3}=1.6\\times10^{-2}\\,\\text M$"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "Which of the following gives the number of orbitals in a subshell?",
+   "options": [
+    "$2(l+1)$",
+    "$2n^2$",
+    "$2l+1$",
+    "$2(2l+1)$"
+   ],
+   "answer": 2,
+   "explanation": "$m=-l$ to $+l$, a total of $2l+1$"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Compared with $_7\\text{N}$, $_8\\text{O}$ has-\n(i) smaller size\n(ii) lower ionization energy\n(iii) larger atomic radius\nWhich of the following is correct?",
+   "options": [
+    "i, ii, iii",
+    "ii, iii",
+    "i, ii",
+    "i, iii"
+   ],
+   "answer": 2,
+   "explanation": "N's $2p^3$ is half-filled and stable, so O has the lower ionization energy"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "At most how many isomers can $\\text{C}_3\\text{H}_8\\text{O}$ have?",
+   "options": [
+    "$5$",
+    "$4$",
+    "$2$",
+    "$3$"
+   ],
+   "answer": 3,
+   "explanation": "Propan-1-ol, propan-2-ol, methoxyethane"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "What is the kinetic energy in joules of $22$ grams of $\\text{CO}_2$ at $27^\\circ\\text{C}$?",
+   "options": [
+    "$18.47\\,\\text{J}$",
+    "$82.30\\,\\text{J}$",
+    "$1870.65\\,\\text{J}$",
+    "$168.36\\,\\text{J}$"
+   ],
+   "answer": 2,
+   "explanation": "$E_k=\\frac32nRT$\n$=\\frac32\\times\\frac{22}{44}\\times8.314\\times300$\n$=1870.65\\,\\text J$"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Grignard reagent $+\\text{RCHO}\\to X$; what kind of compound is $X$?",
+   "options": [
+    "1°-alcohol",
+    "Organic acid",
+    "3°-alcohol",
+    "2°-alcohol"
+   ],
+   "answer": 3,
+   "explanation": "Aldehydes other than $\\text{HCHO}$ give 2° alcohols"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "If $6.023\\times10^{20}$ molecules are removed from $1\\,\\text{g}$ of $\\text{CaCO}_3$, how many grams of $\\text{CaCO}_3$ will be left?",
+   "options": [
+    "$0.99\\,\\text{g}$",
+    "$0.90\\,\\text{g}$",
+    "$0.09\\,\\text{g}$",
+    "None of these"
+   ],
+   "answer": 1,
+   "explanation": "Removed $=10^{-3}\\,\\text{mol}=0.1\\,\\text g$\nLeft $=1-0.1=0.9\\,\\text g$"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-5",
+   "body": "Which gas is not flammable?",
+   "options": [
+    "Propane",
+    "Hydrogen",
+    "Butane",
+    "Oxygen"
+   ],
+   "answer": 3,
+   "explanation": "Oxygen supports combustion but does not burn itself"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "The reaction $\\text{AB}_3(g)\\rightleftharpoons\\text{AB}(g)+\\text{B}_2(g)$; $\\Delta H=+ve$ takes place in a $2\\,\\text{L}$ flask and at equilibrium $40\\%$ of $\\text{AB}_3$ is dissociated. What is the value of $K_c$ for the reaction?",
+   "options": [
+    "$0.008\\,\\text{mol\\,L}^{-1}$",
+    "$0.133\\,\\text{mol\\,L}^{-1}$",
+    "$3.133\\,\\text{mol\\,L}^{-1}$",
+    "$0.08\\,\\text{mol\\,L}^{-1}$"
+   ],
+   "answer": 1,
+   "explanation": "Taking $1\\,\\text{mol}$ at the start,\n$K_c=\\frac{\\frac{0.4}2\\times\\frac{0.4}2}{\\frac{0.6}2}$\n$=0.133\\,\\text{mol\\,L}^{-1}$"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which of the following is a group that deactivates the benzene ring?",
+   "options": [
+    "$-\\text{NH}_2$",
+    "$-\\text{OH}$",
+    "$-\\text{CH}_3$",
+    "$-\\text{NO}_2$"
+   ],
+   "answer": 3,
+   "explanation": "$-\\text{NO}_2$ pulls electrons away from the ring"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "The volume of a fixed amount of gas at $1.0\\,\\text{atm}$ is $100\\,\\text{cm}^3$. At the same temperature, by how much must the pressure be increased to make its volume $50\\,\\text{cm}^3$?",
+   "options": [
+    "$4.0\\,\\text{atm}$",
+    "$2.0\\,\\text{atm}$",
+    "$1.0\\,\\text{atm}$",
+    "$0.5\\,\\text{atm}$"
+   ],
+   "answer": 2,
+   "explanation": "$P_2=\\frac{1\\times100}{50}=2\\,\\text{atm}$\nIncrease $=2-1=1\\,\\text{atm}$"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which of the following does not apply to benzene?",
+   "options": [
+    "Takes part in substitution reactions",
+    "Aromatic hydrocarbon",
+    "Exists as two isomers",
+    "Reacts to form three different compounds of formula $\\text{C}_6\\text{H}_4\\text{Cl}_2$"
+   ],
+   "answer": 2,
+   "explanation": "Because of resonance all C–C bonds of benzene are equal"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-4",
+   "body": "How many faradays of electricity are needed to electrolyse $1.0$ mole of $\\text{CuCl}_2$?",
+   "options": [
+    "$4.0$",
+    "$2.0$",
+    "$1.0$",
+    "$3.0$"
+   ],
+   "answer": 1,
+   "explanation": "$\\text{Cu}^{2+}+2e^-\\to\\text{Cu}$"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which of the following is a Lewis base?",
+   "options": [
+    "$\\text{NH}_2-\\text{NH}_2$",
+    "$\\text{BF}_3$",
+    "$\\text{XeF}_6$",
+    "$\\text{AlCl}_3$"
+   ],
+   "answer": 0,
+   "explanation": "The lone pair of N can be donated"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "Temporary hardness of water is usually removed-",
+   "options": [
+    "By boiling",
+    "By cooling",
+    "By reacting with soda",
+    "By reacting with lime"
+   ],
+   "answer": 0,
+   "explanation": "$\\text{Ca(HCO}_3)_2\\xrightarrow{\\Delta}\\text{CaCO}_3+\\text{H}_2\\text O+\\text{CO}_2$"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which of the following is not true?",
+   "options": [
+    "Hydrogen can have both positive and negative valency",
+    "$\\text{Ca}$ and $\\text{Ca}^{2+}$ have the same number of protons",
+    "The $\\text{O}_2$ molecule has two covalent bonds",
+    "$\\text{Fe}^{2+}$ and $\\text{Fe}^{3+}$ ions have the same number of electrons"
+   ],
+   "answer": 3,
+   "explanation": "$\\text{Fe}^{2+}$: $24$ electrons, $\\text{Fe}^{3+}$: $23$ electrons"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "How much water must be added to $250\\,\\text{mL}$ of $\\text{Na}_2\\text{CO}_3$ solution to reduce its concentration from $0.5\\,\\text{M}$ to $0.1\\,\\text{M}$?",
+   "options": [
+    "$500\\,\\text{mL}$",
+    "$1000\\,\\text{mL}$",
+    "$250\\,\\text{mL}$",
+    "$1250\\,\\text{mL}$"
+   ],
+   "answer": 1,
+   "explanation": "$V_2=\\frac{0.5\\times250}{0.1}=1250\\,\\text{mL}$\nWater $=1250-250=1000\\,\\text{mL}$"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "If the molecular mass of a solute is $106$, how many grams of solute are needed to make $250\\,\\text{mL}$ of its decimolar solution?",
+   "options": [
+    "$2.65\\,\\text{g}$",
+    "$10.6\\,\\text{g}$",
+    "$26.5\\,\\text{g}$",
+    "$1.06\\,\\text{g}$"
+   ],
+   "answer": 0,
+   "explanation": "$w=\\frac{SVM}{1000}$\n$=\\frac{0.1\\times250\\times106}{1000}=2.65\\,\\text g$"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-4",
+   "body": "Which will be reduced first?",
+   "options": [
+    "$\\text{Zn}^{2+}$",
+    "$\\text{Mg}^{2+}$",
+    "$\\text{Cu}^{2+}$",
+    "$\\text{Fe}^{2+}$"
+   ],
+   "answer": 2,
+   "explanation": "Cu is lowest in the activity series, so $\\text{Cu}^{2+}$ is reduced first"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Shows the Cannizzaro reaction-\n(i) $\\text{HCHO}$\n(ii) $\\text{C}_6\\text{H}_5\\text{CHO}$\n(iii) $\\text{CH}_3\\text{CHO}$\nWhich of the following is correct?",
+   "options": [
+    "ii, iii",
+    "i, ii",
+    "i, iii",
+    "All of these"
+   ],
+   "answer": 1,
+   "explanation": "Aldehydes without $\\alpha$-hydrogen give the Cannizzaro reaction"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "If the molecular mass of a solute is $m$, what is the concentration of its $0.1\\,\\text{M}$ solution in ppm?",
+   "options": [
+    "$m\\times10^3$ ppm",
+    "$0.1\\times m$ ppm",
+    "$m\\times10^2$ ppm",
+    "$10\\times m$ ppm"
+   ],
+   "answer": 2,
+   "explanation": "$0.1m\\,\\text{g/L}=0.1m\\times10^3\\,\\text{mg/L}$\n$=m\\times10^2$ ppm"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "Which of the following is a primary standard substance?",
+   "options": [
+    "$\\text{NaOH}$",
+    "$\\text{H}_2\\text{SO}_4$",
+    "$\\text{K}_2\\text{Cr}_2\\text{O}_7$",
+    "$\\text{KMnO}_4$"
+   ],
+   "answer": 2
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "Which is not true for an ideal gas?",
+   "options": [
+    "Obeys Charles's law",
+    "Obeys Raoult's law",
+    "$PV=nRT$",
+    "Obeys Boyle's law"
+   ],
+   "answer": 1,
+   "explanation": "Raoult's law is for the vapour pressure of solutions"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which reagent is used to distinguish ethyne from ethene?",
+   "options": [
+    "Tollens' reagent",
+    "Baeyer's reagent",
+    "Lucas reagent",
+    "Fehling's solution"
+   ],
+   "answer": 0,
+   "explanation": "The terminal H of ethyne gives a white $\\text{Ag}_2\\text C_2$ precipitate with Tollens' reagent; ethene does not\nBoth decolourize Baeyer's reagent (the book's answer key says (b), which is not right)"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "A straight line of slope $\\frac12$ is perpendicular to a second straight line through the point $(3,-2)$. Which of the following lines is parallel to the second line?",
+   "options": [
+    "$2y-x-3=0$",
+    "$y=2x-1$",
+    "$2y=-4x+3$",
+    "None of these"
+   ],
+   "answer": 2,
+   "explanation": "The slope of the second line $=-2$\nThe slope of $2y=-4x+3$ $=-2$"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-1",
+   "body": "Check whether the two mathematical statements below are correct and answer.\n(i) Increasing by $10\\%$ and then again by $5\\%$ is equivalent to increasing by $15\\%$ at the start.\n(ii) If the radius of a circle is doubled, the ratio of its area to its circumference doubles.",
+   "options": [
+    "Both i and ii are correct",
+    "i is correct, ii is wrong",
+    "ii is correct, i is wrong",
+    "Both i and ii are wrong"
+   ],
+   "answer": 2,
+   "explanation": "$1.1\\times1.05=1.155\\ne1.15$\n$\\frac{\\pi r^2}{2\\pi r}=\\frac r2$, so if $r$ doubles the ratio doubles too"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-4",
+   "body": "If a circle and a square have the same perimeter, which of the following is correct?",
+   "options": [
+    "The area of the circle is larger",
+    "The areas of the circle and square are equal",
+    "The area of the circle is $\\pi$ times the area of the square",
+    "The area of the square is larger"
+   ],
+   "answer": 0,
+   "explanation": "With perimeter $p$, circle $\\frac{p^2}{4\\pi}$, square $\\frac{p^2}{16}$\n$4\\pi<16$, so the circle is larger"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-1",
+   "body": "You are given $5$ taka for successfully doing a task. After that, for each task done successfully you are paid twice the pay of the task just before it. How much will you get for successfully doing the tenth task?",
+   "options": [
+    "$5120$ taka",
+    "$250$ taka",
+    "$2560$ taka",
+    "$100$ taka"
+   ],
+   "answer": 2,
+   "explanation": "$ar^9=5\\times2^9=2560$"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-9",
+   "body": "What is the maximum height of a body projected at velocity $u$ at an angle $\\alpha$ with the horizontal?",
+   "options": [
+    "$\\frac{u^2\\sin^2\\alpha}{2g}$",
+    "$\\frac{u^2}{2g}$",
+    "$\\frac{u\\sin\\alpha}{2g}$",
+    "None of these"
+   ],
+   "answer": 0,
+   "explanation": "$0=(u\\sin\\alpha)^2-2gH$\n$H=\\frac{u^2\\sin^2\\alpha}{2g}$"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-8",
+   "body": "If $f(x)=4^x$, what is the value of $f(x+1)-f(x)$?",
+   "options": [
+    "$2f(x)$",
+    "$4f(x)$",
+    "$3f(x)$",
+    "$4$"
+   ],
+   "answer": 2,
+   "explanation": "$4^{x+1}-4^x=3\\times4^x=3f(x)$"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "If the perimeter of a square is $20$, what is the perimeter of a square with $4$ times its area?",
+   "options": [
+    "$100$",
+    "$40$",
+    "$20$",
+    "None of these"
+   ],
+   "answer": 1,
+   "explanation": "Side $=5$, area $=25$\nNew area $=100$, side $=10$\nPerimeter $=40$"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-9",
+   "body": "Differentiate $e^{5x}$ with respect to $e^x$.",
+   "options": [
+    "$e^{5x}$",
+    "$5e^{5x}$",
+    "$e^x$",
+    "$5e^{4x}$"
+   ],
+   "answer": 3,
+   "explanation": "$\\frac{5e^{5x}}{e^x}=5e^{4x}$"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-9",
+   "body": "$f(x)$ is increasing at the point $x=a$ if",
+   "options": [
+    "$f'(a)=0$",
+    "$f'(a)>0$",
+    "$f'(a)\\ne0$",
+    "$f'(a)<0$"
+   ],
+   "answer": 1
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-4",
+   "body": "Which point lies on the circumference of the circle with centre $(4,3)$ and radius $7$?",
+   "options": [
+    "$(3,3)$",
+    "$(4,-4)$",
+    "$(3,4)$",
+    "$(3,-4)$"
+   ],
+   "answer": 1,
+   "explanation": "$(4-4)^2+(-4-3)^2=49=7^2$"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-1",
+   "body": "If $0<a<b<c<d$, which of the following is the greatest?",
+   "options": [
+    "$\\frac{a+d}{b+c}$",
+    "$\\frac{b+c}{a+d}$",
+    "$\\frac{a+b}{c+d}$",
+    "$\\frac{c+d}{a+b}$"
+   ],
+   "answer": 3,
+   "explanation": "The numerator is the largest and the denominator the smallest"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-8",
+   "body": "If $3=k\\cdot2^r$ and $15=k\\cdot4^r$, what is $r$?",
+   "options": [
+    "$\\log_52$",
+    "$\\log_25$",
+    "$\\frac52$",
+    "None of these"
+   ],
+   "answer": 1,
+   "explanation": "Dividing, $5=2^r$\n$r=\\log_25$"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-1",
+   "body": "As a decimal number, what is the sum of all the digits of the product $2^{2024}\\times5^{2026}$?",
+   "options": [
+    "$9$",
+    "$8$",
+    "$7$",
+    "None of these"
+   ],
+   "answer": 2,
+   "explanation": "$=25\\times10^{2024}$\nSum of digits $=2+5=7$"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-6",
+   "body": "For a real number $x$, if $\\sec x-\\tan x=2$, then $\\sec x+\\tan x=?$",
+   "options": [
+    "$0.3$",
+    "$0.4$",
+    "$0.5$",
+    "$0.1$"
+   ],
+   "answer": 2,
+   "explanation": "$\\sec^2x-\\tan^2x=1$\n$\\sec x+\\tan x=\\frac12=0.5$"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "Two squares $B$ and $C$ lie inside a larger square (shown in the figure). If the areas of $B$ and $C$ are $49$ and $4$ square units respectively, what is the area of the shaded part?",
+   "options": [
+    "$53$",
+    "$32$",
+    "$81$",
+    "$28$"
+   ],
+   "answer": 3,
+   "explanation": "Side of the large square $=7+2=9$\nShaded part $=81-49-4=28$",
+   "figure_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 156 156\" width=\"156\" height=\"156\" font-family=\"'Hind Siliguri','Noto Sans Bengali',serif\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><polygon points=\"6.0,150.0 150.0,150.0 150.0,38.0 118.0,38.0 118.0,118.0 6.0,118.0\" fill=\"#c9c9c9\"/><polyline points=\"6.0,150.0 150.0,150.0 150.0,6.0 6.0,6.0 6.0,150.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polyline points=\"6.0,118.0 118.0,118.0 118.0,6.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polyline points=\"118.0,38.0 150.0,38.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><text x=\"62.0\" y=\"66.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">B</text><text x=\"134.0\" y=\"26.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">C</text></svg>",
+   "figure_tikz": "\\begin{tikzpicture}\n\\fill[gray!45] (0,0) -- (3.6,0) -- (3.6,2.8) -- (2.8,2.8) -- (2.8,0.8) -- (0,0.8) -- cycle;\n\\draw (0,0) -- (3.6,0) -- (3.6,3.6) -- (0,3.6) -- (0,0);\n\\draw (0,0.8) -- (2.8,0.8) -- (2.8,3.6);\n\\draw (2.8,2.8) -- (3.6,2.8);\n\\node at (1.4,2.2) {B};\n\\node at (3.2,3.2) {C};\n\\end{tikzpicture}"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-5",
+   "body": "What is the units digit of the sum of the finite series below? $1!+2!+4!+6!+\\cdots+24!$",
+   "options": [
+    "$4$",
+    "$7$",
+    "$5$",
+    "None of these"
+   ],
+   "answer": 1,
+   "explanation": "From $6!$ on, every term has units digit $0$\n$1+2+24=27$, units digit $7$"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-1",
+   "body": "For what values of $p$ is the matrix $\\begin{pmatrix}p+4&8\\\\2&p-2\\end{pmatrix}$ singular?",
+   "options": [
+    "$-6,\\,4$",
+    "$-4,\\,6$",
+    "$-4,\\,2$",
+    "None of these"
+   ],
+   "answer": 0,
+   "explanation": "$(p+4)(p-2)-16=0$\n$p^2+2p-24=0$\n$p=-6,\\;4$"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-8",
+   "body": "The square of the resultant of two equal forces is $3$ times the product of the forces. What is the angle between the forces?",
+   "options": [
+    "$120^\\circ$",
+    "$60^\\circ$",
+    "$30^\\circ$",
+    "None of these"
+   ],
+   "answer": 1,
+   "explanation": "$2P^2(1+\\cos\\alpha)=3P^2$\n$\\cos\\alpha=\\frac12$\n$\\alpha=60^\\circ$"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-3",
+   "body": "If $1-i=a+ib$, what is the value of $a^2+b^2$?",
+   "options": [
+    "$4$",
+    "$2$",
+    "$3$",
+    "$5$"
+   ],
+   "answer": 1,
+   "explanation": "$a=1,\\;b=-1$\n$a^2+b^2=2$"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-5",
+   "body": "After every member of a club played one round of chess with every other member, $19$ games had a winner and loser and the other $17$ were drawn. How many members does the club have?",
+   "options": [
+    "$12$",
+    "$8$",
+    "$9$",
+    "None of these"
+   ],
+   "answer": 2,
+   "explanation": "${}^nC_2=19+17=36$\n$n(n-1)=72$\n$n=9$"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-9",
+   "body": "For what value of $a$ does the tangent to the curve $y=ax(1-x)$ at the origin make an angle of $60^\\circ$ with the $x$-axis?",
+   "options": [
+    "$1$",
+    "$\\frac1{\\sqrt3}$",
+    "$3$",
+    "$\\sqrt3$"
+   ],
+   "answer": 3,
+   "explanation": "$\\frac{dy}{dx}=a-2ax$\nAt $x=0$, $a=\\tan60^\\circ=\\sqrt3$"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-10",
+   "body": "$\\int_2^3\\frac{x^2}4\\,dx=?$",
+   "options": [
+    "$\\frac{17}{12}$",
+    "$\\frac54$",
+    "$\\frac{19}{12}$",
+    "None of these"
+   ],
+   "answer": 2,
+   "explanation": "$=\\left[\\frac{x^3}{12}\\right]_2^3=\\frac{27-8}{12}=\\frac{19}{12}$"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-10",
+   "body": "What is the area of the shaded part in the figure shown?",
+   "options": [
+    "$\\frac54$",
+    "$\\frac{19}{12}$",
+    "$\\frac{17}{12}$",
+    "None of these"
+   ],
+   "answer": 2,
+   "explanation": "$A=\\int_2^3\\left(3-\\frac{x^2}4\\right)dx$\n$=3-\\frac{19}{12}=\\frac{17}{12}$",
+   "figure_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 181 192\" width=\"181\" height=\"192\" font-family=\"'Hind Siliguri','Noto Sans Bengali',serif\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><polygon points=\"101.5,46.0 141.5,46.0 141.5,76.0 139.5,79.0 137.5,81.9 135.5,84.8 133.5,87.6 131.5,90.4 129.5,93.1 127.5,95.8 125.5,98.4 123.5,101.0 121.5,103.5 119.5,106.0 117.5,108.4 115.5,110.8 113.5,113.1 111.5,115.4 109.5,117.6 107.5,119.8 105.5,121.9 103.5,124.0 101.5,126.0\" fill=\"#c9c9c9\"/><polyline points=\"21.5,166.0 161.5,166.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polygon points=\"161.5,166.0 153.5,162.8 153.5,169.2\" fill=\"#111\"/><polyline points=\"21.5,166.0 21.5,26.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polygon points=\"21.5,26.0 18.3,34.0 24.7,34.0\" fill=\"#111\"/><polyline points=\"21.5,46.0 141.5,46.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polyline points=\"21.5,166.0 24.7,165.9 27.9,165.7 31.1,165.4 34.3,165.0 37.5,164.4 40.7,163.7 43.9,162.9 47.1,161.9 50.3,160.8 53.5,159.6 56.7,158.3 59.9,156.8 63.1,155.2 66.3,153.5 69.5,151.6 72.7,149.6 75.9,147.5 79.1,145.3 82.3,142.9 85.5,140.4 88.7,137.8 91.9,135.0 95.1,132.1 98.3,129.1 101.5,126.0 104.7,122.7 107.9,119.3 111.1,115.8 114.3,112.2 117.5,108.4 120.7,104.5 123.9,100.5 127.1,96.3 130.3,92.0 133.5,87.6 136.7,83.1 139.9,78.4 143.1,73.6 146.3,68.7 149.5,63.6\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.95\" stroke-linejoin=\"round\"/><polyline points=\"101.5,166.0 101.5,46.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\" stroke-dasharray=\"7 5\"/><polyline points=\"141.5,166.0 141.5,46.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\" stroke-dasharray=\"7 5\"/><text x=\"101.5\" y=\"180.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">2</text><text x=\"141.5\" y=\"180.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">3</text><text x=\"11.5\" y=\"50.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">3</text><text x=\"169.5\" y=\"170.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">x</text><text x=\"19.5\" y=\"22.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">y</text><text x=\"69.5\" y=\"42.1\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">y = 3</text><text x=\"62.3\" y=\"134.1\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">y = x²/4</text></svg>",
+   "figure_tikz": "\\begin{tikzpicture}\n\\fill[gray!45] (2,3) -- (3,3) -- (3,2.25) -- (2.95,2.18) -- (2.9,2.1) -- (2.85,2.03) -- (2.8,1.96) -- (2.75,1.89) -- (2.7,1.82) -- (2.65,1.76) -- (2.6,1.69) -- (2.55,1.63) -- (2.5,1.56) -- (2.45,1.5) -- (2.4,1.44) -- (2.35,1.38) -- (2.3,1.32) -- (2.25,1.27) -- (2.2,1.21) -- (2.15,1.16) -- (2.1,1.1) -- (2.05,1.05) -- (2,1) -- cycle;\n\\draw[->,>=stealth] (0,0) -- (3.5,0);\n\\draw[->,>=stealth] (0,0) -- (0,3.5);\n\\draw (0,3) -- (3,3);\n\\draw (0,0) -- (0.08,0) -- (0.16,0.01) -- (0.24,0.01) -- (0.32,0.03) -- (0.4,0.04) -- (0.48,0.06) -- (0.56,0.08) -- (0.64,0.1) -- (0.72,0.13) -- (0.8,0.16) -- (0.88,0.19) -- (0.96,0.23) -- (1.04,0.27) -- (1.12,0.31) -- (1.2,0.36) -- (1.28,0.41) -- (1.36,0.46) -- (1.44,0.52) -- (1.52,0.58) -- (1.6,0.64) -- (1.68,0.71) -- (1.76,0.77) -- (1.84,0.85) -- (1.92,0.92) -- (2,1) -- (2.08,1.08) -- (2.16,1.17) -- (2.24,1.25) -- (2.32,1.35) -- (2.4,1.44) -- (2.48,1.54) -- (2.56,1.64) -- (2.64,1.74) -- (2.72,1.85) -- (2.8,1.96) -- (2.88,2.07) -- (2.96,2.19) -- (3.04,2.31) -- (3.12,2.43) -- (3.2,2.56);\n\\draw[dashed] (2,0) -- (2,3);\n\\draw[dashed] (3,0) -- (3,3);\n\\node at (2,-0.25) {2};\n\\node at (3,-0.25) {3};\n\\node at (-0.25,3) {3};\n\\node at (3.7,0) {x};\n\\node at (-0.05,3.7) {y};\n\\node at (1.2,3.22) {y = 3};\n\\node at (1.02,0.92) {$y=\\frac{x^2}{4}$};\n\\end{tikzpicture}"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-11",
+   "body": "The gene of which bacterium is included in the genome of Bt brinjal?",
+   "options": [
+    "Bacillus subtilis",
+    "Bacillus cereus",
+    "Bacillus thuringiensis",
+    "Bacillus coagulans"
+   ],
+   "answer": 2
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "Which is a unique feature of animal cells compared with plant cells?",
+   "options": [
+    "Use lysosomes for intracellular digestion",
+    "Rigid cell wall",
+    "Large central vacuole",
+    "Carry out photosynthesis through chloroplasts"
+   ],
+   "answer": 0
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "body": "Where are blood cells mainly made?",
+   "options": [
+    "Liver",
+    "Bone marrow",
+    "Spleen",
+    "Heart"
+   ],
+   "answer": 1
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-5",
+   "body": "Which disease is caused by heavy smoking?",
+   "options": [
+    "Typhoid",
+    "Dengue",
+    "Diarrhoea",
+    "Bronchitis"
+   ],
+   "answer": 3
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-3",
+   "body": "Which vitamin is water-soluble?",
+   "options": [
+    "Vitamin D",
+    "Vitamin K",
+    "Vitamin A",
+    "Vitamin B complex"
+   ],
+   "answer": 3,
+   "explanation": "Water-soluble: B complex and C\nFat-soluble: A, D, E, K"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-5",
+   "body": "What is the chloride shift?",
+   "options": [
+    "The process of haemoglobin binding with oxygen",
+    "Exchange of oxygen and carbon dioxide in the lungs",
+    "Exchange of $\\text{HCO}_3^-$ and $\\text{Cl}^-$ ions across the RBC membrane",
+    "Movement of white blood cells to sites of infection"
+   ],
+   "answer": 2
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "Which of the following is not correct about the cell wall?",
+   "options": [
+    "The cell wall gives rigidity and strength to the plant cell",
+    "The plant cell wall is mainly made of cellulose",
+    "The cell wall controls the flow of ions and nutrients into the cell",
+    "The cell wall is absent in animal cells"
+   ],
+   "answer": 2,
+   "explanation": "The plasma membrane controls the flow of ions and nutrients"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-2",
+   "body": "In which phase of cell division are all chromosomes positioned at the equator of the spindle?",
+   "options": [
+    "Telophase",
+    "Prometaphase",
+    "Metaphase",
+    "Anaphase"
+   ],
+   "answer": 2
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "What is a starch-storing plastid called?",
+   "options": [
+    "Aleuroplast",
+    "Rhodoplast",
+    "Amyloplast",
+    "Elaioplast"
+   ],
+   "answer": 2
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "Which is correct about the structural difference between DNA and RNA?",
+   "options": [
+    "RNA is a double-stranded molecule with a deoxyribose sugar backbone, DNA is a single-stranded molecule with a ribose sugar backbone",
+    "RNA is a single-stranded molecule with a ribose sugar backbone, DNA is a double-stranded molecule with a deoxyribose sugar backbone",
+    "RNA and DNA are both single-stranded; RNA has thymine, DNA has uracil",
+    "RNA and DNA are both double-stranded but differ in their sugar backbone"
+   ],
+   "answer": 1
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-3",
+   "body": "If BMI is more than 25, which category does it fall in?",
+   "options": [
+    "Thin",
+    "Normal weight",
+    "Overweight",
+    "Underweight"
+   ],
+   "answer": 2,
+   "explanation": "Normal BMI: $18.5-24.9$"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-5",
+   "body": "Which is the path of air into the lungs?",
+   "options": [
+    "Bronchi → trachea → larynx → alveoli",
+    "Trachea → larynx → bronchi → alveoli",
+    "Larynx → bronchi → trachea → alveoli",
+    "Larynx → trachea → bronchi → alveoli"
+   ],
+   "answer": 3
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-2",
+   "body": "Which cells cover the whole of the epidermis of Hydra?",
+   "options": [
+    "Flagellated cells",
+    "Musculo-epithelial cells",
+    "Pseudopodial cells",
+    "Amoeboid cells"
+   ],
+   "answer": 1
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "A large molecule is collected and broken down, and uracil is found in it. Which of the following is not correct about this molecule?",
+   "options": [
+    "It has a sugar-phosphate backbone",
+    "It is usually in double-helix form",
+    "It is a nucleic acid",
+    "It can copy itself without enzymes"
+   ],
+   "answer": 1,
+   "explanation": "Uracil is found in RNA; RNA is usually single-stranded"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-4",
+   "body": "Which is not false about viruses?",
+   "options": [
+    "Viruses have no metabolic enzymes, but they have genetic material",
+    "All viruses have a lipid envelope derived from the host",
+    "Using the host cell's ribosomes, viruses can multiply independently",
+    "The viral genome is always attached to a small genome"
+   ],
+   "answer": 0
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "Which of the following is not a function of the Golgi body?",
+   "options": [
+    "Producing proteins",
+    "Making ribosomes",
+    "Making vitamins",
+    "Making lysosomes"
+   ],
+   "answer": 1,
+   "explanation": "Ribosomes are made in the nucleolus"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-11",
+   "body": "Which statement correctly describes the role of restriction enzymes in recombinant DNA technology?",
+   "options": [
+    "Cuts the desired DNA (target DNA) at a specific sequence, producing sticky ends",
+    "Joins DNA with the plasmid vector",
+    "Amplifies the DNA sequence",
+    "Causes mutations in the desired DNA (target DNA)"
+   ],
+   "answer": 0,
+   "explanation": "The ligase enzyme does the joining"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "Which of the following is not correct about mitochondria?",
+   "options": [
+    "They are the site of photosynthesis",
+    "They control programmed cell death (apoptosis)",
+    "They are the site of cellular respiration",
+    "They have their own DNA"
+   ],
+   "answer": 0,
+   "explanation": "Photosynthesis takes place in chloroplasts"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-4",
+   "body": "What is the difference between the lytic and lysogenic cycles of bacteriophage?",
+   "options": [
+    "In the lytic cycle viral DNA joins the host genome; in the lysogenic cycle the host cell is destroyed at once",
+    "The lytic cycle infects only eukaryotic cells; the lysogenic cycle infects prokaryotic cells",
+    "In the lytic cycle the host cell is destroyed at once; in the lysogenic cycle viral DNA joins the host genome without immediate harm",
+    "The lytic cycle uses reverse transcriptase; the lysogenic cycle does not"
+   ],
+   "answer": 2
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-11",
+   "body": "CRISPR technology has revolutionized genetic engineering. Which application of this technology is most likely to be unethical?",
+   "options": [
+    "Changing hereditary traits by altering the cells of a human embryo",
+    "Correcting genetic defects in cells to treat cystic fibrosis",
+    "Altering the genome of crops to increase yield and drought resistance",
+    "Studying gene function in model organisms such as mice"
+   ],
+   "answer": 0
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "body": "The plasma of which of the following blood groups has no antibodies against A or B antigens?",
+   "options": [
+    "O",
+    "A",
+    "AB",
+    "B"
+   ],
+   "answer": 2,
+   "explanation": "Group AB has both antigens, so it has no antibodies"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "Which of the following is considered a prokaryotic cell?",
+   "options": [
+    "Animal",
+    "Fungus",
+    "Bacterium",
+    "Plant"
+   ],
+   "answer": 2
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "Which of the following is not correct about the plasma membrane?",
+   "options": [
+    "The molecules forming the plasma membrane have one water-loving end and one water-repelling end",
+    "The functions of the proteins in the plasma membrane include transport, and acting as receptors and enzymes",
+    "The plasma membrane is impermeable to all kinds of molecules",
+    "The plasma membrane is made of a phospholipid bilayer"
+   ],
+   "answer": 2,
+   "explanation": "The plasma membrane is semi-permeable"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "Two identical plants were grown separately under red and green light. After growing for the same time, the plant under red light looked fresher and stronger. What is the best explanation of this observation?",
+   "options": [
+    "Green light speeds up photosynthesis by increasing the efficiency of the electron transport chain",
+    "Red light is absorbed more effectively by chlorophyll and stimulates photosynthesis",
+    "Chlorophyll reflects red light, so it cannot use it effectively for photosynthesis",
+    "Chlorophyll absorbs green light more effectively than red light"
+   ],
+   "answer": 1
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-8",
+   "body": "Which of the following shows the correct order from simple to complex?",
+   "options": [
+    "Organ system, organ, tissue, cell",
+    "Cell, tissue, organ, organ system",
+    "Tissue, cell, organ, organ system",
+    "Cell, organ, tissue, organ system"
+   ],
+   "answer": 1
+  }
+ ]
+}
