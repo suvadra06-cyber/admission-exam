@@ -1,5 +1,5 @@
 import { sb, configured, $, h, getUser, getProfile, renderTopbar, signIn, googleIcon, notConfiguredBox, fmtMarks, toast, errText,
-  isExaminer, isAdmin, logoMark, themeButton, icon, bnNum, codeFrom, APP_VERSION } from './common.js';
+  isExaminer, isAdmin, logoMark, themeButton, icon, bnNum, codeFrom, qparam, APP_VERSION } from './common.js';
 import { bankSets } from './bank.js';
 import { UNIS, CHAPTER_NAME } from './syllabus.js';
 
@@ -67,7 +67,10 @@ async function main() {
   if (profile && profile.onboarded === false && !isExaminer(profile) && !profile.suspended) { document.body.classList.add('at-auth'); app.append(roleScreen(profile)); return; }
 
   const first = (profile?.full_name || user.user_metadata?.full_name || '').split(' ')[0];
-  if (isExaminer(profile)) return teacherHome(user, profile, first);
+  // the owner can look at the students' home (suggestions, exams) without being able to sit anything
+  const peek = profile?.role === 'owner' && qparam('view') === 'student';
+  if (isExaminer(profile) && !peek) return teacherHome(user, profile, first);
+  if (peek) app.append(h('div', { class: 'card notice' }, 'তুমি শিক্ষার্থীর চোখে হোম দেখছ। ', h('a', { href: 'index.html' }, 'নিজের হোমে ফেরো')));
   const streak = h('a', { class: 'streak hidden', href: 'me.html' }, icon('flame'), h('b', {}));
   app.append(h('div', { class: 'hello' }, h('h1', {}, first ? `হ্যালো, ${first}` : 'হ্যালো'), streak));
   const progressP = sb.rpc('ex_my_progress').then(({ data }) => data, () => null);
@@ -186,7 +189,7 @@ async function teacherHome(user, profile, first) {
     tile('v', 'admin.html?new=1', 'pen', 'নতুন পরীক্ষা'), tile('m', 'admin.html', 'grid', admin ? 'সব পরীক্ষা' : 'আমার পরীক্ষা'),
     tile('s', 'community.html', 'people', 'কমিউনিটি'), admin ? tile('p', 'bank.html', 'bank', 'প্রশ্নব্যাংক') : tile('p', 'doubt.html', 'help', 'প্রশ্ন জিজ্ঞাসা')));
   await notices();
-  if (owner) ownerFeed();
+  if (owner) { app.append(h('p', { class: 'small', style: 'margin:-4px 0 0' }, h('a', { href: 'index.html?view=student' }, 'শিক্ষার্থীরা হোমে কী দেখে, দেখো'))); ownerFeed(); }
   let q = sb.from('ex_exams').select('id, title, status, live, starts_at, created_by').order('created_at', { ascending: false }).limit(admin ? 8 : 20);
   if (!admin) q = q.eq('created_by', user.id);
   const [{ data: exams }, { data: stats }] = await Promise.all([q, sb.rpc('ex_exam_stats')]);
