@@ -1,0 +1,521 @@
+{
+ "set": {
+  "id": "gst-a-2425-en",
+  "uni": "gst",
+  "unit": "A",
+  "year": 2024,
+  "label": "GST A Unit 2024-25",
+  "source": "https://sattacademy.com/গুচ্ছ-বিশ্ববিদ্যালয়-gst-a-ইউনিট-বিজ্ঞান-শাখা-সেশন-২০২৪-২৫-09-05-2025/all/mcq-questions",
+  "origin": "past",
+  "live": true,
+  "pattern": {
+   "lang": "en"
+  }
+ },
+ "questions": [
+  {
+   "subject": "phy",
+   "chapter": "p2-6",
+   "body": "The radii of curvature of the two surfaces of a biconcave lens are 30 cm and 20 cm and its refractive index is 1.5. What is its focal length?",
+   "options": [
+    "$-20$ cm",
+    "$-22$ cm",
+    "$-24$ cm",
+    "$-26$ cm"
+   ],
+   "answer": 2
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "The moment of inertia of a wheel is 10 kg m$^2$. What torque is needed to produce an angular acceleration of 10 rad s$^{-2}$?",
+   "options": [
+    "$10$ N m",
+    "$100$ N m",
+    "$150$ N m",
+    "$200$ N m"
+   ],
+   "answer": 1
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-8",
+   "body": "A spring of spring constant $k$ is cut into four equal pieces. What is the spring constant of each piece?",
+   "options": [
+    "$\\frac k4$",
+    "$\\frac k2$",
+    "$2k$",
+    "$4k$"
+   ],
+   "answer": 3
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-7",
+   "body": "Eight raindrops of equal radius are falling with a terminal velocity of 8 cm s$^{-1}$. If they combine into one big drop, what is its terminal velocity?",
+   "options": [
+    "$16$ cm s$^{-1}$",
+    "$8$ cm s$^{-1}$",
+    "$32$ cm s$^{-1}$",
+    "$4$ cm s$^{-1}$"
+   ],
+   "answer": 2
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-2",
+   "body": "For what value of $m$ will $\\vec A=m\\hat i-2\\hat j+\\hat k$, $\\vec B=\\hat i-3\\hat j+5\\hat k$ and $\\vec C=2\\hat i+\\hat j-4\\hat k$ form a right-angled triangle?",
+   "options": [
+    "$2$",
+    "$3$",
+    "$4$",
+    "None of these"
+   ],
+   "answer": 1
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-3",
+   "body": "A ball is released from a height of 60 m, and at the same instant another ball is thrown vertically upward from the ground at 30 m s$^{-1}$. After how long will the two balls meet?",
+   "options": [
+    "$1$ s",
+    "$1.5$ s",
+    "$2$ s",
+    "$0.5$ s"
+   ],
+   "answer": 2
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "What is the change in entropy when the temperature of 3 kg of water is raised from $0^\\circ$C to $10^\\circ$C? ($c=4200$ J kg$^{-1}$K$^{-1}$)",
+   "options": [
+    "$453$ J K$^{-1}$",
+    "$101$ J K$^{-1}$",
+    "$151$ J K$^{-1}$",
+    "$602$ J K$^{-1}$"
+   ],
+   "answer": 0
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-9",
+   "body": "If the energy of the first Bohr orbit of the hydrogen atom is $-13.6$ eV, what is the energy of the second orbit?",
+   "options": [
+    "$-6.8$ eV",
+    "$-3.4$ eV",
+    "$-27.2$ eV",
+    "$-4.7$ eV"
+   ],
+   "answer": 1
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "At what temperature will the reading on the Fahrenheit scale be 10 more than the reading on the Celsius scale?",
+   "options": [
+    "$-27.5^\\circ$C",
+    "$-27.5^\\circ$F",
+    "$27.5^\\circ$C",
+    "$27.5^\\circ$F"
+   ],
+   "answer": 0
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-9",
+   "body": "What is the process called in which two light nuclei combine to form a heavier nucleus?",
+   "options": [
+    "Nuclear fusion",
+    "Chain reaction",
+    "Nuclear fission",
+    "None of these"
+   ],
+   "answer": 0
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-8",
+   "body": "What would be the mass of a body moving at the speed of light?",
+   "options": [
+    "$0$",
+    "Unchanged",
+    "Infinite",
+    "$10$ g"
+   ],
+   "answer": 2
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-6",
+   "body": "The refractive indices of water and glass with respect to air are $\\frac43$ and $\\frac32$ respectively. What is the refractive index of water with respect to glass?",
+   "options": [
+    "$\\frac32$",
+    "$2$",
+    "$\\frac89$",
+    "$\\frac98$"
+   ],
+   "answer": 2
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "body": "If the kinetic energy of a body increases by $300\\%$, by what percentage does its momentum increase?",
+   "options": [
+    "$100\\%$",
+    "$150\\%$",
+    "$200\\%$",
+    "$400\\%$"
+   ],
+   "answer": 0
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "Which element has the highest number of unpaired electrons?",
+   "options": [
+    "Oxygen",
+    "Nitrogen",
+    "Chromium",
+    "Copper"
+   ],
+   "answer": 2
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "An aldehyde gives a red precipitate with Fehling's solution. What type of reaction is this?",
+   "options": [
+    "Addition reaction",
+    "Redox reaction",
+    "Elimination reaction",
+    "Substitution reaction"
+   ],
+   "answer": 1
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-4",
+   "body": "Which is not an oxidising agent?",
+   "options": [
+    "$\\mathrm{MnO_2}$",
+    "CO",
+    "$\\mathrm{I_2}$",
+    "$\\mathrm{H_2O_2}$"
+   ],
+   "answer": 1
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "$\\mathrm{CH_3Br+C_6H_5Br+Na}$ (dry ether, heat) → R; what is R?",
+   "options": [
+    "$\\mathrm{C_6H_5CH_2Na}$",
+    "$\\mathrm{C_6H_5CH_3}$",
+    "$\\mathrm{C_6H_5CH{=}CH_2}$",
+    "$\\mathrm{C_6H_{12}}$"
+   ],
+   "answer": 1
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "At the same temperature and pressure, how many grams of $\\mathrm{H_2S}$ have the same volume as 56.0 g of $\\mathrm{N_2}$?",
+   "options": [
+    "$56.0$ g",
+    "$68.0$ g",
+    "$28.0$ g",
+    "$34.0$ g"
+   ],
+   "answer": 1
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which compound undergoes nucleophilic substitution reaction?",
+   "options": [
+    "Ethyl chloride",
+    "Chlorobenzene",
+    "Ethene",
+    "Ethanal"
+   ],
+   "answer": 0
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which gives a white precipitate with ammoniacal silver nitrate solution?",
+   "options": [
+    "$\\mathrm{CH_3CH_2CH{=}CH_2}$",
+    "$\\mathrm{CH_3CH_2C{\\equiv}CH}$",
+    "$\\mathrm{CH_3C{\\equiv}CCH_3}$",
+    "$\\mathrm{CH_3CH_2CH_2CH_3}$"
+   ],
+   "answer": 1
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "Which is responsible for the temporary hardness of water?",
+   "options": [
+    "$\\mathrm{FeSO_4}$",
+    "$\\mathrm{Mg(HCO_3)_2}$",
+    "NaCl",
+    "$\\mathrm{CaCl_2}$"
+   ],
+   "answer": 1
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which compound gives the carbylamine reaction?",
+   "options": [
+    "$\\mathrm{C_2H_5NH_2}$",
+    "$\\mathrm{(CH_3)_2NH}$",
+    "$\\mathrm{(CH_3)_3N}$",
+    "$\\mathrm{C_6H_5NHCH_3}$"
+   ],
+   "answer": 0
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which is a polar molecule?",
+   "options": [
+    "$\\mathrm{CO_2}$",
+    "$\\mathrm{BF_3}$",
+    "$\\mathrm{NH_3}$",
+    "$\\mathrm{CCl_4}$"
+   ],
+   "answer": 2
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "What is the mole fraction of $\\mathrm{CH_4}$ in a mixture of 4.0 g of $\\mathrm{CH_4}$ and 24.0 g of $\\mathrm{O_2}$?",
+   "options": [
+    "$0.25$",
+    "$0.33$",
+    "$0.50$",
+    "$0.75$"
+   ],
+   "answer": 0
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which compound has the highest boiling point?",
+   "options": [
+    "$\\mathrm{C_2H_6}$",
+    "$\\mathrm{C_2H_5OH}$",
+    "$\\mathrm{CH_3OCH_3}$",
+    "$\\mathrm{CH_3OH}$"
+   ],
+   "answer": 1
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which is used to detect the phenolic –OH group?",
+   "options": [
+    "$\\mathrm{FeCl_3}$",
+    "Na",
+    "Zn + HCl",
+    "$\\mathrm{NaHCO_3}$"
+   ],
+   "answer": 0
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which compound gives the iodoform reaction?",
+   "options": [
+    "$\\mathrm{CH_3COOH}$",
+    "$\\mathrm{CH_3CH(OH)CH_3}$",
+    "$\\mathrm{CH_3CONH_2}$",
+    "$\\mathrm{CH_3CH_2CHO}$"
+   ],
+   "answer": 1
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-4",
+   "body": "In the reaction $\\mathrm{CuSO_4+KI\\to Cu_2I_2+I_2+K_2SO_4}$, which is the reducing agent?",
+   "options": [
+    "$\\mathrm{Cu^{2+}}$",
+    "$\\mathrm{I_2}$",
+    "$\\mathrm{I^-}$",
+    "$\\mathrm{K^+}$"
+   ],
+   "answer": 2
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-3",
+   "body": "If $z^2=5+12i$, then $z$ = ?",
+   "options": [
+    "$\\pm(3+2i)$",
+    "$\\pm4i$",
+    "$7i$",
+    "$\\pm(1-2i)$"
+   ],
+   "answer": 0
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "What angle does the line $\\sqrt3y-x+5=0$ make with the $y$-axis?",
+   "options": [
+    "$45^\\circ$",
+    "$60^\\circ$",
+    "$30^\\circ$",
+    "$90^\\circ$"
+   ],
+   "answer": 1
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-10",
+   "body": "$\\int_{-3}^{-2}(x+|x|)\\,dx$ = ?",
+   "options": [
+    "$3$",
+    "$-3$",
+    "$1$",
+    "$0$"
+   ],
+   "answer": 3
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-9",
+   "body": "What is the velocity after 5 s of a body starting from rest with a uniform acceleration of 5 ft s$^{-2}$?",
+   "options": [
+    "$5$ ft s$^{-1}$",
+    "$10$ ft s$^{-1}$",
+    "$15$ ft s$^{-1}$",
+    "$25$ ft s$^{-1}$"
+   ],
+   "answer": 3
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-4",
+   "body": "If the difference of the roots of $x^2+px+q=0$ is 1, then $p^2+4q^2$ = ?",
+   "options": [
+    "$1+4q^2$",
+    "$(1+2q)^2$",
+    "$2p+q$",
+    "$4q^2$"
+   ],
+   "answer": 1
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-8",
+   "body": "If $f(x)=\\sqrt{x-3}$, then $f^{-1}(2)$ = ?",
+   "options": [
+    "$3$",
+    "$5$",
+    "$7$",
+    "$-7$"
+   ],
+   "answer": 2
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-6",
+   "body": "Which is the equation of the directrix of the parabola $x^2+12y=0$?",
+   "options": [
+    "$x=3$",
+    "$y=3$",
+    "$x=-3$",
+    "$y=-3$"
+   ],
+   "answer": 1
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-7",
+   "body": "$\\cos\\left(\\frac\\pi2+\\cos^{-1}x\\right)$ = ?",
+   "options": [
+    "$-x$",
+    "$-\\sqrt{1-x^2}$",
+    "$x$",
+    "$\\sqrt{1-x^2}$"
+   ],
+   "answer": 1
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-6",
+   "body": "What is the eccentricity of the ellipse $\\frac{x^2}{25}+\\frac{y^2}{9}=1$?",
+   "options": [
+    "$\\frac45$",
+    "$\\frac79$",
+    "$\\frac54$",
+    "None of these"
+   ],
+   "answer": 0
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-4",
+   "body": "If $\\alpha,\\beta$ are the roots of $x^2-x+1=0$, then $\\alpha^3+\\beta^3$ = ?",
+   "options": [
+    "$2$",
+    "$-2$",
+    "$3$",
+    "$-3$"
+   ],
+   "answer": 1
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-4",
+   "body": "What is the radius of the circle $x^2+y^2+10y=0$?",
+   "options": [
+    "$4$",
+    "$5$",
+    "$6$",
+    "$7$"
+   ],
+   "answer": 1
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "What is the length of the part of the line $4x+3y=12$ intercepted between the axes?",
+   "options": [
+    "$2$",
+    "$3$",
+    "$4$",
+    "$5$"
+   ],
+   "answer": 3
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-6",
+   "body": "If the parabola $y^2=4px$ passes through the point $(3,-2)$, where is its focus?",
+   "options": [
+    "$(4,0)$",
+    "$(\\frac14,0)$",
+    "$(3,0)$",
+    "$(\\frac13,0)$"
+   ],
+   "answer": 3
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-4",
+   "body": "If the circle $x^2+y^2-4x-6y+c=0$ touches the $x$-axis, then $c$ = ?",
+   "options": [
+    "$3$",
+    "$4$",
+    "$5$",
+    "None of these"
+   ],
+   "answer": 1
+  }
+ ]
+}

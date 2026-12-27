@@ -1,0 +1,1317 @@
+{
+ "set": {
+  "id": "buet-pre-2425-en",
+  "uni": "buet",
+  "unit": "প্রাক-নির্বাচনি",
+  "year": 2024,
+  "label": "BUET Preliminary 2024-25",
+  "source": "BUET প্রশ্নব্যাংক (উদ্ভাস), পৃ. ১৩-১৮",
+  "pattern": {
+   "mark": 1,
+   "neg": 0.25,
+   "min": 60,
+   "of": 100,
+   "lang": "en"
+  },
+  "origin": "past",
+  "live": true
+ },
+ "questions": [
+  {
+   "subject": "math",
+   "chapter": "m2-7",
+   "body": "What is the derivative of $\\cos^{-1}\\frac{1-x^2}{1+x^2}$ with respect to $\\sin^{-1}\\frac{2x}{1+x^2}$?",
+   "options": [
+    "$0$",
+    "$1$",
+    "$\\frac{2}{1+x^2}$",
+    "None"
+   ],
+   "answer": 1,
+   "explanation": "$\\sin^{-1}\\frac{2x}{1+x^2}=\\cos^{-1}\\frac{1-x^2}{1+x^2}=2\\tan^{-1}x$\nThe two functions are the same, so the derivative $=1$"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-10",
+   "body": "$\\int_{\\pi/3}^{\\pi/2}\\frac{\\cos^5x}{\\sin^7x}\\,dx=?$",
+   "options": [
+    "$2.33\\times10$",
+    "$\\frac{1}{162}$",
+    "$162$",
+    "$\\frac{1}{2.33\\times10}$"
+   ],
+   "answer": 1,
+   "explanation": "$=\\int_{\\pi/3}^{\\pi/2}\\cot^5x\\,\\text{cosec}^2x\\,dx$\n$=\\left[-\\frac{\\cot^6x}{6}\\right]_{\\pi/3}^{\\pi/2}$\n$=\\frac{1}{6}\\left(\\frac{1}{\\sqrt3}\\right)^6=\\frac{1}{162}$"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-7",
+   "body": "$\\tan^{-1}2+\\cot^{-1}\\frac{1}{3}=?$",
+   "options": [
+    "$45^\\circ$",
+    "$90^\\circ$",
+    "$135^\\circ$",
+    "$180^\\circ$"
+   ],
+   "answer": 2,
+   "explanation": "$=\\tan^{-1}2+\\tan^{-1}3$\n$=180^\\circ+\\tan^{-1}\\frac{2+3}{1-6}$\n$=180^\\circ-45^\\circ=135^\\circ$"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-4",
+   "body": "If the product of the roots of $nx^2+16x+n+4=0$ is twice their sum, $n=?$",
+   "options": [
+    "$30$",
+    "$-36$",
+    "$-20$",
+    "$50$"
+   ],
+   "answer": 1,
+   "explanation": "$\\alpha\\beta=2(\\alpha+\\beta)$\n$\\frac{n+4}{n}=2\\left(\\frac{-16}{n}\\right)$\n$n=-36$"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-10",
+   "body": "What is the area of the region bounded by $y=2x-x^2$ and the $x$-axis?",
+   "options": [
+    "$\\frac{1}{3}$",
+    "$\\frac{4}{3}$",
+    "$4$",
+    "None"
+   ],
+   "answer": 1,
+   "explanation": "When $y=0$, $x=0,\\,2$\n$A=\\int_0^2(2x-x^2)\\,dx$\n$=4-\\frac{8}{3}=\\frac{4}{3}$"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-9",
+   "body": "$\\lim_{x\\to\\infty}b^x\\sin\\left(\\frac{a}{b^x}\\right)=?$",
+   "options": [
+    "$a$",
+    "$b$",
+    "$0$",
+    "$1$"
+   ],
+   "answer": 0,
+   "explanation": "$=\\lim\\frac{\\sin(a/b^x)}{a/b^x}\\times a$\n$=1\\times a=a$"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-3",
+   "body": "If $z=x+iy\\;[y\\ne0]$ and $z+\\frac{1}{z}$ is purely real, $\\text{mod}(z)=?$",
+   "options": [
+    "$1$",
+    "$0$",
+    "$2$",
+    "$3$"
+   ],
+   "answer": 0,
+   "explanation": "$z+\\frac1z=x+iy+\\frac{x-iy}{x^2+y^2}$\nImaginary part $y-\\frac{y}{x^2+y^2}=0$\n$x^2+y^2=1$\n$|z|=1$"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-1",
+   "body": "$A$ is a matrix of order $2\\times2$ and $B$ is a matrix of order $2\\times1$. If $AX=B$, which of the following is the order of $X$?",
+   "options": [
+    "$1\\times2$",
+    "$2\\times1$",
+    "$2\\times4$",
+    "$4\\times2$"
+   ],
+   "answer": 1,
+   "explanation": "$X=A^{-1}B$\n$(2\\times2)(2\\times1)\\Rightarrow 2\\times1$"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-7",
+   "body": "$x$ lies in the second quadrant. If $\\sin x=\\frac{5}{13}$ and $\\tan y=\\frac{15}{8}$, $\\tan(x-y)=?$",
+   "options": [
+    "$-\\frac{140}{171}$",
+    "$\\frac{21}{221}$",
+    "$-\\frac{220}{21}$",
+    "None"
+   ],
+   "answer": 2,
+   "explanation": "$\\tan x=-\\frac{5}{12}$\n$\\tan(x-y)=\\frac{-\\frac5{12}-\\frac{15}8}{1+\\left(-\\frac5{12}\\right)\\frac{15}8}$\n$=-\\frac{220}{21}$"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-10",
+   "body": "$\\int\\frac{\\sec x}{\\sec x+\\tan x}\\,dx=?$",
+   "options": [
+    "$\\sec x-\\tan x+c$",
+    "$\\tan x-\\sec x+c$",
+    "$\\sec x+\\tan x+c$",
+    "$-\\sec x-\\tan x+c$"
+   ],
+   "answer": 1,
+   "explanation": "$\\sec^2x-\\tan^2x=1$\n$=\\int\\sec x(\\sec x-\\tan x)\\,dx$\n$=\\tan x-\\sec x+c$"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-10",
+   "body": "What is the area of the region bounded by $3x-2y=12$ and $3x^2=4y$?",
+   "options": [
+    "$0$",
+    "$1$",
+    "$-1$",
+    "None"
+   ],
+   "answer": 3,
+   "explanation": "$4y=6x-24=3x^2$\n$x^2-2x+8=0$\n$D=4-32<0$, no point of intersection\nSo there is no bounded region"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-10",
+   "body": "$\\int\\frac{dx}{(x-4)\\sqrt{x-3}}=?$",
+   "options": [
+    "$\\ln\\frac{\\sqrt{x-3}+1}{\\sqrt{x-3}-1}+c$",
+    "$\\frac12\\ln\\frac{\\sqrt{x-3}-1}{\\sqrt{x-3}+1}+c$",
+    "$\\ln\\frac{\\sqrt{x-3}-1}{\\sqrt{x-3}+1}+c$",
+    "None"
+   ],
+   "answer": 2,
+   "explanation": "Let $x-3=z^2$, $dx=2z\\,dz$\n$=\\int\\frac{2\\,dz}{z^2-1}$\n$=\\ln\\left|\\frac{z-1}{z+1}\\right|+c$"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "What is the slope of the perpendicular drawn from the origin to the line $\\frac{x}{a}+\\frac{y}{b}=1$?",
+   "options": [
+    "$\\frac{b}{a}$",
+    "$\\frac{a}{b}$",
+    "$ab$",
+    "None"
+   ],
+   "answer": 1,
+   "explanation": "Slope of the line $=-\\frac ba$\nSlope of the perpendicular $=\\frac ab$"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-1",
+   "body": "If $A=\\begin{bmatrix}2&1&5\\\\4&5&8\\\\1&2&3\\end{bmatrix}$ and $A^{-1}=\\begin{bmatrix}-a&7a&-17a\\\\-4a&a&4a\\\\3a&-3a&6a\\end{bmatrix}$, $10a=?$",
+   "options": [
+    "$\\frac{1}{9}$",
+    "$\\frac{10}{9}$",
+    "$\\frac{9}{10}$",
+    "$10$"
+   ],
+   "answer": 1,
+   "explanation": "$|A|=2(15-16)-1(12-8)+5(8-5)=9$\nFirst entry of $A^{-1}$ $=\\frac{15-16}{9}=-\\frac19=-a$\n$a=\\frac19$, $10a=\\frac{10}9$"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-8",
+   "body": "The resultant of $P$ and $Q$ is $A$; if $Q$ is doubled, the resultant becomes perpendicular to $P$. Which relation between $Q$ and $A$ is correct?",
+   "options": [
+    "$Q=\\sqrt A$",
+    "$R=\\frac{A}{2}$",
+    "$Q=A$",
+    "$A^2=Q$"
+   ],
+   "answer": 2,
+   "explanation": "$P+2Q\\cos\\alpha=0$\n$A^2=P^2+Q^2+2PQ\\cos\\alpha$\n$=P^2+Q^2-P^2=Q^2$\n$A=Q$"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-3",
+   "body": "If $Z=a+ib$ and $\\bar Z=3+4i$, $a,b=?$",
+   "options": [
+    "$3,\\,4$",
+    "$-3,\\,4$",
+    "$3,\\,-4$",
+    "$-3,\\,-4$"
+   ],
+   "answer": 2,
+   "explanation": "$Z=\\overline{(3+4i)}=3-4i$\n$a=3,\\;b=-4$"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-1",
+   "body": "If $A=\\begin{bmatrix}2&3\\\\4&5\\end{bmatrix}$, $X=\\begin{bmatrix}x\\\\y\\end{bmatrix}$, $B=\\begin{bmatrix}5\\\\7\\end{bmatrix}$ and $AX=B$, $x,y=?$",
+   "options": [
+    "$2,\\,3$",
+    "$-2,\\,3$",
+    "$2,\\,-3$",
+    "$-2,\\,-3$"
+   ],
+   "answer": 1,
+   "explanation": "$2x+3y=5$\n$4x+5y=7$\n$x=-2,\\;y=3$"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "If $AB=18$, $BC=24$, $DE=12$, $BD=?$",
+   "options": [
+    "$12$",
+    "$36$",
+    "$9$",
+    "None"
+   ],
+   "answer": 2,
+   "explanation": "$DE=\\frac12BC$ and $DE\\parallel BC$\nSo $D$ is the midpoint of $AB$\n$BD=\\frac{18}2=9$",
+   "figure_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 161 141\" width=\"161\" height=\"141\" font-family=\"'Hind Siliguri','Noto Sans Bengali',serif\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><polyline points=\"20.3,122.8 140.3,122.8 80.3,26.8 20.3,122.8\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polyline points=\"50.3,74.8 110.3,74.8\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><text x=\"80.3\" y=\"22.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">A</text><text x=\"11.5\" y=\"129.7\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">B</text><text x=\"149.1\" y=\"129.7\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">C</text><text x=\"41.1\" y=\"77.7\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">D</text><text x=\"119.5\" y=\"77.7\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">E</text><polyline points=\"78.3,79.6 78.3,70.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polyline points=\"78.3,127.6 78.3,118.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polyline points=\"82.3,79.6 82.3,70.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polyline points=\"82.3,127.6 82.3,118.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/></svg>",
+   "figure_tikz": "\\begin{tikzpicture}\n\\draw (0,0) -- (3,0) -- (1.5,2.4) -- (0,0);\n\\draw (0.75,1.2) -- (2.25,1.2);\n\\node at (1.5,2.62) {A};\n\\node at (-0.22,-0.05) {B};\n\\node at (3.22,-0.05) {C};\n\\node at (0.52,1.25) {D};\n\\node at (2.48,1.25) {E};\n\\draw (1.45,1.08) -- (1.45,1.32);\n\\draw (1.45,-0.12) -- (1.45,0.12);\n\\draw (1.55,1.08) -- (1.55,1.32);\n\\draw (1.55,-0.12) -- (1.55,0.12);\n\\end{tikzpicture}"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-7",
+   "body": "If $\\sin2\\theta=\\cos3\\theta$, $\\theta=?$",
+   "options": [
+    "$\\frac{2n\\pi}{5}$",
+    "$2n\\pi$",
+    "a and b",
+    "None"
+   ],
+   "answer": 3,
+   "explanation": "$\\cos3\\theta=\\cos\\left(\\frac\\pi2-2\\theta\\right)$\n$3\\theta=2n\\pi\\pm\\left(\\frac\\pi2-2\\theta\\right)$\n$\\theta=\\frac{(4n+1)\\pi}{10}$ or $2n\\pi-\\frac\\pi2$"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-7",
+   "body": "If $m(\\tan x\\cdot\\tan y)=n(\\tan x+\\tan y)$ and $\\tan(x+y)=p$, $\\tan x\\tan y=?$",
+   "options": [
+    "$\\frac{mp}{n+mp}$",
+    "$\\frac{np}{m+np}$",
+    "$mpn$",
+    "None"
+   ],
+   "answer": 1,
+   "explanation": "Let $\\tan x\\tan y=t$\n$p=\\frac{\\frac mn t}{1-t}$\n$np-npt=mt$\n$t=\\frac{np}{m+np}$"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-7",
+   "body": "If $f(x)=\\cos x$ and $[f(x)]^2+f(x)=\\frac54$, $x=?$",
+   "options": [
+    "$\\cos^{-1}\\left(\\frac{-1-\\sqrt6}{2}\\right)$",
+    "$\\cos^{-1}\\left(\\frac{-1+\\sqrt6}{2}\\right)$",
+    "a and b",
+    "None"
+   ],
+   "answer": 1,
+   "explanation": "$\\cos x=\\frac{-1\\pm\\sqrt6}2$\n$\\frac{-1-\\sqrt6}2<-1$, not acceptable\n$x=\\cos^{-1}\\left(\\frac{-1+\\sqrt6}2\\right)$"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-9",
+   "body": "A body is thrown up from the ground at $60\\,\\text{m/s}$, and $3\\,\\text{sec}$ later another body is thrown up from the ground with the same velocity. At what height will the two bodies meet?",
+   "options": [
+    "$122.5\\,\\text{m}$",
+    "$61.77\\,\\text{m}$",
+    "$100\\,\\text{m}$",
+    "None"
+   ],
+   "answer": 3,
+   "explanation": "$ut-\\frac12gt^2=u(t-3)-\\frac12g(t-3)^2$\n$3gt=3u+\\frac92g$\n$t=7.62\\,\\text{s}$\n$h=60\\times7.62-4.9\\times7.62^2\\approx172.7\\,\\text{m}$"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-6",
+   "body": "What does $\\frac{x^2}{1+r}-\\frac{y^2}{1-r}=1$, $|r|<1$ represent?",
+   "options": [
+    "Circle",
+    "Parabola",
+    "Hyperbola",
+    "Ellipse"
+   ],
+   "answer": 2,
+   "explanation": "If $|r|<1$, $1+r>0$ and $1-r>0$\nSo it has the form $\\frac{x^2}{a^2}-\\frac{y^2}{b^2}=1$, a hyperbola"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-10",
+   "body": "$\\int_0^5|x-2|\\,dx=?$",
+   "options": [
+    "$6$",
+    "$6.5$",
+    "$\\frac52$",
+    "$5$"
+   ],
+   "answer": 1,
+   "explanation": "$=\\int_0^2(2-x)\\,dx+\\int_2^5(x-2)\\,dx$\n$=2+4.5=6.5$"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-4",
+   "body": "If $(x+p)(x+q)(x+r)+4(x+pqr)=0$ and $p=q=r=0$, what are its roots?",
+   "options": [
+    "One real, two complex conjugates",
+    "All real",
+    "All complex",
+    "None"
+   ],
+   "answer": 0,
+   "explanation": "$x^3+4x=0$\n$x(x^2+4)=0$\n$x=0,\\;\\pm2i$"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-6",
+   "body": "If $U(x,y)$ is a point on the ellipse $16x^2+25y^2=400$ and its foci are $V$ and $V'$, $UV+UV'=?$",
+   "options": [
+    "$10$",
+    "$8$",
+    "$16$",
+    "$25$"
+   ],
+   "answer": 0,
+   "explanation": "$\\frac{x^2}{25}+\\frac{y^2}{16}=1$, $a=5$\n$UV+UV'=2a=10$"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-8",
+   "body": "Two ropes perpendicular to each other each make an angle of $30^\\circ$ with a vertical. If a mass is hung with these two ropes, what is the ratio of the tensions?",
+   "options": [
+    "$\\sqrt3:1$",
+    "$3:1$",
+    "$1:3$",
+    "None"
+   ],
+   "answer": 0,
+   "explanation": "Lami's theorem: $\\frac{T_1}{\\sin60^\\circ}=\\frac{T_2}{\\sin30^\\circ}$\n$T_1:T_2=\\sqrt3:1$"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "If the 3 lines $x+y=6$, $x-y=-2$ and $px-y+13=0$ are concurrent, $p=?$",
+   "options": [
+    "$-4.5$",
+    "$2$",
+    "$0$",
+    "None"
+   ],
+   "answer": 0,
+   "explanation": "Intersection point of the first two lines $(2,4)$\n$2p-4+13=0$\n$p=-4.5$"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-4",
+   "body": "If the sum of the roots of $(3x+p)(5x^2-45)(x^2+20x+p)=0$ is $10$, $p=?$",
+   "options": [
+    "$-90$",
+    "$30$",
+    "$-30$",
+    "$-9$"
+   ],
+   "answer": 0,
+   "explanation": "Sum of the roots $=-\\frac p3+(3-3)-20$\n$-\\frac p3-20=10$\n$p=-90$"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-1",
+   "body": "If the two equations $3x+\\frac13y=6+\\frac12y$ and $px-\\frac12y=8$ have no solution, $p=?$",
+   "options": [
+    "None",
+    "$9$",
+    "$\\frac34$",
+    "$\\frac19$"
+   ],
+   "answer": 1,
+   "explanation": "$3x-\\frac16y=6$\n$\\frac p3=\\frac{1/2}{1/6}=3$\n$p=9$"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-6",
+   "body": "$P(6,3)$ is a point on the hyperbola $\\frac{x^2}{a^2}-\\frac{y^2}{b^2}=1$. If the normal drawn at $P$ cuts the $x$-axis at $(9,0)$, the eccentricity of the hyperbola $=?$",
+   "options": [
+    "$\\sqrt3$",
+    "$\\sqrt2$",
+    "$\\sqrt{\\frac32}$",
+    "None"
+   ],
+   "answer": 2,
+   "explanation": "Normal: $\\frac{a^2x}{6}+\\frac{b^2y}{3}=a^2+b^2$\nPutting in $(9,0)$, $\\frac32a^2=a^2e^2$\n$e=\\sqrt{\\frac32}$"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "Which of the following lines passes through the intersection point of the lines $2x-4y+12=0$ and $5x-3y+2=0$ and is parallel to the $y$-axis?",
+   "options": [
+    "$x-2=0$",
+    "$x+2=0$",
+    "$y-2=0$",
+    "$y+2=0$"
+   ],
+   "answer": 0,
+   "explanation": "Intersection point $(2,4)$\nLine parallel to the $y$-axis: $x=2$"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-4",
+   "body": "What are the three roots of the equation $x^3+2x^2-5x-6=0$?",
+   "options": [
+    "$-3,\\,2,\\,-1$",
+    "$3,\\,-2,\\,1$",
+    "$3,\\,2,\\,1$",
+    "$-3,\\,-2,\\,-1$"
+   ],
+   "answer": 0,
+   "explanation": "$(x+1)(x^2+x-6)=0$\n$(x+1)(x+3)(x-2)=0$"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-8",
+   "body": "The resultant of two like forces is $16\\,\\text{N}$. If their resultant divides the line joining them in the ratio $5:3$, what are the forces?",
+   "options": [
+    "$7,\\,9$",
+    "$6,\\,10$",
+    "$8,\\,8$",
+    "$4,\\,12$"
+   ],
+   "answer": 1,
+   "explanation": "$\\frac{P}{Q}=\\frac35$, $P+Q=16$\n$P=6\\,\\text N,\\;Q=10\\,\\text N$"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-6",
+   "body": "If an artificial satellite goes round the earth once in $24\\,\\text{h}$, what is the height of the satellite above the earth's surface?",
+   "options": [
+    "$4.23\\times10^7\\,\\text{m}$",
+    "$3.59\\times10^7\\,\\text{km}$",
+    "$36000\\,\\text{m}$",
+    "$3.59\\times10^7\\,\\text{m}$"
+   ],
+   "answer": 3,
+   "explanation": "$R+h=\\left(\\frac{gR^2T^2}{4\\pi^2}\\right)^{1/3}=4.23\\times10^7\\,\\text m$\n$h=3.59\\times10^7\\,\\text m$"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-7",
+   "body": "Which of the following colours of wave has the most energy?",
+   "options": [
+    "Blue",
+    "Violet",
+    "Red",
+    "Green"
+   ],
+   "answer": 1,
+   "explanation": "$E=\\frac{hc}{\\lambda}$\nViolet has the smallest $\\lambda$"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-2",
+   "body": "A river is $400\\,\\text{m}$ wide and its current is $3\\,\\text{ms}^{-1}$. If a boatman rowing at $5\\,\\text{ms}^{-1}$ wants to cross the river straight across, how long will it take?",
+   "options": [
+    "$80\\,\\text{s}$",
+    "$100\\,\\text{s}$",
+    "$120\\,\\text{s}$",
+    "$150\\,\\text{s}$"
+   ],
+   "answer": 1,
+   "explanation": "$t=\\frac{d}{\\sqrt{v^2-u^2}}$\n$=\\frac{400}{\\sqrt{25-9}}=100\\,\\text s$"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "body": "The spring constant of a spring made of iron is $k$. If a force $T$ is applied to it to produce a displacement $x$, what is the work done to produce this displacement?",
+   "options": [
+    "$\\frac{T}{2k^2}$",
+    "$\\frac{2T}{k^2}$",
+    "$\\frac{T^2}{2k}$",
+    "$2kT^2$"
+   ],
+   "answer": 2,
+   "explanation": "$x=\\frac Tk$\n$W=\\frac12kx^2=\\frac{T^2}{2k}$"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "body": "A mango of mass $200\\,\\text{g}$ falls from a branch of a tree $15\\,\\text{m}$ high into the mud below and makes a hole of $10\\,\\text{cm}$. What is the average resistive force of the mud?",
+   "options": [
+    "$29.4\\,\\text{N}$",
+    "$292.4\\,\\text{N}$",
+    "$294.2\\,\\text{N}$",
+    "$295.96\\,\\text{N}$"
+   ],
+   "answer": 3,
+   "explanation": "$mg(h+x)=Fx$\n$F=\\frac{0.2\\times9.8\\times15.1}{0.1}=295.96\\,\\text N$"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-6",
+   "body": "The mass of a planet is $0.4$ times the earth's and its radius is half the earth's; what is the value of $g$ on that planet?",
+   "options": [
+    "$9.8\\,\\text{ms}^{-2}$",
+    "$12.86\\,\\text{ms}^{-2}$",
+    "$15.68\\,\\text{ms}^{-2}$",
+    "$6.125\\,\\text{ms}^{-2}$"
+   ],
+   "answer": 2,
+   "explanation": "$g'=\\frac{0.4}{0.5^2}g=1.6g$\n$=15.68\\,\\text{ms}^{-2}$"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-6",
+   "body": "Which is the unit of the gravitational constant?",
+   "options": [
+    "$\\text{kg\\,m}^2\\text{s}^{-2}$",
+    "$\\text{kg}^{-1}\\text{m}^3\\text{s}^{-2}$",
+    "$\\text{kg\\,m}^{-3}\\text{s}^2$",
+    "$\\text{kg}^{-2}\\text{m}^3\\text{s}^{-1}$"
+   ],
+   "answer": 1,
+   "explanation": "$G=\\frac{Fr^2}{m_1m_2}$\nUnit $\\frac{\\text{kg\\,m\\,s}^{-2}\\,\\text m^2}{\\text{kg}^2}=\\text{kg}^{-1}\\text m^3\\text s^{-2}$"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "The mass of a person is $60\\,\\text{kg}$. After the person gets into a lift, the lift moves down with an acceleration of $1\\,\\text{ms}^{-2}$. What weight will the person feel while going down?",
+   "options": [
+    "$588\\,\\text{N}$",
+    "$648\\,\\text{N}$",
+    "$528\\,\\text{N}$",
+    "$540\\,\\text{N}$"
+   ],
+   "answer": 2,
+   "explanation": "$W=m(g-a)$\n$=60(9.8-1)=528\\,\\text N$"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "The mass of a body is $70\\,\\text{kg}$ and its radius of gyration is $75\\,\\text{cm}$. What torque is needed to rotate it in a circular path with an angular acceleration of $25\\,\\text{rad\\,s}^{-2}$?",
+   "options": [
+    "$886.25\\,\\text{Nm}$",
+    "$948.375\\,\\text{Nm}$",
+    "$978.375\\,\\text{Nm}$",
+    "$984.375\\,\\text{Nm}$"
+   ],
+   "answer": 3,
+   "explanation": "$\\tau=I\\alpha=MK^2\\alpha$\n$=70\\times0.75^2\\times25=984.375\\,\\text{Nm}$"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-3",
+   "body": "While a car is moving, in the time its velocity rises from $10\\,\\text{ms}^{-1}$ to $20\\,\\text{ms}^{-1}$ it covers $50\\,\\text{m}$. What will its velocity be after covering another $50\\,\\text{m}$?",
+   "options": [
+    "$10\\sqrt7\\,\\text{ms}^{-1}$",
+    "$7\\sqrt{10}\\,\\text{ms}^{-1}$",
+    "$28\\,\\text{ms}^{-1}$",
+    "$26\\,\\text{ms}^{-1}$"
+   ],
+   "answer": 0,
+   "explanation": "$a=\\frac{20^2-10^2}{2\\times50}=3\\,\\text{ms}^{-2}$\n$v^2=20^2+2\\times3\\times50=700$\n$v=10\\sqrt7\\,\\text{ms}^{-1}$"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-7",
+   "body": "Two waves of wavelengths $400\\,\\text{nm}$ and $600\\,\\text{nm}$ are made to interfere using two coherent sources. If the fringe width for light of wavelength $600\\,\\text{nm}$ is $1\\,\\text{mm}$, what will the fringe width be for $400\\,\\text{nm}$ light?",
+   "options": [
+    "$\\frac32\\,\\text{mm}$",
+    "$\\frac23\\,\\text{mm}$",
+    "$1\\,\\text{mm}$",
+    "$\\frac12\\,\\text{mm}$"
+   ],
+   "answer": 1,
+   "explanation": "$\\beta=\\frac{D\\lambda}{2d}\\propto\\lambda$\n$\\beta=\\frac{400}{600}\\times1=\\frac23\\,\\text{mm}$"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-7",
+   "body": "A wire $100\\,\\text{cm}$ long and $1\\,\\text{mm}$ in diameter is hung and a force is applied at the other end, so that it becomes $100.2\\,\\text{cm}$ long. If the Young's modulus of the wire's material is $2\\times10^{11}\\,\\text{Nm}^{-2}$, how much work was done?",
+   "options": [
+    "$0.1516\\,\\text{J}$",
+    "$0.3141\\,\\text{J}$",
+    "$0.643\\,\\text{J}$",
+    "$0.325\\,\\text{J}$"
+   ],
+   "answer": 1,
+   "explanation": "$W=\\frac12\\frac{YAl^2}{L}$\n$=\\frac12\\times\\frac{2\\times10^{11}\\times\\pi(0.5\\times10^{-3})^2\\times(2\\times10^{-3})^2}{1}$\n$=0.3141\\,\\text J$"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-3",
+   "body": "The angular velocity of an electric fan is $0.5\\,\\text{rad\\,s}^{-1}$. If the length of the fan's blade is $0.5\\,\\text{m}$, what is its linear velocity?",
+   "options": [
+    "$1\\,\\text{ms}^{-1}$",
+    "$0.25\\,\\text{rad\\,s}^{-1}$",
+    "$0.25\\,\\text{ms}^{-1}$",
+    "$0.5\\,\\text{ms}^{-1}$"
+   ],
+   "answer": 2,
+   "explanation": "$v=\\omega r=0.5\\times0.5=0.25\\,\\text{ms}^{-1}$"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-8",
+   "body": "Which of the following is the relativistic formula for the addition of velocities?",
+   "options": [
+    "$v=\\frac{v_1+v_2}{1+\\frac{v_1v_2}{c^2}}$",
+    "$v=\\frac{v_1+v_2}{1+\\frac{v_2}{c^2}}$",
+    "$v=\\frac{v_2-v_1}{1-\\frac{v_1v_2}{c^2}}$",
+    "$v=\\frac{v_1+v_2}{\\frac{v_1v_2}{c^2}-1}$"
+   ],
+   "answer": 0
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-9",
+   "body": "Which is the relation between half-life and mean life?",
+   "options": [
+    "$T_{\\frac12}=\\tau$",
+    "$\\tau=T_{\\frac12}\\ln2$",
+    "$T_{\\frac12}=\\tau\\times\\ln2$",
+    "$\\tau=\\frac{\\ln2}{T_{\\frac12}}$"
+   ],
+   "answer": 2,
+   "explanation": "$T_{\\frac12}=\\frac{\\ln2}\\lambda$, $\\tau=\\frac1\\lambda$\n$T_{\\frac12}=\\tau\\ln2$"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "body": "If the velocity of a body of mass $20\\,\\text{kg}$ is $\\vec v=2\\hat i+6\\hat j+3\\hat k$, what is the kinetic energy of the body?",
+   "options": [
+    "$245\\,\\text{J}$",
+    "$490\\,\\text{J}$",
+    "$49\\,\\text{J}$",
+    "$980\\,\\text{J}$"
+   ],
+   "answer": 1,
+   "explanation": "$v^2=4+36+9=49$\n$E_k=\\frac12\\times20\\times49=490\\,\\text J$"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "Two forces are able to hold a heavy body at rest in the air. If one of the forces is horizontal and the other makes an angle of $30^\\circ$ with the vertical, what will the ratio of the two forces be?",
+   "options": [
+    "$1:2$",
+    "$\\sqrt3:2$",
+    "$4:3$",
+    "$2:\\sqrt3$"
+   ],
+   "answer": 0,
+   "explanation": "In the horizontal direction $F_1=F_2\\sin30^\\circ$\n$F_1:F_2=1:2$"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-7",
+   "body": "In Young's double-slit experiment the slit separation is $5\\,\\text{mm}$ and the wavelength of the light used is $600\\,\\text{nm}$. What is the angular position of the $10^{\\text{th}}$ maximum?",
+   "options": [
+    "$0.038^\\circ$",
+    "$0.68^\\circ$",
+    "$0.0687^\\circ$",
+    "$0.58^\\circ$"
+   ],
+   "answer": 2,
+   "explanation": "$a\\sin\\theta=n\\lambda$\n$\\sin\\theta=\\frac{10\\times600\\times10^{-9}}{5\\times10^{-3}}=1.2\\times10^{-3}$\n$\\theta=0.0687^\\circ$"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-10",
+   "body": "If $10.4\\,\\text{g}$ of a gas is in a $4\\,\\text{L}$ vessel at $2\\,\\text{atm}$ pressure, what is the name of the gas? [Temperature $27^\\circ\\text{C}$]",
+   "options": [
+    "$\\text{CO}_2$",
+    "$\\text{H}_2$",
+    "$\\text{O}_2$",
+    "$\\text{N}_2$"
+   ],
+   "answer": 2,
+   "explanation": "$M=\\frac{wRT}{PV}$\n$=\\frac{10.4\\times0.0821\\times300}{2\\times4}\\approx32$\nThe gas is $\\text O_2$"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-8",
+   "body": "The work function of a metal is $1.9\\,\\text{eV}$ and the wavelength of the incident ray is $4041\\,\\text{Å}$. What is the kinetic energy of the emitted photoelectrons?",
+   "options": [
+    "$3.07\\,\\text{eV}$",
+    "$1.17\\,\\text{eV}$",
+    "$1.26\\,\\text{eV}$",
+    "$2.92\\,\\text{eV}$"
+   ],
+   "answer": 1,
+   "explanation": "$E=\\frac{12400}{4041}=3.07\\,\\text{eV}$\n$E_k=3.07-1.9=1.17\\,\\text{eV}$"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-10",
+   "body": "Why is a depletion layer formed at the junction of a p-n junction?",
+   "options": [
+    "Transfer of impurity ions",
+    "Diffusion of charge carriers",
+    "Drift of electrons",
+    "Drift of holes"
+   ],
+   "answer": 1
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-7",
+   "body": "The diameter of one wire is twice that of another. If the same force is applied to them, what will the ratio of the stresses be?",
+   "options": [
+    "$4:1$",
+    "$2:1$",
+    "$1:2$",
+    "$1:4$"
+   ],
+   "answer": 3,
+   "explanation": "Stress $\\propto\\frac1{d^2}$\n$\\frac1{2^2}:1=1:4$"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-8",
+   "body": "If the time period of a simple pendulum on the earth's surface is $T$, what is its time period at a height $R$ above the earth's surface?",
+   "options": [
+    "$\\frac T2$",
+    "$2T$",
+    "$T$",
+    "$\\frac T4$"
+   ],
+   "answer": 1,
+   "explanation": "$T'=T\\,\\frac{R+h}{R}$\nIf $h=R$, $T'=2T$"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-8",
+   "body": "To increase the time period of a simple pendulum by $50\\%$, how many times must the pendulum's length be made?",
+   "options": [
+    "$1.5$",
+    "$1$",
+    "$2.5$",
+    "$2.25$"
+   ],
+   "answer": 3,
+   "explanation": "$L\\propto T^2$\n$\\frac{L_2}{L_1}=1.5^2=2.25$"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-2",
+   "body": "How does the electric field intensity change on moving away from the centre of a hollow charged sphere?",
+   "options": [
+    "Graph (a)",
+    "Graph (b)",
+    "Graph (c)",
+    "Graph (d)"
+   ],
+   "answer": 1,
+   "explanation": "Inside a hollow sphere $E=0$\nOutside $E\\propto\\frac1{r^2}$",
+   "figure_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 392 249\" width=\"392\" height=\"249\" font-family=\"'Hind Siliguri','Noto Sans Bengali',serif\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><text x=\"20.0\" y=\"57.6\" font-size=\"16\" text-anchor=\"middle\" fill=\"#111\">(ক)</text><polyline points=\"70.0,96.0 174.0,96.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polygon points=\"174.0,96.0 166.0,92.8 166.0,99.2\" fill=\"#111\"/><polyline points=\"70.0,96.0 70.0,16.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polygon points=\"70.0,16.0 66.8,24.0 73.2,24.0\" fill=\"#111\"/><text x=\"184.0\" y=\"105.7\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">r</text><text x=\"65.2\" y=\"22.9\" font-size=\"14\" text-anchor=\"end\" fill=\"#111\">E</text><polyline points=\"70.0,36.0 102.0,36.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polyline points=\"102.0,36.0 103.5,41.3 105.0,45.8 106.5,49.9 108.0,53.5 109.5,56.6 111.0,59.5 112.5,62.0 114.0,64.3 115.5,66.3 117.0,68.2 118.5,69.9 120.0,71.4 121.5,72.8 123.0,74.1 124.5,75.3 126.0,76.4 127.5,77.4 129.0,78.3 130.5,79.2 132.0,80.0 133.5,80.8 135.0,81.5 136.5,82.1 138.0,82.7 139.5,83.3 141.0,83.8 142.5,84.3 144.0,84.8 145.5,85.2 147.0,85.6 148.5,86.0 150.0,86.4 151.5,86.8 153.0,87.1 154.5,87.4 156.0,87.7 157.5,88.0 159.0,88.2 160.5,88.5 162.0,88.7\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.95\" stroke-linejoin=\"round\"/><polyline points=\"102.0,96.0 102.0,36.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\" stroke-dasharray=\"7 5\"/><text x=\"102.0\" y=\"110.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">R</text><text x=\"216.0\" y=\"57.6\" font-size=\"16\" text-anchor=\"middle\" fill=\"#111\">(খ)</text><polyline points=\"266.0,96.0 370.0,96.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polygon points=\"370.0,96.0 362.0,92.8 362.0,99.2\" fill=\"#111\"/><polyline points=\"266.0,96.0 266.0,16.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polygon points=\"266.0,16.0 262.8,24.0 269.2,24.0\" fill=\"#111\"/><text x=\"380.0\" y=\"105.7\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">r</text><text x=\"261.2\" y=\"22.9\" font-size=\"14\" text-anchor=\"end\" fill=\"#111\">E</text><polyline points=\"298.0,36.0 299.5,41.3 301.0,45.8 302.5,49.9 304.0,53.5 305.5,56.6 307.0,59.5 308.5,62.0 310.0,64.3 311.5,66.3 313.0,68.2 314.5,69.9 316.0,71.4 317.5,72.8 319.0,74.1 320.5,75.3 322.0,76.4 323.5,77.4 325.0,78.3 326.5,79.2 328.0,80.0 329.5,80.8 331.0,81.5 332.5,82.1 334.0,82.7 335.5,83.3 337.0,83.8 338.5,84.3 340.0,84.8 341.5,85.2 343.0,85.6 344.5,86.0 346.0,86.4 347.5,86.8 349.0,87.1 350.5,87.4 352.0,87.7 353.5,88.0 355.0,88.2 356.5,88.5 358.0,88.7\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.95\" stroke-linejoin=\"round\"/><polyline points=\"298.0,96.0 298.0,36.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\" stroke-dasharray=\"7 5\"/><text x=\"298.0\" y=\"110.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">R</text><text x=\"20.0\" y=\"189.6\" font-size=\"16\" text-anchor=\"middle\" fill=\"#111\">(গ)</text><polyline points=\"70.0,228.0 174.0,228.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polygon points=\"174.0,228.0 166.0,224.8 166.0,231.2\" fill=\"#111\"/><polyline points=\"70.0,228.0 70.0,148.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polygon points=\"70.0,148.0 66.8,156.0 73.2,156.0\" fill=\"#111\"/><text x=\"184.0\" y=\"237.7\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">r</text><text x=\"65.2\" y=\"154.9\" font-size=\"14\" text-anchor=\"end\" fill=\"#111\">E</text><polyline points=\"70.0,168.0 142.0,228.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.95\" stroke-linejoin=\"round\"/><text x=\"216.0\" y=\"189.6\" font-size=\"16\" text-anchor=\"middle\" fill=\"#111\">(ঘ)</text><polyline points=\"266.0,228.0 370.0,228.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polygon points=\"370.0,228.0 362.0,224.8 362.0,231.2\" fill=\"#111\"/><polyline points=\"266.0,228.0 266.0,148.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polygon points=\"266.0,148.0 262.8,156.0 269.2,156.0\" fill=\"#111\"/><text x=\"380.0\" y=\"237.7\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">r</text><text x=\"261.2\" y=\"154.9\" font-size=\"14\" text-anchor=\"end\" fill=\"#111\">E</text><polyline points=\"266.0,180.0 350.0,180.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.95\" stroke-linejoin=\"round\"/></svg>",
+   "figure_tikz": "\\begin{tikzpicture}\n\\node at (-1.25,1.1) {(ক)};\n\\draw[->,>=stealth] (0,-0) -- (2.6,-0);\n\\draw[->,>=stealth] (0,-0) -- (0,2);\n\\node at (2.85,-0.12) {r};\n\\node[left] at (-0.12,1.95) {E};\n\\draw (0,1.5) -- (0.8,1.5);\n\\draw (0.8,1.5) -- (0.84,1.37) -- (0.88,1.25) -- (0.91,1.15) -- (0.95,1.06) -- (0.99,0.98) -- (1.02,0.91) -- (1.06,0.85) -- (1.1,0.79) -- (1.14,0.74) -- (1.18,0.7) -- (1.21,0.65) -- (1.25,0.61) -- (1.29,0.58) -- (1.32,0.55) -- (1.36,0.52) -- (1.4,0.49) -- (1.44,0.46) -- (1.48,0.44) -- (1.51,0.42) -- (1.55,0.4) -- (1.59,0.38) -- (1.62,0.36) -- (1.66,0.35) -- (1.7,0.33) -- (1.74,0.32) -- (1.77,0.3) -- (1.81,0.29) -- (1.85,0.28) -- (1.89,0.27) -- (1.92,0.26) -- (1.96,0.25) -- (2,0.24) -- (2.04,0.23) -- (2.08,0.22) -- (2.11,0.22) -- (2.15,0.21) -- (2.19,0.2) -- (2.22,0.19) -- (2.26,0.19) -- (2.3,0.18);\n\\draw[dashed] (0.8,-0) -- (0.8,1.5);\n\\node at (0.8,-0.25) {R};\n\\node at (3.65,1.1) {(খ)};\n\\draw[->,>=stealth] (4.9,-0) -- (7.5,-0);\n\\draw[->,>=stealth] (4.9,-0) -- (4.9,2);\n\\node at (7.75,-0.12) {r};\n\\node[left] at (4.78,1.95) {E};\n\\draw (5.7,1.5) -- (5.74,1.37) -- (5.78,1.25) -- (5.81,1.15) -- (5.85,1.06) -- (5.89,0.98) -- (5.92,0.91) -- (5.96,0.85) -- (6,0.79) -- (6.04,0.74) -- (6.08,0.7) -- (6.11,0.65) -- (6.15,0.61) -- (6.19,0.58) -- (6.22,0.55) -- (6.26,0.52) -- (6.3,0.49) -- (6.34,0.46) -- (6.38,0.44) -- (6.41,0.42) -- (6.45,0.4) -- (6.49,0.38) -- (6.53,0.36) -- (6.56,0.35) -- (6.6,0.33) -- (6.64,0.32) -- (6.67,0.3) -- (6.71,0.29) -- (6.75,0.28) -- (6.79,0.27) -- (6.83,0.26) -- (6.86,0.25) -- (6.9,0.24) -- (6.94,0.23) -- (6.97,0.22) -- (7.01,0.22) -- (7.05,0.21) -- (7.09,0.2) -- (7.12,0.19) -- (7.16,0.19) -- (7.2,0.18);\n\\draw[dashed] (5.7,-0) -- (5.7,1.5);\n\\node at (5.7,-0.25) {R};\n\\node at (-1.25,-2.2) {(গ)};\n\\draw[->,>=stealth] (0,-3.3) -- (2.6,-3.3);\n\\draw[->,>=stealth] (0,-3.3) -- (0,-1.3);\n\\node at (2.85,-3.42) {r};\n\\node[left] at (-0.12,-1.35) {E};\n\\draw (0,-1.8) -- (1.8,-3.3);\n\\node at (3.65,-2.2) {(ঘ)};\n\\draw[->,>=stealth] (4.9,-3.3) -- (7.5,-3.3);\n\\draw[->,>=stealth] (4.9,-3.3) -- (4.9,-1.3);\n\\node at (7.75,-3.42) {r};\n\\node[left] at (4.78,-1.35) {E};\n\\draw (4.9,-2.1) -- (7,-2.1);\n\\end{tikzpicture}"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-8",
+   "body": "In the photoelectric effect, which is the graph of the frequency of incident light against the kinetic energy of the electrons?",
+   "options": [
+    "Graph (a)",
+    "Graph (b)",
+    "Graph (c)",
+    "Graph (d)"
+   ],
+   "answer": 0,
+   "explanation": "$E_k=hf-W$\nA straight line that cuts the $f$ axis at $f_0$",
+   "figure_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 392 249\" width=\"392\" height=\"249\" font-family=\"'Hind Siliguri','Noto Sans Bengali',serif\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><text x=\"20.0\" y=\"57.6\" font-size=\"16\" text-anchor=\"middle\" fill=\"#111\">(ক)</text><polyline points=\"70.0,96.0 174.0,96.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polygon points=\"174.0,96.0 166.0,92.8 166.0,99.2\" fill=\"#111\"/><polyline points=\"70.0,96.0 70.0,16.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polygon points=\"70.0,16.0 66.8,24.0 73.2,24.0\" fill=\"#111\"/><text x=\"184.0\" y=\"105.7\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">f</text><text x=\"65.2\" y=\"22.9\" font-size=\"14\" text-anchor=\"end\" fill=\"#111\">Ek</text><polyline points=\"98.0,96.0 150.0,32.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.95\" stroke-linejoin=\"round\"/><text x=\"216.0\" y=\"57.6\" font-size=\"16\" text-anchor=\"middle\" fill=\"#111\">(খ)</text><polyline points=\"266.0,96.0 370.0,96.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polygon points=\"370.0,96.0 362.0,92.8 362.0,99.2\" fill=\"#111\"/><polyline points=\"266.0,96.0 266.0,16.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polygon points=\"266.0,16.0 262.8,24.0 269.2,24.0\" fill=\"#111\"/><text x=\"380.0\" y=\"105.7\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">f</text><text x=\"261.2\" y=\"22.9\" font-size=\"14\" text-anchor=\"end\" fill=\"#111\">Ek</text><polyline points=\"266.0,96.0 342.0,28.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.95\" stroke-linejoin=\"round\"/><text x=\"20.0\" y=\"189.6\" font-size=\"16\" text-anchor=\"middle\" fill=\"#111\">(গ)</text><polyline points=\"70.0,228.0 174.0,228.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polygon points=\"174.0,228.0 166.0,224.8 166.0,231.2\" fill=\"#111\"/><polyline points=\"70.0,228.0 70.0,148.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polygon points=\"70.0,148.0 66.8,156.0 73.2,156.0\" fill=\"#111\"/><text x=\"184.0\" y=\"237.7\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">f</text><text x=\"65.2\" y=\"154.9\" font-size=\"14\" text-anchor=\"end\" fill=\"#111\">Ek</text><polyline points=\"70.0,228.0 72.0,228.0 74.0,227.8 76.0,227.6 78.0,227.3 80.0,226.9 82.0,226.5 84.0,225.9 86.0,225.3 88.0,224.6 90.0,223.8 92.0,222.9 94.0,222.0 96.0,220.9 98.0,219.8 100.0,218.5 102.0,217.2 104.0,215.9 106.0,214.4 108.0,212.8 110.0,211.2 112.0,209.5 114.0,207.7 116.0,205.8 118.0,203.8 120.0,201.7 122.0,199.6 124.0,197.4 126.0,195.1 128.0,192.7 130.0,190.2 132.0,187.6 134.0,185.0 136.0,182.3 138.0,179.4 140.0,176.6 142.0,173.6 144.0,170.5 146.0,167.4 148.0,164.1 150.0,160.8\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.95\" stroke-linejoin=\"round\"/><text x=\"216.0\" y=\"189.6\" font-size=\"16\" text-anchor=\"middle\" fill=\"#111\">(ঘ)</text><polyline points=\"266.0,228.0 370.0,228.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polygon points=\"370.0,228.0 362.0,224.8 362.0,231.2\" fill=\"#111\"/><polyline points=\"266.0,228.0 266.0,148.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polygon points=\"266.0,148.0 262.8,156.0 269.2,156.0\" fill=\"#111\"/><text x=\"380.0\" y=\"237.7\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">f</text><text x=\"261.2\" y=\"154.9\" font-size=\"14\" text-anchor=\"end\" fill=\"#111\">Ek</text><polyline points=\"266.0,228.0 268.0,228.0 270.0,228.0 272.0,228.0 274.0,228.0 276.0,228.0 278.0,228.0 280.0,228.0 282.0,228.0 284.0,228.0 286.0,227.9 288.0,227.9 290.0,227.8 292.0,227.8 294.0,227.6 296.0,227.5 298.0,227.3 300.0,227.1 302.0,226.7 304.0,226.4 306.0,225.9 308.0,225.3 310.0,224.6 312.0,223.7 314.0,222.7 316.0,221.5 318.0,220.1 320.0,218.5 322.0,216.6 324.0,214.4 326.0,211.9 328.0,209.0 330.0,205.7 332.0,202.0 334.0,197.8 336.0,193.1 338.0,187.8 340.0,182.0 342.0,175.4 344.0,168.1 346.0,160.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.95\" stroke-linejoin=\"round\"/></svg>",
+   "figure_tikz": "\\begin{tikzpicture}\n\\node at (-1.25,1.1) {(ক)};\n\\draw[->,>=stealth] (0,-0) -- (2.6,-0);\n\\draw[->,>=stealth] (0,-0) -- (0,2);\n\\node at (2.85,-0.12) {$f$};\n\\node[left] at (-0.12,1.95) {$E_k$};\n\\draw (0.7,-0) -- (2,1.6);\n\\node at (3.65,1.1) {(খ)};\n\\draw[->,>=stealth] (4.9,-0) -- (7.5,-0);\n\\draw[->,>=stealth] (4.9,-0) -- (4.9,2);\n\\node at (7.75,-0.12) {$f$};\n\\node[left] at (4.78,1.95) {$E_k$};\n\\draw (4.9,-0) -- (6.8,1.7);\n\\node at (-1.25,-2.2) {(গ)};\n\\draw[->,>=stealth] (0,-3.3) -- (2.6,-3.3);\n\\draw[->,>=stealth] (0,-3.3) -- (0,-1.3);\n\\node at (2.85,-3.42) {$f$};\n\\node[left] at (-0.12,-1.35) {$E_k$};\n\\draw (0,-3.3) -- (0.05,-3.3) -- (0.1,-3.3) -- (0.15,-3.29) -- (0.2,-3.28) -- (0.25,-3.27) -- (0.3,-3.26) -- (0.35,-3.25) -- (0.4,-3.23) -- (0.45,-3.21) -- (0.5,-3.19) -- (0.55,-3.17) -- (0.6,-3.15) -- (0.65,-3.12) -- (0.7,-3.09) -- (0.75,-3.06) -- (0.8,-3.03) -- (0.85,-3) -- (0.9,-2.96) -- (0.95,-2.92) -- (1,-2.88) -- (1.05,-2.84) -- (1.1,-2.79) -- (1.15,-2.74) -- (1.2,-2.7) -- (1.25,-2.64) -- (1.3,-2.59) -- (1.35,-2.53) -- (1.4,-2.48) -- (1.45,-2.42) -- (1.5,-2.35) -- (1.55,-2.29) -- (1.6,-2.22) -- (1.65,-2.16) -- (1.7,-2.09) -- (1.75,-2.01) -- (1.8,-1.94) -- (1.85,-1.86) -- (1.9,-1.78) -- (1.95,-1.7) -- (2,-1.62);\n\\node at (3.65,-2.2) {(ঘ)};\n\\draw[->,>=stealth] (4.9,-3.3) -- (7.5,-3.3);\n\\draw[->,>=stealth] (4.9,-3.3) -- (4.9,-1.3);\n\\node at (7.75,-3.42) {$f$};\n\\node[left] at (4.78,-1.35) {$E_k$};\n\\draw (4.9,-3.3) -- (4.95,-3.3) -- (5,-3.3) -- (5.05,-3.3) -- (5.1,-3.3) -- (5.15,-3.3) -- (5.2,-3.3) -- (5.25,-3.3) -- (5.3,-3.3) -- (5.35,-3.3) -- (5.4,-3.3) -- (5.45,-3.3) -- (5.5,-3.3) -- (5.55,-3.29) -- (5.6,-3.29) -- (5.65,-3.29) -- (5.7,-3.28) -- (5.75,-3.28) -- (5.8,-3.27) -- (5.85,-3.26) -- (5.9,-3.25) -- (5.95,-3.23) -- (6,-3.21) -- (6.05,-3.19) -- (6.1,-3.17) -- (6.15,-3.14) -- (6.2,-3.1) -- (6.25,-3.06) -- (6.3,-3.01) -- (6.35,-2.96) -- (6.4,-2.9) -- (6.45,-2.82) -- (6.5,-2.74) -- (6.55,-2.65) -- (6.6,-2.55) -- (6.65,-2.43) -- (6.7,-2.3) -- (6.75,-2.15) -- (6.8,-1.98) -- (6.85,-1.8) -- (6.9,-1.6);\n\\end{tikzpicture}"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-3",
+   "body": "If a body falling from rest covers a distance of $49\\,\\text{m}$ in $7$ seconds, what distance will it cover in $9\\,\\text{s}$?",
+   "options": [
+    "$63\\,\\text{m}$",
+    "$81\\,\\text{m}$",
+    "$396.9\\,\\text{m}$",
+    "$112\\,\\text{m}$"
+   ],
+   "answer": 1,
+   "explanation": "$s\\propto t^2$\n$s=49\\times\\frac{81}{49}=81\\,\\text m$"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "What stays constant in an adiabatic process?",
+   "options": [
+    "Temperature",
+    "Pressure",
+    "Volume",
+    "Entropy"
+   ],
+   "answer": 3,
+   "explanation": "$dQ=0$, so $dS=\\frac{dQ}T=0$"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-4",
+   "body": "Which is the equation of the Lorentz force?",
+   "options": [
+    "$\\vec F=q(\\vec B\\times\\vec v)+q\\vec E$",
+    "$\\vec F=q(\\vec v\\times\\vec B)+q\\vec E$",
+    "$F=qvB+qE$",
+    "$F=qB+qE$"
+   ],
+   "answer": 1
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-10",
+   "body": "If for a pnp transistor $I_C=0.5\\,\\text{mA}$ and $\\beta=49$; $\\alpha=?$",
+   "options": [
+    "$0.49$",
+    "$0.99$",
+    "$0.96$",
+    "$0.98$"
+   ],
+   "answer": 3,
+   "explanation": "$\\alpha=\\frac{\\beta}{1+\\beta}=\\frac{49}{50}=0.98$"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-2",
+   "body": "The distance between charges of $4\\,\\mu\\text{C}$ and $9\\,\\mu\\text{C}$ is $0.5\\,\\text{m}$. At what distance from the larger charge will the electric field intensity be zero?",
+   "options": [
+    "$0.4\\,\\text{m}$",
+    "$0.3\\,\\text{m}$",
+    "$1.5\\,\\text{m}$",
+    "$0.2\\,\\text{m}$"
+   ],
+   "answer": 1,
+   "explanation": "$\\frac{9}{x^2}=\\frac{4}{(0.5-x)^2}$\n$3(0.5-x)=2x$\n$x=0.3\\,\\text m$"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-2",
+   "body": "Which is correct?",
+   "options": [
+    "All dielectrics are thermal conductors",
+    "All good conductors are dielectrics",
+    "Both a and b",
+    "None"
+   ],
+   "answer": 3
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-2",
+   "body": "The plate area of a parallel-plate capacitor is $0.5\\,\\text{m}^2$ and the distance between the plates is $0.2\\,\\text{mm}$. If the potential difference between them is $5\\,\\text{V}$, how many joules of energy are stored?",
+   "options": [
+    "$2.76\\times10^{-7}$",
+    "$2.76\\times10^{-6}$",
+    "$3.48\\times10^{-6}$",
+    "$4.29\\times10^{-7}$"
+   ],
+   "answer": 0,
+   "explanation": "$C=\\frac{\\varepsilon_0A}d=2.21\\times10^{-8}\\,\\text F$\n$U=\\frac12CV^2=2.76\\times10^{-7}\\,\\text J$"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "Which set of quantum numbers of an electron is not correct?",
+   "options": [
+    "$3,2,-2,+\\frac12$",
+    "$3,2,+2,+\\frac12$",
+    "$3,1,0,+\\frac12$",
+    "$3,2,-3,+\\frac12$"
+   ],
+   "answer": 3,
+   "explanation": "If $l=2$, $m$ goes from $-2$ to $+2$\n$m=-3$ is not possible"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "$3s^2\\,3p^5$ is the electron configuration of which element?",
+   "options": [
+    "$\\text{Ar}$",
+    "$\\text{Cl}^+$",
+    "$\\text{Ar}^+$",
+    "$\\text{K}^+$"
+   ],
+   "answer": 2,
+   "explanation": "Total electrons $17$\n$\\text{Ar}^+$: $18-1=17$"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which is isoelectronic with $\\text{N}_2$?",
+   "options": [
+    "$\\text{O}_2^+$",
+    "$\\text{CO}$",
+    "$\\text{O}_2^-$",
+    "$\\text{O}_2$"
+   ],
+   "answer": 1,
+   "explanation": "$\\text N_2$: $7+7=14$\n$\\text{CO}$: $6+8=14$"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-4",
+   "body": "What mass of Al is deposited by $3\\,\\text{F}$ of electricity?",
+   "options": [
+    "$27$",
+    "$13$",
+    "$26$",
+    "$12$"
+   ],
+   "answer": 0,
+   "explanation": "$\\text{Al}^{3+}+3e^-\\to\\text{Al}$\nWith $3\\,\\text F$, $1\\,\\text{mol}=27\\,\\text g$"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "Which of the following is the correct graph of $\\ln K_p$ vs $\\frac1T$ for $\\text{N}_2+\\text{O}_2\\rightleftharpoons2\\text{NO}$, $\\Delta H=+Ve$?",
+   "options": [
+    "Graph (a)",
+    "Graph (b)",
+    "Graph (c)",
+    "None"
+   ],
+   "answer": 0,
+   "explanation": "$\\ln K_p=-\\frac{\\Delta H}{RT}+C$\nIf $\\Delta H>0$ the slope is negative",
+   "figure_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 586 117\" width=\"586\" height=\"117\" font-family=\"'Hind Siliguri','Noto Sans Bengali',serif\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><text x=\"20.0\" y=\"57.6\" font-size=\"16\" text-anchor=\"middle\" fill=\"#111\">(ক)</text><polyline points=\"70.0,96.0 166.0,96.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polygon points=\"166.0,96.0 158.0,92.8 158.0,99.2\" fill=\"#111\"/><polyline points=\"70.0,96.0 70.0,16.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polygon points=\"70.0,16.0 66.8,24.0 73.2,24.0\" fill=\"#111\"/><text x=\"176.0\" y=\"105.7\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">1/T</text><text x=\"65.2\" y=\"22.9\" font-size=\"14\" text-anchor=\"end\" fill=\"#111\">ln Kp</text><polyline points=\"82.0,32.0 146.0,84.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.95\" stroke-linejoin=\"round\"/><text x=\"216.0\" y=\"57.6\" font-size=\"16\" text-anchor=\"middle\" fill=\"#111\">(খ)</text><polyline points=\"266.0,96.0 362.0,96.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polygon points=\"362.0,96.0 354.0,92.8 354.0,99.2\" fill=\"#111\"/><polyline points=\"266.0,96.0 266.0,16.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polygon points=\"266.0,16.0 262.8,24.0 269.2,24.0\" fill=\"#111\"/><text x=\"372.0\" y=\"105.7\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">1/T</text><text x=\"261.2\" y=\"22.9\" font-size=\"14\" text-anchor=\"end\" fill=\"#111\">ln Kp</text><polyline points=\"278.0,84.0 342.0,32.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.95\" stroke-linejoin=\"round\"/><text x=\"412.0\" y=\"57.6\" font-size=\"16\" text-anchor=\"middle\" fill=\"#111\">(গ)</text><polyline points=\"462.0,96.0 558.0,96.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polygon points=\"558.0,96.0 550.0,92.8 550.0,99.2\" fill=\"#111\"/><polyline points=\"462.0,96.0 462.0,16.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polygon points=\"462.0,16.0 458.8,24.0 465.2,24.0\" fill=\"#111\"/><text x=\"568.0\" y=\"105.7\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">1/T</text><text x=\"457.2\" y=\"22.9\" font-size=\"14\" text-anchor=\"end\" fill=\"#111\">ln Kp</text><polyline points=\"470.0,85.9 471.2,85.8 472.5,85.7 473.8,85.6 475.0,85.5 476.2,85.3 477.5,85.1 478.8,84.8 480.0,84.5 481.2,84.2 482.5,83.8 483.8,83.4 485.0,83.0 486.2,82.4 487.5,81.9 488.8,81.2 490.0,80.5 491.2,79.7 492.5,78.9 493.8,78.0 495.0,77.0 496.2,76.0 497.5,74.8 498.8,73.6 500.0,72.3 501.2,70.9 502.5,69.4 503.8,67.8 505.0,66.1 506.2,64.3 507.5,62.5 508.8,60.5 510.0,58.4 511.2,56.1 512.5,53.8 513.8,51.4 515.0,48.8 516.2,46.1 517.5,43.3 518.8,40.3 520.0,37.2\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.95\" stroke-linejoin=\"round\"/></svg>",
+   "figure_tikz": "\\begin{tikzpicture}\n\\node at (-1.25,1.1) {(ক)};\n\\draw[->,>=stealth] (0,0) -- (2.4,0);\n\\draw[->,>=stealth] (0,0) -- (0,2);\n\\node at (2.65,-0.12) {$\\frac1T$};\n\\node[left] at (-0.12,1.95) {$\\ln K_p$};\n\\draw (0.3,1.6) -- (1.9,0.3);\n\\node at (3.65,1.1) {(খ)};\n\\draw[->,>=stealth] (4.9,0) -- (7.3,0);\n\\draw[->,>=stealth] (4.9,0) -- (4.9,2);\n\\node at (7.55,-0.12) {$\\frac1T$};\n\\node[left] at (4.78,1.95) {$\\ln K_p$};\n\\draw (5.2,0.3) -- (6.8,1.6);\n\\node at (8.55,1.1) {(গ)};\n\\draw[->,>=stealth] (9.8,0) -- (12.2,0);\n\\draw[->,>=stealth] (9.8,0) -- (9.8,2);\n\\node at (12.45,-0.12) {$\\frac1T$};\n\\node[left] at (9.68,1.95) {$\\ln K_p$};\n\\draw (10,0.25) -- (10.03,0.25) -- (10.06,0.26) -- (10.09,0.26) -- (10.12,0.26) -- (10.16,0.27) -- (10.19,0.27) -- (10.22,0.28) -- (10.25,0.29) -- (10.28,0.29) -- (10.31,0.3) -- (10.34,0.31) -- (10.38,0.33) -- (10.41,0.34) -- (10.44,0.35) -- (10.47,0.37) -- (10.5,0.39) -- (10.53,0.41) -- (10.56,0.43) -- (10.59,0.45) -- (10.62,0.47) -- (10.66,0.5) -- (10.69,0.53) -- (10.72,0.56) -- (10.75,0.59) -- (10.78,0.63) -- (10.81,0.67) -- (10.84,0.7) -- (10.88,0.75) -- (10.91,0.79) -- (10.94,0.84) -- (10.97,0.89) -- (11,0.94) -- (11.03,1) -- (11.06,1.05) -- (11.09,1.12) -- (11.12,1.18) -- (11.16,1.25) -- (11.19,1.32) -- (11.22,1.39) -- (11.25,1.47);\n\\end{tikzpicture}"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "What is the pH of $5\\%\\ \\text{H}_2\\text{SO}_4$?",
+   "options": [
+    "$<7$",
+    "$>7$",
+    "$=7$",
+    "None"
+   ],
+   "answer": 0
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "Which is a strong acid?",
+   "options": [
+    "$\\text{HClO}_4$",
+    "$\\text{H}_2\\text{SO}_4$",
+    "$\\text{HClO}_3$",
+    "$\\text{H}_2\\text{SO}_3$"
+   ],
+   "answer": 0,
+   "explanation": "The higher the oxidation number of the central atom, the stronger the oxo-acid\nIn $\\text{HClO}_4$ the oxidation number of Cl is $+7$"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "What is produced when toluene is strongly oxidised by $\\text{KMnO}_4$?",
+   "options": [
+    "$\\text{CO}_2$",
+    "$\\text{C}_6\\text{H}_5-\\text{COOH}$",
+    "$\\text{C}_6\\text{H}_5-\\text{CHO}$",
+    "$\\text{C}_6\\text{H}_6$"
+   ],
+   "answer": 1,
+   "explanation": "$\\text C_6\\text H_5\\text{CH}_3\\xrightarrow{\\text{KMnO}_4}\\text C_6\\text H_5\\text{COOH}$"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "Which does not need $\\text{NH}_4\\text{OH}$ to identify?",
+   "options": [
+    "$\\text{Ca}^{2+}$",
+    "$\\text{Al}^{3+}$",
+    "$\\text{Cl}^-$",
+    "None"
+   ],
+   "answer": 3
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "Which of the following is used at the end point of a weak acid and strong base titration?",
+   "options": [
+    "Phenolphthalein",
+    "Methyl red",
+    "Methyl orange",
+    "None"
+   ],
+   "answer": 0,
+   "explanation": "At the end point $\\text{pH}>7$\nPhenolphthalein's range is $8.2-10$"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which of the following is not formed?",
+   "options": [
+    "$\\text{PCl}_5$",
+    "$\\text{PCl}_3$",
+    "$\\text{NCl}_3$",
+    "$\\text{NCl}_5$"
+   ],
+   "answer": 3,
+   "explanation": "N has no $d$ orbital in its valence shell, so it does not form $5$ bonds"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "How many isomers does $\\text{C}_3\\text{H}_6\\text{O}$ have?",
+   "options": [
+    "$3$",
+    "$4$",
+    "$5$",
+    "$6$"
+   ],
+   "answer": 2
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "How many chiral carbons are there in glucose?",
+   "options": [
+    "$3$",
+    "$4$",
+    "$5$",
+    "$6$"
+   ],
+   "answer": 1,
+   "explanation": "In open-chain glucose $\\text C_2,\\text C_3,\\text C_4,\\text C_5$ are chiral"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-5",
+   "body": "Which of the following is a saturated fatty acid?",
+   "options": [
+    "Stearic acid",
+    "Acrylic acid",
+    "Oleic acid",
+    "Linoleic acid"
+   ],
+   "answer": 0,
+   "explanation": "$\\text C_{17}\\text H_{35}\\text{COOH}$, no double bond"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "In how many steps does an $\\text{S}_\\text{N}1$ reaction take place?",
+   "options": [
+    "$1$",
+    "$2$",
+    "$4$",
+    "$5$"
+   ],
+   "answer": 1,
+   "explanation": "Step 1: formation of a carbocation\nStep 2: attack by the nucleophile"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "What is the correct order of wavelength: UV, Radio, Gamma, visible",
+   "options": [
+    "Radio > Visible > UV > Gamma",
+    "Visible > Radio > UV > Gamma",
+    "Visible > Gamma > Radio > UV",
+    "Radio > Visible > Gamma > UV"
+   ],
+   "answer": 0
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Oxidising which alcohol gives a ketone?",
+   "options": [
+    "1-proponol",
+    "2-proponol",
+    "2-methylpropan-2-ol",
+    "None"
+   ],
+   "answer": 1,
+   "explanation": "A 2° alcohol is oxidised to give a ketone"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-4",
+   "body": "How many grams of Cr will be deposited if $2\\,\\text{F}$ of electricity is passed?",
+   "options": [
+    "$34.67\\,\\text{g}$",
+    "$52\\,\\text{g}$",
+    "$10.4\\,\\text{g}$",
+    "$26\\,\\text{g}$"
+   ],
+   "answer": 0,
+   "explanation": "$\\text{Cr}^{3+}+3e^-\\to\\text{Cr}$\n$W=\\frac{52}3\\times2=34.67\\,\\text g$"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "How many molecules are there in $8.5\\,\\text{gm}$ of $\\text{NH}_3$?",
+   "options": [
+    "$3.0115\\times10^{22}$",
+    "$3.0110\\times10^{23}$",
+    "$30.115\\times10^{22}$",
+    "$1.204\\times10^{24}$"
+   ],
+   "answer": 2,
+   "explanation": "$n=\\frac{8.5}{17}=0.5\\,\\text{mol}$\n$N=0.5\\times6.023\\times10^{23}=30.115\\times10^{22}$"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "Under what conditions does a real gas behave ideally?",
+   "options": [
+    "High pressure, high temperature",
+    "Low pressure, high temperature",
+    "Low pressure, low temperature",
+    "High pressure, low temperature"
+   ],
+   "answer": 1
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "If $x+8\\text{O}_2\\to5\\text{CO}_2+6\\text{H}_2\\text{O}$, $x=?$",
+   "options": [
+    "$\\text{C}_3\\text{H}_8$",
+    "$\\text{C}_5\\text{H}_{12}$",
+    "$\\text{C}_5\\text{H}_{12}\\text{O}_7$",
+    "None"
+   ],
+   "answer": 1,
+   "explanation": "C: $5$, H: $12$, O: $16-16=0$\n$x=\\text C_5\\text H_{12}$"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "What are the colour and frequency of light of wavelength $580\\,\\text{nm}$?",
+   "options": [
+    "$5.1724\\times10^{14}\\,\\text{Hz}$; yellow",
+    "$5.1724\\times10^{14}\\,\\text{Hz}$; green",
+    "$1.724\\times10^{14}\\,\\text{Hz}$; yellow",
+    "$1.724\\times10^{16}\\,\\text{Hz}$; green"
+   ],
+   "answer": 0,
+   "explanation": "$\\nu=\\frac c\\lambda=\\frac{3\\times10^8}{580\\times10^{-9}}$\n$=5.1724\\times10^{14}\\,\\text{Hz}$"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "What is the IUPAC name of $\\text{H}_3\\text{C}-\\text{C}\\equiv\\text{C}-\\text{C}(\\text{CH}_3)_2-\\text{CH}_3$?",
+   "options": [
+    "2, 2-Dimethylhex-3-yne",
+    "4, 4-Dimethylhex-2-yne",
+    "2, 2-Dimethylpent-3-yne",
+    "4, 4-Dimethylpent-2-yne"
+   ],
+   "answer": 3,
+   "explanation": "The longest chain has $5$ C\nNumbering from the triple bond's end, triple bond at $2$, methyls at $4,4$"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "When an aldehyde reacts with Fehling's solution, what colour of precipitate is obtained?",
+   "options": [
+    "Colourless",
+    "Blue",
+    "Red",
+    "Does not react"
+   ],
+   "answer": 2,
+   "explanation": "Red precipitate of $\\text{Cu}_2\\text O$"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Removing an electron from which ion will need more energy?",
+   "options": [
+    "$\\text{Na}^+$",
+    "$\\text{Mg}^{2+}$",
+    "$\\text{Al}^{3+}$",
+    "$\\text{Cl}^-$"
+   ],
+   "answer": 2,
+   "explanation": "Among isoelectronic ions, the higher the nuclear charge, the higher the ionisation energy"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "Which is the condition for a precipitate to form?",
+   "options": [
+    "$K_{sp}>K_{ip}$",
+    "$K_{sp}=K_{ip}$",
+    "$K_{sp}<K_{ip}$",
+    "None"
+   ],
+   "answer": 2,
+   "explanation": "A precipitate forms when the ionic product $K_{ip}$ is greater than the solubility product"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "In which case is Arrhenius's theory effective?",
+   "options": [
+    "In explaining neutralisation reactions in the gaseous state",
+    "In explaining the basicity of aniline",
+    "For explaining the acidity of salts",
+    "For explaining $K_a,K_b$"
+   ],
+   "answer": 3
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "What is produced in the reaction of $\\text{Fe}^{2+}$ with potassium ferrocyanide?",
+   "options": [
+    "$\\text{K}_2[\\text{Fe(CN)}_6]\\text{Fe}$",
+    "$\\text{Fe}_2[\\text{Fe(CN)}_6]_3$",
+    "$\\text{Fe}[\\text{Fe(CN)}_6]_3$",
+    "None"
+   ],
+   "answer": 0
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "Which is not a secondary standard substance?",
+   "options": [
+    "$\\text{NaOH}$",
+    "$\\text{HCl}$",
+    "$\\text{Na}_2\\text{CO}_3$",
+    "$\\text{KMnO}_4$"
+   ],
+   "answer": 2,
+   "explanation": "Anhydrous $\\text{Na}_2\\text{CO}_3$ is a primary standard substance"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "Which of the following shows a straight line through the origin for a first-order reaction?",
+   "options": [
+    "$\\ln[A]$ vs $t$",
+    "$[A]$ vs $t$",
+    "$[A]$ vs $t^{-1}$",
+    "None"
+   ],
+   "answer": 0,
+   "explanation": "Book's answer (a).\n$\\ln[A]=\\ln[A]_0-kt$, the graph is a straight line"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "What happens in the reaction of ethanal with K?",
+   "options": [
+    "Ethanoic acid",
+    "Ethanol",
+    "Ethane",
+    "Ethyne"
+   ],
+   "answer": 1
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-4",
+   "body": "If the standard cell potential of the cell $\\text{Zn}/\\text{Zn}^{2+}(aq)\\,\\|\\,\\text{Cu}^{2+}(aq)/\\text{Cu}(s)$ is $1.1\\,\\text{V}$, what is the EMF of the cell at $25^\\circ\\text{C}$? [where $[\\text{Zn}^{2+}]=5\\times10^{-3}\\,\\text{M}$, $[\\text{Cu}^{2+}]=1\\times10^{-2}\\,\\text{M}$]",
+   "options": [
+    "$1.110\\,\\text{V}$",
+    "$1.104\\,\\text{V}$",
+    "$1.108\\,\\text{V}$",
+    "$1.111\\,\\text{V}$"
+   ],
+   "answer": 2,
+   "explanation": "$E=E^\\circ-\\frac{0.0592}2\\log\\frac{[\\text{Zn}^{2+}]}{[\\text{Cu}^{2+}]}$\n$=1.1-0.0296\\log\\frac{5\\times10^{-3}}{1\\times10^{-2}}$\n$=1.1089\\,\\text V$, close to $1.108\\,\\text V$"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "In the reaction $\\text{CaCO}_3(s)\\rightleftharpoons\\text{CaO}(s)+\\text{CO}_2(g)$, if the pressure goes from $1\\,\\text{atm}$ to $2\\,\\text{atm}$:",
+   "options": [
+    "The reaction will slow down",
+    "The equilibrium will shift left",
+    "The equilibrium will shift right",
+    "Pressure has no effect on the equilibrium"
+   ],
+   "answer": 1,
+   "explanation": "There are more moles of gas on the right\nWhen pressure rises, equilibrium shifts towards fewer moles, to the left"
+  }
+ ]
+}

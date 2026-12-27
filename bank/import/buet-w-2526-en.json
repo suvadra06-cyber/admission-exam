@@ -1,0 +1,613 @@
+{
+ "set": {
+  "id": "buet-w-2526-en",
+  "uni": "buet",
+  "unit": "লিখিত",
+  "year": 2025,
+  "label": "BUET Written 2025-26",
+  "source": "BUET প্রশ্নব্যাংক (উদ্ভাস), পৃ. ১-৩",
+  "origin": "past",
+  "live": true,
+  "pattern": {
+   "lang": "en"
+  }
+ },
+ "questions": [
+  {
+   "subject": "math",
+   "chapter": "m1-9",
+   "qtype": "written",
+   "marks": 10,
+   "body": "A rope $40\\,\\text{m}$ long is needed to fence a garden in the shape of a circular sector. What is the maximum area of the garden?",
+   "options": [],
+   "answer": null,
+   "explanation": "Perimeter $2r+s=40$\n$A=\\frac12rs=\\frac12r(40-2r)=20r-r^2$\n$\\frac{dA}{dr}=20-2r=0$\n$r=10$\n$\\frac{d^2A}{dr^2}=-2<0$\n$A_{max}=200-100=100\\,\\text m^2$"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-7",
+   "qtype": "written",
+   "marks": 10,
+   "body": "The lengths of the three sides of a triangle are consecutive numbers. The largest angle of the triangle is twice the smallest angle. Find the lengths of the three sides.",
+   "options": [],
+   "answer": null,
+   "explanation": "Sides $n-1,\\,n,\\,n+1$; smallest angle $\\theta$, largest $2\\theta$\nSine rule: $\\frac{n+1}{n-1}=\\frac{\\sin2\\theta}{\\sin\\theta}=2\\cos\\theta$\nCosine rule: $\\cos\\theta=\\frac{n^2+(n+1)^2-(n-1)^2}{2n(n+1)}=\\frac{n+4}{2(n+1)}$\n$\\frac{n+1}{n-1}=\\frac{n+4}{n+1}$\n$n=5$\nSides $4,\\,5,\\,6$"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-9",
+   "qtype": "written",
+   "marks": 10,
+   "body": "Find the derivative of $\\sec^{-1}\\left(-\\frac1{2x^2-1}\\right)$ with respect to $\\sqrt{1-x^2}$ at $x=\\frac12$.",
+   "options": [],
+   "answer": null,
+   "explanation": "Putting $x=\\cos\\theta$,\n$u=\\sec^{-1}(-\\sec2\\theta)=\\pi-2\\theta$\n$v=\\sqrt{1-x^2}=\\sin\\theta$\n$\\frac{du}{dv}=\\frac{-2}{\\cos\\theta}=-\\frac2x$\nAt $x=\\frac12$, $\\frac{du}{dv}=-4$"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-10",
+   "qtype": "written",
+   "marks": 10,
+   "body": "Show that $\\int_0^{\\frac\\pi4}\\ln(1+\\tan x)\\,dx=\\frac\\pi8\\ln2$.",
+   "options": [],
+   "answer": null,
+   "explanation": "$I=\\int_0^{\\pi/4}\\ln\\left[1+\\tan\\left(\\frac\\pi4-x\\right)\\right]dx$\n$=\\int_0^{\\pi/4}\\ln\\frac2{1+\\tan x}\\,dx$\n$=\\frac\\pi4\\ln2-I$\n$2I=\\frac\\pi4\\ln2$\n$I=\\frac\\pi8\\ln2$"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-3",
+   "qtype": "written",
+   "marks": 10,
+   "body": "If $(1+i)(1+2i)\\cdots(1+ni)=a+ib$, then $2\\times5\\times10\\times\\cdots\\times(1+n^2)=?$",
+   "options": [],
+   "answer": null,
+   "explanation": "Taking the modulus of both sides,\n$\\sqrt2\\cdot\\sqrt5\\cdot\\sqrt{10}\\cdots\\sqrt{1+n^2}=\\sqrt{a^2+b^2}$\nSquaring, $2\\times5\\times10\\times\\cdots\\times(1+n^2)=a^2+b^2$"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-10",
+   "qtype": "written",
+   "marks": 10,
+   "body": "What is the area of the region bounded by $y=4x^2$, $x^2=9y$ and $y=4$?",
+   "options": [],
+   "answer": null,
+   "explanation": "$x=\\frac{\\sqrt y}2$ and $x=3\\sqrt y$\n$A=2\\int_0^4\\left(3\\sqrt y-\\frac{\\sqrt y}2\\right)dy$\n$=5\\left[\\frac{2}{3}y^{3/2}\\right]_0^4$\n$=\\frac{80}3$ square units"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "qtype": "written",
+   "marks": 10,
+   "body": "Lines $L$ and $M$ pass through $(3,5)$ and $(3,0)$ respectively. If they are perpendicular to each other and their point of intersection lies on the line $x-y+3=0$, find the equation of line $L$.",
+   "options": [],
+   "answer": null,
+   "explanation": "Intersection point $(t,\\,t+3)$\n$\\frac{t+3-5}{t-3}\\times\\frac{t+3}{t-3}=-1$\n$2t^2-5t+3=0$\n$t=1,\\;\\frac32$\n$t=1$: slope of $L$ is $\\frac12$, $x-2y+7=0$\n$t=\\frac32$: slope of $L$ is $\\frac13$, $x-3y+12=0$"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-7",
+   "qtype": "written",
+   "marks": 10,
+   "body": "If $\\alpha,\\beta$ are the roots of $a\\cos x+b\\sin x=c$, show that $\\cos(\\alpha+\\beta)=\\frac{a^2-b^2}{a^2+b^2}$",
+   "options": [],
+   "answer": null,
+   "explanation": "$a\\cos\\alpha+b\\sin\\alpha=a\\cos\\beta+b\\sin\\beta$\n$a(\\cos\\alpha-\\cos\\beta)=b(\\sin\\beta-\\sin\\alpha)$\n$\\tan\\frac{\\alpha+\\beta}2=\\frac ba$\n$\\cos(\\alpha+\\beta)=\\frac{1-\\tan^2\\frac{\\alpha+\\beta}2}{1+\\tan^2\\frac{\\alpha+\\beta}2}=\\frac{a^2-b^2}{a^2+b^2}$"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-4",
+   "qtype": "written",
+   "marks": 10,
+   "body": "If $a$ and $b$ are the roots of $px^2+qx+r=0$, find the equation whose roots are $(a^2+a)$ and $(b^2+b)$. What is the ratio of the discriminants of the two equations? [The leading coefficient of the new equation equals the square of the leading coefficient of the given equation.]",
+   "options": [],
+   "answer": null,
+   "explanation": "$a+b=-\\frac qp$, $ab=\\frac rp$\nSum $=(a+b)^2-2ab+(a+b)=\\frac{q^2-2pr-pq}{p^2}$\nProduct $=ab(ab+a+b+1)=\\frac{r(p-q+r)}{p^2}$\nEquation: $p^2x^2-(q^2-2pr-pq)x+r(p-q+r)=0$\n$D_1=p^2(a-b)^2$\n$D_2=p^4(a-b)^2(a+b+1)^2$\n$\\frac{D_2}{D_1}=p^2\\left(1-\\frac qp\\right)^2=(p-q)^2$"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-1",
+   "qtype": "written",
+   "marks": 10,
+   "body": "If $(2A+3I)^{-1}=\\begin{bmatrix}5&0\\\\0&7\\end{bmatrix}$, then $A^{-10}=?$",
+   "options": [],
+   "answer": null,
+   "explanation": "$2A+3I=\\begin{bmatrix}\\frac15&0\\\\0&\\frac17\\end{bmatrix}$\n$A=\\begin{bmatrix}-\\frac75&0\\\\0&-\\frac{10}7\\end{bmatrix}$\n$A^{-1}=\\begin{bmatrix}-\\frac57&0\\\\0&-\\frac7{10}\\end{bmatrix}$\n$A^{-10}=\\begin{bmatrix}\\left(\\frac57\\right)^{10}&0\\\\0&\\left(\\frac7{10}\\right)^{10}\\end{bmatrix}$"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-9",
+   "qtype": "written",
+   "marks": 10,
+   "body": "A cubic function has a maximum value of $15$ at $x=-3$ and a minimum value of $-17$ at $x=+1$. Find the function.",
+   "options": [],
+   "answer": null,
+   "explanation": "$f'(x)=k(x+3)(x-1)$\n$f(x)=k\\left(\\frac{x^3}3+x^2-3x\\right)+c$\n$f(-3)=9k+c=15$\n$f(1)=-\\frac53k+c=-17$\n$k=3,\\;c=-12$\n$f(x)=x^3+3x^2-9x-12$"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-6",
+   "qtype": "written",
+   "marks": 10,
+   "body": "If the angle between two tangents to the parabola $y^2=8x$ is $\\alpha$, the locus of the point of intersection of the tangents $=?$",
+   "options": [],
+   "answer": null,
+   "explanation": "Tangent $y=mx+\\frac2m$\n$m^2x-my+2=0$\n$m_1+m_2=\\frac yx$, $m_1m_2=\\frac2x$\n$\\tan\\alpha=\\frac{m_1-m_2}{1+m_1m_2}=\\frac{\\sqrt{y^2-8x}}{x+2}$\n$y^2-8x=(x+2)^2\\tan^2\\alpha$"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-9",
+   "qtype": "written",
+   "marks": 10,
+   "body": "At what angle must a body be projected at $35\\,\\text{ms}^{-1}$ to clear a building of height $12\\,\\text{m}$ that is $40\\,\\text{m}$ away?",
+   "options": [],
+   "answer": null,
+   "explanation": "$y=x\\tan\\alpha-\\frac{gx^2}{2u^2}(1+\\tan^2\\alpha)$\n$12=40\\tan\\alpha-6.4(1+\\tan^2\\alpha)$\n$6.4\\tan^2\\alpha-40\\tan\\alpha+18.4=0$\n$\\tan\\alpha=0.5$ or $5.75$\n$\\alpha=26.57^\\circ$ or $80.13^\\circ$"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-9",
+   "qtype": "written",
+   "marks": 10,
+   "body": "A train covers the first $\\frac14$ of its route with uniform acceleration, the last $\\frac14$ with uniform retardation and the rest at constant velocity. Find the ratio of the train's average velocity to its maximum velocity.",
+   "options": [],
+   "answer": null,
+   "explanation": "Distance $s$, maximum velocity $v$\n$t_1=\\frac{s/4}{v/2}=\\frac s{2v}$, $t_2=\\frac{s/2}v=\\frac s{2v}$, $t_3=\\frac s{2v}$\nAverage velocity $=\\frac s{\\frac{3s}{2v}}=\\frac23v$\nRatio $=2:3$"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-8",
+   "qtype": "written",
+   "marks": 10,
+   "body": "A uniform rod of length $2a$ and mass $m$ leans against a smooth vertical wall. The end of the rod on the floor is also smooth. To keep the rod in equilibrium, a horizontal force of magnitude $\\frac{mg}3$ is applied towards the wall at a distance $\\frac a2$ from the lower end of the rod. What angle $(\\theta)$ will the rod make with the vertical?",
+   "options": [],
+   "answer": null,
+   "explanation": "Reaction of the wall $S=\\frac{mg}3$\nTaking moments about the lower end $A$,\n$S\\cdot2a\\cos\\theta=mg\\cdot a\\sin\\theta+\\frac{mg}3\\cdot\\frac a2\\cos\\theta$\n$\\frac23\\cos\\theta-\\frac16\\cos\\theta=\\sin\\theta$\n$\\tan\\theta=\\frac12$\n$\\theta=26.57^\\circ$",
+   "figure_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 169\" width=\"200\" height=\"169\" font-family=\"'Hind Siliguri','Noto Sans Bengali',serif\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><polyline points=\"46.0,6.0 46.0,142.0 174.0,142.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"2.4\" stroke-linejoin=\"round\"/><polyline points=\"46.0,30.0 142.0,142.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"3\" stroke-linejoin=\"round\"/><text x=\"36.0\" y=\"32.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">B</text><text x=\"37.2\" y=\"154.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">O</text><text x=\"144.0\" y=\"157.7\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">A</text><text x=\"56.4\" y=\"64.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">θ</text><polyline points=\"162.0,114.0 120.0,114.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polygon points=\"120.0,114.0 128.0,117.2 128.0,110.8\" fill=\"#111\"/><text x=\"178.0\" y=\"118.1\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">mg/3</text><text x=\"108.0\" y=\"124.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">C</text><text x=\"116.0\" y=\"76.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">2a</text><text x=\"142.8\" y=\"131\" font-size=\"12\" text-anchor=\"middle\" fill=\"#111\">a/2</text><text x=\"22.0\" y=\"94.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">মসৃণ</text><text x=\"90.0\" y=\"157.7\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">মসৃণ</text></svg>",
+   "figure_tikz": "\\begin{tikzpicture}\n\\draw[thick] (0,3.4) -- (0,0) -- (3.2,0);\n\\draw[thick] (0,2.8) -- (2.4,0);\n\\node at (-0.25,2.85) {B};\n\\node at (-0.22,-0.2) {O};\n\\node at (2.45,-0.27) {A};\n\\node at (0.26,2.05) {$\\theta$};\n\\draw[->,>=stealth] (2.9,0.7) -- (1.85,0.7);\n\\node at (3.3,0.72) {$\\frac{mg}{3}$};\n\\node at (1.55,0.55) {C};\n\\node at (1.75,1.75) {2a};\n\\node at (2.42,0.38) {$\\frac a2$};\n\\node at (-0.6,1.3) {মসৃণ};\n\\node at (1.1,-0.27) {মসৃণ};\n\\end{tikzpicture}"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "qtype": "written",
+   "marks": 10,
+   "body": "Find the angle between the lines $x-7y+1=0$ and $7x+y-5=0$. If the sum of the squares of the perpendicular distances from a point $P(h,k)$ to the two lines is $10$, find the equation of its locus.",
+   "options": [],
+   "answer": null,
+   "explanation": "Slopes $\\frac17$ and $-7$; product $-1$, angle $90^\\circ$\n$\\frac{(h-7k+1)^2}{50}+\\frac{(7h+k-5)^2}{50}=10$\n$50h^2+50k^2-68h-24k+26=500$\nLocus: $25x^2+25y^2-34x-12y-237=0$"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-7",
+   "qtype": "written",
+   "marks": 10,
+   "body": "$f(x)=\\sin x$; if $mf\\left(\\frac\\pi2\\pm p\\right)+nf(\\pi-p)=mf\\left(\\frac\\pi2\\pm q\\right)+nf(2\\pi+q)$, then $\\cos(p+q)=?$",
+   "options": [],
+   "answer": null,
+   "explanation": "$m\\cos p+n\\sin p=m\\cos q+n\\sin q$\n$m(\\cos p-\\cos q)=n(\\sin q-\\sin p)$\n$\\tan\\frac{p+q}2=\\frac nm$\n$\\cos(p+q)=\\frac{m^2-n^2}{m^2+n^2}$"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-7",
+   "qtype": "written",
+   "marks": 10,
+   "body": "(i) If $A=\\frac15$, then $\\tan^{-1}(4A)-\\frac12\\sin^{-1}(4A)+\\tan^{-1}\\left(\\frac{14}3\\right)=?$\n(ii) Solve: $\\tan x\\tan2x=1$",
+   "options": [],
+   "answer": null,
+   "explanation": "(i) $\\frac12\\sin^{-1}\\frac45=\\tan^{-1}\\frac12$\n$\\tan^{-1}\\frac45-\\tan^{-1}\\frac12=\\tan^{-1}\\frac{\\frac3{10}}{\\frac75}=\\tan^{-1}\\frac3{14}$\n$\\tan^{-1}\\frac3{14}+\\tan^{-1}\\frac{14}3=\\frac\\pi2$\n(ii) $\\frac{2\\tan^2x}{1-\\tan^2x}=1$\n$\\tan^2x=\\frac13$\n$x=n\\pi\\pm\\frac\\pi6$"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-8",
+   "qtype": "written",
+   "marks": 10,
+   "body": "Two ropes making angles of $60^\\circ$ and $45^\\circ$ with the horizontal are carrying a body of mass $3\\,\\text{kg}$. Either rope breaks under a tension of more than $200\\,\\text{N}$. At most how many $0.5\\,\\text{kg}$ bodies can be hung?",
+   "options": [],
+   "answer": null,
+   "explanation": "Lami's theorem: $\\frac{T_1}{\\sin135^\\circ}=\\frac W{\\sin105^\\circ}$ (the rope at $60^\\circ$ has the greater tension)\n$W=\\frac{200\\sin105^\\circ}{\\sin135^\\circ}=273.2\\,\\text N$\n$M=\\frac{273.2}{9.8}=27.88\\,\\text{kg}$\n$n=\\frac{27.88-3}{0.5}=49.76$\nAt most $49$"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-9",
+   "qtype": "written",
+   "marks": 10,
+   "body": "If $f:[-1,1]\\to\\mathbb R$, $f(0)=0$ and $f'(0)=\\lim_{n\\to\\infty}nf\\left(\\frac1n\\right)$, find the value of the following expression:\n$\\lim_{n\\to\\infty}\\left[\\frac2\\pi(n+1)\\cos^{-1}\\left(\\frac1n\\right)-n\\right]$, $0<\\left|\\lim_{n\\to\\infty}\\cos^{-1}\\left(\\frac1n\\right)\\right|<\\frac\\pi2$",
+   "options": [],
+   "answer": null,
+   "explanation": "$=\\lim n\\left[\\frac2\\pi\\left(1+\\frac1n\\right)\\cos^{-1}\\frac1n-1\\right]$\n$f(x)=\\frac2\\pi(1+x)\\cos^{-1}x-1$, $f(0)=0$\n$f'(x)=\\frac2\\pi\\left[\\cos^{-1}x-\\frac{1+x}{\\sqrt{1-x^2}}\\right]$\n$f'(0)=\\frac2\\pi\\left(\\frac\\pi2-1\\right)=1-\\frac2\\pi$"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-2",
+   "qtype": "written",
+   "marks": 10,
+   "body": "The coordinates of the three vertices of a triangle are $A(1+2\\sqrt3,1,2)$, $B(1,1,2)$ and $C(1,3,2)$. Using vectors, find the angle between $\\overline{AB}$ and $\\overline{AC}$.",
+   "options": [],
+   "answer": null,
+   "explanation": "$\\overrightarrow{AB}=-2\\sqrt3\\,\\hat i$\n$\\overrightarrow{AC}=-2\\sqrt3\\,\\hat i+2\\hat j$\n$\\cos\\theta=\\frac{12}{2\\sqrt3\\times4}=\\frac{\\sqrt3}2$\n$\\theta=30^\\circ$"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "qtype": "written",
+   "marks": 10,
+   "body": "A bob of mass $M$ hangs from a string $3.5\\,\\text{m}$ long. A bullet of mass $\\frac M5$ hits the bob and loses half its velocity. What is the minimum velocity of the bullet for the bob to complete a circle in the vertical plane?",
+   "options": [],
+   "answer": null,
+   "explanation": "Conservation of momentum: $\\frac M5v=\\frac M5\\cdot\\frac v2+MV$\n$V=\\frac v{10}$\nCondition for a circular path $V=\\sqrt{5gl}=\\sqrt{5\\times9.8\\times3.5}=13.1\\,\\text{ms}^{-1}$\n$v=131\\,\\text{ms}^{-1}$"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "qtype": "written",
+   "marks": 10,
+   "body": "A boat of length $10\\,\\text{m}$ and mass $500\\,\\text{kg}$ lies along east-west. A boy of mass $50\\,\\text{kg}$ jumps north at $4\\,\\text{ms}^{-1}$ from the east end of the boat, and another boy of mass $40\\,\\text{kg}$ jumps south at $5\\,\\text{ms}^{-1}$ from the centre. What are the changes in the linear and angular momentum of the boat after the jumps?",
+   "options": [],
+   "answer": null,
+   "explanation": "Northward: $50\\times4=200\\,\\text{kg\\,ms}^{-1}$\nSouthward: $40\\times5=200\\,\\text{kg\\,ms}^{-1}$\nChange in the boat's linear momentum $=0$\nChange in angular momentum about the centre $=50\\times4\\times5=1000\\,\\text{kg\\,m}^2\\text s^{-1}$"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "qtype": "written",
+   "marks": 10,
+   "body": "A body is released from a height $H_0$ above a platform. Each time it hits the platform, the body loses $\\frac14$ of its kinetic energy. After how many bounces will the body's maximum height be less than $\\frac1{20}H_0$?",
+   "options": [],
+   "answer": null,
+   "explanation": "$H_n=\\left(\\frac34\\right)^nH_0$\n$\\left(\\frac34\\right)^n<\\frac1{20}$\n$n>\\frac{\\ln20}{\\ln\\frac43}=10.41$\n$n=11$ times"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-6",
+   "qtype": "written",
+   "marks": 10,
+   "body": "At what height above the earth's surface can a satellite be called a geostationary satellite? Find the speed of this satellite.",
+   "options": [],
+   "answer": null,
+   "explanation": "$R+h=\\left(\\frac{gR^2T^2}{4\\pi^2}\\right)^{1/3}=4.23\\times10^7\\,\\text m$\n$h=3.59\\times10^7\\,\\text m$\n$v=\\frac{2\\pi(R+h)}T=3.07\\times10^3\\,\\text{ms}^{-1}$"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-6",
+   "qtype": "written",
+   "marks": 10,
+   "body": "At what latitude in degrees must a body of mass $80\\,\\text{kg}$ be placed so that it loses $2\\,\\text{N}$ of weight due to the earth's rotation?",
+   "options": [],
+   "answer": null,
+   "explanation": "$\\Delta W=m\\omega^2R\\cos^2\\lambda$\n$2=80\\times(7.27\\times10^{-5})^2\\times6.4\\times10^6\\cos^2\\lambda$\n$\\cos^2\\lambda=0.739$\n$\\lambda\\approx30.7^\\circ$"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-7",
+   "qtype": "written",
+   "marks": 10,
+   "body": "A wire is $3.5\\,\\text{m}$ long and its cross-sectional area is $10^{-6}\\,\\text{m}^2$. The Young's modulus of the wire is $2\\times10^{11}\\,\\text{Nm}^{-2}$. A body of mass $3\\,\\text{kg}$ tied to the end of the wire is being whirled. At most how many rpm can the body be whirled so that the wire does not break? The breaking stress of the wire is $5\\times10^7\\,\\text{Nm}^{-2}$.",
+   "options": [],
+   "answer": null,
+   "explanation": "Maximum tension $T=5\\times10^7\\times10^{-6}=50\\,\\text N$\nWhirled in a horizontal plane, $m\\omega^2l=T$\n$\\omega=\\sqrt{\\frac{50}{3\\times3.5}}=2.18\\,\\text{rad\\,s}^{-1}$\n$N=\\frac{60\\omega}{2\\pi}=20.8\\,\\text{rpm}$"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-8",
+   "qtype": "written",
+   "marks": 10,
+   "body": "A body of mass $3.5\\,\\text{kg}$ is hung from the end of a spring suspended from a rigid support. For a displacement of $25\\,\\text{cm}$ from its equilibrium position, a restoring force of $50\\,\\text{N}$ acts on it. When the body starts oscillating, find the frequency of its simple harmonic motion.",
+   "options": [],
+   "answer": null,
+   "explanation": "$k=\\frac Fx=\\frac{50}{0.25}=200\\,\\text{Nm}^{-1}$\n$f=\\frac1{2\\pi}\\sqrt{\\frac km}=\\frac1{2\\pi}\\sqrt{\\frac{200}{3.5}}$\n$=1.2\\,\\text{Hz}$"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-10",
+   "qtype": "written",
+   "marks": 10,
+   "body": "The volume of a bubble at the bottom of a lake and at the water surface is $3\\,\\text{cm}^3$ and $6\\,\\text{cm}^3$ respectively. While rising, $20\\%$ of the bubble's gas dissolves in the water. If the bubble's temperature stays constant while rising, find the depth of the lake. [The air pressure at the lake surface equals a $10\\,\\text{m}$ column of water.]",
+   "options": [],
+   "answer": null,
+   "explanation": "$\\frac{P_1V_1}{n_1}=\\frac{P_2V_2}{n_2}$, $n_2=0.8n_1$\n$P_1=\\frac{10\\times6}{0.8\\times3}=25\\,\\text m$ of water column\n$h=25-10=15\\,\\text m$"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-10",
+   "qtype": "written",
+   "marks": 10,
+   "body": "The temperature of a city is $18.25\\,^\\circ\\text{C}$. A and B are two places in the city. At A the relative humidity is $65\\%$ and at B the dew point is $7.25\\,^\\circ\\text{C}$. Which place in the city will have more comfortable weather?\nSaturated vapour pressure: $7.51$ at $7^\\circ\\text{C}$, $8.04$ at $8^\\circ\\text{C}$, $15.49$ at $18^\\circ\\text{C}$, $16.49$ at $19^\\circ\\text{C}$ mmHg",
+   "options": [],
+   "answer": null,
+   "explanation": "At $18.25^\\circ\\text C$, $F=15.49+0.25\\times1.00=15.74\\,\\text{mmHg}$\nAt $7.25^\\circ\\text C$, $f=7.51+0.25\\times0.53=7.64\\,\\text{mmHg}$\nRelative humidity at B $=\\frac{7.64}{15.74}\\times100=48.6\\%$\n$48.6\\%<65\\%$, so place B is more comfortable"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "qtype": "written",
+   "marks": 10,
+   "body": "A Carnot engine takes heat from a source at $800\\,\\text{K}$ and rejects heat to a sink at $500\\,\\text{K}$. Another Carnot engine takes the heat rejected by the first engine at $500\\,\\text{K}$ and rejects it to a sink at $300\\,\\text{K}$. The heat taken in by the first engine is $1200\\,\\text{J}$. Find the work done per cycle by the two engines and the efficiency of the whole system.",
+   "options": [],
+   "answer": null,
+   "explanation": "$W_1=1200\\left(1-\\frac{500}{800}\\right)=450\\,\\text J$\n$Q_2=1200-450=750\\,\\text J$\n$W_2=750\\left(1-\\frac{300}{500}\\right)=300\\,\\text J$\n$\\eta=\\frac{450+300}{1200}\\times100=62.5\\%$"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-2",
+   "qtype": "written",
+   "marks": 10,
+   "body": "The distance between the two plates of a capacitor is $d$ and its two ends are connected to a constant potential difference $V$. Keeping the potential difference unchanged, find the work done in increasing the distance between the plates from $d$ to $2d$.",
+   "options": [],
+   "answer": null,
+   "explanation": "$V$ constant, $F=\\frac{\\varepsilon_0AV^2}{2x^2}$\n$W=\\int_d^{2d}\\frac{\\varepsilon_0AV^2}{2x^2}\\,dx$\n$=\\frac{\\varepsilon_0AV^2}{4d}=\\frac14CV^2$"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-2",
+   "qtype": "written",
+   "marks": 10,
+   "body": "Two spherical bodies, each of mass $0.030\\,\\text{kg}$, hang from the same point by two strings each $35\\,\\text{cm}$ long. When each body is given a charge $q$, they hang at an angle of $7^\\circ$ with the vertical. Find the charge $q$.",
+   "options": [],
+   "answer": null,
+   "explanation": "$r=2\\times0.35\\sin7^\\circ=0.0853\\,\\text m$\n$F=mg\\tan7^\\circ=0.03\\times9.8\\times0.1228=0.0361\\,\\text N$\n$\\frac{kq^2}{r^2}=F$\n$q=0.0853\\sqrt{\\frac{0.0361}{9\\times10^9}}=1.71\\times10^{-7}\\,\\text C$"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-3",
+   "qtype": "written",
+   "marks": 10,
+   "body": "A heater of power $1.2\\,\\text{kW}$ holds $1.2\\,\\text{L}$ of water. In summer it takes $4\\,\\text{min}$ to boil water in this heater. In winter it takes $1.5\\,\\text{min}$ longer. What is the difference between the winter and summer temperatures?",
+   "options": [],
+   "answer": null,
+   "explanation": "$P\\,\\Delta t=ms\\,\\Delta\\theta$\n$1200\\times1.5\\times60=1.2\\times4200\\times\\Delta\\theta$\n$\\Delta\\theta=21.43^\\circ\\text C$"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-7",
+   "qtype": "written",
+   "marks": 10,
+   "body": "A diffraction grating has $600$ lines per centimetre. For light of a certain wavelength, the third-order diffraction angle is $35^\\circ$. Find the wavelength of the light. How many lines per millimetre are needed to make the diffraction angle $25^\\circ$?",
+   "options": [],
+   "answer": null,
+   "explanation": "$\\sin\\theta=nN\\lambda$, $N=6\\times10^4\\,\\text m^{-1}$\n$\\lambda=\\frac{\\sin35^\\circ}{3\\times6\\times10^4}=3.19\\times10^{-6}\\,\\text m$\n$N'=\\frac{\\sin25^\\circ}{3\\lambda}=4.42\\times10^4\\,\\text m^{-1}$\nAbout $44$ per millimetre"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-8",
+   "qtype": "written",
+   "marks": 10,
+   "body": "A graph of the kinetic energy of the emitted electrons against the frequency of incident light from a photoelectric experiment is given. If the wavelength of the incident light is $700\\,\\text{Å}$, will electrons be emitted?",
+   "options": [],
+   "answer": null,
+   "explanation": "From the graph, at $f=4\\times10^{15}\\,\\text{Hz}$, $E_k=1.6\\,\\text{eV}$\n$hf=\\frac{6.63\\times10^{-34}\\times4\\times10^{15}}{1.6\\times10^{-19}}=16.58\\,\\text{eV}$\n$W=16.58-1.6=14.98\\,\\text{eV}$\nFor $700\\,\\text{Å}$, $E=\\frac{hc}\\lambda=17.76\\,\\text{eV}$\n$E>W$, so electrons will be emitted",
+   "figure_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 222 151\" width=\"222\" height=\"151\" font-family=\"'Hind Siliguri','Noto Sans Bengali',serif\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><polyline points=\"7.7,122.0 175.7,122.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polygon points=\"175.7,122.0 167.7,118.8 167.7,125.2\" fill=\"#111\"/><polyline points=\"7.7,122.0 7.7,18.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polygon points=\"7.7,18.0 4.5,26.0 10.9,26.0\" fill=\"#111\"/><polyline points=\"47.7,122.0 127.7,38.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.95\" stroke-linejoin=\"round\"/><text x=\"32.5\" y=\"22.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">Ek (eV)</text><text x=\"171.7\" y=\"140.1\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">f (×10¹⁵ Hz)</text><text x=\"157.7\" y=\"52.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">(4, 1.6)</text><circle cx=\"115.7\" cy=\"50.6\" r=\"2\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\"/></svg>",
+   "figure_tikz": "\\begin{tikzpicture}\n\\draw[->,>=stealth] (0,0) -- (4.2,0);\n\\draw[->,>=stealth] (0,0) -- (0,2.6);\n\\draw (1,0) -- (3,2.1);\n\\node at (0.62,2.6) {$E_k$ (eV)};\n\\node at (4.1,-0.33) {$f\\,(\\times10^{15}\\,\\mathrm{Hz})$};\n\\node at (3.75,1.85) {(4, 1.6)};\n\\draw (2.7,1.78) circle (0.05);\n\\end{tikzpicture}"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-9",
+   "qtype": "written",
+   "marks": 10,
+   "body": "The nuclei of a radioactive substance emit only gamma rays. The half-life of the radioactive sample is $6\\,\\text{hr}$. How long will it take for $85\\%$ of the unstable nuclei in the sample to become stable? What will be the change in the sample's mass in this time?",
+   "options": [],
+   "answer": null,
+   "explanation": "$\\frac N{N_0}=0.15$\n$t=\\frac{T_{1/2}}{\\ln2}\\ln\\frac1{0.15}=\\frac6{0.693}\\times1.897$\n$=16.42\\,\\text{hr}$\nGamma rays have no mass, so the sample's mass stays practically unchanged"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-9",
+   "qtype": "written",
+   "marks": 10,
+   "body": "What is the radius of the third Bohr orbit of a hydrogen atom? Find the energy of an electron in this orbit.",
+   "options": [],
+   "answer": null,
+   "explanation": "$r_3=3^2\\times0.53=4.77\\,\\text{Å}$\n$E_3=-\\frac{13.6}{3^2}=-1.51\\,\\text{eV}$"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-10",
+   "qtype": "written",
+   "marks": 10,
+   "body": "The dynamic resistance of the n-p-n transistor shown in the figure is $40$ ohm and its current gain is $75$. Find the current amplification factor.",
+   "options": [],
+   "answer": null,
+   "figure_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 241 157\" width=\"241\" height=\"157\" font-family=\"'Hind Siliguri','Noto Sans Bengali',serif\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><circle cx=\"54.0\" cy=\"70.0\" r=\"20\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\"/><polyline points=\"6.0,142.0 6.0,70.0 44.0,70.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polyline points=\"44.0,82.0 44.0,58.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"3\" stroke-linejoin=\"round\"/><polyline points=\"44.0,66.0 60.0,54.0 60.0,30.0 158.0,30.0 158.0,66.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polyline points=\"44.0,74.0 60.0,86.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polygon points=\"60.0,86.0 55.5,78.6 51.7,83.8\" fill=\"#111\"/><polyline points=\"60.0,86.0 60.0,142.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polyline points=\"158.0,66.0 158.0,76.0 153.2,77.7 162.8,81.0 153.2,84.3 162.8,87.7 153.2,91.0 162.8,94.3 158.0,96.0 158.0,106.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polyline points=\"158.0,106.0 158.0,142.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polyline points=\"6.0,142.0 30.0,142.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polyline points=\"30.0,150.0 30.0,134.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polyline points=\"34.8,146.8 34.8,137.2\" fill=\"none\" stroke=\"#111\" stroke-width=\"3\" stroke-linejoin=\"round\"/><polyline points=\"34.8,142.0 60.0,142.0 98.0,142.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polyline points=\"98.0,150.8 98.0,133.2\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polyline points=\"102.8,146.8 102.8,137.2\" fill=\"none\" stroke=\"#111\" stroke-width=\"3\" stroke-linejoin=\"round\"/><polyline points=\"107.6,150.8 107.6,133.2\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polyline points=\"112.4,146.8 112.4,137.2\" fill=\"none\" stroke=\"#111\" stroke-width=\"3\" stroke-linejoin=\"round\"/><polyline points=\"112.4,142.0 158.0,142.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polyline points=\"118.0,30.0 106.0,30.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polygon points=\"106.0,30.0 114.0,33.2 114.0,26.8\" fill=\"#111\"/><text x=\"110.0\" y=\"22.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">Ic = 6 mA</text><text x=\"168.0\" y=\"90.9\" font-size=\"14\" text-anchor=\"start\" fill=\"#111\">RL = 75 Ω</text></svg>",
+   "figure_tikz": "\\begin{tikzpicture}\n\\draw (1.6,2) circle (0.5);\n\\draw (0.4,0.2) -- (0.4,2) -- (1.35,2);\n\\draw[thick] (1.35,1.7) -- (1.35,2.3);\n\\draw (1.35,2.1) -- (1.75,2.4) -- (1.75,3) -- (4.2,3) -- (4.2,2.1);\n\\draw[->,>=stealth] (1.35,1.9) -- (1.75,1.6);\n\\draw (1.75,1.6) -- (1.75,0.2);\n\\draw (4.2,2.1) -- (4.2,1.85) -- (4.08,1.81) -- (4.32,1.73) -- (4.08,1.64) -- (4.32,1.56) -- (4.08,1.48) -- (4.32,1.39) -- (4.2,1.35) -- (4.2,1.1);\n\\draw (4.2,1.1) -- (4.2,0.2);\n\\draw (0.4,0.2) -- (1,0.2);\n\\draw (1,0) -- (1,0.4);\n\\draw[thick] (1.12,0.08) -- (1.12,0.32);\n\\draw (1.12,0.2) -- (1.75,0.2) -- (2.7,0.2);\n\\draw (2.7,-0.02) -- (2.7,0.42);\n\\draw[thick] (2.82,0.08) -- (2.82,0.32);\n\\draw (2.94,-0.02) -- (2.94,0.42);\n\\draw[thick] (3.06,0.08) -- (3.06,0.32);\n\\draw (3.06,0.2) -- (4.2,0.2);\n\\draw[->,>=stealth] (3.2,3) -- (2.9,3);\n\\node at (3,3.3) {$I_C=6\\,\\mathrm{mA}$};\n\\node[right] at (4.45,1.6) {$R_L=75\\,\\Omega$};\n\\end{tikzpicture}"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-10",
+   "qtype": "written",
+   "marks": 10,
+   "body": "Draw a bridge rectifier. If the frequency of the input signal of the bridge rectifier is $50\\,\\text{Hz}$, what will the output frequency be?",
+   "options": [],
+   "answer": null,
+   "explanation": "Full-wave rectification gives two half-waves per cycle\n$f_{out}=2\\times50=100\\,\\text{Hz}$"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "qtype": "written",
+   "marks": 10,
+   "body": "At $240^\\circ\\text{C}$ and $15\\,\\text{atm}$, the equilibrium mixture of the reaction $2\\text{NH}_3(g)\\rightleftharpoons\\text{N}_2(g)+3\\text{H}_2(g)$ contains $25\\%$ $\\text{N}_2$ and $18.75\\%$ $\\text{NH}_3$ by moles. Find the values of $K_p$ and $K_c$ for the reaction.",
+   "options": [],
+   "answer": null,
+   "explanation": "$\\text H_2=100-25-18.75=56.25\\%$\n$P_{N_2}=3.75$, $P_{NH_3}=2.8125$, $P_{H_2}=8.4375\\,\\text{atm}$\n$K_p=\\frac{3.75\\times8.4375^3}{2.8125^2}=284.8\\,\\text{atm}^2$\n$K_c=\\frac{K_p}{(RT)^2}=\\frac{284.8}{(0.0821\\times513)^2}=0.16\\,\\text{mol}^2\\text L^{-2}$"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "qtype": "written",
+   "marks": 10,
+   "body": "When an electron in an H atom returns from the 5th energy level to the 2nd energy level:\n(a) wavelength of the radiation $=?$\n(b) colour of the radiation $=?$",
+   "options": [],
+   "answer": null,
+   "explanation": "$\\frac1\\lambda=1.097\\times10^7\\left(\\frac1{2^2}-\\frac1{5^2}\\right)$\n$\\lambda=4.34\\times10^{-7}\\,\\text m=434\\,\\text{nm}$\nColour: bluish violet"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "qtype": "written",
+   "marks": 10,
+   "body": "Identify the functional groups from IR spectroscopic absorption bands (write the wave numbers):\n(a) $>\\text{C}=\\text{O}$\n(b) $-\\text{CHO}$\n(c) $-\\text{OH}$ (alcohol)\n(d) $-\\text{COOH}$\n(e) $-\\text{OH}$ (phenol)",
+   "options": [],
+   "answer": null
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-5",
+   "qtype": "written",
+   "marks": 10,
+   "body": "Classify the preservatives:\n(a) BHT\n(b) Sodium benzoate\n(c) BHA\n(d) Citric acid\n(e) EDTA",
+   "options": [],
+   "answer": null,
+   "explanation": "Antioxidants: BHT, BHA\nAntimicrobial: sodium benzoate\nChelating agents: citric acid, EDTA"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "qtype": "written",
+   "marks": 10,
+   "body": "Urea is produced by the reaction of $\\text{NH}_3$ with $\\text{CO}_2$. If Bangladesh's yearly demand for urea is $15$ ton, what volume of $\\text{NH}_3$ is needed to make this urea at $750^\\circ\\text{C}$ and $180\\,\\text{atm}$?",
+   "options": [],
+   "answer": null,
+   "explanation": "$2\\text{NH}_3+\\text{CO}_2\\to\\text{NH}_2\\text{CONH}_2+\\text H_2\\text O$\nUrea $=\\frac{15\\times10^6}{60}=2.5\\times10^5\\,\\text{mol}$\n$\\text{NH}_3=5\\times10^5\\,\\text{mol}$\n$V=\\frac{nRT}P=\\frac{5\\times10^5\\times0.0821\\times1023}{180}$\n$=2.33\\times10^5\\,\\text L$"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "qtype": "written",
+   "marks": 10,
+   "body": "To make a buffer solution of pH $8.7$, what amount of $0.01\\,\\text{M}$ $\\text{NH}_3$ must be added to $200\\,\\text{mL}$ of $0.02\\,\\text{M}$ $\\text{NH}_4\\text{Cl}$? $[pK_b(\\text{NH}_3)=4.74]$",
+   "options": [],
+   "answer": null,
+   "explanation": "$pOH=14-8.7=5.3$\n$5.3=4.74+\\log\\frac{[\\text{salt}]}{[\\text{base}]}$\n$\\frac{n_{salt}}{n_{base}}=3.63$\n$n_{salt}=4\\,\\text{mmol}$, $n_{base}=1.10\\,\\text{mmol}$\n$V=\\frac{1.10}{0.01}=110\\,\\text{mL}$"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "qtype": "written",
+   "marks": 10,
+   "body": "IUPAC nomenclature: write the names of compounds (a), (b), (c) and (d) in the figure.",
+   "options": [],
+   "answer": null,
+   "explanation": "(a) Naphthalen-2-ol\n(b) 2,4-Difluoro-6-methylbenzoic acid\n(c) Propanone\n(d) 4-Aminobenzenesulfonic acid",
+   "figure_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 349 252\" width=\"349\" height=\"252\" font-family=\"'Hind Siliguri','Noto Sans Bengali',serif\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><text x=\"20.0\" y=\"72.4\" font-size=\"16\" text-anchor=\"middle\" fill=\"#111\">(a)</text><polyline points=\"76.0,42.8 96.8,54.8 96.8,78.8 76.0,90.8 55.2,78.8 55.2,54.8 76.0,42.8\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><circle cx=\"76.0\" cy=\"66.8\" r=\"13.2\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\"/><polyline points=\"117.6,42.8 138.4,54.8 138.4,78.8 117.6,90.8 96.8,78.8 96.8,54.8 117.6,42.8\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><circle cx=\"117.6\" cy=\"66.8\" r=\"13.2\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\"/><polyline points=\"138.4,54.8 152.9,46.4\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><text x=\"153.9\" y=\"49.7\" font-size=\"14\" text-anchor=\"start\" fill=\"#111\">OH</text><text x=\"220.0\" y=\"72.4\" font-size=\"16\" text-anchor=\"middle\" fill=\"#111\">(b)</text><polyline points=\"296.0,42.8 316.8,54.8 316.8,78.8 296.0,90.8 275.2,78.8 275.2,54.8 296.0,42.8\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><circle cx=\"296.0\" cy=\"66.8\" r=\"13.2\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\"/><polyline points=\"296.0,42.8 296.0,26.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><text x=\"296.0\" y=\"22.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">COOH</text><polyline points=\"316.8,54.8 331.3,46.4\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><text x=\"332.4\" y=\"49.7\" font-size=\"14\" text-anchor=\"start\" fill=\"#111\">F</text><polyline points=\"296.0,90.8 296.0,107.6\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><text x=\"296.0\" y=\"120.5\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">F</text><polyline points=\"275.2,54.8 260.7,46.4\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><text x=\"259.6\" y=\"49.7\" font-size=\"14\" text-anchor=\"end\" fill=\"#111\">CH₃</text><text x=\"20.0\" y=\"192.4\" font-size=\"16\" text-anchor=\"middle\" fill=\"#111\">(c)</text><text x=\"96.0\" y=\"191.7\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">CH₃ – C – CH₃</text><polyline points=\"94.0,176.8 94.0,162.8\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polyline points=\"98.0,176.8 98.0,162.8\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><text x=\"96.0\" y=\"159.7\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">O</text><text x=\"220.0\" y=\"192.4\" font-size=\"16\" text-anchor=\"middle\" fill=\"#111\">(d)</text><polyline points=\"296.0,162.8 316.8,174.8 316.8,198.8 296.0,210.8 275.2,198.8 275.2,174.8 296.0,162.8\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><circle cx=\"296.0\" cy=\"186.8\" r=\"13.2\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\"/><polyline points=\"296.0,162.8 296.0,146.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><text x=\"296.0\" y=\"142.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">SO₃H</text><polyline points=\"296.0,210.8 296.0,227.6\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><text x=\"296.0\" y=\"240.5\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">NH₂</text></svg>",
+   "figure_tikz": "\\begin{tikzpicture}\n\\node at (-1.9,0) {(a)};\n\\draw (-0.5,0.6) -- (0.02,0.3) -- (0.02,-0.3) -- (-0.5,-0.6) -- (-1.02,-0.3) -- (-1.02,0.3) -- (-0.5,0.6);\n\\draw (-0.5,0) circle (0.33);\n\\draw (0.54,0.6) -- (1.06,0.3) -- (1.06,-0.3) -- (0.54,-0.6) -- (0.02,-0.3) -- (0.02,0.3) -- (0.54,0.6);\n\\draw (0.54,0) circle (0.33);\n\\draw (1.06,0.3) -- (1.42,0.51);\n\\node[right] at (1.45,0.55) {OH};\n\\node at (3.1,0) {(b)};\n\\draw (5,0.6) -- (5.52,0.3) -- (5.52,-0.3) -- (5,-0.6) -- (4.48,-0.3) -- (4.48,0.3) -- (5,0.6);\n\\draw (5,0) circle (0.33);\n\\draw (5,0.6) -- (5,1.02);\n\\node at (5,1.22) {COOH};\n\\draw (5.52,0.3) -- (5.88,0.51);\n\\node[right] at (5.91,0.55) {F};\n\\draw (5,-0.6) -- (5,-1.02);\n\\node at (5,-1.22) {F};\n\\draw (4.48,0.3) -- (4.12,0.51);\n\\node[left] at (4.09,0.55) {CH$_3$};\n\\node at (-1.9,-3) {(c)};\n\\node at (0,-3) {CH$_3$--C--CH$_3$};\n\\draw (-0.05,-2.75) -- (-0.05,-2.4);\n\\draw (0.05,-2.75) -- (0.05,-2.4);\n\\node at (0,-2.2) {O};\n\\node at (3.1,-3) {(d)};\n\\draw (5,-2.4) -- (5.52,-2.7) -- (5.52,-3.3) -- (5,-3.6) -- (4.48,-3.3) -- (4.48,-2.7) -- (5,-2.4);\n\\draw (5,-3) circle (0.33);\n\\draw (5,-2.4) -- (5,-1.98);\n\\node at (5,-1.78) {SO$_3$H};\n\\draw (5,-3.6) -- (5,-4.02);\n\\node at (5,-4.22) {NH$_2$};\n\\end{tikzpicture}"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "qtype": "written",
+   "marks": 10,
+   "body": "When $7.23\\,\\text{g}$ of $(\\text{COOH})_2\\cdot2\\text{H}_2\\text{O}$ (dilute solution) is dissolved in $100\\,\\text{g}$ of water, the temperature falls from $25^\\circ\\text{C}$ to $22.4^\\circ\\text{C}$. If the specific heat of water is $4.184\\,\\text{J\\,g}^{-1}\\text{K}^{-1}$, the heat of solution (kJ/mole) $=?$",
+   "options": [],
+   "answer": null,
+   "explanation": "$n=\\frac{7.23}{126}=0.0574\\,\\text{mol}$\nMass of solution $=107.23\\,\\text g$\n$q=107.23\\times4.184\\times2.6=1166.5\\,\\text J$\n$\\Delta H=\\frac{1.1665}{0.0574}=+20.3\\,\\text{kJ\\,mol}^{-1}$"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "qtype": "written",
+   "marks": 10,
+   "body": "To find the $\\text{BOD}_5$ of a $300\\,\\text{mL}$ water sample, '$p$' ml of $0.01\\,\\text{M}$ $\\text{Na}_2\\text{S}_2\\text{O}_3$ is used to find the DO on day 1. After 5 days, $6\\,\\text{mL}$ of the standard solution is used for the same sample. [Taking the standard DO value of water, DO = 6 ppm]\n(i) If the $\\text{BOD}_5$ value is 6 ppm, find the nature of the water according to the WHO standard.\n(ii) For a $\\text{BOD}_5$ value of (4 − 6) ppm, what are the minimum and maximum values of $p$?",
+   "options": [],
+   "answer": null
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "qtype": "written",
+   "marks": 10,
+   "body": "$\\text{NO}_3^-+\\text{I}_2\\to\\text{NO}_2+\\text{IO}_3^-$ [Balance the redox reaction: in acidic medium]",
+   "options": [],
+   "answer": null,
+   "explanation": "Oxidation: $\\text I_2+6\\text H_2\\text O\\to2\\text{IO}_3^-+12\\text H^++10e^-$\nReduction: $\\text{NO}_3^-+2\\text H^++e^-\\to\\text{NO}_2+\\text H_2\\text O$\nMultiplying the reduction by $10$ and adding,\n$\\text I_2+10\\text{NO}_3^-+8\\text H^+\\to2\\text{IO}_3^-+10\\text{NO}_2+4\\text H_2\\text O$"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "qtype": "written",
+   "marks": 10,
+   "body": "Write the lone pairs and bond pairs of electrons in the following compounds.\n(a) $\\text{SF}_4$\n(b) $\\text{XeOF}_4$\n(c) $\\text{ICl}_4^-$\n(d) $\\text{I}_3^-$\n(e) $\\text{SO}_4^{2-}$",
+   "options": [],
+   "answer": null,
+   "explanation": "(a) Bond pairs $4$, lone pairs $13$\n(b) Bond pairs $6$, lone pairs $15$\n(c) Bond pairs $4$, lone pairs $14$\n(d) Bond pairs $2$, lone pairs $9$\n(e) Bond pairs $6$, lone pairs $10$"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "qtype": "written",
+   "marks": 10,
+   "body": "(a) Which group 2 element attains the electron configuration of Kr on removing 2 electrons?\n(b) How many right angles are there in $\\text{PCl}_5$?\n(c) Which element of period 4 has the lowest electron affinity?\n(d) Which element of group 5A has the most metallic character?\n(e) Write the shape of $\\text{I}_3^-$.",
+   "options": [],
+   "answer": null
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-4",
+   "qtype": "written",
+   "marks": 10,
+   "body": "$\\text{Pb}(s)|\\text{PbSO}_4,\\text{H}_2\\text{SO}_4(aq)|\\text{PbO}_2,\\text{Pb}$\nIf the concentration of $\\text{H}_2\\text{SO}_4$ solution falls to $5\\,\\text{M}$ at $25^\\circ\\text{C}$, $E_{cell}=?$ $[E^\\circ_{anode}=0.3\\,\\text{V};\\;E^\\circ_{cathode}=1.7\\,\\text{V}]$",
+   "options": [],
+   "answer": null,
+   "explanation": "$\\text{Pb}+\\text{PbO}_2+2\\text H_2\\text{SO}_4\\to2\\text{PbSO}_4+2\\text H_2\\text O$\n$E^\\circ=0.3+1.7=2.0\\,\\text V$\n$E=E^\\circ-\\frac{0.0592}2\\log\\frac1{[\\text H_2\\text{SO}_4]^2}$\n$=2.0+0.0592\\log5=2.04\\,\\text V$"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "qtype": "written",
+   "marks": 10,
+   "body": "(a) $\\text{Fe}^{3+}+\\text{K}_4[\\text{Fe(CN)}_6]\\to?$\n(b) $\\text{K}_2[\\text{HgI}_4]+\\text{NH}_3\\xrightarrow{\\text{NaOH}}?$\n(c) $\\text{Zn}^{2+}+\\text{NaOH}\\to?$\n(d) $\\text{Al}^{3+}+\\text{NaOH}\\to?$\n(e) $\\text{Cu}^{2+}+\\text{NH}_4\\text{OH}\\to?$",
+   "options": [],
+   "answer": null,
+   "explanation": "(a) $\\text{Fe}_4[\\text{Fe(CN)}_6]_3$, deep blue\n(b) $\\text{NH}_2\\text{HgO}\\cdot\\text{HgI}$, brown (Nessler's reagent)\n(c) $\\text{Zn(OH)}_2$ white; in excess NaOH $\\text{Na}_2\\text{ZnO}_2$\n(d) $\\text{Al(OH)}_3$ white; in excess NaOH $\\text{NaAlO}_2$\n(e) In excess $\\text{NH}_4\\text{OH}$ $[\\text{Cu(NH}_3)_4]^{2+}$, deep blue"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "qtype": "written",
+   "marks": 10,
+   "body": "Will a precipitate form if $20\\,\\text{mL}$ of $0.1\\,\\text{M}$ $\\text{NaCl}$ solution is mixed with $40\\,\\text{mL}$ of $0.3\\,\\text{M}$ $\\text{AgNO}_3$ solution?\n$[K_{sp}(\\text{AgCl})=1.8\\times10^{-8}\\,(\\text{mol\\,L}^{-1})^2$ and the solubility of $\\text{AgCl}$ is $2.2\\times10^{-3}\\,\\text{g/L}]$",
+   "options": [],
+   "answer": null,
+   "explanation": "$[\\text{Ag}^+]=\\frac{40\\times0.3}{60}=0.2\\,\\text M$\n$[\\text{Cl}^-]=\\frac{20\\times0.1}{60}=0.033\\,\\text M$\n$K_{ip}=0.2\\times0.033=6.67\\times10^{-3}$\n$K_{ip}>K_{sp}$, so a precipitate will form"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "qtype": "written",
+   "marks": 10,
+   "body": "When a cylinder holds $\\text{N}_2$ at standard temperature and pressure, its total mass is $37.028\\,\\text{g}$; holding $\\text{CO}_2$ gas under the same conditions, its mass is $37.069\\,\\text{g}$. When an unknown gas is added under the same conditions, the mass is $37.085\\,\\text{g}$. Identify the unknown gas.",
+   "options": [],
+   "answer": null,
+   "explanation": "Under the same conditions the number of moles $n$ is equal\n$n(44-28)=37.069-37.028=0.041$\n$n=2.5625\\times10^{-3}$\n$n(M-28)=37.085-37.028=0.057$\n$M\\approx50.2$\nThe gas is $\\text{CH}_3\\text{Cl}$ ($M=50.5$)"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "qtype": "written",
+   "marks": 10,
+   "body": "Complete the reactions in the figure: (a), (b), (c), (d), (e)",
+   "options": [],
+   "answer": null,
+   "explanation": "(a) 4-Bromobiphenyl (mainly), with 2-bromobiphenyl\n(b) 2-Nitro and 4-nitro ethylbenzene\n(c) 1,3,5-Trimethylbenzene (mesitylene)\n(d) $(\\text{CH}_3)_2\\text C=\\text{NOH}$ (acetoxime)\n(e) 2,4,6-Tribromophenol, white precipitate",
+   "figure_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 430 298\" width=\"430\" height=\"298\" font-family=\"'Hind Siliguri','Noto Sans Bengali',serif\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><text x=\"20.0\" y=\"65.6\" font-size=\"16\" text-anchor=\"middle\" fill=\"#111\">(a)</text><polyline points=\"76.0,6.0 96.8,18.0 96.8,42.0 76.0,54.0 55.2,42.0 55.2,18.0 76.0,6.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><circle cx=\"76.0\" cy=\"30.0\" r=\"13.2\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\"/><polyline points=\"76.0,74.0 96.8,86.0 96.8,110.0 76.0,122.0 55.2,110.0 55.2,86.0 76.0,74.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><circle cx=\"76.0\" cy=\"98.0\" r=\"13.2\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\"/><polyline points=\"76.0,54.0 76.0,74.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polyline points=\"116.0,60.0 192.0,60.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polygon points=\"192.0,60.0 184.0,56.8 184.0,63.2\" fill=\"#111\"/><text x=\"152.0\" y=\"54.95\" font-size=\"13\" text-anchor=\"middle\" fill=\"#111\">Br₂</text><text x=\"152.0\" y=\"74.95\" font-size=\"13\" text-anchor=\"middle\" fill=\"#111\">শুষ্ক FeCl₃</text><text x=\"244.0\" y=\"65.6\" font-size=\"16\" text-anchor=\"middle\" fill=\"#111\">(b)</text><polyline points=\"300.0,44.0 320.8,56.0 320.8,80.0 300.0,92.0 279.2,80.0 279.2,56.0 300.0,44.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><circle cx=\"300.0\" cy=\"68.0\" r=\"13.2\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\"/><polyline points=\"300.0,44.0 300.0,28.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><text x=\"314.0\" y=\"24.1\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">CH₂–CH₃</text><polyline points=\"340.0,60.0 416.0,60.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polygon points=\"416.0,60.0 408.0,56.8 408.0,63.2\" fill=\"#111\"/><text x=\"376.0\" y=\"54.95\" font-size=\"13\" text-anchor=\"middle\" fill=\"#111\">HNO₃</text><text x=\"376.0\" y=\"74.95\" font-size=\"13\" text-anchor=\"middle\" fill=\"#111\">H₂SO₄</text><text x=\"20.0\" y=\"181.6\" font-size=\"16\" text-anchor=\"middle\" fill=\"#111\">(c)</text><text x=\"84.0\" y=\"180.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">CH₃–C≡CH</text><polyline points=\"128.0,176.0 204.0,176.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polygon points=\"204.0,176.0 196.0,172.8 196.0,179.2\" fill=\"#111\"/><text x=\"164.0\" y=\"170.95\" font-size=\"13\" text-anchor=\"middle\" fill=\"#111\">Fe</text><text x=\"164.0\" y=\"190.95\" font-size=\"13\" text-anchor=\"middle\" fill=\"#111\">450°C</text><text x=\"244.0\" y=\"181.6\" font-size=\"16\" text-anchor=\"middle\" fill=\"#111\">(d)</text><text x=\"300.0\" y=\"180.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">CH₃–C–CH₃</text><polyline points=\"298.0,184.0 298.0,196.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polyline points=\"302.0,184.0 302.0,196.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><text x=\"300.0\" y=\"208.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">O</text><polyline points=\"348.0,176.0 424.0,176.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polygon points=\"424.0,176.0 416.0,172.8 416.0,179.2\" fill=\"#111\"/><text x=\"384.0\" y=\"170.95\" font-size=\"13\" text-anchor=\"middle\" fill=\"#111\">NH₂OH</text><text x=\"384.0\" y=\"190.95\" font-size=\"13\" text-anchor=\"middle\" fill=\"#111\"></text><text x=\"20.0\" y=\"273.6\" font-size=\"16\" text-anchor=\"middle\" fill=\"#111\">(e)</text><polyline points=\"76.0,244.0 96.8,256.0 96.8,280.0 76.0,292.0 55.2,280.0 55.2,256.0 76.0,244.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><circle cx=\"76.0\" cy=\"268.0\" r=\"13.2\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\"/><polyline points=\"76.0,244.0 76.0,228.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><text x=\"76.0\" y=\"224.1\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">OH</text><polyline points=\"116.0,268.0 192.0,268.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polygon points=\"192.0,268.0 184.0,264.8 184.0,271.2\" fill=\"#111\"/><text x=\"152.0\" y=\"262.95\" font-size=\"13\" text-anchor=\"middle\" fill=\"#111\">Br₂</text><text x=\"152.0\" y=\"282.95\" font-size=\"13\" text-anchor=\"middle\" fill=\"#111\">(aq)</text></svg>",
+   "figure_tikz": "\\begin{tikzpicture}\n\\node at (-1.4,0) {(a)};\n\\draw (0,1.35) -- (0.52,1.05) -- (0.52,0.45) -- (0,0.15) -- (-0.52,0.45) -- (-0.52,1.05) -- (-0,1.35);\n\\draw (0,0.75) circle (0.33);\n\\draw (0,-0.35) -- (0.52,-0.65) -- (0.52,-1.25) -- (0,-1.55) -- (-0.52,-1.25) -- (-0.52,-0.65) -- (-0,-0.35);\n\\draw (0,-0.95) circle (0.33);\n\\draw (0,0.15) -- (0,-0.35);\n\\draw[->,>=stealth] (1,0) -- (2.9,0);\n\\node at (1.9,0.24) {Br$_2$};\n\\node at (1.9,-0.26) {Dry FeCl$_3$};\n\\node at (4.2,0) {(b)};\n\\draw (5.6,0.4) -- (6.12,0.1) -- (6.12,-0.5) -- (5.6,-0.8) -- (5.08,-0.5) -- (5.08,0.1) -- (5.6,0.4);\n\\draw (5.6,-0.2) circle (0.33);\n\\draw (5.6,0.4) -- (5.6,0.8);\n\\node at (5.95,1.02) {CH$_2$--CH$_3$};\n\\draw[->,>=stealth] (6.6,0) -- (8.5,0);\n\\node at (7.5,0.24) {HNO$_3$};\n\\node at (7.5,-0.26) {H$_2$SO$_4$};\n\\node at (-1.4,-2.9) {(c)};\n\\node at (0.2,-2.9) {CH$_3$--C$\\equiv$CH};\n\\draw[->,>=stealth] (1.3,-2.9) -- (3.2,-2.9);\n\\node at (2.2,-2.66) {Fe};\n\\node at (2.2,-3.16) {450$^\\circ$C};\n\\node at (4.2,-2.9) {(d)};\n\\node at (5.6,-2.9) {CH$_3$--C--CH$_3$};\n\\draw (5.55,-3.1) -- (5.55,-3.4);\n\\draw (5.65,-3.1) -- (5.65,-3.4);\n\\node at (5.6,-3.6) {O};\n\\draw[->,>=stealth] (6.8,-2.9) -- (8.7,-2.9);\n\\node at (7.7,-2.66) {NH$_2$OH};\n\\node at (7.7,-3.16) {};\n\\node at (-1.4,-5.2) {(e)};\n\\draw (0,-4.6) -- (0.52,-4.9) -- (0.52,-5.5) -- (0,-5.8) -- (-0.52,-5.5) -- (-0.52,-4.9) -- (-0,-4.6);\n\\draw (0,-5.2) circle (0.33);\n\\draw (0,-4.6) -- (0,-4.2);\n\\node at (0,-3.98) {OH};\n\\draw[->,>=stealth] (1,-5.2) -- (2.9,-5.2);\n\\node at (1.9,-4.96) {Br$_2$};\n\\node at (1.9,-5.46) {(aq)};\n\\end{tikzpicture}"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "qtype": "written",
+   "marks": 10,
+   "body": "For the reaction $\\text{CO}_2(g)+\\text{H}_2(g)\\rightleftharpoons\\text{CO}(g)+\\text{H}_2\\text{O}(g)$, $K_c=0.137$. Initially the reaction vessel contains $5\\,\\text{mol}$ $\\text{CO}_2$, $6\\,\\text{mol}$ $\\text{H}_2$, $1\\,\\text{mol}$ $\\text{CO}$ and $1\\,\\text{mol}$ $\\text{H}_2\\text{O}$. Find the concentration of each at equilibrium. [Volume of the reaction vessel = $2\\,\\text{L}$]",
+   "options": [],
+   "answer": null,
+   "explanation": "$Q=\\frac{1\\times1}{5\\times6}=0.033<K_c$, so the reaction moves forward\n$\\frac{(1+x)^2}{(5-x)(6-x)}=0.137$\n$x=0.749$\n$[\\text{CO}_2]=\\frac{4.251}2=2.13\\,\\text M$\n$[\\text H_2]=\\frac{5.251}2=2.63\\,\\text M$\n$[\\text{CO}]=[\\text H_2\\text O]=\\frac{1.749}2=0.874\\,\\text M$"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "qtype": "written",
+   "marks": 10,
+   "body": "(a) How many $\\pi$ bonds are there in an unsaturated straight-chain hydrocarbon of molecular mass $54$?\n(b) Write the shape of $[\\text{Fe(CN)}_6]^{4-}$.\n(c) When a mixture of conc. nitric acid and conc. sulphuric acid is added to methoxybenzene\n(d) When a mixture of conc. nitric acid and conc. sulphuric acid is added to ethylbenzene\n(e) When bromine is added to ortho-xylene in the presence of ferric bromide",
+   "options": [],
+   "answer": null,
+   "explanation": "(a) $\\text C_4\\text H_6$, $2$ $\\pi$ bonds\n(b) Octahedral\n(c) 2-Nitro and 4-nitro methoxybenzene\n(d) 2-Nitro and 4-nitro ethylbenzene\n(e) 4-Bromo-1,2-dimethylbenzene (mainly)"
+  }
+ ]
+}

@@ -7,6 +7,13 @@
   "count": 100
  },
  {
+  "id": "buet-pre-2425-en",
+  "uni": "buet",
+  "label": "BUET Preliminary 2024-25 (English)",
+  "file": "buet-pre-2425-en.json",
+  "count": 100
+ },
+ {
   "id": "buet-w-2526",
   "uni": "buet",
   "label": "BUET লিখিত ২০২৫-২৬",
@@ -14,10 +21,24 @@
   "count": 59
  },
  {
+  "id": "buet-w-2526-en",
+  "uni": "buet",
+  "label": "BUET Written 2025-26 (English)",
+  "file": "buet-w-2526-en.json",
+  "count": 59
+ },
+ {
   "id": "cuet-w-2425",
   "uni": "cuet",
   "label": "CUET লিখিত ২০২৪-২৫",
   "file": "cuet-w-2425.json",
+  "count": 45
+ },
+ {
+  "id": "cuet-w-2425-en",
+  "uni": "cuet",
+  "label": "CUET Written 2024-25 (English)",
+  "file": "cuet-w-2425-en.json",
   "count": 45
  },
  {
@@ -73,6 +94,13 @@
   "uni": "gst",
   "label": "GST A ইউনিট ২০২৪-২৫",
   "file": "gst-a-2425.json",
+  "count": 42
+ },
+ {
+  "id": "gst-a-2425-en",
+  "uni": "gst",
+  "label": "GST A Unit 2024-25 (English)",
+  "file": "gst-a-2425-en.json",
   "count": 42
  },
  {
@@ -151,6 +179,13 @@
   "uni": "ju",
   "label": "জাবি A ইউনিট ২০১৯-২০",
   "file": "ju-a-1920.json",
+  "count": 37
+ },
+ {
+  "id": "ju-a-1920-en",
+  "uni": "ju",
+  "label": "JU A Unit 2019-20 (English)",
+  "file": "ju-a-1920-en.json",
   "count": 37
  },
  {
@@ -620,6 +655,13 @@
   "uni": "jnu",
   "label": "জবি + কৃষি: কঠিন প্রশ্নের সেট ১",
   "file": "jnu-agri-hard-1.json",
+  "count": 96
+ },
+ {
+  "id": "jnu-agri-hard-1-en",
+  "uni": "jnu",
+  "label": "JnU + Agri: Hard question set 1 (English)",
+  "file": "jnu-agri-hard-1-en.json",
   "count": 96
  },
  {

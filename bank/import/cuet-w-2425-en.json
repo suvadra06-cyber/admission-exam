@@ -1,0 +1,466 @@
+{
+ "set": {
+  "id": "cuet-w-2425-en",
+  "uni": "cuet",
+  "unit": "লিখিত",
+  "year": 2024,
+  "label": "CUET Written 2024-25",
+  "source": "CUET প্রশ্নব্যাংক (উদ্ভাস), পৃ. ১-২",
+  "origin": "past",
+  "live": true,
+  "pattern": {
+   "lang": "en"
+  }
+ },
+ "questions": [
+  {
+   "subject": "math",
+   "chapter": "m1-10",
+   "qtype": "written",
+   "marks": 10,
+   "body": "$\\int\\frac{\\sin4x}{\\sin^4x+\\cos^4x}\\,dx=?$",
+   "options": [],
+   "answer": null,
+   "explanation": "Let $z=\\sin^4x+\\cos^4x=1-\\frac12\\sin^22x$\n$dz=-2\\sin2x\\cos2x\\,dx=-\\sin4x\\,dx$\n$=-\\int\\frac{dz}z$\n$=-\\ln(\\sin^4x+\\cos^4x)+c$"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-9",
+   "qtype": "written",
+   "marks": 10,
+   "body": "If $y=\\sqrt{a+b\\cos x}$, show that $2y\\frac{d^2y}{dx^2}+2\\left(\\frac{dy}{dx}\\right)^2+y^2=a$",
+   "options": [],
+   "answer": null,
+   "explanation": "$y^2=a+b\\cos x$\n$2y\\frac{dy}{dx}=-b\\sin x$\n$2y\\frac{d^2y}{dx^2}+2\\left(\\frac{dy}{dx}\\right)^2=-b\\cos x$\n$=a-y^2$\n$2y\\frac{d^2y}{dx^2}+2\\left(\\frac{dy}{dx}\\right)^2+y^2=a$"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-4",
+   "qtype": "written",
+   "marks": 10,
+   "body": "Using the Newton-Raphson method, find the root of $x^3-3x-5=0$ correct to two decimal places.",
+   "options": [],
+   "answer": null,
+   "explanation": "$x_{n+1}=x_n-\\frac{x_n^3-3x_n-5}{3x_n^2-3}$\n$f(2)<0,\\;f(3)>0$\n$x_0=2.5$: $x_1=2.302$\n$x_2=2.279$\n$x_3=2.279$\nRoot $\\approx2.28$"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-1",
+   "qtype": "written",
+   "marks": 10,
+   "body": "If $A=\\begin{bmatrix}\\cos\\theta&-\\sin\\theta\\\\\\sin\\theta&\\cos\\theta\\end{bmatrix}$ and $A^2=\\frac12\\begin{bmatrix}1&-\\sqrt3\\\\\\sqrt3&1\\end{bmatrix}$, find the value of $\\theta$.",
+   "options": [],
+   "answer": null,
+   "explanation": "$A^2=\\begin{bmatrix}\\cos2\\theta&-\\sin2\\theta\\\\\\sin2\\theta&\\cos2\\theta\\end{bmatrix}$\n$\\cos2\\theta=\\frac12$, $\\sin2\\theta=\\frac{\\sqrt3}2$\n$2\\theta=\\frac\\pi3$\n$\\theta=\\frac\\pi6$"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-3",
+   "qtype": "written",
+   "marks": 10,
+   "body": "If $(\\sqrt3+i)^{99}=2^{100}(x+iy)$, prove that $x^2+y^2=\\frac14$",
+   "options": [],
+   "answer": null,
+   "explanation": "Taking the modulus, $2^{99}=2^{100}\\sqrt{x^2+y^2}$\n$\\sqrt{x^2+y^2}=\\frac12$\n$x^2+y^2=\\frac14$"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "qtype": "written",
+   "marks": 10,
+   "body": "The equations of two straight lines $AB$ and $AC$ are $3x+2y-12=0$ and $2x-y-12=0$ respectively. Find the equation of the line perpendicular to $AB$ or $AC$.",
+   "options": [],
+   "answer": null
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-4",
+   "qtype": "written",
+   "marks": 10,
+   "body": "A diameter of the circle $x^2+y^2=m(5x-12y)$ passes through the origin. Find the equation of the tangent through the origin.",
+   "options": [],
+   "answer": null,
+   "explanation": "Centre $\\left(\\frac{5m}2,-6m\\right)$\nSlope of the diameter through the origin $=-\\frac{12}5$\nSlope of the tangent $=\\frac5{12}$\n$y=\\frac5{12}x$\n$5x-12y=0$"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-8",
+   "qtype": "written",
+   "marks": 10,
+   "body": "If three forces $P,Q,R$ are in equilibrium and $\\sqrt2P=\\sqrt2Q=R$, find the angles between $P,Q$; $R,P$ and $Q,R$.",
+   "options": [],
+   "answer": null,
+   "explanation": "$R=\\sqrt2P$, $Q=P$\n$R^2=P^2+Q^2+2PQ\\cos\\alpha$\n$2P^2=2P^2+2P^2\\cos\\alpha$\n$\\alpha=90^\\circ$ (between $P,Q$)\n$P=Q$, so the other two angles are equal\n$\\frac{360^\\circ-90^\\circ}2=135^\\circ$ (between $R,P$ and $Q,R$)"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-8",
+   "qtype": "written",
+   "marks": 10,
+   "body": "A uniform beam $16\\,\\text{m}$ long has two supports at its two ends. Where on the beam should a man of mass $160\\,\\text{kg}$ stand so that the ratio of the pressures on the two supports is $1:2$?",
+   "options": [],
+   "answer": null,
+   "explanation": "The mass of the beam is not given, so it is ignored\n$R_1:R_2=1:2$\n$R_1x_1=R_2x_2$, $x_1+x_2=16$\n$x_2=\\frac{16}3=5.33\\,\\text m$\n$5.33\\,\\text m$ from the end with the greater pressure"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-4",
+   "qtype": "written",
+   "marks": 10,
+   "body": "If $r^2-4r\\cos\\theta-4\\sqrt3r\\sin\\theta+7=0$, what are the radius of the circle and the polar coordinates of its centre?",
+   "options": [],
+   "answer": null,
+   "explanation": "$x^2+y^2-4x-4\\sqrt3y+7=0$\nCentre $(2,\\,2\\sqrt3)$\nRadius $=\\sqrt{4+12-7}=3$\nPolar coordinates $\\left(4,\\frac\\pi3\\right)$"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-6",
+   "qtype": "written",
+   "marks": 10,
+   "body": "If the length of the latus rectum of an ellipse equals the distance between its foci, find its eccentricity.",
+   "options": [],
+   "answer": null,
+   "explanation": "$\\frac{2b^2}a=2ae$\n$b^2=a^2e$\n$1-e^2=e$\n$e^2+e-1=0$\n$e=\\frac{\\sqrt5-1}2$"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-7",
+   "qtype": "written",
+   "marks": 10,
+   "body": "If $a\\cos\\alpha+b\\sin\\alpha=a\\cos\\beta+b\\sin\\beta$, show that $\\cos(\\alpha+\\beta)=\\frac{a^2-b^2}{a^2+b^2}$",
+   "options": [],
+   "answer": null,
+   "explanation": "$a(\\cos\\alpha-\\cos\\beta)=b(\\sin\\beta-\\sin\\alpha)$\n$\\tan\\frac{\\alpha+\\beta}2=\\frac ba$\n$\\cos(\\alpha+\\beta)=\\frac{1-\\frac{b^2}{a^2}}{1+\\frac{b^2}{a^2}}=\\frac{a^2-b^2}{a^2+b^2}$"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-7",
+   "qtype": "written",
+   "marks": 10,
+   "body": "Prove that $\\sec^{-1}\\sqrt5+\\frac12\\sin^{-1}\\left(\\frac45\\right)-\\sin^{-1}\\left(\\frac1{\\sqrt5}\\right)=\\tan^{-1}2$.",
+   "options": [],
+   "answer": null,
+   "explanation": "$\\sec^{-1}\\sqrt5=\\tan^{-1}2$\n$\\frac12\\sin^{-1}\\frac45=\\tan^{-1}\\frac12$\n$\\sin^{-1}\\frac1{\\sqrt5}=\\tan^{-1}\\frac12$\nLHS $=\\tan^{-1}2+\\tan^{-1}\\frac12-\\tan^{-1}\\frac12=\\tan^{-1}2$"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-7",
+   "qtype": "written",
+   "marks": 10,
+   "body": "Solve: $\\cos^3x\\sin3x+\\sin^3x\\cos3x=\\frac34$; $0\\le x\\le\\frac{3\\pi}2$",
+   "options": [],
+   "answer": null,
+   "explanation": "$\\cos^3x=\\frac{3\\cos x+\\cos3x}4$, $\\sin^3x=\\frac{3\\sin x-\\sin3x}4$\nLHS $=\\frac34\\sin4x$\n$\\sin4x=1$\n$4x=\\frac\\pi2,\\,\\frac{5\\pi}2,\\,\\frac{9\\pi}2$\n$x=\\frac\\pi8,\\,\\frac{5\\pi}8,\\,\\frac{9\\pi}8$"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-9",
+   "qtype": "written",
+   "marks": 10,
+   "body": "A player throws a cricket ball from a height of $2\\,\\text{m}$ at $20\\,\\text{ms}^{-1}$ at an angle of $30^\\circ$ with the ground, and another player catches it at a height of $1\\,\\text{m}$. How far apart were the two players?",
+   "options": [],
+   "answer": null,
+   "explanation": "$-1=20\\sin30^\\circ\\,t-4.9t^2$\n$t=2.14\\,\\text s$\n$x=20\\cos30^\\circ\\times2.14=37\\,\\text m$"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-8",
+   "qtype": "written",
+   "marks": 10,
+   "body": "A simple pendulum of effective length $80\\,\\text{cm}$ makes $40$ oscillations per minute. How long will a simple pendulum of effective length $160\\,\\text{cm}$ take to make $60$ oscillations?",
+   "options": [],
+   "answer": null,
+   "explanation": "$T_1=\\frac{60}{40}=1.5\\,\\text s$\n$T_2=T_1\\sqrt{\\frac{160}{80}}=2.12\\,\\text s$\n$t=60\\times2.12=127.3\\,\\text s$"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-3",
+   "qtype": "written",
+   "marks": 10,
+   "body": "A car was moving at $90\\,\\text{km/h}$ when the driver saw a child on the road $50\\,\\text{m}$ ahead. The driver braked at once, and the car slowed with an acceleration of $-2\\,\\text{ms}^{-2}$. If the child keeps moving at a constant $5\\,\\text{ms}^{-1}$, can the accident be avoided?",
+   "options": [],
+   "answer": null,
+   "explanation": "Taking the child to move in the same direction as the car,\nRelative velocity $=25-5=20\\,\\text{ms}^{-1}$\nDistance for the relative velocity to become zero $=\\frac{20^2}{2\\times2}=100\\,\\text m$\n$100\\,\\text m>50\\,\\text m$, so the accident cannot be avoided"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "qtype": "written",
+   "marks": 10,
+   "body": "A body takes $5$ minutes to cool from $80^\\circ\\text{C}$ to $64^\\circ\\text{C}$ and $10$ minutes to cool to $52^\\circ\\text{C}$. What is the temperature of the surroundings?",
+   "options": [],
+   "answer": null,
+   "explanation": "Newton's law of cooling: $\\frac{80-\\theta}{64-\\theta}=\\frac{64-\\theta}{52-\\theta}$\n$4160-132\\theta=4096-128\\theta$\n$\\theta=16^\\circ\\text C$"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-10",
+   "qtype": "written",
+   "marks": 10,
+   "body": "Implement an XOR gate using four two-input NAND/NOR gates.",
+   "options": [],
+   "answer": null,
+   "explanation": "$P=\\overline{AB}$\n$Q=\\overline{A\\cdot P}$\n$R=\\overline{B\\cdot P}$\n$Y=\\overline{Q\\cdot R}=A\\bar B+\\bar AB$\nXOR is obtained with four NAND gates"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-8",
+   "qtype": "written",
+   "marks": 10,
+   "body": "A $40\\,\\text{W}$ lamp emits green light of wavelength $\\lambda$ ($555\\,\\text{nm}$). If $5\\%$ of the lamp's electrical energy is converted into light energy, how many photons does the lamp emit per second?",
+   "options": [],
+   "answer": null,
+   "explanation": "Light power $=40\\times0.05=2\\,\\text W$\n$n=\\frac{P\\lambda}{hc}=\\frac{2\\times555\\times10^{-9}}{6.63\\times10^{-34}\\times3\\times10^8}$\n$=5.58\\times10^{18}$"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-7",
+   "qtype": "written",
+   "marks": 10,
+   "body": "Using light of wavelength $555\\,\\text{nm}$, a boy said that $9$ maxima would be obtained in diffraction. If the slit width is $2\\,\\mu\\text{m}$, check whether he is right.",
+   "options": [],
+   "answer": null,
+   "explanation": "Secondary maxima: $a\\sin\\theta=(2n+1)\\frac\\lambda2$\nSince $\\sin\\theta\\le1$, $2n+1\\le\\frac{2a}\\lambda=7.2$\n$n=1,\\,2,\\,3$\nTotal maxima $=1+2\\times3=7$\nThe boy is not right"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-2",
+   "qtype": "written",
+   "marks": 10,
+   "body": "The combination of capacitors in the figure is used in a CUET fan, which needs at least $0.1936\\,\\text{J}$ of energy to run when connected to $220\\,\\text{V}$. At first the fan could not run at full power, so capacitor $C_5$ was removed. Will the fan now run at full power?",
+   "options": [],
+   "answer": null,
+   "explanation": "$C_2,C_3,C_4$ in parallel: $15\\,\\mu\\text F$\nWith $C_5$: $\\frac1C=\\frac1{20}+\\frac1{15}+\\frac1{20}$, $C=6\\,\\mu\\text F$, $U=\\frac12CV^2=0.145\\,\\text J$\nWithout $C_5$: $\\frac1C=\\frac1{20}+\\frac1{15}$, $C=8.57\\,\\mu\\text F$\n$U=\\frac12\\times8.57\\times10^{-6}\\times220^2=0.207\\,\\text J$\n$0.207>0.1936$, so it will",
+   "figure_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 262 158\" width=\"262\" height=\"158\" font-family=\"'Hind Siliguri','Noto Sans Bengali',serif\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><polyline points=\"10.8,80.0 47.2,80.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polyline points=\"47.2,92.0 47.2,68.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"2.4\" stroke-linejoin=\"round\"/><polyline points=\"54.4,92.0 54.4,68.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"2.4\" stroke-linejoin=\"round\"/><polyline points=\"54.4,80.0 90.8,80.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polyline points=\"90.8,40.0 90.8,120.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polyline points=\"90.8,40.0 127.2,40.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polyline points=\"127.2,52.0 127.2,28.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"2.4\" stroke-linejoin=\"round\"/><polyline points=\"134.4,52.0 134.4,28.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"2.4\" stroke-linejoin=\"round\"/><polyline points=\"134.4,40.0 170.8,40.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polyline points=\"90.8,80.0 127.2,80.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polyline points=\"127.2,92.0 127.2,68.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"2.4\" stroke-linejoin=\"round\"/><polyline points=\"134.4,92.0 134.4,68.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"2.4\" stroke-linejoin=\"round\"/><polyline points=\"134.4,80.0 170.8,80.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polyline points=\"90.8,120.0 127.2,120.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polyline points=\"127.2,132.0 127.2,108.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"2.4\" stroke-linejoin=\"round\"/><polyline points=\"134.4,132.0 134.4,108.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"2.4\" stroke-linejoin=\"round\"/><polyline points=\"134.4,120.0 170.8,120.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polyline points=\"170.8,40.0 170.8,120.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polyline points=\"170.8,80.0 207.2,80.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polyline points=\"207.2,92.0 207.2,68.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"2.4\" stroke-linejoin=\"round\"/><polyline points=\"214.4,92.0 214.4,68.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"2.4\" stroke-linejoin=\"round\"/><polyline points=\"214.4,80.0 250.8,80.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><circle cx=\"8.4\" cy=\"80.0\" r=\"2.4\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\"/><circle cx=\"253.2\" cy=\"80.0\" r=\"2.4\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\"/><text x=\"50.8\" y=\"62.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">C₁ = 20 μF</text><text x=\"130.8\" y=\"22.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">C₂ = 5 μF</text><text x=\"130.8\" y=\"65\" font-size=\"12\" text-anchor=\"middle\" fill=\"#111\">C₃ = 5 μF</text><text x=\"130.8\" y=\"146.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">C₄ = 5 μF</text><text x=\"216.8\" y=\"62.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">C₅ = 20 μF</text></svg>",
+   "figure_tikz": "\\begin{tikzpicture}\n\\draw (0,0) -- (0.91,0);\n\\draw[thick] (0.91,-0.3) -- (0.91,0.3);\n\\draw[thick] (1.09,-0.3) -- (1.09,0.3);\n\\draw (1.09,0) -- (2,0);\n\\draw (2,1) -- (2,-1);\n\\draw (2,1) -- (2.91,1);\n\\draw[thick] (2.91,0.7) -- (2.91,1.3);\n\\draw[thick] (3.09,0.7) -- (3.09,1.3);\n\\draw (3.09,1) -- (4,1);\n\\draw (2,0) -- (2.91,0);\n\\draw[thick] (2.91,-0.3) -- (2.91,0.3);\n\\draw[thick] (3.09,-0.3) -- (3.09,0.3);\n\\draw (3.09,0) -- (4,0);\n\\draw (2,-1) -- (2.91,-1);\n\\draw[thick] (2.91,-1.3) -- (2.91,-0.7);\n\\draw[thick] (3.09,-1.3) -- (3.09,-0.7);\n\\draw (3.09,-1) -- (4,-1);\n\\draw (4,1) -- (4,-1);\n\\draw (4,0) -- (4.91,0);\n\\draw[thick] (4.91,-0.3) -- (4.91,0.3);\n\\draw[thick] (5.09,-0.3) -- (5.09,0.3);\n\\draw (5.09,0) -- (6,0);\n\\draw (-0.06,0) circle (0.06);\n\\draw (6.06,0) circle (0.06);\n\\node at (1,0.55) {$C_1=20\\,\\mu\\mathrm F$};\n\\node at (3,1.55) {$C_2=5\\,\\mu\\mathrm F$};\n\\node at (3,0.48) {$C_3=5\\,\\mu\\mathrm F$};\n\\node at (3,-1.55) {$C_4=5\\,\\mu\\mathrm F$};\n\\node at (5.15,0.55) {$C_5=20\\,\\mu\\mathrm F$};\n\\end{tikzpicture}"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-9",
+   "qtype": "written",
+   "marks": 10,
+   "body": "The half-life of $^{214}_{82}\\text{Pb}$ is $26.8$ minutes. What mass gives an activity of one curie?",
+   "options": [],
+   "answer": null,
+   "explanation": "$\\lambda=\\frac{0.693}{26.8\\times60}=4.31\\times10^{-4}\\,\\text s^{-1}$\n$N=\\frac A\\lambda=\\frac{3.7\\times10^{10}}{4.31\\times10^{-4}}=8.58\\times10^{13}$\n$m=\\frac{214\\times8.58\\times10^{13}}{6.023\\times10^{23}}=3.05\\times10^{-8}\\,\\text g$"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "qtype": "written",
+   "marks": 10,
+   "body": "The temperatures of the heat source and heat sink of a Carnot engine are $500\\,\\text{K}$ and $375\\,\\text{K}$ respectively. If the engine absorbs $252\\times10^4\\,\\text{J}$ of heat per cycle, find (i) the efficiency of the engine; (ii) the work done per cycle and (iii) the heat rejected per cycle.",
+   "options": [],
+   "answer": null,
+   "explanation": "(i) $\\eta=1-\\frac{375}{500}=25\\%$\n(ii) $W=\\eta Q_1=6.3\\times10^5\\,\\text J$\n(iii) $Q_2=Q_1-W=1.89\\times10^6\\,\\text J$"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-3",
+   "qtype": "written",
+   "marks": 10,
+   "body": "From the circuit in the figure, find:\n(i) What is the equivalent resistance of the circuit?\n(ii) What current flows through the two $10\\,\\Omega$ resistors?",
+   "options": [],
+   "answer": null,
+   "explanation": "$\\frac{R_1}{R_2}=\\frac{R_4}{R_5}=\\frac{R_6}{R_7}=\\frac12$, so the bridge is balanced\n(ii) Current in the two $10\\,\\Omega$ resistors $=0$\n(i) Upper branch $=2+6+4=12\\,\\Omega$\nLower branch $=4+12+8=24\\,\\Omega$\n$R=\\frac{12\\times24}{36}=8\\,\\Omega$",
+   "figure_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 224\" width=\"320\" height=\"224\" font-family=\"'Hind Siliguri','Noto Sans Bengali',serif\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><polyline points=\"40.0,82.8 61.1,65.6 66.0,67.9 63.5,57.5 73.2,62.0 70.8,51.6 80.5,56.1 78.0,45.7 82.9,48.0 104.0,30.8\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polyline points=\"40.0,82.8 61.1,100.0 59.9,105.2 69.6,100.7 67.2,111.1 76.8,106.5 74.4,116.9 84.1,112.4 82.9,117.6 104.0,134.8\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polyline points=\"104.0,30.8 146.0,30.8 148.3,35.6 153.0,26.0 157.7,35.6 162.3,26.0 167.0,35.6 171.7,26.0 174.0,30.8 216.0,30.8\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polyline points=\"104.0,134.8 146.0,134.8 148.3,139.6 153.0,130.0 157.7,139.6 162.3,130.0 167.0,139.6 171.7,130.0 174.0,134.8 216.0,134.8\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polyline points=\"104.0,30.8 104.0,68.8 99.2,71.1 108.8,75.8 99.2,80.5 108.8,85.1 99.2,89.8 108.8,94.5 104.0,96.8 104.0,134.8\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polyline points=\"216.0,30.8 216.0,68.8 211.2,71.1 220.8,75.8 211.2,80.5 220.8,85.1 211.2,89.8 220.8,94.5 216.0,96.8 216.0,134.8\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polyline points=\"216.0,30.8 237.1,48.0 235.9,53.2 245.6,48.7 243.2,59.1 252.8,54.5 250.4,64.9 260.1,60.4 258.9,65.6 280.0,82.8\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polyline points=\"216.0,134.8 237.1,117.6 242.0,119.9 239.5,109.5 249.2,114.0 246.8,103.6 256.5,108.1 254.0,97.7 258.9,100.0 280.0,82.8\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polyline points=\"40.0,82.8 40.0,186.8 156.0,186.8\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polyline points=\"156.0,198.8 156.0,174.8\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polyline points=\"162.0,192.8 162.0,180.8\" fill=\"none\" stroke=\"#111\" stroke-width=\"3\" stroke-linejoin=\"round\"/><polyline points=\"162.0,186.8 280.0,186.8 280.0,82.8\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><text x=\"158.8\" y=\"212.5\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">10 V</text><text x=\"62.0\" y=\"46.55\" font-size=\"13\" text-anchor=\"end\" fill=\"#111\">R₁ = 2 Ω</text><text x=\"94.0\" y=\"149.35\" font-size=\"13\" text-anchor=\"end\" fill=\"#111\">R₂ = 4 Ω</text><text x=\"160.0\" y=\"22.55\" font-size=\"13\" text-anchor=\"middle\" fill=\"#111\">R₄ = 6 Ω</text><text x=\"160.0\" y=\"152.15\" font-size=\"13\" text-anchor=\"middle\" fill=\"#111\">R₅ = 12 Ω</text><text x=\"112.0\" y=\"87.35\" font-size=\"13\" text-anchor=\"start\" fill=\"#111\">R₃ = 10 Ω</text><text x=\"208.0\" y=\"107.35\" font-size=\"13\" text-anchor=\"end\" fill=\"#111\">R₈ = 10 Ω</text><text x=\"258.0\" y=\"46.55\" font-size=\"13\" text-anchor=\"start\" fill=\"#111\">R₆ = 4 Ω</text><text x=\"230.0\" y=\"149.35\" font-size=\"13\" text-anchor=\"start\" fill=\"#111\">R₇ = 8 Ω</text></svg>",
+   "figure_tikz": "\\begin{tikzpicture}\n\\draw (0,0) -- (0.53,0.43) -- (0.65,0.37) -- (0.59,0.63) -- (0.83,0.52) -- (0.77,0.78) -- (1.01,0.67) -- (0.95,0.93) -- (1.07,0.87) -- (1.6,1.3);\n\\draw (0,0) -- (0.53,-0.43) -- (0.5,-0.56) -- (0.74,-0.45) -- (0.68,-0.71) -- (0.92,-0.59) -- (0.86,-0.85) -- (1.1,-0.74) -- (1.07,-0.87) -- (1.6,-1.3);\n\\draw (1.6,1.3) -- (2.65,1.3) -- (2.71,1.18) -- (2.83,1.42) -- (2.94,1.18) -- (3.06,1.42) -- (3.18,1.18) -- (3.29,1.42) -- (3.35,1.3) -- (4.4,1.3);\n\\draw (1.6,-1.3) -- (2.65,-1.3) -- (2.71,-1.42) -- (2.83,-1.18) -- (2.94,-1.42) -- (3.06,-1.18) -- (3.18,-1.42) -- (3.29,-1.18) -- (3.35,-1.3) -- (4.4,-1.3);\n\\draw (1.6,1.3) -- (1.6,0.35) -- (1.48,0.29) -- (1.72,0.18) -- (1.48,0.06) -- (1.72,-0.06) -- (1.48,-0.18) -- (1.72,-0.29) -- (1.6,-0.35) -- (1.6,-1.3);\n\\draw (4.4,1.3) -- (4.4,0.35) -- (4.28,0.29) -- (4.52,0.18) -- (4.28,0.06) -- (4.52,-0.06) -- (4.28,-0.18) -- (4.52,-0.29) -- (4.4,-0.35) -- (4.4,-1.3);\n\\draw (4.4,1.3) -- (4.93,0.87) -- (4.9,0.74) -- (5.14,0.85) -- (5.08,0.59) -- (5.32,0.71) -- (5.26,0.45) -- (5.5,0.56) -- (5.47,0.43) -- (6,0);\n\\draw (4.4,-1.3) -- (4.93,-0.87) -- (5.05,-0.93) -- (4.99,-0.67) -- (5.23,-0.78) -- (5.17,-0.52) -- (5.41,-0.63) -- (5.35,-0.37) -- (5.47,-0.43) -- (6,0);\n\\draw (0,0) -- (0,-2.6) -- (2.9,-2.6);\n\\draw (2.9,-2.9) -- (2.9,-2.3);\n\\draw[thick] (3.05,-2.75) -- (3.05,-2.45);\n\\draw (3.05,-2.6) -- (6,-2.6) -- (6,0);\n\\node at (2.97,-3.12) {10 V};\n\\node[left] at (0.55,1.02) {$R_1=2\\,\\Omega$};\n\\node[left] at (1.35,-1.55) {$R_2=4\\,\\Omega$};\n\\node at (3,1.62) {$R_4=6\\,\\Omega$};\n\\node at (3,-1.62) {$R_5=12\\,\\Omega$};\n\\node[right] at (1.8,0) {$R_3=10\\,\\Omega$};\n\\node[left] at (4.2,-0.5) {$R_8=10\\,\\Omega$};\n\\node[right] at (5.45,1.02) {$R_6=4\\,\\Omega$};\n\\node[right] at (4.75,-1.55) {$R_7=8\\,\\Omega$};\n\\end{tikzpicture}"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-9",
+   "qtype": "written",
+   "marks": 10,
+   "body": "In a nuclear reactor, each fission of $^{235}_{92}\\text{U}$ releases $200\\,\\text{MeV}$ of energy. The reactor's efficiency is $10\\%$ and its power is $1000\\,\\text{MW}$. How much uranium is needed to run the reactor for $10$ years?",
+   "options": [],
+   "answer": null,
+   "explanation": "Energy needed $=\\frac{10^9\\times10\\times365\\times86400}{0.1}=3.15\\times10^{18}\\,\\text J$\nPer fission $200\\times1.6\\times10^{-13}=3.2\\times10^{-11}\\,\\text J$\n$N=9.86\\times10^{28}$\n$m=\\frac{235\\times9.86\\times10^{28}}{6.023\\times10^{23}}=3.85\\times10^7\\,\\text g=3.85\\times10^4\\,\\text{kg}$"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-10",
+   "qtype": "written",
+   "marks": 10,
+   "body": "The air temperature in a room of volume $500\\,\\text{m}^3$ is $37^\\circ\\text{C}$. Using an air cooler, the air temperature falls to $23^\\circ\\text{C}$. If the air pressure in the room stays the same, what percentage of air will come into or go out of the room?",
+   "options": [],
+   "answer": null,
+   "explanation": "$P,V$ constant, so $n\\propto\\frac1T$\n$\\frac{n_2}{n_1}=\\frac{310}{296}=1.0473$\n$4.73\\%$ of air will come into the room"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "qtype": "written",
+   "marks": 10,
+   "body": "A ball falls from a height of $36\\,\\text{m}$ above the ground and hits an object placed on the ground. If $\\frac13$ of the ball's present potential energy can destroy the object, from what height must the ball fall to the ground for the object to be destroyed?",
+   "options": [],
+   "answer": null,
+   "explanation": "$mgh=\\frac13mg\\times36$\n$h=12\\,\\text m$"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-9",
+   "qtype": "written",
+   "marks": 10,
+   "body": "For the 19th electron of K, find its velocity, radius, and how many times the $e^-$ revolves per second.",
+   "options": [],
+   "answer": null
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-7",
+   "qtype": "written",
+   "marks": 10,
+   "body": "A metal wire of length $2\\,\\text{m}$ and cross-sectional area $1\\,\\text{mm}^2$ can hold a hanging body of mass at most $200\\,\\text{kg}$. $[g=10\\,\\text{ms}^{-2}]$\n(i) What is the breaking stress of the wire?\n(ii) With a $50\\,\\text{kg}$ body tied to the wire, what is the maximum angular velocity at which it can be whirled in a vertical plane?",
+   "options": [],
+   "answer": null,
+   "explanation": "(i) $\\frac{200\\times10}{10^{-6}}=2\\times10^9\\,\\text{Nm}^{-2}$\n(ii) At the lowest point $T=mg+m\\omega^2l$\n$2000=500+50\\times2\\omega^2$\n$\\omega=\\sqrt{15}=3.87\\,\\text{rad\\,s}^{-1}$"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "qtype": "written",
+   "marks": 10,
+   "body": "(a) Show the reactions for preparing Dettol from benzene.\n(b) Show the reactions for preparing paracetamol from phenol.",
+   "options": [],
+   "answer": null
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "qtype": "written",
+   "marks": 10,
+   "body": "Balance the following reactions:\n(a) $\\text{KBrO}_3+\\text{KBr}+\\text{HCl}\\to$\n(b) $\\text{H}_2\\text{C}_2\\text{O}_4+\\text{KMnO}_4+\\text{H}_2\\text{SO}_4\\to$\n(c) $\\text{FeSO}_4+\\text{K}_2\\text{Cr}_2\\text{O}_7+\\text{H}_2\\text{SO}_4\\to$",
+   "options": [],
+   "answer": null,
+   "explanation": "(a) $\\text{KBrO}_3+5\\text{KBr}+6\\text{HCl}\\to3\\text{Br}_2+6\\text{KCl}+3\\text H_2\\text O$\n(b) $5\\text H_2\\text C_2\\text O_4+2\\text{KMnO}_4+3\\text H_2\\text{SO}_4\\to\\text K_2\\text{SO}_4+2\\text{MnSO}_4+10\\text{CO}_2+8\\text H_2\\text O$\n(c) $6\\text{FeSO}_4+\\text K_2\\text{Cr}_2\\text O_7+7\\text H_2\\text{SO}_4\\to3\\text{Fe}_2(\\text{SO}_4)_3+\\text{Cr}_2(\\text{SO}_4)_3+\\text K_2\\text{SO}_4+7\\text H_2\\text O$"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "qtype": "written",
+   "marks": 10,
+   "body": "What is the pH of $2.5\\%$ (W/V) $\\text{NaOH}$?",
+   "options": [],
+   "answer": null,
+   "explanation": "$25\\,\\text{g/L}=\\frac{25}{40}=0.625\\,\\text M$\n$pOH=-\\log0.625=0.204$\n$pH=14-0.204=13.8$"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-4",
+   "qtype": "written",
+   "marks": 10,
+   "body": "If a current of $5\\,\\text{A}$ is passed through $\\text{CuSO}_4$ for $30$ minutes, what mass of Cu in grams will be deposited?",
+   "options": [],
+   "answer": null,
+   "explanation": "$W=\\frac{MIt}{nF}$\n$=\\frac{63.5\\times5\\times1800}{2\\times96500}=2.96\\,\\text g$"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "qtype": "written",
+   "marks": 10,
+   "body": "Write the preparation of DDT and three of its properties.",
+   "options": [],
+   "answer": null
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "qtype": "written",
+   "marks": 10,
+   "body": "If the density of a gas is $1.75\\,\\text{g/L}$ at $25^\\circ\\text{C}$, what will its $C_{rms}$ velocity be at $0^\\circ\\text{C}$?",
+   "options": [],
+   "answer": null,
+   "explanation": "Taking the pressure as $1\\,\\text{atm}$,\n$M=\\frac{dRT}P=1.75\\times0.0821\\times298=42.8\\,\\text{g\\,mol}^{-1}$\n$C_{rms}=\\sqrt{\\frac{3RT}M}=\\sqrt{\\frac{3\\times8.314\\times273}{0.0428}}$\n$=399\\,\\text{ms}^{-1}$"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "qtype": "written",
+   "marks": 10,
+   "body": "What colours do $\\text{Ca}^{2+},\\text{Na}^+,\\text{K}^+,\\text{Cu}^{2+},\\text{Pb}^{2+}$ show in the flame test?",
+   "options": [],
+   "answer": null,
+   "explanation": "$\\text{Ca}^{2+}$: brick red\n$\\text{Na}^+$: golden yellow\n$\\text K^+$: light violet\n$\\text{Cu}^{2+}$: bluish green\n$\\text{Pb}^{2+}$: light bluish white"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "qtype": "written",
+   "marks": 10,
+   "body": "If $30\\%$ of a first-order reaction is completed in $30$ minutes, in what time will $70\\%$ be completed?",
+   "options": [],
+   "answer": null,
+   "explanation": "$k=\\frac1{30}\\ln\\frac{100}{70}=0.0119\\,\\text{min}^{-1}$\n$t=\\frac1k\\ln\\frac{100}{30}=101.3\\,\\text{min}$"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "qtype": "written",
+   "marks": 10,
+   "body": "A sample of limestone contains $98\\%$ $\\text{CaCO}_3$. How many litres of $\\text{CO}_2$ gas at STP will be produced when $360\\,\\text{g}$ of this limestone reacts with HCl?",
+   "options": [],
+   "answer": null,
+   "explanation": "$\\text{CaCO}_3=360\\times0.98=352.8\\,\\text g=3.528\\,\\text{mol}$\n$\\text{CaCO}_3+2\\text{HCl}\\to\\text{CaCl}_2+\\text H_2\\text O+\\text{CO}_2$\n$V=3.528\\times22.4=79.03\\,\\text L$"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "qtype": "written",
+   "marks": 10,
+   "body": "A saturated solution of a salt prepared at $85^\\circ\\text{C}$ is cooled to $30^\\circ\\text{C}$. If the solubility of the salt in water at $85^\\circ\\text{C}$ and $30^\\circ\\text{C}$ is $150$ and $85$ respectively, how many grams of salt will precipitate from the saturated solution prepared in $70\\,\\text{mL}$ of water?",
+   "options": [],
+   "answer": null,
+   "explanation": "Precipitate in $100\\,\\text g$ of water $=150-85=65\\,\\text g$\nIn $70\\,\\text g$ of water $=\\frac{65\\times70}{100}=45.5\\,\\text g$"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "qtype": "written",
+   "marks": 10,
+   "body": "For the 19th electron of K, find\n(i) the velocity $(v)$\n(ii) the radius of the orbit, $r$\n(iii) the number of revolutions per unit time.",
+   "options": [],
+   "answer": null
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "qtype": "written",
+   "marks": 10,
+   "body": "At equilibrium of the reaction $\\frac12\\text{N}_2(g)+\\frac32\\text{H}_2(g)\\rightleftharpoons\\text{NH}_3(g)$, $40$ mol% $\\text{NH}_3$ is present. The total pressure is $20\\,\\text{atm}$. $K_p$ of the reaction $=?$",
+   "options": [],
+   "answer": null,
+   "explanation": "In the remaining $60\\%$, $\\text N_2:\\text H_2=1:3$\n$P_{NH_3}=8$, $P_{N_2}=3$, $P_{H_2}=9\\,\\text{atm}$\n$K_p=\\frac8{3^{1/2}\\times9^{3/2}}=0.171\\,\\text{atm}^{-1}$"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "qtype": "written",
+   "marks": 10,
+   "body": "Vessel 1: $\\text{AB}_2$, $50\\,\\text{mL}$, $2\\times10^{-3}\\,\\text{M}$\nVessel 2: $\\text{C}_3\\text{D}_2$, $V\\,\\text{mL}$, $5\\times10^{-4}\\,\\text{M}$\n$K_{sp}(\\text{A}_3\\text{D}_2)=2.71\\times10^{-16}$\nWhen the two vessels are mixed, the mixed solution is saturated. $V=?$",
+   "options": [],
+   "answer": null,
+   "explanation": "$[\\text A]=\\frac{50\\times2\\times10^{-3}}{50+V}=\\frac{0.1}{50+V}$\n$[\\text D]=\\frac{2\\times5\\times10^{-4}V}{50+V}=\\frac{10^{-3}V}{50+V}$\n$[\\text A]^3[\\text D]^2=\\frac{10^{-9}V^2}{(50+V)^5}=2.71\\times10^{-16}$\nPutting $V=40$: $\\frac{10^{-9}\\times1600}{90^5}=2.71\\times10^{-16}$\n$V=40\\,\\text{mL}$"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-4",
+   "qtype": "written",
+   "marks": 10,
+   "body": "The symbol of a galvanic cell:\n$\\text{Fe}/\\text{Fe}^{2+}(0.5\\,\\text{M})\\,\\|\\,\\text{Sn}^{2+}(x\\,\\text{M}),\\text{Sn}$\n$E^\\circ_{\\text{Fe/Fe}^{2+}}=+0.44\\,\\text{V}$, $E^\\circ_{\\text{Sn/Sn}^{2+}}=+0.14\\,\\text{V}$\nWhat is the equilibrium constant of the cell? At equilibrium $x=?$",
+   "options": [],
+   "answer": null,
+   "explanation": "$E^\\circ=0.44-0.14=0.30\\,\\text V$\n$\\log K=\\frac{2\\times0.30}{0.0592}=10.14$\n$K=1.37\\times10^{10}$\n$K=\\frac{[\\text{Fe}^{2+}]}{[\\text{Sn}^{2+}]}=\\frac{0.5}x$\n$x=3.7\\times10^{-11}\\,\\text M$"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "qtype": "written",
+   "marks": 10,
+   "body": "A gas cylinder contains $\\text{O}_2$ gas: $5000\\,\\text{kPa}$, $20\\,\\text{L}$, $25^\\circ\\text{C}$. If the cylinder's valve opens, what volume of gas at STP will come out?",
+   "options": [],
+   "answer": null,
+   "explanation": "$V_2=\\frac{P_1V_1T_2}{T_1P_2}=\\frac{5000\\times20\\times273}{298\\times101.325}$\n$=904\\,\\text L$\n$20\\,\\text L$ will remain in the cylinder\n$904-20=884\\,\\text L$ will come out"
+  }
+ ]
+}

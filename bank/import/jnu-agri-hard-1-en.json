@@ -1,0 +1,1653 @@
+{
+ "set": {
+  "id": "jnu-agri-hard-1-en",
+  "uni": "jnu",
+  "unit": "A",
+  "year": null,
+  "label": "JnU + Agri: Hard question set 1",
+  "source": "JnU Question Bank 2025-26 এবং Agri, BAU, CVASU, SAU, SylaU Question Bank (students.bd)",
+  "origin": "past",
+  "live": true,
+  "pattern": {
+   "mark": 1,
+   "neg": 0.25,
+   "min": 60,
+   "of": 72,
+   "lang": "en"
+  }
+ },
+ "questions": [
+  {
+   "subject": "phy",
+   "chapter": "p2-2",
+   "level": "difficult",
+   "body": "In square $ABCD$, if there is a charge of 6 coulomb at $A$, 8 coulomb at $B$ and $-2$ coulomb at $C$, what charge must be placed at $D$ for the potential at the centre to be zero?",
+   "options": [
+    "$16\\,\\mathrm{C}$",
+    "$12\\,\\mathrm{C}$",
+    "$-12\\,\\mathrm{C}$",
+    "$-16\\,\\mathrm{C}$"
+   ],
+   "answer": 2,
+   "explanation": "$V=\\frac{1}{4\\pi\\varepsilon_0}\\sum\\frac{q}{r}=0$\nThe four corners are equally far from the centre, so $\\sum q=0$\n$6+8-2+q=0$\n$q=-12\\,\\mathrm{C}$",
+   "source": "জগন্নাথ বিশ্ববিদ্যালয় (ক ইউনিট) ২০১০-১১, প্রশ্নব্যাংক পৃষ্ঠা ৬৬, প্রশ্ন ২৯",
+   "figure_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 212 176\" width=\"212\" height=\"176\" font-family=\"'Hind Siliguri','Noto Sans Bengali',serif\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><polyline points=\"47.5,148.0 167.5,148.0 167.5,28.0 47.5,28.0 47.5,148.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polyline points=\"47.5,148.0 167.5,28.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\" stroke-dasharray=\"7 5\"/><polyline points=\"47.5,28.0 167.5,148.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\" stroke-dasharray=\"7 5\"/><text x=\"39.5\" y=\"22.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">A (6 C)</text><text x=\"175.5\" y=\"22.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">B (8 C)</text><text x=\"175.5\" y=\"164.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">C (−2 C)</text><text x=\"39.5\" y=\"164.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">D (q = ?)</text><text x=\"107.5\" y=\"112.1\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">O</text></svg>",
+   "figure_tikz": "\\begin{tikzpicture}\n\\draw (0,0) -- (3,0) -- (3,3) -- (0,3) -- (0,0);\n\\draw[dashed] (0,0) -- (3,3);\n\\draw[dashed] (0,3) -- (3,0);\n\\node at (-0.2,3.25) {$A\\,(6\\,\\mathrm{C})$};\n\\node at (3.2,3.25) {$B\\,(8\\,\\mathrm{C})$};\n\\node at (3.2,-0.3) {$C\\,(-2\\,\\mathrm{C})$};\n\\node at (-0.2,-0.3) {$D\\,(q=?)$};\n\\node at (1.5,1.02) {$O$};\n\\end{tikzpicture}"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-2",
+   "level": "difficult",
+   "body": "In rectangle $PQRS$, $PQ=3\\,\\mathrm{m}$ and $QR=4\\,\\mathrm{m}$. If charges of $+4\\,\\mathrm{C}$, $-5\\,\\mathrm{C}$ and $+3\\,\\mathrm{C}$ are placed at $P$, $Q$ and $R$ respectively, what will the potential at $S$ be in volt?",
+   "options": [
+    "$+2\\times10^{9}$",
+    "$-2\\times10^{9}$",
+    "$-9\\times10^{9}$",
+    "$+9\\times10^{9}$"
+   ],
+   "answer": 3,
+   "explanation": "$V=9\\times10^9\\sum\\frac{q}{r}$\n$PS=4\\,\\mathrm{m}$, $RS=3\\,\\mathrm{m}$, $QS=\\sqrt{3^2+4^2}=5\\,\\mathrm{m}$\n$V=9\\times10^9\\left(\\frac44-\\frac55+\\frac33\\right)$\n$V=+9\\times10^9\\,\\mathrm{V}$",
+   "source": "কৃষি গুচ্ছ ২০২২-২৩",
+   "figure_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 196 201\" width=\"196\" height=\"201\" font-family=\"'Hind Siliguri','Noto Sans Bengali',serif\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><polyline points=\"44.0,29.2 152.0,29.2 152.0,173.2 44.0,173.2 44.0,29.2\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polyline points=\"44.0,173.2 152.0,29.2\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\" stroke-dasharray=\"7 5\"/><text x=\"36.0\" y=\"22.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">P (+4 C)</text><text x=\"160.0\" y=\"22.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">Q (−5 C)</text><text x=\"160.0\" y=\"190.1\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">R (+3 C)</text><text x=\"36.0\" y=\"190.1\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">S</text><text x=\"98.0\" y=\"44.1\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">3 m</text><text x=\"162.0\" y=\"106.1\" font-size=\"14\" text-anchor=\"start\" fill=\"#111\">4 m</text></svg>",
+   "figure_tikz": "\\begin{tikzpicture}\n\\draw (0,0) -- (2.7,0) -- (2.7,-3.6) -- (0,-3.6) -- (0,0);\n\\draw[dashed] (0,-3.6) -- (2.7,0);\n\\node at (-0.2,0.28) {$P\\,(+4\\,\\mathrm{C})$};\n\\node at (2.9,0.28) {$Q\\,(-5\\,\\mathrm{C})$};\n\\node at (2.9,-3.9) {$R\\,(+3\\,\\mathrm{C})$};\n\\node at (-0.2,-3.9) {$S$};\n\\node at (1.35,-0.25) {$3\\,\\mathrm{m}$};\n\\node[right] at (2.95,-1.8) {$4\\,\\mathrm{m}$};\n\\end{tikzpicture}"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-3",
+   "level": "difficult",
+   "body": "What is the current in the circuit shown in the figure?",
+   "options": [
+    "$2.0\\,\\mathrm{A}$",
+    "$3.0\\,\\mathrm{A}$",
+    "$2.25\\,\\mathrm{A}$",
+    "$1.5\\,\\mathrm{A}$"
+   ],
+   "answer": 0,
+   "explanation": "$I=\\frac{E}{R_{eq}}$\n$R_p=\\frac{6\\times3}{6+3}=2\\,\\Omega$\n$R_{eq}=4+2+4=10\\,\\Omega$\n$I=\\frac{20}{10}=2.0\\,\\mathrm{A}$",
+   "source": "জগন্নাথ বিশ্ববিদ্যালয় (ক ইউনিট) ২০১০-১১, প্রশ্নব্যাংক পৃষ্ঠা ৬৬, প্রশ্ন ১৬",
+   "figure_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 252 179\" width=\"252\" height=\"179\" font-family=\"'Hind Siliguri','Noto Sans Bengali',serif\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><polyline points=\"6.0,58.8 32.0,58.8 34.3,63.6 39.0,54.0 43.7,63.6 48.3,54.0 53.0,63.6 57.7,54.0 60.0,58.8 86.0,58.8\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><text x=\"46.0\" y=\"46.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">4 Ω</text><polyline points=\"86.0,58.8 86.0,34.8\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polyline points=\"86.0,34.8 112.0,34.8 114.3,39.6 119.0,30.0 123.7,39.6 128.3,30.0 133.0,39.6 137.7,30.0 140.0,34.8 166.0,34.8\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polyline points=\"166.0,34.8 166.0,82.8\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polyline points=\"166.0,82.8 140.0,82.8 137.7,78.0 133.0,87.6 128.3,78.0 123.7,87.6 119.0,78.0 114.3,87.6 112.0,82.8 86.0,82.8\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polyline points=\"86.0,82.8 86.0,58.8\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><text x=\"126.0\" y=\"22.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">6 Ω</text><text x=\"126.0\" y=\"104.5\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">3 Ω</text><polyline points=\"166.0,58.8 192.0,58.8 194.3,63.6 199.0,54.0 203.7,63.6 208.3,54.0 213.0,63.6 217.7,54.0 220.0,58.8 246.0,58.8\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><text x=\"206.0\" y=\"46.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">4 Ω</text><polyline points=\"6.0,58.8 6.0,138.8 54.0,138.8\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polyline points=\"54.0,151.6 54.0,126.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polyline points=\"61.2,145.6 61.2,132.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"3\" stroke-linejoin=\"round\"/><polyline points=\"61.2,138.8 246.0,138.8 246.0,58.8\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><text x=\"58.0\" y=\"167.7\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">20 V</text></svg>",
+   "figure_tikz": "\\begin{tikzpicture}\n\\draw (0,2) -- (0.65,2) -- (0.71,1.88) -- (0.82,2.12) -- (0.94,1.88) -- (1.06,2.12) -- (1.18,1.88) -- (1.29,2.12) -- (1.35,2) -- (2,2);\n\\node at (1,2.42) {$4\\,\\Omega$};\n\\draw (2,2) -- (2,2.6);\n\\draw (2,2.6) -- (2.65,2.6) -- (2.71,2.48) -- (2.83,2.72) -- (2.94,2.48) -- (3.06,2.72) -- (3.17,2.48) -- (3.29,2.72) -- (3.35,2.6) -- (4,2.6);\n\\draw (4,2.6) -- (4,1.4);\n\\draw (4,1.4) -- (3.35,1.4) -- (3.29,1.52) -- (3.17,1.28) -- (3.06,1.52) -- (2.94,1.28) -- (2.83,1.52) -- (2.71,1.28) -- (2.65,1.4) -- (2,1.4);\n\\draw (2,1.4) -- (2,2);\n\\node at (3,3.02) {$6\\,\\Omega$};\n\\node at (3,0.98) {$3\\,\\Omega$};\n\\draw (4,2) -- (4.65,2) -- (4.71,1.88) -- (4.83,2.12) -- (4.94,1.88) -- (5.06,2.12) -- (5.17,1.88) -- (5.29,2.12) -- (5.35,2) -- (6,2);\n\\node at (5,2.42) {$4\\,\\Omega$};\n\\draw (0,2) -- (0,0) -- (1.2,0);\n\\draw (1.2,-0.32) -- (1.2,0.32);\n\\draw[thick] (1.38,-0.17) -- (1.38,0.17);\n\\draw (1.38,0) -- (6,0) -- (6,2);\n\\node at (1.3,-0.6) {$20\\,\\mathrm{V}$};\n\\end{tikzpicture}"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-3",
+   "level": "difficult",
+   "body": "When two resistors of $3\\,\\Omega$ and $2\\,\\Omega$ joined in parallel are connected to a cell of unknown voltage, a current of $5\\,\\mathrm{A}$ is found. How many $\\mathrm{A}$ of current would be found if the two resistors were joined in series?",
+   "options": [
+    "$0.8$",
+    "$1.2$",
+    "$1.5$",
+    "$4.2$"
+   ],
+   "answer": 1,
+   "explanation": "$V=IR_p$\n$R_p=\\frac{3\\times2}{3+2}=1.2\\,\\Omega$\n$V=5\\times1.2=6\\,\\mathrm{V}$\n$I'=\\frac{V}{R_s}=\\frac{6}{3+2}=1.2\\,\\mathrm{A}$",
+   "source": "কৃষি গুচ্ছ ২০২২-২৩",
+   "figure_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 324 194\" width=\"324\" height=\"194\" font-family=\"'Hind Siliguri','Noto Sans Bengali',serif\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><text x=\"66.0\" y=\"22.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">(ক) সমান্তরাল</text><polyline points=\"6.0,96.0 6.0,72.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polyline points=\"30.0,72.0 30.0,56.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polyline points=\"30.0,56.0 52.0,56.0 54.3,60.8 59.0,51.2 63.7,60.8 68.3,51.2 73.0,60.8 77.7,51.2 80.0,56.0 102.0,56.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polyline points=\"102.0,56.0 102.0,88.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polyline points=\"102.0,88.0 80.0,88.0 77.7,83.2 73.0,92.8 68.3,83.2 63.7,92.8 59.0,83.2 54.3,92.8 52.0,88.0 30.0,88.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polyline points=\"30.0,88.0 30.0,72.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polyline points=\"6.0,72.0 30.0,72.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polyline points=\"102.0,72.0 126.0,72.0 126.0,156.0 69.6,156.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polyline points=\"62.4,156.0 6.0,156.0 6.0,96.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polyline points=\"62.4,168.8 62.4,143.2\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polyline points=\"69.6,162.8 69.6,149.2\" fill=\"none\" stroke=\"#111\" stroke-width=\"3\" stroke-linejoin=\"round\"/><text x=\"66.0\" y=\"47.4\" font-size=\"12\" text-anchor=\"middle\" fill=\"#111\">3 Ω</text><text x=\"66.0\" y=\"105\" font-size=\"12\" text-anchor=\"middle\" fill=\"#111\">2 Ω</text><text x=\"66.0\" y=\"182.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">I = 5 A</text><text x=\"254.0\" y=\"22.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">(খ) শ্রেণি</text><polyline points=\"190.0,72.0 190.0,156.0 250.4,156.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polyline points=\"257.6,156.0 318.0,156.0 318.0,72.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polyline points=\"190.0,72.0 208.0,72.0 210.3,76.8 215.0,67.2 219.7,76.8 224.3,67.2 229.0,76.8 233.7,67.2 236.0,72.0 254.0,72.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polyline points=\"254.0,72.0 272.0,72.0 274.3,76.8 279.0,67.2 283.7,76.8 288.3,67.2 293.0,76.8 297.7,67.2 300.0,72.0 318.0,72.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><text x=\"222.0\" y=\"62.2\" font-size=\"12\" text-anchor=\"middle\" fill=\"#111\">3 Ω</text><text x=\"286.0\" y=\"62.2\" font-size=\"12\" text-anchor=\"middle\" fill=\"#111\">2 Ω</text><text x=\"254.0\" y=\"182.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">I′ = ?</text><polyline points=\"250.4,168.8 250.4,143.2\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polyline points=\"257.6,162.8 257.6,149.2\" fill=\"none\" stroke=\"#111\" stroke-width=\"3\" stroke-linejoin=\"round\"/></svg>",
+   "figure_tikz": "\\begin{tikzpicture}\n\\node at (1.5,3.45) {(ক) সমান্তরাল};\n\\draw (0,1.5) -- (0,2.1);\n\\draw (0.6,2.1) -- (0.6,2.5);\n\\draw (0.6,2.5) -- (1.15,2.5) -- (1.21,2.38) -- (1.32,2.62) -- (1.44,2.38) -- (1.56,2.62) -- (1.67,2.38) -- (1.79,2.62) -- (1.85,2.5) -- (2.4,2.5);\n\\draw (2.4,2.5) -- (2.4,1.7);\n\\draw (2.4,1.7) -- (1.85,1.7) -- (1.79,1.82) -- (1.68,1.58) -- (1.56,1.82) -- (1.44,1.58) -- (1.32,1.82) -- (1.21,1.58) -- (1.15,1.7) -- (0.6,1.7);\n\\draw (0.6,1.7) -- (0.6,2.1);\n\\draw (0,2.1) -- (0.6,2.1);\n\\draw (2.4,2.1) -- (3,2.1) -- (3,0) -- (1.59,0);\n\\draw (1.41,0) -- (0,0) -- (0,1.5);\n\\draw (1.41,-0.32) -- (1.41,0.32);\n\\draw[thick] (1.59,-0.17) -- (1.59,0.17);\n\\node at (1.5,2.82) {$3\\,\\Omega$};\n\\node at (1.5,1.38) {$2\\,\\Omega$};\n\\node at (1.5,-0.55) {$I=5\\,\\mathrm{A}$};\n\\node at (6.2,3.45) {(খ) শ্রেণি};\n\\draw (4.6,2.1) -- (4.6,0) -- (6.11,0);\n\\draw (6.29,0) -- (7.8,0) -- (7.8,2.1);\n\\draw (4.6,2.1) -- (5.05,2.1) -- (5.11,1.98) -- (5.22,2.22) -- (5.34,1.98) -- (5.46,2.22) -- (5.58,1.98) -- (5.69,2.22) -- (5.75,2.1) -- (6.2,2.1);\n\\draw (6.2,2.1) -- (6.65,2.1) -- (6.71,1.98) -- (6.83,2.22) -- (6.94,1.98) -- (7.06,2.22) -- (7.17,1.98) -- (7.29,2.22) -- (7.35,2.1) -- (7.8,2.1);\n\\node at (5.4,2.45) {$3\\,\\Omega$};\n\\node at (7,2.45) {$2\\,\\Omega$};\n\\node at (6.2,-0.55) {$I'=?$};\n\\draw (6.11,-0.32) -- (6.11,0.32);\n\\draw[thick] (6.29,-0.17) -- (6.29,0.17);\n\\end{tikzpicture}"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-2",
+   "level": "difficult",
+   "body": "Two point charges of $10^{-6}\\,\\mathrm{C}$ and $2\\times10^{-6}\\,\\mathrm{C}$ are $10\\,\\mathrm{cm}$ apart. At which point on the line joining the two charges will the electric field intensity be zero?",
+   "options": [
+    "$4.14\\,\\mathrm{cm}$",
+    "$4.86\\,\\mathrm{cm}$",
+    "$6.21\\,\\mathrm{cm}$",
+    "$8.32\\,\\mathrm{cm}$"
+   ],
+   "answer": 0,
+   "explanation": "$\\frac{q_1}{x^2}=\\frac{q_2}{(d-x)^2}$\n$\\frac{10-x}{x}=\\sqrt{\\frac{2\\times10^{-6}}{10^{-6}}}=\\sqrt2$\n$x=\\frac{10}{1+\\sqrt2}=4.14\\,\\mathrm{cm}$ (from the smaller charge)",
+   "source": "কৃষি: বাকৃবি (BAU) ২০১৬-১৭",
+   "figure_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 265 82\" width=\"265\" height=\"82\" font-family=\"'Hind Siliguri','Noto Sans Bengali',serif\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><polyline points=\"29.0,32.0 229.0,32.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><circle cx=\"29.0\" cy=\"32.0\" r=\"3.6\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\"/><circle cx=\"229.0\" cy=\"32.0\" r=\"3.6\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\"/><circle cx=\"111.8\" cy=\"32.0\" r=\"2\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\"/><text x=\"29.0\" y=\"22.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">10⁻⁶ C</text><text x=\"229.0\" y=\"22.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">2×10⁻⁶ C</text><text x=\"111.8\" y=\"24.1\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">P</text><polyline points=\"133.0,54.0 229.0,54.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polygon points=\"229.0,54.0 221.0,50.8 221.0,57.2\" fill=\"#111\"/><polyline points=\"125.0,54.0 29.0,54.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polygon points=\"29.0,54.0 37.0,57.2 37.0,50.8\" fill=\"#111\"/><text x=\"129.0\" y=\"70.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">10 cm</text><text x=\"70.2\" y=\"45.7\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">x</text></svg>",
+   "figure_tikz": "\\begin{tikzpicture}\n\\draw (0,0) -- (5,0);\n\\draw (0,0) circle (0.09);\n\\draw (5,0) circle (0.09);\n\\draw (2.07,0) circle (0.05);\n\\node at (0,0.35) {$10^{-6}\\,\\mathrm{C}$};\n\\node at (5,0.35) {$2\\times10^{-6}\\,\\mathrm{C}$};\n\\node at (2.07,0.32) {$P$};\n\\draw[->,>=stealth] (2.6,-0.55) -- (5,-0.55);\n\\draw[->,>=stealth] (2.4,-0.55) -- (0,-0.55);\n\\node at (2.5,-0.85) {$10\\,\\mathrm{cm}$};\n\\node at (1.03,-0.22) {$x$};\n\\end{tikzpicture}"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-6",
+   "level": "difficult",
+   "body": "In which direction will a fish under water look to see the setting sun? [Refractive index of water $4/3$]",
+   "options": [
+    "$45.5^\\circ$ East",
+    "$45.5^\\circ$ West",
+    "$48.6^\\circ$ East",
+    "$48.6^\\circ$ West"
+   ],
+   "answer": 3,
+   "explanation": "$\\sin\\theta_c=\\frac1\\mu$\nLight from the setting sun comes grazing the water surface, so the angle of refraction = critical angle\n$\\sin\\theta=\\frac{1}{4/3}=\\frac34$\n$\\theta=48.6^\\circ$\nThe sun sets in the west, so the direction is West",
+   "source": "জগন্নাথ বিশ্ববিদ্যালয় (ক ইউনিট) ২০১০-১১, প্রশ্নব্যাংক পৃষ্ঠা ৬৫, প্রশ্ন ১৫",
+   "figure_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 315 172\" width=\"315\" height=\"172\" font-family=\"'Hind Siliguri','Noto Sans Bengali',serif\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><polyline points=\"9.5,56.0 305.5,56.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.95\" stroke-linejoin=\"round\"/><polyline points=\"169.5,56.0 269.3,144.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polygon points=\"269.3,144.0 265.4,136.3 261.2,141.1\" fill=\"#111\"/><polyline points=\"25.5,51.2 169.5,56.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polygon points=\"169.5,56.0 161.6,52.5 161.4,58.9\" fill=\"#111\"/><polyline points=\"169.5,8.0 169.5,144.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\" stroke-dasharray=\"7 5\"/><circle cx=\"19.5\" cy=\"42.0\" r=\"9.6\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\"/><text x=\"25.5\" y=\"22.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">সূর্য</text><text x=\"273.3\" y=\"160.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">মাছের চোখ</text><text x=\"180.3\" y=\"92.1\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">θ</text><text x=\"289.5\" y=\"49.7\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">বায়ু</text><text x=\"289.5\" y=\"72.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">পানি</text><text x=\"73.5\" y=\"96.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">μ = 4/3</text></svg>",
+   "figure_tikz": "\\begin{tikzpicture}\n\\draw (-4,0) -- (3.4,0);\n\\draw[->,>=stealth] (-0,0) -- (2.5,-2.2);\n\\draw[->,>=stealth] (-3.6,0.12) -- (0,0);\n\\draw[dashed] (0,1.2) -- (0,-2.2);\n\\draw (-3.75,0.35) circle (0.24);\n\\node at (-3.6,0.95) {সূর্য};\n\\node at (2.6,-2.5) {মাছের চোখ};\n\\node at (0.27,-0.78) {$\\theta$};\n\\node at (3,0.28) {বায়ু};\n\\node at (3,-0.3) {পানি};\n\\node at (-2.4,-0.9) {$\\mu=\\frac43$};\n\\end{tikzpicture}"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-6",
+   "level": "difficult",
+   "body": "The radius of a planet is $6000\\,\\mathrm{km}$ and the value of $g$ on its surface is $10.08\\,\\mathrm{m/s}^2$. At what height in km above the surface will $g$ be $7.00\\,\\mathrm{m/s}^2$?",
+   "options": [
+    "$700$",
+    "$1008$",
+    "$1200$",
+    "$9800$"
+   ],
+   "answer": 2,
+   "explanation": "$\\frac{g}{g_h}=\\left(\\frac{R+h}{R}\\right)^2$\n$\\frac{10.08}{7.00}=1.44$\n$\\frac{R+h}{R}=1.2$\n$h=0.2\\times6000=1200\\,\\mathrm{km}$",
+   "source": "কৃষি গুচ্ছ ২০২২-২৩",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-6",
+   "level": "difficult",
+   "body": "What is the escape velocity on Mars? (Radius $R=3.4\\times10^{6}\\,\\mathrm{m}$, mass $M=6.6\\times10^{23}\\,\\mathrm{kg}$)",
+   "options": [
+    "$5.1\\,\\mathrm{km\\,s}^{-1}$",
+    "$6.1\\,\\mathrm{km\\,s}^{-1}$",
+    "$7.1\\,\\mathrm{km\\,s}^{-1}$",
+    "$510\\,\\mathrm{m\\,s}^{-1}$"
+   ],
+   "answer": 0,
+   "explanation": "$v_e=\\sqrt{\\frac{2GM}{R}}$\n$v_e=\\sqrt{\\frac{2\\times6.67\\times10^{-11}\\times6.6\\times10^{23}}{3.4\\times10^{6}}}$\n$v_e=\\sqrt{2.59\\times10^{7}}\\approx5.1\\times10^{3}\\,\\mathrm{m\\,s}^{-1}$\n$v_e=5.1\\,\\mathrm{km\\,s}^{-1}$",
+   "source": "জগন্নাথ বিশ্ববিদ্যালয় (ক ইউনিট) ২০২৪-২৫ (শিফট ১), প্রশ্নব্যাংক পৃষ্ঠা ১, প্রশ্ন ৫",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-6",
+   "level": "difficult",
+   "body": "The escape velocity on a planet is half that on earth, and its radius is also half the earth's. What is the value of $g$ on that planet in m/s$^2$?",
+   "options": [
+    "$4.9$",
+    "$9.8$",
+    "$14.7$",
+    "$19.6$"
+   ],
+   "answer": 0,
+   "explanation": "$v_e=\\sqrt{2gR}$, so $g=\\frac{v_e^2}{2R}$\n$\\frac{g'}{g}=\\frac{(1/2)^2}{1/2}=\\frac12$\n$g'=\\frac{9.8}{2}=4.9\\,\\mathrm{m/s}^2$",
+   "source": "কৃষি গুচ্ছ ২০২২-২৩",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-3",
+   "level": "difficult",
+   "body": "A force of $10\\,\\mathrm{N}$ acts on a body at rest for $10\\,\\mathrm{s}$ and then stops. If the body covers $1100\\,\\mathrm{m}$ in $60\\,\\mathrm{s}$ from the start, what is the mass of the body in kg?",
+   "options": [
+    "$0.5$",
+    "$0.6$",
+    "$1$",
+    "$5$"
+   ],
+   "answer": 3,
+   "explanation": "$s=\\frac12at_1^2+(at_1)t_2$\n$1100=\\frac12a(10)^2+(10a)(50)$\n$1100=550a$, so $a=2\\,\\mathrm{m/s}^2$\n$m=\\frac Fa=\\frac{10}{2}=5\\,\\mathrm{kg}$",
+   "source": "কৃষি গুচ্ছ ২০২২-২৩",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "level": "difficult",
+   "body": "A 16 kg bomb explodes into two pieces of 4 kg and 12 kg. If the velocity of the 12 kg piece is $4\\,\\mathrm{m/s}$, what is the kinetic energy of the other piece?",
+   "options": [
+    "$96\\,\\mathrm{J}$",
+    "$144\\,\\mathrm{J}$",
+    "$288\\,\\mathrm{J}$",
+    "$192\\,\\mathrm{J}$"
+   ],
+   "answer": 2,
+   "explanation": "$m_1v_1=m_2v_2$\n$4v=12\\times4$, so $v=12\\,\\mathrm{m/s}$\n$E_k=\\frac12mv^2=\\frac12\\times4\\times12^2$\n$E_k=288\\,\\mathrm{J}$",
+   "source": "জগন্নাথ বিশ্ববিদ্যালয় (ক ইউনিট) ২০১০-১১, প্রশ্নব্যাংক পৃষ্ঠা ৬৫, প্রশ্ন ২",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "level": "difficult",
+   "body": "A cart weighing 100 pounds is pulled across a floor by a horizontal force of 45 pounds weight. Starting from rest, the cart goes $80\\,\\mathrm{ft}$ in $10\\,\\mathrm{s}$. What is the coefficient of friction of the floor?",
+   "options": [
+    "$0.35$",
+    "$0.40$",
+    "$0.45$",
+    "$0.50$"
+   ],
+   "answer": 1,
+   "explanation": "$F-\\mu W=\\frac Wg a$\n$s=\\frac12at^2$, so $a=\\frac{2\\times80}{10^2}=1.6\\,\\mathrm{ft/s}^2$\n$45-100\\mu=\\frac{100}{32}\\times1.6=5$\n$\\mu=\\frac{40}{100}=0.40$",
+   "source": "কৃষি: সিকৃবি (SylAU) ২০১২-১৩",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "level": "difficult",
+   "body": "A rifle bullet can just pass through a plank. If the bullet's velocity is doubled, how many such planks can it pass through?",
+   "options": [
+    "$2$",
+    "$20$",
+    "$16$",
+    "$4$"
+   ],
+   "answer": 3,
+   "explanation": "$Fs=\\frac12mv^2$, so $s\\propto v^2$\n$\\frac{s_2}{s_1}=\\left(\\frac{2v}{v}\\right)^2=4$\nThat is, 4 planks",
+   "source": "জগন্নাথ বিশ্ববিদ্যালয় (ক ইউনিট) ২০১৭-১৮, প্রশ্নব্যাংক পৃষ্ঠা ১৭, প্রশ্ন ৯",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-7",
+   "level": "difficult",
+   "body": "A mass of $15\\,\\mathrm{kg}$ hangs from a wire of cross-section $2\\,\\mathrm{mm}^2$. With the mass hanging, the wire is $4\\,\\mathrm{m}$ long. The Young's modulus of the wire's material is $1.3\\times10^{10}\\,\\mathrm{N\\,m}^{-2}$. By how much will the wire contract if the mass is removed?",
+   "options": [
+    "$0.0022\\,\\mathrm{m}$",
+    "$0.0225\\,\\mathrm{m}$",
+    "$0.225\\,\\mathrm{m}$",
+    "$2.25\\,\\mathrm{m}$"
+   ],
+   "answer": 1,
+   "explanation": "$Y=\\frac{FL}{Al}$, where $L=4-l$\n$\\frac{l}{4-l}=\\frac{mg}{AY}=\\frac{15\\times9.8}{2\\times10^{-6}\\times1.3\\times10^{10}}=5.65\\times10^{-3}$\n$l=0.0225\\,\\mathrm{m}$",
+   "source": "কৃষি: বাকৃবি (BAU) ২০১৮-১৯",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-9",
+   "level": "difficult",
+   "body": "For a tuning fork of frequency $320\\,\\mathrm{Hz}$, the difference between the wavelengths of the waves it produces in air and in water is $4\\,\\mathrm{m}$. If the speed of sound in air is $345\\,\\mathrm{m\\,s}^{-1}$, what will the speed of sound in water be?",
+   "options": [
+    "$920\\,\\mathrm{m\\,s}^{-1}$",
+    "$1202\\,\\mathrm{m\\,s}^{-1}$",
+    "$1428\\,\\mathrm{m\\,s}^{-1}$",
+    "$1625\\,\\mathrm{m\\,s}^{-1}$"
+   ],
+   "answer": 3,
+   "explanation": "$\\lambda_w-\\lambda_a=\\frac{v_w-v_a}{f}$\n$4=\\frac{v_w-345}{320}$\n$v_w=1280+345=1625\\,\\mathrm{m\\,s}^{-1}$",
+   "source": "কৃষি: বাকৃবি (BAU) ২০১৮-১৯",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-9",
+   "level": "difficult",
+   "body": "If two waves of wavelengths $50\\,\\mathrm{cm}$ and $50.5\\,\\mathrm{cm}$ in a gas produce 6 beats per second, what is the speed of sound in that gas?",
+   "options": [
+    "$320\\,\\mathrm{m\\,s}^{-1}$",
+    "$315\\,\\mathrm{m\\,s}^{-1}$",
+    "$310\\,\\mathrm{m\\,s}^{-1}$",
+    "$303\\,\\mathrm{m\\,s}^{-1}$"
+   ],
+   "answer": 3,
+   "explanation": "$f_1-f_2=\\frac{v}{\\lambda_1}-\\frac{v}{\\lambda_2}=6$\n$v\\left(\\frac{1}{0.50}-\\frac{1}{0.505}\\right)=6$\n$v=\\frac{6\\times0.50\\times0.505}{0.005}$\n$v=303\\,\\mathrm{m\\,s}^{-1}$",
+   "source": "কৃষি: শেকৃবি (SAU) ২০১৪-১৫",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-9",
+   "level": "difficult",
+   "body": "Two particles in a wave are $0.159\\,\\mathrm{m}$ apart. The phase difference between the particles is 1.85 radian. If the frequency of the wave source is $512\\,\\mathrm{Hz}$, the velocity of the wave is:",
+   "options": [
+    "$250.15\\,\\mathrm{m\\,s}^{-1}$",
+    "$276.48\\,\\mathrm{m\\,s}^{-1}$",
+    "$288.8\\,\\mathrm{m\\,s}^{-1}$",
+    "$275.33\\,\\mathrm{m\\,s}^{-1}$"
+   ],
+   "answer": 1,
+   "explanation": "$\\delta=\\frac{2\\pi}{\\lambda}x$\n$\\lambda=\\frac{2\\pi\\times0.159}{1.85}=0.54\\,\\mathrm{m}$\n$v=f\\lambda=512\\times0.54$\n$v=276.48\\,\\mathrm{m\\,s}^{-1}$",
+   "source": "কৃষি: সিভাসু (CVASU) ২০১৩-১৪",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "level": "difficult",
+   "body": "A Carnot engine works between $T\\,\\mathrm{K}$ and $900\\,\\mathrm{K}$ with exactly the same efficiency as it has between $800\\,\\mathrm{K}$ and $400\\,\\mathrm{K}$. The value of temperature $T$ will be:",
+   "options": [
+    "$900\\,\\mathrm{K}$",
+    "$450\\,\\mathrm{K}$",
+    "$1800\\,\\mathrm{K}$",
+    "$500\\,\\mathrm{K}$"
+   ],
+   "answer": 2,
+   "explanation": "$\\eta=1-\\frac{T_2}{T_1}$\nThe efficiencies are equal, so $\\frac{T_2}{T_1}$ is equal\n$\\frac{400}{800}=\\frac{900}{T}$\n$T=1800\\,\\mathrm{K}$",
+   "source": "জগন্নাথ বিশ্ববিদ্যালয় (ক ইউনিট) ২০১০-১১, প্রশ্নব্যাংক পৃষ্ঠা ৬৫, প্রশ্ন ১০",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-7",
+   "level": "difficult",
+   "body": "A plane diffraction grating has 3000 lines per centimetre. The grating is lit with a monochromatic light ray of wavelength $5.556\\times10^{-7}\\,\\mathrm{m}$. What will the third-order diffraction angle be?",
+   "options": [
+    "$0^\\circ$",
+    "$30^\\circ$",
+    "$45^\\circ$",
+    "$60^\\circ$"
+   ],
+   "answer": 1,
+   "explanation": "$\\sin\\theta=nN\\lambda$\n$N=3000\\,\\mathrm{cm}$$^{-1}=3\\times10^{5}\\,\\mathrm{m}^{-1}$\n$\\sin\\theta=3\\times3\\times10^5\\times5.556\\times10^{-7}=0.5$\n$\\theta=30^\\circ$",
+   "source": "কৃষি: বাকৃবি (BAU) ২০১৮-১৯",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-6",
+   "level": "difficult",
+   "body": "If a person's near point is $50\\,\\mathrm{cm}$, what power of lens will they need to read a book? (Least distance of distinct vision $25\\,\\mathrm{cm}$)",
+   "options": [
+    "$+0.2\\,\\mathrm{D}$",
+    "$-0.2\\,\\mathrm{D}$",
+    "$+2.0\\,\\mathrm{D}$",
+    "$-2.0\\,\\mathrm{D}$"
+   ],
+   "answer": 2,
+   "explanation": "$P=\\frac1f=\\frac1v+\\frac1u$\n$u=0.25\\,\\mathrm{m}$, $v=-0.50\\,\\mathrm{m}$\n$P=-\\frac{1}{0.50}+\\frac{1}{0.25}=-2+4$\n$P=+2.0\\,\\mathrm{D}$",
+   "source": "জগন্নাথ বিশ্ববিদ্যালয় (ক ইউনিট) ২০১৩-১৪, প্রশ্নব্যাংক পৃষ্ঠা ৪৫, প্রশ্ন ১৭",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-8",
+   "level": "difficult",
+   "body": "If the length of a rocket while moving is half its length at rest, at what percentage of the speed of light is it moving?",
+   "options": [
+    "$99\\%$",
+    "$87\\%$",
+    "$99.99\\%$",
+    "$100\\%$"
+   ],
+   "answer": 1,
+   "explanation": "$L=L_0\\sqrt{1-\\frac{v^2}{c^2}}$\n$\\frac12=\\sqrt{1-\\frac{v^2}{c^2}}$\n$\\frac{v^2}{c^2}=\\frac34$\n$v=0.866c\\approx87\\%$",
+   "source": "জগন্নাথ বিশ্ববিদ্যালয় (ক ইউনিট) ২০১৪-১৫, প্রশ্নব্যাংক পৃষ্ঠা ৩৮, প্রশ্ন ১",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-8",
+   "level": "difficult",
+   "body": "The work function of sodium is 2.3 electron volt. If light of wavelength 2000 angstrom falls on it, what will the maximum energy of the electrons be?",
+   "options": [
+    "$3.9\\,\\mathrm{eV}$",
+    "$5.5\\,\\mathrm{eV}$",
+    "$4.4\\,\\mathrm{eV}$",
+    "$7.8\\,\\mathrm{eV}$"
+   ],
+   "answer": 0,
+   "explanation": "$E_k=\\frac{hc}{\\lambda}-\\phi$\n$\\frac{hc}{\\lambda}=\\frac{12400}{2000}=6.2\\,\\mathrm{eV}$\n$E_k=6.2-2.3=3.9\\,\\mathrm{eV}$",
+   "source": "জগন্নাথ বিশ্ববিদ্যালয় (ক ইউনিট) ২০১২-১৩, প্রশ্নব্যাংক পৃষ্ঠা ৫২, প্রশ্ন ৮",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-8",
+   "level": "difficult",
+   "body": "If an electron moves at $0.99c$, what is its moving mass?",
+   "options": [
+    "$\\frac{m_0}{0.0199}$",
+    "$\\frac{m_0}{0.1410}$",
+    "$\\frac{m_0}{0.0100}$",
+    "$\\frac{m_0}{0.100}$"
+   ],
+   "answer": 1,
+   "explanation": "$m=\\frac{m_0}{\\sqrt{1-v^2/c^2}}$\n$1-(0.99)^2=0.0199$\n$\\sqrt{0.0199}=0.1410$\n$m=\\frac{m_0}{0.1410}$",
+   "source": "জগন্নাথ বিশ্ববিদ্যালয় (ক ইউনিট) ২০১০-১১, প্রশ্নব্যাংক পৃষ্ঠা ৬৬, প্রশ্ন ৩১",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "level": "difficult",
+   "body": "The radius of gyration of a solid cylinder of mass $M$ and radius $r$ about its own axis is:",
+   "options": [
+    "$\\frac{r}{\\sqrt{12}}$",
+    "$\\frac{r}{\\sqrt2}$",
+    "$r^2$",
+    "None"
+   ],
+   "answer": 1,
+   "explanation": "$I=MK^2$\nFor a solid cylinder about its own axis $I=\\frac12Mr^2$\n$MK^2=\\frac12Mr^2$\n$K=\\frac{r}{\\sqrt2}$",
+   "source": "জগন্নাথ বিশ্ববিদ্যালয় (ক ইউনিট) ২০১৭-১৮, প্রশ্নব্যাংক পৃষ্ঠা ১৭, প্রশ্ন ৪",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "level": "difficult",
+   "body": "If the pH of an aqueous solution is 10, at most what concentration in mol/L of $\\mathrm{Mg^{2+}}$ can be in the solution? [$\\mathrm{Mg(OH)_2}$: $K_{sp}=2\\times10^{-11}$]",
+   "options": [
+    "$2\\times10^{-3}$",
+    "$2\\times10^{-1}$",
+    "$2\\times10^{-19}$",
+    "$2\\times10^{-7}$"
+   ],
+   "answer": 0,
+   "explanation": "$K_{sp}=[\\mathrm{Mg^{2+}}][\\mathrm{OH^-}]^2$\npOH $=14-10=4$, so $[\\mathrm{OH^-}]=10^{-4}\\,\\mathrm{M}$\n$[\\mathrm{Mg^{2+}}]=\\frac{2\\times10^{-11}}{(10^{-4})^2}$\n$[\\mathrm{Mg^{2+}}]=2\\times10^{-3}\\,\\mathrm{mol/L}$",
+   "source": "কৃষি গুচ্ছ ২০২২-২৩",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "level": "difficult",
+   "body": "A first-order reaction is $50\\%$ complete in 23 minutes. How long will the reaction take to be $90\\%$ complete?",
+   "options": [
+    "$76.4\\,\\mathrm{min}$",
+    "$50\\,\\mathrm{min}$",
+    "$105.1\\,\\mathrm{min}$",
+    "$50.6\\,\\mathrm{min}$"
+   ],
+   "answer": 0,
+   "explanation": "$k=\\frac{0.693}{t_{1/2}}$ and $t=\\frac{2.303}{k}\\log\\frac{a}{a-x}$\n$k=\\frac{0.693}{23}=0.03013\\,\\mathrm{min}^{-1}$\n$t=\\frac{2.303}{0.03013}\\log\\frac{100}{10}$\n$t=76.4\\,\\mathrm{min}$",
+   "source": "জগন্নাথ বিশ্ববিদ্যালয় (ক ইউনিট) ২০১৩-১৪, প্রশ্নব্যাংক পৃষ্ঠা ৪৬, প্রশ্ন ৬",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "level": "difficult",
+   "body": "If the initial concentration in a first-order reaction takes $15\\,\\mathrm{min}$ to fall from $0.62\\,\\mathrm{M}$ to $0.52\\,\\mathrm{M}$, the half-life of the reaction will be:",
+   "options": [
+    "$5.92\\,\\mathrm{min}$",
+    "$29.6\\,\\mathrm{min}$",
+    "$95.2\\,\\mathrm{min}$",
+    "$59.2\\,\\mathrm{min}$"
+   ],
+   "answer": 3,
+   "explanation": "$k=\\frac1t\\ln\\frac{C_0}{C}$\n$k=\\frac{1}{15}\\ln\\frac{0.62}{0.52}=0.01173\\,\\mathrm{min}^{-1}$\n$t_{1/2}=\\frac{0.693}{0.01173}\\approx59.1\\,\\mathrm{min}$\nNearest value $59.2\\,\\mathrm{min}$",
+   "source": "কৃষি: সিকৃবি (SylAU) ২০১৩-১৪",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "level": "difficult",
+   "body": "What is the pH of a mixture of equal amounts of $0.5\\,\\mathrm{M}$ $\\mathrm{NH_3}$ and $0.5\\,\\mathrm{M}$ $\\mathrm{NH_4Cl}$ solutions? [$pK_b=4$]",
+   "options": [
+    "$10$",
+    "$9$",
+    "$5$",
+    "$4$"
+   ],
+   "answer": 0,
+   "explanation": "$\\mathrm{pOH}=pK_b+\\log\\frac{[\\mathrm{Salt}]}{[\\mathrm{Base}]}$\nEqual amounts, so $[\\mathrm{Salt}]=[\\mathrm{Base}]$\npOH $=4+\\log1=4$\npH $=14-4=10$",
+   "source": "কৃষি গুচ্ছ ২০২২-২৩",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "level": "difficult",
+   "body": "If $4\\,\\mathrm{mL}$ of $0.1\\,\\mathrm{M}$ sodium hydroxide solution is added to $10\\,\\mathrm{mL}$ of $0.1\\,\\mathrm{M}$ acetic acid solution, what is the pH of the resulting solution?",
+   "options": [
+    "$3.38$",
+    "$4.42$",
+    "$3.51$",
+    "$4.58$"
+   ],
+   "answer": 3,
+   "explanation": "$\\mathrm{pH}=pK_a+\\log\\frac{[\\mathrm{Salt}]}{[\\mathrm{Acid}]}$\nSalt $=0.1\\times4=0.4\\,\\mathrm{mmol}$\nAcid left $=1.0-0.4=0.6\\,\\mathrm{mmol}$\npH $=4.76+\\log\\frac{0.4}{0.6}$ ($pK_a$ of $\\mathrm{CH_3COOH}$ $=4.76$)\npH $=4.58$",
+   "source": "কৃষি: শেকৃবি (SAU) ২০১১-১৪",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "level": "difficult",
+   "body": "The rate of a reaction doubles for every $10^\\circ\\mathrm{C}$ rise in temperature. If the reaction's temperature is raised from $110^\\circ\\mathrm{C}$ to $150^\\circ\\mathrm{C}$, by how many times will the rate increase?",
+   "options": [
+    "$4$",
+    "$8$",
+    "$16$",
+    "$32$"
+   ],
+   "answer": 2,
+   "explanation": "$\\frac{r_2}{r_1}=2^{\\Delta T/10}$\n$\\Delta T=150-110=40^\\circ\\mathrm{C}$\n$\\frac{r_2}{r_1}=2^4=16$",
+   "source": "কৃষি গুচ্ছ ২০২২-২৩",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "level": "difficult",
+   "body": "In the presence of which does sulphuric acid ($\\mathrm{H_2SO_4}$) act as a base?",
+   "options": [
+    "$\\mathrm{HNO_2}$",
+    "$\\mathrm{H_3PO_4}$",
+    "$\\mathrm{HNO_3}$",
+    "$\\mathrm{HClO_4}$"
+   ],
+   "answer": 3,
+   "explanation": "A Brønsted base accepts a proton\n$\\mathrm{H_2SO_4}$ takes a proton only from an acid stronger than itself\nAcid strength: $\\mathrm{HClO_4>H_2SO_4>HNO_3}$\n$\\mathrm{HClO_4+H_2SO_4\\rightleftharpoons ClO_4^-+H_3SO_4^+}$",
+   "source": "জগন্নাথ বিশ্ববিদ্যালয় (ক ইউনিট) ২০১৬-১৭, প্রশ্নব্যাংক পৃষ্ঠা ২৫, প্রশ্ন ৬",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "level": "difficult",
+   "body": "How many $\\sigma$ (sigma) bonds are there in cyclohexanone?",
+   "options": [
+    "$10$",
+    "$5$",
+    "$7$",
+    "$17$"
+   ],
+   "answer": 3,
+   "explanation": "Formula $\\mathrm{C_6H_{10}O}$\n$\\mathrm{C-C}$ sigma: 6\n$\\mathrm{C-H}$ sigma: 10\nSigma in $\\mathrm{C=O}$: 1\nTotal $=6+10+1=17$",
+   "source": "জগন্নাথ বিশ্ববিদ্যালয় (ক ইউনিট) ২০১৫-১৬, প্রশ্নব্যাংক পৃষ্ঠা ৩২, প্রশ্ন ১০",
+   "figure_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 67 124\" width=\"67\" height=\"124\" font-family=\"'Hind Siliguri','Noto Sans Bengali',serif\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><polyline points=\"33.7,54.0 61.4,70.0 61.4,102.0 33.7,118.0 6.0,102.0 6.0,70.0 33.7,54.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><polyline points=\"31.7,54.0 31.7,28.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polyline points=\"35.7,54.0 35.7,28.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><text x=\"33.7\" y=\"22.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#111\">O</text></svg>",
+   "figure_tikz": "\\begin{tikzpicture}\n\\draw (0,0.8) -- (0.69,0.4) -- (0.69,-0.4) -- (0,-0.8) -- (-0.69,-0.4) -- (-0.69,0.4) -- (-0,0.8);\n\\draw (-0.05,0.8) -- (-0.05,1.45);\n\\draw (0.05,0.8) -- (0.05,1.45);\n\\node at (0,1.7) {$\\mathrm{O}$};\n\\end{tikzpicture}"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "level": "difficult",
+   "body": "What kind of hybridization is present in the carbons of the compound $\\mathrm{CH_3CN}$?",
+   "options": [
+    "$sp^2,\\ sp^2$",
+    "$sp^3,\\ sp$",
+    "$sp^2,\\ sp$",
+    "$sp^3,\\ sp^2$"
+   ],
+   "answer": 1,
+   "explanation": "$\\mathrm{H_3C-C\\equiv N}$\nThe $\\mathrm{CH_3}$ carbon has 4 $\\sigma$ bonds: $sp^3$\nThe $\\mathrm{C\\equiv N}$ carbon has 2 $\\sigma$ bonds: $sp$",
+   "source": "জগন্নাথ বিশ্ববিদ্যালয় (ক ইউনিট) ২০১৫-১৬, প্রশ্নব্যাংক পৃষ্ঠা ৩২, প্রশ্ন ১৪",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "level": "difficult",
+   "body": "At room temperature, a saturated solution of NaCl of mass $75\\,\\mathrm{g}$ has $20\\,\\mathrm{g}$ of NaCl dissolved in it. What is the solubility of NaCl at this temperature?",
+   "options": [
+    "$40.33$",
+    "$39.22$",
+    "$36.36$",
+    "$26.26$"
+   ],
+   "answer": 2,
+   "explanation": "Solubility $=\\frac{w}{W}\\times100$ ($w$ = mass of solute, $W$ = mass of solvent)\nSolvent $=75-20=55\\,\\mathrm{g}$\nSolubility $=\\frac{20}{55}\\times100=36.36$",
+   "source": "জগন্নাথ বিশ্ববিদ্যালয় (ক ইউনিট) ২০১৫-১৬, প্রশ্নব্যাংক পৃষ্ঠা ৩২, প্রশ্ন ৭",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "level": "difficult",
+   "body": "What is the concentration of a $25\\%$ $\\mathrm{Na_2CO_3}$ solution in molarity?",
+   "options": [
+    "$2.20\\,\\mathrm{M}$",
+    "$2.10\\,\\mathrm{M}$",
+    "$0.94\\,\\mathrm{M}$",
+    "$2.36\\,\\mathrm{M}$"
+   ],
+   "answer": 3,
+   "explanation": "$S=\\frac{10x}{M}$ ($x$ = percentage strength, w/v)\n$S=\\frac{10\\times25}{106}$\n$S=2.36\\,\\mathrm{M}$",
+   "source": "জগন্নাথ বিশ্ববিদ্যালয় (ক ইউনিট) ২০১৫-১৬, প্রশ্নব্যাংক পৃষ্ঠা ৩২, প্রশ্ন ৫",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "level": "difficult",
+   "body": "If $15\\,\\mathrm{cm}^3$ of $0.12\\,\\mathrm{mol\\,dm}^{-3}$ oxalic acid solution is needed to neutralize $10\\,\\mathrm{cm}^3$ of NaOH solution, what is the concentration of the NaOH solution?",
+   "options": [
+    "$0.36\\,\\mathrm{mol\\,dm}^{-3}$",
+    "$0.036\\,\\mathrm{mol\\,dm}^{-3}$",
+    "$0.018\\,\\mathrm{mol\\,dm}^{-3}$",
+    "$0.18\\,\\mathrm{mol\\,dm}^{-3}$"
+   ],
+   "answer": 0,
+   "explanation": "$\\mathrm{(COOH)_2+2NaOH\\to(COONa)_2+2H_2O}$\n$n_{\\mathrm{NaOH}}=2\\,n_{\\mathrm{acid}}$\n$C\\times10=2\\times0.12\\times15$\n$C=0.36\\,\\mathrm{mol\\,dm}^{-3}$",
+   "source": "জগন্নাথ বিশ্ববিদ্যালয় (ক ইউনিট) ২০১১-১২, প্রশ্নব্যাংক পৃষ্ঠা ৫৯, প্রশ্ন ৪",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "level": "difficult",
+   "body": "If $375\\,\\mathrm{cm}^3$ of $0.4\\,\\mathrm{M}$ $\\mathrm{Ca(OH)_2}$ solution is needed to neutralize $200\\,\\mathrm{mL}$ of a $0.5\\,\\mathrm{M}$ solution of an acid, the basicity of the acid will be:",
+   "options": [
+    "$3$",
+    "$4$",
+    "$6$",
+    "$200$"
+   ],
+   "answer": 0,
+   "explanation": "$n_aV_aS_a=n_bV_bS_b$ ($n$ = basicity or acidity)\n$n_a\\times200\\times0.5=2\\times375\\times0.4$\n$100\\,n_a=300$\n$n_a=3$",
+   "source": "কৃষি: সিকৃবি (SylAU) ২০১৩-১৪",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "level": "difficult",
+   "body": "In the presence of dilute $\\mathrm{H_2SO_4}$, $15\\,\\mathrm{mL}$ of $\\mathrm{KMnO_4}$ solution is needed to fully oxidise $50\\,\\mathrm{mL}$ of $0.08\\,\\mathrm{M}$ $\\mathrm{H_2O_2}$ solution. What is the molar concentration of the $\\mathrm{KMnO_4}$ solution?",
+   "options": [
+    "$0.107\\,\\mathrm{M}$",
+    "$0.6\\,\\mathrm{M}$",
+    "$0.187\\,\\mathrm{M}$",
+    "$0.8\\,\\mathrm{M}$"
+   ],
+   "answer": 0,
+   "explanation": "$2\\mathrm{MnO_4^-}+5\\mathrm{H_2O_2}+6\\mathrm{H^+}\\to2\\mathrm{Mn^{2+}}+5\\mathrm{O_2}+8\\mathrm{H_2O}$\n$5\\,n_{\\mathrm{KMnO_4}}=2\\,n_{\\mathrm{H_2O_2}}$\n$5\\times15\\times S=2\\times50\\times0.08$\n$S=0.107\\,\\mathrm{M}$",
+   "source": "কৃষি: সিকৃবি (SylAU) ২০১৭-১৮",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "level": "difficult",
+   "body": "What amount of $\\mathrm{K_2Cr_2O_7}$ is needed to fully oxidise $10\\,\\mathrm{g}$ of ferrous sulphate?",
+   "options": [
+    "$2.04\\,\\mathrm{g}$",
+    "$3.23\\,\\mathrm{g}$",
+    "$4.01\\,\\mathrm{g}$",
+    "$4.04\\,\\mathrm{g}$"
+   ],
+   "answer": 1,
+   "explanation": "$\\mathrm{Cr_2O_7^{2-}+6Fe^{2+}+14H^+\\to2Cr^{3+}+6Fe^{3+}+7H_2O}$\n$1\\,\\mathrm{mol}$ $\\mathrm{K_2Cr_2O_7}$ ($294\\,\\mathrm{g}$) $\\equiv$ $6\\,\\mathrm{mol}$ $\\mathrm{FeSO_4}$ ($6\\times152=912\\,\\mathrm{g}$)\nMass $=\\frac{294\\times10}{912}=3.22\\,\\mathrm{g}$\nNearest value $3.23\\,\\mathrm{g}$",
+   "source": "কৃষি গুচ্ছ ২০১৯-২০",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "level": "difficult",
+   "body": "How many grams of pure zinc can be obtained from $9.15\\,\\mathrm{g}$ of pure zinc oxide by carbon reduction? [Zn = 65.38]",
+   "options": [
+    "$7.95$",
+    "$6.54$",
+    "$7.35$",
+    "$5.92$"
+   ],
+   "answer": 2,
+   "explanation": "$\\mathrm{ZnO+C\\to Zn+CO}$\nMass of $\\mathrm{ZnO}$ $=65.38+16=81.38$\nZn $=\\frac{65.38}{81.38}\\times9.15$\nZn $=7.35\\,\\mathrm{g}$",
+   "source": "জগন্নাথ বিশ্ববিদ্যালয় (ক ইউনিট) ২০১২-১৩, প্রশ্নব্যাংক পৃষ্ঠা ৫৩, প্রশ্ন ১৬",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "level": "difficult",
+   "body": "For how many days could $1\\,\\mathrm{mol}$ of rice feed the world's 5000 million people three meals a day? Feeding one person one meal takes 10000 grains of rice.",
+   "options": [
+    "About 1 day",
+    "About 1 year",
+    "About 1 thousand years",
+    "About 10 million years"
+   ],
+   "answer": 3,
+   "explanation": "$1\\,\\mathrm{mol}$ $=6.02\\times10^{23}$ grains of rice\nNeeded per day $=5\\times10^{9}\\times3\\times10^{4}=1.5\\times10^{14}$\nTime $=\\frac{6.02\\times10^{23}}{1.5\\times10^{14}}=4\\times10^{9}$ days\n$=\\frac{4\\times10^{9}}{365}\\approx1.1\\times10^{7}$ years, about 10 million years",
+   "source": "জগন্নাথ বিশ্ববিদ্যালয় (ক ইউনিট) ২০১১-১২, প্রশ্নব্যাংক পৃষ্ঠা ৫৯, প্রশ্ন ১৬",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-4",
+   "level": "difficult",
+   "body": "For how long must a current of $1.5\\,\\mathrm{A}$ be passed through molten $\\mathrm{AlCl_3}$ electrolyte to deposit $1.6\\,\\mathrm{g}$ of Al metal at the cathode?",
+   "options": [
+    "$2.0\\,\\mathrm{hrs}$",
+    "$3.0\\,\\mathrm{hrs}$",
+    "$3.2\\,\\mathrm{hrs}$",
+    "$1.5\\,\\mathrm{hrs}$"
+   ],
+   "answer": 2,
+   "explanation": "$W=\\frac{MIt}{nF}$\n$t=\\frac{WnF}{MI}=\\frac{1.6\\times3\\times96500}{27\\times1.5}$\n$t=11437\\,\\mathrm{s}$\n$t\\approx3.2\\,\\mathrm{hrs}$",
+   "source": "কৃষি: সিকৃবি (SylAU) ২০১৩-১৪",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "level": "difficult",
+   "body": "By the Carius method, $0.475\\,\\mathrm{g}$ of silver chloride is obtained from $0.186\\,\\mathrm{g}$ of an organic compound. What is the percentage of Cl in the compound?",
+   "options": [
+    "$63.17\\%$",
+    "$64.17\\%$",
+    "$36.17\\%$",
+    "$61.13\\%$"
+   ],
+   "answer": 0,
+   "explanation": "$\\%\\mathrm{Cl}=\\frac{35.5}{143.5}\\times\\frac{W_{\\mathrm{AgCl}}}{W}\\times100$\n$\\%\\mathrm{Cl}=\\frac{35.5}{143.5}\\times\\frac{0.475}{0.186}\\times100$\n$\\%\\mathrm{Cl}\\approx63.17$",
+   "source": "কৃষি: সিকৃবি (SylAU) ২০১২-১৩",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "level": "difficult",
+   "body": "If a compound has 4 chiral centres, how many isomers are possible?",
+   "options": [
+    "$4$",
+    "$8$",
+    "$32$",
+    "$16$"
+   ],
+   "answer": 3,
+   "explanation": "Number of optical isomers $=2^n$ ($n$ = chiral centres)\n$=2^4=16$",
+   "source": "জগন্নাথ বিশ্ববিদ্যালয় (ক ইউনিট) ২০১৭-১৮, প্রশ্নব্যাংক পৃষ্ঠা ১৮, প্রশ্ন ৬",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "level": "difficult",
+   "body": "How many stereoisomers are possible for the compound $\\mathrm{CH_3-CH=CH-CH(OH)-CH_3}$?",
+   "options": [
+    "$2$",
+    "$4$",
+    "$8$",
+    "$16$"
+   ],
+   "answer": 1,
+   "explanation": "Stereoisomers $=2^n$\nGeometric centre ($\\mathrm{C=C}$): 1\nChiral centre ($\\mathrm{CHOH}$): 1\n$2^2=4$",
+   "source": "কৃষি গুচ্ছ ২০২২-২৩",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "level": "difficult",
+   "body": "In ozonolysis, which alkene gives propanal and propanone?",
+   "options": [
+    "$\\mathrm{CH_3CH_2CH=C(CH_3)_2}$",
+    "$\\mathrm{CH_3CH=CHCH_3}$",
+    "$\\mathrm{(CH_3)_2C=C(CH_3)_2}$",
+    "$\\mathrm{CH_3CH=C(CH_3)_2}$"
+   ],
+   "answer": 0,
+   "explanation": "In ozonolysis $\\mathrm{C=C}$ breaks and $\\mathrm{=O}$ goes on both sides\nPropanal: $\\mathrm{CH_3CH_2CH=O}$\nPropanone: $\\mathrm{O=C(CH_3)_2}$\nRemoving $\\mathrm{O}$ and joining gives $\\mathrm{CH_3CH_2CH=C(CH_3)_2}$",
+   "source": "কৃষি গুচ্ছ ২০২২-২৩",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "level": "difficult",
+   "body": "Which of the following amides does not take part in the Hofmann degradation reaction?",
+   "options": [
+    "$\\mathrm{CH_3-CONH_2}$",
+    "$\\mathrm{(CH_3)_2CH-CONH_2}$",
+    "$\\mathrm{CH_3-CONH-CH_3}$",
+    "$\\mathrm{CH_3-CH_2-CONH_2}$"
+   ],
+   "answer": 2,
+   "explanation": "Condition: the nitrogen must have two H, that is $\\mathrm{-CONH_2}$ (primary amide)\nIn $\\mathrm{CH_3-CONH-CH_3}$ the nitrogen has one H\nSo it does not react",
+   "source": "জগন্নাথ বিশ্ববিদ্যালয় (ক ইউনিট) ২০১৬-১৭, প্রশ্নব্যাংক পৃষ্ঠা ২৫, প্রশ্ন ১৫",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "level": "difficult",
+   "body": "Which of the following species is more stable?",
+   "options": [
+    "$\\mathrm{H_3C^+}$",
+    "$\\mathrm{CH_3-CH_2^+}$",
+    "$\\mathrm{Me_3C^+}$",
+    "$\\mathrm{(Ph)_3-C^+}$"
+   ],
+   "answer": 3,
+   "explanation": "The more the positive charge spreads, the more stable the carbocation\nIn $\\mathrm{(Ph)_3C^+}$ there is resonance in three benzene rings\nOrder: $\\mathrm{Ph_3C^+>Me_3C^+>CH_3CH_2^+>CH_3^+}$",
+   "source": "জগন্নাথ বিশ্ববিদ্যালয় (ক ইউনিট) ২০১০-১১, প্রশ্নব্যাংক পৃষ্ঠা ৬৭, প্রশ্ন ১০",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-4",
+   "level": "difficult",
+   "body": "If the line $3x+by-1=0$ touches the circle $x^2+y^2-8x-2y+4=0$, what is the value of $b$?",
+   "options": [
+    "$3$ or $\\frac12$",
+    "$2$ or $-\\frac16$",
+    "$-2$ or $-\\frac15$",
+    "$3$ or $2$"
+   ],
+   "answer": 1,
+   "explanation": "Perpendicular distance from the centre to the line = radius\nCentre $(4,1)$, $r=\\sqrt{16+1-4}=\\sqrt{13}$\n$\\frac{|12+b-1|}{\\sqrt{9+b^2}}=\\sqrt{13}$\n$(b+11)^2=13(9+b^2)$\n$6b^2-11b-2=0$\n$(b-2)(6b+1)=0$\n$b=2$ or $-\\frac16$",
+   "source": "কৃষি: সিভাসু (CVASU) ২০১৮-১৯",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-4",
+   "level": "difficult",
+   "body": "For what value of $k$ will the equation $(x-y+3)^2+(kx+2)(y-1)=0$ represent a circle?",
+   "options": [
+    "$2$",
+    "$-2$",
+    "$1$",
+    "$-1$"
+   ],
+   "answer": 0,
+   "explanation": "Condition for a circle: the coefficients of $x^2$ and $y^2$ are equal and the coefficient of $xy$ is zero\nFrom $(x-y+3)^2$ the coefficient of $xy$ is $-2$\nFrom $(kx+2)(y-1)$ the coefficient of $xy$ is $k$\n$k-2=0$, so $k=2$",
+   "source": "জগন্নাথ বিশ্ববিদ্যালয় (ক ইউনিট) ২০২৪-২৫ (শিফট ৩), প্রশ্নব্যাংক পৃষ্ঠা ১২, প্রশ্ন ৩",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-4",
+   "level": "difficult",
+   "body": "What is the intercept cut off on the $x$ axis by the circle $2x^2+2y^2-4x+6y+1=0$?",
+   "options": [
+    "$4\\sqrt2$",
+    "$2\\sqrt2$",
+    "$\\sqrt2$",
+    "$\\frac{1}{\\sqrt2}$"
+   ],
+   "answer": 2,
+   "explanation": "Intercept on the $x$ axis $=2\\sqrt{g^2-c}$\n$x^2+y^2-2x+3y+\\frac12=0$\n$g=-1$, $c=\\frac12$\n$=2\\sqrt{1-\\frac12}=\\sqrt2$",
+   "source": "কৃষি: সিভাসু (CVASU) ২০১৭-১৮",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-5",
+   "level": "difficult",
+   "body": "Taking 4 letters at a time from the letters of the word 'JAGANNATH', in how many ways can a selection be made?",
+   "options": [
+    "$41$",
+    "$48$",
+    "$36$",
+    "$40$"
+   ],
+   "answer": 0,
+   "explanation": "Letters: 3 A, 2 N, one each of J, G, T, H (6 kinds)\nAll 4 different: ${}^6C_4=15$\n2 alike, 2 different: ${}^2C_1\\times{}^5C_2=20$\n2 alike and the other 2 alike: $1$\n3 alike, 1 different: ${}^5C_1=5$\nTotal $=15+20+1+5=41$",
+   "source": "জগন্নাথ বিশ্ববিদ্যালয় (ক ইউনিট) ২০১৩-১৪, প্রশ্নব্যাংক পৃষ্ঠা ৪৭, প্রশ্ন ২",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-5",
+   "level": "difficult",
+   "body": "How many different words can be formed by taking three letters at a time from the letters of the word ALGEBRA?",
+   "options": [
+    "$135$",
+    "$125$",
+    "$140$",
+    "$130$"
+   ],
+   "answer": 0,
+   "explanation": "Letters: 2 A, one each of L, G, E, B, R (6 kinds)\nAll three different: ${}^6P_3=120$\n2 A and 1 different: ${}^5C_1\\times\\frac{3!}{2!}=15$\nTotal $=120+15=135$",
+   "source": "কৃষি: শেকৃবি (SAU) ২০১৩-১৪",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-5",
+   "level": "difficult",
+   "body": "Each of two parallel lines has 5 points on it. How many triangles in all can be formed by joining these points?",
+   "options": [
+    "$50$",
+    "$100$",
+    "$150$",
+    "$200$"
+   ],
+   "answer": 1,
+   "explanation": "Triangle: 2 points from one line and 1 from the other\n$=2\\times{}^5C_2\\times{}^5C_1$\n$=2\\times10\\times5=100$",
+   "source": "কৃষি: বাকৃবি (BAU) ২০১৮-১৯",
+   "figure_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 228 85\" width=\"228\" height=\"85\" font-family=\"'Hind Siliguri','Noto Sans Bengali',serif\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><polyline points=\"6.0,76.4 222.0,76.4\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polyline points=\"6.0,8.4 222.0,8.4\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><circle cx=\"34.0\" cy=\"76.4\" r=\"2.4\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\"/><circle cx=\"34.0\" cy=\"8.4\" r=\"2.4\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\"/><circle cx=\"74.0\" cy=\"76.4\" r=\"2.4\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\"/><circle cx=\"74.0\" cy=\"8.4\" r=\"2.4\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\"/><circle cx=\"114.0\" cy=\"76.4\" r=\"2.4\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\"/><circle cx=\"114.0\" cy=\"8.4\" r=\"2.4\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\"/><circle cx=\"154.0\" cy=\"76.4\" r=\"2.4\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\"/><circle cx=\"154.0\" cy=\"8.4\" r=\"2.4\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\"/><circle cx=\"194.0\" cy=\"76.4\" r=\"2.4\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\"/><circle cx=\"194.0\" cy=\"8.4\" r=\"2.4\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\"/><polyline points=\"34.0,76.4 114.0,76.4 74.0,8.4 34.0,76.4\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\" stroke-dasharray=\"7 5\"/></svg>",
+   "figure_tikz": "\\begin{tikzpicture}\n\\draw (-0.4,0) -- (5,0);\n\\draw (-0.4,1.7) -- (5,1.7);\n\\draw (0.3,0) circle (0.06);\n\\draw (0.3,1.7) circle (0.06);\n\\draw (1.3,0) circle (0.06);\n\\draw (1.3,1.7) circle (0.06);\n\\draw (2.3,0) circle (0.06);\n\\draw (2.3,1.7) circle (0.06);\n\\draw (3.3,0) circle (0.06);\n\\draw (3.3,1.7) circle (0.06);\n\\draw (4.3,0) circle (0.06);\n\\draw (4.3,1.7) circle (0.06);\n\\draw[dashed] (0.3,0) -- (2.3,0) -- (1.3,1.7) -- (0.3,0);\n\\end{tikzpicture}"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-10",
+   "level": "difficult",
+   "body": "A bag has 7 red and 5 white balls. If 4 balls are drawn at random, what is the probability of 2 red and 2 white?",
+   "options": [
+    "$\\frac{14}{33}$",
+    "$\\frac{15}{33}$",
+    "$\\frac{16}{33}$",
+    "$\\frac{17}{33}$"
+   ],
+   "answer": 0,
+   "explanation": "$P=\\frac{{}^7C_2\\times{}^5C_2}{{}^{12}C_4}$\n$P=\\frac{21\\times10}{495}$\n$P=\\frac{14}{33}$",
+   "source": "কৃষি: বাকৃবি (BAU) ২০১৭-১৮",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-2",
+   "level": "difficult",
+   "body": "If the three vectors $2\\underline{i}+\\underline{j}-\\underline{k}$, $3\\underline{i}-2\\underline{j}+4\\underline{k}$ and $\\underline{i}-3\\underline{j}+a\\underline{k}$ are coplanar, what is the value of $a$?",
+   "options": [
+    "$-4$",
+    "$3$",
+    "$2$",
+    "$5$"
+   ],
+   "answer": 3,
+   "explanation": "If coplanar, the scalar triple product is zero\n$\\begin{vmatrix}2&1&-1\\\\3&-2&4\\\\1&-3&a\\end{vmatrix}=0$\n$2(-2a+12)-1(3a-4)-1(-9+2)=0$\n$35-7a=0$\n$a=5$",
+   "source": "জগন্নাথ বিশ্ববিদ্যালয় (ক ইউনিট) ২০১৫-১৬, প্রশ্নব্যাংক পৃষ্ঠা ৩৩, প্রশ্ন ৫",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-10",
+   "level": "difficult",
+   "body": "$\\displaystyle\\int_1^{e^2}\\frac{dx}{x(1+\\ln x)^2}=?$",
+   "options": [
+    "$\\frac14$",
+    "$\\frac23$",
+    "$3$",
+    "$2$"
+   ],
+   "answer": 1,
+   "explanation": "Let $z=1+\\ln x$, so $dz=\\frac{dx}{x}$\nWhen $x=1$, $z=1$; when $x=e^2$, $z=3$\n$\\int_1^3\\frac{dz}{z^2}=\\left[-\\frac1z\\right]_1^3$\n$=1-\\frac13=\\frac23$",
+   "source": "জগন্নাথ বিশ্ববিদ্যালয় (ক ইউনিট) ২০১০-১১, প্রশ্নব্যাংক পৃষ্ঠা ৬৮, প্রশ্ন ৪",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-10",
+   "level": "difficult",
+   "body": "What is the value of $\\displaystyle\\int_0^1\\frac{\\cos^{-1}x}{\\sqrt{1-x^2}}\\,dx$?",
+   "options": [
+    "$\\frac{\\pi^2}{8}$",
+    "$\\frac{\\pi^2}{4}$",
+    "$\\frac{\\pi^2}{2}$",
+    "$\\frac{\\pi}{16}$"
+   ],
+   "answer": 0,
+   "explanation": "Let $z=\\cos^{-1}x$, so $dz=-\\frac{dx}{\\sqrt{1-x^2}}$\nWhen $x=0$, $z=\\frac\\pi2$; when $x=1$, $z=0$\n$\\int_0^{\\pi/2}z\\,dz=\\left[\\frac{z^2}{2}\\right]_0^{\\pi/2}$\n$=\\frac{\\pi^2}{8}$",
+   "source": "জগন্নাথ বিশ্ববিদ্যালয় (ক ইউনিট) ২০১২-১৩, প্রশ্নব্যাংক পৃষ্ঠা ৫৪, প্রশ্ন ৫",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-10",
+   "level": "difficult",
+   "body": "What is the value of $\\displaystyle\\int_0^{10}|x-5|\\,dx$?",
+   "options": [
+    "$5$",
+    "$\\frac{25}{2}$",
+    "$25$",
+    "$50$"
+   ],
+   "answer": 2,
+   "explanation": "$|x-5|=5-x$ when $x<5$, and $x-5$ when $x>5$\n$\\int_0^5(5-x)dx+\\int_5^{10}(x-5)dx$\n$=\\frac{25}{2}+\\frac{25}{2}=25$",
+   "source": "জগন্নাথ বিশ্ববিদ্যালয় (ক ইউনিট) ২০২৪-২৫ (শিফট ২), প্রশ্নব্যাংক পৃষ্ঠা ৭, প্রশ্ন ২",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-9",
+   "level": "difficult",
+   "body": "If $y=x^2+\\frac{1}{x^2}$, $x^2\\frac{d^2y}{dx^2}+x\\frac{dy}{dx}-4y=?$",
+   "options": [
+    "$2$",
+    "$\\pm\\sqrt5$",
+    "$1$",
+    "$0$"
+   ],
+   "answer": 3,
+   "explanation": "$\\frac{dy}{dx}=2x-\\frac{2}{x^3}$\n$\\frac{d^2y}{dx^2}=2+\\frac{6}{x^4}$\n$x^2\\frac{d^2y}{dx^2}+x\\frac{dy}{dx}=2x^2+\\frac{6}{x^2}+2x^2-\\frac{2}{x^2}=4\\left(x^2+\\frac{1}{x^2}\\right)=4y$\n$4y-4y=0$",
+   "source": "জগন্নাথ বিশ্ববিদ্যালয় (ক ইউনিট) ২০১০-১১, প্রশ্নব্যাংক পৃষ্ঠা ৬৮, প্রশ্ন ১",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-7",
+   "level": "difficult",
+   "body": "In triangle $ABC$, if $(a+b+c)(b+c-a)=3bc$, what is the value of $\\angle A$?",
+   "options": [
+    "$30^\\circ$",
+    "$45^\\circ$",
+    "$60^\\circ$",
+    "$90^\\circ$"
+   ],
+   "answer": 2,
+   "explanation": "$\\cos A=\\frac{b^2+c^2-a^2}{2bc}$\n$(b+c)^2-a^2=3bc$\n$b^2+c^2-a^2=bc$\n$\\cos A=\\frac{bc}{2bc}=\\frac12$\n$A=60^\\circ$",
+   "source": "কৃষি: শেকৃবি (SAU) ২০১৩-১৪",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-1",
+   "level": "difficult",
+   "body": "Writing $x\\le\\frac12$ or $x\\ge\\frac92$ in absolute value form gives:",
+   "options": [
+    "$|2x-5|\\le4$",
+    "$|5-2x|\\ge4$",
+    "$|5-2x|\\le4$",
+    "$|5-2x|\\le\\frac14$"
+   ],
+   "answer": 1,
+   "explanation": "Midpoint $=\\frac12\\left(\\frac12+\\frac92\\right)=\\frac52$, half-gap $=2$\nThe outer part, so $\\left|x-\\frac52\\right|\\ge2$\nMultiplying by $2$, $|2x-5|\\ge4$\nThat is, $|5-2x|\\ge4$",
+   "source": "জগন্নাথ বিশ্ববিদ্যালয় (ক ইউনিট) ২০১৫-১৬, প্রশ্নব্যাংক পৃষ্ঠা ৩৩, প্রশ্ন ১",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-3",
+   "level": "difficult",
+   "body": "$(1-\\omega+\\omega^2)(1-\\omega^2+\\omega^4)(1-\\omega^4+\\omega^8)(1-\\omega^8+\\omega^{16})=?$",
+   "options": [
+    "$9$",
+    "$16$",
+    "$0$",
+    "$-8$"
+   ],
+   "answer": 1,
+   "explanation": "$1+\\omega+\\omega^2=0$ and $\\omega^3=1$\n$1-\\omega+\\omega^2=-2\\omega$\n$1-\\omega^2+\\omega^4=-2\\omega^2$\nThe third and fourth factors are also $-2\\omega$ and $-2\\omega^2$ respectively\nProduct $=(4\\omega^3)(4\\omega^3)=16$",
+   "source": "কৃষি: সিকৃবি (SylAU) ২০১৮-১৯",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-5",
+   "level": "difficult",
+   "body": "If the 21st and 22nd terms in the expansion of $(1+x)^{44}$ are equal, what is the value of $x$?",
+   "options": [
+    "$\\frac78$",
+    "$\\frac67$",
+    "$\\frac87$",
+    "$\\frac76$"
+   ],
+   "answer": 0,
+   "explanation": "$T_{r+1}={}^nC_r\\,x^r$\n$\\frac{T_{22}}{T_{21}}=\\frac{{}^{44}C_{21}}{{}^{44}C_{20}}\\,x=\\frac{44-20}{21}\\,x$\n$\\frac{24}{21}x=1$\n$x=\\frac78$",
+   "source": "কৃষি: বাকৃবি (BAU) ২০১৬-১৭",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-5",
+   "level": "difficult",
+   "body": "If the coefficients of $x^3$ and $x^4$ in the binomial expansion of $(3+tx)^9$ are equal, what is the value of $t$?",
+   "options": [
+    "$3$",
+    "$5$",
+    "$7$",
+    "$2$"
+   ],
+   "answer": 3,
+   "explanation": "$T_{r+1}={}^9C_r\\,3^{9-r}t^rx^r$\n${}^9C_3\\,3^6t^3={}^9C_4\\,3^5t^4$\n$84\\times3=126\\,t$\n$t=2$",
+   "source": "কৃষি: সিভাসু (CVASU) ২০১৮-১৯",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-6",
+   "level": "difficult",
+   "body": "The latus rectum of an ellipse is half its minor axis. What is the eccentricity of the ellipse?",
+   "options": [
+    "$\\frac34$",
+    "$\\frac{1}{\\sqrt2}$",
+    "$\\frac{\\sqrt3}{2}$",
+    "$\\frac{\\sqrt3}{4}$"
+   ],
+   "answer": 2,
+   "explanation": "Latus rectum $=\\frac{2b^2}{a}$, minor axis $=2b$\n$\\frac{2b^2}{a}=\\frac12\\times2b$, so $\\frac ba=\\frac12$\n$e=\\sqrt{1-\\frac{b^2}{a^2}}=\\sqrt{1-\\frac14}$\n$e=\\frac{\\sqrt3}{2}$",
+   "source": "কৃষি: বাকৃবি (BAU) ২০১৮-১৯",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-7",
+   "level": "difficult",
+   "body": "What is the value of $\\sin\\cot^{-1}\\tan\\cos^{-1}x$?",
+   "options": [
+    "$0$",
+    "$x$",
+    "$\\frac1x$",
+    "$1$"
+   ],
+   "answer": 1,
+   "explanation": "$\\cos^{-1}x=\\tan^{-1}\\frac{\\sqrt{1-x^2}}{x}$\n$\\tan\\cos^{-1}x=\\frac{\\sqrt{1-x^2}}{x}$\n$\\cot^{-1}\\frac{\\sqrt{1-x^2}}{x}=\\sin^{-1}x$\n$\\sin\\sin^{-1}x=x$",
+   "source": "জগন্নাথ বিশ্ববিদ্যালয় (ক ইউনিট) ২০১৪-১৫, প্রশ্নব্যাংক পৃষ্ঠা ৪০, প্রশ্ন ১১",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-7",
+   "level": "difficult",
+   "body": "If $\\tan^{-1}2+\\tan^{-1}3+\\tan^{-1}4=\\theta$, then $\\tan\\theta=?$",
+   "options": [
+    "$9$",
+    "$\\frac72$",
+    "$\\frac35$",
+    "$\\frac45$"
+   ],
+   "answer": 2,
+   "explanation": "$\\tan(A+B+C)=\\frac{a+b+c-abc}{1-ab-bc-ca}$\n$=\\frac{2+3+4-24}{1-6-12-8}$\n$=\\frac{-15}{-25}=\\frac35$",
+   "source": "কৃষি গুচ্ছ ২০২০-২১",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-7",
+   "level": "difficult",
+   "body": "Which is the general solution of the equation $2(\\sec x+\\cos x)=5$?",
+   "options": [
+    "$2n\\pi\\pm\\frac\\pi3$",
+    "$2n\\pi+\\frac\\pi3$",
+    "$n\\pi+\\frac\\pi3$",
+    "$2n\\pi\\pm\\frac\\pi6$"
+   ],
+   "answer": 0,
+   "explanation": "Multiplying by $\\cos x$, $2\\cos^2x-5\\cos x+2=0$\n$(2\\cos x-1)(\\cos x-2)=0$\n$\\cos x=2$ is impossible, so $\\cos x=\\frac12=\\cos\\frac\\pi3$\n$x=2n\\pi\\pm\\frac\\pi3$",
+   "source": "জগন্নাথ বিশ্ববিদ্যালয় (ক ইউনিট) ২০১৫-১৬, প্রশ্নব্যাংক পৃষ্ঠা ৩৩, প্রশ্ন ১৫",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-9",
+   "level": "difficult",
+   "body": "A stone is thrown straight up from the roof of a tower. After 10 seconds the stone hits the ground at $51\\,\\mathrm{m/s}$. What is the height of the tower?",
+   "options": [
+    "$10\\,\\mathrm{m}$",
+    "$15\\,\\mathrm{m}$",
+    "$20\\,\\mathrm{m}$",
+    "$25\\,\\mathrm{m}$"
+   ],
+   "answer": 2,
+   "explanation": "Downward positive: $v=-u+gt$ and $h=-ut+\\frac12gt^2$\n$51=-u+9.8\\times10$, so $u=47\\,\\mathrm{m/s}$\n$h=-47\\times10+\\frac12\\times9.8\\times10^2$\n$h=-470+490=20\\,\\mathrm{m}$",
+   "source": "জগন্নাথ বিশ্ববিদ্যালয় (ক ইউনিট) ২০১০-১১, প্রশ্নব্যাংক পৃষ্ঠা ৬৮, প্রশ্ন ৬",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-9",
+   "level": "difficult",
+   "body": "A launch moving at $12\\,\\mathrm{km/h}$ starts from one bank of a river flowing at $6\\,\\mathrm{km/h}$. In which direction must it go to reach the opposite bank straight across?",
+   "options": [
+    "$120^\\circ$",
+    "$90^\\circ$",
+    "$130^\\circ$",
+    "$150^\\circ$"
+   ],
+   "answer": 0,
+   "explanation": "The component of the resultant velocity along the current is zero\n$6+12\\cos\\alpha=0$\n$\\cos\\alpha=-\\frac12$\n$\\alpha=120^\\circ$ (with the current)",
+   "source": "জগন্নাথ বিশ্ববিদ্যালয় (ক ইউনিট) ২০১৩-১৪, প্রশ্নব্যাংক পৃষ্ঠা ৪৭, প্রশ্ন ১১",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "level": "difficult",
+   "body": "If the three points $(k,2)$, $(0,5)$ and $(2-k,3)$ are collinear, what is the value of $k$?",
+   "options": [
+    "$-13$",
+    "$\\frac65$",
+    "$-9$",
+    "$-19$"
+   ],
+   "answer": 1,
+   "explanation": "If collinear, the slopes are equal\n$\\frac{5-2}{0-k}=\\frac{3-5}{(2-k)-0}$\n$3(2-k)=2k$\n$k=\\frac65$",
+   "source": "কৃষি: সিকৃবি (SylAU) ২০১৮-১৯",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "level": "difficult",
+   "body": "Quantosomes are found in:",
+   "options": [
+    "Chloroplast",
+    "Ribosome",
+    "Endoplasmic reticulum",
+    "Mitochondria"
+   ],
+   "answer": 0,
+   "explanation": "Quantosomes are on the thylakoid membrane.\nThylakoids are in the chloroplast.\nThe light reaction of photosynthesis happens here.",
+   "source": "জগন্নাথ বিশ্ববিদ্যালয় (ক ইউনিট) ২০১১-১২, প্রশ্নব্যাংক পৃষ্ঠা ৬১, প্রশ্ন ৭",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "level": "difficult",
+   "body": "Which is not needed for transcription?",
+   "options": [
+    "DNA template",
+    "RNA polymerase enzyme",
+    "UTP",
+    "Spliceosome"
+   ],
+   "answer": 3,
+   "explanation": "Transcription needs a DNA template, RNA polymerase and ATP, GTP, CTP, UTP.\nThe spliceosome works after transcription, to remove introns.",
+   "source": "কৃষি: শেকৃবি (SAU) ২০১৭-১৮",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "level": "difficult",
+   "body": "Which of the following happens in reverse transcription?",
+   "options": [
+    "mRNA $\\to$ cDNA",
+    "mRNA $\\to$ DNA",
+    "DNA $\\to$ mRNA",
+    "cDNA $\\to$ mRNA"
+   ],
+   "answer": 0,
+   "explanation": "The reverse transcriptase enzyme takes mRNA as a template.\nFrom it complementary DNA or cDNA is made.",
+   "source": "জগন্নাথ বিশ্ববিদ্যালয় (ক ইউনিট) ২০১৭-১৮, প্রশ্নব্যাংক পৃষ্ঠা ১৯, প্রশ্ন ১১",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "level": "difficult",
+   "body": "The distance of each full turn of double helix DNA is:",
+   "options": [
+    "20 Å",
+    "10 Å",
+    "3.4 Å",
+    "34 Å"
+   ],
+   "answer": 3,
+   "explanation": "One full turn has 10 base pairs.\nThe distance between two neighbouring pairs is 3.4 Å.\nDistance of a turn = 10 × 3.4 = 34 Å.\n20 Å is the diameter of the helix.",
+   "source": "কৃষি: সিকৃবি (SylAU) ২০১১-১৪",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-2",
+   "level": "difficult",
+   "body": "In which sub-stage of prophase-1 does crossing over take place?",
+   "options": [
+    "Pachytene",
+    "Zygotene",
+    "Leptotene",
+    "Diplotene"
+   ],
+   "answer": 0,
+   "explanation": "Zygotene: synapsis or pairing.\nPachytene: crossing over.\nDiplotene: chiasmata become clear and repulsion begins.",
+   "source": "জগন্নাথ বিশ্ববিদ্যালয় (ক ইউনিট) ২০১৫-১৬, প্রশ্নব্যাংক পৃষ্ঠা ৩৪, প্রশ্ন ১৪",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-2",
+   "level": "difficult",
+   "body": "Time spent in the synthesis phase of the cell cycle:",
+   "options": [
+    "10-20%",
+    "30-40%",
+    "30-50%",
+    "70-90%"
+   ],
+   "answer": 2,
+   "explanation": "The three stages of interphase: G₁, S, G₂.\nDNA replication happens in the S or synthesis phase.\nIt takes 30-50% of the cell cycle's time.",
+   "source": "কৃষি গুচ্ছ ২০২১-২২",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-2",
+   "level": "moderate",
+   "body": "During meiosis cell division, the nucleus divides:",
+   "options": [
+    "Once",
+    "Twice",
+    "Three times",
+    "Four times"
+   ],
+   "answer": 1,
+   "explanation": "In meiosis the nucleus divides twice, but the chromosomes divide once.\nSo the chromosome number in daughter cells becomes half.",
+   "source": "জগন্নাথ বিশ্ববিদ্যালয় (ক ইউনিট) ২০১০-১১, প্রশ্নব্যাংক পৃষ্ঠা ৭০, প্রশ্ন ১৫",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-2",
+   "level": "difficult",
+   "body": "At which stage of cell division do chromosomes take the shapes V, L, J, I?",
+   "options": [
+    "Metaphase",
+    "Telophase",
+    "Prophase",
+    "Anaphase"
+   ],
+   "answer": 3,
+   "explanation": "In anaphase the daughter chromosomes move towards the poles, with the centromere in front.\nV: metacentric\nL: sub-metacentric\nJ: acrocentric\nI: telocentric",
+   "source": "কৃষি গুচ্ছ ২০২২-২৩",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-8",
+   "level": "difficult",
+   "body": "What type of tissue is jute fibre?",
+   "options": [
+    "Apical meristem",
+    "Primary xylem tissue",
+    "Secondary xylem tissue",
+    "Secondary phloem tissue"
+   ],
+   "answer": 3,
+   "explanation": "Jute fibre is a bast fibre.\nIt is a fibre of the secondary phloem.",
+   "source": "জগন্নাথ বিশ্ববিদ্যালয় (ক ইউনিট) ২০১৭-১৮, প্রশ্নব্যাংক পৃষ্ঠা ১৯, প্রশ্ন ৯",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-8",
+   "level": "difficult",
+   "body": "In winter, the substance that builds up and largely closes the pores of the sieve plate in plant tissue, so that the amount of food movement also falls, is:",
+   "options": [
+    "Phloos",
+    "Callose",
+    "Bast fiber",
+    "Cellulose"
+   ],
+   "answer": 1,
+   "explanation": "In winter callose builds up in the pores of the sieve plate.\nIn spring, when the callose dissolves, food movement starts again.",
+   "source": "কৃষি: সিকৃবি (SylAU) ২০১৩-১৪",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-8",
+   "level": "difficult",
+   "body": "Which plant has no xylem vessels?",
+   "options": [
+    "Mango",
+    "Jackfruit",
+    "Teak",
+    "Pine"
+   ],
+   "answer": 3,
+   "explanation": "The xylem of gymnosperms usually has no vessels (exception: Gnetum).\nPine is a gymnosperm; the other three are angiosperms.",
+   "source": "জগন্নাথ বিশ্ববিদ্যালয় (ক ইউনিট) ২০১৭-১৮, প্রশ্নব্যাংক পৃষ্ঠা ১৯, প্রশ্ন ৩",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-8",
+   "level": "difficult",
+   "body": "In which plant is a bicollateral vascular bundle not found?",
+   "options": [
+    "Sweet pumpkin",
+    "Rice",
+    "Ash gourd",
+    "Bottle gourd"
+   ],
+   "answer": 1,
+   "explanation": "Bicollateral bundles are in the stems of the gourd family (Cucurbitaceae).\nRice is a monocot; its stem has closed collateral bundles.",
+   "source": "কৃষি: সিভাসু (CVASU) ২০১৩-১৪",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "level": "difficult",
+   "body": "The veliger larva is found in animals of which phylum?",
+   "options": [
+    "Nematoda",
+    "Mollusca",
+    "Annelida",
+    "Chordata"
+   ],
+   "answer": 1,
+   "explanation": "Mollusca: trochophore and veliger larvae.\nAnnelida: trochophore larva.",
+   "source": "জগন্নাথ বিশ্ববিদ্যালয় (ক ইউনিট) ২০২৪-২৫ (শিফট ১), প্রশ্নব্যাংক পৃষ্ঠা ২, প্রশ্ন ৭",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "level": "difficult",
+   "body": "The organ in Chordata that changes into the thyroid gland is:",
+   "options": [
+    "Coelenteron",
+    "Endostyle",
+    "Choanocyte",
+    "Radula"
+   ],
+   "answer": 1,
+   "explanation": "The endostyle lies on the lower side of the pharynx.\nIn higher chordates it changes into the thyroid gland.",
+   "source": "কৃষি: শেকৃবি (SAU) ২০১৮-১৯",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "level": "difficult",
+   "body": "Which are the first triploblastic animals in the animal kingdom?",
+   "options": [
+    "Cnidaria",
+    "Porifera",
+    "Platyhelminthes",
+    "Mollusca"
+   ],
+   "answer": 2,
+   "explanation": "Cnidaria are diploblastic.\nTriploblastic animals (ectoderm, mesoderm, endoderm) start from the phylum Platyhelminthes.",
+   "source": "জগন্নাথ বিশ্ববিদ্যালয় (ক ইউনিট) ২০১২-১৩, প্রশ্নব্যাংক পৃষ্ঠা ৫৫, প্রশ্ন ৮",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "level": "difficult",
+   "body": "Which of the following is eucoelomate?",
+   "options": [
+    "Mollusca",
+    "Hydra",
+    "Nematoda",
+    "Liver fluke"
+   ],
+   "answer": 0,
+   "explanation": "Eucoelomate: has a true coelom, such as Mollusca.\nNematoda: pseudocoelomate.\nHydra and liver fluke: acoelomate.",
+   "source": "কৃষি: শেকৃবি (SAU) ২০১৮-১৯",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "level": "difficult",
+   "body": "In the cardiac cycle, the duration of atrial diastole is:",
+   "options": [
+    "0.1 second",
+    "0.7 second",
+    "0.5 second",
+    "0.3 second"
+   ],
+   "answer": 1,
+   "explanation": "Cardiac cycle = 0.8 second.\nAtrial systole = 0.1 second.\nAtrial diastole = 0.8 - 0.1 = 0.7 second.",
+   "source": "জগন্নাথ বিশ্ববিদ্যালয় (ক ইউনিট) ২০২৪-২৫ (শিফট ২), প্রশ্নব্যাংক পৃষ্ঠা ৮, প্রশ্ন ৭",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "level": "difficult",
+   "body": "Which is not a function of platelets?",
+   "options": [
+    "Making a haemostatic plug",
+    "Rebuilding the endothelial lining",
+    "Producing heparin",
+    "Producing serotonin"
+   ],
+   "answer": 2,
+   "explanation": "Heparin is secreted by basophils and mast cells.\nThe other three are functions of platelets.",
+   "source": "কৃষি: শেকৃবি (SAU) ২০১৮-১৯",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "level": "difficult",
+   "body": "Not a place where red blood cells are made:",
+   "options": [
+    "Bone marrow",
+    "Heart",
+    "Liver",
+    "Spleen"
+   ],
+   "answer": 1,
+   "explanation": "Red blood cells are made in the liver and spleen in the embryo, and in the bone marrow after birth.\nThe heart only pumps blood.",
+   "source": "জগন্নাথ বিশ্ববিদ্যালয় (ক ইউনিট) ২০১৭-১৮, প্রশ্নব্যাংক পৃষ্ঠা ১৯, প্রশ্ন ১৩",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "level": "difficult",
+   "body": "Which is not a type of angioplasty?",
+   "options": [
+    "Coronary stenting",
+    "Atherectomy",
+    "Balloon angioplasty",
+    "Coronary artery bypass grafting"
+   ],
+   "answer": 3,
+   "explanation": "In angioplasty a narrow artery is widened without opening the chest.\nCoronary artery bypass grafting is a separate open-heart surgery.",
+   "source": "কৃষি: শেকৃবি (SAU) ২০১৮-১৯",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-11",
+   "level": "moderate",
+   "body": "Which is a homozygous genotype?",
+   "options": [
+    "RrYy",
+    "RRYY",
+    "rrYy",
+    "RRYy"
+   ],
+   "answer": 1,
+   "explanation": "Homozygous: the two alleles of each pair are the same.\nIn RRYY, both the R pair and the Y pair are the same.",
+   "source": "জগন্নাথ বিশ্ববিদ্যালয় (ক ইউনিট) ২০১১-১২, প্রশ্নব্যাংক পৃষ্ঠা ৬০, প্রশ্ন ৩",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-11",
+   "level": "difficult",
+   "body": "The ratio of duplicate recessive epistasis is:",
+   "options": [
+    "13:3",
+    "9:7",
+    "1:2:1",
+    "1:4:6:4:1"
+   ],
+   "answer": 1,
+   "explanation": "Duplicate recessive epistasis: 9:7\nDominant epistasis: 13:3\nIncomplete dominance: 1:2:1\nPolygenic: 1:4:6:4:1",
+   "source": "কৃষি গুচ্ছ ২০২২-২৩",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-11",
+   "level": "difficult",
+   "body": "Which of the following is the age of mammals?",
+   "options": [
+    "Mesozoic",
+    "Cenozoic",
+    "Palaeozoic",
+    "Proterozoic"
+   ],
+   "answer": 1,
+   "explanation": "Mesozoic: age of reptiles.\nCenozoic: age of mammals.",
+   "source": "জগন্নাথ বিশ্ববিদ্যালয় (ক ইউনিট) ২০২৪-২৫ (শিফট ৩), প্রশ্নব্যাংক পৃষ্ঠা ১৩, প্রশ্ন ৮",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-11",
+   "level": "difficult",
+   "body": "Why are the feathers of White Leghorn hens white even though they have the colour gene?",
+   "options": [
+    "Codominance",
+    "Complementary genes",
+    "Recessive epistasis",
+    "Dominant epistasis"
+   ],
+   "answer": 3,
+   "explanation": "In White Leghorn the dominant gene I blocks the expression of the colour gene C.\nWhen one dominant gene masks another gene it is dominant epistasis, ratio 13:3.",
+   "source": "কৃষি গুচ্ছ ২০২২-২৩",
+   "figure_svg": null,
+   "figure_tikz": null
+  }
+ ]
+}
