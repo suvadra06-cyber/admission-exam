@@ -1,12 +1,12 @@
 // Admin panel: owner and admins manage people, examiner requests, exams, notices and settings.
 import { sb, configured, $, h, getUser, getProfile, renderTopbar, signIn, googleIcon, notConfiguredBox,
-  toast, errText, ROLE_NAME, isAdmin, bnNum, ask, sheet } from './common.js';
+  toast, errText, ROLE_NAME, isAdmin, bnNum, ask, sheet, fmtMarks } from './common.js';
 
 const app = $('#app');
 const me = { profile: null, owner: false };
 const TABS = [
   ['overview', 'সারাংশ'], ['users', 'মানুষ'], ['requests', 'অনুরোধ'],
-  ['exams', 'পরীক্ষা'], ['marks', 'নম্বর'], ['notices', 'নোটিশ'], ['ai', 'AI'], ['settings', 'সেটিংস'], ['log', 'কার্যলিপি'],
+  ['exams', 'পরীক্ষা'], ['marks', 'নম্বর'], ['notices', 'নোটিশ'], ['ai', 'AI'], ['activity', 'কার্যকলাপ'], ['settings', 'সেটিংস'], ['log', 'কার্যলিপি'],
 ];
 
 const when = t => t ? new Date(t).toLocaleString('bn-BD', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
@@ -48,12 +48,12 @@ async function main() {
     }
   };
   for (const [key, label] of TABS) {
-    if (key === 'settings' && !me.owner) continue;
+    if ((key === 'settings' || key === 'activity') && !me.owner) continue;
     nav.append(h('button', { class: 'tab', dataset: { tab: key }, onclick: () => show(key) }, label));
   }
   me.show = show;
   const start = location.hash.slice(1);
-  show(TABS.some(t => t[0] === start) && !(start === 'settings' && !me.owner) ? start : 'overview');
+  show(TABS.some(t => t[0] === start) && !((start === 'settings' || start === 'activity') && !me.owner) ? start : 'overview');
 }
 
 async function rpc(name, args) {
@@ -156,7 +156,7 @@ function userRow(r, reload) {
       h('div', { class: 'small muted' }, r.email || ''),
       h('div', { class: 'small muted' }, `${when(r.created_at)} থেকে · বানিয়েছে ${bnNum(r.exams_made)} · দিয়েছে ${bnNum(r.attempts)}`),
       r.suspended && r.suspended_reason ? h('div', { class: 'small', style: 'color:var(--bad)' }, `কারণ: ${r.suspended_reason}`) : null),
-    h('div', { class: 'user-actions' }, sel, r.role === 'examiner' || r.role === 'admin' ? h('button', { class: `btn small ghost${r.premium ? ' on' : ''}`, onclick: async () => {
+    h('div', { class: 'user-actions' }, sel, me.owner && !self ? h('button', { class: 'btn small ghost', onclick: () => remarkSheet(r) }, 'মন্তব্য') : null, r.role === 'examiner' || r.role === 'admin' ? h('button', { class: `btn small ghost${r.premium ? ' on' : ''}`, onclick: async () => {
       const { error } = await sb.rpc('ex_admin_set_premium', { p_user: r.id, p_on: !r.premium }); if (error) return toast(errText(error), 'bad'); toast(r.premium ? 'প্রিমিয়াম বন্ধ হয়েছে' : 'প্রিমিয়াম চালু হয়েছে', 'good'); reload();
     } }, r.premium ? 'প্রিমিয়াম আছে' : 'প্রিমিয়াম দাও') : null, susp));
 }
@@ -264,6 +264,42 @@ async function settings() {
 }
 
 // ---------------------------------------------------------------- log
+// ---------------------------------------------------------------- activity (owner only)
+// Who joined, signed in, sat an exam or practised, newest first. Opening it clears the count on the menu.
+async function activity() {
+  const word = { signup: 'যোগ দিয়েছে', login: 'সাইন ইন করেছে', exam: 'পরীক্ষা দিয়েছে', practice: 'অনুশীলন করেছে' };
+  const filter = h('select', { 'aria-label': 'ধরন' }, h('option', { value: '' }, 'সব'), ...Object.entries({ signup: 'নতুন যোগ', login: 'সাইন ইন', exam: 'পরীক্ষা', practice: 'অনুশীলন' }).map(([k, t]) => h('option', { value: k }, t)));
+  const list = h('div', { class: 'card' });
+  const load = async () => {
+    const rows = await rpc('ex_owner_activity', { p_limit: 300, p_kind: filter.value || null }) || [];
+    list.replaceChildren(...(rows.length ? rows.map(r => h('div', { class: `log-row${r.seen ? '' : ' new'}` },
+      h('span', { class: 'small muted' }, when(r.at)), ' ', h('b', {}, r.name || 'অতিথি'), ` ${word[r.kind] || r.kind}`,
+      r.title ? h('span', { class: 'muted' }, `: ${r.title}`) : null,
+      r.score != null ? h('b', {}, ` ${bnNum(fmtMarks(r.score))}${r.full_marks ? `/${bnNum(fmtMarks(r.full_marks))}` : ''}`) : null,
+      r.user_id && r.kind !== 'login' ? [' ', h('button', { class: 'linkish small', onclick: () => remarkSheet({ id: r.user_id, full_name: r.name }) }, 'মন্তব্য পাঠাও')] : null))
+      : [h('p', { class: 'muted', style: 'margin:0' }, 'এখনো কিছু নেই।')]));
+  };
+  filter.addEventListener('change', () => load().catch(e => toast(errText(e), 'bad')));
+  await load();
+  sb.rpc('ex_owner_seen').then(() => document.querySelectorAll('[data-nav="panel.html"] .dot-n').forEach(d => d.remove()), () => {});
+  return h('div', {}, h('div', { class: 'row', style: 'margin-bottom:12px;align-items:center' }, filter, h('span', { class: 'small muted' }, 'শুধু তুমি (মালিক) এটা দেখতে পাও।')), list);
+}
+
+// The owner writes a remark to any student; it shows under Remarks on their progress page.
+function remarkSheet(r) {
+  const box = h('textarea', { rows: 4, placeholder: 'মন্তব্য লেখো', maxlength: 2000 });
+  const send = h('button', { class: 'btn', onclick: async () => {
+    if (!box.value.trim()) return box.focus();
+    send.disabled = true;
+    const { error } = await sb.rpc('ex_owner_remark', { p_user: r.id, p_body: box.value });
+    if (error) { send.disabled = false; return toast(errText(error), 'bad'); }
+    toast('মন্তব্য পাঠানো হয়েছে।', 'good'); close();
+  } }, 'পাঠাও');
+  const close = sheet(h('div', { class: 'stack' }, h('h3', {}, `${r.full_name || r.email || 'শিক্ষার্থী'}-কে মন্তব্য`), box,
+    h('div', { class: 'actions' }, h('button', { class: 'btn ghost', onclick: () => close() }, 'ফিরে যাও'), send)));
+  setTimeout(() => box.focus(), 50);
+}
+
 async function log() {
   const rows = await rpc('ex_admin_log_list', { p_limit: 200 }) || [];
   const words = {
@@ -369,6 +405,6 @@ async function marks() {
   return h('div', {}, h('div', { class: 'row', style: 'margin-bottom:12px' }, search, h('a', { class: 'btn ghost', href: 'me.html#board' }, 'লিডারবোর্ড')), list);
 }
 
-const VIEWS = { overview, users, requests, exams, marks, notices, ai, settings, log };
+const VIEWS = { overview, users, requests, exams, marks, notices, ai, activity, settings, log };
 
 main().catch(e => { app.innerHTML = ''; app.append(h('div', { class: 'card warn' }, errText(e))); });

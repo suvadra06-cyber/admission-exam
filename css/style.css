@@ -182,7 +182,8 @@ details.plain { margin: 6px 0; } details.plain > summary { color: var(--muted); 
 .empty { padding: 34px 16px; text-align: center; color: var(--muted); border: 1.5px dashed var(--line); border-radius: var(--radius); }
 .empty p:last-child { margin: 0; }
 .backlink { display: inline-flex; align-items: center; min-height: 36px; color: var(--muted); font-size: 14px; font-weight: 600; text-decoration: none; }
-.sec-h { margin: 20px 0 10px; }
+.sec-h { margin: 20px 0 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; } .sec-h h2 { margin: 0; }
+.sugg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; } .sugg { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; margin: 0; color: var(--ink); text-decoration: none; } .sugg b { line-height: 1.35; } .hello .badge { align-self: center; }
 #toasts { position: fixed; left: 50%; bottom: calc(var(--tabbar-h) + 18px + var(--safe-b)); transform: translateX(-50%); z-index: 400; display: grid; gap: 8px; width: max-content; max-width: calc(100vw - 28px); pointer-events: none; }
 .toast { padding: 11px 17px; border-radius: 14px; background: var(--toast); color: #fff; font-size: 15px; box-shadow: var(--shadow-lg); animation: rise .2s var(--ease); transition: opacity .4s; }
 .toast.good { background: var(--mint-fill); } .toast.bad { background: var(--bad-fill); } .toast.gone { opacity: 0; }
@@ -408,4 +409,8 @@ main > h3 { margin: 18px 0 10px; } .sec-list { display: grid; gap: 8px; } .sec-i
   @page { size: A4; margin: 11mm 10mm; }
   body { background: #fff; padding: 0 !important; } #topbar, #tabbar, #sidenav, #footer, .no-print, #toasts, .lightbox { display: none !important; } main { max-width: none !important; margin: 0 !important; padding: 0 !important; } main > * { animation: none; }
   .print-paper { max-width: none; padding: 0; border: 0; } .print-paper:not(.one-col) .pp-body { column-count: 2; } .pp-break { break-before: page; }
+  body.pdf-mode > *:not(.pdf-sheet) { display: none !important; } body.pdf-mode .pdf-sheet { display: block !important; }
 }
+/* the answered paper for "Download PDF" (pdf.js): built off screen, shown only when printing */
+.pdf-sheet { display: none; } .pp-ok { font-weight: 700; } .pp-bad { text-decoration: line-through; color: #555; } .pp-ans { padding-left: 30px; font-size: 12px; font-weight: 600; } .pp-x { margin: 2px 0 0 30px; padding: 3px 6px; border-left: 2px solid #999; font-size: 12px; }
+.pdf-paper .pp-q { margin-bottom: 11px; }

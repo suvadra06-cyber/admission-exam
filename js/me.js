@@ -1,5 +1,7 @@
 // The student's own page: progress, streak and weak topics; remarks from examiners; the leaderboard.
-import { $, $$, h, sb, configured, getUser, getProfile, renderTopbar, signIn, googleIcon, toast, errText, bnNum, fmtMarks, icon } from './common.js';
+import { $, $$, h, sb, configured, getUser, getProfile, renderTopbar, signIn, googleIcon, toast, errText, bnNum, fmtMarks, icon, isExaminer } from './common.js';
+import { printSpec } from './pdf.js';
+import { bankSets, setQuestions } from './bank.js';
 import { SUBJECTS, SUBJECT_ORDER, CHAPTER_NAME, CHAPTERS } from './syllabus.js';
 
 const app = $('#app');
@@ -52,7 +54,25 @@ async function progress(box) {
         ...chs.map(([c, n]) => h('div', { class: 'topic' }, h('span', { class: 'grow' }, n), h('span', { class: 'small muted' }, `${bnNum(sum[c][0])}/${bnNum(sum[c][0] + sum[c][1])}`), h('b', {}, pct(...sum[c]) == null ? '—' : `${bnNum(pct(...sum[c]))}%`)))); })));
   }
   if (d.exams.length) box.append(h('div', { class: 'card' }, h('h2', {}, 'পরীক্ষার ফল'), ...d.exams.map(e => h('a', { class: 'topic', href: `result.html?attempt=${e.id}` }, h('span', { class: 'grow' }, e.title, h('div', { class: 'small muted' }, day(e.at))), e.rank ? h('span', { class: 'badge gray' }, `মেধাক্রম ${bnNum(e.rank)}`) : null, h('b', {}, bnNum(fmtMarks(e.score)))))));
-  if (d.practice.length) box.append(h('div', { class: 'card' }, h('h2', {}, 'আগের অনুশীলন'), ...d.practice.slice(-15).reverse().map(p => h('div', { class: 'topic' }, h('span', { class: 'grow' }, p.title, h('div', { class: 'small muted' }, day(p.at))), h('b', {}, `${bnNum(fmtMarks(p.score))}/${bnNum(fmtMarks(p.full_marks))}`)))));
+  if (d.exams.length) box.lastChild.append(h('p', { class: 'small muted', style: 'margin:8px 0 0' }, 'যেকোনো ফল খুলে উত্তরসহ পুরো প্রশ্নপত্র PDF হিসেবে নামাতে পারো।'));
+  if (d.practice.length) box.append(h('div', { class: 'card' }, h('h2', {}, 'আগের অনুশীলন'), ...d.practice.slice(-15).reverse().map(p => h('div', { class: 'topic' }, h('span', { class: 'grow' }, p.title, h('div', { class: 'small muted' }, day(p.at))), h('b', {}, `${bnNum(fmtMarks(p.score))}/${bnNum(fmtMarks(p.full_marks))}`),
+    p.set_id ? h('button', { class: 'btn small ghost', title: 'উত্তরসহ PDF', 'aria-label': 'উত্তরসহ PDF', onclick: ev => setPdf(p, ev.currentTarget) }, icon('download')) : null))));
+}
+
+// A past paper taken in practice: the whole set with answers, explanations and the student's last answer to each.
+async function setPdf(p, btn) {
+  btn.disabled = true;
+  try {
+    const s = (await bankSets()).find(x => x.id === p.set_id);
+    if (!s) throw new Error('প্রশ্নপত্রটি আর নেই।');
+    const qs = (await setQuestions([s])).filter(q => !q.w);
+    const { data: mine } = await sb.from('ex_seen').select('question_id, last_choice').in('question_id', qs.map(q => q.id));
+    const last = new Map((mine || []).map(r => [r.question_id, r.last_choice]));
+    const en = s.pattern?.lang === 'en', subs = SUBJECT_ORDER.filter(k => qs.some(q => q.s === k));
+    await printSpec({ title: s.label, lang: en ? 'en' : 'bn', score: `${fmtMarks(p.score)} / ${fmtMarks(p.full_marks)}`, right: p.right_n, wrong: p.wrong_n, skipped: p.skip_n,
+      groups: subs.map(k => ({ name: SUBJECTS[k], qs: qs.filter(q => q.s === k) })),
+      item: q => ({ n: q.n, body: q.q, img: q.img, opts: q.o, choice: last.has(q.id) ? last.get(q.id) : null, correct: q.a, x: q.x, src: q.src }) });
+  } catch (e) { toast(errText(e), 'bad'); } finally { btn.disabled = false; }
 }
 
 async function remarks(box) {
@@ -80,8 +100,10 @@ async function board(box) {
 const TABS = [['progress', 'অগ্রগতি', progress], ['remarks', 'মন্তব্য', remarks], ['board', 'লিডারবোর্ড', board]];
 async function main() {
   const user = configured ? await getUser() : null;
-  renderTopbar(user, await getProfile(user));
+  const profile = await getProfile(user);
+  renderTopbar(user, profile);
   app.replaceChildren();
+  if (isExaminer(profile)) { location.replace('admin.html'); return; }   // progress, remarks and the leaderboard are for students
   if (!user) { app.append(h('div', { class: 'card center join-card gate' }, icon('chart'), h('h1', {}, 'অগ্রগতি'), h('button', { class: 'btn big gbtn', onclick: () => signIn() }, googleIcon(), 'Google দিয়ে চালিয়ে যাও'))); return; }
   const tabs = h('div', { class: 'tabs' }), box = h('div', {});
   app.append(tabs, box);

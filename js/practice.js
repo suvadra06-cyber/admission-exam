@@ -1,7 +1,8 @@
 // Practice: past papers by university and session, quick tests, exams of the student's own mix, AI papers and retests of mistakes.
 // Needs a sign-in. A finished test is saved to the account (ex_practice_save), which feeds progress, mistakes and the leaderboard.
 import { mathEl } from './math.js';
-import { $, $$, h, sb, configured, getUser, getProfile, renderTopbar, signIn, googleIcon, toast, errText, labelsFor, bnNum, fmtMarks, enterExam, ask, sheet, etaClock, icon, qparam } from './common.js';
+import { $, $$, h, sb, configured, getUser, getProfile, renderTopbar, signIn, googleIcon, toast, errText, labelsFor, bnNum, fmtMarks, enterExam, ask, sheet, etaClock, icon, qparam, isExaminer } from './common.js';
+import { pdfButton } from './pdf.js';
 import { callHelper } from './aihelper.js';
 import { bankSets, bankQuestions, setQuestions, questionsByIds, seenMap } from './bank.js';
 import { SUBJECTS, SUBJECTS_EN, SUBJECT_ORDER, CHAPTERS, CHAPTER_NAME, UNIS, LEVELS } from './syllabus.js';
@@ -86,12 +87,8 @@ async function renderUni(key) {
         s.pattern?.choose ? h('div', { class: 'small muted' }, ruleLine(s.pattern)) : null,
         h('div', { class: 'small muted' }, sourceEl(s.src)),
         en ? chips([['bn', 'বাংলা'], ['en', 'English']], pref.lang, v => { pref.lang = v; keep(); }) : null),
-      mcq.length ? h('button', { class: 'btn small', onclick: async () => {
-        const t = pick();
-        let list = t === s ? mcq : (await setQuestions([t]).catch(e => { toast(errText(e), 'bad'); return []; })).filter(q => !q.w && q.a != null);
-        if (t.pattern?.choose) { const chosen = await chooseSubjects(t.pattern); if (!chosen) return; list = list.filter(q => chosen.includes(q.s)); }
-        startTest({ title: t.label, questions: list, uni: key, kind: 'set', set: t.id, lang: t.pattern?.lang, rule: ruleOf(u, list.length, t.pattern) });
-      } }, 'শুরু') : null,
+      mcq.length ? h('button', { class: 'btn small', onclick: () => startSet(pick(), key) }, 'শুরু') : null,
+      mcq.length ? shareBtn(s) : null,
       wr.length ? h('button', { class: `btn small${mcq.length ? ' ghost' : ''}`, onclick: async () => {
         const t = pick();
         const list = t === s ? wr : (await setQuestions([t]).catch(e => { toast(errText(e), 'bad'); return []; })).filter(q => q.w);
@@ -120,6 +117,32 @@ function chooseSubjects(p) {
       h('div', { class: 'actions' }, h('button', { class: 'btn ghost', onclick: () => close() }, 'ফিরে যাও'), go)), { onClose: () => ok(answer) });
     paint();
   });
+}
+// Start a past paper (MCQ part). Used by the list and by a shared link.
+async function startSet(t, key = t.uni) {
+  let list = (await setQuestions([t]).catch(e => { toast(errText(e), 'bad'); return []; })).filter(q => !q.w && q.a != null);
+  if (!list.length) return toast('এই প্রশ্নপত্রে MCQ নেই।', 'bad');
+  if (t.pattern?.choose) { const chosen = await chooseSubjects(t.pattern); if (!chosen) return; list = list.filter(q => chosen.includes(q.s)); }
+  startTest({ title: t.label, questions: list, uni: key, kind: 'set', set: t.id, lang: t.pattern?.lang, rule: ruleOf(UNIS[key] || UNIS[t.uni], list.length, t.pattern) });
+}
+// A link a student can send a friend; it opens this paper ready to start.
+const setLink = s => `${location.origin}${location.pathname}?set=${encodeURIComponent(s.id)}`;
+const shareBtn = s => h('button', { class: 'btn small ghost', 'aria-label': 'লিংক শেয়ার করো', title: 'লিংক শেয়ার করো', onclick: async () => {
+  const url = setLink(s);
+  try { if (navigator.share) { await navigator.share({ title: s.label, text: `${s.label}: Othoi-তে পরীক্ষা দাও`, url }); return; } } catch (e) { if (e?.name === 'AbortError') return; }
+  try { await navigator.clipboard.writeText(url); toast('লিংক কপি হয়েছে', 'good'); } catch { prompt('লিংকটি কপি করো', url); }
+} }, icon('share'));
+
+// A shared paper: what it is, and a start button.
+async function renderShared(id) {
+  const s = setOf(id);
+  if (!s) { put(h('div', { class: 'card warn' }, 'প্রশ্নপত্রটি পাওয়া যায়নি।'), h('a', { class: 'btn ghost', href: 'practice.html' }, 'অনুশীলনে যাও')); return; }
+  const key = UNIS[s.uni] ? s.uni : (s.pattern?.also || []).find(k => UNIS[k]) || 'jnu', u = UNIS[key];
+  const box = h('div', { class: 'center' }, h('span', { class: 'spin' }));
+  put(head(s.label, `practice.html?uni=${key}`), h('div', { class: 'card center join-card' }, h('span', { class: 'badge' }, u.short), h('h2', {}, s.label),
+    s.pattern?.choose ? h('p', { class: 'small muted' }, ruleLine(s.pattern)) : null, box));
+  const qs = await setQuestions([s]).catch(() => []), mcq = qs.filter(q => !q.w && q.a != null);
+  box.replaceChildren(h('p', { class: 'muted' }, `${bnNum(mcq.length)}টি MCQ`), mcq.length ? h('div', { class: 'row', style: 'justify-content:center;gap:8px' }, h('button', { class: 'btn big', onclick: () => startSet(s, key) }, 'শুরু করো'), shareBtn(s)) : null);
 }
 const sourceEl = src => (/^https?:\/\//.test(src || '') ? h('a', { href: src, target: '_blank', rel: 'noopener' }, 'উৎস') : `উৎস: ${src || '—'}`);
 
@@ -376,7 +399,10 @@ function renderResult(r) {
   put(h('h1', { class: 'pr-title' }, r.title, r.ai ? h('span', { class: 'badge ai' }, 'AI-তৈরি') : null),
     h('div', { class: 'score-hero' }, stat(fmtMarks(r.score), tr(`${bnNum(fmtMarks(r.full))} এর মধ্যে`, `out of ${fmtMarks(r.full)}`), 'main'), stat(r.right, tr('সঠিক', 'Correct'), 'ok'), stat(r.wrong, tr('ভুল', 'Wrong'), 'no'), stat(r.skipped, tr('উত্তর নেই', 'Not answered'))),
     subs.length > 1 ? h('div', { class: 'sec-list' }, ...subs.map(s => { const l = r.qs.filter(q => q.s === s), ok = l.filter(q => r.answers[q.n] === q.a).length; return h('div', { class: 'sec-item' }, h('span', { class: 'name' }, subj(s)), h('span', { class: 'meter' }, h('i', { style: `width:${Math.round(ok / l.length * 100)}%` })), h('span', { class: 'small muted' }, `${num(ok)}/${num(l.length)}`)); })) : null,
-    h('div', { class: 'row after' }, h('a', { class: 'btn', href: 'practice.html' }, tr('নতুন পরীক্ষা', 'New test')), h('a', { class: 'btn ghost', href: 'me.html' }, tr('অগ্রগতি', 'Progress'))),
+    h('div', { class: 'row after' }, h('a', { class: 'btn', href: 'practice.html' }, tr('নতুন পরীক্ষা', 'New test')), h('a', { class: 'btn ghost', href: 'me.html' }, tr('অগ্রগতি', 'Progress')),
+      pdfButton(() => ({ title: r.title, lang, score: `${fmtMarks(r.score)} / ${fmtMarks(r.full)}`, right: r.right, wrong: r.wrong, skipped: r.skipped,
+        groups: subs.length ? subs.map(s => ({ name: subj(s), qs: r.qs.filter(q => q.s === s) })) : [{ name: '', qs: r.qs }],
+        item: q => ({ n: q.n, body: q.q, img: q.img, opts: q.o.slice(0, optCount(q)), choice: r.answers[q.n] ?? null, correct: q.a, x: q.x, src: q.src }) }), tr('PDF ডাউনলোড', 'Download PDF'))),
     h('div', { class: 'filters' }, ...[['all', tr('সব', 'All')], ['wrong', tr('ভুল', 'Wrong')], ['skip', tr('উত্তর নেই', 'Not answered')]].map(([k, t], i) => h('button', { class: `tab${i ? '' : ' on'}`, onclick: ev => {
       $$('.filters .tab').forEach(b => b.classList.toggle('on', b === ev.currentTarget)); $$('.pr-ans').forEach(c => c.classList.toggle('hidden', k !== 'all' && c.dataset.kind !== k)); } }, t))),
     r.qs.map(q => answerCard(q, r.answers[q.n] ?? null)));
@@ -390,6 +416,7 @@ async function main() {
   renderTopbar(user, profile);
   app.replaceChildren();
   if (!user) { put(h('div', { class: 'card center join-card gate' }, icon('lock'), h('h1', {}, 'অনুশীলন'), h('p', { class: 'muted' }, 'বিগত বছরের প্রশ্ন আর অনুশীলনের জন্য সাইন ইন করো।'), h('button', { class: 'btn big gbtn', onclick: () => signIn() }, googleIcon(), 'Google দিয়ে চালিয়ে যাও'))); return; }
+  if (isExaminer(profile)) { put(h('div', { class: 'card center join-card gate' }, icon('lock'), h('h1', {}, 'অনুশীলন শিক্ষার্থীদের জন্য'), h('p', { class: 'muted' }, 'পরীক্ষক হিসেবে তুমি পরীক্ষা নাও, দাও না। প্রশ্নপত্র বানাতে বা দেখতে পরীক্ষা পাতায় যাও।'), h('a', { class: 'btn', href: 'admin.html' }, 'পরীক্ষা পাতা'))); return; }
   const cur = load(CUR, null);
   [sets, seen] = await Promise.all([bankSets().catch(e => { toast(errText(e), 'bad'); return []; }), seenMap().catch(() => new Map())]);
   if (cur?.v === 2 && cur.user === user.id) { test = cur; if (Date.now() >= cur.deadline) return finishTest(true); return renderTest(); }
@@ -398,6 +425,7 @@ async function main() {
   if (mode === 'custom' || mode === 'chapter') return renderCustom(UNIS[uni] ? uni : '', (qparam('ch') || '').split(',').filter(c => CHAPTER_NAME[c]));
   if (mode === 'ai') return renderAi(uni);
   if (mode === 'mistakes') return renderMistakes();
+  if (qparam('set')) return renderShared(qparam('set'));
   if (UNIS[uni]) return renderUni(uni);
   renderHome();
 }

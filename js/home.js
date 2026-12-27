@@ -1,5 +1,7 @@
 import { sb, configured, $, h, getUser, getProfile, renderTopbar, signIn, googleIcon, notConfiguredBox, fmtMarks, toast, errText,
-  isExaminer, logoMark, themeButton, icon, bnNum, codeFrom, APP_VERSION } from './common.js';
+  isExaminer, isAdmin, logoMark, themeButton, icon, bnNum, codeFrom, APP_VERSION } from './common.js';
+import { bankSets } from './bank.js';
+import { UNIS, CHAPTER_NAME } from './syllabus.js';
 
 const app = $('#app');
 
@@ -65,14 +67,18 @@ async function main() {
   if (profile && profile.onboarded === false && !isExaminer(profile) && !profile.suspended) { document.body.classList.add('at-auth'); app.append(roleScreen(profile)); return; }
 
   const first = (profile?.full_name || user.user_metadata?.full_name || '').split(' ')[0];
+  if (isExaminer(profile)) return teacherHome(user, profile, first);
   const streak = h('a', { class: 'streak hidden', href: 'me.html' }, icon('flame'), h('b', {}));
   app.append(h('div', { class: 'hello' }, h('h1', {}, first ? `হ্যালো, ${first}` : 'হ্যালো'), streak));
-  sb.rpc('ex_my_progress').then(({ data }) => { if (data?.streak) { streak.lastChild.textContent = `${bnNum(data.streak)} দিন`; streak.classList.remove('hidden'); } }, () => {});
+  const progressP = sb.rpc('ex_my_progress').then(({ data }) => data, () => null);
+  progressP.then(data => { if (data?.streak) { streak.lastChild.textContent = `${bnNum(data.streak)} দিন`; streak.classList.remove('hidden'); } });
   const tile = (cls, href, ic, t) => h('a', { class: `tile ${cls}`, href }, h('span', { class: 'ti' }, icon(ic)), h('b', {}, t));
   app.append(h('div', { class: 'tiles' },
     tile('v', 'practice.html?mode=quick', 'bolt', 'দ্রুত পরীক্ষা'), tile('m', 'practice.html?mode=custom', 'sliders', 'নিজের মতো'),
     tile('s', 'practice.html', 'cap', 'বিশ্ববিদ্যালয়'), tile('p', 'doubt.html', 'help', 'প্রশ্ন জিজ্ঞাসা')));
 
+  const suggBox = h('div', {});
+  app.append(suggBox);
   await notices();
   if (profile?.suspended) return;
   if (profile?.requested_role === 'examiner' && !isExaminer(profile)) {
@@ -93,6 +99,8 @@ async function main() {
   if (error) { toast(errText(error), 'bad'); return; }
   const byExam = Object.fromEntries((attempts || []).map(a => [a.exam_id, a]));
   const fmt = Object.fromEntries((formats || []).map(f => [f.id, f]));
+
+  suggestions(suggBox, exams, byExam, progressP).catch(() => {});
 
   const grid = h('div', { class: 'exam-grid' });
   app.append(h('div', { class: 'sec-h' }, h('h2', {}, 'পরীক্ষা')), grid);
@@ -120,6 +128,91 @@ async function main() {
       e.live && e.starts_at ? h('div', { class: 'live-at' }, icon('clock'), new Date(e.starts_at).toLocaleString('bn-BD', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })) : null,
       h('div', { class: 'actions' }, action)));
   }
+}
+
+// ---------------------------------------------------------------- suggested for this student
+// A few papers picked for this student: past papers of the universities they practise for most (recent tests count
+// more), new exams from teachers they haven't sat, and a test on their weakest chapters. Weighted, then drawn at
+// random, so the list changes from visit to visit but leans toward what they focus on.
+async function suggestions(box, exams, byExam, progressP) {
+  const [sets, prog] = await Promise.all([bankSets().catch(() => []), progressP]);
+  const practice = prog?.practice || [];
+  const done = new Set(practice.map(p => p.set_id).filter(Boolean));
+  const uniW = {}; let total = 0;
+  practice.slice(-40).forEach((p, i, a) => { if (!p.uni) return; const w = 1 + i / a.length; uniW[p.uni] = (uniW[p.uni] || 0) + w; total += w; });
+  const enShare = practice.filter(p => /-en$/.test(p.set_id || '')).length / Math.max(1, practice.filter(p => p.set_id).length);
+  const wantEn = enShare > 0.5;
+  const top = Object.entries(uniW).sort((a, b) => b[1] - a[1]).map(([k]) => k);
+  const pool = [];
+  for (const s of sets) {
+    if (done.has(s.id) || (/-en$/.test(s.id) || s.pattern?.lang === 'en') !== wantEn) continue;
+    const unis = [s.uni, ...(s.pattern?.also || [])].filter(k => UNIS[k]);
+    if (!unis.length) continue;
+    const share = Math.max(...unis.map(k => (uniW[k] || 0) / (total || 1)));
+    const k = unis.find(x => uniW[x]) || unis[0];
+    pool.push({ w: 1 + 8 * share + (s.year >= 2024 ? 0.5 : 0), href: `practice.html?set=${encodeURIComponent(s.id)}`, title: s.label, tag: UNIS[k].short,
+      why: uniW[k] && top[0] === k ? 'তুমি সবচেয়ে বেশি এটার প্রস্তুতি নিচ্ছ' : uniW[k] ? 'তোমার প্রস্তুতির বিশ্ববিদ্যালয়' : 'বিগত বছরের প্রশ্ন' });
+  }
+  for (const e of exams || []) {
+    if (byExam[e.id] || e.status !== 'published') continue;
+    pool.push({ w: 6, href: e.visibility !== 'public' ? `join.html?c=${e.share_code}` : `exam.html?id=${e.id}`, title: e.title, tag: e.live ? 'লাইভ' : 'মডেল টেস্ট', why: 'নতুন পরীক্ষা, এখনো দাওনি' });
+  }
+  // weakest chapters: at least 4 answers and under half right
+  const sum = {};
+  for (const p of practice) for (const [c, [r, w]] of Object.entries(p.by_topic || {})) if (CHAPTER_NAME[c]) { sum[c] ||= [0, 0]; sum[c][0] += r; sum[c][1] += w; }
+  const weak = Object.entries(sum).filter(([, [r, w]]) => r + w >= 4 && r / (r + w) < 0.5).sort((a, b) => a[1][0] / (a[1][0] + a[1][1]) - b[1][0] / (b[1][0] + b[1][1])).slice(0, 3).map(([c]) => c);
+  const fixed = [];
+  if (weak.length) fixed.push({ href: `practice.html?mode=custom&ch=${weak.join(',')}`, title: weak.map(c => CHAPTER_NAME[c]).join(', '), tag: 'দুর্বল অধ্যায়', why: 'এখানে অর্ধেকের কম সঠিক হয়েছে' });
+  else if ((prog?.mistakes || 0) >= 5) fixed.push({ href: 'practice.html?mode=mistakes', title: 'ভুলের খাতা', tag: `${bnNum(prog.mistakes)}টি প্রশ্ন`, why: 'আগে ভুল হওয়া প্রশ্ন আবার' });
+
+  const draw = () => {
+    const picked = pool.map(x => ({ x, k: Math.random() ** (1 / x.w) })).sort((a, b) => b.k - a.k).slice(0, 4 - fixed.length).map(o => o.x);
+    const items = [...fixed, ...picked];
+    if (!items.length) { box.replaceChildren(); return; }
+    box.replaceChildren(h('div', { class: 'sec-h' }, h('h2', {}, 'তোমার জন্য'), h('button', { class: 'btn ghost small', onclick: draw, 'aria-label': 'আরও দেখাও' }, icon('rotate'))),
+      h('div', { class: 'sugg-grid' }, ...items.map(it => h('a', { class: 'card sugg', href: it.href },
+        h('span', { class: 'badge' }, it.tag), h('b', {}, it.title), h('span', { class: 'small muted' }, it.why)))));
+  };
+  draw();
+}
+
+// ---------------------------------------------------------------- teacher's home
+// Teachers set, run and mark exams, so their home is about their exams, not about taking any.
+async function teacherHome(user, profile, first) {
+  const admin = isAdmin(profile), owner = profile.role === 'owner';
+  app.append(h('div', { class: 'hello' }, h('h1', {}, first ? `হ্যালো, ${first}` : 'হ্যালো'), h('span', { class: `badge role-${profile.role}` }, { owner: 'মালিক', admin: 'অ্যাডমিন' }[profile.role] || 'পরীক্ষক')));
+  const tile = (cls, href, ic, t) => h('a', { class: `tile ${cls}`, href }, h('span', { class: 'ti' }, icon(ic)), h('b', {}, t));
+  app.append(h('div', { class: 'tiles' },
+    tile('v', 'admin.html?new=1', 'pen', 'নতুন পরীক্ষা'), tile('m', 'admin.html', 'grid', admin ? 'সব পরীক্ষা' : 'আমার পরীক্ষা'),
+    tile('s', 'community.html', 'people', 'কমিউনিটি'), admin ? tile('p', 'bank.html', 'bank', 'প্রশ্নব্যাংক') : tile('p', 'doubt.html', 'help', 'প্রশ্ন জিজ্ঞাসা')));
+  await notices();
+  if (owner) ownerFeed();
+  let q = sb.from('ex_exams').select('id, title, status, live, starts_at, created_by').order('created_at', { ascending: false }).limit(admin ? 8 : 20);
+  if (!admin) q = q.eq('created_by', user.id);
+  const [{ data: exams }, { data: stats }] = await Promise.all([q, sb.rpc('ex_exam_stats')]);
+  const st = Object.fromEntries((stats || []).map(x => [x.exam_id, x]));
+  const word = { draft: 'খসড়া', published: 'চলছে', closed: 'বন্ধ' };
+  const list = h('div', { class: 'card' });
+  app.append(h('div', { class: 'sec-h' }, h('h2', {}, admin ? 'সাম্প্রতিক পরীক্ষা' : 'আমার পরীক্ষা'), h('a', { class: 'btn ghost small', href: 'admin.html' }, 'সব')), list);
+  if (!exams?.length) { list.append(h('div', { class: 'empty' }, h('p', {}, 'এখনো কোনো পরীক্ষা নেই।'), h('a', { class: 'btn', href: 'admin.html?new=1' }, 'প্রথম পরীক্ষা বানাও'))); return; }
+  for (const e of exams) {
+    const s = st[e.id] || {};
+    list.append(h('a', { class: 'topic', href: `admin.html?exam=${e.id}${s.finished ? '&tab=res' : ''}` },
+      h('span', { class: 'grow' }, e.title, h('div', { class: 'small muted' }, `${bnNum(s.questions ?? 0)}টি প্রশ্ন · ${bnNum(s.finished ?? 0)} জন জমা দিয়েছে`)),
+      e.live ? h('span', { class: 'badge live' }, 'লাইভ') : null, h('span', { class: `badge ${e.status === 'published' ? '' : 'gray'}` }, word[e.status] || e.status)));
+  }
+}
+
+// The owner's latest activity: sign-ups, sign-ins and exams taken. Needs update-11.sql.
+async function ownerFeed() {
+  const box = h('div', {});
+  app.append(box);
+  const { data, error } = await sb.rpc('ex_owner_activity', { p_limit: 6 });
+  if (error || !data?.length) return;
+  const word = { signup: 'নতুন যোগ দিয়েছে', login: 'সাইন ইন করেছে', exam: 'পরীক্ষা দিয়েছে', practice: 'অনুশীলন করেছে' };
+  box.append(h('div', { class: 'sec-h' }, h('h2', {}, 'সাম্প্রতিক কার্যকলাপ'), h('a', { class: 'btn ghost small', href: 'panel.html#activity' }, 'সব')),
+    h('div', { class: 'card' }, ...data.map(r => h('div', { class: 'topic' }, h('span', { class: 'grow' }, h('b', {}, r.name || 'অতিথি'), ` ${word[r.kind] || r.kind}`, r.title ? h('div', { class: 'small muted' }, r.title) : null),
+      r.score != null ? h('b', {}, bnNum(fmtMarks(r.score))) : null, h('span', { class: 'small muted' }, new Date(r.at).toLocaleString('bn-BD', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }))))));
 }
 
 async function notices() {

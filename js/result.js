@@ -1,4 +1,5 @@
 import { mathEl } from './math.js';
+import { pdfButton } from './pdf.js';
 import { sb, configured, $, $$, h, getUser, getProfile, renderTopbar, notConfiguredBox, fmtMarks, toast, errText,
   labelsFor, bnNum, qparam, sectionName, icon } from './common.js';
 
@@ -42,6 +43,14 @@ async function main() {
       h('div', { class: 'stat' }, h('div', { class: 'v', style: 'color:var(--bad)' }, bnNum(a.wrong)), h('div', { class: 'k' }, 'ভুল')),
       h('div', { class: 'stat' }, h('div', { class: 'v' }, bnNum(a.skipped)), h('div', { class: 'k' }, 'উত্তর নেই')),
       h('div', { class: 'stat' }, h('div', { class: 'v' }, `${bnNum(r.rank)}`), h('div', { class: 'k' }, `মেধাক্রম (${bnNum(r.total_finished)} জন)`))));
+
+  // the whole paper with answers and explanations, as a PDF
+  const order = (e.sections || []).map(x => x.key).filter(k => items.some(it => it.section === k));
+  app.append(h('div', { class: 'row after' }, pdfButton(() => ({ title: e.title, lang: 'bn', labels: e.option_labels, keyHidden: !showKey,
+    score: `${fmtMarks(a.score)} / ${fmtMarks(r.full_marks)}`, right: a.correct, wrong: a.wrong, skipped: a.skipped,
+    groups: order.length ? order.map(k => ({ name: sectionName(e.sections, k), qs: items.filter(it => it.section === k) })) : [{ name: '', qs: items }],
+    item: it => ({ n: it.number, body: it.image_url && (it.body_as_image || !it.body) ? '' : it.body, img: it.image_url, opts: it.qtype === 'written' ? [] : L.slice(0, Math.max(4, (it.options || []).length)).map((_, i) => (it.options || [])[i] || ''),
+      choice: it.choice ?? null, correct: it.correct ?? null, x: it.explanation, src: it.origin === 'bank' ? it.source : '' }) }), 'PDF ডাউনলোড (উত্তরসহ)')));
 
   const w = a.details?.written;
   if (w && w.checked < w.total) app.append(h('div', { class: 'card notice' }, `লিখিত ${bnNum(w.total - w.checked)}টি উত্তর দেখা বাকি। দেখা হলে নম্বর যোগ হবে।`));

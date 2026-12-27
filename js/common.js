@@ -1,6 +1,6 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.121.0';
 import { SUPABASE_URL, SUPABASE_KEY, APP_NAME } from './config.js';
-export const APP_VERSION = '7.8.9';   // shown beside the name, so anyone can see which version the phone runs
+export const APP_VERSION = '7.9.0';   // shown beside the name, so anyone can see which version the phone runs
 
 export const configured = !SUPABASE_URL.startsWith('YOUR_');
 export const sb = globalThis.__MOCK_SB__ || (configured
@@ -230,6 +230,8 @@ const ICONS = {
   lock: '<rect x="5.5" y="10.5" width="13" height="10" rx="2.5"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/>', hash: '<path d="M9.5 4 7.5 20M16.5 4l-2 16M4.5 9h16M3.5 15h16"/>', help: '<circle cx="12" cy="12" r="8.5"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.7 2.2c-.8.5-1.2 1-1.2 1.8M12 16.7v.1"/>',
   rotate: '<path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3L4 9.5"/><path d="M4 4.5v5h5"/>', crop: '<path d="M7 2.5V17h14.5M2.5 7H17v14.5"/>', undo: '<path d="M8 5 3.5 9.5 8 14M3.5 9.5H14a5.5 5.5 0 0 1 0 11H9"/>', tick: '<path d="M4.5 12.5l5 5L19.5 7"/>', cross: '<path d="M6 6l12 12M18 6 6 18"/>', text: '<path d="M5 6V4.5h14V6M12 4.5v15M9 19.5h6"/>', eraser: '<path d="M8.5 19.5 3.5 14.5l10-10 7 7-8 8zM8.5 9.5l7 7M8.5 19.5h12"/>',
   spark: '<path d="M12 4l1.8 5.2L19 11l-5.2 1.8L12 18l-1.8-5.2L5 11l5.2-1.8z"/><path d="M19 16v4M17 18h4"/>',
+  share: '<circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1"/>',
+  download: '<path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/>',
 };
 export function icon(name) {
   const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -246,7 +248,7 @@ export function renderTopbar(user, profile) {
   if (!bar) return;
   bar.innerHTML = '';
   const file = location.pathname.split('/').pop() || 'index.html';
-  const here = { 'exam.html': 'join.html', 'result.html': 'index.html', 'print.html': 'admin.html', 'check.html': 'admin.html' }[file] || file;
+  const here = { 'exam.html': 'join.html', 'result.html': 'index.html', 'print.html': 'admin.html', 'check.html': 'admin.html', 'bank.html': 'panel.html' }[file] || file;
   const name = profile?.full_name || user?.user_metadata?.full_name || 'আমি';
   const avatar = () => (user?.user_metadata?.avatar_url
     ? h('img', { class: 'avatar', src: user.user_metadata.avatar_url, alt: '', referrerpolicy: 'no-referrer' })
@@ -255,16 +257,20 @@ export function renderTopbar(user, profile) {
     h('span', { class: 'brand-name' }, APP_NAME), h('small', { class: 'ver' }, `v${APP_VERSION}`));
 
   const ex = isExaminer(profile);
-  const main = [
-    ['index.html', 'home', 'হোম'], ['practice.html', 'book', 'অনুশীলন'], ['join.html', 'join', 'জয়েন'],
-    ex ? ['admin.html', 'grid', 'পরীক্ষক'] : ['me.html', 'chart', 'অগ্রগতি'],
+  // Teachers get a teacher's menu: no practice, joining, progress or leaderboard, since they don't sit exams.
+  const main = ex ? [
+    ['index.html', 'home', 'হোম'], ['admin.html', 'grid', 'পরীক্ষা'], ['community.html', 'people', 'কমিউনিটি'],
+    isAdmin(profile) ? ['panel.html', 'shield', 'অ্যাডমিন'] : ['doubt.html', 'help', 'প্রশ্ন জিজ্ঞাসা'],
+  ] : [
+    ['index.html', 'home', 'হোম'], ['practice.html', 'book', 'অনুশীলন'], ['join.html', 'join', 'জয়েন'], ['me.html', 'chart', 'অগ্রগতি'],
   ];
-  const more = user ? [
-    ex ? ['me.html', 'chart', 'অগ্রগতি'] : null,
-    ['community.html', 'people', 'কমিউনিটি'], ['me.html#remarks', 'chat', 'মন্তব্য'], ['me.html#board', 'trophy', 'লিডারবোর্ড'], ['doubt.html', 'help', 'প্রশ্ন জিজ্ঞাসা'],
+  const more = !user ? [] : ex ? [
+    ['admin.html?new=1', 'pen', 'নতুন পরীক্ষা'],
+    isAdmin(profile) ? ['doubt.html', 'help', 'প্রশ্ন জিজ্ঞাসা'] : null,
     isAdmin(profile) ? ['bank.html', 'bank', 'প্রশ্নব্যাংক'] : null,
-    isAdmin(profile) ? ['panel.html', 'shield', 'অ্যাডমিন'] : null,
-  ].filter(Boolean) : [];
+  ].filter(Boolean) : [
+    ['community.html', 'people', 'কমিউনিটি'], ['me.html#remarks', 'chat', 'মন্তব্য'], ['me.html#board', 'trophy', 'লিডারবোর্ড'], ['doubt.html', 'help', 'প্রশ্ন জিজ্ঞাসা'],
+  ];
   const link = cls => ([href, ic, text]) => h('a', { class: cls, href, 'data-nav': href, 'aria-current': here === href ? 'page' : null }, icon(ic), h('span', {}, text));
 
   let nav = null;
@@ -303,6 +309,11 @@ export function renderTopbar(user, profile) {
     nav = data;
     comms.replaceChildren(...nav.communities.slice(0, 6).map(c => link('side-i sub')([`community.html?id=${c.id}`, 'hash', c.name])));
     badges(); announce(nav);
+  }, () => {});
+  // the owner sees how many sign-ups and exams came in since they last looked
+  if (profile?.role === 'owner') sb.rpc('ex_owner_unseen').then(({ data: n }) => {
+    if (!n) return;
+    $$('[data-nav="panel.html"]').forEach(a => { a.querySelector('.dot-n')?.remove(); a.append(h('i', { class: 'dot-n' }, n > 9 ? '৯+' : bnNum(n))); });
   }, () => {});
 
   if (profile?.suspended && !$('#suspended-note')) {

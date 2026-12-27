@@ -105,7 +105,7 @@ async function listView() {
       moreMenu([
       h('a', { class: 'more-item', href: `admin.html?exam=${e.id}&tab=res` }, 'ফলাফল'),
       h('a', { class: 'more-item', href: `admin.html?exam=${e.id}&add=lab` }, 'প্রশ্ন ল্যাব'),
-      e.status === 'published' ? h('a', { class: 'more-item', href: e.visibility === 'private' ? joinLink(e) : `exam.html?id=${e.id}` }, 'পরীক্ষার্থীর চোখে দেখো') : null,
+      h('a', { class: 'more-item', href: `print.html?exam=${e.id}` }, 'প্রশ্নপত্র ও উত্তর'),
       e.share_code ? h('button', { class: 'more-item', onclick: async () => {
         try { await navigator.clipboard.writeText(joinLink(e)); toast('লিংক কপি হয়েছে', 'good'); } catch { linkSheet(joinLink(e)); }
       } }, 'লিংক কপি করো') : null,
@@ -174,7 +174,6 @@ function renderEditor() {
   app.append(h('a', { class: 'backlink', href: 'admin.html' }, '← পরীক্ষা'),
     h('div', { class: 'page-head' }, h('div', { class: 'grow' }, h('h1', {}, e.title), statusBadge(e)), statusBtn,
       moreMenu([
-        e.status === 'published' ? h('a', { class: 'more-item', href: e.visibility === 'private' ? joinLink(e) : `exam.html?id=${e.id}`, target: '_blank' }, 'পরীক্ষার পাতা') : null,
         h('a', { class: 'more-item', href: `print.html?exam=${e.id}`, target: '_blank' }, 'PDF / প্রিন্ট'),
       ])));
 

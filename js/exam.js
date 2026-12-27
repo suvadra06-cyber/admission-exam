@@ -1,6 +1,6 @@
 import { mathEl } from './math.js';
 import { sb, configured, $, $$, h, getUser, getProfile, renderTopbar, signIn, googleIcon, notConfiguredBox,
-  fmtMarks, toast, errText, rawError, labelsFor, bnNum, serverOffset, qparam, codeFrom, sheet, enterExam, deviceId, icon } from './common.js';
+  fmtMarks, toast, errText, rawError, labelsFor, bnNum, serverOffset, qparam, codeFrom, sheet, enterExam, deviceId, icon, isExaminer } from './common.js';
 import { photoButtons, blobToBase64 } from './photo.js';
 import { trackSwitches } from './guard.js';
 
@@ -31,8 +31,10 @@ async function main() {
   if (!configured) { renderTopbar(null, null); app.innerHTML = ''; app.append(notConfiguredBox()); return; }
   const user = await getUser();
   state.user = user;
-  renderTopbar(user, await getProfile(user));
+  const profile = await getProfile(user);
+  renderTopbar(user, profile);
   app.innerHTML = '';
+  if (user && isExaminer(profile)) return teacherStop();
   state.offset = await serverOffset();
 
   if (JOIN != null || !qparam('id')) return joinMain(user);
@@ -57,6 +59,18 @@ async function main() {
     if (err) throw err;
     state.attemptId = data.id;
   });
+}
+
+// Teachers set and run exams; they don't sit them. They get the paper and the results instead.
+async function teacherStop() {
+  let id = qparam('id');
+  const code = JOIN != null ? codeFrom(JOIN) : null;
+  if (!id && code) { const { data } = await sb.rpc('ex_join_info', { p_code: code }); id = data?.id || null; }
+  app.append(h('div', { class: 'card center join-card gate' }, icon('lock'), h('h1', {}, 'পরীক্ষকরা পরীক্ষা দেন না'),
+    h('p', { class: 'muted' }, 'তুমি পরীক্ষক হিসেবে সাইন ইন করেছ। প্রশ্নপত্র উত্তরসহ দেখতে বা ফল দেখতে নিচের বোতাম চাপো।'),
+    h('div', { class: 'row', style: 'justify-content:center;gap:8px;flex-wrap:wrap' },
+      id ? h('a', { class: 'btn', href: `print.html?exam=${id}` }, 'প্রশ্নপত্র দেখো') : null,
+      id ? h('a', { class: 'btn ghost', href: `admin.html?exam=${id}&tab=res` }, 'ফলাফল') : h('a', { class: 'btn', href: 'admin.html' }, 'পরীক্ষা পাতা'))));
 }
 
 // ---------------------------------------------------------------- join by link
