@@ -90,6 +90,13 @@
   "count": 22
  },
  {
+  "id": "med-mix-en",
+  "uni": "med",
+  "label": "Medical practice set (year not verified) (English)",
+  "file": "med-mix-en.json",
+  "count": 22
+ },
+ {
   "id": "gst-a-2425",
   "uni": "gst",
   "label": "GST A ইউনিট ২০২৪-২৫",

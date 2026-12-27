@@ -1,0 +1,281 @@
+{
+ "set": {
+  "id": "med-mix-en",
+  "uni": "med",
+  "unit": "MBBS",
+  "year": null,
+  "label": "Medical practice set (year not verified)",
+  "source": "https://sattacademy.com/ques-bank/mat/mcq",
+  "origin": "past",
+  "live": true,
+  "pattern": {
+   "lang": "en"
+  }
+ },
+ "questions": [
+  {
+   "subject": "phy",
+   "chapter": "p1-9",
+   "body": "What kind of wave is the sound produced during an earthquake?",
+   "options": [
+    "Electromagnetic wave",
+    "Audible wave",
+    "Infrasonic wave",
+    "Ultrasonic wave"
+   ],
+   "answer": 2
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-8",
+   "body": "Which has the shortest wavelength?",
+   "options": [
+    "Infrared rays",
+    "Ultraviolet rays",
+    "X-ray",
+    "Gamma ray"
+   ],
+   "answer": 3
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-7",
+   "body": "Water does not wet a taro leaf because their angle of contact is:",
+   "options": [
+    "$60^\\circ$",
+    "more than $90^\\circ$",
+    "$0^\\circ$",
+    "$45^\\circ$"
+   ],
+   "answer": 1
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "body": "If a body of mass 200 kg has momentum 200 kg m s$^{-1}$, what is its kinetic energy?",
+   "options": [
+    "$10$ J",
+    "$100$ J",
+    "$20$ J",
+    "$200$ J"
+   ],
+   "answer": 1
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-7",
+   "body": "When ice floating in a glass of water melts completely, what happens to the water level?",
+   "options": [
+    "It rises",
+    "It stays the same",
+    "It falls",
+    "It rises and then falls again"
+   ],
+   "answer": 1
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-7",
+   "body": "What kind of attractive force acts between the molecules of chalk and the board?",
+   "options": [
+    "Cohesive force",
+    "Viscous force",
+    "Gravitational force",
+    "Adhesive force"
+   ],
+   "answer": 3
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-9",
+   "body": "The intensity of light depends on which of these?",
+   "options": [
+    "Wavelength",
+    "Velocity",
+    "Amplitude",
+    "Frequency"
+   ],
+   "answer": 2
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-6",
+   "body": "If the mean distance of the Earth from the Sun increases, what happens to the length of the solar year?",
+   "options": [
+    "It stays the same",
+    "become infinite",
+    "Increase",
+    "It decreases"
+   ],
+   "answer": 2
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-9",
+   "body": "What is the alpha particle emitted by a radioactive element?",
+   "options": [
+    "Helium nucleus",
+    "Hydrogen nucleus",
+    "Lithium nucleus",
+    "Boron nucleus"
+   ],
+   "answer": 0
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-6",
+   "body": "An object is placed 25 cm from a convex lens of focal length 25 cm. Where is the image formed?",
+   "options": [
+    "$626$ cm away",
+    "At infinity",
+    "$1$ cm away",
+    "$25$ cm away"
+   ],
+   "answer": 1
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-8",
+   "body": "If the diameter of a pendulum bob is reduced, how does the pendulum run?",
+   "options": [
+    "It runs slow",
+    "It runs fast",
+    "Its time period increases",
+    "Its motion stays unchanged"
+   ],
+   "answer": 1
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-2",
+   "body": "Which capacitor is used to store more charge in less space?",
+   "options": [
+    "Electrolytic capacitor",
+    "Variable air capacitor",
+    "Ceramic capacitor",
+    "Mica capacitor"
+   ],
+   "answer": 0
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-4",
+   "body": "If an electric field and a magnetic field exist at the same place, which force acts on a moving charge?",
+   "options": [
+    "Magnetic force",
+    "Electric force",
+    "Lorentz force",
+    "Electromagnetic force"
+   ],
+   "answer": 2
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-12",
+   "body": "What is an ant moving at a fixed angle to the Sun called?",
+   "options": [
+    "Nemotaxis",
+    "Topotaxis",
+    "Menotaxis",
+    "Telotaxis"
+   ],
+   "answer": 2
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "The magpie robin (doel), the national bird of Bangladesh, belongs to which family?",
+   "options": [
+    "Clupeidae",
+    "Muscicapidae",
+    "Gekkonidae",
+    "Bufonidae"
+   ],
+   "answer": 1
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-9",
+   "body": "What is the formation of an embryo from an ovum without fertilization called?",
+   "options": [
+    "Cytogenesis",
+    "Parthenogenesis",
+    "Sporogenesis",
+    "Oogenesis"
+   ],
+   "answer": 1
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-3",
+   "body": "Which is the dental formula of human milk teeth (per half jaw)?",
+   "options": [
+    "$I_2C_0P_1M_2$",
+    "$I_2C_2P_1M_0$",
+    "$I_2C_1P_0M_2$",
+    "$I_2C_1P_2M_3$"
+   ],
+   "answer": 2
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "In which feature do reptiles differ from amphibians?",
+   "options": [
+    "Smaller eggs",
+    "Smoother skin",
+    "More developed lungs",
+    "Simpler nervous system"
+   ],
+   "answer": 2
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "In the human eye, the chamber between the lens and the retina is filled with which substance?",
+   "options": [
+    "Vitreous humour",
+    "Lymph",
+    "Haemocoel",
+    "Aqueous humour"
+   ],
+   "answer": 0
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-7",
+   "body": "A fracture in which the outer covering of the bone stays intact is called:",
+   "options": [
+    "Linear fracture",
+    "Oblique fracture",
+    "Spiral fracture",
+    "Greenstick fracture"
+   ],
+   "answer": 3
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-10",
+   "body": "Which vaccine is made from inactivated (killed) germs?",
+   "options": [
+    "Influenza vaccine",
+    "Measles vaccine",
+    "Diphtheria vaccine",
+    "Rubella vaccine"
+   ],
+   "answer": 0
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "Which plays an active role in opening the stomata?",
+   "options": [
+    "Potassium ion",
+    "Starch",
+    "Oxaloacetic acid",
+    "Malate ion"
+   ],
+   "answer": 0
+  }
+ ]
+}
