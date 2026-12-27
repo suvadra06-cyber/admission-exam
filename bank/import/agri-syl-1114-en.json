@@ -1,0 +1,1122 @@
+{
+ "set": {
+  "id": "agri-syl-1114-en",
+  "uni": "agri",
+  "unit": "SylaU",
+  "year": 2011,
+  "label": "Sylhet Agricultural University (SylAU) 2011-14",
+  "source": "Agri, BAU, CVASU, SAU, SylaU Question Bank (students.bd)",
+  "origin": "past",
+  "live": true,
+  "pattern": {
+   "lang": "en"
+  }
+ },
+ "questions": [
+  {
+   "subject": "phy",
+   "chapter": "p1-1",
+   "body": "A light year is a unit of what?",
+   "options": [
+    "Energy",
+    "Time",
+    "Distance",
+    "Light"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৪"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "A motor car moves along a circular path with a uniform speed of 70km/hr. If its centripetal acceleration is $1m/s^{2}$, what is the radius of the circular path?",
+   "options": [
+    "720m",
+    "400m",
+    "200m",
+    "450m"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৭"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "body": "A heater draws 0.2A from a 220V supply line. How much energy will be used if the heater runs for 60 hours?",
+   "options": [
+    "26.4 x $10^{3}$ kwH",
+    "2.64 kwH",
+    "26.4 wH",
+    ".264 wH"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২১"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-6",
+   "body": "An artificial satellite orbits the Earth at a height of 70km above the surface. What is its horizontal velocity?",
+   "options": [
+    "5.784km/s",
+    "7.474km/s",
+    "9.834km/s",
+    "5.874km/s"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৪"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-7",
+   "body": "If the angle of contact is less than 90°, the surface of the liquid will be -",
+   "options": [
+    "Convex",
+    "Concave",
+    "Flat",
+    "Plano-concave"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৮"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-7",
+   "body": "Which is taken as a perfectly rigid body?",
+   "options": [
+    "Glass",
+    "Steel",
+    "Brick",
+    "Iron"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৮"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "In a reversible process the entropy -",
+   "options": [
+    "Stays constant",
+    "Decreases",
+    "Increases",
+    "None of these"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৪৩"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-4",
+   "body": "The elements of terrestrial magnetism are -",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৫১"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-6",
+   "body": "The focal lengths of the objective and the eyepiece of an astronomical telescope are 50cm and 5cm. What is its magnification?",
+   "options": [
+    "250",
+    "25",
+    "10",
+    "50"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৫৭"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-6",
+   "body": "The wavelength of a coloured light in air is 4000Å; the wavelength of that light in water is -",
+   "options": [
+    "5000Å",
+    "4000Å",
+    "3750Å",
+    "3007Å"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৫৭"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-6",
+   "body": "Which is not a feature of a virtual image?",
+   "options": [
+    "It cannot be caught on a screen",
+    "It is erect",
+    "It is inverted",
+    "It has no real existence"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৫৮"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-7",
+   "body": "Light is a -",
+   "options": [
+    "Wave",
+    "Electromagnetic wave",
+    "Transverse wave",
+    "All of these"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৫৯"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-7",
+   "body": "Which of the following is an electromagnetic wave?",
+   "options": [
+    "Radio wave",
+    "Gamma ray",
+    "Infrared wave",
+    "All of these"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৫৯"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-8",
+   "body": "The rest mass of a photon is -",
+   "options": [
+    "$1\\times 10^{-31}$ kg",
+    "$1\\times 10^{-23}$ kg",
+    "0",
+    "$2.23\\times 10^{-31}$ kg"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৬২"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-9",
+   "body": "Which is a radioactive isotope?",
+   "options": [
+    "${}^{1}_{1}H$",
+    "${}^{1}_{2}H$",
+    "${}^{3}_{1}H$",
+    "${}^{1}_{4}H$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৬৫"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-9",
+   "body": "What is needed to make an atomic bomb -",
+   "options": [
+    "${}^{238}U$",
+    "${}^{232}Th$",
+    "${}^{235}U$",
+    "None of these"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৬৫"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-10",
+   "body": "For a transistor with $I_{c}=0.95A$ and $I_{E}=1.0A$, what is the current gain?",
+   "options": [
+    "1.95",
+    "0.05",
+    "0.95",
+    "1.05"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৬৭"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "The colour of the Na flame is -",
+   "options": [
+    "Bright Golden Yellow",
+    "Red Violet",
+    "Blue",
+    "Yellowisrh Green"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৭৪"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which of the following explains the unusually high boiling point of water?",
+   "options": [
+    "Metallic bond",
+    "Van der Waals force",
+    "Hydrogen bond",
+    "Polar covalent bond"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৮৪"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "What is the H-O-H angle in water?",
+   "options": [
+    "104.5°",
+    "107°",
+    "104°",
+    "107.5°"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৮৪"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which bonds are ionic? i. H-Cl(g) ii. S-Cl(g) iii. Cs-F(s) Which is correct?",
+   "options": [
+    "i, ii and iii",
+    "i and iii",
+    "ii and iii",
+    "Only iii"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৮৫"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "What is the heat of neutralisation of the reaction between NaOH and HF?",
+   "options": [
+    "-58.60 kJ/mole",
+    "-57.34 kJ/mole",
+    "-68.60 kJ/mole",
+    "-67.34 kJ/mole"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৯২"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "The density of $\\mathrm{NH_{3}}$ at standard temperature and pressure is -",
+   "options": [
+    "$\\mathrm{0.76gL^{-1}}$",
+    "0.25gL-1",
+    "1.52gL-1",
+    "3.04gL-1"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১০১"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "If 200ml of an ideal gas at constant pressure is heated from 0°C to 100°C, by what factor will its volume change?",
+   "options": [
+    "0/100",
+    "100/0",
+    "273/373",
+    "373/273"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১০১"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "Which of the following elements is the most abundant in the Earth's crust -",
+   "options": [
+    "Sodium",
+    "Oxygen",
+    "Silicon",
+    "Aluminium"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১০১"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "The bond length in a benzene molecule is -",
+   "options": [
+    "0.120nm",
+    "0.129nm",
+    "0.134nm",
+    "0.139nm"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১১৪"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "The Friedel-Crafts reaction takes place in the presence of which of the following -",
+   "options": [
+    "Anhydrous $\\mathrm{AlCl_{3}}$",
+    "$\\mathrm{SO_{3}}$",
+    "Anhydrous $\\mathrm{FeCl_{3}}$",
+    "Anhydrous $\\mathrm{BrCl_{3}}$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১১৫"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "The zwitterion is a feature of which of the following?",
+   "options": [
+    "Aniline",
+    "Glucose",
+    "Fatty acid",
+    "Amino acid"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১১৫"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "What type of reaction takes place when ethylene is made from ethanol at 165-170°C in the presence of concentrated sulfuric acid?",
+   "options": [
+    "Dehydrogenation",
+    "Dehydration",
+    "Cracking",
+    "Rearrangement"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১১৫"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which is the counter ion of soap in aqueous solution?",
+   "options": [
+    "$\\mathrm{Na^{+}(aq)}$",
+    "$\\mathrm{C_{17}H_{35}COO(aq)}$",
+    "$\\mathrm{COO^{-}(aq)}$",
+    "$\\mathrm{H^{3}O^{+}}$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১১৫"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which of the following is an acid -",
+   "options": [
+    "R-OH",
+    "Ar-OH",
+    "$\\mathrm{R-NH_{2}}$",
+    "$\\mathrm{Ca(H_{2}PO_{4})}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১১৫"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which of the following is a polymer?",
+   "options": [
+    "Glucose",
+    "Sucrose",
+    "Cellulose",
+    "Fructose"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১১৬"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "How many hydrogen atoms are there in one mole of water?",
+   "options": [
+    "$0.023\\times 10^{23}$ 10%",
+    "$12.046\\times 10^{23}$",
+    "$3.011\\times 10^{23}$",
+    "$11.046\\times 10^{23}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১২৫"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "How many moles of $\\mathrm{K_{2}Cr_{2}O_{7}}$ are there in 20ml of a 0.002M $\\mathrm{K_{2}Cr_{2}O_{7}}$ solution?",
+   "options": [
+    "$4.0\\times 10^{-5}$",
+    "$40.0\\times 10^{-2}$",
+    "$1.0\\times 10^{-4}$",
+    "$1.0\\times 10^{-1}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১২৬"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-5",
+   "body": "The formula of triple super phosphate is -",
+   "options": [
+    "$\\mathrm{Ca_{3}(PO_{4})_{2}}$",
+    "$\\mathrm{Ca_{3}(PO_{4})_{2}CaF_{2}}$",
+    "$\\mathrm{Ca(H_{2}PO_{4})_{2}}$",
+    "$\\mathrm{Ca(H_{2}PO_{4})}$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৩০"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-5",
+   "body": "Which of the following is not calcium carbonate?",
+   "options": [
+    "Chalk",
+    "Marble",
+    "Limestone",
+    "Granite"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৩০"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "For what value of k will the two straight lines 3x – $4y + 1 = 0$ and $4x + ky + 22 = 0$ be at a right angle to each other?",
+   "options": [
+    "4",
+    "–4",
+    "3",
+    "2"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৪২"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-4",
+   "body": "Where does the point (3,4) lie with respect to the circle $3(x^{2} + y^{2}) = 25x$?",
+   "options": [
+    "At the origin",
+    "Inside",
+    "Outside",
+    "On it"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৪৫"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-7",
+   "body": "If the line joining two points 110.5 kilometres apart on the Earth's surface makes an angle of 1° at the centre of the Earth, what is the radius of the Earth in kilometres?",
+   "options": [
+    "110.5",
+    "$10^{3}$",
+    "6331.18",
+    "330.15"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৫৪"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-9",
+   "body": "What is the slope of the tangent to the curve $x^{3}+xy^{2}-3x^{2}+4x+5y+2=0$ at the point (1,-1)?",
+   "options": [
+    "0",
+    "-⅔",
+    "⅓",
+    "-1"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৬৭"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-4",
+   "body": "If one root of the equation $ax^{2}+bx+ c = 0$ is i, what is the other root?",
+   "options": [
+    "0",
+    "1",
+    "1+i",
+    "-i"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৮০"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-4",
+   "body": "The roots of the equation $x^{2}$ – $2x + p + 1 = 0$ will be real and unequal if -",
+   "options": [
+    "$p=0$",
+    "0<p<1",
+    "p>0",
+    "p<0"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৮০"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-5",
+   "body": "The 11th term of $(1 - x )^{12}$ will be -",
+   "options": [
+    "$11x^{10}$",
+    "$- 11x^{10}$",
+    "$-x^{10}$",
+    "$66x^{10}$"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৮৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "With which enzyme does viral RNA make complementary DNA?",
+   "options": [
+    "DNA-ase",
+    "Reverse transcriptase",
+    "Enolase",
+    "Invertase"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২০২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "The genetically inactive parts of a DNA molecule are called -",
+   "options": [
+    "joint",
+    "Junk DNA",
+    "promotor gene",
+    "operator gene"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২০২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "The process of making RNA from DNA is called -",
+   "options": [
+    "Translation",
+    "Transcription",
+    "Translocation",
+    "Replication"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২০২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "The main components of the ribosome are -",
+   "options": [
+    "Lipid and protein",
+    "Lipid and mRNA",
+    "Protein and RNA",
+    "Protein and tRNA"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২০২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "The place on a chromosome where the nucleus is attached is called -",
+   "options": [
+    "Satellite",
+    "Synapse",
+    "Fretchain",
+    "Centromere"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২০২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "A cell that secretes honey is called -",
+   "options": [
+    "Digestive gland",
+    "Nectar gland",
+    "Latex gland",
+    "None of these"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২০৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "The amounts of carbon and hydrogen in the cytoplasm are respectively -",
+   "options": [
+    "20% and 10%",
+    "30% and 10%",
+    "62% and 20%",
+    "3% and 2%"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২০৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "In which type of cell are ribosomes found in the largest numbers?",
+   "options": [
+    "In cells that carry out secretion",
+    "In cells that synthesise protein",
+    "In cells that digest protein",
+    "In nerve cells"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২০৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "What is formed when one molecule of deoxyribose sugar joins one molecule of a nitrogenous base?",
+   "options": [
+    "One molecule of nucleotide",
+    "One molecule of nucleoside",
+    "One molecule of DNA",
+    "One molecule of RNA"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২০৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "The length of each complete turn of double helix DNA is -",
+   "options": [
+    "20Å",
+    "10Å",
+    "3.4Å",
+    "34 Å"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২০৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "What are the chromosome numbers in the sperm of a horse and a cow?",
+   "options": [
+    "64 and 60",
+    "32 and 30",
+    "62 and 78",
+    "31 and 39"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২০৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-2",
+   "body": "The main cause of the body structure and growth of plants and animals is -",
+   "options": [
+    "Food",
+    "Mitosis",
+    "Meiosis",
+    "All of these"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২০৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-2",
+   "body": "When does exchange of genes between chromosomes take place?",
+   "options": [
+    "During synapsis",
+    "During crossing over",
+    "During terminalisation",
+    "During meiosis-2"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২০৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-3",
+   "body": "Which protein is found in rice?",
+   "options": [
+    "Glutenin",
+    "Gliadin",
+    "Oryzenin",
+    "Zein"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২০৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-4",
+   "body": "What is used to separate jute fibre -",
+   "options": [
+    "Azotobacter",
+    "Clostridium",
+    "Rhizobium",
+    "E.coli"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২১১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-5",
+   "body": "What is the reproductive organ of Agaricus called?",
+   "options": [
+    "Mycelium",
+    "Fruit body",
+    "Stipe",
+    "Pileus"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২১৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "Tetradynamous stamens are found in -",
+   "options": [
+    "Malvaceae",
+    "Solanaceae",
+    "Leguminosae",
+    "Cruciferae"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২২১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "Where are didynamous stamens found?",
+   "options": [
+    "Cabbage",
+    "Mango",
+    "Mustard",
+    "Leucas (shwetodron)"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২২১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "To which do all present-day flowering plants belong?",
+   "options": [
+    "Cyanophyta",
+    "Anthophyta",
+    "Chlorophyta",
+    "Rhodophyta"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২২১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-8",
+   "body": "Which is the main component of angiosperm xylem tissue?",
+   "options": [
+    "Vessel",
+    "Tracheid",
+    "Xylem fibre",
+    "Xylem parenchyma"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২২৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-8",
+   "body": "Which of the following is a plant with latex vessels?",
+   "options": [
+    "Rubber",
+    "Bhatika",
+    "Shishu (sissoo)",
+    "Orange"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২২৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "In aerobic respiration, when one molecule of glucose is completely oxidised to CO2 and water, the total ATP produced is -",
+   "options": [
+    "18",
+    "38",
+    "36",
+    "6"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৩১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "Depending on the species, the number of stomata per square centimetre of leaf can be -",
+   "options": [
+    "100-6000",
+    "10-600",
+    "1-6",
+    "None of these"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৩১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "What is responsible for the red colour of flowers?",
+   "options": [
+    "Betacyanin",
+    "Anthocyanin",
+    "Betaxanthin",
+    "Carotene"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৩১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-11",
+   "body": "Which of the following methods is widely used commercially in Bangladesh to produce virus-free plants -",
+   "options": [
+    "Meristem culture",
+    "Callus culture",
+    "Haploid culture",
+    "Protoplast culture"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৩৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-11",
+   "body": "The discovery of which made it possible to make recombinant DNA?",
+   "options": [
+    "RNA polymerase",
+    "DNA polymerase",
+    "Restriction endonuclease",
+    "Both A and C"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৩৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "Which animal belongs to the class Cestoda?",
+   "options": [
+    "Fasiola hepatica",
+    "Taenia solium",
+    "Ascaris lumbricoides",
+    "Trichenella spiralis"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৪৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "Which is an example of a cartilaginous fish?",
+   "options": [
+    "Mola fish",
+    "Chanda fish",
+    "Hammerhead shark",
+    "Lamprey"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৪৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "What is the other name of the coelenteron?",
+   "options": [
+    "Excretory-circulatory cavity",
+    "Water-circulatory cavity",
+    "Digestive-circulatory cavity",
+    "Respiratory-circulatory cavity"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৪৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-3",
+   "body": "Which does not take part in the digestion of protein?",
+   "options": [
+    "Lipase",
+    "Trypsin",
+    "Pepsin",
+    "Carboxypeptidase"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৫৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-3",
+   "body": "In which organ is urea made?",
+   "options": [
+    "Skin",
+    "Kidney",
+    "Liver",
+    "Urinary bladder"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৫৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-7",
+   "body": "The parts of the adult animal body formed from the embryonic mesoderm are -",
+   "options": [
+    "Eyes and nervous system",
+    "Skeletal system and blood circulatory system",
+    "Blood circulatory system and respiratory system",
+    "None of these"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৬৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-7",
+   "body": "Where is calcified cartilage found?",
+   "options": [
+    "In the region between two vertebrae",
+    "In the frog embryo",
+    "In the nose of mammals",
+    "At the front end of the femur"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৬৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-7",
+   "body": "The intercalated disc is one of the main features of which type of muscle?",
+   "options": [
+    "Cardiac muscle",
+    "Striated muscle",
+    "Voluntary muscle",
+    "Smooth muscle"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৬৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-7",
+   "body": "What is the shallow part where the ilium, ischium and pubis meet called?",
+   "options": [
+    "Glenoid cavity",
+    "Acetabulum",
+    "Acromial process",
+    "Jugular notch"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৬৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "Which is an example of a motor nerve?",
+   "options": [
+    "Abductor",
+    "Adductor",
+    "Levator",
+    "Abducens"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৬৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-11",
+   "body": "Which scientist put forward the mutation theory?",
+   "options": [
+    "Thomas Morgan",
+    "Hugo de Vries",
+    "Von Baer",
+    "August Weismann"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৭৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-11",
+   "body": "What kind of antibody is found in the blood plasma of a person with group AB?",
+   "options": [
+    "a",
+    "b",
+    "No antibody",
+    "a and b"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৭৩"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-3",
+   "body": "Mrs Khan is a corpulent lady means Mrs Khan is —",
+   "options": [
+    "a thoughtful lady",
+    "a fat lady",
+    "a hard lady",
+    "a corrupt lady"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৭৭"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-3",
+   "body": "'Fishy' stands for —",
+   "options": [
+    "like fish Fill in the blanks in the sentence.",
+    "fisher Macbeth is a tragedy of a",
+    "animal living in after man who was ____ with great",
+    "slippery"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৭৭"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-3",
+   "body": "Fill in the blanks in the sentence. Macbeth is a tragedy of a man who was ____ with great qualities.",
+   "options": [
+    "possessed",
+    "empowered",
+    "privileged",
+    "endowed"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৭৮"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Choose the unerring sentence.",
+   "options": [
+    "You were displeased at me",
+    "You were displeased by me",
+    "You were displeased with me",
+    "You are displeased for me"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৮১"
+  }
+ ]
+}

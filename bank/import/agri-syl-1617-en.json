@@ -1,0 +1,1031 @@
+{
+ "set": {
+  "id": "agri-syl-1617-en",
+  "uni": "agri",
+  "unit": "SylaU",
+  "year": 2016,
+  "label": "Sylhet Agricultural University (SylAU) 2016-17",
+  "source": "Agri, BAU, CVASU, SAU, SylaU Question Bank (students.bd)",
+  "origin": "past",
+  "live": true,
+  "pattern": {
+   "lang": "en"
+  }
+ },
+ "questions": [
+  {
+   "subject": "phy",
+   "chapter": "p1-1",
+   "body": "If an error of 1.2% is made in measuring the radius of a sphere, what will be the percentage error in the volume of the sphere?",
+   "options": [
+    "2.72%",
+    "3.60%",
+    "4.12%",
+    "5.56%"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৩"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-2",
+   "body": "If two adjacent sides of a parallelogram show the magnitude and direction of 2 vectors, the area of the parallelogram will be -",
+   "options": [
+    "Equal to the sum of the two vectors",
+    "Equal to the dot product of the two vectors",
+    "Equal to the difference of the two vectors",
+    "Equal to the magnitude of the cross product of the two vectors"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৫"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-3",
+   "body": "A train starts from rest with an acceleration of 10 $\\mathrm{ms^{-2}}$. At the same time a car starts moving parallel to the train with a uniform velocity of 100 $\\mathrm{ms^{-1}}$. When will the train overtake the car?",
+   "options": [
+    "10 sec",
+    "15 sec",
+    "20 sec",
+    "30 sec"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৭"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-6",
+   "body": "The diameter of Mars is 6000 km and the acceleration due to gravity on its surface is 3.8 $\\mathrm{ms^{-2}}$. What will the escape velocity of a body from the surface of Mars be?",
+   "options": [
+    "3.32 km $\\mathrm{s^{-1}}$",
+    "4.77 km $\\mathrm{s^{-1}}$",
+    "11.18 km $\\mathrm{s^{-1}}$",
+    "60.3 km $\\mathrm{s^{-1}}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২২"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-7",
+   "body": "The intensity of sound in a classroom is $10^{-7}$ $w.m^{-2}$. If the intensity of sound doubles, what will the new intensity level be?",
+   "options": [
+    "27.65dB",
+    "33.91dB",
+    "43.06 dB",
+    "53.01dB"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৬"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-7",
+   "body": "The Young's modulus of the material of a wire is $2\\times 10^{11}$ $N/m^{2}$. Find the stress needed to increase the length of the wire by 15%.",
+   "options": [
+    "$3\\times 10^{6}$ $\\mathrm{Nm^{-2}}$",
+    "$3\\times 10^{8}$ $\\mathrm{Nm^{-2}}$",
+    "$3\\times 10^{10}$ $\\mathrm{Nm^{-2}}$",
+    "$3\\times 10^{12}$ $\\mathrm{Nm^{-2}}$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৬"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-8",
+   "body": "A and B are two simple pendulums. The length of pendulum A is four times the length of pendulum B. If the time period of pendulum B is 1.5 seconds, what is the time period of pendulum A?",
+   "options": [
+    "1 sec",
+    "2 sec",
+    "3 sec",
+    "4 sec"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৯"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-9",
+   "body": "Which of the following wavelength ranges includes radio waves?",
+   "options": [
+    "$6\\times 10^{-7}$ m - $4\\times 10^{-7}$ m",
+    "$10^{-4}$ m - $\\mathrm{5\\times 10^{-4}m}$",
+    "$\\mathrm{5\\times 10^{-7}m}$ - $5\\times 10^{-9}$ m",
+    "$10^{-6}$ m - $10^{-8}$ m"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৩২"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-10",
+   "body": "What is the root mean square velocity of hydrogen molecules at S.T.P? The density of hydrogen at S.T.P is 0.09 $\\mathrm{kgm^{-3}}$.",
+   "options": [
+    "1.34 km/s",
+    "1.84 km/s",
+    "1.99 km/s",
+    "2.1 km/s"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৩৫"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "If the change in entropy in turning 1 kg of ice at 0°C into water at 0°C is $1.2\\times 10^{3}$ joule/kelvin, what is the specific latent heat of melting of ice?",
+   "options": [
+    "$3.276\\times 10^{5}$ J/kg",
+    "$3.276\\times 10^{4}$ J/kg",
+    "$32.76\\times 10^{5}$ J/kg",
+    "$32.76\\times 10^{6}$ J/kg"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৩৯"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "Which of the following happens when a gas is compressed adiabatically?",
+   "options": [
+    "Both internal energy and temperature decrease",
+    "Both internal energy and temperature stay the same",
+    "Both internal energy and temperature increase",
+    "Internal energy increases, temperature decreases"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৩৯"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-2",
+   "body": "In a p-n junction the current is 600 mA at a potential difference of 2V and 900 mA at 2.3 V. What is the dynamic resistance?",
+   "options": [
+    "1.0 Ω",
+    "2.0 Ω",
+    "3.0 Ω",
+    "5.0 Ω"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৪৪"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-4",
+   "body": "A coil of 6 turns has a diameter of 4cm. If a current of 2A flows through the coil, what will be the magnetic moment of the coil?",
+   "options": [
+    "$0.75\\times 10^{-3}$ $\\mathrm{Am^{-2}}$",
+    "$1.5\\times 10^{-3}$ $\\mathrm{Am^{-2}}$",
+    "$0.75\\times 10^{-2}$ $\\mathrm{Am^{-2}}$",
+    "$1.5\\times 10^{-2}$ $\\mathrm{Am^{-2}}$"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৫০"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-4",
+   "body": "Which is a paramagnetic substance?",
+   "options": [
+    "Gold",
+    "Water",
+    "Iron",
+    "Sodium"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৫০"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-5",
+   "body": "By which of the following rules can the direction of an induced current be found?",
+   "options": [
+    "Fleming's left-hand rule",
+    "Fleming's right-hand rule",
+    "Lenz's law",
+    "Faraday's law"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৫২"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-6",
+   "body": "The radii of curvature of the two surfaces of a biconvex lens are 4 cm and 6 cm. If the focal length of the lens is 12 cm, what is the refractive index of its material?",
+   "options": [
+    "1.1",
+    "1.2",
+    "1.4",
+    "1.5"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৫৩"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-9",
+   "body": "In how much time does Uranus go once round the Sun?",
+   "options": [
+    "1 year",
+    "88 days",
+    "29.5 years",
+    "84 years"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৬৩"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-9",
+   "body": "If the total energy of the electron in the first Bohr orbit of the hydrogen atom is -13.6eV, what will the total energy be in the third Bohr orbit?",
+   "options": [
+    "-3.6eV",
+    "-1.5 ev",
+    "-4.6eV",
+    "-13.6eV"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৬৪"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-11",
+   "body": "If a star has more than $\\mathrm{1.4m_{0}}$ at the moment its dying stage begins, it can in no way become a white dwarf. This limit of mass is called.",
+   "options": [
+    "Schwarzschild limit",
+    "Newton limit",
+    "Chandrasekhar limit",
+    "Einstein limit"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৬৭"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "Which order of orbitals is correct in terms of energy?",
+   "options": [
+    "4s<3s<4p",
+    "4s<5p<3d",
+    "3d<4p<5s",
+    "4p<4s<3d"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৭০"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "The ring produced in the ring test for the nitrate ion is -",
+   "options": [
+    "$\\mathrm{FeSO_{4}.HNO_{3}}$",
+    "$\\mathrm{FeSO_{4.}NO}$",
+    "$\\mathrm{FeSO_{4.}NO_{2}}$",
+    "$\\mathrm{FeSO_{4.}NO_{3}}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৭০"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "In which block of the periodic table are the 'non-metals' placed?",
+   "options": [
+    "s-block",
+    "p-block",
+    "d-block",
+    "f-block"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৭৮"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "In which of the following does H bonding have no effect?",
+   "options": [
+    "Water",
+    "Water vapour",
+    "Ice",
+    "Ammonia"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৭৮"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "Which of the following solutions shows a negative pH value?",
+   "options": [
+    "1 × $10^{-3}$ M HCl",
+    "1.5M HCl",
+    "0.1 M HCl",
+    "0.01 M HCl"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৮৭"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "If the concentration of $\\mathrm{[H^{+}]}$ ions in a solution is $3.98\\times 10^{-2}$ mol/L, what is the pH?",
+   "options": [
+    "1.0",
+    "1.8",
+    "1.4",
+    "2.4"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৮৭"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "What change takes place in the value of the equilibrium constant if the temperature of an exothermic reaction is increased?",
+   "options": [
+    "It decreases",
+    "Increases",
+    "Stays unchanged",
+    "There is no effect"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৮৮"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "Which of the following scientists was given the Nobel Prize in both chemistry and peace?",
+   "options": [
+    "Madame Curie",
+    "Albert Einstein",
+    "Alfred Nobel",
+    "Linus Pauling"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৯৮"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which is responsible for the sweet smell of fruit?",
+   "options": [
+    "Alcohol",
+    "Ester",
+    "Glucose",
+    "Ether"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১০৬"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which of the following compounds will not release $\\mathrm{CO_{2}}$ gas on reacting with $\\mathrm{NaHCO_{3}}$ solution?",
+   "options": [
+    "Carbolic acid",
+    "Salicylic acid",
+    "Benzoic acid",
+    "4-nitrobenzoic acid"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১০৬"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "What type of isomerism does ethyl acetoacetate show?",
+   "options": [
+    "Metamerism",
+    "Tautomerism",
+    "Optical isomerism",
+    "Geometrical isomerism"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১০৬"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "Which is the neutron-proton ratio in Uranium-238? (atomic number of uranium 92)",
+   "options": [
+    "1.79",
+    "1.59",
+    "1.39",
+    "0.63"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১২০"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "In oxidation-reduction, how many electrons does the chromate ion take up?",
+   "options": [
+    "3",
+    "6",
+    "4",
+    "5"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১২০"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "How many moles of acidic $\\mathrm{KMnO_{4}}$ solution will be needed to oxidise 1.0mol of $\\mathrm{Fe^{++}}$ in a redox reaction?",
+   "options": [
+    "3mol",
+    "1mol",
+    "5mol",
+    "10mols"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১২০"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "Which of the following is found in the pure state?",
+   "options": [
+    "$\\mathrm{KMnO_{4}}$",
+    "NaOH",
+    "$\\mathrm{K_{2}Cr_{2}O_{7}}$",
+    "$\\mathrm{Na_{2}S_{2}O_{3}.5H_{2}O}$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১২০"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-1",
+   "body": "If A is a non-singular square matrix, which is the inverse matrix of $A^{-1}$?",
+   "options": [
+    "A",
+    "-A",
+    "±A",
+    "(0)"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৩১"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "For what value of a will the lines$, 2x-y=0$ and $3x+ay-2=0$ be perpendicular to each other?",
+   "options": [
+    "2 3",
+    "3 2",
+    "6",
+    "-6"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৩৬"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "Which are the coordinates of the image of the point (2,-3) in the x-axis?",
+   "options": [
+    "(-2,3)",
+    "(2,3)",
+    "(0,3)",
+    "(2,0)"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৩৬"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-4",
+   "body": "If the circle $x^{2}+y^{2}-2x-4y+c=0$ touches the y-axis, what is the value of c?",
+   "options": [
+    "2",
+    "4",
+    "6",
+    "-8"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৪৩"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-7",
+   "body": "In ΔABC, which is equal to c cosA+a cosC?",
+   "options": [
+    "a",
+    "b",
+    "c",
+    "a+b+c"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৫০"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-6",
+   "body": "If the eccentricity of a conic is 1, what is the name of the conic? $\\sqrt{2}$",
+   "options": [
+    "Circle",
+    "Ellipse",
+    "Hyperbola",
+    "Parabola"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৮৫"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-8",
+   "body": "If the resultant of the forces p and 2p acting at a point at an angle ɑ is perpendicular to the force p, the value of ɑ is -",
+   "options": [
+    "30°",
+    "60°",
+    "120°",
+    "90°"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৯১"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-9",
+   "body": "A bullet loses half its velocity in going 3\" into a target. If the resistance of the target is uniform, how much further will the bullet go in?",
+   "options": [
+    "0.5cm",
+    "1.0cm",
+    "1.5cm",
+    "2.0cm"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৯৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "In which organelle of the plant cell are thylakoids found?",
+   "options": [
+    "Mitochondria",
+    "Plastid",
+    "Golgi body",
+    "Cristae"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৯৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "Which is the blueprint for making protein?",
+   "options": [
+    "DNA",
+    "RNA",
+    "CTP",
+    "Co-A"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৯৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "What is the diameter of the DNA helix?",
+   "options": [
+    "3.4 A°",
+    "34 A°",
+    "35 A°",
+    "20 A°"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৯৯"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-4",
+   "body": "The 'bunchy top virus' causes disease in which plant?",
+   "options": [
+    "Banana",
+    "Tomato",
+    "Rice",
+    "Brinjal"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২০৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "What is the name of the special type of inflorescence seen in the fig?",
+   "options": [
+    "Verticillaster",
+    "Cyathium",
+    "Cymose",
+    "Hypanthodium"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২১৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "Which is a berry fruit?",
+   "options": [
+    "Lemon",
+    "Pineapple",
+    "Banana",
+    "Okra (dherosh)"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২১৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-8",
+   "body": "Which vascular bundle is seen in the stem of monocot plants?",
+   "options": [
+    "Radial",
+    "Collateral and open",
+    "Collateral and closed",
+    "Bicollateral"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২২৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-8",
+   "body": "Which mature living cell has no nucleus?",
+   "options": [
+    "Tracheid",
+    "Companion cell",
+    "Sieve tube",
+    "Vessel"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২২৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "Which is the biological coin?",
+   "options": [
+    "DNA",
+    "RNA",
+    "ATP",
+    "Co-A"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২২৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "What is the source of the oxygen released during photosynthesis?",
+   "options": [
+    "CO2",
+    "H2O",
+    "H2O2",
+    "C6H12O6"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২২৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-10",
+   "body": "Which is the chemical substance of the exine layer of the pollen grain?",
+   "options": [
+    "Chitin",
+    "Cutin",
+    "Lipid",
+    "Cellulose"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৩২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-10",
+   "body": "If more than one male gamete enters the ovum during fertilisation, what type of embryo is formed?",
+   "options": [
+    "Haploid embryo",
+    "Diploid embryo",
+    "Polyploid embryo",
+    "Double haploid embryo"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৩২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-11",
+   "body": "In the tissue culture process, what is the method of making haploid plants called?",
+   "options": [
+    "Callus culture The work of a restriction enzyme is -",
+    "Meristem culture",
+    "Shoot culture",
+    "Anther culture"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৩৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-12",
+   "body": "Which is an example of ex-situ conservation?",
+   "options": [
+    "Eco park",
+    "Safari park",
+    "Botanical garden",
+    "National park"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৩৯"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "Where are circuli seen?",
+   "options": [
+    "In fins",
+    "In skin",
+    "In eyes",
+    "In scales"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৪২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "Which is a two-layered (diploblastic) animal?",
+   "options": [
+    "Earthworm",
+    "Hydra",
+    "Fish",
+    "Frog"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৪৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-2",
+   "body": "Malpighian tubules are seen in -",
+   "options": [
+    "Earthworm",
+    "Snail",
+    "Insect",
+    "Sponge"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৪৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-2",
+   "body": "The locust is a kind of -",
+   "options": [
+    "Mosquito",
+    "Grasshopper",
+    "Grasshopper",
+    "Honeybee"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৪৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-3",
+   "body": "How many endocrine glands are there in the human body?",
+   "options": [
+    "10",
+    "12",
+    "14",
+    "16"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৫০"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-3",
+   "body": "Where are vitamins A,D,E,K,B6 and B12 stored?",
+   "options": [
+    "Kidney",
+    "Pancreas",
+    "Stomach",
+    "Liver"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৫০"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-3",
+   "body": "In which of the following is the duct of Wirsung located?",
+   "options": [
+    "Salivary gland",
+    "Liver",
+    "Stomach",
+    "Pancreas"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৫১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "body": "What type are human red blood cells?",
+   "options": [
+    "Convex",
+    "Biconvex",
+    "Biconcave",
+    "Flat"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৫৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "body": "Which of the following is called the Treg cell?",
+   "options": [
+    "B-lymphocyte",
+    "Regulatory T-cell",
+    "Cytotoxic T-cell",
+    "Helper T-cell"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৫৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "body": "Which of the following makes giant cells?",
+   "options": [
+    "Neutrophil",
+    "Macrophage",
+    "Helper T cell",
+    "NK cell"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৫৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "body": "What is the other name of a heart attack?",
+   "options": [
+    "Myocardial ischaemia",
+    "Heart failure",
+    "Angina pectoris",
+    "Myocardial infarction"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৫৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-7",
+   "body": "Where is the sternum in humans?",
+   "options": [
+    "In the backbone",
+    "In the rib cage",
+    "In the girdles",
+    "Of the head"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৬১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "Where is the Eustachian tube located?",
+   "options": [
+    "In the outer ear",
+    "In the pinna",
+    "The stomach",
+    "In the middle ear"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৬৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-10",
+   "body": "Which is a combined vaccine?",
+   "options": [
+    "MMR",
+    "BCG",
+    "OPV",
+    "IPV"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৬৯"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-11",
+   "body": "What is the genotypic ratio of Mendel's monohybrid cross?",
+   "options": [
+    "1:1",
+    "9:3:1",
+    "3:1",
+    "1:2:1"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৭১"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "Which of the following pairs best represents the relationship expressed in the following pair EXHAUSTING :REJUVINATING.",
+   "options": [
+    "Pitiful : Miserable",
+    "Cruel: Ruthless",
+    "Victorian : period",
+    "Disturbing: Soothing"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৭৪"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-4",
+   "body": "William Shakespeare is a poet and dramatist of-",
+   "options": [
+    "Elizabethan period",
+    "Romantic period",
+    "Victorian period",
+    "Modern period"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৭৯"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-4",
+   "body": "Pick up the best simile for\"As white as-",
+   "options": [
+    "Snow",
+    "Paper",
+    "Ice",
+    "Cream"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৭৯"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "\"She is used to _early in the morning \"Fill in the blank of the sentence by using the right from of verb.",
+   "options": [
+    "Rise",
+    "Rising",
+    "Be risen",
+    "Have risen"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৮৪"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Which one is wrong sentence?",
+   "options": [
+    "If he comes I will go there",
+    "If he came I would have gone there",
+    "If he came I would go there",
+    "If he had come I would have gone there"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৮৬"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Which one is structurally correct sentence?",
+   "options": [
+    "The doctor recommended the patient that he should take medicine in time.",
+    "The doctor recommended the patient that he sould takes medicine in time.",
+    "The doctor recommended the patient that he take medicine in time .",
+    "The doctor recommended the patient that he takes medicine in time ."
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৮৬"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Fill the gap with appropriate verb.If my father _me up, I will take the bus home.",
+   "options": [
+    "would pick",
+    "doesn't pick",
+    "didn't pick",
+    "don't pick"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৮৮"
+  }
+ ]
+}

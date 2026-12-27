@@ -1,0 +1,1031 @@
+{
+ "set": {
+  "id": "agri-syl-1213-en",
+  "uni": "agri",
+  "unit": "SylaU",
+  "year": 2012,
+  "label": "Sylhet Agricultural University (SylAU) 2012-13",
+  "source": "Agri, BAU, CVASU, SAU, SylaU Question Bank (students.bd)",
+  "origin": "past",
+  "live": true,
+  "pattern": {
+   "lang": "en"
+  }
+ },
+ "questions": [
+  {
+   "subject": "phy",
+   "chapter": "p1-1",
+   "body": "What is the value of the Faraday constant?",
+   "options": [
+    "$\\mathrm{9.649\\times 10^{4}mol^{-1}}$ The amount of charge of 1 electron is -",
+    "$6.022\\times 10^{23}$ $\\mathrm{mol^{-1}}$",
+    "$\\mathrm{6.649\\times 10^{4}mol^{-1}}$",
+    "$\\mathrm{6.022\\times 10^{4}mol^{-1}}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৩"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-2",
+   "body": "After take-off a plane flies 10.4 km west, 8.7 km north and 2.1km upward. How far is it from the starting point?",
+   "options": [
+    "13.7 km",
+    "10.5 km",
+    "10.4 km",
+    "21.2 km"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৬"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-2",
+   "body": "On a river a boat goes 24 miles an hour downstream and 4 miles an hour upstream. In which direction must the boat be steered to reach the point straight across on the other bank?",
+   "options": [
+    "30°",
+    "45°",
+    "60°",
+    "None of these"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৬"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-3",
+   "body": "The motion of the Earth is an example of which?",
+   "options": [
+    "Rotational motion",
+    "Complex motion",
+    "Oscillatory motion",
+    "None of these"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১০"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-3",
+   "body": "An example of Newton's third law of motion is -",
+   "options": [
+    "Rowing a boat",
+    "Standing on the ground",
+    "Walking",
+    "All of these"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১০"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "A cart weighing 100 pounds is pulled across a floor by a horizontal force of 45 pounds. Starting from rest, the cart goes 80ft in 10s. What is the coefficient of friction of the floor?",
+   "options": [
+    "0.35",
+    "0.40",
+    "0.45",
+    "0.50"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৬"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "A body of mass 50g moving at 20cm/s hits a wall horizontally and stops completely. What is the impulse?",
+   "options": [
+    "-100gm.cm/s",
+    "-110gm.cm/s",
+    "-1100gm.cm/s",
+    "-1000gm.cm/s"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৬"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "A force is applied to the small piston of a hydraulic press. If the ratio of the diameters of the two pistons is 5:1, what force will 50 N be felt as on the large piston?",
+   "options": [
+    "1050 kg-wt",
+    "1150 kg-wt",
+    "1250 kg-wt",
+    "1260 kg-wt"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৭"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "At what angle must a curved road of radius 100ft be banked to drive a car round it at 40ft/s? $[g=32ft/s^{2}]$",
+   "options": [
+    "$tan^{-1}(0.5)$",
+    "$tan^{-1}(0.8)$",
+    "$tan^{-1}(1)$",
+    "$tan^{-1}(1.5)$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৭"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "body": "The dimensional formula of work is -",
+   "options": [
+    "$[ML^{2}T^{-2}]$",
+    "$[ML^{2}T^{-3}]$",
+    "$[ML^{-2}T^{3}]$",
+    "$[ML^{-2}T^{-2}]$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২০"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "body": "A body falls from a place 60ft high. Where will its kinetic energy be half its potential energy?",
+   "options": [
+    "40 ft",
+    "45 ft",
+    "49 ft",
+    "50 ft"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২০"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-6",
+   "body": "The mass and radius of the Earth are 81 and 4 times those of the Moon respectively. How much weight will a man weighing 150 pounds on Earth lose on the Moon? (when the radius of the Moon is 1000 miles)",
+   "options": [
+    "125.4 lb-wt",
+    "120.8 lb-wt",
+    "126.6 lb-wt",
+    "120.4 lb-wt"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৪"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-6",
+   "body": "Who first measured the value of the gravitational constant (G)?",
+   "options": [
+    "Henry Cavendish",
+    "Newton",
+    "Charles Dickenson",
+    "Lord Kelvin"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৪"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-7",
+   "body": "The volume of any substance in the liquid state compared with the solid state is -",
+   "options": [
+    "Less",
+    "More",
+    "Equal",
+    "None of these"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৮"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-9",
+   "body": "At 20°C the speed of sound in air is 344 m/s. If the wavelength is 1.22 m, what is the frequency of the sound?",
+   "options": [
+    "546 Hz",
+    "141 Hz",
+    "282 Hz",
+    "344Hz"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৩৪"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-10",
+   "body": "If the density of air is $1.2kg/m^{3}$, what is the mass of air inside a room with a 4.0m×5.0m floor and a height of 3.0m to the ceiling?",
+   "options": [
+    "50 kg",
+    "72 kg",
+    "60 kg",
+    "40 kg"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৩৬"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "A Carnot engine works between 230°C and 27°C. What is its efficiency?",
+   "options": [
+    "50%",
+    "60%",
+    "30%",
+    "40%"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৪২"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-6",
+   "body": "If the speed of sodium light in a liquid is $1.91\\times 10^{8}$ m/s, what is the refractive index of that liquid for sodium light relative to air?",
+   "options": [
+    "2.3",
+    "1.56",
+    "3.5",
+    "5.0"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৫৭"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "100g of sea water contains salt -",
+   "options": [
+    "3.35g",
+    "5.33g",
+    "5.53g",
+    "3.53g"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৭৩"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "The colours of the ions $\\mathrm{Fe^{2+}}$, $\\mathrm{Cu^{2+}}$, $\\mathrm{V^{3+}}$, $\\mathrm{Co^{2+}}$ in order are -",
+   "options": [
+    "Green, green, blue and pink",
+    "Light brown, blue, green and colourless",
+    "Green, blue, green and pink",
+    "Light brown, blue green and blood red"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৭৩"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which of the following atoms has the lowest electronegativity?",
+   "options": [
+    "Br",
+    "Cl",
+    "F",
+    "O"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৮৩"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "In which of the following molecules is there an ionic bond?",
+   "options": [
+    "HCl, KCl, $\\mathrm{Al_{2}O_{3}}$, $\\mathrm{CCl_{4}}$",
+    "KCl, $\\mathrm{AlCl_{3}}$, $\\mathrm{CHCl_{3}}$, $\\mathrm{CaCl_{2}}$",
+    "KCl, $\\mathrm{Al_{2}O_{3}}$, $\\mathrm{CaCl_{2}}$, $\\mathrm{NiSO_{4}}$",
+    "HCl, $\\mathrm{MnCl_{2}}$, $\\mathrm{NiSO_{4}}$, KCl"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৮৩"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "What kind of intermolecular force of attraction exists between toluene molecules?",
+   "options": [
+    "Hydrogen bond",
+    "Dipole-dipole attraction",
+    "Ion-dipole attraction",
+    "Van der Waals attraction"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৮৪"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-5",
+   "body": "The reaction that produces ethanol from molasses and starch is -",
+   "options": [
+    "Hydrolysis",
+    "Oxidation",
+    "Fermentation",
+    "Reduction"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৯৪"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "The smell of ripe banana is due to which ester?",
+   "options": [
+    "3-methylbutyl ethanoate",
+    "Pentyl ethanoate",
+    "Ethyl butanoate",
+    "Octyl ethanoate"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১১২"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which compound is a local anaesthetic?",
+   "options": [
+    "$\\mathrm{CH_{3}Cl_{2}}$",
+    "$\\mathrm{C_{2}H_{5}Cl}$",
+    "$\\mathrm{CH_{3}I}$",
+    "$\\mathrm{CHI_{3}}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১১২"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which gives a precipitate with Tollens' reagent -",
+   "options": [
+    "$\\mathrm{CH_{3}CO_{2}H}$ Which of the following compounds the iodoform reaction",
+    "$\\mathrm{HCO_{2}H}$ does not give -",
+    "$\\mathrm{(CH_{3}CO)_{2}O}$",
+    "$\\mathrm{CH_{3}CHO}$"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১১২"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which of the following is an explosive?",
+   "options": [
+    "Ortho-chlorotoluene",
+    "Para-nitrotoluene",
+    "Trinitrotoluene",
+    "All of these"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১১৩"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "The zwitterion is -",
+   "options": [
+    "positive",
+    "negative",
+    "Amphoteric",
+    "None of these"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১১৩"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "The hardest plastic is -",
+   "options": [
+    "Polythene",
+    "PVC",
+    "Polystyrene",
+    "Teflon"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১১৩"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "A heteroaromatic compound is -",
+   "options": [
+    "Benzene",
+    "Cyclobutane",
+    "Pyridine",
+    "Acetylene"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১১৩"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "What is used to make tear gas -",
+   "options": [
+    "Methyl bromide",
+    "Bromobenzyl cyanide",
+    "Ethylene dibromide",
+    "All of these"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১১৪"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "$\\mathrm{CH_{3}CH(Cl)COOH}$ is a -",
+   "options": [
+    "Meso compound",
+    "Diastereomer",
+    "Optical isomer",
+    "Geometrical isomer"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১১৪"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which reagent is used to tell HCOOH and $\\mathrm{CH_{3}COOH}$ apart -",
+   "options": [
+    "Lucas reagent",
+    "Tollens' reagent",
+    "Luikas reagent",
+    "None of these"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১১৪"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "15cc of $\\mathrm{KMnO_{4}}$ solution is needed to completely oxidise 50 ml of 0.08M $\\mathrm{H_{2}O_{2}}$ solution in the presence of dilute $\\mathrm{H_{2}SO_{4}}$. What is the molar concentration of the KMnO4 solution?",
+   "options": [
+    "0.107M",
+    "0.08M",
+    "0.06M",
+    "0.8M"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১২৪"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "If the formula mass of $\\mathrm{Na_{2}CO_{3}}$ is 106, what is the molar concentration of a 10% $\\mathrm{Na_{2}CO_{3}}$ solution?",
+   "options": [
+    "0.9434M",
+    "0.3492M",
+    "0.3494M",
+    "943.4M"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১২৫"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "In the Carius method, 0.475g of silver chloride is obtained from 0.186g of an organic compound. What is the percentage of Cl in the compound?",
+   "options": [
+    "63.17%",
+    "64.17%",
+    "36.17%",
+    "61.13%"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১২৫"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "One angle of a triangle is 45° and the two sides next to it are 10 cm and 8 cm. What is the area of the triangle in square cm?",
+   "options": [
+    "$20\\sqrt{2}$",
+    "20",
+    "80",
+    "40"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৪১"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "Which will the polar equation r=4acosecθ cotθ become when changed into a Cartesian equation?",
+   "options": [
+    "$x^{2}+y^{2}=a^{2}$",
+    "$y^{2}=4ax$",
+    "$y^{2} + 4ax=0$",
+    "$y^{2}=2ax$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৪১"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-4",
+   "body": "If the circle $x^{2}+y^{2}+2gx+2fy+c=0$ touches the x-axis, which of the following will be true?",
+   "options": [
+    "$f^{2}=c$",
+    "$g^{2}=c$",
+    "$f=c$",
+    "$g=c$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৪৪"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-5",
+   "body": "Simu has 5 friends. In how many ways can she invite one or more of her friends to a meal?",
+   "options": [
+    "30",
+    "31",
+    "32",
+    "33"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৪৮"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-10",
+   "body": "What is the area in square units of the region bounded by $x^{2}+y^{2}=1$?",
+   "options": [
+    "4π",
+    "2π",
+    "6π",
+    "π"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৭১"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-4",
+   "body": "For what value of x will $2x^{2}-x+3$ be least?",
+   "options": [
+    "1/4",
+    "1/2",
+    "4",
+    "2"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৭৯"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-4",
+   "body": "If the roots of the equation $x^{2}+3x+a=0$ are reciprocals of each other, what is the value of a?",
+   "options": [
+    "1",
+    "-1",
+    "2",
+    "1/2"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৭৯"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-9",
+   "body": "If a body travels a distance of $6t^{3}-6t^{2}-48t^{2}$ in t sec, after how long will the body stop?",
+   "options": [
+    "1 sec",
+    "2 sec",
+    "3 sec",
+    "4 sec"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৯৪"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-9",
+   "body": "A piece of stone falls from a balloon rising at 9m/s. If the stone reaches the ground in 10 s, how high was the balloon when the stone fell?",
+   "options": [
+    "300m",
+    "400m",
+    "500m",
+    "80m"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৯৪"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-9",
+   "body": "A coconut of mass 2 kg is falling from a tree. If the air resistance is 7.6N, what is the acceleration of the coconut?",
+   "options": [
+    "$6m/s^{2}$",
+    "$7m/s^{2}$",
+    "$8m/s^{2}$",
+    "$10m/s^{2}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৯৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "The theory 'the cell is the structural and functional unit of the living body' was put forward by -",
+   "options": [
+    "Robert Hooke and Louis Pasteur",
+    "Cuvier and Malpighi",
+    "Schwann and Schleiden",
+    "Robert Brown and Fontana"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২০২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "rRNA is found in -",
+   "options": [
+    "In the nucleus",
+    "Ribosome",
+    "In the cytoplasm",
+    "Chromosome"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২০২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "The components of nucleic acid are -",
+   "options": [
+    "Pentose sugar",
+    "Inorganic phosphate",
+    "Nitrogenous base",
+    "All of these"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২০২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-2",
+   "body": "The spread of cancer cells from where they started to another place is called -",
+   "options": [
+    "Malignancy",
+    "Metastasis",
+    "Benign",
+    "Meiosis"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২০৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-2",
+   "body": "In which of the following does cell division take place by amitosis?",
+   "options": [
+    "Fern",
+    "Moss",
+    "Yeast",
+    "Virus"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২০৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-4",
+   "body": "Which parasite does not cause malaria in the human body?",
+   "options": [
+    "Plasmodium cynomolgi",
+    "Plasmodium ovale",
+    "Plasmodium falciparum",
+    "Plasmodium malariae"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২১১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-4",
+   "body": "What is responsible for forming the bacterial cell wall -",
+   "options": [
+    "Lipid",
+    "Cellulose",
+    "Chitin",
+    "None of these"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২১১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-5",
+   "body": "Which alga has trichoblasts?",
+   "options": [
+    "Polysiphonia",
+    "Spirogyra",
+    "Chlamydomonas",
+    "Vaucheria"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২১৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-6",
+   "body": "In which pteridophyte is circinate vernation formed?",
+   "options": [
+    "Selaginella",
+    "Pteris",
+    "Marchantia",
+    "Lycopodium"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২১৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "Which is not a feature of the family Malvaceae?",
+   "options": [
+    "Axile placentation",
+    "Spiny pollen grains",
+    "Five sepals",
+    "Fruit a siliqua"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২২০"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "Which is a feature of angiosperm plants?",
+   "options": [
+    "The flower has no ovary",
+    "No double fertilisation",
+    "The endosperm is triploid",
+    "No flowers"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২২০"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-8",
+   "body": "Which is not a component of xylem tissue?",
+   "options": [
+    "Tracheid",
+    "Vessel",
+    "Xylem fibre",
+    "Sieve tube"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২২৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "The molecular formula of chlorophyll - a is -",
+   "options": [
+    "C55H70O6N4Mg",
+    "C55H72O5N4Mg",
+    "C55H72O6N4Mg",
+    "C55H70O5N4Mg"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৩০"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "Which of the following is not a C4 plant?",
+   "options": [
+    "Maize",
+    "Sugarcane",
+    "Nut grass (mutha)",
+    "Tobacco"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৩০"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "Glycolysis takes place in the cell's -",
+   "options": [
+    "In the cytoplasm",
+    "Chloroplast",
+    "Mitochondria",
+    "In the nucleus"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৩০"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-10",
+   "body": "Day-neutral plant -",
+   "options": [
+    "Potato",
+    "Wheat",
+    "Jute",
+    "Tomato"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৩৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-11",
+   "body": "Which feature is not true of a plasmid?",
+   "options": [
+    "Self-replicating",
+    "Chromosomal DNA",
+    "Circular DNA",
+    "All of these"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৩৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-11",
+   "body": "Which enzyme is used to join DNA?",
+   "options": [
+    "DNA polymerase",
+    "Endonuclease",
+    "Acronuclease",
+    "DNA ligase"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৩৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-11",
+   "body": "The genome sequence of jute was worked out by -",
+   "options": [
+    "Dr. Maqsudul Alam",
+    "Jagadish Chandra Bose",
+    "Dr. Abed Chowdhury",
+    "Dr. Zafar Iqbal"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৩৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-12",
+   "body": "The 'Royal Bengal Tiger' is an endemic animal of which zoogeographic region?",
+   "options": [
+    "Oriental",
+    "Australian",
+    "Ethiopian",
+    "Neotropical"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৪০"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-3",
+   "body": "What controls the absorption of carbohydrate food -",
+   "options": [
+    "Thyroxine",
+    "Glucagon",
+    "Glucocorticoid",
+    "Thymosin"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৫৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "The dendrite is part of what?",
+   "options": [
+    "Nephron",
+    "Neuron",
+    "Replicon",
+    "Pleuron"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৬৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "The human spinal cord has spinal nerves -",
+   "options": [
+    "29 pairs",
+    "31 pairs",
+    "32 pairs",
+    "23 pairs"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৬৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-9",
+   "body": "Sertoli cells are found in -",
+   "options": [
+    "In the testes",
+    "In the ovaries",
+    "Chorion",
+    "Amnion"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৬৯"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-9",
+   "body": "Which component of mother's milk helps build the baby's brain?",
+   "options": [
+    "Calcitonin",
+    "Taurine",
+    "Secretin",
+    "Albumin"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৬৯"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-9",
+   "body": "From which embryonic layer does the blood circulatory system of the adult animal arise?",
+   "options": [
+    "Ectoderm",
+    "Mesoderm",
+    "Endoderm",
+    "Neuroplasm"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৬৯"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-11",
+   "body": "When one gene stops another non-allelic gene from showing all its effects, it is called -",
+   "options": [
+    "Dominance",
+    "Criss-cross inheritance",
+    "Lethality",
+    "Epistasis"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৭৩"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-4",
+   "body": "'Candle in The Wind',vas -----·. Complete the sentence with following one.",
+   "options": [
+    "invented by John Logie Baird",
+    "discovered by Alexander Fleming",
+    "written by Elton John",
+    "founded by Lord Reith"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৮০"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "'They were jealous --- him.' Choose the appropriate preposition to fill up the gap.",
+   "options": [
+    "of",
+    "for",
+    "on",
+    "with"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৮৩"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Find out the correct sentence",
+   "options": [
+    "Rahman is as tall as mine",
+    "Rahman is tall as mine",
+    "Rahman is as tall as I",
+    "Rahman is as tall as me"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৮৭"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Three score is ----.",
+   "options": [
+    "thirty times",
+    "three hundred times",
+    "three times twenty",
+    "more than three"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৮৮"
+  }
+ ]
+}

@@ -615,10 +615,24 @@
   "count": 85
  },
  {
+  "id": "agri-syl-1114-en",
+  "uni": "agri",
+  "label": "Sylhet Agricultural University (SylAU) 2011-14 (English)",
+  "file": "agri-syl-1114-en.json",
+  "count": 85
+ },
+ {
   "id": "agri-syl-1213",
   "uni": "agri",
   "label": "সিলেট কৃষি বিশ্ববিদ্যালয় (SylAU) ২০১২-১৩",
   "file": "agri-syl-1213.json",
+  "count": 78
+ },
+ {
+  "id": "agri-syl-1213-en",
+  "uni": "agri",
+  "label": "Sylhet Agricultural University (SylAU) 2012-13 (English)",
+  "file": "agri-syl-1213-en.json",
   "count": 78
  },
  {
@@ -629,10 +643,24 @@
   "count": 148
  },
  {
+  "id": "agri-syl-1314-en",
+  "uni": "agri",
+  "label": "Sylhet Agricultural University (SylAU) 2013-14 (English)",
+  "file": "agri-syl-1314-en.json",
+  "count": 148
+ },
+ {
   "id": "agri-syl-1415",
   "uni": "agri",
   "label": "সিলেট কৃষি বিশ্ববিদ্যালয় (SylAU) ২০১৪-১৫",
   "file": "agri-syl-1415.json",
+  "count": 78
+ },
+ {
+  "id": "agri-syl-1415-en",
+  "uni": "agri",
+  "label": "Sylhet Agricultural University (SylAU) 2014-15 (English)",
+  "file": "agri-syl-1415-en.json",
   "count": 78
  },
  {
@@ -643,10 +671,24 @@
   "count": 79
  },
  {
+  "id": "agri-syl-1516-en",
+  "uni": "agri",
+  "label": "Sylhet Agricultural University (SylAU) 2015-16 (English)",
+  "file": "agri-syl-1516-en.json",
+  "count": 79
+ },
+ {
   "id": "agri-syl-1617",
   "uni": "agri",
   "label": "সিলেট কৃষি বিশ্ববিদ্যালয় (SylAU) ২০১৬-১৭",
   "file": "agri-syl-1617.json",
+  "count": 78
+ },
+ {
+  "id": "agri-syl-1617-en",
+  "uni": "agri",
+  "label": "Sylhet Agricultural University (SylAU) 2016-17 (English)",
+  "file": "agri-syl-1617-en.json",
   "count": 78
  },
  {
@@ -657,10 +699,24 @@
   "count": 80
  },
  {
+  "id": "agri-syl-1718-en",
+  "uni": "agri",
+  "label": "Sylhet Agricultural University (SylAU) 2017-18 (English)",
+  "file": "agri-syl-1718-en.json",
+  "count": 80
+ },
+ {
   "id": "agri-syl-1819",
   "uni": "agri",
   "label": "সিলেট কৃষি বিশ্ববিদ্যালয় (SylAU) ২০১৮-১৯",
   "file": "agri-syl-1819.json",
+  "count": 74
+ },
+ {
+  "id": "agri-syl-1819-en",
+  "uni": "agri",
+  "label": "Sylhet Agricultural University (SylAU) 2018-19 (English)",
+  "file": "agri-syl-1819-en.json",
   "count": 74
  },
  {

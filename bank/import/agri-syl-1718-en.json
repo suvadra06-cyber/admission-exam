@@ -1,0 +1,1057 @@
+{
+ "set": {
+  "id": "agri-syl-1718-en",
+  "uni": "agri",
+  "unit": "SylaU",
+  "year": 2017,
+  "label": "Sylhet Agricultural University (SylAU) 2017-18",
+  "source": "Agri, BAU, CVASU, SAU, SylaU Question Bank (students.bd)",
+  "origin": "past",
+  "live": true,
+  "pattern": {
+   "lang": "en"
+  }
+ },
+ "questions": [
+  {
+   "subject": "phy",
+   "chapter": "p1-1",
+   "body": "The scientist Stephen Hawking showed in theory that a black hole is a source of particle emission. The number of black holes in our galaxy is -",
+   "options": [
+    "$10^{7}$",
+    "$10^{9}$",
+    "$10^{11}$",
+    "$101^{3}$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৩"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-1",
+   "body": "The length of a cylinder is 7/22 metre. What must the diameter of the cylinder be for its volume to be $\\mathrm{4m^{3}}$?",
+   "options": [
+    "1m",
+    "2m",
+    "27/7 m",
+    "4 m"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৩"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "A cyclist is going round a bend at a certain speed. If he doubles his speed, what is the ratio of his banking angles?",
+   "options": [
+    "1 : 2",
+    "2 : 1",
+    "1:4",
+    "4:1"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৩"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "A gramophone record turns round 78 times a minute. The record stops 30 s after it is switched off. How many times did the record turn before coming to rest?",
+   "options": [
+    "19.5",
+    "20",
+    "22.5",
+    "39"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৩"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-7",
+   "body": "The angle of contact between glass and pure mercury is -",
+   "options": [
+    "$\\mathrm{109^{o}C}$",
+    "$\\mathrm{50^{o}C}$",
+    "$\\mathrm{79^{o}C}$",
+    "$\\mathrm{139^{o}C}$"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৫"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-8",
+   "body": "A is a simple pendulum whose length is four times that of another simple pendulum B. If the time period of B is 2s, the time period of A will be -",
+   "options": [
+    "2 sec",
+    "4 sec",
+    "3 sec",
+    "12 sec"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৯"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-9",
+   "body": "A source and a listener are moving towards each other at 50 m/s. If the actual frequency of the source is 300 Hz, what will the apparent frequency be? The velocity of sound in air is 350 m/s.",
+   "options": [
+    "100 Hz",
+    "200 Hz",
+    "300 Hz",
+    "400 Hz"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৩১"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-9",
+   "body": "A boy makes a sound 20 m away from a steep high hill. The air temperature was 15°C then. If the velocity of sound at 0°C is 332 $\\mathrm{m^{-1}s}$, what is the velocity of sound at 15°C?",
+   "options": [
+    "323 m/s",
+    "341 m/s",
+    "350 m/s",
+    "362 m/s"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৩২"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "A large water drop is turned into 27 equal small drops. The diameter of each small drop is 6 mm. If the charge on each small water drop is 10μC, what is the radius of the large water drop?",
+   "options": [
+    "$6\\times 10^{-3}$ m",
+    "$3\\times 10^{-3}$ m",
+    "$9\\times 10^{-3}$ m",
+    "$12\\times 10^{-3}$ m"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৩৮"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-3",
+   "body": "The power of an electric motor is 1/8 horsepower. How much current flows through it when it is connected to a 220 V supply line?",
+   "options": [
+    "0.424 A",
+    "0.212 A",
+    "0.244 A",
+    "0.122 A"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৪৬"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-3",
+   "body": "When a dielectric substance is put between the two plates of a parallel plate capacitor, its stored energy increases five times. The dielectric constant of that substance is -",
+   "options": [
+    "1/5",
+    "1/25",
+    "5",
+    "25"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৪৭"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-4",
+   "body": "Magnets used widely in tape recorders and used as computer memory are -",
+   "options": [
+    "Alloy magnets",
+    "Permanent magnets",
+    "Temporary magnets",
+    "Ceramic magnets"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৫০"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-6",
+   "body": "The least magnifying power of a telescope is M. If the focal length of the eyepiece is halved, the magnifying power will be -",
+   "options": [
+    "M/2",
+    "2M",
+    "3M",
+    "4M"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৫৩"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-6",
+   "body": "What is the power of a lens in SI units?",
+   "options": [
+    "Watt",
+    "Dioptre",
+    "Metre",
+    "Second"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৫৩"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-7",
+   "body": "If the pressure inside a soap bubble of diameter 50mm is 4 bar, what is the surface tension of the bubble?",
+   "options": [
+    "1250 N/m",
+    "12.50 N/m",
+    "25 N/m",
+    "2500 N/m"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৫৮"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-7",
+   "body": "In Young's experiment, which of the following is not a condition for a bright point?",
+   "options": [
+    "x=nλ",
+    "x=2n(λ/2)",
+    "cos(πx/λ)=1",
+    "x=(2n+1)λ/2"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৫৮"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-9",
+   "body": "How much energy does the Sun radiate as light per second?",
+   "options": [
+    "$4\\times 10^{26}$ J",
+    "$5\\times 10^{26}$ J",
+    "$6\\times 10^{26}$ J",
+    "$7\\times 10^{26}$ J"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৬৩"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-9",
+   "body": "In radioactivity, the mother and daughter elements formed by β ray emission are called -",
+   "options": [
+    "Isomer",
+    "Isobar",
+    "Isotope",
+    "Isodiaphere"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৬৩"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-10",
+   "body": "The primary coil of a transformer has 50 turns and a voltage of 200 V. If its secondary coil has 100 turns, what is the voltage?",
+   "options": [
+    "400 V",
+    "300 V",
+    "200 V",
+    "100 V"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৬৬"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-1",
+   "body": "What is used to keep chemical substances dry?",
+   "options": [
+    "Desiccator",
+    "Fume hood",
+    "Bunsen burner",
+    "None of these"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৬৮"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "The electron-holding capacity of a subshell is -",
+   "options": [
+    "2l+1",
+    "l+1",
+    "2(2l+1)",
+    "2l+2"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৭০"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "The element of the third period whose electron affinity is zero is -",
+   "options": [
+    "Al",
+    "P",
+    "Ar",
+    "S"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৭৭"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "How is an ionic compound formed?",
+   "options": [
+    "Between two non-metals",
+    "Between a metal and a non-metal",
+    "Between two metals",
+    "Between a metal and a metalloid"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৭৮"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "What does heat energy in a chemical reaction depend on?",
+   "options": [
+    "Internal energy",
+    "External energy",
+    "Chemical energy",
+    "Heat energy"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৮৭"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "What is the heat absorbed when one mole of a solid changes directly into the gaseous state called?",
+   "options": [
+    "Sublimation",
+    "Evaporation",
+    "Enthalpy of sublimation",
+    "Enthalpy of vaporisation"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৮৭"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-5",
+   "body": "The main component of talcum powder is talc, that is, hydrated magnesium silicate. Which of the following is the chemical formula of talc?",
+   "options": [
+    "$\\mathrm{H_{2}Mg_{3}(SiO_{3})_{4}}$",
+    "$\\mathrm{HMg_{3}(SiO_{3})_{4}}$",
+    "$\\mathrm{H_{2}Mg_{2}(SiO)4}$",
+    "$\\mathrm{MgO.4SiO_{2}}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৯৩"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-5",
+   "body": "What is the work of an antioxidant?",
+   "options": [
+    "It keeps food fresh",
+    "It protects food from being oxidised",
+    "It increases the sweetness of food",
+    "It stops the growth of bacteria"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৯৩"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "Which sulfur compound is one of the causes of acid rain?",
+   "options": [
+    "$\\mathrm{H_{2}S}$",
+    "$\\mathrm{Na_{2}S_{2}O_{3}}$",
+    "None of these",
+    "$\\mathrm{SO_{2}}$"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৯৭"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "Which of the following ideal gases is used in cancer treatment?",
+   "options": [
+    "Ne",
+    "Ar",
+    "Rn",
+    "Xn"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৯৭"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which is a hetero-alicyclic compound?",
+   "options": [
+    "Ethylene oxide",
+    "Pyridine",
+    "Benzene",
+    "Cyclobutane"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১০৪"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "The oxidation numbers of chromium, oxygen and hydrogen in $\\mathrm{Cr(OH)_{3}}$ are respectively -",
+   "options": [
+    "+3,-2,+1",
+    "+1,-1,0",
+    "+3,+1,-2",
+    "-1,+1,0"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১১৮"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "In the presence of dilute $\\mathrm{H_{2}SO_{4}}$, 15 ml of $\\mathrm{KMnO_{4}}$ solution is needed to completely oxidise 50 ml of a 0.08 M $\\mathrm{H_{2}O_{2}}$ solution. What is the molar concentration of the $\\mathrm{KMnO_{4}}$ solution?",
+   "options": [
+    "0.107 M",
+    "0.6 M",
+    "0.187 M",
+    "0.8M"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১১৮"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "How many grams of $\\mathrm{AgNO_{3}}$ must be dissolved in 30 ml of solution for the concentration to be 0.1M?",
+   "options": [
+    "0.786 g",
+    "0.87 g",
+    "0.687 g",
+    "None of these"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১১৮"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "Which is not an indicator?",
+   "options": [
+    "$\\mathrm{k_{2}Cr_{2}O_{7}}$",
+    "$\\mathrm{KMnO_{4}}$",
+    "Methyl red",
+    "Phenolphthalein"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১১৯"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-4",
+   "body": "Copper is precipitated when iron is added to $\\mathrm{CuSO_{4}}$ solution. What is the reason?",
+   "options": [
+    "Hydrolysis of $\\mathrm{CuSO_{4}}$",
+    "The anion of $\\mathrm{CuSO_{4}}$",
+    "Oxidation of $\\mathrm{Cu^{2+}}$",
+    "Reduction of $\\mathrm{Cu^{2+}}$"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১২৭"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-4",
+   "body": "The reason molten NaCl conducts electricity is -",
+   "options": [
+    "Free ions",
+    "Free electrons",
+    "Free molecules",
+    "Na and Cl atoms"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১২৭"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-5",
+   "body": "The size of nanoparticles is -",
+   "options": [
+    "0.074 nm -0.53 nm",
+    "0.037nm-0.026nm",
+    "1-100 nm",
+    "1-1000nm"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১২৯"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-5",
+   "body": "If ${}^{n}p_{3} +{}^{n}C_{3} =70$, what is the value of n?",
+   "options": [
+    "3",
+    "6",
+    "4",
+    "5"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৪৬"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-10",
+   "body": "Which is the area of the region bounded by $X=0,x=2,y=0,y=2$?",
+   "options": [
+    "2 square units",
+    "5 square units",
+    "8 square units",
+    "4 square units"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৬৯"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-5",
+   "body": "Which term is the middle term in the expansion of $(a+x)^{20}$",
+   "options": [
+    "9",
+    "10",
+    "11",
+    "12"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৮১"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-6",
+   "body": "The equation of the tangent to the circle $x^{2}+ y^{2}-2x +6y+2=0$ at the point (3,-1)",
+   "options": [
+    "$x+y-2=0$",
+    "$X-y-2=0$",
+    "$x+y+2=0$",
+    "$-x+y+2=0$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৮৫"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-6",
+   "body": "Which is the locus of the point (asecθ,btanθ)?",
+   "options": [
+    "Straight line",
+    "Hyperbola",
+    "Circle",
+    "Ellipse"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৮৫"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-7",
+   "body": "$\\sec^{2} \\tan^{-1}2 + \\operatorname{cosec}^{2} \\cot^{-1}3 =$?",
+   "options": [
+    "12",
+    "13",
+    "15",
+    "7"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৮৮"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-8",
+   "body": "If the resultant of the forces $p, \\sqrt{2} N$ acting at a point at 45° is $\\sqrt{10} N$, what is the value of p?",
+   "options": [
+    "3N",
+    "2N",
+    "5N",
+    "7N"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৯১"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-8",
+   "body": "Three forces P, Q, R act along the sides BC, CA, AB of triangle ABC respectively. If the resultant of the three forces passes through the incentre of the triangle -",
+   "options": [
+    "$P+Q+R=0$",
+    "$P/a+Q/b+R/c= 0$",
+    "$P/\\sin A+Q/\\sin B+R/\\sin C=0$",
+    "None of these"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৯১"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-10",
+   "body": "Which is the median of the data 7,4,10,9,15, 12,9,7,7?",
+   "options": [
+    "7",
+    "12",
+    "10",
+    "9"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৯৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "What is the protoplasmic connection from one living plant cell to another cell called?",
+   "options": [
+    "Protonema",
+    "Reticulata",
+    "Plasmodesmata",
+    "Wall pore"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৯৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "Which is absent from the DNA molecule?",
+   "options": [
+    "Guanine",
+    "Adenine",
+    "Uracil",
+    "Cytosine"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৯৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "The folds made towards the centre by the inner membrane of the mitochondria are called",
+   "options": [
+    "Ribosomes",
+    "Microsomes",
+    "Grana",
+    "Cristae"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৯৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-3",
+   "body": "Which of the following is an iron-sulfur protein?",
+   "options": [
+    "NADP-reductase",
+    "Plastocyanin",
+    "Pheophytin",
+    "Ferredoxin"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২০৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-4",
+   "body": "The name of the materials the body of a virus is made of",
+   "options": [
+    "Protein and vitamin",
+    "Protein and nucleic acid",
+    "Protein and fat",
+    "Nucleic acid and fat"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২০৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-5",
+   "body": "What is the small green body formed by the germination of a moss spore called?",
+   "options": [
+    "Prothallus",
+    "Archegonium",
+    "Fruit body",
+    "Protonema"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২১২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-5",
+   "body": "Which is called the blue mould?",
+   "options": [
+    "Saprolegina",
+    "Saccharomycetes",
+    "Agaricus",
+    "Penicillium"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২১২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-6",
+   "body": "Which is not a higher plant?",
+   "options": [
+    "Dhenki shak (fern)",
+    "Kolmi shak",
+    "Kochu shak",
+    "Spinach"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২১৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "The aestivation of the krishnachura flower is -",
+   "options": [
+    "Imbricate",
+    "Valvate",
+    "Twisted",
+    "Vexillary"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২১৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-8",
+   "body": "Which of the following plants has a water sac?",
+   "options": [
+    "Colocasiaesculenta",
+    "Mesem brayanthemumcrystallimum",
+    "Calotropisgigentea",
+    "Clitoriatanetea"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২২২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "In which of the following processes is oxygen not needed?",
+   "options": [
+    "Krebs cycle",
+    "Glycolysis",
+    "Acetyl Co-A",
+    "Calvin cycle"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২২৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "In which of the following is a cystolith present?",
+   "options": [
+    "Water hyacinth",
+    "Wheat",
+    "Grass",
+    "Banyan"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২২৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "The reason the colour of fruit becomes red is -",
+   "options": [
+    "Pectin",
+    "Carotene",
+    "Xanthophyll",
+    "Lycopin"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২২৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "What affects the opening and closing of stomata?",
+   "options": [
+    "Pressure potential",
+    "Water potential",
+    "Solute potential",
+    "Osmotic potential"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২২৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "Which animals are the lancelets?",
+   "options": [
+    "Actinopterygii",
+    "Ascidiacea",
+    "Chondrichthyes",
+    "Cephalochordata"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৪২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-2",
+   "body": "Which is the stinging organelle of cnidarians?",
+   "options": [
+    "Nematocyst",
+    "Coelenteron",
+    "Trochophore",
+    "Ommatidium"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৪৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-2",
+   "body": "What is the work of Nissl granules?",
+   "options": [
+    "Carbohydrate synthesis",
+    "Lipid synthesis",
+    "Protein synthesis",
+    "DNA synthesis"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৪৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-3",
+   "body": "What is the pulse pressure of an adult human in the sitting position?",
+   "options": [
+    "30-40 mm Hg",
+    "15-25 mm Hg",
+    "50-60 mm Hg",
+    "65-75 mm Hg"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৫০"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-3",
+   "body": "What is the volume of cerebrospinal fluid in adults?",
+   "options": [
+    "10-130 ml",
+    "140-270 ml",
+    "280-330 ml",
+    "340-400 ml"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৫০"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-3",
+   "body": "What is the chemical name of vitamin B12?",
+   "options": [
+    "Ascorbic acid",
+    "Pentathonic acid",
+    "Cyanocobalamin",
+    "Menaquinon"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৫০"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-3",
+   "body": "Which of the following is a bile salt?",
+   "options": [
+    "Sodium glycocholate",
+    "Sodium carbonate",
+    "Sodium sulfate",
+    "Sodium bicarbonate"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৫০"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-3",
+   "body": "Which salivary gland is located below the human ear?",
+   "options": [
+    "Palatine tonsil",
+    "Sublingual gland",
+    "Parotid gland",
+    "Submandibular gland"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৫০"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-3",
+   "body": "What is the name of the cavity in the diencephalon?",
+   "options": [
+    "First ventricle",
+    "Second ventricle",
+    "Third ventricle",
+    "Fourth ventricle"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৫০"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-7",
+   "body": "What type of muscle is the biceps?",
+   "options": [
+    "Flexor",
+    "Extensor",
+    "Abductor",
+    "Adductor"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৬১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-9",
+   "body": "Which disease is not caused by a lethal gene?",
+   "options": [
+    "Haemophilia",
+    "Osteoporosis",
+    "Congenital ichthyosis",
+    "Thalassaemia"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৬৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-10",
+   "body": "Which is not involved in phagocytosis?",
+   "options": [
+    "Kupffer cell",
+    "Histioblast",
+    "NK cell",
+    "Monocyte"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৬৯"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-11",
+   "body": "Which of the following blood groups has no antigen?",
+   "options": [
+    "A",
+    "B",
+    "O",
+    "AB"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৭১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-11",
+   "body": "Which is one of the proofs of organic evolution?",
+   "options": [
+    "Mendelism",
+    "Atavism",
+    "Haemocoel",
+    "Apposition"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৭১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-12",
+   "body": "What is the process of responding to touch called?",
+   "options": [
+    "Phonotaxis",
+    "Rheotaxis",
+    "Tropotaxis",
+    "Thigmotaxis"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৭৩"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-3",
+   "body": "Fill in the blanks using modals: He_____ swim every morning when he was in the village.",
+   "options": [
+    "need not",
+    "had better",
+    "dare",
+    "Used to"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৭৫"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-4",
+   "body": "The drama, 'Arms and the man ' is written by-",
+   "options": [
+    "William Shakespeare’s",
+    "T.S.Eliots",
+    "G.B Shaw",
+    "Harwold Painter"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৭৯"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "His attitude was highly appreciate. What is the parts of speech attitude is?",
+   "options": [
+    "Adjective",
+    "Adverb",
+    "Verb",
+    "Noun"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৮১"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Which one is wrong sentence mentioned below-",
+   "options": [
+    "John came here yesterday.",
+    "Bad news Make Daisy pain",
+    "He came to the university to collect the admit card for the admission test",
+    "He goes to the english club once a week"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৮৬"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "The correct passive form of,\" You must shut these doors\" is-",
+   "options": [
+    "These doors must be shut by you",
+    "Shut you must these doors",
+    "These doors you must shut",
+    "These doors must be shut"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৮৯"
+  }
+ ]
+}

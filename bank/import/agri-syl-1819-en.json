@@ -1,0 +1,979 @@
+{
+ "set": {
+  "id": "agri-syl-1819-en",
+  "uni": "agri",
+  "unit": "SylaU",
+  "year": 2018,
+  "label": "Sylhet Agricultural University (SylAU) 2018-19",
+  "source": "Agri, BAU, CVASU, SAU, SylaU Question Bank (students.bd)",
+  "origin": "past",
+  "live": true,
+  "pattern": {
+   "lang": "en"
+  }
+ },
+ "questions": [
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "If the second hand of a wall clock is 18cm long, what is the linear velocity of its tip?",
+   "options": [
+    "$1.9\\times 10^{-2}$ m/s",
+    "$3.1\\times 10^{-3}$ m/s",
+    "$0.8\\times 10^{-2}$ m/s",
+    "$1.6\\times 10^{-3}$ m/s"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১২"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "Which is not correct?",
+   "options": [
+    "Stress$=[ML^{-1}L^{-2}]$",
+    "Coefficient of viscosity$=[ML^{-1}T^{-1}]$",
+    "Modulus of elasticity$=[ML^{-1}T^{-2}]$",
+    "Moment of force$=[ML^{2}T^{-2}]$"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৩"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "body": "If the momentum of a body of mass 100 kg is 200kgm/s, what will its kinetic energy be?",
+   "options": [
+    "400 J",
+    "200 J",
+    "300 J",
+    "100 J"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৮"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "body": "Which is the work done by a centripetal force?",
+   "options": [
+    "Infinite",
+    "positive",
+    "0",
+    "negative"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৮"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-8",
+   "body": "When a body of mass 10kg is hung from one end of a spring, it stretches by 8cm. If the body is then pulled a little and let go, what will its time period be?",
+   "options": [
+    "0.75s",
+    "0.89s",
+    "0.57s",
+    "0.43s"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৯"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "For the third stage of the Carnot cycle, which of the following is correct?",
+   "options": [
+    "Heat is given out to the heat sink",
+    "Internal energy decreases",
+    "Both",
+    "None of these"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৩৮"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-2",
+   "body": "What will the acceleration of an electron be in a uniform electric field of $10^{10}$ newton/coulomb?",
+   "options": [
+    "2.98 x $10^{21}$ $m/s^{2}$",
+    "1.76 x $10^{21}$ $m/s^{2}$",
+    "3.1 x $10^{22}$ $m/s^{2}$",
+    "2.31 x $10^{20}$ $m/s^{2}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৪৩"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-2",
+   "body": "What is the value of the potential at the centre of a sphere?",
+   "options": [
+    "Zero",
+    "Infinite",
+    "Equal to the potential of the surface",
+    "None of these"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৪৩"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-3",
+   "body": "What resistance must be joined to a galvanometer of resistance 100ohm so that 10% of the total current flows through the galvanometer?",
+   "options": [
+    "10",
+    "10.11",
+    "11.11",
+    "12.12"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৪৬"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-3",
+   "body": "If a 10ohm resistor is connected in parallel with a copper wire, what will the resistance be?",
+   "options": [
+    "100",
+    "0",
+    "0.01",
+    "0.1"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৪৬"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-4",
+   "body": "At a place the horizontal component of the Earth's magnetic field is 30μT and the dip is 60°. What will the vertical component of the Earth's magnetic field be at that place?",
+   "options": [
+    "10 μT",
+    "51.96 μT",
+    "42.83 μT",
+    "67.12 μT"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৫০"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-8",
+   "body": "What is the mass of an electron with a kinetic energy of 1.6 × $10^{6}eV$?",
+   "options": [
+    "$\\mathrm{32.4\\times 10^{-10}kg}$",
+    "$37.5\\times 10^{-31}$ kg",
+    "$43.2\\times 10^{-21}$ kg",
+    "$33.2\\times 10^{-9}$ kg"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৬০"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-11",
+   "body": "If the mass of a star is more than the Chandrasekhar limit, into what will it turn?",
+   "options": [
+    "Supernova",
+    "White dwarf",
+    "Giant star",
+    "Black hole"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৬৭"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-1",
+   "body": "Which is used as the best cleaning agent in the laboratory?",
+   "options": [
+    "Soda",
+    "Chromic acid",
+    "Soap",
+    "Detergent"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৬৭"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "Which of the following are composite particles?",
+   "options": [
+    "Electron, proton and neutron",
+    "Alpha particle and deuteron",
+    "Positron and meson",
+    "Photon"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৬৯"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "The C-H bonds in the $\\mathrm{C_{2}H_{4}}$ molecule are formed by the overlap of which orbitals?",
+   "options": [
+    "$sp^{2}$, 1s",
+    "$\\mathrm{sp^{2},2s}$",
+    "sp,2s",
+    "$\\mathrm{sp^{3},1s}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৭৫"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "The most electronegative element is -",
+   "options": [
+    "$\\mathrm{1s^{2}}$ $\\mathrm{2s^{2}}$ $2p^{4}$ $\\mathrm{3s^{1}}$",
+    "$\\mathrm{1s^{2}}$ $\\mathrm{2s^{2}}$ $2p^{5}$",
+    "$\\mathrm{1s^{2}}$ $\\mathrm{2s^{2}}$ $2p^{4}$ $\\mathrm{3s^{2}}$ $3p^{5}$",
+    "$\\mathrm{1s^{2}}$ $\\mathrm{2s^{2}}$ $2p^{4}$ $\\mathrm{3s^{2}}$ $3p^{6}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৭৫"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which of the following inert gases reacts with fluorine?",
+   "options": [
+    "Xenon",
+    "Helium",
+    "Neon",
+    "Argon"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৭৭"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "If the pH of a solution rises from 5 to 7, by how many times does its concentration fall?",
+   "options": [
+    "2",
+    "100",
+    "200",
+    "300"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৮৬"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "If the hydrogen ion concentration in a fruit juice is 3.3 $\\times 10^{-2}$ M, what is the pH?",
+   "options": [
+    "2",
+    "1.48",
+    "4.48",
+    "2.18"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৮৬"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "Which of the following statements about the strength of oxyacids is correct?",
+   "options": [
+    "$\\mathrm{HClO_{3}}$>$\\mathrm{HNO_{2}}$>HClO",
+    "$\\mathrm{HNO_{3}}$>$\\mathrm{H3PO_{3}}$<$\\mathrm{H_{2}SO_{3}}$",
+    "$\\mathrm{H_{3}PO_{3}}$>$\\mathrm{HNO_{2}}$<HClO",
+    "$\\mathrm{HNO_{2}}$>$\\mathrm{H_{2}SO_{3}}$<HClO"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৮৬"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-5",
+   "body": "The name of the protein of milk is -",
+   "options": [
+    "Casein",
+    "Albumin",
+    "Globin",
+    "Keratin"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৯২"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which is the order of the $\\mathrm{SN_{1}}$ reaction of $1^{^\\circ },2^\\circ $ and 3° alkyl halides?",
+   "options": [
+    "1°>2°>3°",
+    "3°>2°1°",
+    "2°>1°>3°",
+    "3°>1°>2°"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১০৩"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which is optically active?",
+   "options": [
+    "$\\mathrm{HO-C(Br)Cl_{2}}$",
+    "$\\mathrm{HO-C(Cl)_{2}CH_{3}}$",
+    "HO $\\mathrm{-C(F)(Cl)CH_{3}}$",
+    "$\\mathrm{CH_{3}-C(Cl)(Br)CH_{3}}$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১০৩"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which is produced from benzaldehyde by Clemmensen reduction?",
+   "options": [
+    "Benzene",
+    "Toluene",
+    "Benzaldehyde",
+    "None of these"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১০৪"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "How much water must be distilled off by heating 500ml of a 0.1M aqueous solution for the concentration of the solution to become 0.4M?",
+   "options": [
+    "100ml",
+    "125ml",
+    "250ml",
+    "375ml"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১১৭"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-4",
+   "body": "For how long must a current of 3.25A be passed through zinc sulfate solution to deposit 4.405gm of zinc? [Zn=65.40 at.wt]",
+   "options": [
+    "33.33min",
+    "66.66min",
+    "1991.91min",
+    "99.99min"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১২৭"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-4",
+   "body": "The charge of one mole of electrons is expressed by which?",
+   "options": [
+    "One ampere",
+    "One coulomb",
+    "One faraday",
+    "One volt"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১২৭"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "If the three points (K,2),(0,5) and (2-k,3) are collinear, what is the value of K?",
+   "options": [
+    "-13",
+    "6/5",
+    "-9",
+    "-19"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৩৫"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-4",
+   "body": "If the midpoint of a chord of the circle $x^{2}+y^{2}=9$ is (1,2), what is the slope of the chord?",
+   "options": [
+    "2",
+    "1/2",
+    "-1/2",
+    "Choice 4"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৪৩"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-5",
+   "body": "How many diagonals does a plane figure with 12 sides have?",
+   "options": [
+    "50",
+    "54",
+    "60",
+    "66"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৪৫"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-5",
+   "body": "In how many ways can 4 people sit round a circular table?",
+   "options": [
+    "5040",
+    "360",
+    "740",
+    "40320"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৪৫"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-8",
+   "body": "If $f(x)=x^{3}, g(x)=x^{2}+1,h(x)=x+2$, then hogof(2)=?",
+   "options": [
+    "54",
+    "92",
+    "113",
+    "67"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৫৫"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-3",
+   "body": "(1 − ω $+ \\omega^{2})(1$ − $\\omega^{2} + \\omega^{4})(1$ − $\\omega^{4} + \\omega^{8})(1$ − $\\omega^{8}$ + $\\omega^{16})$ =?",
+   "options": [
+    "9",
+    "16",
+    "0",
+    "-8"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৭৪"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-8",
+   "body": "The three coplanar forces P, Q and R acting at a point are in equilibrium. What will be the algebraic sum of the components of the forces in the direction perpendicular to the force P?",
+   "options": [
+    "P+Q+R",
+    "P+Q-R",
+    "0",
+    "P-Q+R"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৯১"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-9",
+   "body": "A pilot flying 4900 m up at a speed of 126 drops a bomb. What is the horizontal distance to the object the bomb will hit?",
+   "options": [
+    "1106.8 m",
+    "1200 m",
+    "1650 m",
+    "550.5 m"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৯২"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-9",
+   "body": "A particle moves along a straight line so that it travels s cm in t seconds according to $s=3.8t+1.5t^{2}$. What is the acceleration?",
+   "options": [
+    "$3.8 cm/s^{2}$",
+    "$3.0 cm/s^{2}$",
+    "$1.5 cm/s^{2}$",
+    "infinity"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৯২"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-10",
+   "body": "If three identical coins are tossed, what is the probability of getting two heads each time?",
+   "options": [
+    "2/8",
+    "5/8",
+    "3/10",
+    "3/8"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৯৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "The fine tubes by which some of the granum stacks lying side by side in a living cell are joined -",
+   "options": [
+    "Cylinder wall",
+    "Triplet",
+    "Stroma lamellae",
+    "Thylakoids"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৯৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "Which controls protein synthesis?",
+   "options": [
+    "rRNA",
+    "DNA",
+    "mRNA",
+    "Diplotene"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৯৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-2",
+   "body": "In which sub-stage of meiosis does crossing over take place?",
+   "options": [
+    "Leptotene",
+    "Zygotene",
+    "Pachytene",
+    "Diplotene"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২০৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-3",
+   "body": "Which is the chemical formula of ribulose?",
+   "options": [
+    "C5H10O5",
+    "C5H12O6",
+    "C10H22O11",
+    "C4H8O4"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২০৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-4",
+   "body": "Which is the last step of the sexual reproduction process of bacteria?",
+   "options": [
+    "Gametocyte",
+    "Merozygote",
+    "Gonidia",
+    "Trophozoite"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২০৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-4",
+   "body": "How many days is the incubation period of Plasmodium malariae in the human body?",
+   "options": [
+    "12-20 days",
+    "8-15 days",
+    "18-40 days",
+    "11-16 days"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২০৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-5",
+   "body": "Which fungus causes late blight disease of the potato?",
+   "options": [
+    "phytophthora infestans",
+    "Mucor Gigantia",
+    "Penicilium notatum",
+    "Rhizopus astinate"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২১২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-6",
+   "body": "The body of Bryophyta is made up of which cells?",
+   "options": [
+    "Chlorenchyma",
+    "Sclerenchyma",
+    "Parenchyma",
+    "None of these"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২১৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "Which of the following takes part in forming the root of Cycas?",
+   "options": [
+    "Anabaena",
+    "Escherichia coli",
+    "Nostoc",
+    "A+C"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২১৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-8",
+   "body": "Stomata are a structure of which tissue system?",
+   "options": [
+    "Epidermal",
+    "Vascular",
+    "Extrastelar",
+    "Intrastelar"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২২২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "At which stage of photosynthesis is NADPH2 made?",
+   "options": [
+    "Non-cyclic light stage",
+    "Dark stage",
+    "Cyclic light stage",
+    "None of these"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২২৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "Which is the first stable organic substance of the Calvin cycle?",
+   "options": [
+    "Keto acid",
+    "3-phosphoglyceric acid",
+    "Ribulose",
+    "Oxaloacetic acid"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২২৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-10",
+   "body": "What is it called when a body cell turns directly into a gametophyte?",
+   "options": [
+    "Agamospermy",
+    "Apogamy",
+    "Parthenogenesis",
+    "Apospory"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৩২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-11",
+   "body": "In genetic engineering, which helps join both molecules by a covalent bond?",
+   "options": [
+    "Restriction enzyme",
+    "Lytic enzyme",
+    "Gyrase enzyme",
+    "Ligase enzyme"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৩৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "The main excretory organs of the animals of which phylum of the animal kingdom are known as nephridia?",
+   "options": [
+    "Mollusca",
+    "Annelida",
+    "Platyhelminthes",
+    "Porifera"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৪১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-2",
+   "body": "Which cell is not seen in the gastrodermis of Hydra?",
+   "options": [
+    "Sensory cell",
+    "Intesticial Cell",
+    "Germ Cell",
+    "Gland Cell"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৪৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-2",
+   "body": "Where are the Malpighian tubules of the grasshopper spread out?",
+   "options": [
+    "Haemocoel",
+    "Trachea",
+    "Uterus",
+    "Cnidocil"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৪৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-3",
+   "body": "Which hormone is absent in pancreatic juice?",
+   "options": [
+    "Chymotrypsin",
+    "Lipase",
+    "Amylase",
+    "Nucleotidase"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৪৯"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "body": "Which of the following is known as the natural pacemaker of the human body?",
+   "options": [
+    "Sino-Atrial Node",
+    "Atrio-Ventricular Node",
+    "Purkinje Fibre",
+    "Bundle of HIS"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৫৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "body": "What is the ratio of white blood cells to red blood cells in human blood?",
+   "options": [
+    "700:1",
+    "500:1",
+    "1:500",
+    "1:700"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৫৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "body": "Which is a mammalian cell without a nucleus?",
+   "options": [
+    "Neuron",
+    "Red blood cells",
+    "Muscle cell",
+    "White blood cells"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৫৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-5",
+   "body": "The exchange of O2 and CO2 between blood and air takes place in the human body's -",
+   "options": [
+    "Trachea",
+    "Bronchiole",
+    "Bronchus",
+    "Alveoli"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৫৯"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-6",
+   "body": "Which substance is responsible for the yellow colour of urine?",
+   "options": [
+    "Urochrome",
+    "Bilirubin",
+    "Ammonia",
+    "Creatinine"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৫৯"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-7",
+   "body": "By which bones is the wrist formed?",
+   "options": [
+    "Carpals",
+    "Metacarpals",
+    "Phalanges",
+    "Humerus"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৬১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "Which part of the brain controls the activity of all the voluntary muscles of the body?",
+   "options": [
+    "Thalamus",
+    "Cerebrum",
+    "Hypothalamus",
+    "Cerebellum"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৬৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "The chamber between the cornea and the lens is filled with the fluid -",
+   "options": [
+    "Aqueous humour",
+    "Vitreous humour",
+    "Perilymph",
+    "Endolymph"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৬৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "Which is not a hormone secreted from the thyroid gland?",
+   "options": [
+    "Triiodothyronine",
+    "Thymosin",
+    "Thyroxine",
+    "Calcitonin"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৬৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-9",
+   "body": "By what name is the cytoplasm of the ovum known?",
+   "options": [
+    "Ooplasm",
+    "Karyoplasm",
+    "Acrosome",
+    "Nucleoplasm"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৬৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-11",
+   "body": "What is the phenotypic ratio of dominant epistasis?",
+   "options": [
+    "9:7",
+    "13:3",
+    "9:3",
+    "1:2:1"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৭০"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "He is ___ honours graduate.",
+   "options": [
+    "an",
+    "the",
+    "a",
+    "no article"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৭৫"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-3",
+   "body": "Karim would rather ___ a Pepsi than a beer.",
+   "options": [
+    "have",
+    "had",
+    "has",
+    "having"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৭৫"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "The man divided his lands ___ his sons",
+   "options": [
+    "among",
+    "between",
+    "With",
+    "for"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৮২"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Did you get an invitation ___ the party?",
+   "options": [
+    "for",
+    "to",
+    "about",
+    "at"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৮২"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "He is devoid ___ common sense.",
+   "options": [
+    "to",
+    "in",
+    "With",
+    "of"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৮২"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Which of the following is the correct sentence?",
+   "options": [
+    "He was so clever to miss the point",
+    "He was to clever to miss the point",
+    "He was too clever to grasp the point",
+    "He was to clever not to miss the point."
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৮৬"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "Identify the correct spelling",
+   "options": [
+    "Equilebrium",
+    "Equilibrium",
+    "Equalibrium",
+    "Equalbrium"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৮৭"
+  }
+ ]
+}

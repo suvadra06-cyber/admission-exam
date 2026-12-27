@@ -1,0 +1,1031 @@
+{
+ "set": {
+  "id": "agri-syl-1415-en",
+  "uni": "agri",
+  "unit": "SylaU",
+  "year": 2014,
+  "label": "Sylhet Agricultural University (SylAU) 2014-15",
+  "source": "Agri, BAU, CVASU, SAU, SylaU Question Bank (students.bd)",
+  "origin": "past",
+  "live": true,
+  "pattern": {
+   "lang": "en"
+  }
+ },
+ "questions": [
+  {
+   "subject": "phy",
+   "chapter": "p1-3",
+   "body": "A stone is let go from the edge of the roof of a multi-storey building. Two seconds before it hits the ground, the stone has come down 44.1 m below the roof of the building. How long does the stone take to reach the ground?",
+   "options": [
+    "3 sec",
+    "4 sec",
+    "5 sec",
+    "7 sec"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৮"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-6",
+   "body": "If the Earth suddenly shrank so that its radius became half, how would the length of the day change?",
+   "options": [
+    "It will decrease by 12 hours",
+    "It will decrease by 14 hours",
+    "It will decrease by 16 hours",
+    "It will decrease by 18 hours"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৩"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-7",
+   "body": "How much force must be applied to increase the length of a steel wire of cross-sectional area $\\mathrm{1mm^{2}}$ by 5%?",
+   "options": [
+    "10 N",
+    "$10^{2}$ N",
+    "$\\mathrm{10^{3}N}$",
+    "$10^{4}$ N"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৭"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-7",
+   "body": "If a raindrop of mass 0.2 g falls with a uniform velocity of 200 m/s, its weight will be --",
+   "options": [
+    "2 $\\times 10^{-3}$ N",
+    "4 $\\times 10^{-3}$ N",
+    "6 $\\times 10^{-3}$ N",
+    "Zero"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৭"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-8",
+   "body": "If the length of a seconds pendulum is increased 2.25 times, what will its time period be?",
+   "options": [
+    "3.6 sec",
+    "3.1 sec",
+    "3.5 sec",
+    "4 sec"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৩০"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-9",
+   "body": "If the intensity of sound is doubled, by how much will the intensity level increase?",
+   "options": [
+    "2 db",
+    "3 db",
+    "4 db",
+    "8 db"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৩৩"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-10",
+   "body": "\"At the same temperature and pressure, equal volumes of all gases contain equal numbers of molecules.\" Whose law is this?",
+   "options": [
+    "Charles's",
+    "Boyle's",
+    "Regnault's",
+    "Avogadro's"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৩৬"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "Which line is obtained when sodium is heated?",
+   "options": [
+    "Sky blue",
+    "Blue",
+    "Red",
+    "Yellow"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৪০"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "In a cup of which colour does coffee stay hot longer?",
+   "options": [
+    "White",
+    "Black",
+    "Green",
+    "Blue"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৪০"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-2",
+   "body": "If the potential difference between two points 50 cm apart in a uniform electric field is 200 V, what is the intensity of the electric field?",
+   "options": [
+    "200 $\\mathrm{Vm^{-1}}$",
+    "400 $\\mathrm{Vm^{-1}}$",
+    "600 $\\mathrm{Vm^{-1}}$",
+    "800 $\\mathrm{Vm^{-1}}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৪৪"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-2",
+   "body": "What must the intensity of an electric field be for an electron there to feel a force equal to its weight? Mass of the electron = 9.1 $\\times 10^{-31}$ kg and charge = 1.6 $\\times 10^{-19}$ coulomb.",
+   "options": [
+    "5.57 $\\times 10^{-11}$ newton/coulomb",
+    "6.57 $\\times 10^{-11}$ newton/coulomb",
+    "7.57 $\\times 10^{-11}$ newton/coulomb",
+    "8.57 $\\times 10^{-11}$ newton/coulomb"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৪৪"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-4",
+   "body": "A circular coil has a diameter of 30 cm and 50 turns. What current must flow through the coil to produce a magnetic field of 150 μT at its centre?",
+   "options": [
+    "0.52 A",
+    "0.64 A",
+    "0.72 A",
+    "0.80 A"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৫০"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-4",
+   "body": "If the Earth's magnetic field at a place is 3y μT and its horizontal component is 26y μT, what is the angle of dip at that place?",
+   "options": [
+    "30°",
+    "45°",
+    "60°",
+    "90°"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৫০"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-6",
+   "body": "How far from a concave mirror of focal length 10 cm must an object be placed so that the real image is twice the size of the object?",
+   "options": [
+    "10 cm",
+    "12 cm",
+    "15 cm",
+    "20 cm"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৫৪"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-6",
+   "body": "If a boy 80 cm tall wants to see his full length in a mirror, how long must the mirror be at least?",
+   "options": [
+    "40 cm",
+    "50 cm",
+    "60 cm",
+    "100 cm"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৫৫"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-9",
+   "body": "If the mean life of radium is 2341 days, what is its half-life.",
+   "options": [
+    "2341 day",
+    "3341.95 day",
+    "2331.95 day",
+    "1622.95 day"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৬৪"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "Which is the correct electron configuration of Cr?",
+   "options": [
+    "$\\mathrm{1S^{2}2S^{2}2P^{6}3S^{2}3P^{4}4S^{2}}$",
+    "$\\mathrm{1S^{2}2S^{2}2P^{6}3S^{2}3P^{6}3d^{5}4S^{1}}$",
+    "$\\mathrm{1S^{2}2S^{2}2P^{6}3S^{2}3P^{3}3d^{7}4S^{2}}$",
+    "$\\mathrm{1S^{2}2S^{2}2P^{6}3S^{2}3Py^{3}3d^{8}4S^{1}}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৭২"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "What is used for cooling in an NMR machine -",
+   "options": [
+    "He",
+    "Ne",
+    "Ar",
+    "Kr"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৭২"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "With which isotope can the position of a brain tumour be found?",
+   "options": [
+    "Ra -226",
+    "U-238",
+    "Tc-99",
+    "Choice 4"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৭২"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "What type of crystal is graphite?",
+   "options": [
+    "Tetragonal",
+    "Hexagonal",
+    "Monoclinic",
+    "Triclinic"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৭২"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "How much heat does it take to turn white phosphorus into red phosphorus?",
+   "options": [
+    "150°C",
+    "200°C",
+    "250°C",
+    "500°C"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৭৯"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "What is the melting point of sugar?",
+   "options": [
+    "365 k",
+    "388 k",
+    "433 k",
+    "505 k"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৭৯"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "In which of the following does hydrogen bonding have no effect?",
+   "options": [
+    "Ice",
+    "Ammonia",
+    "Water vapour",
+    "Water"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৮০"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "What is the pH of sea water?",
+   "options": [
+    "7.0 ± 0.2",
+    "6.5 ± 0.2",
+    "1 ± 0.2",
+    "9.5 ± 0.1"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৯৮"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "Which of the following elements is present in the largest amount in the Earth's crust?",
+   "options": [
+    "Oxygen",
+    "Sodium",
+    "Aluminium",
+    "Silicon"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৯৯"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "How many molecules of amino acid make up insulin?",
+   "options": [
+    "17",
+    "21",
+    "34",
+    "51"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১০৮"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which is rectified spirit?",
+   "options": [
+    "96% ethanol and 4% water",
+    "93% ethanol and 7% water",
+    "60% ethanol and 40% water",
+    "70% ethanol and 30% water"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১০৮"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "A cow can eat and digest grass because the cow's body has -",
+   "options": [
+    "ɑ glycosidase",
+    "β glycosidase",
+    "ɑ amylase",
+    "β amylopectin"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১০৮"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which is used as a sleep-inducing drug?",
+   "options": [
+    "Iodoform",
+    "Chloroform",
+    "Chloral",
+    "Chloretone"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১০৯"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "What are oils and fats together called?",
+   "options": [
+    "Soap",
+    "Detergent",
+    "Margarine",
+    "Lipid"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১০৯"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "How much $\\mathrm{CaH_{2}}$ will be produced by the reaction of 10 g of Ca and 10 g of $\\mathrm{H_{2}}$?",
+   "options": [
+    "52.5 g",
+    "12.5 g",
+    "10.5 g",
+    "42.5 g"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১২২"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "Which of the following is found in the pure state?",
+   "options": [
+    "NaOH",
+    "$\\mathrm{KMnO_{4}}$",
+    "$\\mathrm{K_{2}Cr_{2}O_{7}}$",
+    "$\\mathrm{Na_{2}S_{2}O_{3.}5}$ H2O"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১২২"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-4",
+   "body": "The electrolyte in a dry cell is -",
+   "options": [
+    "$\\mathrm{ZnCl_{2}}$",
+    "$\\mathrm{NH_{4}Cl}$",
+    "$\\mathrm{CuSO_{4}}$",
+    "$\\mathrm{H_{2}O}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১২৭"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-1",
+   "body": "If matrix A is of order 5×7 and matrix B is of order 7×5, which is the order of the matrix AB?",
+   "options": [
+    "7×7",
+    "5×7",
+    "7×5",
+    "5×5"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৩১"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "What is the angle between the lines $x = 1$ and $y= 1$?",
+   "options": [
+    "45°",
+    "90°",
+    "180°",
+    "0°"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৩৮"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "Which will the polar equation $r = a$ become when changed into a Cartesian equation?",
+   "options": [
+    "$y^{2} = 4ax$",
+    "$x^{2} - y^{2} = a^{2}$",
+    "$y^{2} + 4ax = 0$",
+    "$x^{2}+y^{2} = a^{2}$"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৩৯"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-4",
+   "body": "Which is the equation of the diameter of the circle $x^{2} + y^{2} - 2x + 4y - 31 = 0$ that passes through the point (-2, 3)?",
+   "options": [
+    "$3x + 5y + 1 =0$",
+    "$5x + 3y + 1 =0$",
+    "$2x + 3y + 2 =0$",
+    "$3x + 2y + 3 = 0$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৪৪"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-5",
+   "body": "Which is the number of diagonals of a pentagon?",
+   "options": [
+    "14",
+    "15",
+    "20",
+    "05"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৪৭"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-4",
+   "body": "What is the product of the two non-real cube roots of 27?",
+   "options": [
+    "27",
+    "9",
+    "6",
+    "3"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৭৮"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-5",
+   "body": "If n is a positive even number, which is the middle term in the expansion of $(a+ x)^{n}n$?",
+   "options": [
+    "nth term",
+    "(n+1)th term",
+    "(n/2 + 1)th term",
+    "(n-1)th term"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৮২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "A gene that controls another is called",
+   "options": [
+    "Operator gene",
+    "Regulator gene",
+    "Complementary gene",
+    "Inhibitory gene"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৯৯"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "Who is the father of botany?",
+   "options": [
+    "Carolus Linnaeus",
+    "Aristotle",
+    "Theophrastus",
+    "Leeuwenhoek"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২০০"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "What type of ribosome is found in mitochondria for making enzymes?",
+   "options": [
+    "50S",
+    "60S",
+    "70S",
+    "80S"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২০০"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-2",
+   "body": "Which cell has no power to divide?",
+   "options": [
+    "Follicular cell",
+    "Nerve cell",
+    "Epithelial cell",
+    "Reproductive mother cell"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২০৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-4",
+   "body": "What type of bacteria is needed to rot jute so that its fibre can be separated?",
+   "options": [
+    "Nostoc",
+    "Anabaena",
+    "Clostridium",
+    "Aulosira"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২০৯"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "What is the nature of the ovary of the pumpkin?",
+   "options": [
+    "Superior",
+    "Half-inferior",
+    "Half-superior",
+    "Inferior"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২১৯"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "Eating which pulse causes the disease lathyrism?",
+   "options": [
+    "Soybean",
+    "Grass pea (khesari)",
+    "Pigeon pea",
+    "Lentil"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২১৯"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-8",
+   "body": "What is the tissue that makes up the cambium called?",
+   "options": [
+    "Collenchyma",
+    "Sclerenchyma",
+    "Parenchyma",
+    "Meristem"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২২৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "Which plant carries out photosynthesis with its stem instead of its leaves?",
+   "options": [
+    "Banana plant",
+    "Maize",
+    "Onion",
+    "Prickly pear (fonimonsha)"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২২৯"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-10",
+   "body": "Which is an example of a short-day plant?",
+   "options": [
+    "Tomato",
+    "Radish",
+    "Sunflower",
+    "Mango"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৩৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-10",
+   "body": "The potato is a kind of modified -",
+   "options": [
+    "Root",
+    "Stem",
+    "Leaf",
+    "Flower"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৩৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-11",
+   "body": "In the tissue culture process, the method of making haploid plants is called -",
+   "options": [
+    "Callus culture",
+    "Meristem culture",
+    "Shoot tip culture",
+    "Anther culture"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৩৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-12",
+   "body": "For the environment and other needs, what percentage of a country should be forest?",
+   "options": [
+    "10",
+    "25",
+    "50",
+    "75"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৩৯"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-12",
+   "body": "Which of the following is a consumer at the primary, secondary and tertiary levels?",
+   "options": [
+    "Bird",
+    "Tiger",
+    "Goat",
+    "Human"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৩৯"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-2",
+   "body": "What type are the scales of the rui fish?",
+   "options": [
+    "Cycloid",
+    "Ctenoid",
+    "Placoid",
+    "Ganoid"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৪৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-2",
+   "body": "Which type of nematocyst helps hold prey by coiling round it?",
+   "options": [
+    "Stereoline glutinant",
+    "Streptoline glutinant",
+    "Volvent",
+    "Stenotele"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৪৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-3",
+   "body": "Which enzyme is secreted from the pancreas?",
+   "options": [
+    "Pepsinogen",
+    "Ptyalin",
+    "Trypsin",
+    "Rennin"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৫২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-3",
+   "body": "What is the amount of protein in mother's milk?",
+   "options": [
+    "1.63",
+    "3.80",
+    "2.43",
+    "4.40"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৫২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "body": "What is the amount of haemoglobin in each red blood cell?",
+   "options": [
+    "10 picograms",
+    "20 picograms",
+    "29 picograms",
+    "31 picograms"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৫৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "body": "Which is the place where the stimulus for the contraction and relaxation of the heart starts?",
+   "options": [
+    "Sino-atrial node",
+    "Atrio-ventricular node",
+    "Bundle of His",
+    "Purkinje fibres"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৫৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "body": "Which of the following plants is used to control high blood pressure?",
+   "options": [
+    "Albizia lebbeck",
+    "Calamus rotang",
+    "Rauvolfia serpentina",
+    "Centella asiatica"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৫৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-6",
+   "body": "In which part of the nephron is glucose reabsorbed?",
+   "options": [
+    "Loop of Henle",
+    "Proximal convoluted tubule",
+    "Distal convoluted tubule",
+    "Collecting duct"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৬০"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-7",
+   "body": "Which type of connective tissue helps make ligaments?",
+   "options": [
+    "Areolar tissue",
+    "White fibrous tissue",
+    "Yellow fibrous tissue",
+    "Adipose tissue"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৬২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-7",
+   "body": "Which type of cartilage is seen at the heads of the humerus and femur?",
+   "options": [
+    "Hyaline",
+    "Elastic",
+    "White fibrous",
+    "Calcified"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৬২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-7",
+   "body": "About what percentage of the body's calcium is stored in bone?",
+   "options": [
+    "67%",
+    "77%",
+    "87%",
+    "97%"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৬২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-7",
+   "body": "Which causes sudden dizziness?",
+   "options": [
+    "Cupula",
+    "Saccule",
+    "Sacculus",
+    "Ampulla"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৬২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "Which is not a feature of hormones?",
+   "options": [
+    "Secreted from ductless glands",
+    "Carried by the blood",
+    "Usually protein substances",
+    "Do not work as chemical coordinators"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৬৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "Into how many main parts is the human brain divided?",
+   "options": [
+    "Two parts",
+    "Three parts",
+    "Four parts",
+    "No parts"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৬৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "What is the other name of the voluntary nervous system?",
+   "options": [
+    "Somatic nervous system",
+    "Autonomic nervous system",
+    "Samanya nervous system",
+    "Feral nervous system"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৬৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-11",
+   "body": "The phenotypic ratio in the second generation of a Mendelian dihybrid cross is -",
+   "options": [
+    "3:1",
+    "1:2:1",
+    "9:3:4",
+    "9:3:3:1"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৭১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-11",
+   "body": "From which language does the word fossil come?",
+   "options": [
+    "Greek",
+    "Latin",
+    "German",
+    "English"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৭১"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Japanese goods are cheap -- Here the word \" Japanese \" is a --",
+   "options": [
+    "Possessive adjective",
+    "Demonstrative adjective",
+    "distributive adjective",
+    "Proper adjective"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৭৪"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-3",
+   "body": "Which one among the following is the single word for \" one who rules at his own sweet will \" -?",
+   "options": [
+    "Bureaucrat",
+    "Democrat",
+    "Aristocrat",
+    "Autocrat"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৭৬"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-3",
+   "body": "Choose the appropriate phrase from below to fill in the blank in \" He is English \" and fill in circle",
+   "options": [
+    "fair",
+    "Storng and stout",
+    "at one's finger's end",
+    "at home in"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৭৬"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-3",
+   "body": "A personal letter has --",
+   "options": [
+    "three parts",
+    "four parts",
+    "five parts",
+    "six parts"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৭৬"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-4",
+   "body": "William wordsworth is a poet of --",
+   "options": [
+    "Elizabethan period",
+    "Romantic period",
+    "Victorian period",
+    "Modern period"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৭৯"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Fill in the blank with the appropriate word of the sentence. He got used to cricket in the morning.",
+   "options": [
+    "play",
+    "to play",
+    "played",
+    "playing"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৮৫"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Which sentence is correct --",
+   "options": [
+    "He had left before I came",
+    "He left before I had come",
+    "He had left before I had come",
+    "He left before I came"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৮৭"
+  }
+ ]
+}

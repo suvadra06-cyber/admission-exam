@@ -1,0 +1,1941 @@
+{
+ "set": {
+  "id": "agri-syl-1314-en",
+  "uni": "agri",
+  "unit": "SylaU",
+  "year": 2013,
+  "label": "Sylhet Agricultural University (SylAU) 2013-14",
+  "source": "Agri, BAU, CVASU, SAU, SylaU Question Bank (students.bd)",
+  "origin": "past",
+  "live": true,
+  "pattern": {
+   "lang": "en"
+  }
+ },
+ "questions": [
+  {
+   "subject": "phy",
+   "chapter": "p1-3",
+   "body": "A rocket explodes 6 seconds after it is fired. If the rocket is fired at 45° to the horizontal, at what greatest height will it explode?",
+   "options": [
+    "176.4 m",
+    "196.6 m",
+    "232.5 m",
+    "236.4 m"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৯"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-3",
+   "body": "If a body is thrown at 30° with a velocity of $\\mathrm{60ms^{-1}}$, how long will it take to come back to the ground -",
+   "options": [
+    "30s",
+    "25 s",
+    "20 s",
+    "6.12 s"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৯"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "How much force must be applied to a body of mass 36 Kg so that its velocity increases by 15 km per hour in one minute?",
+   "options": [
+    "1.5 N",
+    "2 N",
+    "2.5 N",
+    "3 N"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৫"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "Which is the unit of torque?",
+   "options": [
+    "Nm",
+    "N/m",
+    "dyne/ cm",
+    "N/ms"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৫"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "A body has a mass of 10 pounds and is 5 feet from the axis of rotation. Its moment of inertia is --",
+   "options": [
+    "50 pound ft${}^{2}$",
+    "200 pound ft${}^{2}$",
+    "250 pound ft${}^{2}$",
+    "500 pound ft${}^{2}$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৬"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "The vector product of the radius vector of a rotating particle and the force acting on it is called --",
+   "options": [
+    "Moment of inertia",
+    "Torque",
+    "Angular momentum",
+    "Angular acceleration"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৬"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "body": "If a ripe mango weighing 500 gm falls straight down from a branch of a tree 100 m high, its kinetic energy at the moment it touches the ground will be -- [g = 9.8 $\\mathrm{ms^{-2}}$ ]",
+   "options": [
+    "490 J",
+    "49 × $10^{4}$ J",
+    "980 J",
+    "500 J"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২০"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-6",
+   "body": "The dimension and value of the gravitational constant G are respectively -",
+   "options": [
+    "$[L^{2}M^{-1}T^{-2}]$; 6.673 x $10^{-10}$ $\\mathrm{Nm^{2}}$ $\\mathrm{kg^{-2}}$",
+    "$[L^{3}M^{-1}T^{-2}]$; 6.673 x $10^{-11}$ $\\mathrm{Nm^{2}}$ $\\mathrm{kg^{-2}}$",
+    "$[L^{3}M^{-1}T^{-1}]$; 6.673 x $10^{-11}$ $\\mathrm{Nm^{2}}$ $\\mathrm{kg^{-2}}$",
+    "$[L^{3}M^{-1}T^{-1}]$; 66.73 x $10^{-11}$ $\\mathrm{Nm^{2}}$ $\\mathrm{kg^{-2}}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৩"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-7",
+   "body": "The property of liquids used to calm a rough sea is -",
+   "options": [
+    "Viscosity",
+    "Surface tension",
+    "Conductivity",
+    "Specific gravity"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৭"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-7",
+   "body": "What is the coefficient of viscosity of benzene?",
+   "options": [
+    "1.1 x $10^{3}$",
+    "0.2 x $10^{3}$",
+    "1.5 x $10^{3}$",
+    "0.7 x $10^{-3}$"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৭"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-8",
+   "body": "The length of a seconds pendulum on the Earth's surface is 100 cm. The length of a pendulum that swings 20 times a minute on Earth will be --",
+   "options": [
+    "120 cm",
+    "180 cm",
+    "225 cm",
+    "240 cm"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৩০"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-9",
+   "body": "A radio station broadcasts on a wavelength of 300 m. What is its frequency?",
+   "options": [
+    "1 Hz",
+    "300 kHz",
+    "1 kHz",
+    "1 MHz"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৩৩"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-9",
+   "body": "The colour of a laser made from ruby is -",
+   "options": [
+    "Green",
+    "Red",
+    "Orange",
+    "Bluish green"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৩৩"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-9",
+   "body": "If a poultry farm owner increases the number of chickens on the farm from 500 to 2000, the sound intensity level of the farm will increase by -",
+   "options": [
+    "6 dB",
+    "8 dB",
+    "16 dB",
+    "20 dB"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৩৪"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-10",
+   "body": "At the same temperature Kuakata feels more uncomfortable than Sylhet because --",
+   "options": [
+    "Sylhet is higher above sea level than Kuakata",
+    "Sylhet is far away from the sea",
+    "Sylhet is further from the equator",
+    "None of these"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৩৬"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "For a diatomic gas, Cp − Cv is",
+   "options": [
+    "1.67",
+    "1.4",
+    "1.33",
+    "1.11"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৪০"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "How many calories of heat are needed to raise 10 grams of water from 4°C to 14°C?",
+   "options": [
+    "10 Calories",
+    "14 Calories",
+    "100 Calories",
+    "140 Calories"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৪০"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "A Carnot engine works between the freezing point and the boiling point of water. What is the efficiency of the engine?",
+   "options": [
+    "100%",
+    "0%",
+    "26.8%",
+    "28.6%"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৪০"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "The efficiency of an engine working between 27°C and 227°C will be --",
+   "options": [
+    "25%",
+    "50%",
+    "60%",
+    "40%"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৪১"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "A thermometer that can measure temperatures down to -250°C is called --",
+   "options": [
+    "Thermistor",
+    "Thermocouple",
+    "Liquid thermometer",
+    "Resistance thermometer"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৪২"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-2",
+   "body": "The electric field intensity at a point 100cm away from a 100C charge in air will be -",
+   "options": [
+    "9 x $10^{12}$ $NC^{-1}$",
+    "9 x $10^{11}$ $NC^{-1}$",
+    "9 x $10^{10}$ $NC^{-1}$",
+    "9 x $10^{-12}$ $NC^{-1}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৪৫"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-3",
+   "body": "An electric supply line supplies 230V 5 A. How many 100 W electric bulbs connected in parallel can be lit on this supply line?",
+   "options": [
+    "15",
+    "14",
+    "13",
+    "11"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৪৮"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-3",
+   "body": "A standard resistance of 20Ω is placed in the left gap of a metre bridge and an unknown resistance in the right gap. If the null point is found 0.2 m from the left end, the unknown resistance will be --",
+   "options": [
+    "20 Ω",
+    "40 Ω",
+    "60 Ω",
+    "80 Ω"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৪৮"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-3",
+   "body": "In a house 2 bulbs of 18W, 2 bulbs of 32W and 1 fan of 80W run for 5.5 hours every day. How many units of electricity will be used in 1 month?",
+   "options": [
+    "27 K-Wh",
+    "29.7K-Wh",
+    "297 K-Wh",
+    "30 K-Wh"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৪৮"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-6",
+   "body": "How far from a concave mirror of focal length 27 cm must an object be placed so that the image is three times the size of the object?",
+   "options": [
+    "18 cm",
+    "27 cm",
+    "36 cm",
+    "181 cm"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৫৫"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-6",
+   "body": "The intensity of sound, with the distance from the source, is -",
+   "options": [
+    "Directly proportional",
+    "Inversely proportional to the square",
+    "Directly proportional to the square",
+    "None of these"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৫৬"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-6",
+   "body": "A real image formed by a lens is twice the size of the object and is 120cm from the lens. What is the power of the lens?",
+   "options": [
+    "2.00D",
+    "2.25 D",
+    "2.50 D",
+    "-2.50 D"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৫৬"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-6",
+   "body": "If the refractive indices of water and glass are 1.33 and 1.5 respectively, what is the speed of light in glass? {the speed of light in water is 2.28 x $10^{8}$ $\\mathrm{ms^{-1}}$ }",
+   "options": [
+    "2.02 x $10^{6}$ $\\mathrm{ms^{-1}}$",
+    "2.02 x $10^{8}$ $\\mathrm{ms^{-1}}$",
+    "20.2 x $10^{8}$ $\\mathrm{ms^{-1}}$",
+    "20200 $\\mathrm{ms^{-1}}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৫৬"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-6",
+   "body": "The mirror a doctor uses to examine the eyes, nose and throat is -",
+   "options": [
+    "Concave",
+    "Convex",
+    "Biconvex",
+    "Concavo-convex"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৫৬"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-8",
+   "body": "At the age of 35 an astronaut went on a space journey in a spaceship moving at 1.8 x $10^{8}$ $\\mathrm{ms^{-1}}$. If by Earth's reckoning he spent 30 years in space, what will his age be?",
+   "options": [
+    "65 Year",
+    "62 Year",
+    "59 Year",
+    "55 Year"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৬২"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-9",
+   "body": "If 1 kg of mass is lost in the fission process of an atomic bomb, the energy released will be -",
+   "options": [
+    "9 × $\\mathrm{10^{16}J}$",
+    "9 × $\\mathrm{10^{19}J}$",
+    "4.5 × $\\mathrm{10^{19}J}$",
+    "3 × $\\mathrm{10^{16}J}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৬৪"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-10",
+   "body": "Convert $(0.875)_{10}$ into binary.",
+   "options": [
+    "(0. $101)_{2}$",
+    "$(0.111)_{2}$",
+    "$(0.100)_{2}$",
+    "None of these"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৬৭"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-1",
+   "body": "Aqua regia reacts with gold to form -",
+   "options": [
+    "Cl",
+    "$\\mathrm{AuCl_{2}}$",
+    "$\\mathrm{AuCl_{3}}$",
+    "$\\mathrm{HAuCl_{4}}$"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৬৮"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "In each arrangement of a crystal there are some empty spaces, which are called -",
+   "options": [
+    "Simple cubic voids",
+    "Octahedral voids",
+    "Tetrahedral voids",
+    "All of these."
+   ],
+   "answer": 2,
+   "source": "পৃ. ৭৩"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which is a coordination compound with coordination number 6?",
+   "options": [
+    "$\\mathrm{[Cu(NH_{3})_{4}]Cl_{2}}$",
+    "$\\mathrm{[Fe(H_{2}O)_{4}]Cl}$",
+    "$\\mathrm{[Ag(NH_{3})_{2}]Cl_{2}}$",
+    "$\\mathrm{[Co(NH_{3})_{6}]Cl_{3}}$"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৮০"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which is the correct order of the alkali metals?",
+   "options": [
+    "Cs >Rb>K>Na>Li",
+    "Na>K>Cs>Rb>Li",
+    "Cs>K> Rb> Na>Li",
+    "Rb>Cs>K> Li>Na"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৮১"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which is kieselguhr?",
+   "options": [
+    "$\\mathrm{SiO_{2}}$",
+    "SiO",
+    "$\\mathrm{SiO_{3}}$",
+    "$\\mathrm{SiO_{2}.5H_{2}O}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৮১"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "What type of hybridisation takes place in graphite?",
+   "options": [
+    "sp",
+    "$sp^{2}$",
+    "$sp^{3}$",
+    "$spd^{2}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৮১"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Element number 111 approved by IUPAC is -",
+   "options": [
+    "Caesium",
+    "Roentgenium",
+    "Francium",
+    "Radon"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৮২"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "The order of electronegativity of Cl, I, F, Br is -",
+   "options": [
+    "Cl>I>F>Br",
+    "F>Cl>I>Br",
+    "F>Cl>Br>I",
+    "CL>F>Br>I"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৮২"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "The gas used in colourful decorative lighting is -",
+   "options": [
+    "He",
+    "Ne",
+    "Xe",
+    "Rn"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৮২"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Rock salt is the name for -",
+   "options": [
+    "NaCl",
+    "KCl",
+    "LiCl",
+    "$\\mathrm{CaCl_{2}}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৮২"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "If the hydrogen ion concentration in a fruit juice is 3.3 × $\\mathrm{10^{-2}M}$, the pH of that juice is.",
+   "options": [
+    "2.00",
+    "1.48",
+    "4.48",
+    "2.18"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৯০"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "If the initial concentration in a first-order reaction takes 15 min to fall from 0.62 M to 0.52M, the half-life of the reaction will be -",
+   "options": [
+    "5.92 min",
+    "29.6 min",
+    "95.2 min",
+    "59.2 min"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৯০"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "What is the integral heat of solution of $\\mathrm{H_{2}SO_{4}}$ in 1 mol of water?",
+   "options": [
+    "-35.5 kJ",
+    "-30.5 kJ",
+    "30.5 kJ",
+    "-37.5 kJ"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৯১"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-5",
+   "body": "Formalin is -",
+   "options": [
+    "40% formic acid",
+    "40% formaldehyde",
+    "10% formic acid",
+    "4% formaldehyde"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৯৪"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "If a 5L balloon is heated from 25°C to 50°C, what will its new volume be?",
+   "options": [
+    "5.4L",
+    "5.5L",
+    "6.5l",
+    "10L"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১০০"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "Which of the following electron configurations is not correct for a ground-state atom?",
+   "options": [
+    "Ca(20) - $\\mathrm{1s^{2}2s^{2}2p^{6}3s^{2}3p^{6}4s^{2}}$",
+    "P(15) - $\\mathrm{1s^{2}2s^{2}2p^{6}3s^{2}3p^{1}4s^{2}}$",
+    "Fe(26) - $\\mathrm{1s^{2}2s^{2}2p^{6}3s^{2}3p^{6}3d^{6}4s^{2}}$",
+    "Cu(29) - $\\mathrm{[Ar]3d^{10}4s^{1}}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১০০"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "Which of the following is producer gas?",
+   "options": [
+    "$\\mathrm{CO+3H_{2}}$",
+    "$\\mathrm{C_{4}H_{10}}$",
+    "$\\mathrm{CO+N_{2}}$",
+    "$\\mathrm{COCl_{2}}$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১০০"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "Which has a vapour density of 17 -",
+   "options": [
+    "$\\mathrm{H_{2}O}$",
+    "$\\mathrm{H_{2}S}$",
+    "$\\mathrm{O_{2}}$",
+    "$\\mathrm{SO_{2}}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১০০"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "An excess of which of the following in the air causes acid rain -",
+   "options": [
+    "$\\mathrm{SO_{2}}$",
+    "$\\mathrm{NO_{2}}$",
+    "$\\mathrm{HNO_{3}}$",
+    "All"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১০০"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "The IUPAC name of the compound $\\mathrm{(CH_{3})_{2}CH-CH(OH)-CH_{3}}$ is -",
+   "options": [
+    "1,3 dimethyl 1 propanol",
+    "3 methyl 2 butanol",
+    "2, 2 dimethyl 1 propanol",
+    "3 methyl 2 propanol"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১০৯"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Passing ethyl alcohol vapour over activated alumina at 250°C gives -",
+   "options": [
+    "$\\mathrm{CH_{4}}$",
+    "$\\mathrm{CH_{3}-CH_{2}}$",
+    "$\\mathrm{CH_{2}=CH_{2}}$",
+    "CH-CH"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১১০"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which acid cannot be made with a Grignard reagent?",
+   "options": [
+    "Benzoic acid",
+    "Acetic acid",
+    "Toluic acid",
+    "Formic acid"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১১১"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "The IUPAC name of the compound $\\mathrm{(CH_{3})_{2}CH-CH(OH)-CH_{3}}$ is -",
+   "options": [
+    "1,3 dimethyl-1 propanol",
+    "3-methyl-2 butanol",
+    "2,2-dimethyl 1-propanol",
+    "3-methyl-2 propanol"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১১১"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "The order of reactivity in an $\\mathrm{S_{N}1}$ substitution reaction is -",
+   "options": [
+    "3°R>2°R>1°RX",
+    "$\\mathrm{CH_{2}x}$>1°RX>2°RX",
+    "$\\mathrm{CH_{3}X}$>2°RX>1°RX",
+    "None"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১১১"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which acid cannot be made with a Grignard reagent?",
+   "options": [
+    "Benzoic acid",
+    "Acetic acid",
+    "Toluic acid",
+    "Formic acid"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১১২"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "When 0.5g of propanol is oxidised in a combustion tube, 0.6g of water and 1.091g of carbon dioxide are obtained. What is the percentage of hydrogen?",
+   "options": [
+    "13.3",
+    "27.4",
+    "59.4",
+    "72.6"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১২২"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "A compound has 40% carbon, 6.67% hydrogen, 53.33% oxygen and a molecular weight of 180. Its molecular formula is -",
+   "options": [
+    "$\\mathrm{C_{6}}$ $\\mathrm{H_{12}O_{6}}$",
+    "$\\mathrm{C_{2}H_{5}OH}$",
+    "$\\mathrm{CH_{3}-CH_{2}-CH_{2}-OH}$",
+    "$\\mathrm{CH_{3}-CH_{2}OH}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১২৩"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "The oxidation number of cobalt in the compound $\\mathrm{Na_{3}[CO(NO_{2})_{6}]}$ is -",
+   "options": [
+    "+6",
+    "+4",
+    "+3",
+    "+1"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১২৩"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "If $\\mathrm{375cm^{3}}$ of 0.4M $\\mathrm{Ca(OH)_{2}}$ solution is needed to neutralise 200ml of a 0.5M solution of an acid, the basicity of the acid will be -",
+   "options": [
+    "3",
+    "4",
+    "6",
+    "200"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১২৪"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-4",
+   "body": "For how long must a current of 1.5A be passed through molten AlCl3 electrolyte to deposit 1.6g of Al metal at the cathode?",
+   "options": [
+    "2.0hrs",
+    "3.0 hrs",
+    "3.2 hrs",
+    "1.5 hrs"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১২৮"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-4",
+   "body": "The electron volt is the unit of what?",
+   "options": [
+    "Potential",
+    "Refraction",
+    "Energy",
+    "Power"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১২৮"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-4",
+   "body": "If a current of 5.0A is passed through $\\mathrm{CuSO_{4}}$ solution for one hour, how much copper will be deposited at the cathode by electrolysis?",
+   "options": [
+    "5.922g",
+    "6.01g",
+    "59.22g",
+    "95.22g"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১২৮"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-4",
+   "body": "Electrons needed to turn 1 mol of silver ions into atoms will be -",
+   "options": [
+    "60.22 x $10^{23}$",
+    "60.22 x $10^{22}$",
+    "60.22 x $10^{21}$",
+    "6.022 x $10^{23}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১২৮"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-5",
+   "body": "At what temperature and pressure is the reaction carried out to make urea fertiliser?",
+   "options": [
+    "120°–140°C and 30-50atm pressure",
+    "120°-140°C and 100-300atm pressure",
+    "170° - 220°C and 90-150atm pressure",
+    "170°-200°C and 100-300atm pressure"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১২৯"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-5",
+   "body": "Which is the raw material for making melamine?",
+   "options": [
+    "$\\mathrm{NH_{2}CH_{2}NH}$",
+    "$\\mathrm{NH_{2}CONH_{2}}$",
+    "$\\mathrm{NH_{2}}$ $\\mathrm{CH_{2}}$ $\\mathrm{NH_{2}}$",
+    "$\\mathrm{NH_{2}-CH(OH)-CH_{2}}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১২৯"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-5",
+   "body": "Which is the raw material for the production of melamine?",
+   "options": [
+    "$\\mathrm{NH_{2}CH_{2}NH}$",
+    "$\\mathrm{NH_{2}CONH_{2}}$",
+    "$\\mathrm{NH_{2}CH_{2}NH_{2}}$",
+    "$\\mathrm{NH_{2}-CH(OH)-CH_{2}}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৩০"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-1",
+   "body": "If matrix A is of order 3 × 2 and B is of order 2 × 4, what is the order of AB?",
+   "options": [
+    "3 × 4",
+    "2 × 2",
+    "3 × 2",
+    "4 × 2"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৩১"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "What are the coordinates of the point where the line through (3,4) and (7,8) meets the perpendicular through its midpoint?",
+   "options": [
+    "(5,6)",
+    "(-5,-6)",
+    "(-5,6)",
+    "(5,-6)"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৩৯"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "Which is the equation of the line through the origin perpendicular to the line $4x-3y+11=0$?",
+   "options": [
+    "$3x+4y=0$",
+    "$3x-4y=0$",
+    "$4x+3y=0$",
+    "$x+3y=0$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৩৯"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "In which quadrant does the point (1,-5) lie?",
+   "options": [
+    "First",
+    "Second",
+    "Third",
+    "Fourth"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৩৯"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "Which is the centroid of the triangle formed by A (3, -5), B (-7, 4) and C (10, -2)?",
+   "options": [
+    "(2, 1)",
+    "(-2, 1)",
+    "(-2, -1)",
+    "(2, -1)"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৪০"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "In which quadrant does the point (1, -7) lie?",
+   "options": [
+    "First",
+    "Second",
+    "Third",
+    "Fourth"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৪০"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-4",
+   "body": "If the circle $x^{2}+y^{2}-4x+6y+c= 0$ touches the y-axis, what will the value of c be?",
+   "options": [
+    "4",
+    "-4",
+    "6",
+    "9"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৪৪"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-5",
+   "body": "There are three letter boxes in an area. In how many ways can a person post four letters in the boxes?",
+   "options": [
+    "3",
+    "27",
+    "81",
+    "4"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৪৭"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-5",
+   "body": "Rahim and Rafi have 8 and 10 books respectively. In how many ways can they exchange one book for one book?",
+   "options": [
+    "100",
+    "80",
+    "120",
+    "60"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৪৭"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-5",
+   "body": "How many diagonals does a polygon with 12 sides have?",
+   "options": [
+    "66",
+    "72",
+    "54",
+    "80"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৪৮"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-8",
+   "body": "If $f(x)= x^{2}+1$; $x>1,x^{2}-1$:x ≤1, what is the value of f(-3)?",
+   "options": [
+    "-8",
+    "8",
+    "-10",
+    "10"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৫৭"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-1",
+   "body": "If A = { 3, 4, 5, 6 }, how many proper subsets does set A have?",
+   "options": [
+    "12",
+    "14",
+    "16",
+    "None of these"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৭৩"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-3",
+   "body": "Which is the conjugate complex number of 3i + 2?",
+   "options": [
+    "$\\sqrt{13}$",
+    "- 3i + 2",
+    "3i - 2",
+    "13"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৭৬"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-5",
+   "body": "Which term is the middle term in the expansion of $(a - x)^{20}$?",
+   "options": [
+    "10th",
+    "11th",
+    "12th",
+    "13th"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৮৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "Which chemical substance is absent in DNA?",
+   "options": [
+    "Phosphate",
+    "Nitrogenous base",
+    "Ribose",
+    "De-oxiribose"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২০০"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "What percentage of protoplasm is water?",
+   "options": [
+    "20-40%",
+    "30-60%",
+    "50-70%",
+    "70-90%"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২০০"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-2",
+   "body": "In which stage of meiotic cell division are chiasmata seen?",
+   "options": [
+    "Zygotene",
+    "Leptotene",
+    "Diplotene",
+    "Diakinesis"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২০৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-3",
+   "body": "An enzyme that changes the configuration of a substrate is called -",
+   "options": [
+    "Transferase",
+    "Epimerase",
+    "Isomerase",
+    "Carboxylase"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২০৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-4",
+   "body": "HIV attacks the human body's -",
+   "options": [
+    "Red blood cells",
+    "White blood cells",
+    "Platelets",
+    "Stomach"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২১০"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-4",
+   "body": "How long do the gametes of Plasmodium live in human blood?",
+   "options": [
+    "3",
+    "6",
+    "5",
+    "7"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২১০"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-4",
+   "body": "The tobacco mosaic virus was isolated and crystallised by -",
+   "options": [
+    "Stanley",
+    "Dmitri Iwanowsky",
+    "Pirie",
+    "Bawden"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২১০"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-4",
+   "body": "How many days is the incubation period of Plasmodium malariae?",
+   "options": [
+    "18-40",
+    "12-20",
+    "15-18",
+    "11-20"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২১০"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-5",
+   "body": "Green mould is the name for -",
+   "options": [
+    "Saccharomyces",
+    "Saprolegnia",
+    "Agaricus",
+    "Penicillium"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২১৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-5",
+   "body": "How many layers make up the cell wall of Spirogyra?",
+   "options": [
+    "Three",
+    "Two",
+    "One",
+    "None of these"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২১৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-5",
+   "body": "The name of the alga whose cell wall contains silica and has valves is -",
+   "options": [
+    "Naviculla",
+    "Spirogyra",
+    "Sargassum",
+    "Polysiphonia"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২১৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-5",
+   "body": "What is used to make citric acid, fumaric acid and oxalic acid -",
+   "options": [
+    "Agaricus",
+    "Penicillium",
+    "Saprolegnia",
+    "None"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২১৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-6",
+   "body": "Where is the pollinium found?",
+   "options": [
+    "Orchidaceae",
+    "Graminae",
+    "Rubiaceae",
+    "Solanaceae"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২১৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "A woody herb is -",
+   "options": [
+    "A soft climbing plant",
+    "Tossa jute",
+    "Taro",
+    "Water hyacinth"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২১৯"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "Delonix regia is the scientific name of which?",
+   "options": [
+    "Krishnachura (flame tree)",
+    "Ashoka",
+    "Pigeon pea",
+    "Kalkasunda"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২১৯"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "Which of the following is not an orchid?",
+   "options": [
+    "Cymbidium aloifolium",
+    "Aerides odorata",
+    "Nerium oleander",
+    "Gloriosa superba"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২১৯"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-8",
+   "body": "The substance that builds up in winter and largely closes the pores of the sieve plates of plant tissue, so that the movement of food also falls, is --",
+   "options": [
+    "Phloos",
+    "Callose",
+    "Bast fiber",
+    "Cellulose"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২২৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "The name of the stimulating substance produced under the effect of photoperiodic induction is --",
+   "options": [
+    "Auxin",
+    "Ethylene",
+    "Cytokinin",
+    "Florigen"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২২৯"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "What is NADP?",
+   "options": [
+    "An enzyme",
+    "Coenzyme",
+    "Vitamin",
+    "Hormone"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২২৯"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "The stomata of plants are fully open -",
+   "options": [
+    "6-8 in the morning",
+    "10-11 in the morning",
+    "3-5 in the afternoon",
+    "At night"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৩০"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-10",
+   "body": "In which seed is an aril found?",
+   "options": [
+    "Mango",
+    "Banana",
+    "Jackfruit",
+    "Nutmeg"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৩৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-10",
+   "body": "Which is a day-neutral plant?",
+   "options": [
+    "Potato",
+    "Water spinach (kolmi shak)",
+    "Lettuce",
+    "Tomato"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৩৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-10",
+   "body": "Which vitamin is present in super rice?",
+   "options": [
+    "Vit - A",
+    "Vit - B",
+    "Vit-C",
+    "Vit-D"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৩৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-11",
+   "body": "A feature of the seedlings produced by meristem culture in the tissue culture method is -",
+   "options": [
+    "Resisting disease",
+    "Being free of disease",
+    "Being diseased",
+    "Controlling disease"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৩৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-11",
+   "body": "The sheep named Dolly was born by the cloning method -",
+   "options": [
+    "1990",
+    "1995",
+    "1996",
+    "1999"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৩৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-11",
+   "body": "What is used to cut plasmid DNA -",
+   "options": [
+    "Amylase enzyme",
+    "Protease enzyme",
+    "Restriction enzyme",
+    "Cellulose enzyme"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৩৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-11",
+   "body": "What is produced by biotechnology using E.coli -",
+   "options": [
+    "Vitamin",
+    "Protein",
+    "Insulin",
+    "Fat"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৩৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-12",
+   "body": "Organisms living in the soil layer under water are called -",
+   "options": [
+    "Biomass",
+    "Benthos",
+    "Syston",
+    "Zooplankton"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৪০"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-12",
+   "body": "The platypus is an animal of which geographic region -",
+   "options": [
+    "Oriental",
+    "Neotropical",
+    "Australian",
+    "Ethiopian"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৪০"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-12",
+   "body": "Which of the following plants shows viviparous germination?",
+   "options": [
+    "Mango",
+    "Goran",
+    "Coconut",
+    "Shatamuli"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৪০"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-12",
+   "body": "The name of the pearl-producing oyster is -",
+   "options": [
+    "Pila",
+    "Pelium",
+    "Pinctada",
+    "Dentalium"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৪০"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-12",
+   "body": "Which of the following is a submerged plant?",
+   "options": [
+    "Hydrilla",
+    "Utricularia",
+    "Najas",
+    "All of these"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৪০"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "What is the scientific name of the national bird of Bangladesh?",
+   "options": [
+    "passer domesticus",
+    "Copsychus saularis",
+    "Columba livia",
+    "Corvus splendens"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৪৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-2",
+   "body": "Which type of nematocyst helps hold prey by coiling round it?",
+   "options": [
+    "Stereoline glutinant",
+    "Streptoline glutinant",
+    "Volvent",
+    "Stenotele"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৪৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-2",
+   "body": "Which cell is not seen in the epidermis of Hydra?",
+   "options": [
+    "Sensory cell",
+    "Flame cell",
+    "Gland cell",
+    "Germ cell"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৪৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-2",
+   "body": "How many teeth are there in the gizzard of the cockroach?",
+   "options": [
+    "2",
+    "6",
+    "4",
+    "8"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৪৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-2",
+   "body": "In the cockroach, by which process do only the rays coming in vertically form an image on the cornea?",
+   "options": [
+    "Apposition",
+    "Superposition",
+    "Binocular",
+    "Monocular"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৪৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-3",
+   "body": "Where is glucose stored after being turned into glycogen?",
+   "options": [
+    "Kidney",
+    "Liver",
+    "Lungs",
+    "Pancreas"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৫৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-3",
+   "body": "The name of the last layer, from outside to inside, of the wall of the small intestine is -",
+   "options": [
+    "Circular muscle layer",
+    "Longitudinal muscle layer",
+    "Mucosa",
+    "Submucosa"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৫৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "body": "Which scientist discovered the Rh antigen in human red blood cells?",
+   "options": [
+    "Landsteiner",
+    "Wiener",
+    "Ian Wilmut",
+    "Both A and B"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৫৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-6",
+   "body": "The fold on the concave part of the kidney is called -",
+   "options": [
+    "Sinus",
+    "Capsule",
+    "Hilum",
+    "Medulla"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৬০"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-7",
+   "body": "The movable part between the atlas and the axis of the human spine is called -",
+   "options": [
+    "Pivot",
+    "Hige",
+    "Sinchondrosis",
+    "Syphysis"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৬২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-7",
+   "body": "The glenoid cavity is found in -",
+   "options": [
+    "Hind limb",
+    "Fore limb",
+    "Pelvic girdle",
+    "Typical vertebra"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৬২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-7",
+   "body": "Tissue whose cells contain myosin is called -",
+   "options": [
+    "Connective tissue",
+    "Muscle tissue",
+    "Epithelial tissue",
+    "Nervous tissue"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৬২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-7",
+   "body": "Which is not part of the appendicular skeleton of the human body?",
+   "options": [
+    "Sternum",
+    "Scapula",
+    "Pubis",
+    "Humerus"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৬৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-7",
+   "body": "The joint of the tibia and fibula is -",
+   "options": [
+    "Suture",
+    "Gomphosis",
+    "Synchondrosis",
+    "Syndesmosis"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৬৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "The work of the spinal accessory nerve of the human body is -",
+   "options": [
+    "Moving the tongue",
+    "Moving the stomach",
+    "Moving the mouth cavity",
+    "Moving the head and shoulders"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৬৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "The name of the chemical that works as a neurotransmitter of the eye is -",
+   "options": [
+    "Rudhopsin",
+    "Dopamine",
+    "Rhodopsin",
+    "None of these"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৬৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "Where is oestrogen made?",
+   "options": [
+    "Testis",
+    "Ovary",
+    "Pancreas",
+    "Kidney"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৬৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-9",
+   "body": "In which animal is the macrolecithal ovum found?",
+   "options": [
+    "Amphibian",
+    "Bird",
+    "Human",
+    "Echinoderm"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৬৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-11",
+   "body": "What is the phenotypic ratio due to incomplete dominance?",
+   "options": [
+    "2 : 1",
+    "9 : 7",
+    "1 : 2 : 1",
+    "2 : 1 : 1"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৭২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-11",
+   "body": "The theory of natural selection was explained by",
+   "options": [
+    "Thomas Henely Huxley",
+    "Gregor Johann Mendel",
+    "Charles Robert Darwin",
+    "Hara Gobinda Khorana"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৭২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-11",
+   "body": "The visible traits of an organism are called -",
+   "options": [
+    "Exhibitionism",
+    "Allele",
+    "Phenotype",
+    "Genotype"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৭২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-11",
+   "body": "Which gene can cause the death of an organism in the homozygous state?",
+   "options": [
+    "Lethal gene",
+    "Sex-linked gene",
+    "Hypostatic gene",
+    "None of these"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৭২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-11",
+   "body": "How many autosomes are there in one cell of the human body?",
+   "options": [
+    "44",
+    "46",
+    "48",
+    "23"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৭২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-11",
+   "body": "The world was divided into six avifaunal regions by -",
+   "options": [
+    "Sclater",
+    "Wallace",
+    "Wayber",
+    "Russel"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৭২"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-3",
+   "body": "To pay lip service to someone is to_____",
+   "options": [
+    "pay careful attention",
+    "remain faithful",
+    "attach on value",
+    "show only outward respect"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৭৭"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-3",
+   "body": "Fill in the gaps of the sentence ' His honesty cannot be---",
+   "options": [
+    "taken into account",
+    "brought to light",
+    "called in question",
+    "ignored at all"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৭৭"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "A person who is always dissatisfied is called-",
+   "options": [
+    "felen",
+    "beretic",
+    "malcontent",
+    "dejected"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৮১"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "State in which the few govern the many is-",
+   "options": [
+    "Oligarchy",
+    "Monarchy",
+    "Plutocracy",
+    "Autocracy"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৮১"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Fill in the blanks. Before the plane takes___, passengers must___ their seat bells.",
+   "options": [
+    "Of, tight",
+    "Off, tighten",
+    "Up, tightened",
+    "Off, fasten"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৮৩"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Fill in the blanks.The examination starts at 10.30.You__go now or you will be late.",
+   "options": [
+    "should",
+    "had better",
+    "might",
+    "would"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৮৫"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Fill in the blank. By the middle of the 21st century, the computer____ necessary in every home.",
+   "options": [
+    "become",
+    "becoming",
+    "hes become",
+    "will have become"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৮৫"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Choose the correct sentence.",
+   "options": [
+    "The train is running in time",
+    "The train is running on time",
+    "The train is running to time",
+    "The train is running by time"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৮৭"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "The spelling is-",
+   "options": [
+    "descipline",
+    "lieutenant",
+    "resturant",
+    "committe"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৮৭"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "The correct spelling is-",
+   "options": [
+    "collateral",
+    "collaterol",
+    "colloteral",
+    "colateral"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৮৭"
+  }
+ ]
+}
