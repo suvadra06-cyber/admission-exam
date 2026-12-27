@@ -61,6 +61,7 @@ export async function printSpec(spec) {
   await mathReady();
   await document.fonts?.ready;
   await Promise.all([...sheet.querySelectorAll('img')].map(img => (img.complete ? null : new Promise(ok => { img.onload = img.onerror = ok; setTimeout(ok, 8000); }))));
+  if (location.hash === '#pdf-look') { document.body.classList.replace('pdf-mode', 'pdf-look'); scrollTo(0, 0); return; }   // on-screen check of the paper, no print dialog
   const old = document.title;
   document.title = spec.title;   // the saved file takes this name
   window.print();

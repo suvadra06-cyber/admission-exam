@@ -414,3 +414,4 @@ main > h3 { margin: 18px 0 10px; } .sec-list { display: grid; gap: 8px; } .sec-i
 /* the answered paper for "Download PDF" (pdf.js): built off screen, shown only when printing */
 .pdf-sheet { display: none; } .pp-ok { font-weight: 700; } .pp-bad { text-decoration: line-through; color: #555; } .pp-ans { padding-left: 30px; font-size: 12px; font-weight: 600; } .pp-x { margin: 2px 0 0 30px; padding: 3px 6px; border-left: 2px solid #999; font-size: 12px; }
 .pdf-paper .pp-q { margin-bottom: 11px; }
+body.pdf-look > *:not(.pdf-sheet) { display: none !important; } body.pdf-look .pdf-sheet { display: block; padding: 8px; }
