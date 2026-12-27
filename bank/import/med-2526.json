@@ -9,7 +9,7 @@
   "pattern": {
    "mark": 1,
    "neg": 0.25,
-   "min": 60,
+   "min": 75,
    "of": 100
   },
   "origin": "past",

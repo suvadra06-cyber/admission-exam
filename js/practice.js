@@ -1,7 +1,7 @@
 // Practice: past papers by university and session, quick tests, exams of the student's own mix, AI papers and retests of mistakes.
 // Needs a sign-in. A finished test is saved to the account (ex_practice_save), which feeds progress, mistakes and the leaderboard.
 import { mathEl } from './math.js';
-import { $, $$, h, sb, configured, getUser, getProfile, renderTopbar, signIn, googleIcon, toast, errText, labelsFor, bnNum, fmtMarks, enterExam, ask, etaClock, icon, qparam } from './common.js';
+import { $, $$, h, sb, configured, getUser, getProfile, renderTopbar, signIn, googleIcon, toast, errText, labelsFor, bnNum, fmtMarks, enterExam, ask, sheet, etaClock, icon, qparam } from './common.js';
 import { callHelper } from './aihelper.js';
 import { bankSets, bankQuestions, setQuestions, questionsByIds, seenMap } from './bank.js';
 import { SUBJECTS, SUBJECTS_EN, SUBJECT_ORDER, CHAPTERS, CHAPTER_NAME, UNIS, LEVELS } from './syllabus.js';
@@ -83,10 +83,13 @@ async function renderUni(key) {
       const en = twinOf(s), pick = () => (en && pref.lang === 'en' ? en : s);
       return h('div', { class: 'card pr-set' }, h('div', { class: 'grow' }, h('b', {}, s.label), s.ai ? h('span', { class: 'badge ai' }, 'AI-তৈরি') : null,
         h('div', { class: 'small muted' }, [mcq.length ? `${bnNum(mcq.length)}টি MCQ` : '', wr.length ? `${bnNum(wr.length)}টি লিখিত` : '', done ? `দেখা ${bnNum(done)}` : ''].filter(Boolean).join(' · ')),
+        s.pattern?.choose ? h('div', { class: 'small muted' }, ruleLine(s.pattern)) : null,
         h('div', { class: 'small muted' }, sourceEl(s.src)),
         en ? chips([['bn', 'বাংলা'], ['en', 'English']], pref.lang, v => { pref.lang = v; keep(); }) : null),
       mcq.length ? h('button', { class: 'btn small', onclick: async () => {
-        const t = pick(), list = t === s ? mcq : (await setQuestions([t]).catch(e => { toast(errText(e), 'bad'); return []; })).filter(q => !q.w && q.a != null);
+        const t = pick();
+        let list = t === s ? mcq : (await setQuestions([t]).catch(e => { toast(errText(e), 'bad'); return []; })).filter(q => !q.w && q.a != null);
+        if (t.pattern?.choose) { const chosen = await chooseSubjects(t.pattern); if (!chosen) return; list = list.filter(q => chosen.includes(q.s)); }
         startTest({ title: t.label, questions: list, uni: key, kind: 'set', set: t.id, lang: t.pattern?.lang, rule: ruleOf(u, list.length, t.pattern) });
       } }, 'শুরু') : null,
       wr.length ? h('button', { class: `btn small${mcq.length ? ' ghost' : ''}`, onclick: () => renderWritten(s, wr) }, 'লিখিত') : null);
@@ -94,6 +97,26 @@ async function renderUni(key) {
 }
 const factsOf = u => h('div', { class: 'facts' }, u.session ? h('span', { class: 'badge' }, u.session) : null, h('span', { class: 'badge gray' }, `${bnNum(u.of)} প্রশ্ন`), h('span', { class: 'badge gray' }, `${bnNum(u.min)} মিনিট`),
   h('span', { class: 'badge gray' }, `সঠিকে +${bnNum(fmtMarks(u.mark))}`), h('span', { class: 'badge gray' }, u.neg ? `ভুলে −${bnNum(fmtMarks(u.neg))}` : 'ভুলে কাটা নেই'));
+// A paper where the candidate answers only some subjects, as in the real exam: the fixed ones plus `choose` of `from` (at least one of `need`).
+const names = ks => ks.map(k => SUBJECTS[k]).join(', ');
+const ruleLine = p => `${names(p.must || [])} বাধ্যতামূলক; ${names(p.from)} থেকে ${bnNum(p.choose)}টি${p.need ? ` (${names(p.need)} থেকে অন্তত একটি)` : ''} · প্রতি প্রশ্নে ${bnNum(fmtMarks(p.mark))} · ${p.neg ? `ভুলে −${bnNum(fmtMarks(p.neg))}` : 'ভুলে কাটা নেই'} · ${bnNum(p.min)} মিনিট`;
+function chooseSubjects(p) {
+  return new Promise(ok => {
+    const key = p.from.join(','), got = new Set((pref.pickSet?.[key] || []).filter(x => p.from.includes(x)).slice(0, p.choose));
+    let answer = null;
+    const valid = () => got.size === p.choose && (!p.need || p.need.some(x => got.has(x)));
+    const go = h('button', { class: 'btn', onclick: () => { answer = [...(p.must || []), ...got]; pref.pickSet = { ...(pref.pickSet || {}), [key]: [...got] }; keep(); close(); } }, 'শুরু');
+    const paint = () => { go.disabled = !valid(); box.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', got.has(c.dataset.k))); };
+    const box = h('div', { class: 'chips' }, ...p.from.map(k => h('button', { class: 'chip', dataset: { k }, onclick: () => {
+      if (got.has(k)) got.delete(k); else { if (got.size >= p.choose) got.delete([...got][0]); got.add(k); }
+      paint();
+    } }, SUBJECTS[k])));
+    const close = sheet(h('div', {}, h('h3', {}, 'বিষয় বেছে নাও'),
+      h('p', { class: 'muted' }, ruleLine(p)), box,
+      h('div', { class: 'actions' }, h('button', { class: 'btn ghost', onclick: () => close() }, 'ফিরে যাও'), go)), { onClose: () => ok(answer) });
+    paint();
+  });
+}
 const sourceEl = src => (/^https?:\/\//.test(src || '') ? h('a', { href: src, target: '_blank', rel: 'noopener' }, 'উৎস') : `উৎস: ${src || '—'}`);
 
 // Written past questions: read, solve on paper, then open the solution.

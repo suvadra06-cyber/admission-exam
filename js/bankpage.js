@@ -73,6 +73,9 @@ async function listSets() {
   const missing = site.filter(s => !have.has(s.id));
   // sets the site now has in a fuller version (more questions than the copy in the database)
   const fuller = site.filter(s => { const d = sets.find(x => x.id === s.id); return d && s.count > count(d); });
+  // sets whose real-exam rule (marks, time, subjects to pick) changed on the site; only the rule is updated, the questions stay
+  const canon = o => (o ? JSON.stringify(o, Object.keys(o).sort()) : '');
+  const ruled = site.filter(s => { const d = sets.find(x => x.id === s.id); return d && s.pattern && !fuller.includes(s) && canon(s.pattern) !== canon(d.pattern); });
   const total = sets.reduce((n, s) => n + count(s), 0);
   const tabs = h('div', { class: 'tabs' }, ...[['', 'সব'], ...Object.entries(UNIS).map(([k, u]) => [k, u.short])].map(([k, t]) =>
     h('button', { class: `tab${k === uni ? ' on' : ''}`, onclick: ev => { uni = k; tabs.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b === ev.currentTarget)); paint(); } }, t)));
@@ -86,6 +89,12 @@ async function listSets() {
       if (!await ask('পূর্ণ প্রশ্নপত্র দিয়ে বদলাবে?', `${fuller.map(s => `${s.label}: ${bnNum(count(sets.find(x => x.id === s.id)))} থেকে ${bnNum(s.count)}টি প্রশ্ন`).join('; ')}। আগের প্রশ্নগুলো বদলে যাবে।`, 'বদলে দাও')) return;
       bringOld(fuller, ev.currentTarget);
     } }, 'হালনাগাদ করো')) : '',
+  ruled.length ? h('div', { class: 'card notice bring' }, h('span', { class: 'grow' }, `${ruled.map(s => s.label).join(', ')}: আসল পরীক্ষার নিয়ম (নম্বর, সময়, বিষয় বাছাই) এসেছে। প্রশ্ন বদলাবে না।`),
+    h('button', { class: 'btn', onclick: async ev => {
+      ev.currentTarget.disabled = true;
+      for (const s of ruled) { const { error: e } = await sb.from('ex_bank_sets').update({ pattern: s.pattern }).eq('id', s.id); if (e) { toast(errText(e), 'bad'); return; } }
+      toast('নিয়ম ঠিক হয়েছে'); location.reload();
+    } }, 'নিয়ম ঠিক করো')) : '',
   file, tabs, list);
   paint();
 }

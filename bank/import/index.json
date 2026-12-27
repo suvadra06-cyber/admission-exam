@@ -32,7 +32,13 @@
   "uni": "med",
   "label": "মেডিকেল ২০২৫-২৬",
   "file": "med-2526.json",
-  "count": 100
+  "count": 100,
+  "pattern": {
+   "mark": 1,
+   "neg": 0.25,
+   "min": 75,
+   "of": 100
+  }
  },
  {
   "id": "med-mix",
@@ -53,7 +59,28 @@
   "uni": "gst",
   "label": "GST A ইউনিট ২০২৫-২৬",
   "file": "gst-a-2526.json",
-  "count": 150
+  "count": 150,
+  "pattern": {
+   "mark": 1,
+   "neg": 0.25,
+   "min": 60,
+   "of": 100,
+   "must": [
+    "phy",
+    "chem"
+   ],
+   "choose": 2,
+   "from": [
+    "math",
+    "bio",
+    "ban",
+    "eng"
+   ],
+   "need": [
+    "math",
+    "bio"
+   ]
+  }
  },
  {
   "id": "cu-a-2425-01",
@@ -354,7 +381,22 @@
   "uni": "jnu",
   "label": "জবি ক ইউনিট ২০২৫-২৬",
   "file": "jnu-a-2526.json",
-  "count": 128
+  "count": 128,
+  "pattern": {
+   "mark": 0.75,
+   "neg": 0,
+   "min": 60,
+   "of": 96,
+   "must": [
+    "phy",
+    "chem"
+   ],
+   "choose": 1,
+   "from": [
+    "math",
+    "bio"
+   ]
+  }
  },
  {
   "id": "jnu-agri-hard-1",

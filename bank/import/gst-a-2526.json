@@ -11,8 +11,23 @@
   "pattern": {
    "mark": 1,
    "neg": 0.25,
-   "min": 90,
-   "of": 150
+   "min": 60,
+   "of": 100,
+   "must": [
+    "phy",
+    "chem"
+   ],
+   "choose": 2,
+   "from": [
+    "math",
+    "bio",
+    "ban",
+    "eng"
+   ],
+   "need": [
+    "math",
+    "bio"
+   ]
   }
  },
  "questions": [

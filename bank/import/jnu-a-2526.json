@@ -7,7 +7,22 @@
   "label": "জবি ক ইউনিট ২০২৫-২৬",
   "source": "https://exambd.net/2025/12/jnu-a-unit-2025-26.html",
   "origin": "past",
-  "live": true
+  "live": true,
+  "pattern": {
+   "mark": 0.75,
+   "neg": 0,
+   "min": 60,
+   "of": 96,
+   "must": [
+    "phy",
+    "chem"
+   ],
+   "choose": 1,
+   "from": [
+    "math",
+    "bio"
+   ]
+  }
  },
  "questions": [
   {
