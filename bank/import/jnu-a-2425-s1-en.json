@@ -1,0 +1,478 @@
+{
+ "set": {
+  "id": "jnu-a-2425-s1-en",
+  "uni": "jnu",
+  "unit": "A",
+  "year": 2024,
+  "label": "JnU A Unit 2024-25 Shift 1",
+  "source": "JnU Question Bank 2025-26 (Talukdar Academy), cross-checked with sattacademy.com",
+  "origin": "past",
+  "live": true,
+  "pattern": {
+   "mark": 1,
+   "neg": 0,
+   "min": 20,
+   "of": 24,
+   "must": [
+    "phy",
+    "chem"
+   ],
+   "choose": 1,
+   "from": [
+    "math",
+    "bio"
+   ],
+   "lang": "en"
+  }
+ },
+ "questions": [
+  {
+   "subject": "phy",
+   "chapter": "p2-10",
+   "body": "Which of the following is not found in the nucleus?",
+   "options": [
+    "Proton",
+    "Electron",
+    "Neutron",
+    "Meson"
+   ],
+   "answer": 1,
+   "explanation": "The nucleus holds protons and neutrons (mesons bind them). Electrons orbit outside.",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 1, page 1, Physics question 1"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-2",
+   "body": "$\\hat i\\times(\\hat i\\times\\hat j)=$ ?",
+   "options": [
+    "$0$",
+    "$\\hat j$",
+    "$-\\hat j$",
+    "$\\hat k$"
+   ],
+   "answer": 2,
+   "explanation": "$\\hat i\\times\\hat j=\\hat k$\n$\\hat i\\times\\hat k=-\\hat j$",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 1, page 1, Physics question 2"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-1",
+   "body": "$1$ nanometre = ?",
+   "options": [
+    "$1\\,\\text{Å}$",
+    "$10\\,\\text{Å}$",
+    "$0.1\\,\\text{Å}$",
+    "$100\\,\\text{Å}$"
+   ],
+   "answer": 1,
+   "explanation": "$1\\,\\text{nm}=10^{-9}\\,\\text{m}=10\\times10^{-10}\\,\\text{m}=10\\,\\text{Å}$",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 1, page 1, Physics question 3"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "body": "The power of a machine can be expressed by which of the following?",
+   "options": [
+    "$mv$",
+    "$pv$",
+    "$Fv$",
+    "$Fs$"
+   ],
+   "answer": 2,
+   "explanation": "$P=\\dfrac{W}{t}=\\dfrac{Fs}{t}=Fv$",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 1, page 1, Physics question 4"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-6",
+   "body": "What is the escape velocity on Mars? (radius $R=3.4\\times10^{6}$ m, mass $M=6.6\\times10^{23}$ kg)",
+   "options": [
+    "$5.1$ km s$^{-1}$",
+    "$6.1$ km s$^{-1}$",
+    "$7.1$ km s$^{-1}$",
+    "$510$ m s$^{-1}$"
+   ],
+   "answer": 0,
+   "explanation": "$v_e=\\sqrt{\\dfrac{2GM}{R}}=\\sqrt{\\dfrac{2\\times6.673\\times10^{-11}\\times6.6\\times10^{23}}{3.4\\times10^{6}}}\\approx5.1$ km s$^{-1}$",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 1, page 1, Physics question 5"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-5",
+   "body": "The induced emf is proportional to the rate of change of which quantity?",
+   "options": [
+    "Force",
+    "Field",
+    "Flux",
+    "Power"
+   ],
+   "answer": 2,
+   "explanation": "Faraday's law: $E\\propto\\dfrac{d\\phi}{dt}$, the rate of change of magnetic flux.",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 1, page 1, Physics question 6"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "Which is the expression for centripetal acceleration?",
+   "options": [
+    "$\\frac{v^2}{r}$",
+    "$\\frac{v}{r^2}$",
+    "$\\frac{v}{r}$",
+    "$\\frac{r^2}{v}$"
+   ],
+   "answer": 0,
+   "explanation": "$a_c=\\dfrac{v^2}{r}$",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 1, page 1, Physics question 7"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-10",
+   "body": "The pressure exerted by an ideal gas is ($\\rho$ = density, $c$ = rms speed)",
+   "options": [
+    "$\\frac12\\rho^2c$",
+    "$\\frac14\\rho c^2$",
+    "$\\frac13\\rho c^2$",
+    "$\\frac13\\rho c^3$"
+   ],
+   "answer": 2,
+   "explanation": "$PV=\\frac13mNc^2\\Rightarrow P=\\frac13\\rho c^2$",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 1, page 1, Physics question 8"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which of the following is isoelectronic with $\\mathrm{Cl^-}$?",
+   "options": [
+    "$\\mathrm{S^{2-}}$",
+    "$\\mathrm{P^{3-}}$",
+    "$\\mathrm{K^{+}}$",
+    "All of these"
+   ],
+   "answer": 3,
+   "explanation": "$\\mathrm{Cl^-}$, $\\mathrm{S^{2-}}$, $\\mathrm{P^{3-}}$ and $\\mathrm{K^+}$ all have 18 electrons.",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 1, page 1, Chemistry question 1"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which of the following has a bond order of zero?",
+   "options": [
+    "$\\mathrm{He_2}$",
+    "$\\mathrm{F_2}$",
+    "$\\mathrm{N_2}$",
+    "$\\mathrm{HF}$"
+   ],
+   "answer": 0,
+   "explanation": "$\\mathrm{He_2}$: 2 bonding and 2 antibonding electrons, bond order $=\\frac{2-2}{2}=0$.",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 1, page 1, Chemistry question 2"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "How many types of bonds are present in $\\mathrm{NH_4Cl}$?",
+   "options": [
+    "$2$",
+    "$3$",
+    "$4$",
+    "$5$"
+   ],
+   "answer": 1,
+   "explanation": "Covalent (N-H), coordinate (N→H$^+$) and ionic ($\\mathrm{NH_4^+}$ with $\\mathrm{Cl^-}$): 3 types.",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 1, page 1, Chemistry question 3"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "What is the pH of a $0.05$ M solution?",
+   "options": [
+    "$1.30$",
+    "$1.31$",
+    "$1.35$",
+    "$1.38$"
+   ],
+   "answer": 0,
+   "explanation": "Taking a strong monobasic acid: $\\text{pH}=-\\log(0.05)=1.30$",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 1, page 1, Chemistry question 4"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "Which electromagnetic radiation has the highest frequency?",
+   "options": [
+    "X-ray",
+    "UV-ray",
+    "IR",
+    "Radio waves"
+   ],
+   "answer": 0,
+   "explanation": "Frequency order: radio < IR < UV < X-ray.",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 1, page 1, Chemistry question 5"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-4",
+   "body": "What hybridisation does the central atom of $\\mathrm{[Fe(CN)_6]^{4-}}$ show?",
+   "options": [
+    "$sp^3d^2$",
+    "$sp^3d$",
+    "$sp^3d^3$",
+    "$d^2sp^3$"
+   ],
+   "answer": 3,
+   "explanation": "$\\mathrm{Fe^{2+}}$ is $3d^6$; strong-field $\\mathrm{CN^-}$ pairs the electrons, so inner $3d$ orbitals give $d^2sp^3$.",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 1, page 1, Chemistry question 6"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "What is the formula of Freon-12?",
+   "options": [
+    "$\\mathrm{CF_3Cl}$",
+    "$\\mathrm{CCl_3F}$",
+    "$\\mathrm{CCl_2F_2}$",
+    "$\\mathrm{F_2ClC{-}CClF_2}$"
+   ],
+   "answer": 2,
+   "explanation": "Freon-12 is dichlorodifluoromethane, $\\mathrm{CCl_2F_2}$.",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 1, page 1, Chemistry question 7"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "Which of the following shows an oxidation process at the electrode?",
+   "options": [
+    "$\\mathrm{Zn^{2+}/Zn}$",
+    "$\\mathrm{Zn/Zn^{2+}}$",
+    "$\\mathrm{Cu^{2+}/Cu}$",
+    "$\\mathrm{H^+/H_2}$"
+   ],
+   "answer": 1,
+   "explanation": "An oxidation electrode is written metal/ion: $\\mathrm{Zn\\to Zn^{2+}+2e^-}$.",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 1, page 1, Chemistry question 8"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-4",
+   "body": "If the circle $x^2+y^2-4x-6y+c=0$ touches the $x$-axis, then $c=$",
+   "options": [
+    "$2$",
+    "$4$",
+    "$1$",
+    "$-2$"
+   ],
+   "answer": 1,
+   "explanation": "Touching the $x$-axis means $g^2=c$; here $g=-2$, so $c=4$.",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 1, page 1, Math question 1"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "What is the perpendicular distance of the line $3x+4y=5$ from the origin?",
+   "options": [
+    "$5$",
+    "$1$",
+    "$15$",
+    "$20$"
+   ],
+   "answer": 1,
+   "explanation": "$d=\\dfrac{|3\\cdot0+4\\cdot0-5|}{\\sqrt{3^2+4^2}}=\\dfrac55=1$",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 1, page 1, Math question 2"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-9",
+   "body": "What is the slope of the tangent to $y=2x^2-x+1$ at $(1,2)$?",
+   "options": [
+    "$2$",
+    "$7$",
+    "$3$",
+    "$0$"
+   ],
+   "answer": 2,
+   "explanation": "$\\dfrac{dy}{dx}=4x-1$\nAt $(1,2)$ the slope is $4-1=3$",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 1, page 1, Math question 3"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-9",
+   "body": "If $f(x)$ has a maximum at $x=a$, which is correct?",
+   "options": [
+    "$f(x)>0$",
+    "$f'(x)>0$",
+    "$f''(a)>0$",
+    "$f''(a)<0$"
+   ],
+   "answer": 3,
+   "explanation": "At a maximum, $f'(a)=0$ and $f''(a)<0$.",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 1, page 1, Math question 4"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-6",
+   "body": "What is the vertex of the parabola $y^2+9x+8y+7=0$?",
+   "options": [
+    "$(1,-4)$",
+    "$(\\frac98,7)$",
+    "$(9,7)$",
+    "$(8,7)$"
+   ],
+   "answer": 0,
+   "explanation": "$(y+4)^2=-9x+9=-9(x-1)$\nVertex $(1,-4)$",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 1, page 1, Math question 5"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-10",
+   "body": "What is the value of $\\displaystyle\\int_0^3\\sqrt{9-x^2}\\,dx$?",
+   "options": [
+    "$\\frac73$",
+    "$\\frac{11}{4}$",
+    "$\\ln2$",
+    "$\\frac{9\\pi}{4}$"
+   ],
+   "answer": 3,
+   "explanation": "It is a quarter of a circle of radius 3: $\\frac14\\pi(3)^2=\\frac{9\\pi}{4}$",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 1, page 1, Math question 6"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-5",
+   "body": "What is ${}^{n}C_{2}+{}^{n}C_{3}+{}^{n+1}C_{4}$?",
+   "options": [
+    "${}^{n}C_{4}$",
+    "${}^{n+1}C_{4}$",
+    "${}^{n+2}C_{4}$",
+    "${}^{n+2}C_{3}$"
+   ],
+   "answer": 2,
+   "explanation": "${}^nC_2+{}^nC_3={}^{n+1}C_3$\n${}^{n+1}C_3+{}^{n+1}C_4={}^{n+2}C_4$",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 1, page 1, Math question 7"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-9",
+   "body": "$\\displaystyle\\lim_{x\\to0}\\frac{\\ln(1+x)}{x}=$",
+   "options": [
+    "$1$",
+    "$-1$",
+    "$\\frac12$",
+    "$-\\frac12$"
+   ],
+   "answer": 0,
+   "explanation": "A standard limit equal to 1 (L'Hôpital: $\\frac{1/(1+x)}{1}\\to1$).",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 1, page 1, Math question 8"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-11",
+   "body": "Which of the following is called the 'master blueprint'?",
+   "options": [
+    "DNA",
+    "Genome",
+    "Chromosome",
+    "Nucleus"
+   ],
+   "answer": 1,
+   "explanation": "The genome is the full set of an organism's genetic information, hence the master blueprint (per the answer key).",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 1, page 1, Biology question 1"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-5",
+   "body": "In which of the following are coralloid roots found?",
+   "options": [
+    "Pinus",
+    "Cycas",
+    "Hibiscus",
+    "Ficus"
+   ],
+   "answer": 1,
+   "explanation": "Cycas has coralloid roots that host blue-green algae (Anabaena).",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 1, page 1, Biology question 2"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-3",
+   "body": "What is the main component of the fungal cell wall?",
+   "options": [
+    "Chitin",
+    "Cellulose",
+    "Glycogen",
+    "Starch"
+   ],
+   "answer": 0,
+   "explanation": "The fungal cell wall is made mainly of chitin.",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 1, page 1, Biology question 3"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-2",
+   "body": "Which of the following can inactivate viruses?",
+   "options": [
+    "Ribosome",
+    "Interferon",
+    "Hormone",
+    "Bacteria"
+   ],
+   "answer": 1,
+   "explanation": "Infected cells release interferon, which stops viruses from multiplying.",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 1, page 1, Biology question 4"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-12",
+   "body": "Which river is the main natural breeding ground of Rui fish?",
+   "options": [
+    "Halda",
+    "Arial Khan",
+    "Madhumati",
+    "Jamuna"
+   ],
+   "answer": 0,
+   "explanation": "The Halda river in Chattogram is the main natural breeding ground of carp such as Rui.",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 1, page 1, Biology question 5"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-2",
+   "body": "Which animal has saltatorial legs?",
+   "options": [
+    "Bat",
+    "Grasshopper",
+    "Spider",
+    "Honeybee"
+   ],
+   "answer": 1,
+   "explanation": "A grasshopper's hind legs are built for jumping (saltatorial).",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 1, page 1, Biology question 6"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "Veliger larva is found in animals of which phylum?",
+   "options": [
+    "Nematoda",
+    "Mollusca",
+    "Annelida",
+    "Chordata"
+   ],
+   "answer": 1,
+   "explanation": "The veliger larva is typical of phylum Mollusca.",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 1, page 1, Biology question 7"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-6",
+   "body": "Which blood group is the universal donor?",
+   "options": [
+    "A+ve",
+    "O+ve",
+    "A-ve",
+    "O-ve"
+   ],
+   "answer": 3,
+   "explanation": "O negative has no A or B antigen and no Rh factor, so it is the universal donor.",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 1, page 1, Biology question 8"
+  }
+ ]
+}

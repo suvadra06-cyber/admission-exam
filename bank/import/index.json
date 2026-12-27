@@ -366,21 +366,138 @@
   "uni": "jnu",
   "label": "জবি ক ইউনিট ২০২৪-২৫ শিফট ১",
   "file": "jnu-a-2425-s1.json",
-  "count": 23
+  "count": 32,
+  "pattern": {
+   "mark": 1,
+   "neg": 0,
+   "min": 20,
+   "of": 24,
+   "must": [
+    "phy",
+    "chem"
+   ],
+   "choose": 1,
+   "from": [
+    "math",
+    "bio"
+   ],
+   "lang": "bn"
+  }
+ },
+ {
+  "id": "jnu-a-2425-s1-en",
+  "uni": "jnu",
+  "label": "JnU A Unit 2024-25 Shift 1 (English)",
+  "file": "jnu-a-2425-s1-en.json",
+  "count": 32,
+  "pattern": {
+   "mark": 1,
+   "neg": 0,
+   "min": 20,
+   "of": 24,
+   "must": [
+    "phy",
+    "chem"
+   ],
+   "choose": 1,
+   "from": [
+    "math",
+    "bio"
+   ],
+   "lang": "en"
+  }
  },
  {
   "id": "jnu-a-2425-s2",
   "uni": "jnu",
   "label": "জবি ক ইউনিট ২০২৪-২৫ শিফট ২",
   "file": "jnu-a-2425-s2.json",
-  "count": 23
+  "count": 32,
+  "pattern": {
+   "mark": 1,
+   "neg": 0,
+   "min": 20,
+   "of": 24,
+   "must": [
+    "phy",
+    "chem"
+   ],
+   "choose": 1,
+   "from": [
+    "math",
+    "bio"
+   ],
+   "lang": "bn"
+  }
+ },
+ {
+  "id": "jnu-a-2425-s2-en",
+  "uni": "jnu",
+  "label": "JnU A Unit 2024-25 Shift 2 (English)",
+  "file": "jnu-a-2425-s2-en.json",
+  "count": 32,
+  "pattern": {
+   "mark": 1,
+   "neg": 0,
+   "min": 20,
+   "of": 24,
+   "must": [
+    "phy",
+    "chem"
+   ],
+   "choose": 1,
+   "from": [
+    "math",
+    "bio"
+   ],
+   "lang": "en"
+  }
  },
  {
   "id": "jnu-a-2425-s3",
   "uni": "jnu",
   "label": "জবি ক ইউনিট ২০২৪-২৫ শিফট ৩",
   "file": "jnu-a-2425-s3.json",
-  "count": 24
+  "count": 32,
+  "pattern": {
+   "mark": 1,
+   "neg": 0,
+   "min": 20,
+   "of": 24,
+   "must": [
+    "phy",
+    "chem"
+   ],
+   "choose": 1,
+   "from": [
+    "math",
+    "bio"
+   ],
+   "lang": "bn"
+  }
+ },
+ {
+  "id": "jnu-a-2425-s3-en",
+  "uni": "jnu",
+  "label": "JnU A Unit 2024-25 Shift 3 (English)",
+  "file": "jnu-a-2425-s3-en.json",
+  "count": 32,
+  "pattern": {
+   "mark": 1,
+   "neg": 0,
+   "min": 20,
+   "of": 24,
+   "must": [
+    "phy",
+    "chem"
+   ],
+   "choose": 1,
+   "from": [
+    "math",
+    "bio"
+   ],
+   "lang": "en"
+  }
  },
  {
   "id": "jnu-a-2526",

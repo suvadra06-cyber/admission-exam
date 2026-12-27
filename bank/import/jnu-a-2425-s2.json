@@ -1,1 +1,478 @@
-{"set":{"id":"jnu-a-2425-s2","uni":"jnu","unit":"A","year":2024,"label":"জবি ক ইউনিট ২০২৪-২৫ শিফট ২","source":"https://sattacademy.com/জগন্নাথ-বিশ্ববিদ্যালয়-a-ইউনিট-বিজ্ঞান-অনুষদ-ও-লাইফ-এন্ড-আর্থ-সায়েন্স-অনুষদ-২০২৪-২৫-শিফট-২-2/all/mcq-questions","origin":"past","live":true},"questions":[{"subject":"math","chapter":"m1-9","body":"$y=ax-1$ রেখাটি $y=x^2+3$ পরাবৃত্তের স্পর্শক হলে $a$ এর মান কত?","options":["$\\pm4$","$\\sqrt2$","$-4\\sqrt2$","$4\\sqrt2$"],"answer":0},{"subject":"math","chapter":"m1-10","body":"$\\int 2^x\\,dx=f(x)+c$ হলে $f(x)$ = কত?","options":["$2^x$","$2^x\\ln2$","$\\frac{2^x}{\\ln2}$","$\\frac{2^{x+1}}{x+1}$"],"answer":2},{"subject":"math","chapter":"m2-3","body":"$z=x+iy$ হলে $|z-5|+|z+5|=16$ দ্বারা নির্দেশিত সঞ্চারপথ কোনটি?","options":["বৃত্ত","পরাবৃত্ত","অধিবৃত্ত","উপবৃত্ত"],"answer":3},{"subject":"phy","chapter":"p1-5","body":"একটি সংরক্ষণশীল বল $\\vec F$ এর জন্য কোনটি সঠিক?","options":["$\\vec\\nabla\\cdot\\vec F=0$","$\\vec\\nabla\\times\\vec F=0$","$\\vec\\nabla\\cdot\\vec F\\neq0$","$\\vec\\nabla\\times\\vec F\\neq0$"],"answer":1},{"subject":"phy","chapter":"p2-5","body":"$I=60\\sin 60\\pi t$ পরিবর্তী প্রবাহের কম্পাঙ্ক কত?","options":["$10$ Hz","$15$ Hz","$20$ Hz","$30$ Hz"],"answer":3},{"subject":"phy","chapter":"p2-8","body":"কোনো বস্তু আলোর বেগে চললে তার ভর কত হবে?","options":["শূন্য","অসীম","অপরিবর্তিত","কোনোটিই নয়"],"answer":1},{"subject":"phy","chapter":"p1-8","body":"$g=9.8$ m s$^{-2}$ হলে সেকেন্ড দোলকের কার্যকর দৈর্ঘ্য কত?","options":["$9.93$ m","$0.993$ m","$0.0993$ m","$99.3$ m"],"answer":1},{"subject":"phy","chapter":"p1-1","body":"টর্কের মাত্রা কোনটি?","options":["$[MLT^{-2}]$","$[MLT^{-1}]$","$[ML^2T^{-1}]$","$[ML^2T^{-2}]$"],"answer":3},{"subject":"phy","chapter":"p2-9","body":"কোনো তেজস্ক্রিয় মৌলের গড় আয়ু 1 বছর হলে অর্ধায়ু কত?","options":["$0.5$ বছর","$0.6$ বছর","$1$ বছর","$0.693$ বছর"],"answer":3},{"subject":"phy","chapter":"p2-1","body":"বায়ুর আর্দ্রতা মাপার যন্ত্র কোনটি?","options":["ব্যারোমিটার","হাইগ্রোমিটার","ভোল্টমিটার","থার্মোমিটার"],"answer":1},{"subject":"phy","chapter":"p2-7","body":"কোনটি তড়িৎচৌম্বক তরঙ্গ নয়?","options":["দৃশ্যমান আলো","এক্স-রশ্মি","গামা রশ্মি","আলফা রশ্মি"],"answer":3},{"subject":"chem","chapter":"c2-3","body":"কোনটি প্রাইমারি স্ট্যান্ডার্ড পদার্থ?","options":["$\\mathrm{NaOH}$","$\\mathrm{HCl}$","$\\mathrm{KMnO_4}$","$\\mathrm{K_2Cr_2O_7}$"],"answer":3},{"subject":"chem","chapter":"c2-2","body":"জলীয় দ্রবণে কোনটি সবচেয়ে সবল ক্ষারক?","options":["$\\mathrm{(CH_3)_2NH}$","$\\mathrm{CH_3NH_2}$","$\\mathrm{C_6H_5NH_2}$","$\\mathrm{(CH_3)_3N}$"],"answer":0},{"subject":"chem","chapter":"c2-2","body":"হাইড্রোকার্বনে কোন কোন মৌল থাকে?","options":["C ও O","C, H ও O","C, H, O ও N","C ও H"],"answer":3},{"subject":"chem","chapter":"c1-5","body":"খাদ্যদ্রব্য পচনের অন্যতম সহায়ক কোনটি?","options":["$\\mathrm{SO_2}$","$\\mathrm{N_2O}$","$\\mathrm{O_2}$","$\\mathrm{NO_2}$"],"answer":2},{"subject":"chem","chapter":"c1-5","body":"পাকা ফলের সুগন্ধের মূল কারণ কোনটি?","options":["অ্যালকোহল","এস্টার","ভিটামিন","খনিজ লবণ"],"answer":1},{"subject":"chem","chapter":"c2-3","body":"$5\\%$ (w/v) $\\mathrm{Na_2CO_3}$ দ্রবণের মোলারিটি কত?","options":["$0.74$ M","$0.47$ M","$0.89$ M","$0.98$ M"],"answer":1},{"subject":"chem","chapter":"c1-5","body":"কাপড় কাচার সোডার সংকেত কোনটি?","options":["$\\mathrm{Na_2CO_3\\cdot10H_2O}$","$\\mathrm{Na_2CO_3\\cdot NaOH}$","$\\mathrm{Na_2CO_3}$","$\\mathrm{NaOH\\cdot CaO}$"],"answer":0},{"subject":"chem","chapter":"c1-2","body":"কোন এসিড কাচকে ক্ষয় করে?","options":["$\\mathrm{HCl}$","$\\mathrm{HF}$","$\\mathrm{HBr}$","$\\mathrm{HI}$"],"answer":1},{"subject":"bio","chapter":"b2-10","body":"কোনটিতে স্টেম কোষ থাকে?","options":["অগ্ন্যাশয়","যকৃত","অস্থিমজ্জা","হৃৎপিণ্ড"],"answer":2},{"subject":"bio","chapter":"b1-3","body":"'ফ্রুট সুগার' নামে কোনটি পরিচিত?","options":["ফ্রুক্টোজ","গ্লুকোজ","সুক্রোজ","গ্যালাক্টোজ"],"answer":0},{"subject":"bio","chapter":"b1-5","body":"কোনটি এককোষী শৈবাল?","options":["Chara","Navicula","Ulva","Chaetophora"],"answer":1},{"subject":"bio","chapter":"b1-3","body":"নাইট্রোজেন ক্ষারকের কোন বন্ধনটি সঠিক নয়?","options":["$G\\equiv C$","$A=T$","$C\\equiv G$","$A=C$"],"answer":3}]}
+{
+ "set": {
+  "id": "jnu-a-2425-s2",
+  "uni": "jnu",
+  "unit": "A",
+  "year": 2024,
+  "label": "জবি ক ইউনিট ২০২৪-২৫ শিফট ২",
+  "source": "JnU Question Bank 2025-26 (Talukdar Academy), cross-checked with sattacademy.com",
+  "origin": "past",
+  "live": true,
+  "pattern": {
+   "mark": 1,
+   "neg": 0,
+   "min": 20,
+   "of": 24,
+   "must": [
+    "phy",
+    "chem"
+   ],
+   "choose": 1,
+   "from": [
+    "math",
+    "bio"
+   ],
+   "lang": "bn"
+  }
+ },
+ "questions": [
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "body": "একটি সংরক্ষণশীল বল $\\vec F$ এর জন্য কোন সম্পর্কটি সঠিক?",
+   "options": [
+    "$\\vec\\nabla\\cdot\\vec F=0$",
+    "$\\vec\\nabla\\times\\vec F=0$",
+    "$\\vec\\nabla\\cdot\\vec F\\neq0$",
+    "$\\vec\\nabla\\times\\vec F\\neq0$"
+   ],
+   "answer": 1,
+   "explanation": "সংরক্ষণশীল বলের কার্ল শূন্য: $\\vec\\nabla\\times\\vec F=0$।",
+   "source": "জবি প্রশ্নব্যাংক ২০২৫-২৬ (Talukdar Academy), ২০২৪-২৫ ক ইউনিট শিফট ২, পৃষ্ঠা ৭, পদার্থবিজ্ঞান প্রশ্ন ১"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-8",
+   "body": "একটি সেকেন্ড দোলকের কার্যকর দৈর্ঘ্য কত? ($g=9.8$ m s$^{-2}$)",
+   "options": [
+    "$9.93$ m",
+    "$0.993$ m",
+    "$0.0993$ m",
+    "$99.3$ m"
+   ],
+   "answer": 1,
+   "explanation": "$T=2$ s, $L=\\dfrac{gT^2}{4\\pi^2}=\\dfrac{9.8\\times4}{4\\pi^2}\\approx0.993$ m",
+   "source": "জবি প্রশ্নব্যাংক ২০২৫-২৬ (Talukdar Academy), ২০২৪-২৫ ক ইউনিট শিফট ২, পৃষ্ঠা ৭, পদার্থবিজ্ঞান প্রশ্ন ২"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-1",
+   "body": "টর্কের মাত্রা কোনটি?",
+   "options": [
+    "$[MLT^{-2}]$",
+    "$[MLT^{-1}]$",
+    "$[ML^2T^{-1}]$",
+    "$[ML^2T^{-2}]$"
+   ],
+   "answer": 3,
+   "explanation": "টর্ক = বল × দূরত্ব, একক N m $=\\text{kg m}^2\\text{s}^{-2}$, মাত্রা $[ML^2T^{-2}]$।",
+   "source": "জবি প্রশ্নব্যাংক ২০২৫-২৬ (Talukdar Academy), ২০২৪-২৫ ক ইউনিট শিফট ২, পৃষ্ঠা ৭, পদার্থবিজ্ঞান প্রশ্ন ৩"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-7",
+   "body": "বায়ুর জলীয় বাষ্পের পরিমাণ মাপার জন্য কোন যন্ত্র ব্যবহৃত হয়?",
+   "options": [
+    "ব্যারোমিটার",
+    "হাইগ্রোমিটার",
+    "ভোল্টমিটার",
+    "থার্মোমিটার"
+   ],
+   "answer": 1,
+   "explanation": "হাইগ্রোমিটার দিয়ে আর্দ্রতা মাপা হয়।",
+   "source": "জবি প্রশ্নব্যাংক ২০২৫-২৬ (Talukdar Academy), ২০২৪-২৫ ক ইউনিট শিফট ২, পৃষ্ঠা ৭, পদার্থবিজ্ঞান প্রশ্ন ৪"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-4",
+   "body": "এসি তড়িৎ প্রবাহ $I=60\\sin60\\pi t$ এর কম্পাঙ্ক কত?",
+   "options": [
+    "$10$ Hz",
+    "$15$ Hz",
+    "$20$ Hz",
+    "$30$ Hz"
+   ],
+   "answer": 3,
+   "explanation": "$\\omega=60\\pi=2\\pi f\\Rightarrow f=30$ Hz",
+   "source": "জবি প্রশ্নব্যাংক ২০২৫-২৬ (Talukdar Academy), ২০২৪-২৫ ক ইউনিট শিফট ২, পৃষ্ঠা ৭, পদার্থবিজ্ঞান প্রশ্ন ৫"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-7",
+   "body": "কোনটি তড়িৎ চুম্বকীয় তরঙ্গ নয়?",
+   "options": [
+    "দৃশ্যমান আলো",
+    "গামা রশ্মি",
+    "এক্স-রশ্মি",
+    "আলফা রশ্মি"
+   ],
+   "answer": 3,
+   "explanation": "আলফা রশ্মি হিলিয়াম নিউক্লিয়াসের স্রোত, তরঙ্গ নয়।",
+   "source": "জবি প্রশ্নব্যাংক ২০২৫-২৬ (Talukdar Academy), ২০২৪-২৫ ক ইউনিট শিফট ২, পৃষ্ঠা ৭, পদার্থবিজ্ঞান প্রশ্ন ৬"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-10",
+   "body": "একটি তেজস্ক্রিয় মৌলের গড় আয়ু 1 বছর হলে এর অর্ধায়ু হবে-",
+   "options": [
+    "$0.5$ বছর",
+    "$0.6$ বছর",
+    "$1$ বছর",
+    "$0.693$ বছর"
+   ],
+   "answer": 3,
+   "explanation": "$T_{1/2}=\\tau\\ln2=0.693\\times1=0.693$ বছর",
+   "source": "জবি প্রশ্নব্যাংক ২০২৫-২৬ (Talukdar Academy), ২০২৪-২৫ ক ইউনিট শিফট ২, পৃষ্ঠা ৭, পদার্থবিজ্ঞান প্রশ্ন ৭"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-8",
+   "body": "একটি বস্তু আলোর বেগে ধাবিত হলে এর ভর কত?",
+   "options": [
+    "$0$",
+    "অসীম",
+    "অপরিবর্তিত",
+    "কোনোটিই নয়"
+   ],
+   "answer": 1,
+   "explanation": "$m=\\dfrac{m_0}{\\sqrt{1-v^2/c^2}}$, $v=c$ হলে হর শূন্য, তাই ভর অসীম।",
+   "source": "জবি প্রশ্নব্যাংক ২০২৫-২৬ (Talukdar Academy), ২০২৪-২৫ ক ইউনিট শিফট ২, পৃষ্ঠা ৭, পদার্থবিজ্ঞান প্রশ্ন ৮"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-1",
+   "body": "কোন এসিড কাঁচকে ক্ষয় করে?",
+   "options": [
+    "$\\mathrm{HCl}$",
+    "$\\mathrm{HF}$",
+    "$\\mathrm{HBr}$",
+    "$\\mathrm{HI}$"
+   ],
+   "answer": 1,
+   "explanation": "HF কাঁচের $\\mathrm{SiO_2}$ এর সাথে বিক্রিয়া করে $\\mathrm{SiF_4}$ তৈরি করে।",
+   "source": "জবি প্রশ্নব্যাংক ২০২৫-২৬ (Talukdar Academy), ২০২৪-২৫ ক ইউনিট শিফট ২, পৃষ্ঠা ৭, রসায়ন প্রশ্ন ১"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "$5\\%$ $\\mathrm{Na_2CO_3}$ দ্রবণের মোলারিটি কত?",
+   "options": [
+    "$0.74$ M",
+    "$0.47$ M",
+    "$0.89$ M",
+    "$0.98$ M"
+   ],
+   "answer": 1,
+   "explanation": "$S=\\dfrac{10x}{M}=\\dfrac{10\\times5}{106}\\approx0.47$ M",
+   "source": "জবি প্রশ্নব্যাংক ২০২৫-২৬ (Talukdar Academy), ২০২৪-২৫ ক ইউনিট শিফট ২, পৃষ্ঠা ৭, রসায়ন প্রশ্ন ২"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "নিচের কোনটি কাপড় কাচার সোডার রাসায়নিক সংকেত?",
+   "options": [
+    "$\\mathrm{Na_2CO_3\\cdot10H_2O}$",
+    "$\\mathrm{Na_2CO_3\\cdot NaOH}$",
+    "$\\mathrm{Na_2CO_3}$",
+    "$\\mathrm{NaOH\\cdot CaO}$"
+   ],
+   "answer": 0,
+   "explanation": "কাপড় কাচার সোডা হলো সোডিয়াম কার্বনেট ডেকাহাইড্রেট।",
+   "source": "জবি প্রশ্নব্যাংক ২০২৫-২৬ (Talukdar Academy), ২০২৪-২৫ ক ইউনিট শিফট ২, পৃষ্ঠা ৭, রসায়ন প্রশ্ন ৩"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "নিচের কোনটি সবচেয়ে শক্তিশালী ক্ষারক?",
+   "options": [
+    "$\\mathrm{(CH_3)_2NH}$",
+    "$\\mathrm{CH_3NH_2}$",
+    "$\\mathrm{C_6H_5NH_2}$",
+    "$\\mathrm{(CH_3)_3N}$"
+   ],
+   "answer": 0,
+   "explanation": "জলীয় দ্রবণে ক্ষারকত্ব: $2^\\circ>1^\\circ>3^\\circ>$ অ্যানিলিন, তাই $\\mathrm{(CH_3)_2NH}$।",
+   "source": "জবি প্রশ্নব্যাংক ২০২৫-২৬ (Talukdar Academy), ২০২৪-২৫ ক ইউনিট শিফট ২, পৃষ্ঠা ৭, রসায়ন প্রশ্ন ৪"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "হাইড্রোকার্বনে বিদ্যমান মৌলগুলো হলো-",
+   "options": [
+    "C + O",
+    "C + H + O",
+    "C + H + O + N",
+    "C + H"
+   ],
+   "answer": 3,
+   "explanation": "হাইড্রোকার্বন শুধু কার্বন ও হাইড্রোজেন দিয়ে গঠিত।",
+   "source": "জবি প্রশ্নব্যাংক ২০২৫-২৬ (Talukdar Academy), ২০২৪-২৫ ক ইউনিট শিফট ২, পৃষ্ঠা ৭, রসায়ন প্রশ্ন ৫"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "পাকা ফলের সুগন্ধের মূল কারণ হলো-",
+   "options": [
+    "অ্যালকোহল",
+    "এস্টার",
+    "ভিটামিন",
+    "মিনারেল"
+   ],
+   "answer": 1,
+   "explanation": "পাকা ফলের মিষ্টি গন্ধ আসে বিভিন্ন এস্টার থেকে।",
+   "source": "জবি প্রশ্নব্যাংক ২০২৫-২৬ (Talukdar Academy), ২০২৪-২৫ ক ইউনিট শিফট ২, পৃষ্ঠা ৭, রসায়ন প্রশ্ন ৬"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "নিচের কোনটি প্রাইমারি স্ট্যান্ডার্ড পদার্থ?",
+   "options": [
+    "$\\mathrm{NaOH}$",
+    "$\\mathrm{HCl}$",
+    "$\\mathrm{KMnO_4}$",
+    "$\\mathrm{K_2Cr_2O_7}$"
+   ],
+   "answer": 3,
+   "explanation": "$\\mathrm{K_2Cr_2O_7}$ বিশুদ্ধ, স্থিতিশীল ও আর্দ্রতা শোষে না, তাই প্রাইমারি স্ট্যান্ডার্ড।",
+   "source": "জবি প্রশ্নব্যাংক ২০২৫-২৬ (Talukdar Academy), ২০২৪-২৫ ক ইউনিট শিফট ২, পৃষ্ঠা ৭, রসায়ন প্রশ্ন ৭"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-5",
+   "body": "নিচের কোনটি খাদ্যদ্রব্য পচনের অন্যতম সহায়ক?",
+   "options": [
+    "$\\mathrm{SO_2}$",
+    "$\\mathrm{N_2O}$",
+    "$\\mathrm{O_2}$",
+    "$\\mathrm{NO_2}$"
+   ],
+   "answer": 2,
+   "explanation": "অক্সিজেনের উপস্থিতিতে জারণ ও অণুজীবের বৃদ্ধিতে খাদ্য পচে।",
+   "source": "জবি প্রশ্নব্যাংক ২০২৫-২৬ (Talukdar Academy), ২০২৪-২৫ ক ইউনিট শিফট ২, পৃষ্ঠা ৭, রসায়ন প্রশ্ন ৮"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-6",
+   "body": "$16x^2+25y^2=400$ উপবৃত্ত দ্বারা আবদ্ধ ক্ষেত্রের ক্ষেত্রফল কত?",
+   "options": [
+    "$20\\pi$",
+    "$10\\pi$",
+    "$100\\pi$",
+    "$50\\pi$"
+   ],
+   "answer": 0,
+   "explanation": "$\\dfrac{x^2}{25}+\\dfrac{y^2}{16}=1$, $a=5$, $b=4$\nক্ষেত্রফল $=\\pi ab=20\\pi$",
+   "source": "জবি প্রশ্নব্যাংক ২০২৫-২৬ (Talukdar Academy), ২০২৪-২৫ ক ইউনিট শিফট ২, পৃষ্ঠা ৭, গণিত প্রশ্ন ১"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-10",
+   "body": "$\\displaystyle\\int_0^{10}|x-5|\\,dx$ এর মান কত?",
+   "options": [
+    "$5$",
+    "$\\frac{25}{2}$",
+    "$25$",
+    "$50$"
+   ],
+   "answer": 2,
+   "explanation": "দুটি ত্রিভুজ, প্রতিটির ক্ষেত্রফল $\\frac12\\times5\\times5$\nমোট $=25$",
+   "source": "জবি প্রশ্নব্যাংক ২০২৫-২৬ (Talukdar Academy), ২০২৪-২৫ ক ইউনিট শিফট ২, পৃষ্ঠা ৭, গণিত প্রশ্ন ২"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-6",
+   "body": "$y=ax-1$ রেখাটি $y=x^2+3$ পরাবৃত্তের স্পর্শক হলে, $a$ এর মান কোনটি?",
+   "options": [
+    "$\\pm4$",
+    "$\\sqrt2$",
+    "$-4\\sqrt2$",
+    "$4\\sqrt2$"
+   ],
+   "answer": 0,
+   "explanation": "$x^2-ax+4=0$ এর নিশ্চায়ক শূন্য: $a^2=16\\Rightarrow a=\\pm4$",
+   "source": "জবি প্রশ্নব্যাংক ২০২৫-২৬ (Talukdar Academy), ২০২৪-২৫ ক ইউনিট শিফট ২, পৃষ্ঠা ৭, গণিত প্রশ্ন ৩"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-9",
+   "body": "$\\displaystyle\\lim_{x\\to0}\\frac{\\tan^{-1}2x}{x}$ = ?",
+   "options": [
+    "$1$",
+    "$0$",
+    "$2$",
+    "$\\frac12$"
+   ],
+   "answer": 2,
+   "explanation": "$\\tan^{-1}2x\\approx2x$, তাই সীমা $=2$",
+   "source": "জবি প্রশ্নব্যাংক ২০২৫-২৬ (Talukdar Academy), ২০২৪-২৫ ক ইউনিট শিফট ২, পৃষ্ঠা ৭, গণিত প্রশ্ন ৪"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-2",
+   "body": "$z=x+iy$ হলে $|z-5|+|z+5|=16$ দ্বারা নির্দেশিত সঞ্চারপথের সমীকরণ কোনটি?",
+   "options": [
+    "বৃত্ত",
+    "পরাবৃত্ত",
+    "অধিবৃত্ত",
+    "উপবৃত্ত"
+   ],
+   "answer": 3,
+   "explanation": "দুটি স্থির বিন্দু $(\\pm5,0)$ থেকে দূরত্বের যোগফল ধ্রুবক $16>10$, তাই উপবৃত্ত।",
+   "source": "জবি প্রশ্নব্যাংক ২০২৫-২৬ (Talukdar Academy), ২০২৪-২৫ ক ইউনিট শিফট ২, পৃষ্ঠা ৭, গণিত প্রশ্ন ৫"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-4",
+   "body": "$p$ এর কোন মানের জন্য $px^2+3x+4=0$ সমীকরণের মূলদ্বয় বাস্তব ও অসমান হবে?",
+   "options": [
+    "$p=\\frac{9}{16}$",
+    "$p<\\frac{16}{9}$",
+    "$p<\\frac{9}{16}$",
+    "$p>\\frac{9}{16}$"
+   ],
+   "answer": 2,
+   "explanation": "নিশ্চায়ক $9-16p>0\\Rightarrow p<\\frac{9}{16}$",
+   "source": "জবি প্রশ্নব্যাংক ২০২৫-২৬ (Talukdar Academy), ২০২৪-২৫ ক ইউনিট শিফট ২, পৃষ্ঠা ৭, গণিত প্রশ্ন ৬"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-10",
+   "body": "$\\int2^x\\,dx=f(x)+c$ হলে, $f(x)$ এর মান কত?",
+   "options": [
+    "$2^x$",
+    "$2^x\\log2$",
+    "$\\frac{2^x}{\\log2}$",
+    "$\\frac{2^{x+1}}{x+1}$"
+   ],
+   "answer": 2,
+   "explanation": "$\\int a^x\\,dx=\\dfrac{a^x}{\\ln a}+c$",
+   "source": "জবি প্রশ্নব্যাংক ২০২৫-২৬ (Talukdar Academy), ২০২৪-২৫ ক ইউনিট শিফট ২, পৃষ্ঠা ৭, গণিত প্রশ্ন ৭"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-7",
+   "body": "$\\sin^{-1}x+\\sin^{-1}y=\\frac{\\pi}{2}$ হলে, নিচের কোনটি সঠিক?",
+   "options": [
+    "$x^2+y^2=1$",
+    "$x^2-y^2=1$",
+    "$x+y=1$",
+    "$x-y=1$"
+   ],
+   "answer": 0,
+   "explanation": "$\\sin^{-1}y=\\frac{\\pi}{2}-\\sin^{-1}x=\\cos^{-1}x$\n$y=\\sqrt{1-x^2}\\Rightarrow x^2+y^2=1$",
+   "source": "জবি প্রশ্নব্যাংক ২০২৫-২৬ (Talukdar Academy), ২০২৪-২৫ ক ইউনিট শিফট ২, পৃষ্ঠা ৭, গণিত প্রশ্ন ৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-6",
+   "body": "নিচের কোনটি 'ফ্রুট সুগার' নামে পরিচিত?",
+   "options": [
+    "Fructose",
+    "Glucose",
+    "Sucrose",
+    "Galactose"
+   ],
+   "answer": 0,
+   "explanation": "ফলে প্রচুর থাকে বলে ফ্রুক্টোজকে ফ্রুট সুগার বলে।",
+   "source": "জবি প্রশ্নব্যাংক ২০২৫-২৬ (Talukdar Academy), ২০২৪-২৫ ক ইউনিট শিফট ২, পৃষ্ঠা ৭, জীববিজ্ঞান প্রশ্ন ১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "নিচের কোনটি non-sense কোডন নয়?",
+   "options": [
+    "AUG",
+    "UAA",
+    "UAG",
+    "UGA"
+   ],
+   "answer": 0,
+   "explanation": "UAA, UAG, UGA তিনটিই স্টপ কোডন; AUG হলো সূচনা কোডন (মেথিওনিন)। মূল প্রশ্নে \"কোনটি non-sense কোডন?\" ছিল, যার উত্তর তিনটি; একটি উত্তর রাখতে প্রশ্নটি উল্টো করে লেখা হয়েছে।",
+   "source": "জবি প্রশ্নব্যাংক ২০২৫-২৬ (Talukdar Academy), ২০২৪-২৫ ক ইউনিট শিফট ২, পৃষ্ঠা ৭, জীববিজ্ঞান প্রশ্ন ২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-5",
+   "body": "কোনটি এককোষী শৈবাল?",
+   "options": [
+    "Chara",
+    "Ulva",
+    "Navicula",
+    "Chaetophora"
+   ],
+   "answer": 2,
+   "explanation": "Navicula একটি এককোষী ডায়াটম।",
+   "source": "জবি প্রশ্নব্যাংক ২০২৫-২৬ (Talukdar Academy), ২০২৪-২৫ ক ইউনিট শিফট ২, পৃষ্ঠা ৭, জীববিজ্ঞান প্রশ্ন ৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "নাইট্রোজেন ক্ষারকসমূহের কোন বন্ধনটি সঠিক নয়?",
+   "options": [
+    "$G\\equiv C$",
+    "$A=T$",
+    "$C\\equiv G$",
+    "$A=C$"
+   ],
+   "answer": 3,
+   "explanation": "A জোড় বাঁধে T (বা U) এর সাথে, C এর সাথে নয়।",
+   "source": "জবি প্রশ্নব্যাংক ২০২৫-২৬ (Talukdar Academy), ২০২৪-২৫ ক ইউনিট শিফট ২, পৃষ্ঠা ৭, জীববিজ্ঞান প্রশ্ন ৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "ধানের ক্রোমোসোম সংখ্যা কত?",
+   "options": [
+    "$28$",
+    "$24$",
+    "$18$",
+    "$16$"
+   ],
+   "answer": 1,
+   "explanation": "ধানের ($Oryza\\ sativa$) $2n=24$।",
+   "source": "জবি প্রশ্নব্যাংক ২০২৫-২৬ (Talukdar Academy), ২০২৪-২৫ ক ইউনিট শিফট ২, পৃষ্ঠা ৭, জীববিজ্ঞান প্রশ্ন ৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-5",
+   "body": "নিচের কোনটিতে স্টেম সেল থাকে?",
+   "options": [
+    "অগ্ন্যাশয়",
+    "যকৃত",
+    "অস্থিমজ্জা",
+    "হৃৎপিণ্ড"
+   ],
+   "answer": 2,
+   "explanation": "অস্থিমজ্জার স্টেম সেল থেকে রক্তকণিকা তৈরি হয়।",
+   "source": "জবি প্রশ্নব্যাংক ২০২৫-২৬ (Talukdar Academy), ২০২৪-২৫ ক ইউনিট শিফট ২, পৃষ্ঠা ৭, জীববিজ্ঞান প্রশ্ন ৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-5",
+   "body": "কার্ডিয়াক চক্রে অলিন্দের ডায়াস্টোলের সময়কাল-",
+   "options": [
+    "$0.1$ সেকেন্ড",
+    "$0.7$ সেকেন্ড",
+    "$0.5$ সেকেন্ড",
+    "$0.3$ সেকেন্ড"
+   ],
+   "answer": 1,
+   "explanation": "$0.8$ s চক্রে অলিন্দের সিস্টোল $0.1$ s, ডায়াস্টোল $0.7$ s।",
+   "source": "জবি প্রশ্নব্যাংক ২০২৫-২৬ (Talukdar Academy), ২০২৪-২৫ ক ইউনিট শিফট ২, পৃষ্ঠা ৭, জীববিজ্ঞান প্রশ্ন ৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-2",
+   "body": "নিচের কোন ধরনের প্রাণীতে বায়ুপূর্ণ অস্থি থাকে?",
+   "options": [
+    "মাছ",
+    "ব্যাঙ",
+    "পাখি",
+    "সাপ"
+   ],
+   "answer": 2,
+   "explanation": "পাখির হালকা, বায়ুপূর্ণ অস্থি উড়তে সাহায্য করে।",
+   "source": "জবি প্রশ্নব্যাংক ২০২৫-২৬ (Talukdar Academy), ২০২৪-২৫ ক ইউনিট শিফট ২, পৃষ্ঠা ৭, জীববিজ্ঞান প্রশ্ন ৮"
+  }
+ ]
+}

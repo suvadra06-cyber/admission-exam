@@ -1,0 +1,478 @@
+{
+ "set": {
+  "id": "jnu-a-2425-s3-en",
+  "uni": "jnu",
+  "unit": "A",
+  "year": 2024,
+  "label": "JnU A Unit 2024-25 Shift 3",
+  "source": "JnU Question Bank 2025-26 (Talukdar Academy), cross-checked with sattacademy.com",
+  "origin": "past",
+  "live": true,
+  "pattern": {
+   "mark": 1,
+   "neg": 0,
+   "min": 20,
+   "of": 24,
+   "must": [
+    "phy",
+    "chem"
+   ],
+   "choose": 1,
+   "from": [
+    "math",
+    "bio"
+   ],
+   "lang": "en"
+  }
+ },
+ "questions": [
+  {
+   "subject": "phy",
+   "chapter": "p1-8",
+   "body": "If two points on a wave differ in phase by $\\frac{\\pi}{2}$, what is their path difference?",
+   "options": [
+    "$\\frac{\\lambda}{2}$",
+    "$\\frac{\\lambda}{4}$",
+    "$\\lambda$",
+    "$2\\lambda$"
+   ],
+   "answer": 1,
+   "explanation": "$\\Delta x=\\dfrac{\\lambda}{2\\pi}\\times\\dfrac{\\pi}{2}=\\dfrac{\\lambda}{4}$",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 3, page 12, Physics question 1"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "body": "Work is zero when the angle between the applied force and the displacement is",
+   "options": [
+    "$90^\\circ$",
+    "$180^\\circ$",
+    "$0^\\circ$",
+    "$360^\\circ$"
+   ],
+   "answer": 0,
+   "explanation": "$W=Fs\\cos\\theta$; at $\\theta=90^\\circ$, $W=0$",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 3, page 12, Physics question 2"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-10",
+   "body": "The fuel of stars is mainly",
+   "options": [
+    "Helium",
+    "Nitrogen",
+    "Lithium",
+    "Hydrogen"
+   ],
+   "answer": 3,
+   "explanation": "Stars produce energy by fusing hydrogen.",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 3, page 12, Physics question 3"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "body": "The change in kinetic energy equals",
+   "options": [
+    "Force",
+    "Mass",
+    "Power",
+    "Work done"
+   ],
+   "answer": 3,
+   "explanation": "Work-energy theorem: work done = change in kinetic energy.",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 3, page 12, Physics question 4"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-10",
+   "body": "$1$ curie = ?",
+   "options": [
+    "$3.7\\times10^{7}$ Bq",
+    "$3.7\\times10^{-7}$ Bq",
+    "$3.7\\times10^{10}$ Bq",
+    "$3.7\\times10^{-10}$ Bq"
+   ],
+   "answer": 2,
+   "explanation": "$1$ Ci $=3.7\\times10^{10}$ Bq (decays per second).",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 3, page 12, Physics question 5"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-5",
+   "body": "The unit of self-inductance is",
+   "options": [
+    "$\\frac{\\text{volt}}{\\text{amp/sec}}$",
+    "$\\frac{\\text{volt-sec}}{\\text{amp}}$",
+    "Henry",
+    "All of these"
+   ],
+   "answer": 3,
+   "explanation": "$E=L\\dfrac{dI}{dt}\\Rightarrow L=\\dfrac{E}{dI/dt}$, so $1$ H $=1$ V s A$^{-1}$; all three are correct.",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 3, page 12, Physics question 6"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-6",
+   "body": "Kepler's third law is",
+   "options": [
+    "$T^2\\propto R^3$",
+    "$T^3=R^2$",
+    "$T^3\\propto R$",
+    "$T^3\\propto R^3$"
+   ],
+   "answer": 0,
+   "explanation": "The square of the period is proportional to the cube of the semi-major axis. The printed paper had no correct option (the first read $T^2=R^3$), so the first option is written as $T^2\\propto R^3$.",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 3, page 12, Physics question 7"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-10",
+   "body": "Which of the following is an extrinsic semiconductor?",
+   "options": [
+    "As",
+    "Si",
+    "SiAs",
+    "None of these"
+   ],
+   "answer": 2,
+   "explanation": "Doping pure Si with As makes an extrinsic (n-type) semiconductor.",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 3, page 12, Physics question 8"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which of the following is an ortho-para directing group?",
+   "options": [
+    "$-\\mathrm{CN}$",
+    "$-\\mathrm{OCH_3}$",
+    "$-\\mathrm{CHO}$",
+    "$-\\mathrm{NO_2}$"
+   ],
+   "answer": 1,
+   "explanation": "$-\\mathrm{OCH_3}$ donates electrons to the ring, so it directs ortho-para.",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 3, page 12, Chemistry question 1"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which is the strongest acid?",
+   "options": [
+    "$\\mathrm{CF_3COOH}$",
+    "$\\mathrm{CCl_3COOH}$",
+    "$\\mathrm{CBr_3COOH}$",
+    "$\\mathrm{Cl_3COOH}$"
+   ],
+   "answer": 0,
+   "explanation": "F is the most electronegative, so the anion of $\\mathrm{CF_3COOH}$ is the most stable.",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 3, page 12, Chemistry question 2"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "How many types of bonds exist in $\\mathrm{NH_4Cl}$?",
+   "options": [
+    "$1$",
+    "$2$",
+    "$3$",
+    "$4$"
+   ],
+   "answer": 2,
+   "explanation": "Covalent, coordinate and ionic: 3 types.",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 3, page 12, Chemistry question 3"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "What is the pH of $0.01$ M HCl?",
+   "options": [
+    "$1$",
+    "$2$",
+    "$3$",
+    "$4$"
+   ],
+   "answer": 1,
+   "explanation": "$[\\mathrm{H^+}]=0.01$ M, $\\text{pH}=-\\log(0.01)=2$",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 3, page 12, Chemistry question 4"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which is an amphoteric metal hydroxide?",
+   "options": [
+    "$\\mathrm{KOH}$",
+    "$\\mathrm{Ba(OH)_2}$",
+    "$\\mathrm{Pb(OH)_2}$",
+    "$\\mathrm{LiOH}$"
+   ],
+   "answer": 2,
+   "explanation": "$\\mathrm{Pb(OH)_2}$ reacts with both acids and bases to give salt and water.",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 3, page 12, Chemistry question 5"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which reagents are used for the nitration of benzene?",
+   "options": [
+    "HCl and $\\mathrm{ZnCl_2}$",
+    "$\\mathrm{H_2SO_4}$ and $\\mathrm{HNO_3}$",
+    "$\\mathrm{Br_2}$ and $\\mathrm{FeBr_3}$",
+    "NaOH and $\\mathrm{Cl_2}$"
+   ],
+   "answer": 1,
+   "explanation": "Concentrated $\\mathrm{H_2SO_4}$ and $\\mathrm{HNO_3}$ together make $\\mathrm{NO_2^+}$.",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 3, page 12, Chemistry question 6"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which of the following is not a functional group?",
+   "options": [
+    "$-\\mathrm{OH}$",
+    "$-\\mathrm{CH_3}$",
+    "$-\\mathrm{COOH}$",
+    "$-\\mathrm{NH_2}$"
+   ],
+   "answer": 1,
+   "explanation": "$-\\mathrm{CH_3}$ is an alkyl group, not a functional group.",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 3, page 12, Chemistry question 7"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "What percentage of nitrogen is in urea?",
+   "options": [
+    "$42\\%$",
+    "$43\\%$",
+    "$46\\%$",
+    "$48\\%$"
+   ],
+   "answer": 2,
+   "explanation": "$\\mathrm{CO(NH_2)_2}$: $\\dfrac{28}{60}\\times100\\approx46.7\\%$",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 3, page 12, Chemistry question 8"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-4",
+   "body": "If one root of $x^2-8x+k=0$ is $4$, the other root is",
+   "options": [
+    "$k-4$",
+    "$4-k$",
+    "$4$",
+    "$-4$"
+   ],
+   "answer": 2,
+   "explanation": "The roots add to $8$, so the other root is $8-4=4$",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 3, page 12, Math question 1"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-7",
+   "body": "If $\\csc\\theta+\\cot\\theta=\\sqrt3\\;(0<\\theta<\\pi)$, then $\\theta=$",
+   "options": [
+    "$\\frac{\\pi}{2}$",
+    "$\\frac{\\pi}{3}$",
+    "$\\frac{\\pi}{4}$",
+    "$\\frac{\\pi}{6}$"
+   ],
+   "answer": 1,
+   "explanation": "$\\csc\\theta+\\cot\\theta=\\cot\\frac{\\theta}{2}=\\sqrt3\\Rightarrow\\frac{\\theta}{2}=\\frac{\\pi}{6}\\Rightarrow\\theta=\\frac{\\pi}{3}$",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 3, page 12, Math question 2"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-4",
+   "body": "For which value of $k$ does $(x-y+3)^2+(kx+2)(y-1)=0$ represent a circle?",
+   "options": [
+    "$2$",
+    "$-2$",
+    "$1$",
+    "$-1$"
+   ],
+   "answer": 0,
+   "explanation": "The $xy$ coefficient $-2+k=0\\Rightarrow k=2$",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 3, page 12, Math question 3"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-7",
+   "body": "What is $\\tan\\left(\\sin^{-1}\\frac12\\right)$?",
+   "options": [
+    "$\\sqrt3$",
+    "$\\frac{1}{\\sqrt3}$",
+    "$-\\sqrt3$",
+    "$1$"
+   ],
+   "answer": 1,
+   "explanation": "$\\sin^{-1}\\frac12=\\frac{\\pi}{6}$, $\\tan\\frac{\\pi}{6}=\\frac{1}{\\sqrt3}$",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 3, page 12, Math question 4"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-10",
+   "body": "$\\int e^x\\cos x(1+\\tan x)\\,dx=$ ?",
+   "options": [
+    "$e^x\\sin x+c$",
+    "$e^x\\cos x+c$",
+    "$e^x\\tan x+c$",
+    "$e^x\\sec x+c$"
+   ],
+   "answer": 0,
+   "explanation": "$e^x(\\cos x+\\sin x)$ has the form $e^x(f+f')$ with $f=\\sin x$, so $e^x\\sin x+c$",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 3, page 12, Math question 5"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-6",
+   "body": "What is the length of the latus rectum of the parabola $y^2=4x+3y-7$?",
+   "options": [
+    "$8$",
+    "$4$",
+    "$16$",
+    "$12$"
+   ],
+   "answer": 1,
+   "explanation": "$\\left(y-\\frac32\\right)^2=4\\left(x-\\frac{37}{16}\\right)$\nLatus rectum $=4$",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 3, page 12, Math question 6"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-7",
+   "body": "Two forces $P$ and $Q$ at a point have resultant $R$. If $P=Q=R$, what is the angle between $P$ and $Q$?",
+   "options": [
+    "$45^\\circ$",
+    "$60^\\circ$",
+    "$90^\\circ$",
+    "$120^\\circ$"
+   ],
+   "answer": 3,
+   "explanation": "$R^2=P^2+Q^2+2PQ\\cos\\alpha\\Rightarrow P^2=2P^2+2P^2\\cos\\alpha$\n$\\cos\\alpha=-\\frac12\\Rightarrow\\alpha=120^\\circ$",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 3, page 12, Math question 7"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-9",
+   "body": "What is $\\displaystyle\\lim_{x\\to0}\\frac{1-\\cos x}{x}$?",
+   "options": [
+    "$1$",
+    "$x$",
+    "$\\infty$",
+    "$0$"
+   ],
+   "answer": 3,
+   "explanation": "L'Hôpital: $\\displaystyle\\lim_{x\\to0}\\frac{\\sin x}{1}=0$",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 3, page 12, Math question 8"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "Which is a bacterial disease of rice?",
+   "options": [
+    "Blight",
+    "Brown spot",
+    "Canker",
+    "Gumosis"
+   ],
+   "answer": 0,
+   "explanation": "Bacterial blight of rice is caused by Xanthomonas.",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 3, page 12, Biology question 1"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-4",
+   "body": "$Volvox$ is a",
+   "options": [
+    "Bacterium",
+    "Alga",
+    "Fungus",
+    "None of these"
+   ],
+   "answer": 1,
+   "explanation": "$Volvox$ is a green, colony-forming alga.",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 3, page 12, Biology question 2"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "Animals of which phylum have cnidocytes?",
+   "options": [
+    "Cnidaria",
+    "Nematoda",
+    "Annelida",
+    "Mollusca"
+   ],
+   "answer": 0,
+   "explanation": "Cnidocytes (stinging cells) are typical of phylum Cnidaria.",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 3, page 12, Biology question 3"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-10",
+   "body": "Which is the smallest ductless gland in the human body?",
+   "options": [
+    "Thyroid",
+    "Testis",
+    "Pituitary",
+    "Suprarenal"
+   ],
+   "answer": 2,
+   "explanation": "Of these, the pituitary is the smallest endocrine gland.",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 3, page 12, Biology question 4"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-10",
+   "body": "Which of the following is a hesperidium fruit?",
+   "options": [
+    "Cashew nut",
+    "Orange",
+    "Coconut",
+    "Cucumber"
+   ],
+   "answer": 1,
+   "explanation": "Citrus fruits such as orange and lemon are hesperidia.",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 3, page 12, Biology question 5"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-10",
+   "body": "Which plant is not in the family Poaceae?",
+   "options": [
+    "$Triticum\\ aestivum$",
+    "$Oryza\\ sativa$",
+    "$Cynodon\\ dactylon$",
+    "$Gossypium\\ herbaceum$"
+   ],
+   "answer": 3,
+   "explanation": "$Gossypium$ (cotton) belongs to Malvaceae.",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 3, page 12, Biology question 6"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "body": "Which organ of the human body stores the most blood?",
+   "options": [
+    "Kidney",
+    "Liver",
+    "Intestine",
+    "Brain"
+   ],
+   "answer": 1,
+   "explanation": "The liver holds a large share of the body's blood (per the answer key).",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 3, page 12, Biology question 7"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-12",
+   "body": "Which era is the age of mammals?",
+   "options": [
+    "Mesozoic",
+    "Cenozoic",
+    "Palaeozoic",
+    "Proterozoic"
+   ],
+   "answer": 1,
+   "explanation": "The Cenozoic is called the age of mammals.",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 3, page 12, Biology question 8"
+  }
+ ]
+}

@@ -1,1 +1,478 @@
-{"set":{"id":"jnu-a-2425-s3","uni":"jnu","unit":"A","year":2024,"label":"জবি ক ইউনিট ২০২৪-২৫ শিফট ৩","source":"https://sattacademy.com/জগন্নাথ-বিশ্ববিদ্যালয়-a-ইউনিট-বিজ্ঞান-অনুষদ-ও-লাইফ-এন্ড-আর্থ-সায়েন্স-অনুষদ-২০২৪-২৫-শিফট-৩-2/all/mcq-questions","origin":"past","live":true},"questions":[{"subject":"phy","chapter":"p2-10","body":"কোনটি বহিরাগত (extrinsic) অর্ধপরিবাহী?","options":["As","Si","As মিশ্রিত Si","কোনোটিই নয়"],"answer":2},{"subject":"phy","chapter":"p1-6","body":"কেপলারের তৃতীয় সূত্র কোনটি?","options":["$T^2\\propto R^3$","$T^3\\propto R$","$T^3\\propto R^2$","$T^3\\propto R^3$"],"answer":0},{"subject":"phy","chapter":"p2-5","body":"স্বকীয় আবেশ গুণাঙ্কের একক কোনটি?","options":["$\\frac{\\text{volt}}{\\text{amp/sec}}$","$\\frac{\\text{volt}\\cdot\\text{sec}}{\\text{amp}}$","হেনরি","সবগুলো"],"answer":3},{"subject":"phy","chapter":"p1-5","body":"বল ও সরণের মধ্যবর্তী কোণ কত হলে কাজ শূন্য হবে?","options":["$90^\\circ$","$180^\\circ$","$0^\\circ$","$360^\\circ$"],"answer":0},{"subject":"phy","chapter":"p1-9","body":"কোনো তরঙ্গের দুটি বিন্দুর দশা পার্থক্য $\\frac{\\pi}{2}$ হলে পথ পার্থক্য কত?","options":["$\\frac{\\lambda}{2}$","$\\frac{\\lambda}{4}$","$\\lambda$","$2\\lambda$"],"answer":1},{"subject":"phy","chapter":"p2-11","body":"নক্ষত্রের প্রধান জ্বালানি কোনটি?","options":["হিলিয়াম","লিথিয়াম","নাইট্রোজেন","হাইড্রোজেন"],"answer":3},{"subject":"phy","chapter":"p2-9","body":"1 কুরি = কত?","options":["$3.7\\times10^{7}$ Bq","$3.7\\times10^{10}$ Bq","$3.7\\times10^{-7}$ Bq","$3.7\\times10^{-10}$ Bq"],"answer":1},{"subject":"phy","chapter":"p1-5","body":"গতিশক্তির পরিবর্তন কোনটির সমান?","options":["বল","ভর","ক্ষমতা","কৃতকাজ"],"answer":3},{"subject":"math","chapter":"m1-10","body":"$\\int e^x\\cos x\\,(1+\\tan x)\\,dx$ = কত?","options":["$e^x\\sin x+c$","$e^x\\cos x+c$","$e^x\\tan x+c$","$e^x\\sec x+c$"],"answer":0},{"subject":"math","chapter":"m2-7","body":"$\\csc\\theta+\\cot\\theta=\\sqrt3\\;(0<\\theta<\\pi)$ হলে $\\theta$ = কত?","options":["$\\frac{\\pi}{2}$","$\\frac{\\pi}{3}$","$\\frac{\\pi}{4}$","$\\frac{\\pi}{6}$"],"answer":1},{"subject":"math","chapter":"m2-8","body":"একই বিন্দুতে ক্রিয়ারত দুটি বল $P$ ও $Q$ এর লব্ধি $R$; $P=Q=R$ হলে বলদ্বয়ের মধ্যবর্তী কোণ কত?","options":["$45^\\circ$","$60^\\circ$","$90^\\circ$","$120^\\circ$"],"answer":3},{"subject":"math","chapter":"m1-4","body":"$k$ এর কোন মানের জন্য $(x-y+3)^2+(kx+2)(y-1)=0$ একটি বৃত্ত নির্দেশ করে?","options":["$2$","$-2$","$1$","$-1$"],"answer":0},{"subject":"chem","chapter":"c1-4","body":"$0.01$ M HCl দ্রবণের pH কত?","options":["$1$","$2$","$3$","$4$"],"answer":1},{"subject":"chem","chapter":"c2-2","body":"কোনটি কার্যকরী মূলক নয়?","options":["$-\\mathrm{OH}$","$-\\mathrm{CH_3}$","$-\\mathrm{COOH}$","$-\\mathrm{NH_2}$"],"answer":1},{"subject":"chem","chapter":"c1-3","body":"কোনটি উভধর্মী ধাতব হাইড্রোক্সাইড?","options":["$\\mathrm{KOH}$","$\\mathrm{Ba(OH)_2}$","$\\mathrm{Pb(OH)_2}$","$\\mathrm{LiOH}$"],"answer":2},{"subject":"chem","chapter":"c1-3","body":"$\\mathrm{NH_4Cl}$ যৌগে কত প্রকার বন্ধন আছে?","options":["$1$","$2$","$3$","$4$"],"answer":2},{"subject":"chem","chapter":"c2-2","body":"কোনটি সবচেয়ে তীব্র এসিড?","options":["$\\mathrm{CF_3COOH}$","$\\mathrm{CCl_3COOH}$","$\\mathrm{CBr_3COOH}$","$\\mathrm{CI_3COOH}$"],"answer":0},{"subject":"chem","chapter":"c2-3","body":"ইউরিয়ায় নাইট্রোজেনের শতকরা পরিমাণ প্রায় কত?","options":["$42\\%$","$43\\%$","$46\\%$","$48\\%$"],"answer":2},{"subject":"chem","chapter":"c2-2","body":"কোনটি অর্থো-প্যারা নির্দেশক মূলক?","options":["$-\\mathrm{CN}$","$-\\mathrm{OCH_3}$","$-\\mathrm{CHO}$","$-\\mathrm{NO_2}$"],"answer":1},{"subject":"chem","chapter":"c2-2","body":"বেনজিনের নাইট্রেশনে কোন বিকারক ব্যবহৃত হয়?","options":["HCl ও $\\mathrm{ZnCl_2}$","$\\mathrm{Br_2}$ ও $\\mathrm{FeBr_3}$","গাঢ় $\\mathrm{H_2SO_4}$ ও $\\mathrm{HNO_3}$","NaOH ও $\\mathrm{Cl_2}$"],"answer":2},{"subject":"bio","chapter":"b1-5","body":"Volvox একটি—","options":["ব্যাকটেরিয়া","শৈবাল","ছত্রাক","কোনোটিই নয়"],"answer":1},{"subject":"bio","chapter":"b1-4","body":"ধানের ব্যাকটেরিয়াজনিত রোগ কোনটি?","options":["ব্লাইট","ব্রাউন স্পট","ক্যাংকার","গামোসিস"],"answer":0},{"subject":"bio","chapter":"b1-7","body":"কোনটি Poaceae গোত্রের উদ্ভিদ নয়?","options":["Triticum aestivum","Cynodon dactylon","Oryza sativa","Gossypium herbaceum"],"answer":3},{"subject":"bio","chapter":"b2-11","body":"কোনটিকে স্তন্যপায়ী প্রাণীর যুগ বলা হয়?","options":["মেসোজোয়িক","সিনোজোয়িক","প্যালিওজোয়িক","প্রোটেরোজোয়িক"],"answer":1}]}
+{
+ "set": {
+  "id": "jnu-a-2425-s3",
+  "uni": "jnu",
+  "unit": "A",
+  "year": 2024,
+  "label": "জবি ক ইউনিট ২০২৪-২৫ শিফট ৩",
+  "source": "JnU Question Bank 2025-26 (Talukdar Academy), cross-checked with sattacademy.com",
+  "origin": "past",
+  "live": true,
+  "pattern": {
+   "mark": 1,
+   "neg": 0,
+   "min": 20,
+   "of": 24,
+   "must": [
+    "phy",
+    "chem"
+   ],
+   "choose": 1,
+   "from": [
+    "math",
+    "bio"
+   ],
+   "lang": "bn"
+  }
+ },
+ "questions": [
+  {
+   "subject": "phy",
+   "chapter": "p1-8",
+   "body": "একটি তরঙ্গের দুটি বিন্দুর দশা পার্থক্য $\\frac{\\pi}{2}$ হলে, বিন্দুদ্বয়ের পথ পার্থক্য কত?",
+   "options": [
+    "$\\frac{\\lambda}{2}$",
+    "$\\frac{\\lambda}{4}$",
+    "$\\lambda$",
+    "$2\\lambda$"
+   ],
+   "answer": 1,
+   "explanation": "$\\Delta x=\\dfrac{\\lambda}{2\\pi}\\times\\dfrac{\\pi}{2}=\\dfrac{\\lambda}{4}$",
+   "source": "জবি প্রশ্নব্যাংক ২০২৫-২৬ (Talukdar Academy), ২০২৪-২৫ ক ইউনিট শিফট ৩, পৃষ্ঠা ১২, পদার্থবিজ্ঞান প্রশ্ন ১"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "body": "কাজের মান শূন্য হবে যদি প্রযুক্ত বল ও সরণের মধ্যবর্তী কোণ-",
+   "options": [
+    "$90^\\circ$",
+    "$180^\\circ$",
+    "$0^\\circ$",
+    "$360^\\circ$"
+   ],
+   "answer": 0,
+   "explanation": "$W=Fs\\cos\\theta$, $\\theta=90^\\circ$ হলে $W=0$",
+   "source": "জবি প্রশ্নব্যাংক ২০২৫-২৬ (Talukdar Academy), ২০২৪-২৫ ক ইউনিট শিফট ৩, পৃষ্ঠা ১২, পদার্থবিজ্ঞান প্রশ্ন ২"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-10",
+   "body": "নক্ষত্রের জ্বালানি মূলত-",
+   "options": [
+    "হিলিয়াম",
+    "নাইট্রোজেন",
+    "লিথিয়াম",
+    "হাইড্রোজেন"
+   ],
+   "answer": 3,
+   "explanation": "নক্ষত্রে হাইড্রোজেনের ফিউশন থেকে শক্তি উৎপন্ন হয়।",
+   "source": "জবি প্রশ্নব্যাংক ২০২৫-২৬ (Talukdar Academy), ২০২৪-২৫ ক ইউনিট শিফট ৩, পৃষ্ঠা ১২, পদার্থবিজ্ঞান প্রশ্ন ৩"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "body": "গতিশক্তি পরিবর্তনের সমান হলো-",
+   "options": [
+    "বল",
+    "ভর",
+    "ক্ষমতা",
+    "সম্পন্ন কাজ"
+   ],
+   "answer": 3,
+   "explanation": "কাজ-শক্তি উপপাদ্য: কৃতকাজ = গতিশক্তির পরিবর্তন।",
+   "source": "জবি প্রশ্নব্যাংক ২০২৫-২৬ (Talukdar Academy), ২০২৪-২৫ ক ইউনিট শিফট ৩, পৃষ্ঠা ১২, পদার্থবিজ্ঞান প্রশ্ন ৪"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-10",
+   "body": "$1$ কুরি = ?",
+   "options": [
+    "$3.7\\times10^{7}$ Bq",
+    "$3.7\\times10^{-7}$ Bq",
+    "$3.7\\times10^{10}$ Bq",
+    "$3.7\\times10^{-10}$ Bq"
+   ],
+   "answer": 2,
+   "explanation": "$1$ Ci $=3.7\\times10^{10}$ Bq (প্রতি সেকেন্ডে ক্ষয়)।",
+   "source": "জবি প্রশ্নব্যাংক ২০২৫-২৬ (Talukdar Academy), ২০২৪-২৫ ক ইউনিট শিফট ৩, পৃষ্ঠা ১২, পদার্থবিজ্ঞান প্রশ্ন ৫"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-5",
+   "body": "স্বাবেশ গুণাঙ্কের একক হলো-",
+   "options": [
+    "$\\frac{\\text{volt}}{\\text{amp/sec}}$",
+    "$\\frac{\\text{volt-sec}}{\\text{amp}}$",
+    "Henry",
+    "সবগুলো"
+   ],
+   "answer": 3,
+   "explanation": "$E=L\\dfrac{dI}{dt}\\Rightarrow L=\\dfrac{E}{dI/dt}$, তাই $1$ H $=1$ V s A$^{-1}$, তিনটিই সঠিক।",
+   "source": "জবি প্রশ্নব্যাংক ২০২৫-২৬ (Talukdar Academy), ২০২৪-২৫ ক ইউনিট শিফট ৩, পৃষ্ঠা ১২, পদার্থবিজ্ঞান প্রশ্ন ৬"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-6",
+   "body": "কেপলারের (Kepler's) তৃতীয় সূত্রটি হলো-",
+   "options": [
+    "$T^2\\propto R^3$",
+    "$T^3=R^2$",
+    "$T^3\\propto R$",
+    "$T^3\\propto R^3$"
+   ],
+   "answer": 0,
+   "explanation": "পর্যায়কালের বর্গ কক্ষপথের অর্ধ-পরাক্ষের ঘনের সমানুপাতিক। মূল প্রশ্নে সঠিক বিকল্প ছিল না (প্রথমটি $T^2=R^3$ ছাপা ছিল), তাই প্রথম বিকল্পটি $T^2\\propto R^3$ লেখা হয়েছে।",
+   "source": "জবি প্রশ্নব্যাংক ২০২৫-২৬ (Talukdar Academy), ২০২৪-২৫ ক ইউনিট শিফট ৩, পৃষ্ঠা ১২, পদার্থবিজ্ঞান প্রশ্ন ৭"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-10",
+   "body": "নিচের কোনটি extrinsic semiconductor?",
+   "options": [
+    "As",
+    "Si",
+    "SiAs",
+    "কোনোটিই নয়"
+   ],
+   "answer": 2,
+   "explanation": "বিশুদ্ধ Si তে As মেশালে (ডোপিং) বহির্জাত (n-টাইপ) অর্ধপরিবাহী হয়।",
+   "source": "জবি প্রশ্নব্যাংক ২০২৫-২৬ (Talukdar Academy), ২০২৪-২৫ ক ইউনিট শিফট ৩, পৃষ্ঠা ১২, পদার্থবিজ্ঞান প্রশ্ন ৮"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "নিচের কোনটি অর্থো ও প্যারা নির্দেশক মূলক?",
+   "options": [
+    "$-\\mathrm{CN}$",
+    "$-\\mathrm{OCH_3}$",
+    "$-\\mathrm{CHO}$",
+    "$-\\mathrm{NO_2}$"
+   ],
+   "answer": 1,
+   "explanation": "$-\\mathrm{OCH_3}$ বেনজিন বলয়ে ইলেকট্রন দান করে, তাই অর্থো-প্যারা নির্দেশক।",
+   "source": "জবি প্রশ্নব্যাংক ২০২৫-২৬ (Talukdar Academy), ২০২৪-২৫ ক ইউনিট শিফট ৩, পৃষ্ঠা ১২, রসায়ন প্রশ্ন ১"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "নিচের কোনটি সবচেয়ে তীব্র এসিড?",
+   "options": [
+    "$\\mathrm{CF_3COOH}$",
+    "$\\mathrm{CCl_3COOH}$",
+    "$\\mathrm{CBr_3COOH}$",
+    "$\\mathrm{Cl_3COOH}$"
+   ],
+   "answer": 0,
+   "explanation": "F সবচেয়ে তড়িৎ ঋণাত্মক, তাই $\\mathrm{CF_3COOH}$ এর অ্যানায়ন সবচেয়ে স্থিতিশীল।",
+   "source": "জবি প্রশ্নব্যাংক ২০২৫-২৬ (Talukdar Academy), ২০২৪-২৫ ক ইউনিট শিফট ৩, পৃষ্ঠা ১২, রসায়ন প্রশ্ন ২"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "$\\mathrm{NH_4Cl}$ যৌগে কয় ধরনের বন্ধন (Bond) বিদ্যমান?",
+   "options": [
+    "$1$",
+    "$2$",
+    "$3$",
+    "$4$"
+   ],
+   "answer": 2,
+   "explanation": "সমযোজী, সন্নিবেশ ও আয়নিক, মোট 3 ধরন।",
+   "source": "জবি প্রশ্নব্যাংক ২০২৫-২৬ (Talukdar Academy), ২০২৪-২৫ ক ইউনিট শিফট ৩, পৃষ্ঠা ১২, রসায়ন প্রশ্ন ৩"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "$0.01$ M HCl দ্রবণের pH কত?",
+   "options": [
+    "$1$",
+    "$2$",
+    "$3$",
+    "$4$"
+   ],
+   "answer": 1,
+   "explanation": "$[\\mathrm{H^+}]=0.01$ M, $\\text{pH}=-\\log(0.01)=2$",
+   "source": "জবি প্রশ্নব্যাংক ২০২৫-২৬ (Talukdar Academy), ২০২৪-২৫ ক ইউনিট শিফট ৩, পৃষ্ঠা ১২, রসায়ন প্রশ্ন ৪"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "নিচের কোনটি উভধর্মী (amphoteric) ধাতব হাইড্রোক্সাইড?",
+   "options": [
+    "$\\mathrm{KOH}$",
+    "$\\mathrm{Ba(OH)_2}$",
+    "$\\mathrm{Pb(OH)_2}$",
+    "$\\mathrm{LiOH}$"
+   ],
+   "answer": 2,
+   "explanation": "$\\mathrm{Pb(OH)_2}$ এসিড ও ক্ষার দুটির সাথেই বিক্রিয়া করে লবণ ও পানি দেয়।",
+   "source": "জবি প্রশ্নব্যাংক ২০২৫-২৬ (Talukdar Academy), ২০২৪-২৫ ক ইউনিট শিফট ৩, পৃষ্ঠা ১২, রসায়ন প্রশ্ন ৫"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "বেনজিনের নাইট্রেশনের জন্য নিচের কোন বিকারকগুলো ব্যবহৃত হয়?",
+   "options": [
+    "HCl এবং $\\mathrm{ZnCl_2}$",
+    "$\\mathrm{H_2SO_4}$ এবং $\\mathrm{HNO_3}$",
+    "$\\mathrm{Br_2}$ এবং $\\mathrm{FeBr_3}$",
+    "NaOH এবং $\\mathrm{Cl_2}$"
+   ],
+   "answer": 1,
+   "explanation": "গাঢ় $\\mathrm{H_2SO_4}$ ও $\\mathrm{HNO_3}$ মিলে $\\mathrm{NO_2^+}$ তৈরি করে।",
+   "source": "জবি প্রশ্নব্যাংক ২০২৫-২৬ (Talukdar Academy), ২০২৪-২৫ ক ইউনিট শিফট ৩, পৃষ্ঠা ১২, রসায়ন প্রশ্ন ৬"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "নিচের কোনটি কার্যকরী মূলক নয়?",
+   "options": [
+    "$-\\mathrm{OH}$",
+    "$-\\mathrm{CH_3}$",
+    "$-\\mathrm{COOH}$",
+    "$-\\mathrm{NH_2}$"
+   ],
+   "answer": 1,
+   "explanation": "$-\\mathrm{CH_3}$ একটি অ্যালকাইল মূলক, কার্যকরী মূলক নয়।",
+   "source": "জবি প্রশ্নব্যাংক ২০২৫-২৬ (Talukdar Academy), ২০২৪-২৫ ক ইউনিট শিফট ৩, পৃষ্ঠা ১২, রসায়ন প্রশ্ন ৭"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "ইউরিয়ায় কত শতাংশ $\\mathrm{N_2}$ থাকে?",
+   "options": [
+    "$42\\%$",
+    "$43\\%$",
+    "$46\\%$",
+    "$48\\%$"
+   ],
+   "answer": 2,
+   "explanation": "$\\mathrm{CO(NH_2)_2}$: $\\dfrac{28}{60}\\times100\\approx46.7\\%$",
+   "source": "জবি প্রশ্নব্যাংক ২০২৫-২৬ (Talukdar Academy), ২০২৪-২৫ ক ইউনিট শিফট ৩, পৃষ্ঠা ১২, রসায়ন প্রশ্ন ৮"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-4",
+   "body": "যদি $x^2-8x+k=0$ এর একটি মূল $4$ হয়, তাহলে অপর মূল হবে-",
+   "options": [
+    "$k-4$",
+    "$4-k$",
+    "$4$",
+    "$-4$"
+   ],
+   "answer": 2,
+   "explanation": "মূলদ্বয়ের যোগফল $8$, তাই অপর মূল $8-4=4$",
+   "source": "জবি প্রশ্নব্যাংক ২০২৫-২৬ (Talukdar Academy), ২০২৪-২৫ ক ইউনিট শিফট ৩, পৃষ্ঠা ১২, গণিত প্রশ্ন ১"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-7",
+   "body": "$\\csc\\theta+\\cot\\theta=\\sqrt3\\;(0<\\theta<\\pi)$, হলে $\\theta$ এর মান হবে-",
+   "options": [
+    "$\\frac{\\pi}{2}$",
+    "$\\frac{\\pi}{3}$",
+    "$\\frac{\\pi}{4}$",
+    "$\\frac{\\pi}{6}$"
+   ],
+   "answer": 1,
+   "explanation": "$\\csc\\theta+\\cot\\theta=\\cot\\frac{\\theta}{2}=\\sqrt3\\Rightarrow\\frac{\\theta}{2}=\\frac{\\pi}{6}\\Rightarrow\\theta=\\frac{\\pi}{3}$",
+   "source": "জবি প্রশ্নব্যাংক ২০২৫-২৬ (Talukdar Academy), ২০২৪-২৫ ক ইউনিট শিফট ৩, পৃষ্ঠা ১২, গণিত প্রশ্ন ২"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-4",
+   "body": "$k$ এর কোন মানের জন্য $(x-y+3)^2+(kx+2)(y-1)=0$ সমীকরণটি একটি বৃত্ত নির্দেশ করবে?",
+   "options": [
+    "$2$",
+    "$-2$",
+    "$1$",
+    "$-1$"
+   ],
+   "answer": 0,
+   "explanation": "$xy$ পদের সহগ $-2+k=0\\Rightarrow k=2$",
+   "source": "জবি প্রশ্নব্যাংক ২০২৫-২৬ (Talukdar Academy), ২০২৪-২৫ ক ইউনিট শিফট ৩, পৃষ্ঠা ১২, গণিত প্রশ্ন ৩"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-7",
+   "body": "$\\tan\\left(\\sin^{-1}\\frac12\\right)$ এর মান কত?",
+   "options": [
+    "$\\sqrt3$",
+    "$\\frac{1}{\\sqrt3}$",
+    "$-\\sqrt3$",
+    "$1$"
+   ],
+   "answer": 1,
+   "explanation": "$\\sin^{-1}\\frac12=\\frac{\\pi}{6}$, $\\tan\\frac{\\pi}{6}=\\frac{1}{\\sqrt3}$",
+   "source": "জবি প্রশ্নব্যাংক ২০২৫-২৬ (Talukdar Academy), ২০২৪-২৫ ক ইউনিট শিফট ৩, পৃষ্ঠা ১২, গণিত প্রশ্ন ৪"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-10",
+   "body": "$\\int e^x\\cos x(1+\\tan x)\\,dx$ = ?",
+   "options": [
+    "$e^x\\sin x+c$",
+    "$e^x\\cos x+c$",
+    "$e^x\\tan x+c$",
+    "$e^x\\sec x+c$"
+   ],
+   "answer": 0,
+   "explanation": "$e^x(\\cos x+\\sin x)$ এর রূপ $e^x(f+f')$, $f=\\sin x$, তাই $e^x\\sin x+c$",
+   "source": "জবি প্রশ্নব্যাংক ২০২৫-২৬ (Talukdar Academy), ২০২৪-২৫ ক ইউনিট শিফট ৩, পৃষ্ঠা ১২, গণিত প্রশ্ন ৫"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-6",
+   "body": "$y^2=4x+3y-7$ অধিবৃত্তের (parabola) উপকেন্দ্রিক লম্বের দৈর্ঘ্য কত?",
+   "options": [
+    "$8$",
+    "$4$",
+    "$16$",
+    "$12$"
+   ],
+   "answer": 1,
+   "explanation": "$\\left(y-\\frac32\\right)^2=4\\left(x-\\frac{37}{16}\\right)$\nউপকেন্দ্রিক লম্ব $=4$",
+   "source": "জবি প্রশ্নব্যাংক ২০২৫-২৬ (Talukdar Academy), ২০২৪-২৫ ক ইউনিট শিফট ৩, পৃষ্ঠা ১২, গণিত প্রশ্ন ৬"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-7",
+   "body": "একটি বিন্দুতে 2টি বল $P$ এবং $Q$ এর লব্ধি $R$ হলে এবং $P=Q=R$ হলে $P$ এবং $Q$ এর মধ্যবর্তী কোণের মান কোনটি সঠিক?",
+   "options": [
+    "$45^\\circ$",
+    "$60^\\circ$",
+    "$90^\\circ$",
+    "$120^\\circ$"
+   ],
+   "answer": 3,
+   "explanation": "$R^2=P^2+Q^2+2PQ\\cos\\alpha\\Rightarrow P^2=2P^2+2P^2\\cos\\alpha$\n$\\cos\\alpha=-\\frac12\\Rightarrow\\alpha=120^\\circ$",
+   "source": "জবি প্রশ্নব্যাংক ২০২৫-২৬ (Talukdar Academy), ২০২৪-২৫ ক ইউনিট শিফট ৩, পৃষ্ঠা ১২, গণিত প্রশ্ন ৭"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-9",
+   "body": "$\\displaystyle\\lim_{x\\to0}\\frac{1-\\cos x}{x}$ এর মান কত?",
+   "options": [
+    "$1$",
+    "$x$",
+    "$\\infty$",
+    "$0$"
+   ],
+   "answer": 3,
+   "explanation": "L'Hôpital: $\\displaystyle\\lim_{x\\to0}\\frac{\\sin x}{1}=0$",
+   "source": "জবি প্রশ্নব্যাংক ২০২৫-২৬ (Talukdar Academy), ২০২৪-২৫ ক ইউনিট শিফট ৩, পৃষ্ঠা ১২, গণিত প্রশ্ন ৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "ধানের ব্যাকটেরিয়াজনিত রোগ কোনটি?",
+   "options": [
+    "Blight",
+    "Brown spot",
+    "Canker",
+    "Gumosis"
+   ],
+   "answer": 0,
+   "explanation": "ধানের ব্লাইট রোগ হয় Xanthomonas ব্যাকটেরিয়া দিয়ে।",
+   "source": "জবি প্রশ্নব্যাংক ২০২৫-২৬ (Talukdar Academy), ২০২৪-২৫ ক ইউনিট শিফট ৩, পৃষ্ঠা ১২, জীববিজ্ঞান প্রশ্ন ১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-4",
+   "body": "$Volvox$ একটি-",
+   "options": [
+    "ব্যাকটেরিয়া",
+    "শৈবাল",
+    "ছত্রাক",
+    "কোনোটিই নয়"
+   ],
+   "answer": 1,
+   "explanation": "$Volvox$ একটি সবুজ, কলোনিগঠনকারী শৈবাল।",
+   "source": "জবি প্রশ্নব্যাংক ২০২৫-২৬ (Talukdar Academy), ২০২৪-২৫ ক ইউনিট শিফট ৩, পৃষ্ঠা ১২, জীববিজ্ঞান প্রশ্ন ২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "নিচের কোন পর্বের প্রাণীতে নিডোসাইট পাওয়া যায়?",
+   "options": [
+    "Cnidaria",
+    "Nematoda",
+    "Annelida",
+    "Mollusca"
+   ],
+   "answer": 0,
+   "explanation": "নিডোসাইট (দংশক কোষ) Cnidaria পর্বের বৈশিষ্ট্য।",
+   "source": "জবি প্রশ্নব্যাংক ২০২৫-২৬ (Talukdar Academy), ২০২৪-২৫ ক ইউনিট শিফট ৩, পৃষ্ঠা ১২, জীববিজ্ঞান প্রশ্ন ৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-10",
+   "body": "মানবদেহের সবচেয়ে ছোট নালিবিহীন গ্রন্থি কোনটি?",
+   "options": [
+    "থাইরয়েড",
+    "শুক্রাশয়",
+    "পিটুইটারি",
+    "সুপ্রারেনাল"
+   ],
+   "answer": 2,
+   "explanation": "বিকল্পগুলোর মধ্যে পিটুইটারি সবচেয়ে ছোট অন্তঃক্ষরা গ্রন্থি।",
+   "source": "জবি প্রশ্নব্যাংক ২০২৫-২৬ (Talukdar Academy), ২০২৪-২৫ ক ইউনিট শিফট ৩, পৃষ্ঠা ১২, জীববিজ্ঞান প্রশ্ন ৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-10",
+   "body": "নিচের কোনটি হেসপেরিডিয়াম (hesperidium) জাতীয় ফল?",
+   "options": [
+    "কাজু বাদাম",
+    "কমলা",
+    "নারকেল",
+    "শসা"
+   ],
+   "answer": 1,
+   "explanation": "লেবু ও কমলা জাতীয় রসালো ফলকে হেসপেরিডিয়াম বলে।",
+   "source": "জবি প্রশ্নব্যাংক ২০২৫-২৬ (Talukdar Academy), ২০২৪-২৫ ক ইউনিট শিফট ৩, পৃষ্ঠা ১২, জীববিজ্ঞান প্রশ্ন ৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-10",
+   "body": "নিচের কোনটি Poaceae গোত্রের উদ্ভিদ নয়?",
+   "options": [
+    "$Triticum\\ aestivum$",
+    "$Oryza\\ sativa$",
+    "$Cynodon\\ dactylon$",
+    "$Gossypium\\ herbaceum$"
+   ],
+   "answer": 3,
+   "explanation": "$Gossypium$ (তুলা) Malvaceae গোত্রের।",
+   "source": "জবি প্রশ্নব্যাংক ২০২৫-২৬ (Talukdar Academy), ২০২৪-২৫ ক ইউনিট শিফট ৩, পৃষ্ঠা ১২, জীববিজ্ঞান প্রশ্ন ৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "body": "মানবদেহের কোন অঙ্গে সবচেয়ে বেশি রক্ত সংরক্ষিত হয়?",
+   "options": [
+    "বৃক্ক",
+    "যকৃত",
+    "অন্ত্র",
+    "মস্তিষ্ক"
+   ],
+   "answer": 1,
+   "explanation": "যকৃত দেহের রক্তের বড় অংশ ধরে রাখে (উত্তরমালা অনুযায়ী)।",
+   "source": "জবি প্রশ্নব্যাংক ২০২৫-২৬ (Talukdar Academy), ২০২৪-২৫ ক ইউনিট শিফট ৩, পৃষ্ঠা ১২, জীববিজ্ঞান প্রশ্ন ৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-12",
+   "body": "নিচের কোনটি স্তন্যপায়ী প্রাণীর যুগ?",
+   "options": [
+    "Mesozoic",
+    "Cenozoic",
+    "Palaeozoic",
+    "Proterozoic"
+   ],
+   "answer": 1,
+   "explanation": "সিনোজোয়িক যুগকে স্তন্যপায়ীর যুগ বলা হয়।",
+   "source": "জবি প্রশ্নব্যাংক ২০২৫-২৬ (Talukdar Academy), ২০২৪-২৫ ক ইউনিট শিফট ৩, পৃষ্ঠা ১২, জীববিজ্ঞান প্রশ্ন ৮"
+  }
+ ]
+}

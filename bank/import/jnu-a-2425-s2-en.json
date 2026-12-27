@@ -1,0 +1,478 @@
+{
+ "set": {
+  "id": "jnu-a-2425-s2-en",
+  "uni": "jnu",
+  "unit": "A",
+  "year": 2024,
+  "label": "JnU A Unit 2024-25 Shift 2",
+  "source": "JnU Question Bank 2025-26 (Talukdar Academy), cross-checked with sattacademy.com",
+  "origin": "past",
+  "live": true,
+  "pattern": {
+   "mark": 1,
+   "neg": 0,
+   "min": 20,
+   "of": 24,
+   "must": [
+    "phy",
+    "chem"
+   ],
+   "choose": 1,
+   "from": [
+    "math",
+    "bio"
+   ],
+   "lang": "en"
+  }
+ },
+ "questions": [
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "body": "For a conservative force $\\vec F$, which relation is correct?",
+   "options": [
+    "$\\vec\\nabla\\cdot\\vec F=0$",
+    "$\\vec\\nabla\\times\\vec F=0$",
+    "$\\vec\\nabla\\cdot\\vec F\\neq0$",
+    "$\\vec\\nabla\\times\\vec F\\neq0$"
+   ],
+   "answer": 1,
+   "explanation": "The curl of a conservative force is zero: $\\vec\\nabla\\times\\vec F=0$.",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 2, page 7, Physics question 1"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-8",
+   "body": "What is the effective length of a seconds pendulum? ($g=9.8$ m s$^{-2}$)",
+   "options": [
+    "$9.93$ m",
+    "$0.993$ m",
+    "$0.0993$ m",
+    "$99.3$ m"
+   ],
+   "answer": 1,
+   "explanation": "$T=2$ s, $L=\\dfrac{gT^2}{4\\pi^2}=\\dfrac{9.8\\times4}{4\\pi^2}\\approx0.993$ m",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 2, page 7, Physics question 2"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-1",
+   "body": "What are the dimensions of torque?",
+   "options": [
+    "$[MLT^{-2}]$",
+    "$[MLT^{-1}]$",
+    "$[ML^2T^{-1}]$",
+    "$[ML^2T^{-2}]$"
+   ],
+   "answer": 3,
+   "explanation": "Torque = force × distance, unit N m $=\\text{kg m}^2\\text{s}^{-2}$, so $[ML^2T^{-2}]$.",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 2, page 7, Physics question 3"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-7",
+   "body": "Which instrument measures the water vapour in air?",
+   "options": [
+    "Barometer",
+    "Hygrometer",
+    "Voltmeter",
+    "Thermometer"
+   ],
+   "answer": 1,
+   "explanation": "A hygrometer measures humidity.",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 2, page 7, Physics question 4"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-4",
+   "body": "What is the frequency of the AC current $I=60\\sin60\\pi t$?",
+   "options": [
+    "$10$ Hz",
+    "$15$ Hz",
+    "$20$ Hz",
+    "$30$ Hz"
+   ],
+   "answer": 3,
+   "explanation": "$\\omega=60\\pi=2\\pi f\\Rightarrow f=30$ Hz",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 2, page 7, Physics question 5"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-7",
+   "body": "Which is not an electromagnetic wave?",
+   "options": [
+    "Visible light",
+    "Gamma rays",
+    "X-rays",
+    "Alpha rays"
+   ],
+   "answer": 3,
+   "explanation": "Alpha rays are a stream of helium nuclei, not a wave.",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 2, page 7, Physics question 6"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-10",
+   "body": "If the mean life of a radioactive element is 1 year, its half-life is",
+   "options": [
+    "$0.5$ year",
+    "$0.6$ year",
+    "$1$ year",
+    "$0.693$ year"
+   ],
+   "answer": 3,
+   "explanation": "$T_{1/2}=\\tau\\ln2=0.693\\times1=0.693$ year",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 2, page 7, Physics question 7"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-8",
+   "body": "What is the mass of a body moving at the speed of light?",
+   "options": [
+    "$0$",
+    "Infinite",
+    "Unchanged",
+    "None of these"
+   ],
+   "answer": 1,
+   "explanation": "$m=\\dfrac{m_0}{\\sqrt{1-v^2/c^2}}$; at $v=c$ the denominator is zero, so mass is infinite.",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 2, page 7, Physics question 8"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-1",
+   "body": "Which acid corrodes glass?",
+   "options": [
+    "$\\mathrm{HCl}$",
+    "$\\mathrm{HF}$",
+    "$\\mathrm{HBr}$",
+    "$\\mathrm{HI}$"
+   ],
+   "answer": 1,
+   "explanation": "HF reacts with the $\\mathrm{SiO_2}$ in glass to form $\\mathrm{SiF_4}$.",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 2, page 7, Chemistry question 1"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "What is the molarity of a $5\\%$ $\\mathrm{Na_2CO_3}$ solution?",
+   "options": [
+    "$0.74$ M",
+    "$0.47$ M",
+    "$0.89$ M",
+    "$0.98$ M"
+   ],
+   "answer": 1,
+   "explanation": "$S=\\dfrac{10x}{M}=\\dfrac{10\\times5}{106}\\approx0.47$ M",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 2, page 7, Chemistry question 2"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "Which is the chemical formula of washing soda?",
+   "options": [
+    "$\\mathrm{Na_2CO_3\\cdot10H_2O}$",
+    "$\\mathrm{Na_2CO_3\\cdot NaOH}$",
+    "$\\mathrm{Na_2CO_3}$",
+    "$\\mathrm{NaOH\\cdot CaO}$"
+   ],
+   "answer": 0,
+   "explanation": "Washing soda is sodium carbonate decahydrate.",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 2, page 7, Chemistry question 3"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which of the following is the strongest base?",
+   "options": [
+    "$\\mathrm{(CH_3)_2NH}$",
+    "$\\mathrm{CH_3NH_2}$",
+    "$\\mathrm{C_6H_5NH_2}$",
+    "$\\mathrm{(CH_3)_3N}$"
+   ],
+   "answer": 0,
+   "explanation": "In water the order is $2^\\circ>1^\\circ>3^\\circ>$ aniline, so $\\mathrm{(CH_3)_2NH}$.",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 2, page 7, Chemistry question 4"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "The elements present in a hydrocarbon are",
+   "options": [
+    "C + O",
+    "C + H + O",
+    "C + H + O + N",
+    "C + H"
+   ],
+   "answer": 3,
+   "explanation": "A hydrocarbon contains only carbon and hydrogen.",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 2, page 7, Chemistry question 5"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "The main cause of the smell of ripe fruit is",
+   "options": [
+    "Alcohol",
+    "Ester",
+    "Vitamin",
+    "Mineral"
+   ],
+   "answer": 1,
+   "explanation": "The sweet smell of ripe fruit comes from esters.",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 2, page 7, Chemistry question 6"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "Which of the following is a primary standard substance?",
+   "options": [
+    "$\\mathrm{NaOH}$",
+    "$\\mathrm{HCl}$",
+    "$\\mathrm{KMnO_4}$",
+    "$\\mathrm{K_2Cr_2O_7}$"
+   ],
+   "answer": 3,
+   "explanation": "$\\mathrm{K_2Cr_2O_7}$ is pure, stable and does not absorb moisture, so it is a primary standard.",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 2, page 7, Chemistry question 7"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-5",
+   "body": "Which of the following helps food to spoil?",
+   "options": [
+    "$\\mathrm{SO_2}$",
+    "$\\mathrm{N_2O}$",
+    "$\\mathrm{O_2}$",
+    "$\\mathrm{NO_2}$"
+   ],
+   "answer": 2,
+   "explanation": "Oxygen drives oxidation and microbial growth that spoil food.",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 2, page 7, Chemistry question 8"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-6",
+   "body": "What is the area enclosed by the ellipse $16x^2+25y^2=400$?",
+   "options": [
+    "$20\\pi$",
+    "$10\\pi$",
+    "$100\\pi$",
+    "$50\\pi$"
+   ],
+   "answer": 0,
+   "explanation": "$\\dfrac{x^2}{25}+\\dfrac{y^2}{16}=1$, $a=5$, $b=4$\nArea $=\\pi ab=20\\pi$",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 2, page 7, Math question 1"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-10",
+   "body": "What is $\\displaystyle\\int_0^{10}|x-5|\\,dx$?",
+   "options": [
+    "$5$",
+    "$\\frac{25}{2}$",
+    "$25$",
+    "$50$"
+   ],
+   "answer": 2,
+   "explanation": "Two triangles, each of area $\\frac12\\times5\\times5$\nTotal $=25$",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 2, page 7, Math question 2"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-6",
+   "body": "If the line $y=ax-1$ touches the parabola $y=x^2+3$, then $a=$",
+   "options": [
+    "$\\pm4$",
+    "$\\sqrt2$",
+    "$-4\\sqrt2$",
+    "$4\\sqrt2$"
+   ],
+   "answer": 0,
+   "explanation": "The discriminant of $x^2-ax+4=0$ is zero: $a^2=16\\Rightarrow a=\\pm4$",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 2, page 7, Math question 3"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-9",
+   "body": "$\\displaystyle\\lim_{x\\to0}\\frac{\\tan^{-1}2x}{x}=$ ?",
+   "options": [
+    "$1$",
+    "$0$",
+    "$2$",
+    "$\\frac12$"
+   ],
+   "answer": 2,
+   "explanation": "$\\tan^{-1}2x\\approx2x$, so the limit is $2$",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 2, page 7, Math question 4"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-2",
+   "body": "If $z=x+iy$, what curve does $|z-5|+|z+5|=16$ describe?",
+   "options": [
+    "Circle",
+    "Parabola",
+    "Hyperbola",
+    "Ellipse"
+   ],
+   "answer": 3,
+   "explanation": "The sum of distances from $(\\pm5,0)$ is a constant $16>10$, so it is an ellipse.",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 2, page 7, Math question 5"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-4",
+   "body": "For which value of $p$ are the roots of $px^2+3x+4=0$ real and unequal?",
+   "options": [
+    "$p=\\frac{9}{16}$",
+    "$p<\\frac{16}{9}$",
+    "$p<\\frac{9}{16}$",
+    "$p>\\frac{9}{16}$"
+   ],
+   "answer": 2,
+   "explanation": "Discriminant $9-16p>0\\Rightarrow p<\\frac{9}{16}$",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 2, page 7, Math question 6"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-10",
+   "body": "If $\\int2^x\\,dx=f(x)+c$, then $f(x)=$",
+   "options": [
+    "$2^x$",
+    "$2^x\\log2$",
+    "$\\frac{2^x}{\\log2}$",
+    "$\\frac{2^{x+1}}{x+1}$"
+   ],
+   "answer": 2,
+   "explanation": "$\\int a^x\\,dx=\\dfrac{a^x}{\\ln a}+c$",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 2, page 7, Math question 7"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-7",
+   "body": "If $\\sin^{-1}x+\\sin^{-1}y=\\frac{\\pi}{2}$, which is correct?",
+   "options": [
+    "$x^2+y^2=1$",
+    "$x^2-y^2=1$",
+    "$x+y=1$",
+    "$x-y=1$"
+   ],
+   "answer": 0,
+   "explanation": "$\\sin^{-1}y=\\frac{\\pi}{2}-\\sin^{-1}x=\\cos^{-1}x$\n$y=\\sqrt{1-x^2}\\Rightarrow x^2+y^2=1$",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 2, page 7, Math question 8"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-6",
+   "body": "Which of the following is known as 'fruit sugar'?",
+   "options": [
+    "Fructose",
+    "Glucose",
+    "Sucrose",
+    "Galactose"
+   ],
+   "answer": 0,
+   "explanation": "Fructose is plentiful in fruit, so it is called fruit sugar.",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 2, page 7, Biology question 1"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "Which of the following is not a non-sense (stop) codon?",
+   "options": [
+    "AUG",
+    "UAA",
+    "UAG",
+    "UGA"
+   ],
+   "answer": 0,
+   "explanation": "UAA, UAG and UGA are all stop codons; AUG is the start codon (methionine). The original asked \"which is a non-sense codon?\", which has three answers, so it is asked the other way round here.",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 2, page 7, Biology question 2"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-5",
+   "body": "Which is a unicellular alga?",
+   "options": [
+    "Chara",
+    "Ulva",
+    "Navicula",
+    "Chaetophora"
+   ],
+   "answer": 2,
+   "explanation": "Navicula is a unicellular diatom.",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 2, page 7, Biology question 3"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "Which nitrogen base pairing is not correct?",
+   "options": [
+    "$G\\equiv C$",
+    "$A=T$",
+    "$C\\equiv G$",
+    "$A=C$"
+   ],
+   "answer": 3,
+   "explanation": "A pairs with T (or U), never with C.",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 2, page 7, Biology question 4"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "What is the chromosome number of rice?",
+   "options": [
+    "$28$",
+    "$24$",
+    "$18$",
+    "$16$"
+   ],
+   "answer": 1,
+   "explanation": "Rice ($Oryza\\ sativa$) has $2n=24$.",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 2, page 7, Biology question 5"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-5",
+   "body": "Which of the following contains stem cells?",
+   "options": [
+    "Pancreas",
+    "Liver",
+    "Bone marrow",
+    "Heart"
+   ],
+   "answer": 2,
+   "explanation": "Blood cells form from stem cells in the bone marrow.",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 2, page 7, Biology question 6"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-5",
+   "body": "In the cardiac cycle, atrial diastole lasts",
+   "options": [
+    "$0.1$ s",
+    "$0.7$ s",
+    "$0.5$ s",
+    "$0.3$ s"
+   ],
+   "answer": 1,
+   "explanation": "In a $0.8$ s cycle, atrial systole takes $0.1$ s and diastole $0.7$ s.",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 2, page 7, Biology question 7"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-2",
+   "body": "Which kind of animal has air-filled (pneumatic) bones?",
+   "options": [
+    "Fish",
+    "Frog",
+    "Bird",
+    "Snake"
+   ],
+   "answer": 2,
+   "explanation": "Birds have light, air-filled bones that help them fly.",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 2, page 7, Biology question 8"
+  }
+ ]
+}
