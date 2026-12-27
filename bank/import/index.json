@@ -348,5 +348,26 @@
   "label": "জবি ক ইউনিট ২০২৫-২৬",
   "file": "jnu-a-2526.json",
   "count": 31
+ },
+ {
+  "id": "jnu-agri-hard-1",
+  "uni": "jnu",
+  "label": "জবি + কৃষি: কঠিন প্রশ্নের সেট ১",
+  "file": "jnu-agri-hard-1.json",
+  "count": 96
+ },
+ {
+  "id": "jnu-agri-prep-1",
+  "uni": "jnu",
+  "label": "জবি + কৃষি: সম্মিলিত প্রস্তুতি ১",
+  "file": "jnu-agri-prep-1.json",
+  "count": 100
+ },
+ {
+  "id": "jnu-agri-prep-1-en",
+  "uni": "jnu",
+  "label": "JnU + Agri: Combined Prep 1 (English)",
+  "file": "jnu-agri-prep-1-en.json",
+  "count": 100
  }
 ]

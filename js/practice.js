@@ -4,21 +4,28 @@ import { mathEl } from './math.js';
 import { $, $$, h, sb, configured, getUser, getProfile, renderTopbar, signIn, googleIcon, toast, errText, labelsFor, bnNum, fmtMarks, enterExam, ask, etaClock, icon, qparam } from './common.js';
 import { callHelper } from './aihelper.js';
 import { bankSets, bankQuestions, setQuestions, questionsByIds, seenMap } from './bank.js';
-import { SUBJECTS, SUBJECT_ORDER, CHAPTERS, CHAPTER_NAME, UNIS, LEVELS } from './syllabus.js';
+import { SUBJECTS, SUBJECTS_EN, SUBJECT_ORDER, CHAPTERS, CHAPTER_NAME, UNIS, LEVELS } from './syllabus.js';
 
 const app = $('#app');
-const L = labelsFor('bn');
 const CUR = 'practice_cur';
 let user = null, profile = null, sets = [], seen = new Map();
 let test = null, timerId = null, turn = 0;
 
 const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* storage full */ } };
-const pref = { opt: 'math', n: 25, size: 50, level: 'moderate', aiN: 15, ...load('practice_pref2', {}) };
+const pref = { lang: 'bn', opt: 'math', n: 25, size: 50, level: 'moderate', aiN: 15, ...load('practice_pref2', {}) };
 const keep = () => save('practice_pref2', pref);
 const put = (...xs) => app.append(...xs.flat().filter(Boolean));
 const setOf = id => sets.find(s => s.id === id);
-const setsOf = uni => sets.filter(s => s.uni === uni);
+// A paper can have an English twin: the same set id with "-en" at the end. The two show as one card with a language switch.
+const twinOf = s => sets.find(x => x.id === `${s.id}-en`);
+const isTwin = s => s.id.endsWith('-en') && sets.some(x => `${x.id}-en` === s.id);
+const setsOf = uni => sets.filter(s => !isTwin(s) && (s.uni === uni || s.pattern?.also?.includes(uni)));
+// The language of the paper on screen: its questions, numbers, buttons and result.
+let lang = 'bn';
+const tr = (bn, en) => (lang === 'en' ? en : bn);
+const num = n => (lang === 'en' ? String(n) : bnNum(n));
+const subj = s => (lang === 'en' ? SUBJECTS_EN : SUBJECTS)[s];
 
 function shuffle(a) {
   a = a.slice();
@@ -68,15 +75,20 @@ async function renderUni(key) {
   const box = h('div', { class: 'list' }, h('div', { class: 'center' }, h('span', { class: 'spin' }))); put(box);
   const qs = await setQuestions(list);
   if (mine !== turn) return;
-  const years = [...new Set(list.map(s => s.year || 0))].sort((a, b) => b - a);
-  box.replaceChildren(...years.map(y => h('section', { class: 'session' }, h('h2', {}, y ? `${bnNum(y)}-${bnNum(String(y + 1).slice(2))}` : 'অন্যান্য'),
+  const years = [...new Set(list.map(s => s.year || 0))].sort((a, b) => (b || 9999) - (a || 9999));   // sets without a year (mixed practice papers) come first
+  box.replaceChildren(...years.map(y => h('section', { class: 'session' }, h('h2', {}, y ? `${bnNum(y)}-${bnNum(String(y + 1).slice(2))}` : 'প্রস্তুতি সেট'),
     ...list.filter(s => (s.year || 0) === y).sort((a, b) => a.label.localeCompare(b.label)).map(s => {
       const own = qs.filter(q => q.set === s.id), mcq = own.filter(q => !q.w && q.a != null), wr = own.filter(q => q.w);
       const done = mcq.filter(q => seen.has(q.id)).length;
+      const en = twinOf(s), pick = () => (en && pref.lang === 'en' ? en : s);
       return h('div', { class: 'card pr-set' }, h('div', { class: 'grow' }, h('b', {}, s.label), s.ai ? h('span', { class: 'badge ai' }, 'AI-তৈরি') : null,
         h('div', { class: 'small muted' }, [mcq.length ? `${bnNum(mcq.length)}টি MCQ` : '', wr.length ? `${bnNum(wr.length)}টি লিখিত` : '', done ? `দেখা ${bnNum(done)}` : ''].filter(Boolean).join(' · ')),
-        h('div', { class: 'small muted' }, sourceEl(s.src))),
-      mcq.length ? h('button', { class: 'btn small', onclick: () => startTest({ title: s.label, questions: mcq, uni: key, kind: 'set', set: s.id, rule: ruleOf(u, mcq.length, s.pattern), order: true }) }, 'শুরু') : null,
+        h('div', { class: 'small muted' }, sourceEl(s.src)),
+        en ? chips([['bn', 'বাংলা'], ['en', 'English']], pref.lang, v => { pref.lang = v; keep(); }) : null),
+      mcq.length ? h('button', { class: 'btn small', onclick: async () => {
+        const t = pick(), list = t === s ? mcq : (await setQuestions([t]).catch(e => { toast(errText(e), 'bad'); return []; })).filter(q => !q.w && q.a != null);
+        startTest({ title: t.label, questions: list, uni: key, kind: 'set', set: t.id, lang: t.pattern?.lang, rule: ruleOf(u, list.length, t.pattern) });
+      } }, 'শুরু') : null,
       wr.length ? h('button', { class: `btn small${mcq.length ? ' ghost' : ''}`, onclick: () => renderWritten(s, wr) }, 'লিখিত') : null);
     }))));
 }
@@ -224,7 +236,7 @@ async function makeAi(uni, u, subs, picked, btn, info) {
 
 // ---------------------------------------------------------------- the mistake notebook
 async function renderMistakes() {
-  const mine = ++turn;
+  const mine = ++turn; lang = 'bn';
   app.replaceChildren(); put(head('ভুলের খাতা', 'practice.html'));
   const ids = [...seen].filter(([, v]) => v.wrong).sort((a, b) => (a[1].at < b[1].at ? 1 : -1)).map(([id]) => id);
   if (!ids.length) { put(h('div', { class: 'empty' }, h('p', {}, 'এখানে তোমার ভুল হওয়া প্রশ্ন জমা হবে।'))); return; }
@@ -247,27 +259,28 @@ async function renderMistakes() {
 // ---------------------------------------------------------------- the test
 const qText = q => h('div', { class: 'qtext' }, mathEl('div', { class: 'qbody' }, q.q), q.img ? h('img', { class: 'qimg', src: q.img, alt: '', loading: 'lazy' }) : null);
 
-function startTest({ title, questions, uni = null, kind, set = null, ai = false, rule }) {
+function startTest({ title, questions, uni = null, kind, set = null, ai = false, lang: l = 'bn', rule }) {
   if (!questions.length) { toast('কোনো প্রশ্ন পাওয়া যায়নি।', 'bad'); return; }
-  test = { v: 2, user: user.id, title, uni, kind, set, ai, qs: questions.map((q, i) => ({ ...q, svg: undefined, n: i + 1 })), answers: {}, mark: rule.mark, neg: rule.neg, deadline: Date.now() + rule.min * 60_000 };
+  test = { v: 2, user: user.id, title, uni, kind, set, ai, lang: l, qs: questions.map((q, i) => ({ ...q, svg: undefined, n: i + 1 })), answers: {}, mark: rule.mark, neg: rule.neg, deadline: Date.now() + rule.min * 60_000 };
   save(CUR, test); renderTest();
 }
 const stopTimer = () => { clearInterval(timerId); timerId = null; };
 
 function renderTest() {
+  lang = test.lang || 'bn';
   stopTimer(); turn++; enterExam();
   const subs = SUBJECT_ORDER.filter(s => test.qs.some(q => q.s === s));
   const submit = h('button', { class: 'btn', onclick: async () => {
     const left = test.qs.length - Object.keys(test.answers).length;
-    if (await ask('জমা দেবে?', left ? `${bnNum(left)}টি প্রশ্নের উত্তর দেওয়া হয়নি।` : '', 'জমা দাও')) finishTest();
-  } }, 'জমা দাও');
+    if (await ask(tr('জমা দেবে?', 'Submit the paper?'), left ? tr(`${bnNum(left)}টি প্রশ্নের উত্তর দেওয়া হয়নি।`, `${left} question${left > 1 ? 's are' : ' is'} not answered.`) : '', tr('জমা দাও', 'Submit'), { no: tr('ফিরে যাও', 'Go back') })) finishTest();
+  } }, tr('জমা দাও', 'Submit'));
   const paper = h('div', { id: 'paper' });
   for (const s of subs) {
     const list = test.qs.filter(q => q.s === s);
-    paper.append(h('h3', { class: 'sec-title', dataset: { sec: s } }, SUBJECTS[s], h('span', { class: 'badge gray' }, `${bnNum(list.length)}টি`)), ...list.map(questionCard));
+    paper.append(h('h3', { class: 'sec-title', dataset: { sec: s } }, subj(s), h('span', { class: 'badge gray' }, tr(`${bnNum(list.length)}টি`, list.length))), ...list.map(questionCard));
   }
   app.replaceChildren(h('div', { class: 'exam-head' }, h('span', { class: 'title' }, test.title, test.ai ? h('span', { class: 'badge ai' }, 'AI-তৈরি') : null), h('span', { class: 'timer', id: 'timer' }, '--:--'), h('span', { class: 'progress', id: 'progress' }), submit),
-    subs.length > 1 ? h('div', { class: 'tabs' }, h('button', { class: 'tab on', onclick: ev => only(null, ev.currentTarget) }, 'সব'), ...subs.map(s => h('button', { class: 'tab', onclick: ev => only(s, ev.currentTarget) }, SUBJECTS[s]))) : '',
+    subs.length > 1 ? h('div', { class: 'tabs' }, h('button', { class: 'tab on', onclick: ev => only(null, ev.currentTarget) }, tr('সব', 'All')), ...subs.map(s => h('button', { class: 'tab', onclick: ev => only(s, ev.currentTarget) }, subj(s)))) : '',
     h('div', { class: 'exam-paper' }, paper));
   test.qs.forEach(refreshQ); refreshCount(); tick(); timerId = setInterval(tick, 500); scrollTo(0, 0);
 }
@@ -276,12 +289,12 @@ function only(s, btn) {
   $$('#paper [data-sec]').forEach(el => el.classList.toggle('hidden', s != null && el.dataset.sec !== s));
 }
 const optCount = q => Math.max(4, q.o.length);
-const questionCard = q => h('div', { class: 'qcard', id: `q-${q.n}`, dataset: { sec: q.s } }, h('div', { class: 'qtop' }, h('span', { class: 'qnum' }, `${bnNum(q.n)}.`), qText(q), h('span', { class: 'lockmark' })),
-  h('div', { class: 'opts' }, ...L.slice(0, optCount(q)).map((l, i) => h('div', { class: 'opt', dataset: { i }, onclick: () => choose(q, i) }, h('span', { class: 'bubble', dataset: { i } }, l), mathEl('span', {}, q.o[i] || '')))));
+const questionCard = q => h('div', { class: 'qcard', id: `q-${q.n}`, dataset: { sec: q.s } }, h('div', { class: 'qtop' }, h('span', { class: 'qnum' }, `${num(q.n)}.`), qText(q), h('span', { class: 'lockmark' })),
+  h('div', { class: 'opts' }, ...labelsFor(lang).slice(0, optCount(q)).map((l, i) => h('div', { class: 'opt', dataset: { i }, onclick: () => choose(q, i) }, h('span', { class: 'bubble', dataset: { i } }, l), mathEl('span', {}, q.o[i] || '')))));
 
 function choose(q, i) {
   if (!test) return;
-  if (test.answers[q.n] != null) { toast('এই উত্তর লক হয়ে গেছে।'); return; }
+  if (test.answers[q.n] != null) { toast(tr('এই উত্তর লক হয়ে গেছে।', 'This answer is locked.')); return; }
   if (Date.now() >= test.deadline) { finishTest(true); return; }
   test.answers[q.n] = i; save(CUR, test); refreshQ(q); refreshCount();
 }
@@ -292,10 +305,10 @@ function refreshQ(q) {
   el.querySelectorAll('.opt').forEach(o => o.classList.toggle('chosen', on && Number(o.dataset.i) === c));
   if (on && !el.querySelector('.lockmark svg')) el.querySelector('.lockmark').append(icon('lock'));
 }
-const refreshCount = () => { const p = $('#progress'); if (p) p.textContent = `${bnNum(Object.keys(test.answers).length)}/${bnNum(test.qs.length)}`; };
+const refreshCount = () => { const p = $('#progress'); if (p) p.textContent = `${num(Object.keys(test.answers).length)}/${num(test.qs.length)}`; };
 function tick() {
   const ms = test.deadline - Date.now(), t = $('#timer'), s = Math.max(0, Math.floor(ms / 1000));
-  if (t) { t.textContent = `${bnNum(String(Math.floor(s / 60)).padStart(2, '0'))}:${bnNum(String(s % 60).padStart(2, '0'))}`; t.classList.toggle('low', s <= 300); }
+  if (t) { t.textContent = `${num(String(Math.floor(s / 60)).padStart(2, '0'))}:${num(String(s % 60).padStart(2, '0'))}`; t.classList.toggle('low', s <= 300); }
   if (ms <= 0) finishTest(true);
 }
 
@@ -304,7 +317,7 @@ async function finishTest(auto) {
   const r = test; test = null; stopTimer();
   localStorage.removeItem(CUR);
   document.body.classList.remove('in-exam'); renderTopbar(user, profile);
-  if (auto) toast('সময় শেষ।');
+  if (auto) toast(tr('সময় শেষ।', 'Time is up.'));
   r.right = r.qs.filter(q => r.answers[q.n] === q.a).length; r.wrong = Object.keys(r.answers).length - r.right; r.skipped = r.qs.length - r.right - r.wrong;
   r.score = Math.round((r.right * r.mark - r.wrong * r.neg) * 100) / 100; r.full = Math.round(r.qs.length * r.mark * 100) / 100;
   renderResult(r);
@@ -319,23 +332,24 @@ async function finishTest(auto) {
 // ---------------------------------------------------------------- result
 function answerCard(q, c, judged = true) {
   const kind = !judged ? '' : c == null ? 'skip' : c === q.a ? 'right' : 'wrong', set = q.set ? setOf(q.set) : null;
-  return h('div', { class: 'qcard locked pr-ans', dataset: { kind } }, h('div', { class: 'qtop' }, h('span', { class: 'qnum' }, `${bnNum(q.n)}.`), qText(q),
-    judged ? h('span', { class: `badge ${kind === 'right' ? 'good' : kind === 'wrong' ? 'bad' : 'gray'}` }, kind === 'right' ? 'সঠিক' : kind === 'wrong' ? 'ভুল' : 'উত্তর নেই') : null),
-  h('div', { class: 'opts' }, ...L.slice(0, optCount(q)).map((l, i) => h('div', { class: ['opt', i === q.a ? 'is-correct' : '', i === c && i !== q.a ? 'is-wrong' : ''].join(' ') },
+  return h('div', { class: 'qcard locked pr-ans', dataset: { kind } }, h('div', { class: 'qtop' }, h('span', { class: 'qnum' }, `${num(q.n)}.`), qText(q),
+    judged ? h('span', { class: `badge ${kind === 'right' ? 'good' : kind === 'wrong' ? 'bad' : 'gray'}` }, kind === 'right' ? tr('সঠিক', 'Correct') : kind === 'wrong' ? tr('ভুল', 'Wrong') : tr('উত্তর নেই', 'Not answered')) : null),
+  h('div', { class: 'opts' }, ...labelsFor(lang).slice(0, optCount(q)).map((l, i) => h('div', { class: ['opt', i === q.a ? 'is-correct' : '', i === c && i !== q.a ? 'is-wrong' : ''].join(' ') },
     h('span', { class: ['bubble', i === c ? 'filled' : '', i === q.a ? 'correct' : '', i === c && i !== q.a ? 'wrong' : ''].join(' ') }, l), mathEl('span', {}, q.o[i] || '')))),
   q.x ? mathEl('div', { class: 'small pr-sol' }, q.x) : null,
-  h('div', { class: 'small muted pr-src' }, CHAPTER_NAME[q.ch] || '', set ? ` · ${set.label}` : null, q.src ? ` · ${q.src}` : null, q.ai ? ' · AI-তৈরি প্রশ্ন' : null));
+  h('div', { class: 'small muted pr-src' }, [tr(CHAPTER_NAME[q.ch], ''), set?.label, q.src].filter(Boolean).join(' · '), q.ai ? ' · AI-তৈরি প্রশ্ন' : null));
 }
 
 function renderResult(r) {
+  lang = r.lang || 'bn';
   const subs = SUBJECT_ORDER.filter(s => r.qs.some(q => q.s === s));
-  const stat = (v, k, cls = '') => h('div', { class: `stat ${cls}` }, h('div', { class: 'v' }, bnNum(v)), h('div', { class: 'k' }, k));
+  const stat = (v, k, cls = '') => h('div', { class: `stat ${cls}` }, h('div', { class: 'v' }, num(v)), h('div', { class: 'k' }, k));
   app.replaceChildren();
   put(h('h1', { class: 'pr-title' }, r.title, r.ai ? h('span', { class: 'badge ai' }, 'AI-তৈরি') : null),
-    h('div', { class: 'score-hero' }, stat(fmtMarks(r.score), `${bnNum(fmtMarks(r.full))} এর মধ্যে`, 'main'), stat(r.right, 'সঠিক', 'ok'), stat(r.wrong, 'ভুল', 'no'), stat(r.skipped, 'উত্তর নেই')),
-    subs.length > 1 ? h('div', { class: 'sec-list' }, ...subs.map(s => { const l = r.qs.filter(q => q.s === s), ok = l.filter(q => r.answers[q.n] === q.a).length; return h('div', { class: 'sec-item' }, h('span', { class: 'name' }, SUBJECTS[s]), h('span', { class: 'meter' }, h('i', { style: `width:${Math.round(ok / l.length * 100)}%` })), h('span', { class: 'small muted' }, `${bnNum(ok)}/${bnNum(l.length)}`)); })) : null,
-    h('div', { class: 'row after' }, h('a', { class: 'btn', href: 'practice.html' }, 'নতুন পরীক্ষা'), h('a', { class: 'btn ghost', href: 'me.html' }, 'অগ্রগতি')),
-    h('div', { class: 'filters' }, ...[['all', 'সব'], ['wrong', 'ভুল'], ['skip', 'উত্তর নেই']].map(([k, t], i) => h('button', { class: `tab${i ? '' : ' on'}`, onclick: ev => {
+    h('div', { class: 'score-hero' }, stat(fmtMarks(r.score), tr(`${bnNum(fmtMarks(r.full))} এর মধ্যে`, `out of ${fmtMarks(r.full)}`), 'main'), stat(r.right, tr('সঠিক', 'Correct'), 'ok'), stat(r.wrong, tr('ভুল', 'Wrong'), 'no'), stat(r.skipped, tr('উত্তর নেই', 'Not answered'))),
+    subs.length > 1 ? h('div', { class: 'sec-list' }, ...subs.map(s => { const l = r.qs.filter(q => q.s === s), ok = l.filter(q => r.answers[q.n] === q.a).length; return h('div', { class: 'sec-item' }, h('span', { class: 'name' }, subj(s)), h('span', { class: 'meter' }, h('i', { style: `width:${Math.round(ok / l.length * 100)}%` })), h('span', { class: 'small muted' }, `${num(ok)}/${num(l.length)}`)); })) : null,
+    h('div', { class: 'row after' }, h('a', { class: 'btn', href: 'practice.html' }, tr('নতুন পরীক্ষা', 'New test')), h('a', { class: 'btn ghost', href: 'me.html' }, tr('অগ্রগতি', 'Progress'))),
+    h('div', { class: 'filters' }, ...[['all', tr('সব', 'All')], ['wrong', tr('ভুল', 'Wrong')], ['skip', tr('উত্তর নেই', 'Not answered')]].map(([k, t], i) => h('button', { class: `tab${i ? '' : ' on'}`, onclick: ev => {
       $$('.filters .tab').forEach(b => b.classList.toggle('on', b === ev.currentTarget)); $$('.pr-ans').forEach(c => c.classList.toggle('hidden', k !== 'all' && c.dataset.kind !== k)); } }, t))),
     r.qs.map(q => answerCard(q, r.answers[q.n] ?? null)));
   scrollTo(0, 0);

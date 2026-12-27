@@ -57,7 +57,7 @@ h1, h2, h3 { line-height: 1.3; margin: 0; font-weight: 700; text-wrap: balance; 
 h1 { font-size: 24px; } h2 { font-size: 19px; } h3 { font-size: 17px; }
 p { margin: 0 0 10px; }
 a { color: var(--brand); }
-img, svg, canvas { max-width: 100%; }
+img, svg, canvas { max-width: 100%; } .katex svg { max-width: none; }   /* a formula's own arrows and roots keep their size */
 img { height: auto; }
 main { max-width: 1040px; margin: 0 auto; padding: 14px 14px calc(24px + var(--safe-b)); }
 body.has-nav:not(.in-exam) main { padding-bottom: calc(var(--tabbar-h) + 28px + var(--safe-b)); }
@@ -331,7 +331,7 @@ main > h3 { margin: 18px 0 10px; } .sec-list { display: grid; gap: 8px; } .sec-i
 
 .uni-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } @media (min-width: 560px) { .uni-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } } @media (min-width: 960px) { .uni-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .uni { display: grid; align-content: center; gap: 3px; min-height: 92px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); color: var(--ink); text-decoration: none; box-shadow: var(--shadow); transition: transform .15s var(--ease), border-color .15s; } a.uni:hover { transform: translateY(-2px); border-color: var(--brand); } .uni b { font-size: 18px; line-height: 1.35; } .uni span { font-size: 13px; color: var(--muted); } .uni.soon { background: var(--surface-2); box-shadow: none; } .uni.soon b { color: var(--muted); }
-.card.pr-set { padding: 14px 16px; margin-bottom: 10px; } .exam-grid > .empty { grid-column: 1 / -1; } .session { margin: 18px 0; } .session h2 { margin-bottom: 8px; } .uni-ways { margin: 12px 0 !important; } .linkish { border: 0; background: none; padding: 0; font-family: var(--font); cursor: pointer; }
+.card.pr-set { padding: 14px 16px; margin-bottom: 10px; } .pr-set .chips { margin-top: 10px; } .exam-grid > .empty { grid-column: 1 / -1; } .session { margin: 18px 0; } .session h2 { margin-bottom: 8px; } .uni-ways { margin: 12px 0 !important; } .linkish { border: 0; background: none; padding: 0; font-family: var(--font); cursor: pointer; }
 .cu-n { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; color: var(--muted); } .cu-n input { width: 68px; min-height: 38px; padding: 4px 6px; text-align: center; font-weight: 600; } .cu-sum { display: flex; flex-wrap: wrap; gap: 4px 12px; padding: 10px 14px; border-radius: 13px; background: var(--good-soft); color: var(--good); font-weight: 600; } .cu-sum.bad { background: var(--bad-soft); color: var(--bad); }
 .meter { flex: 0 1 130px; min-width: 40px; height: 8px; border-radius: 9px; background: var(--surface-2); overflow: hidden; } .meter i { display: block; height: 100%; border-radius: 9px; background: var(--mint); } .row.after { margin: 14px 0 18px; }
 .gate > .ico { width: 44px; height: 44px; margin: 8px auto 10px; color: var(--brand); display: block; } .gate h1 { margin-bottom: 12px; } .gate .btn.big { width: 100%; margin-top: 8px; }

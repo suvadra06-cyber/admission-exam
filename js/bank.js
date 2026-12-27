@@ -43,9 +43,9 @@ export async function setQuestions(sets) {
   return (await Promise.all(sets.map(s => cache.get(s.id)))).flat();
 }
 
-// Multiple-choice questions of one university ('' = the whole bank) that have an answer.
+// Multiple-choice questions of one university ('' = the whole bank) that have an answer. English papers are left out: they repeat a Bangla one.
 export async function bankQuestions(uni = '') {
-  return (await setQuestions((await bankSets()).filter(s => !uni || s.uni === uni))).filter(q => !q.w && q.a != null);
+  return (await setQuestions((await bankSets()).filter(s => s.pattern?.lang !== 'en' && (!uni || s.uni === uni || s.pattern?.also?.includes(uni))))).filter(q => !q.w && q.a != null);
 }
 
 export async function questionsByIds(ids) {

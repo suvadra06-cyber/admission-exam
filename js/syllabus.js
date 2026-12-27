@@ -1,5 +1,6 @@
 // HSC syllabus chapters used by the question bank and the practice page.
 export const SUBJECTS = { phy: 'পদার্থবিজ্ঞান', chem: 'রসায়ন', math: 'উচ্চতর গণিত', bio: 'জীববিজ্ঞান', eng: 'ইংরেজি', ban: 'বাংলা', ict: 'আইসিটি', gk: 'সাধারণ জ্ঞান' };
+export const SUBJECTS_EN = { phy: 'Physics', chem: 'Chemistry', math: 'Higher Math', bio: 'Biology', ban: 'Bangla', eng: 'English', ict: 'ICT', gk: 'General Knowledge' };
 export const SUBJECT_ORDER = ['phy', 'chem', 'math', 'bio', 'eng', 'ban', 'ict', 'gk'];
 
 export const CHAPTERS = {

@@ -1,6 +1,6 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.121.0';
 import { SUPABASE_URL, SUPABASE_KEY, APP_NAME } from './config.js';
-export const APP_VERSION = '7.2';   // shown beside the name, so anyone can see which version the phone runs
+export const APP_VERSION = '7.3';   // shown beside the name, so anyone can see which version the phone runs
 
 export const configured = !SUPABASE_URL.startsWith('YOUR_');
 export const sb = globalThis.__MOCK_SB__ || (configured
@@ -357,12 +357,12 @@ export function sheet(content, { wide = false, onClose } = {}) {
 }
 
 // "Are you sure?" in the site's own look. Resolves to true or false.
-export function ask(title, text, yes = 'হ্যাঁ', { danger = false } = {}) {
+export function ask(title, text, yes = 'হ্যাঁ', { danger = false, no = 'ফিরে যাও' } = {}) {
   return new Promise(ok => {
     let answer = false;
     const close = sheet(h('div', {}, h('h3', {}, title), text ? h('p', { class: 'muted' }, text) : null,
       h('div', { class: 'actions' },
-        h('button', { class: 'btn ghost', onclick: () => close() }, 'ফিরে যাও'),
+        h('button', { class: 'btn ghost', onclick: () => close() }, no),
         h('button', { class: `btn ${danger ? 'danger' : ''}`, onclick: () => { answer = true; close(); } }, yes))), { onClose: () => ok(answer) });
   });
 }

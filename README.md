@@ -1,11 +1,11 @@
-# Othoi v7.2
+# Othoi v7.3
 
 University admission mock exams for Bangladesh: practice from real past papers, live and private exams, written answers checked by hand, communities, and an AI doubt solver.
 The pages are plain files on GitHub Pages. Sign-in, data and AI run on Supabase (free plan) and Google Gemini (free tier).
 
 Live: https://suvadra06-cyber.github.io/admission-exam/
 
-## Putting v7.2 online (in this order)
+## Putting v7.3 online (in this order)
 
 1. **Database.** Supabase project `admission-exam` > SQL Editor. Run `supabase/update-9.sql` (skip if already run), then `supabase/update-10.sql`. Both can be run again safely.
    If `update-7.sql` and `update-8.sql` were never run, run those first.
@@ -22,6 +22,8 @@ A paper is a *set*: university, unit, year, name and **source**. A set without a
 - **On the site:** Menu > প্রশ্নব্যাংক > + প্রশ্নপত্র. Give photos or PDFs (several at once), check what was read, save.
 - **A file:** Menu > প্রশ্নব্যাংক > ⋯ > ফাইল থেকে আনো, with a `.json` or `.txt` file in the shape below.
 - **SQL Editor:** `select public.ex_bank_import('…json…'::jsonb);`
+
+**A paper in two languages.** Import it twice: the Bangla one with an id such as `jnu-agri-prep-1`, the English one with the same id plus `-en`, and `"pattern": {"lang": "en"}` in its set. Practice then shows one card with a বাংলা / English choice. `"pattern": {"also": ["agri"]}` shows a set under a second university too.
 
 JSON:
 
