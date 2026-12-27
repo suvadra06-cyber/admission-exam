@@ -92,7 +92,11 @@ async function renderUni(key) {
         if (t.pattern?.choose) { const chosen = await chooseSubjects(t.pattern); if (!chosen) return; list = list.filter(q => chosen.includes(q.s)); }
         startTest({ title: t.label, questions: list, uni: key, kind: 'set', set: t.id, lang: t.pattern?.lang, rule: ruleOf(u, list.length, t.pattern) });
       } }, 'শুরু') : null,
-      wr.length ? h('button', { class: `btn small${mcq.length ? ' ghost' : ''}`, onclick: () => renderWritten(s, wr) }, 'লিখিত') : null);
+      wr.length ? h('button', { class: `btn small${mcq.length ? ' ghost' : ''}`, onclick: async () => {
+        const t = pick();
+        const list = t === s ? wr : (await setQuestions([t]).catch(e => { toast(errText(e), 'bad'); return []; })).filter(q => q.w);
+        renderWritten(t, list.length ? list : wr, t !== s && list.length > 0);
+      } }, 'লিখিত') : null);
     }))));
 }
 const factsOf = u => h('div', { class: 'facts' }, u.session ? h('span', { class: 'badge' }, u.session) : null, h('span', { class: 'badge gray' }, `${bnNum(u.of)} প্রশ্ন`), h('span', { class: 'badge gray' }, `${bnNum(u.min)} মিনিট`),
@@ -120,15 +124,16 @@ function chooseSubjects(p) {
 const sourceEl = src => (/^https?:\/\//.test(src || '') ? h('a', { href: src, target: '_blank', rel: 'noopener' }, 'উৎস') : `উৎস: ${src || '—'}`);
 
 // Written past questions: read, solve on paper, then open the solution.
-function renderWritten(s, qs) {
+function renderWritten(s, qs, en = false) {
   turn++;
   app.replaceChildren();
+  const n = v => (en ? String(v) : bnNum(v));
   put(h('button', { class: 'backlink linkish', onclick: () => renderUni(s.uni) }, `← ${UNIS[s.uni]?.short || 'ফিরে যাও'}`), h('h1', { class: 'pr-title' }, s.label));
   let last = '';
   for (const q of qs) {
-    if (q.s !== last) { last = q.s; put(h('h3', { class: 'sec-title' }, SUBJECTS[q.s])); }
-    put(h('div', { class: 'qcard' }, h('div', { class: 'qtop' }, h('span', { class: 'qnum' }, `${bnNum(q.n)}.`), qText(q), q.m ? h('span', { class: 'badge gray' }, bnNum(fmtMarks(q.m))) : null),
-      q.x ? h('details', { class: 'plain' }, h('summary', {}, 'সমাধান'), mathEl('div', { class: 'pr-sol small' }, q.x)) : null));
+    if (q.s !== last) { last = q.s; put(h('h3', { class: 'sec-title' }, (en ? SUBJECTS_EN : SUBJECTS)[q.s])); }
+    put(h('div', { class: 'qcard' }, h('div', { class: 'qtop' }, h('span', { class: 'qnum' }, `${n(q.n)}.`), qText(q), q.m ? h('span', { class: 'badge gray' }, n(fmtMarks(q.m))) : null),
+      q.x ? h('details', { class: 'plain' }, h('summary', {}, en ? 'Solution' : 'সমাধান'), mathEl('div', { class: 'pr-sol small' }, q.x)) : null));
   }
   scrollTo(0, 0);
 }

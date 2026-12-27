@@ -1,6 +1,6 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.121.0';
 import { SUPABASE_URL, SUPABASE_KEY, APP_NAME } from './config.js';
-export const APP_VERSION = '7.8.3';   // shown beside the name, so anyone can see which version the phone runs
+export const APP_VERSION = '7.8.4';   // shown beside the name, so anyone can see which version the phone runs
 
 export const configured = !SUPABASE_URL.startsWith('YOUR_');
 export const sb = globalThis.__MOCK_SB__ || (configured
