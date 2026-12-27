@@ -101,7 +101,13 @@
   "uni": "agri",
   "label": "কৃষি গুচ্ছ ২০২৫-২৬",
   "file": "agri-2526.json",
-  "count": 54
+  "count": 100,
+  "pattern": {
+   "mark": 1,
+   "neg": 0.25,
+   "min": 60,
+   "of": 100
+  }
  },
  {
   "id": "agri-bau-1114",
