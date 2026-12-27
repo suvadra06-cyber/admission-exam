@@ -1,0 +1,1031 @@
+{
+ "set": {
+  "id": "agri-bau-1617-en",
+  "uni": "agri",
+  "unit": "BAU",
+  "year": 2016,
+  "label": "Bangladesh Agricultural University (BAU) 2016-17",
+  "source": "Agri, BAU, CVASU, SAU, SylaU Question Bank (students.bd)",
+  "origin": "past",
+  "live": true,
+  "pattern": {
+   "lang": "en"
+  }
+ },
+ "questions": [
+  {
+   "subject": "phy",
+   "chapter": "p1-1",
+   "body": "There are errors of 2% and 3% in measuring the mass and speed of a body. What will the error be in the kinetic energy found from these measurements?",
+   "options": [
+    "4%",
+    "6%",
+    "8%",
+    "12%"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৩"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-1",
+   "body": "The vernier constant of a measuring instrument is 0.1mm. What is the smallest length that can be measured accurately with it?",
+   "options": [
+    "0.0001m",
+    "0.001m",
+    "0.01m",
+    "0.1m"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৩"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-6",
+   "body": "The mass of Jupiter is $1.9\\times 10^{27}Kg$ and its radius is $7\\times 10^{7}$ m. What is the escape velocity at Jupiter's surface?",
+   "options": [
+    "$6.02\\times 10^{4}$ $\\mathrm{ms^{-1}}$",
+    "$11.6\\times 10^{4}$ $\\mathrm{ms^{-1}}$",
+    "$15.8\\times 10^{4}$ $\\mathrm{ms^{-1}}$",
+    "$19.52\\times 10^{4}$ $\\mathrm{ms^{-1}}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২২"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-7",
+   "body": "A steel wire of unit cross-sectional area and Young's modulus $2\\times 10^{11}$ $\\mathrm{Nm^{-2}}$ is 1m long. How many joules of work are done when the wire is stretched by 1mm?",
+   "options": [
+    "10j",
+    "$10^{3}j$",
+    "$10^{5}j$",
+    "$10^{7}j$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৬"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-8",
+   "body": "The frequencies of two tuning forks are 128 Hz and 384Hz. What is the ratio of the wavelengths they produce in air?",
+   "options": [
+    "1:1/3",
+    "1:3",
+    "3:1",
+    "9:1"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৯"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-8",
+   "body": "If the effective length of a seconds pendulum is increased by 1%, how many seconds a day will it lose?",
+   "options": [
+    "430s",
+    "440s",
+    "450s",
+    "460s"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৯"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-9",
+   "body": "At what temperature will the speed of sound be twice its speed at $\\mathrm{0^{o}C}$?",
+   "options": [
+    "$\\mathrm{720^{o}C}$",
+    "$\\mathrm{789^{o}C}$",
+    "$\\mathrm{819^{o}C}$",
+    "$\\mathrm{919^{o}C}$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৩২"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-10",
+   "body": "The velocities of three gas molecules are $\\mathrm{25ms^{-1}}$ $\\mathrm{,30ms^{-1}}$ $\\mathrm{,35ms^{-1}}$; what is their root mean square velocity?",
+   "options": [
+    "17 $\\mathrm{ms^{-1}}$",
+    "30 $\\mathrm{ms^{-1}}$",
+    "30.3 $\\mathrm{ms^{-1}}$",
+    "90.3 $\\mathrm{ms^{-1}}$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৩৫"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "A Carnot engine takes 1200j of heat from a source at 600K and rejects 300j of heat to the sink. What is the temperature of the sink?",
+   "options": [
+    "150K",
+    "273K",
+    "300K",
+    "330K"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৩৯"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "Which temperature has the same number on the Celsius and Fahrenheit scales?",
+   "options": [
+    "$\\mathrm{-40^{o}C}$",
+    "$\\mathrm{-30^{o}C}$",
+    "$\\mathrm{-20^{o}C}$",
+    "$-10^{o}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৩৯"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-2",
+   "body": "Two point charges of $\\mathrm{10^{-6}C}$ and $\\mathrm{2\\times 10^{-6}C}$ are 10cm apart. At what point on the line joining them is the electric field zero?",
+   "options": [
+    "4.14cm",
+    "4.86cm",
+    "6.21cm",
+    "8.32cm"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৪৪"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-3",
+   "body": "What shunt must be connected to a galvanometer of resistance 20Ω so that 10% of the total current flows through the galvanometer?",
+   "options": [
+    "1.11Ω",
+    "2.22Ω",
+    "2.52Ω",
+    "2.32Ω"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৪৭"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-4",
+   "body": "If the charge of an electron is $\\mathrm{1.6\\times 10^{-19}C}$ and its mass is $9.11\\times 10^{-31}Kg$, what is the magnetic moment of an electron moving in the lowest orbit of an atom?",
+   "options": [
+    "$9.23\\times 10^{-24}$ $\\mathrm{Am^{2}}$",
+    "$9.23\\times 10^{-22}$ $\\mathrm{Am^{2}}$",
+    "$9.23\\times 10^{-20}$ $\\mathrm{Am^{2}}$",
+    "$9.23\\times 10^{-16}$ $\\mathrm{Am^{2}}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৫০"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-5",
+   "body": "A coil of 400 turns has a self-inductance of 8mH. If the current is $5\\times 10^{-3}A$, what is the magnetic flux in the coil?",
+   "options": [
+    "$10^{-5}$ wb",
+    "$10^{-7}$ wb",
+    "$10^{-9}$ wb",
+    "$10^{-11}$ wb"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৫২"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-6",
+   "body": "The focal lengths of the objective and eyepiece of an astronomical telescope are 0.5m and 0.05m. What is the length of the telescope when focused at the least distance of distinct vision?",
+   "options": [
+    "0.21m",
+    "0.27m",
+    "0.54m",
+    "1.00m"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৫৩"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-8",
+   "body": "The electrical energy produced in a country is $5.5\\times 10^{11}$ kWh per year. How much mass is converted?",
+   "options": [
+    "12 Kg",
+    "20 Kg",
+    "22 Kg",
+    "25 Kg"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৬০"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-9",
+   "body": "The decay constant of a radioactive substance is $\\mathrm{0.00385s^{-1}}$; what is its half-life?",
+   "options": [
+    "1.5 min",
+    "3 min",
+    "5min",
+    "7 min"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৬৪"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-10",
+   "body": "For a transistor ɑ=0.98 and $I_{E}=1.5mA$; what is the value of $I_{B}$?",
+   "options": [
+    "30µA",
+    "40µA",
+    "50µA",
+    "60µA"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৬৬"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-1",
+   "body": "Which is used to clean laboratory apparatus?",
+   "options": [
+    "HCl + $\\mathrm{K_{2}Cr_{2}O_{7}}$",
+    "$\\mathrm{H_{2}SO_{4}}$ + $\\mathrm{K_{2}Cr_{2}O_{7}}$",
+    "$\\mathrm{H_{2}CO_{3}}$ + $\\mathrm{K_{2}Cr_{2}O7}$",
+    "$\\mathrm{HNO_{3}}$ + $\\mathrm{K_{2}Cr_{2}O_{7}}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৬৮"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "Which solution is used to detect ammonia?",
+   "options": [
+    "Silver nitrate",
+    "Barium chloride",
+    "Nessler's",
+    "Fehling's"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৭০"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "What is the process by which an atom loses an electron to become a positive ion called?",
+   "options": [
+    "Electron affinity",
+    "Electronegativity",
+    "Electropositivity",
+    "Ionisation"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৭৮"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "If the $p^{H}$ of a solution rises from 5 to 7, by how many times does the $\\mathrm{H^{+}}$ concentration decrease?",
+   "options": [
+    "2 times",
+    "20 times",
+    "100 times",
+    "200 times"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৮৮"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "Which is the heat of neutralisation of a strong acid and a strong base?",
+   "options": [
+    "-55.22 kJ/mol",
+    "-55.37 kJ/mol",
+    "-57.37 kJ/mol",
+    "-68.60 kJ/mol"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৮৮"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "How much heat must be applied to make the gas by Haber's process in the ammonia plant of a fertiliser factory?",
+   "options": [
+    "62Kg",
+    "72kg",
+    "82kg",
+    "92kg"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৮৮"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-5",
+   "body": "Which of the natural preservatives is an antioxidant?",
+   "options": [
+    "Table salt",
+    "Mustard oil",
+    "Yellow",
+    "Sugar"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৯৩"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-5",
+   "body": "Which is used as a lubricating agent in cold cream?",
+   "options": [
+    "Glycerine",
+    "Liquid paraffin",
+    "Propyl paraffin",
+    "Wax"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৯৩"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-5",
+   "body": "Which works as a natural food preservative?",
+   "options": [
+    "Formalin",
+    "Sulphur dioxide",
+    "Sodium chloride",
+    "Sodium nitrate"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৯৩"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "If one litre of water contains 50 micrograms of arsenic, what is the concentration of arsenic in that water?",
+   "options": [
+    "5ppb",
+    "50ppb",
+    "100ppb",
+    "500ppb"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৯৭"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which compound behaves both as an aldehyde and as an acid?",
+   "options": [
+    "HCOOH",
+    "HCHO",
+    "$\\mathrm{CH_{3}CHO}$",
+    "CH3COOH"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১০৫"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which compound gives a red precipitate with Fehling's solution?",
+   "options": [
+    "$\\mathrm{RCH_{2}X}$",
+    "$\\mathrm{(RH_{3})_{2}CO}$",
+    "$\\mathrm{RCH_{2}CHO}$",
+    "$\\mathrm{RCH_{2}OH}$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১০৬"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which compound is used to make dynamite?",
+   "options": [
+    "Nitroglycerine",
+    "Nitrotoluene",
+    "Nitrobenzene",
+    "Nitrophenol"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১০৬"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "How many electrons does the permanganate ion accept in a redox reaction in acidic medium?",
+   "options": [
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১১৯"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "How much $\\mathrm{Na_{2}CO_{3}}$ must be dissolved in 250mL of solution to make it a normal solution?",
+   "options": [
+    "15.25g",
+    "14.50g",
+    "13.25g",
+    "12.25g"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১২০"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "How many mL of water are needed to make 100 mL of 0.1M $\\mathrm{HNO_{3}}$ solution from a 0.5M $\\mathrm{HNO_{3}}$ sample solution?",
+   "options": [
+    "20",
+    "50",
+    "80",
+    "90"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১২০"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "Which is a secondary standard substance?",
+   "options": [
+    "$\\mathrm{KMnO_{4}}$",
+    "$\\mathrm{K_{2}Cr_{2}O_{7}}$",
+    "$\\mathrm{(COOH)_{2}}$",
+    "$\\mathrm{Na_{2}CO_{3}}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১২০"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "Which compound works as an oxidising agent?",
+   "options": [
+    "NaOH $\\mathrm{Cu^{2+}+Zn=Zn^{2+}}$",
+    "$\\mathrm{NH_{2}}$ - $\\mathrm{NH_{2}}$",
+    "$\\mathrm{LiAlH_{4}}$",
+    "$\\mathrm{HNO_{3}}$"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১২০"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-4",
+   "body": "A coating of which metal keeps iron from rusting?",
+   "options": [
+    "Pb",
+    "Nn",
+    "Ti",
+    "Hg"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১২৭"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "If two vertices of a triangle are (2,7) and (6,1) and its centroid is (6,4), what is the third vertex?",
+   "options": [
+    "(4,10)",
+    "(5,10)",
+    "(10,4)",
+    "(10,5)"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৩৬"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "Where is the circumcentre of a right-angled triangle?",
+   "options": [
+    "On the perpendicular",
+    "On the base",
+    "On the hypotenuse",
+    "None of these"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৩৬"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-4",
+   "body": "Where does the point (0,5) lie with respect to the circle $x^{2}+y^{2}=20$?",
+   "options": [
+    "Inside",
+    "On it",
+    "Outside",
+    "At the centre"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৪৩"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-5",
+   "body": "If ${}^{n}P_{4}=6\\times^{n}P_{3}$, which is the value of n?",
+   "options": [
+    "3",
+    "4",
+    "6",
+    "9"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৪৬"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-5",
+   "body": "How many diagonals does a plane figure with 12 sides have?",
+   "options": [
+    "50",
+    "54",
+    "60",
+    "66"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৪৬"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-7",
+   "body": "What is the ratio of the area of a sector subtending $30^{o}$ at the centre of a circle to the area of the whole circle?",
+   "options": [
+    "1:6",
+    "1:12",
+    "1:18",
+    "1:24"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৫০"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-7",
+   "body": "In triangle ABC, if $a^{2}+b^{2}-c^{2}=ab$, what is the value of angle C?",
+   "options": [
+    "$30^{o}$",
+    "$45^{o}$",
+    "$60^{o}$",
+    "$90^{o}$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৫০"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-9",
+   "body": "What is the ratio of the volumes of a right circular cone and a hemisphere of the same height and radius?",
+   "options": [
+    "1:2",
+    "1:4",
+    "2:3",
+    "3:1"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৬১"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-9",
+   "body": "The rate of increase of the volume of a spherical bubble is how many times the rate of increase of its radius?",
+   "options": [
+    "$2\\pi r^{2x}$",
+    "4πr",
+    "$4\\pi r^{2}$",
+    "$4\\pi r^{3}$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৬২"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-9",
+   "body": "If x=a(θ-sinθ$), y=a(1-cos$θ), then dy/dx = ?",
+   "options": [
+    "tan θ/2",
+    "cot θ/2",
+    "tan θ",
+    "cot θ"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৬২"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-4",
+   "body": "If two roots of $x^{4}-5x^{3}+7x^{2}-7x-20=0$ are 1+2i and 1-2i, what are the other two roots?",
+   "options": [
+    "-4,-1",
+    "-1,4",
+    "3,-1",
+    "4,1"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৭৭"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-5",
+   "body": "If the 21st and 22nd terms in the expansion of $(1+x)^{44}$ are equal, what is the value of x?",
+   "options": [
+    "7/8",
+    "6/7",
+    "8/7",
+    "7/6"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৮২"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-5",
+   "body": "Which term in the expansion of $(3x - 2/x^{2})^{15}$ is free of x?",
+   "options": [
+    "8",
+    "6",
+    "9",
+    "12"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৮২"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-6",
+   "body": "What is the length of the latus rectum of the parabola $3x^{2}-4y+6x-5=0$?",
+   "options": [
+    "2/3",
+    "3/4",
+    "3/2",
+    "4/3"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৮৫"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-7",
+   "body": "What does the equation $\\sin^{-1} + \\sin^{-1} y = π/2$ represent?",
+   "options": [
+    "Circle",
+    "Parabola",
+    "Ellipse",
+    "Hyperbola"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৮৮"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-8",
+   "body": "If the resultant of forces P and 2P acting at a point is perpendicular to the line of action of P, what is the angle between the forces?",
+   "options": [
+    "$30^{o}$",
+    "$60^{o}$",
+    "$120^{o}$",
+    "$145^{o}$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৯১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "What is the chemical substance that forms the first cell plate during cell division?",
+   "options": [
+    "Gelatin",
+    "Cellulose",
+    "Pectin",
+    "Hemicellulose"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৯৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "Which protein is found in chromosomes?",
+   "options": [
+    "Peripheral protein",
+    "Glycoprotein",
+    "Nucleoprotein",
+    "Integral protein"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৯৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-2",
+   "body": "At which stage of meiotic cell division do homologous chromosomes pair up?",
+   "options": [
+    "Leptotene",
+    "Zygotene",
+    "Pachytene",
+    "Diplotene"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২০৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-4",
+   "body": "Which can fix nitrogen directly in the soil?",
+   "options": [
+    "Salmonella",
+    "Vibrio",
+    "Azotobactor",
+    "Bacillus"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২০৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-4",
+   "body": "The vaccine for which disease is made from a virus?",
+   "options": [
+    "Cholera",
+    "Typhoid",
+    "Jaundice",
+    "Tuberculosis"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২০৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "In which plant is a spike-of-spikelets inflorescence seen?",
+   "options": [
+    "Mango",
+    "Guava",
+    "Wheat",
+    "Potato"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২১৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "The branch roots of the Sundari tree come up out of the soil, changed for a physiological function. What is that function?",
+   "options": [
+    "Osmosis",
+    "Respiration",
+    "Absorption",
+    "Transpiration"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২১৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-8",
+   "body": "Which living cell has no nucleus?",
+   "options": [
+    "Companion cell",
+    "Tracheid",
+    "Mature sieve tube",
+    "Vessel"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২২২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-8",
+   "body": "What is parenchyma with chloroplasts called?",
+   "options": [
+    "Chlorophyll",
+    "Collenchyma",
+    "Aerenchyma",
+    "Chlorenchyma"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২২২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "Which compounds are produced in the light reaction of photosynthesis?",
+   "options": [
+    "ATP & ADP",
+    "PEP & ATP",
+    "FAD & ATP",
+    "ATP & NADPH2"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২২৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "When yeast is used with flour to make bread, the pressure of which gas makes holes in the bread?",
+   "options": [
+    "CO2",
+    "NH3",
+    "CH4",
+    "O2"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২২৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "What is the process by which water is absorbed during seed germination called?",
+   "options": [
+    "Diffusion",
+    "Osmosis",
+    "Cohesion",
+    "Imbibition"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২২৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-10",
+   "body": "What is the process of forming an embryo without fertilisation called?",
+   "options": [
+    "Parthenogenesis",
+    "Gametogenesis",
+    "Ditelogenesis",
+    "Fertilisation"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৩২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "What is the scientific name of the national flower of Bangladesh?",
+   "options": [
+    "Nymphaea nouchali",
+    "Nymphaea stellate",
+    "Nymphaea rubra",
+    "Nymphaea pubescens"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৪২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-3",
+   "body": "What is the juice secreted by the liver called?",
+   "options": [
+    "Pepsin",
+    "Bile",
+    "Gastric juice",
+    "Intestinal juice"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৫০"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "body": "What happens when an animal's red blood cells are put in water?",
+   "options": [
+    "They stay normal",
+    "They shrink",
+    "They swell and burst",
+    "They burst completely"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৫৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "body": "Into which chamber of the heart do all the veins of the human body enter?",
+   "options": [
+    "Left atrium",
+    "Left ventricle",
+    "Right ventricle",
+    "Right atrium"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৫৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "body": "On which blood cells does the body's disease resistance depend?",
+   "options": [
+    "White blood cells",
+    "Red blood cells",
+    "Platelets",
+    "None of these"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৫৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "body": "Which makes antibodies in the animal body?",
+   "options": [
+    "Monocyte",
+    "Lymphocyte",
+    "Hepatocyte",
+    "Erythrocyte"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৫৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "body": "Which organ controls the pH of blood?",
+   "options": [
+    "Pancreas",
+    "Kidney",
+    "Liver",
+    "Lungs"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৫৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "Which gland secretes tears?",
+   "options": [
+    "Lacrimal",
+    "Harderian",
+    "Thymus",
+    "Pancreas"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৬৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-9",
+   "body": "Which gland starts to waste away in humans after puberty?",
+   "options": [
+    "Pituitary",
+    "Pineal",
+    "Thymus",
+    "Pancreas"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৬৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-10",
+   "body": "The BCG vaccine is given for which disease?",
+   "options": [
+    "Polio",
+    "Cholera",
+    "Hepatitis B",
+    "Tuberculosis"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৬৯"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-11",
+   "body": "Which is the phenotypic ratio of Mendel's dihybrid cross?",
+   "options": [
+    "9:7",
+    "9:3:3:1",
+    "12:3:1",
+    "13:3"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৭১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-11",
+   "body": "What is a gene that blocks the expression of another gene called?",
+   "options": [
+    "Epistatic gene",
+    "Lethal gene",
+    "Complementary gene",
+    "Hypostatic gene"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৭১"
+  }
+ ]
+}

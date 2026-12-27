@@ -1,0 +1,914 @@
+{
+ "set": {
+  "id": "agri-bau-1114-en",
+  "uni": "agri",
+  "unit": "BAU",
+  "year": 2011,
+  "label": "Bangladesh Agricultural University (BAU) 2011-14",
+  "source": "Agri, BAU, CVASU, SAU, SylaU Question Bank (students.bd)",
+  "origin": "past",
+  "live": true,
+  "pattern": {
+   "lang": "en"
+  }
+ },
+ "questions": [
+  {
+   "subject": "phy",
+   "chapter": "p1-3",
+   "body": "From what height must water fall so that it strikes the wheel of a turbine with a velocity of $\\mathrm{30ms^{–1}}$?",
+   "options": [
+    "30m",
+    "15m",
+    "45.9m",
+    "9.8m"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১০"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "body": "One horsepower equals how many watts?",
+   "options": [
+    "746 watts",
+    "750 watts",
+    "275 watts",
+    "760 watts"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২১"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-6",
+   "body": "What is the value of the acceleration due to gravity g, in metre/s${}^{2}$, at the centre of the earth?",
+   "options": [
+    "9.8",
+    "4.9",
+    "0",
+    "None"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৪"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-7",
+   "body": "A wire 1m long has a radius of 0.5m. When a force is applied, its length increases by 0.02m but its radius decreases by 0.05 m. The Poisson's ratio will be",
+   "options": [
+    "5",
+    "6",
+    "7",
+    "8"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৮"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-8",
+   "body": "A body performs simple harmonic motion with a maximum amplitude of 5.0m and a period of 8.0 s. What is its maximum velocity?",
+   "options": [
+    "3.93 m/s",
+    "3.13 m/s",
+    "7.81 m/s",
+    "6.20 m/s"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৩১"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-9",
+   "body": "At 20°C the speed of sound in air is 344 $\\mathrm{ms^{–1}}$; if the wavelength is 1.22m, what is the frequency of the sound?",
+   "options": [
+    "564 Hz",
+    "141 Hz",
+    "282 Hz",
+    "344 Hz"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৩৪"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-9",
+   "body": "The frequency of a stationary wave produced in a bounded medium is 500Hz. The distance between two successive nodes is 0.346m. Find the wavelength.",
+   "options": [
+    "692m",
+    "0.692m",
+    "1.70 m",
+    "173 m"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৩৪"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-9",
+   "body": "Which phenomenon does not occur for longitudinal waves?",
+   "options": [
+    "Interference",
+    "Diffraction",
+    "Polarisation",
+    "Refraction"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৩৪"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-10",
+   "body": "At a place at a certain time, the saturated vapour pressure at the air temperature is 16 mm of mercury and the saturated vapour pressure at the dew point is 12 mm of mercury. What is the relative humidity of the air there?",
+   "options": [
+    "75%",
+    "65%",
+    "133%",
+    "40%"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৩৭"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "What is the change in entropy when 3kg of water is turned into steam at 100°C?",
+   "options": [
+    "$1.21\\times 10^{9}$ J/k",
+    "$1.21\\times 10^{6}$ J/k",
+    "$1.81\\times 10^{6}$ J/k",
+    "$1.81\\times 10^{4}$ J/k"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৪২"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-2",
+   "body": "How many times the capacitance of 3 equal capacitors in series is their capacitance in parallel?",
+   "options": [
+    "3 times",
+    "6 times",
+    "9 times",
+    "27 times"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৪৫"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-5",
+   "body": "What is the value of the form factor of an alternating current?",
+   "options": [
+    "1.10",
+    "1.11",
+    "1.12",
+    "1.13"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৫২"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-6",
+   "body": "If the speed of sodium light in a liquid is $1.92\\times 10^{8}$ m/s, what is the refractive index of the liquid for sodium light with respect to air?",
+   "options": [
+    "2.3",
+    "1.56",
+    "3.5",
+    "5.0"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৫৭"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-10",
+   "body": "The colour code of a resistor is brown, black, red. Its resistance is",
+   "options": [
+    "10Ω",
+    "100 Ω",
+    "1000Ω",
+    "10000Ω"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৬৭"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-11",
+   "body": "Who discovered the black hole?",
+   "options": [
+    "Scientist Wheeler",
+    "Scientist Stephen Hawking",
+    "Scientist Daimler",
+    "Scientist Newton"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৬৭"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "Which is the heaviest particle?",
+   "options": [
+    "Alpha",
+    "Electron",
+    "Proton",
+    "Neutron"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৭৪"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "When a gaseous substance gives out heat and turns directly into a solid, it is called",
+   "options": [
+    "Sublimation",
+    "Condensation",
+    "Distillation",
+    "Evaporation"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৭৪"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "The colours of the ions $\\mathrm{Fe^{2+},Cu^{2+},V^{3+},Co^{2+}}$ are respectively",
+   "options": [
+    "green, green, blue and pink",
+    "light brown, blue, green and brown",
+    "green, blue, green and pink",
+    "light brown, blue, green and colourless"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৭৪"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "A nitrogen atom has 3 unpaired electrons. Which of the following rules shows this?",
+   "options": [
+    "Heisenberg's uncertainty principle",
+    "Hund's rule",
+    "Pauli's exclusion principle",
+    "Aufbau principle"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৭৪"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which is a strong acid?",
+   "options": [
+    "HF",
+    "HBr",
+    "HCl",
+    "HI"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৮৪"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "The pH of a 0.01M HCl solution is",
+   "options": [
+    "2.0",
+    "0.2",
+    "0.1",
+    "1.0"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৯২"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-5",
+   "body": "Which reaction produces ethanol from molasses and starch?",
+   "options": [
+    "Hydrolysis",
+    "Fermentation",
+    "Oxidation",
+    "Reduction"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৯৪"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "What is the volume of 1kg of water vapour at 100°C and 1 atm pressure?",
+   "options": [
+    "1l",
+    "1245 L",
+    "1425 L",
+    "2425L"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১০১"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which compound is a local anaesthetic?",
+   "options": [
+    "$\\mathrm{CH_{3}Cl_{2}}$",
+    "$\\mathrm{C_{2}H_{5}Cl}$",
+    "$\\mathrm{CH_{3}I}$",
+    "$\\mathrm{CHI_{3}}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১১৫"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which of the following is an acid?",
+   "options": [
+    "R-OH",
+    "Ar-OH",
+    "$\\mathrm{R-NH_{2}}$",
+    "$\\mathrm{Ca(H_{2}PO_{4})}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১১৫"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which organic compound produces a gas when it reacts with sodium metal?",
+   "options": [
+    "Alkene",
+    "Alcohol",
+    "Ester",
+    "Ether"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১১৫"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "A zwitter ion is",
+   "options": [
+    "positive",
+    "negative",
+    "amphoteric",
+    "None of these"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১১৬"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which of the following separates primary, secondary and tertiary alcohols?",
+   "options": [
+    "Fehling's test",
+    "Hofmann test",
+    "Lucas reagent test",
+    "None of these"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১১৬"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "How many moles of water are there in one litre of pure water?",
+   "options": [
+    "20 mol",
+    "55.55 mol",
+    "50 mol",
+    "1000 mol"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১২৬"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "100 g of sea salt contains",
+   "options": [
+    "3.35 g",
+    "5.33g",
+    "5.35 g",
+    "3.53 g"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১২৬"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "What are the coordinates of the point at which the line (x + y)=2 is bisected by the axes?",
+   "options": [
+    "(1,1)",
+    "(-1,1)",
+    "(1,2)",
+    "(2,2)"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৪১"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "In ΔABC, if (sinA/a)=1/20, what is the radius of the circumcircle of the triangle?",
+   "options": [
+    "20",
+    "5",
+    "10",
+    "40"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৪২"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "If the line 2x – $y + 7 = 0$ is perpendicular to the line 3x + ky – $5 = 0$, what is the value of k?",
+   "options": [
+    "3",
+    "-6",
+    "5",
+    "6"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৪২"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "What is the perpendicular distance of the point (2,3) from the x-axis?",
+   "options": [
+    "5",
+    "$\\sqrt{13}$",
+    "2",
+    "3"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৪২"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-4",
+   "body": "Which is the centre of the circle $3x^{2}+3y^{2}-6x-6y+4=0$?",
+   "options": [
+    "0,0",
+    "1,-1",
+    "1,1",
+    "-1,-1"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৪৫"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-5",
+   "body": "Which is equal to ${}^{n}C_{r}+{}^{n}C_{r-1}$?",
+   "options": [
+    "$\\mathrm{{}^{n}C_{r-1}}$",
+    "$\\mathrm{{}^{n+1}C_{r}}$",
+    "$\\mathrm{{}^{n}C_{r}}$",
+    "$\\mathrm{{}^{n+1}C_{r+1}}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৪৮"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-5",
+   "body": "At most how many 5-digit telephone numbers can be given in Mymensingh city?",
+   "options": [
+    "10000",
+    "100000",
+    "$5^{5}$",
+    "$5^{10}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৪৮"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-7",
+   "body": "In triangle ABC, which is the value of cos(B+C)?",
+   "options": [
+    "-cos40°",
+    "cos40°",
+    "-cosA",
+    "sin40°"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৫৪"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-7",
+   "body": "How many kinds of units are usually used in trigonometry for measurement?",
+   "options": [
+    "One",
+    "Two",
+    "Three",
+    "Four"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৫৪"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-1",
+   "body": "If A and B are two sets, which of the following equals n(A) + n(B)–n(A∩B)?",
+   "options": [
+    "n(A+B)",
+    "n(A∪B)",
+    "n(A∩B)",
+    "(A∩B)"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৭৩"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-3",
+   "body": "Which is the square root of 2i?",
+   "options": [
+    "-1+i",
+    "1-i",
+    "-1",
+    "+(1+i),-(1+i)"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৭৬"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-4",
+   "body": "In the equation $ax^{2}$ + bx + c = 0, (a≠0, a, b, c real), if $b = 0, ac > 0$, what will the roots be like?",
+   "options": [
+    "Real",
+    "Real and equal",
+    "Imaginary",
+    "Rational"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৮০"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-5",
+   "body": "What is the value of ${}^{n}C_{1}+{}^{n}C_{2}+{}^{n}C_{3}+........+{}^{n}C_{n}$?",
+   "options": [
+    "$2^{n} 9$",
+    "$2^{n}-1$",
+    "$2^{n}+1$",
+    "$2^{n}-2$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৮৪"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-6",
+   "body": "If e> 1, what is the locus of the moving point?",
+   "options": [
+    "Hyperbola",
+    "Parabola",
+    "Ellipse",
+    "None of these"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৮৭"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-6",
+   "body": "A point in a plane moves so that its distance from a fixed point and its perpendicular distance from a fixed straight line are always equal. The locus of the point is a",
+   "options": [
+    "Straight line",
+    "Circle",
+    "Parabola",
+    "Ellipse"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৮৭"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-10",
+   "body": "If any one number is chosen at random from the numbers from 20 to 40, leaving out the two end numbers, what is the probability that it is prime?",
+   "options": [
+    "4/20",
+    "4/19",
+    "3/20",
+    "3/19"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৯৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "Which has no nucleus?",
+   "options": [
+    "Red blood cells of a frog",
+    "Nerve cells",
+    "Muscle cells",
+    "Red blood cells of mammals"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২০২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "Inside the chloroplast, disc-shaped sacs are stacked in layers to form a granum. These sacs are called",
+   "options": [
+    "Thylakoids",
+    "Mitochondria",
+    "Stroma",
+    "Cristae"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২০২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-2",
+   "body": "How many haploid pollen grains does one diploid spore mother cell produce by meiosis?",
+   "options": [
+    "2",
+    "3",
+    "4",
+    "6"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২০৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-2",
+   "body": "What is an animal cell with many nuclei called?",
+   "options": [
+    "Syncytial cell",
+    "Coenocytes",
+    "Ipnocytes",
+    "Conocytes"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২০৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-4",
+   "body": "Which virus causes rabies in humans?",
+   "options": [
+    "Flavivirus",
+    "Variola",
+    "Rabies virus",
+    "Rubeola"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২১১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "The leaf blade of the 'Thankuni' plant is",
+   "options": [
+    "tree-shaped",
+    "betel-leaf shaped",
+    "half-moon shaped",
+    "kidney-shaped"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২২০"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "What is the inflorescence arrangement of the pea plant called?",
+   "options": [
+    "Valvate",
+    "Imbricate",
+    "Vexillary",
+    "Twisted"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২২০"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "The aestivation of the pea plant is",
+   "options": [
+    "Vexillary",
+    "Twisted",
+    "Crossed",
+    "Imbricate"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২২০"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "What is the scientific name of maize?",
+   "options": [
+    "Nymphaea nouchali",
+    "Solanum melongena",
+    "Psidium guajaba",
+    "Zea mays"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২২১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-8",
+   "body": "Which living cell has no nucleus?",
+   "options": [
+    "Sieve tube",
+    "Companion cell",
+    "Tracheid",
+    "Vessel"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২২৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "Which compounds are produced in the light reaction of photosynthesis?",
+   "options": [
+    "FAD and ATP",
+    "PEP and ATP",
+    "ATP and NADPH2",
+    "ATP and ADP"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৩১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "In aerobic respiration, how many molecules of ATP are made when one molecule of glucose is fully oxidised to CO2 and water?",
+   "options": [
+    "28 ATP",
+    "18 ATP",
+    "25 ATP",
+    "38 ATP"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৩১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "In which photophosphorylation is ATP made?",
+   "options": [
+    "Cyclic",
+    "Non-cyclic",
+    "Both A and B",
+    "None of these"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৩১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-10",
+   "body": "An example of a hesperidium fruit is",
+   "options": [
+    "Orange, tomato",
+    "Tomato",
+    "Pumpkin",
+    "Wood apple"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৩৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-11",
+   "body": "In a pond, which is the primary producer?",
+   "options": [
+    "Phytoplankton",
+    "Mosquito larvae",
+    "Fish",
+    "Frog"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৩৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-11",
+   "body": "Which enzyme is needed to cut the desired DNA at a specific site?",
+   "options": [
+    "Pectinase enzyme",
+    "Restriction enzyme",
+    "Amylase enzyme",
+    "Protease enzyme"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৩৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "Which would it be wrong to call a fish?",
+   "options": [
+    "Silverfish",
+    "Dogfish",
+    "Butterfly fish",
+    "Catfish"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৪৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "The octopus belongs to which phylum?",
+   "options": [
+    "Arthropoda",
+    "Mollusca",
+    "Chordata",
+    "Protozoa"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৪৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "How many kinds of nephridia does the earthworm have?",
+   "options": [
+    "2 kinds",
+    "3 kinds",
+    "4 kinds",
+    "5 kinds"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৪৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-3",
+   "body": "How many gastric glands are there in an adult human body?",
+   "options": [
+    "About 30 million",
+    "About 40 million",
+    "About 50 million",
+    "About 60 million"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৫৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "body": "In which animal do the red blood cells have no nucleus?",
+   "options": [
+    "Human",
+    "Camel",
+    "Bird",
+    "Frog"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৫৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-11",
+   "body": "Which is not a sex-linked trait?",
+   "options": [
+    "Night blindness",
+    "Colour blindness",
+    "Myopia",
+    "Blindness"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৭৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-11",
+   "body": "Who wrote the book Philosophie Zoologique?",
+   "options": [
+    "Aristotle",
+    "Robert Hooke",
+    "Carolus Linnaeus",
+    "Lamarck"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৭৩"
+  }
+ ]
+}

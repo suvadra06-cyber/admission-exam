@@ -1,0 +1,992 @@
+{
+ "set": {
+  "id": "agri-bau-1819-en",
+  "uni": "agri",
+  "unit": "BAU",
+  "year": 2018,
+  "label": "Bangladesh Agricultural University (BAU) 2018-19",
+  "source": "Agri, BAU, CVASU, SAU, SylaU Question Bank (students.bd)",
+  "origin": "past",
+  "live": true,
+  "pattern": {
+   "lang": "en"
+  }
+ },
+ "questions": [
+  {
+   "subject": "phy",
+   "chapter": "p1-1",
+   "body": "If the mass of a body is 100kg± 2%, what is the percentage error in the density of that body?",
+   "options": [
+    "0.1 %",
+    "0.5 %",
+    "5 %",
+    "10 %"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৩"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-3",
+   "body": "The velocity of a body is given by $v_{x}$= 0.10 $\\mathrm{ms^{-1}}$+ (0.02 $ms^{-3})t^{2}$. What is the difference in the body's velocity between 2 seconds and 5 seconds?",
+   "options": [
+    "0.32 $\\mathrm{ms^{-1}}$",
+    "0.36 $\\mathrm{ms^{-1}}$",
+    "0.42 $\\mathrm{ms^{-1}}$",
+    "0.48 $\\mathrm{ms^{-1}}$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৭"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "The second hand of a wristwatch is 1.7cm long. What is the linear velocity of its tip?",
+   "options": [
+    "0.178 $cms^{-1}$",
+    "1.78 $cms^{-1}$",
+    "17.8 $cms^{-1}$",
+    "178 $cms^{-1}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১২"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "A momentum of 10 $kgms^{-1}$ acts at an angle of 30° to the length of a lever. If the angular momentum of the lever is 5 $kgm^{2}s^{-1}$, what is its length?",
+   "options": [
+    "1m",
+    "2m",
+    "3m",
+    "4m"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১২"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "A lift of mass 100 kg is coming down with an acceleration of 1.8 $\\mathrm{ms^{-2}}$. What force will a person of mass 60 kg standing in the lift feel?",
+   "options": [
+    "340N",
+    "480N",
+    "500 N",
+    "550N"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১২"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-6",
+   "body": "The mass and radius of the earth are 81 times and four times the mass and radius of the moon. A man weighs 648N on the earth's surface. How much weight will he lose if he goes to the moon?",
+   "options": [
+    "480N",
+    "520N",
+    "550N",
+    "600N"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২২"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-7",
+   "body": "A mass of 15kg hangs from a wire of cross-section $\\mathrm{2mm^{2}}$. With the mass hanging, the wire is 4m long. The Young's modulus of the wire's material is $1.3\\times 10^{10}$ $\\mathrm{Nm^{-1}}$. How much will the wire shorten if the mass is removed?",
+   "options": [
+    "0.0022m",
+    "0.0225m",
+    "0.225m",
+    "2.25m"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৫"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-7",
+   "body": "A sphere of radius 200 mm falls through a liquid with a terminal velocity of $2.1\\times 10^{-2}$ $\\mathrm{ms^{-1}}$. If the viscosity of the liquid is 0.003 N $sm^{-2}$, what is the viscous force?",
+   "options": [
+    "$2.374\\times 10^{-8}$ N",
+    "$2.374\\times 10^{-4}$ N",
+    "$2.374\\times 10^{-3}$ N",
+    "$2.374\\times 10^{-2}$ N"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৫"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-9",
+   "body": "The difference between the wavelengths produced in air and in water by a tuning fork of frequency 320 Hz is 4m. If the speed of sound in air is 345 $\\mathrm{ms^{-1}}$, what is the speed of sound in water?",
+   "options": [
+    "920 $\\mathrm{ms^{-1}}$",
+    "1202 $\\mathrm{ms^{-1}}$",
+    "1428 $\\mathrm{ms^{-1}}$",
+    "1625 $\\mathrm{ms^{-1}}$"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৩১"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-10",
+   "body": "The velocities of three gas molecules are 25 $\\mathrm{ms^{-1}}$, $\\mathrm{30ms^{-1}}$ and 35 $\\mathrm{ms^{-1}}$. What is their root mean square velocity?",
+   "options": [
+    "$\\mathrm{10.5ms^{-1}}$",
+    "$\\mathrm{15.5ms^{-1}}$",
+    "$\\mathrm{20.3ms^{-1}}$",
+    "$\\mathrm{30.3ms^{-1}}$"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৩৫"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-10",
+   "body": "Some dry air at normal temperature and pressure is compressed at constant temperature to half its volume. What will the final pressure be?",
+   "options": [
+    "$2.02\\times 10^{2}$ $\\mathrm{Nm^{-2}}$",
+    "$2.02\\times 10^{3}$ $\\mathrm{Nm^{-2}}$",
+    "$2.02\\times 10^{4}$ $\\mathrm{Nm^{-2}}$",
+    "$2.02\\times 10^{5}$ $\\mathrm{Nm^{-2}}$"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৩৫"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "A refrigerator takes 450J from the cold reservoir and rejects 600J of heat energy to the hot reservoir. What is the coefficient of performance of the refrigerator?",
+   "options": [
+    "1",
+    "3",
+    "5",
+    "7"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৩৭"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "A body of mass 2kg falls from a height of 3m. If its energy turns into heat, how much heat is produced?",
+   "options": [
+    "14.01 Cal",
+    "20.01 Cal",
+    "24.01 Cal",
+    "34.01 Cal"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৩৮"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-2",
+   "body": "If two charges of one coulomb each are 1km apart in air, what is the force between them?",
+   "options": [
+    "3 kN",
+    "6 kN",
+    "9 kN",
+    "18 kN"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৪৩"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-6",
+   "body": "The powers of a converging lens and a diverging lens are 3.5D and 2.5D. What is the equivalent focal length of the combined lens?",
+   "options": [
+    "-0.5",
+    "0.5",
+    "1m",
+    "1.5m"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৫৩"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-6",
+   "body": "The real depth of a pond is 6m. If the refractive index of water is 4/3, how far up will the bottom of the pond appear?",
+   "options": [
+    "1.5 m",
+    "3 m",
+    "4.5 m",
+    "6 m"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৫৩"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-7",
+   "body": "A plane diffraction grating has 3000 lines per centimetre. It is lit by monochromatic light of wavelength $\\mathrm{5.556\\times 10^{-7}m}$. What is the angle of diffraction of the third order?",
+   "options": [
+    "0°",
+    "30°",
+    "45°",
+    "60°"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৫৮"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-10",
+   "body": "The dynamic resistance of a p-n junction is 40Ω. If its potential difference changes by 0.2 V, what is the corresponding change in current?",
+   "options": [
+    "4 mA",
+    "5 mA",
+    "8 mA",
+    "12 mA"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৬৬"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-1",
+   "body": "Which is used to clean glassware with oily substances on it?",
+   "options": [
+    "Acetone",
+    "Chromic acid mixture",
+    "Water",
+    "Nitric acid"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৬৭"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "Which is not a radioactive isotope?",
+   "options": [
+    "$\\mathrm{{}^{60}Co}$",
+    "$\\mathrm{{}^{31}P}$",
+    "$\\mathrm{{}^{35}S}$",
+    "$\\mathrm{{}^{65}Zn}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৬৯"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "What is the atomic radius of the element sulphur?",
+   "options": [
+    "104 pm",
+    "110 pm",
+    "117 pm",
+    "125 pm"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৭৫"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which of the following is the melting point of NaCl?",
+   "options": [
+    "776°C",
+    "801°C",
+    "826°C",
+    "862°C"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৭৫"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which is the correct order of electron affinity?",
+   "options": [
+    "F>Cl>Br>I",
+    "Cl>F>Br>I",
+    "F>CI>I>Br",
+    "I>Br>C>F"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৭৫"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which element has the highest electron affinity?",
+   "options": [
+    "N",
+    "Cl",
+    "O",
+    "F"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৭৭"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which is a strongly basic oxide?",
+   "options": [
+    "$\\mathrm{N_{2}O_{5}}$",
+    "$\\mathrm{Na_{2}O}$",
+    "MgO",
+    "$\\mathrm{SiO_{2}}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৭৭"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "At which of the following concentrations is dissociation greatest?",
+   "options": [
+    "0.01 M HCOOH",
+    "0.001 M HCOOH",
+    "0.0001 M HCOOH",
+    "$\\mathrm{1\\times 10^{-5}M}$ HCOOH"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৮৬"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "What is the ionic product of pure water at 25°C?",
+   "options": [
+    "$10^{-14}$",
+    "$10^{-7}$",
+    "$10^{7}$",
+    "$10^{14}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৮৬"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "What pH should the clay be kept at in the pottery industry?",
+   "options": [
+    "6.0-6.5",
+    "6.8-72",
+    "8.5-95",
+    "10.5-12"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৮৬"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-5",
+   "body": "Which is one of the main helpers of food spoilage?",
+   "options": [
+    "$\\mathrm{SO_{2}}$",
+    "$\\mathrm{N_{2}O}$",
+    "$\\mathrm{NO_{2}}$",
+    "$\\mathrm{O_{2}}$"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৯২"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-5",
+   "body": "Which is the main ingredient of vanishing cream?",
+   "options": [
+    "Sorbitol",
+    "Perfume",
+    "Stearic acid",
+    "Caustic potash"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৯২"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-5",
+   "body": "Which is used as a safe food preservative?",
+   "options": [
+    "Sodium benzoate",
+    "Sodium nitrite",
+    "Calcium propanoate",
+    "Calcium carbide"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৯৩"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "A rise in the concentration of which ion in water hinders the breathing of fish?",
+   "options": [
+    "$\\mathrm{Al^{3+}}$",
+    "$\\mathrm{Na^{+}}$",
+    "$\\mathrm{Ca^{2+}}$",
+    "$\\mathrm{K^{+}}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৯৬"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "Which toxic metal is present in the waste of the leather industry?",
+   "options": [
+    "As",
+    "Hg",
+    "Cr",
+    "Cd"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৯৬"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "Which gas is responsible for acid rain?",
+   "options": [
+    "CO",
+    "$\\mathrm{CO_{2}}$",
+    "$\\mathrm{SO_{2}}$",
+    "$\\mathrm{CH_{4}}$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৯৬"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "The salt of which ion makes water alkaline when dissolved?",
+   "options": [
+    "$\\mathrm{K^{+}}$",
+    "$\\mathrm{Na^{+}}$",
+    "$\\mathrm{Ca^{2+}}$",
+    "$\\mathrm{Zn^{2+}}$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৯৬"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "If two substituents are attached to a benzene ring, how many isomers of the compound are possible?",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১০৩"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "What % aqueous solution of formaldehyde is called 100% formalin?",
+   "options": [
+    "10-15%",
+    "20-25%",
+    "37-40%",
+    "45-50%"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১০৩"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which of the following is the formula of vinyl chloride?",
+   "options": [
+    "$\\mathrm{C_{2}H_{4}Cl_{2}}$",
+    "$\\mathrm{C_{2}H_{5}Cl}$",
+    "$\\mathrm{C_{2}H_{2}Cl_{2}}$",
+    "$\\mathrm{C_{2}H_{3}Cl}$"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১০৩"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "By which reaction does toluene produce TNT?",
+   "options": [
+    "Nitration",
+    "Sulphonation",
+    "Halogenation",
+    "Alkylation"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১০৪"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "By which method are organic compounds separated and purified?",
+   "options": [
+    "Distillation",
+    "Sublimation",
+    "Chemical method",
+    "Chromatography"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১০৪"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which is the polymer of polythene?",
+   "options": [
+    "Vinyl",
+    "Chloride",
+    "Teflon",
+    "Ethylene"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১০৪"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-5",
+   "body": "Which is the length of a nanoparticle?",
+   "options": [
+    "1-100 nm",
+    "101-200 nm",
+    "201-300 nm",
+    "301-100 nm"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১২৯"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-5",
+   "body": "Each of two parallel lines has 5 points on it. How many triangles in all can be formed by joining these points?",
+   "options": [
+    "50",
+    "100",
+    "150",
+    "200"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৪৫"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-5",
+   "body": "In how many ways can the letters of the word CALCULUS be arranged with C first and last every time?",
+   "options": [
+    "90",
+    "180",
+    "280",
+    "360"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৪৫"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-7",
+   "body": "If $\\cos A + \\cos C = \\sin B$, what is the value of sin(B+C)?",
+   "options": [
+    "0",
+    "1",
+    "1/2",
+    "$\\sqrt{3}/2$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৪৯"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-9",
+   "body": "The volume of a sphere of radius 12.5 equals the volume of how many cylinders of radius 4 cm and height 16cm?",
+   "options": [
+    "7",
+    "8",
+    "9",
+    "10"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৫৯"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-9",
+   "body": "If $y=x^{3}\\ln x$, what is the value of $d^{4}y/dx^{4}$?",
+   "options": [
+    "$x^{2} (1+3ln x)$",
+    "x (5+6ln x)",
+    "11+6ln x",
+    "6/x"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৬০"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-1",
+   "body": "Which is the least upper bound of the subset {x: $5x^{2} - 16x +3$≤0 } of the real numbers?",
+   "options": [
+    "-5",
+    "-3",
+    "3",
+    "8"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৭২"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-5",
+   "body": "What is the value of $\\mathrm{{}^{n+1}C_{2}} + \\mathrm{{}^{n}C_{3}} + \\mathrm{{}^{n-1}C_{4}}$?",
+   "options": [
+    "$\\mathrm{{}^{n+1}C_{2}}$",
+    "$\\mathrm{{}^{n+1}C_{4}}$",
+    "$\\mathrm{{}^{n+2}C_{3}}$",
+    "$\\mathrm{{}^{n+2}C_{4}}$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৮১"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-5",
+   "body": "If the second and fifth terms of a geometric series are -48 and 3/4, what is the common ratio?",
+   "options": [
+    "-1/4",
+    "-1/2",
+    "1/4",
+    "1/2"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৮১"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-6",
+   "body": "If the line $y=2x+ b$ is a tangent to the parabola $y^{2}= 16x$, what is the value of b?",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৮৪"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-6",
+   "body": "The latus rectum of an ellipse is half its minor axis. What is the eccentricity of the ellipse?",
+   "options": [
+    "3/4",
+    "$1/\\sqrt{2}$",
+    "$\\sqrt{3}/2$",
+    "$\\sqrt{3}/4$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৮৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "Which is the protein factory of the cell?",
+   "options": [
+    "Golgi body",
+    "Ribosome",
+    "Lysosome",
+    "Endoplasmic factory"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৯৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "What is an animal cell with many nuclei called?",
+   "options": [
+    "Syncytial cell",
+    "Coenocytes",
+    "Pinocytes",
+    "Choanocytes"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৯৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-2",
+   "body": "At which stage of cell division do the chromosomes lie at the equatorial region?",
+   "options": [
+    "Prophase",
+    "Metaphase",
+    "Telophase",
+    "Anaphase"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২০৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "What is the botanical family of pulse crops called?",
+   "options": [
+    "Cruciferae",
+    "Gramineae",
+    "Leguminosae",
+    "Solanaceae"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২১৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "In glycolysis, one molecule of glucose breaks down into how many molecules of pyruvic acid?",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২২৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "What is the red pigment of tomato called?",
+   "options": [
+    "β-carotene",
+    "Lycopene",
+    "Anthocyanin",
+    "Lutein"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২২৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "In what form does water leave the plant's leaves into the atmosphere in transpiration?",
+   "options": [
+    "Vapour",
+    "Liquid",
+    "Plasma",
+    "Molecule"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২২৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "By which biological process does a plant absorb water from the soil into its roots?",
+   "options": [
+    "Imbibition",
+    "Osmosis",
+    "Diffusion",
+    "Respiration"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২২৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-10",
+   "body": "After fertilisation, what does the plant's egg cell first become?",
+   "options": [
+    "Embryo",
+    "Seed",
+    "Fruit",
+    "Stem"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৩২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-11",
+   "body": "What is blue biotechnology?",
+   "options": [
+    "Aquatic and marine applications of biotechnology",
+    "Applications of biotechnology in agriculture",
+    "Applications of biotechnology in livestock",
+    "Applications of biotechnology in medicine"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৩৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-11",
+   "body": "What is a plasmid?",
+   "options": [
+    "A circular DNA molecule outside the chromosome",
+    "A circular DNA molecule inside the chromosome",
+    "A circular RNA molecule inside the chromosome",
+    "A circular RNA molecule outside the chromosome"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৩৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-11",
+   "body": "What kind of rice is Golden Rice?",
+   "options": [
+    "Genetically modified rice",
+    "Hybrid rice",
+    "Local variety of rice",
+    "Salt-tolerant local variety of rice"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৩৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-12",
+   "body": "What does Extinct Species mean?",
+   "options": [
+    "Species that have died out",
+    "Critically endangered species",
+    "Endangered species",
+    "Vulnerable species"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৩৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-12",
+   "body": "Breathing roots are a feature of which kind of plant?",
+   "options": [
+    "Hydrophyte",
+    "Mesophyte",
+    "Xerophyte",
+    "Mangrove"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৩৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-12",
+   "body": "Which is an example of symbiosis?",
+   "options": [
+    "Green hydra and zoochlorella",
+    "Hydra and fungus",
+    "Mosquito and human",
+    "All of these"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৩৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-12",
+   "body": "In which plant is viviparous germination seen?",
+   "options": [
+    "Mango",
+    "Jam (black plum)",
+    "Lychee",
+    "Sundari"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৩৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-12",
+   "body": "To prevent environmental disaster in a country, at least what percentage of its area should be forest?",
+   "options": [
+    "75%",
+    "50%",
+    "25%",
+    "5-7%"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৩৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "Which is the international body for naming animals?",
+   "options": [
+    "ICZN",
+    "FAO",
+    "ILO",
+    "ICBN"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৪১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "The body of animals of which phylum is covered by a thin cover called the mantle?",
+   "options": [
+    "Arthropoda",
+    "Mollusca",
+    "Echinodermata",
+    "Coelenterata"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৪১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-2",
+   "body": "What is the body cavity of arthropods called?",
+   "options": [
+    "Coelom",
+    "Haemocoel",
+    "Gastrovascular",
+    "Oesophagus"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৪৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-7",
+   "body": "The incus is part of what?",
+   "options": [
+    "Pinna",
+    "Outer ear",
+    "Middle ear",
+    "Inner ear"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৬১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "Which cranial nerve helps in smelling?",
+   "options": [
+    "Optic",
+    "Oculomotor",
+    "Auditory",
+    "Olfactory"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৬৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "Which is the light-sensitive part of the eye?",
+   "options": [
+    "Aqueous humour",
+    "Lens",
+    "Cornea",
+    "Retina"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৬৪"
+  }
+ ]
+}

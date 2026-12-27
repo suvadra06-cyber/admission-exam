@@ -1,0 +1,1148 @@
+{
+ "set": {
+  "id": "agri-bau-1718-en",
+  "uni": "agri",
+  "unit": "BAU",
+  "year": 2017,
+  "label": "Bangladesh Agricultural University (BAU) 2017-18",
+  "source": "Agri, BAU, CVASU, SAU, SylaU Question Bank (students.bd)",
+  "origin": "past",
+  "live": true,
+  "pattern": {
+   "lang": "en"
+  }
+ },
+ "questions": [
+  {
+   "subject": "phy",
+   "chapter": "p1-1",
+   "body": "One full turn of the circular scale of a screw gauge moves it 0.5 mm along the linear scale. If the circular scale has 50 divisions, what is the least count of the screw gauge?",
+   "options": [
+    "0.001mm",
+    "0.01mm",
+    "0.1mm",
+    "1mm"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৩"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-2",
+   "body": "In a three-dimensional coordinate system, a vector starts at (5, 4, 3) and ends at (8, 6, 5). What is the magnitude of the vector?",
+   "options": [
+    "$\\sqrt{13}$",
+    "$\\sqrt{15}$",
+    "$\\sqrt{17}$",
+    "$\\sqrt{21}$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৪"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-2",
+   "body": "At what speed must a motorcyclist ride on a level road so that raindrops falling at 6 $\\mathrm{ms^{-1}}$ strike him at an angle of 45°?",
+   "options": [
+    "$\\mathrm{6ms^{-1}}$",
+    "$\\mathrm{12ms^{-1}}$",
+    "$\\mathrm{30ms^{-1}}$",
+    "$\\mathrm{40ms^{-1}}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৪"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "An electron moves around the nucleus in a circular path of radius 0.53 x $10^{-10}$ m. What is the angular velocity of the electron?",
+   "options": [
+    "3.0 × $10^{15}$ $\\mathrm{rads^{-1}}$",
+    "4.13 × $10^{16}$ $\\mathrm{rads^{-1}}$",
+    "4.25 × $10^{16}$ $\\mathrm{rads^{-1}}$",
+    "5.25 × $10^{16}$ $\\mathrm{rads^{-1}}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৩"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "body": "A body is allowed to fall freely from a height of 60 m. At what height above the ground will its potential energy be half its kinetic energy?",
+   "options": [
+    "10m",
+    "20m",
+    "30m",
+    "40m"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৮"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-6",
+   "body": "The earth and Venus take 365 and 224 days to go round the sun. What is the ratio of their distances from the sun?",
+   "options": [
+    "1.08",
+    "1.23",
+    "1.38",
+    "2.25"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২২"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-8",
+   "body": "If the length of a seconds pendulum is made 2.25 times as long, what will its time period be?",
+   "options": [
+    "1.5s",
+    "3s",
+    "6s",
+    "9s"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৯"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-8",
+   "body": "A spring of spring constant k is cut into two parts so that one is twice as long as the other. What is the spring constant of the longer spring?",
+   "options": [
+    "2/5 k",
+    "3/4 k",
+    "2/3 k",
+    "None"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৯"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-8",
+   "body": "The wavelength in water is 5.8 m. If the speed of sound in water is 145 $\\mathrm{ms^{-1}}$, what is the frequency?",
+   "options": [
+    "25Hz",
+    "50Hz",
+    "75Hz",
+    "100Hz"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৯"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-9",
+   "body": "The tension on a stretched string is made four times as large without changing its length. How does the frequency of the string change?",
+   "options": [
+    "Twice",
+    "Three times",
+    "Four times",
+    "Five times"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৩২"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "What is the change in entropy when 1 kg of water at 100°C turns into steam at 100°C?",
+   "options": [
+    "1.26 × $10^{3}$ $JK^{-1}$",
+    "2.26 × $10^{3}$ $JK^{-1}$",
+    "6.05 × $10^{2}$ $JK^{-1}$",
+    "6.05 × $10^{3}$ $JK^{-1}$"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৩৮"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "A fixed amount of gas at 15°C is expanded adiabatically to double its volume. If the final temperature is 54.7°C, what is the value of γ?",
+   "options": [
+    "1.3",
+    "1.4",
+    "1.66",
+    "2.6"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৩৮"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "If the difference between winter and summer temperatures in Mymensingh city is 15°C, what is this difference in Fahrenheit?",
+   "options": [
+    "10°F",
+    "17°F",
+    "27°F",
+    "37°F"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৩৮"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-3",
+   "body": "The emf of a cell is 1.5 V and its internal resistance is 2Ω. If its ends are joined by a wire of resistance 10Ω, what current will flow?",
+   "options": [
+    "0.125A",
+    "1.125A",
+    "2.125A",
+    "3.125A"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৪৬"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-4",
+   "body": "The area of a coil of wire is $\\mathrm{2\\times 10^{-4}m}$. If a current of 0.01A flows through it, what is the dipole moment of the coil?",
+   "options": [
+    "2 × $10^{-10}$ $\\mathrm{Am^{2}}$",
+    "2 × $10^{-6}$ $\\mathrm{Am^{2}}$",
+    "2 × $10^{-4}$ $\\mathrm{Am^{2}}$",
+    "2 × $10^{-2}$ $\\mathrm{Am^{2}}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৫০"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-5",
+   "body": "The primary and secondary coils of a transformer have 100 and 200 turns. If the voltage in the primary is 220V, what voltage is produced in the secondary?",
+   "options": [
+    "200V",
+    "220V",
+    "440V",
+    "2000V"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৫২"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-6",
+   "body": "If two convex lenses of focal lengths 0.1m and 0.3m are placed in contact, what is the equivalent focal length?",
+   "options": [
+    "0.00013m",
+    "0.0013m",
+    "0.013m",
+    "Blank"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৫৩"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-6",
+   "body": "The refractive indices of water and glycerine are 1.33 and 1.47. What is the critical angle between them?",
+   "options": [
+    "50.79°",
+    "54.79°",
+    "60.79°",
+    "64.79°"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৫৩"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-8",
+   "body": "If a country produces a total of 7.5 x $10^{11}$ K-Wh of electrical energy in a year, how much mass is converted into energy?",
+   "options": [
+    "30Kg",
+    "150Kg",
+    "3.6 × $10^{3}$ Kg",
+    "7.5 × $10^{3}$ Kg"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৬০"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-8",
+   "body": "How is the heat energy given out per second by unit area of a black body related to its absolute temperature?",
+   "options": [
+    "E∝T",
+    "E∝$T^{2}$",
+    "E∝$T^{4}$",
+    "E∝$T^{5}$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৬০"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-9",
+   "body": "The half-life of radon is 4 days. What is its mean life?",
+   "options": [
+    "4.77d",
+    "5.77d",
+    "6.77d",
+    "7.77d"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৬৩"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-10",
+   "body": "If α = 0.98 for a transistor and $I_{E}$ =1.5 mA, what is the value of $I_{B}$?",
+   "options": [
+    "20μΑ",
+    "30μA",
+    "40μΑ",
+    "50μΑ"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৬৬"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-10",
+   "body": "Which is the decimal value of $(101101)_{2}$?",
+   "options": [
+    "40",
+    "45",
+    "50",
+    "55"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৬৬"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "Which isotope is used in the treatment of cancer?",
+   "options": [
+    "$\\mathrm{{}^{60}Co}$",
+    "$\\mathrm{{}^{32}P}$",
+    "$\\mathrm{{}^{65}Zn}$",
+    "$\\mathrm{{}^{131}I}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৬৯"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "What is the maximum number of electrons the 5th energy level of an atom can hold?",
+   "options": [
+    "18",
+    "32",
+    "50",
+    "82"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৬৯"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "UV rays of which wavelength act as a germicide?",
+   "options": [
+    "240-280 nm",
+    "270-360 nm",
+    "280-380 nm",
+    "300-320 nm"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৭০"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "What is the atomic radius of the element sodium?",
+   "options": [
+    "123pm",
+    "157pm",
+    "175pm",
+    "203pm"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৭৭"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which substances have the same physical state but a different structure?",
+   "options": [
+    "C",
+    "Cu",
+    "Na",
+    "K"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৭৭"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which of the following elements is the smallest in size?",
+   "options": [
+    "O",
+    "N",
+    "C",
+    "Li"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৭৭"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "Which of the following is a buffer solution?",
+   "options": [
+    "$\\mathrm{CH_{3}COOH}$ + NaOH",
+    "$\\mathrm{CH_{3}COONa}$ + $\\mathrm{CH_{3}COOH}$",
+    "NaOH + $\\mathrm{Na_{2}CO_{3}}$",
+    "HCl + NaCl"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৮৭"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "Which acts as an autocatalyst in a chemical reaction?",
+   "options": [
+    "$\\mathrm{KMnO_{4}}$",
+    "$\\mathrm{Na_{2}SO_{3}}$",
+    "$\\mathrm{H_{2}SO_{4}}$",
+    "$\\mathrm{H_{3}PO_{4}}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৮৭"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "In which solution does the pH stay the same even after a little acid or alkali is added?",
+   "options": [
+    "Normal solution",
+    "Molar solution",
+    "Buffer solution",
+    "Standard solution"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৮৭"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "What is the acceptable level of arsenic in drinking water?",
+   "options": [
+    "0.005 $\\mathrm{mgL^{-1}}$",
+    "0.05 $\\mathrm{mgL^{-1}}$",
+    "0.05 $\\mathrm{gL^{-1}}$",
+    "0.5 $\\mathrm{gL^{-1}}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৯৬"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "What is the range of dissolved oxygen in ideal water?",
+   "options": [
+    "2-4 $\\mathrm{mgL^{-1}}$",
+    "4-8 $\\mathrm{mgL^{-1}}$",
+    "8-10 $\\mathrm{mgL^{-1}}$",
+    "10-12 $\\mathrm{mgL^{-1}}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৯৬"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "Which component of the atmosphere becomes active during lightning?",
+   "options": [
+    "Nitrogen",
+    "Hydrogen",
+    "Carbon dioxide",
+    "Carbon monoxide"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৯৭"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which compound has the highest boiling point?",
+   "options": [
+    "$\\mathrm{CH_{3}OH}$",
+    "$\\mathrm{C_{2}H_{5}OH}$",
+    "$\\mathrm{CH_{3}COOH}$",
+    "$\\mathrm{CH_{3}-CO-CH_{3}}$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১০৪"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which enzyme turns glucose into ethanol?",
+   "options": [
+    "Urease",
+    "Maltase",
+    "Zymase",
+    "Diastase"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১০৪"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "What kind of isomers are dimethyl ether and ethanol?",
+   "options": [
+    "Geometrical isomers",
+    "Position isomers",
+    "Functional group isomers",
+    "Tautomerism"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১০৫"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which compound shows both aliphatic and aromatic properties?",
+   "options": [
+    "Benzene",
+    "Cyclohexane",
+    "Toluene",
+    "Chlorobenzene"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১০৫"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "How much NaOH is needed to make 250 mL of 0.1M NaOH solution?",
+   "options": [
+    "0.5g",
+    "1.0g",
+    "1.5g",
+    "2.0g"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১১৮"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "What is the strength of a 5% NaOH solution in molar concentration?",
+   "options": [
+    "1.15M",
+    "1.25M",
+    "1.52M",
+    "1.45M"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১১৮"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "If the concentration of arsenic in a solution is 10 ppm, how many milligrams of arsenic are in 10 litres of the solution?",
+   "options": [
+    "1mg",
+    "10mg",
+    "100mg",
+    "1000mg"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১১৮"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "What is the oxidation number of Cr in $\\mathrm{K_{2}Cr_{2}O_{7}}$?",
+   "options": [
+    "2",
+    "4",
+    "6",
+    "8"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১১৮"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "How many oxygen molecules are there in 16 g of oxygen gas?",
+   "options": [
+    "3.011 × $10^{13}$",
+    "6.022 × $10^{13}$",
+    "3.011 × $10^{23}$",
+    "6.022 × $10^{23}$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১১৮"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "In which compound is the oxidation number of chlorine highest?",
+   "options": [
+    "HCIO",
+    "$\\mathrm{HCIO_{2}}$",
+    "$\\mathrm{HCIO_{3}}$",
+    "$\\mathrm{HCIO_{4}}$"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১১৯"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "Which unit of a solution does not depend on temperature?",
+   "options": [
+    "Normality",
+    "Molality",
+    "Molarity",
+    "Acidity"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১১৯"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-4",
+   "body": "The aqueous solution of which of the following salts has the highest electrical conductivity?",
+   "options": [
+    "AgF",
+    "AgCl",
+    "AgBr",
+    "AgI"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১২৭"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "Which is the centroid of the triangle with vertices A(2, 3), B(1,5), C(3, 4)?",
+   "options": [
+    "(1,2)",
+    "(1,3)",
+    "(2,4)",
+    "(4,8)"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৩৫"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-4",
+   "body": "For what value of c will the line $y=3x+c$ touch the circle $x^{2}+y^{2}=10$?",
+   "options": [
+    "9",
+    "10",
+    "18",
+    "20"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৪৩"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-4",
+   "body": "For what value of k will the equation $(x-y)^{2}+k(x-1)(y -1) = 0$ represent a circle?",
+   "options": [
+    "$k=0$",
+    "$k=1$",
+    "$k=2$",
+    "$k=3$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৪৩"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-5",
+   "body": "If $\\mathrm{{}^{n}C_{5}} = \\mathrm{{}^{n}C_{7}}$, what is the value of $\\mathrm{{}^{n}C_{9}}$?",
+   "options": [
+    "200",
+    "220",
+    "240",
+    "260"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৪৬"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-5",
+   "body": "One angle of a polygon is 170°. How many sides does the polygon have?",
+   "options": [
+    "9",
+    "18",
+    "27",
+    "36"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৪৬"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-5",
+   "body": "The value of ${}^{n}P_{r}$ is how many times the value of ${}^{n}c_{r}$?",
+   "options": [
+    "r",
+    "n",
+    "r!",
+    "n!"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৪৬"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-7",
+   "body": "How many degrees does an arc equal to the radius of a circle subtend at the centre of the circle?",
+   "options": [
+    "0.573°",
+    "5.73°",
+    "57.3°",
+    "573°"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৪৯"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-7",
+   "body": "Which is the greatest value of $\\cos^{2}x-\\sin^{2}x$?",
+   "options": [
+    "0",
+    "1/2",
+    "1",
+    "3/2"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৪৯"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-7",
+   "body": "If secθ = -2 and π/2< 0 <π, what is the value of θ?",
+   "options": [
+    "-2π/3",
+    "2π/3",
+    "-π",
+    "π"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৫০"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-9",
+   "body": "If the ratio of the radii of two spheres is 1:3, what is the ratio of their volumes?",
+   "options": [
+    "1:3",
+    "1:9",
+    "1:18",
+    "1:27"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৬০"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-5",
+   "body": "Which is the nth term of the series 1+5+9+13 + .........?",
+   "options": [
+    "4n-1",
+    "4n-2",
+    "4n-3",
+    "4n-4"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৮১"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-6",
+   "body": "Which is the vertex of the parabola $x^{2} + 4x + 2y = 0$?",
+   "options": [
+    "(-1,1)",
+    "(-2,2)",
+    "(1,1)",
+    "(2,2)"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৮৫"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-9",
+   "body": "A body covers a distance $63t - 6t^{2}$ – $t^{3}$ in t seconds. After how long will the body stop?",
+   "options": [
+    "2s",
+    "3s",
+    "4s",
+    "5s"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৯২"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-9",
+   "body": "A swimmer swims at $\\sqrt{2}$ times the speed of the current. At what angle to the current must he swim to cross the river straight across?",
+   "options": [
+    "90°",
+    "120°",
+    "135°",
+    "145°"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৯৩"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-10",
+   "body": "A bag has 7 red and 5 white balls. If 4 balls are drawn at random, what is the probability that 2 are red and 2 are white?",
+   "options": [
+    "14/33",
+    "15/33",
+    "16/33",
+    "17/33"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৯৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "How many nucleotides make up a codon in a DNA molecule?",
+   "options": [
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৯৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "What is the protoplasmic connection between one living plant cell and another called?",
+   "options": [
+    "Protonema",
+    "Wall pore",
+    "Plasmodesmata",
+    "Reticulate"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৯৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "What is a leucoplast that stores starchy food called?",
+   "options": [
+    "Elaioplast",
+    "Chloroplast",
+    "Chromoplast",
+    "Amyloplast"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৯৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "In which organelle of the cell do the reactions of the Krebs cycle take place?",
+   "options": [
+    "Ribosome",
+    "Plastid",
+    "Nucleus",
+    "Mitochondria"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৯৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-2",
+   "body": "What is the process of forming two cells by dividing the cytoplasm called?",
+   "options": [
+    "Cytokinesis",
+    "Karyokinesis",
+    "Amitosis",
+    "Gametogenesis"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২০৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-2",
+   "body": "How many times the chromosome number of the mother cell is the chromosome number of the cells formed by meiosis?",
+   "options": [
+    "Equal",
+    "Half",
+    "Twice",
+    "Four times"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২০৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-4",
+   "body": "Where does the malaria germ first settle after entering the human body?",
+   "options": [
+    "Small intestine",
+    "Stomach",
+    "Large intestine",
+    "Liver"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২০৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-8",
+   "body": "Through which route does extra water leave the plant body as a liquid?",
+   "options": [
+    "Stomata",
+    "Lenticel",
+    "Hydathode",
+    "Epidermis"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২২২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "Which is a symbol of modern biotechnology?",
+   "options": [
+    "Vinegar",
+    "Penicillin",
+    "Recombinant DNA",
+    "None of these"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২২৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "Which plant carries out photosynthesis with its stem instead of its leaves?",
+   "options": [
+    "Pineapple",
+    "Onion",
+    "Prickly pear cactus",
+    "Lettuce"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২২৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "What is the source of oxygen in photosynthesis?",
+   "options": [
+    "CO2",
+    "H2O",
+    "H2O2",
+    "C6H12O6"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২২৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-10",
+   "body": "What is the forming of the animal's various organs from the various cells of the embryo called?",
+   "options": [
+    "Cytogenesis",
+    "Organogenesis",
+    "Oogenesis",
+    "Gametogenesis"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৩২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-10",
+   "body": "Which modified part of a plant turns into a reproductive flower?",
+   "options": [
+    "Shoot",
+    "Leaf",
+    "Branch",
+    "Stem"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৩২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-10",
+   "body": "What kind of embryo forms when more than one male gamete enters an ovule?",
+   "options": [
+    "Haploid",
+    "Diploid",
+    "Polyploid",
+    "None of these"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৩২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-10",
+   "body": "What is pollination between two flowers of the same plant called?",
+   "options": [
+    "Porogamy",
+    "Allogamy",
+    "Autogamy",
+    "Geitonogamy"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৩২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-12",
+   "body": "Which is the largest carbon reservoir on earth?",
+   "options": [
+    "Atmosphere",
+    "Fossil fuel",
+    "Marine sediments",
+    "Living matter"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৩৯"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-2",
+   "body": "In which season does sexual reproduction take place in Hydra?",
+   "options": [
+    "Autumn",
+    "Spring",
+    "Winter",
+    "Rainy season"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৪৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-3",
+   "body": "Which is not an endocrine gland?",
+   "options": [
+    "Liver",
+    "Pituitary gland",
+    "Thyroid gland",
+    "Pineal gland"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৪৯"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-3",
+   "body": "Which would be wrong to call a gland?",
+   "options": [
+    "Gall bladder",
+    "Pancreas",
+    "Ovary",
+    "Testis"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৪৯"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "body": "Which cell has no nucleus?",
+   "options": [
+    "Nerve cell",
+    "Muscle cell",
+    "Red blood cell of a frog",
+    "Red blood cell of a mammal"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৫৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-6",
+   "body": "What is the unit that makes urine inside the kidney called?",
+   "options": [
+    "Ureter",
+    "Pelvis",
+    "Nephron",
+    "Glomerulus"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৬০"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-7",
+   "body": "What kind of muscle forms the wall of the heart?",
+   "options": [
+    "Involuntary muscle",
+    "Voluntary muscle",
+    "Voluntary and involuntary muscle",
+    "Epithelial tissue"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৬১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "Where are the islets of Langerhans?",
+   "options": [
+    "Kidney",
+    "Liver",
+    "Gall bladder",
+    "Pancreas"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৬৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-9",
+   "body": "Which gland starts to waste away in humans after puberty?",
+   "options": [
+    "Pituitary",
+    "Pineal",
+    "Thymus",
+    "Thyroid"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৬৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-10",
+   "body": "Which makes antibodies in the human body?",
+   "options": [
+    "T-lymphocyte",
+    "Monocyte",
+    "Plasma cell",
+    "Neutrophil"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৬৯"
+  }
+ ]
+}

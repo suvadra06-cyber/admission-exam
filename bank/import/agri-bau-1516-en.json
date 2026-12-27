@@ -1,0 +1,1044 @@
+{
+ "set": {
+  "id": "agri-bau-1516-en",
+  "uni": "agri",
+  "unit": "BAU",
+  "year": 2015,
+  "label": "Bangladesh Agricultural University (BAU) 2015-16",
+  "source": "Agri, BAU, CVASU, SAU, SylaU Question Bank (students.bd)",
+  "origin": "past",
+  "live": true,
+  "pattern": {
+   "lang": "en"
+  }
+ },
+ "questions": [
+  {
+   "subject": "phy",
+   "chapter": "p1-2",
+   "body": "With no current, a man swims across a 100m wide river in 4 minutes; with a current he takes one minute longer. What is the velocity of the current?",
+   "options": [
+    "12 m $min^{-1}$",
+    "15 m $min^{-1}$",
+    "18 m $min^{-1}$",
+    "20 m $min^{-1}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৫"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-2",
+   "body": "If two vectors of 10 N and 6 N act at a point at the same time at an angle of 60°, what is the magnitude of their resultant?",
+   "options": [
+    "13N",
+    "14N",
+    "24N",
+    "34N"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৫"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "A bullet is fired at a target. After penetrating 3\", its speed is halved. How much further will the bullet penetrate before it stops?",
+   "options": [
+    "0.5\"",
+    "1\"",
+    "1.5\"",
+    "2\""
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৪"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "What is the ratio of the electromagnetic force to the gravitational force?",
+   "options": [
+    "$10^{38}$ : $10^{25}$",
+    "$10^{36}$ : $10^{25}$",
+    "$10^{36}$ : 1",
+    "None"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৪"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "A car takes a bend of radius 25 m at 20 $\\mathrm{ms^{-1}}$. What is the centripetal acceleration of the car?",
+   "options": [
+    "$\\mathrm{12ms^{-2}}$",
+    "$\\mathrm{16ms^{-2}}$",
+    "$\\mathrm{20ms^{-2}}$",
+    "$\\mathrm{24ms^{-2}}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৪"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-6",
+   "body": "If the radius of Mars is 3000Km and the acceleration due to gravity at its surface is 3.8 $\\mathrm{ms^{-2}}$, what is the escape velocity of a body from Mars?",
+   "options": [
+    "4.77 $kms^{-1}$",
+    "5.77 $kms^{-1}$",
+    "9.77 $kms^{-1}$",
+    "11.77 $kms^{-1}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২২"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-7",
+   "body": "A steel wire of unit cross-sectional area and Young's modulus 2 x $10^{11}$ $\\mathrm{Nm^{-2}}$ is 1 m long. How many joules of work are done when the wire is stretched by 1 mm?",
+   "options": [
+    "10 j",
+    "$10^{-2}$ j",
+    "$10^{5}$ j",
+    "$10^{-1}$ j"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৬"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-7",
+   "body": "Which is the unit of viscosity?",
+   "options": [
+    "$Pa.s^{-1}$",
+    "Pa.s",
+    "$Nm^{-2}s^{-1}$",
+    "None"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৬"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-9",
+   "body": "What is the speed of sound in air at 0°C?",
+   "options": [
+    "$\\mathrm{222ms^{-1}}$",
+    "$\\mathrm{233ms^{-1}}$",
+    "$\\mathrm{332ms^{-1}}$",
+    "$\\mathrm{333ms^{-1}}$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৩২"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-10",
+   "body": "The velocities of three gas molecules are 25 $\\mathrm{ms^{1}}$, 30 $\\mathrm{ms^{-1}}$ and 35 $\\mathrm{ms^{-1}}$. What is their root mean square velocity?",
+   "options": [
+    "17.5 $\\mathrm{ms^{-1}}$",
+    "$\\mathrm{30ms^{-1}}$",
+    "$\\mathrm{30.3ms^{-1}}$",
+    "$\\mathrm{90.7ms^{-1}}$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৩৫"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "How much heat is needed just to melt 1kg of ice at 0°C?",
+   "options": [
+    "$3.0\\times 10^{2}$ kj",
+    "$3.36\\times 10^{2}$ kj",
+    "$4.0\\times 10^{2}$ kj",
+    "$4.36\\times 10^{2}$ kj"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৩৯"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-2",
+   "body": "What is the acceleration of an electron placed in a uniform electric field of $10^{6}$ N/C?",
+   "options": [
+    "$1.9\\times 10^{17}$ $\\mathrm{ms^{-2}}$",
+    "$1.4\\times 10^{17}$ $\\mathrm{ms^{-2}}$",
+    "$1.8\\times 10^{17}$ $\\mathrm{ms^{-2}}$",
+    "$2.2\\times 10^{17}$ $\\mathrm{ms^{-2}}$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৪৪"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-2",
+   "body": "If two charges of 1 coulomb each are 1 km apart in air, what is the force acting between them?",
+   "options": [
+    "27kN",
+    "9kN",
+    "3kN",
+    "18kN"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৪৪"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-3",
+   "body": "The emf of a cell is 1.5 V and its internal resistance is 2Ω. If its ends are joined by a wire of resistance 10Ω, what current will flow?",
+   "options": [
+    "0.125A",
+    "1.0A",
+    "1.125A",
+    "2.125A"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৪৭"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-3",
+   "body": "The four arms of a Wheatstone bridge have resistances of 10Ω, 5Ω, 8Ω and 12Ω. What shunt must be connected to the fourth arm to bring the bridge back to balance?",
+   "options": [
+    "2Ω",
+    "4Ω",
+    "6Ω",
+    "8Ω"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৪৭"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-3",
+   "body": "The peak value of an alternating current is 7A. What is its mean square value?",
+   "options": [
+    "3.95 A",
+    "4.95 A",
+    "5.95 A",
+    "6.95 A"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৪৭"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-4",
+   "body": "If the earth's magnetic field at a place is 45.3μT and its horizontal component is 32.1μT, what is the dip at that place?",
+   "options": [
+    "40.50°",
+    "44.88°",
+    "48.44°",
+    "88.44°"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৫০"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-6",
+   "body": "The primary and secondary coils of a transformer have 100 and 200 turns. If the primary voltage is 220 V, what voltage is produced in the secondary?",
+   "options": [
+    "110V",
+    "220V",
+    "440V",
+    "880V"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৫৪"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-6",
+   "body": "When an object is placed 20 cm in front of a spherical mirror, the image forms 60 cm behind it. What is the focal length of the mirror?",
+   "options": [
+    "15cm",
+    "20cm",
+    "30cm",
+    "40cm"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৫৪"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-6",
+   "body": "The powers of a converging lens and a diverging lens are 3.5 D and 2.5 D respectively. What is the equivalent focal length of the combined lens?",
+   "options": [
+    "-1m",
+    "-0.5m",
+    "0.5m",
+    "1m"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৫৪"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-8",
+   "body": "What is the energy of a photon of wavelength 6630 x $\\mathrm{10^{-10}m}$?",
+   "options": [
+    "0.875eV",
+    "3.875eV",
+    "1.875eV",
+    "2.875eV"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৬০"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-9",
+   "body": "The half-life of radon is 4 days. What is its mean life?",
+   "options": [
+    "3.77d",
+    "4.77d",
+    "5.77d",
+    "8.77d"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৬৪"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-10",
+   "body": "If α = 0.98 for a transistor and $I_{E}$ = 1.5 mA, what is the value of $I_{B}$?",
+   "options": [
+    "20μA",
+    "30μA",
+    "40μA",
+    "50μA"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৬৬"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "Which radioactive element is used in the treatment of cancer?",
+   "options": [
+    "$\\mathrm{{}_{24}Na}$",
+    "$\\mathrm{{}_{32}P}$",
+    "$\\mathrm{{}_{60}Co}$",
+    "$\\mathrm{{}_{15}N}$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৭১"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "What are atoms with the same number of protons but different mass numbers called?",
+   "options": [
+    "Isotope",
+    "Isobar",
+    "Isomer",
+    "Isotone"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৭১"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "What is the atomic number of K?",
+   "options": [
+    "12",
+    "19",
+    "24",
+    "39"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৭৮"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "What is the total number of electrons in the bonds around a sulphur atom?",
+   "options": [
+    "4",
+    "6",
+    "8",
+    "12"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৭৮"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "At what temperature does diamond turn into graphite when heated?",
+   "options": [
+    "500°C",
+    "800°C",
+    "1000°C",
+    "1500°C"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৭৮"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which is the formula of white vitriol?",
+   "options": [
+    "$\\mathrm{FeSO_{4}.7H_{2}O}$",
+    "$\\mathrm{CuSO_{4}.5H_{2}O}$",
+    "$\\mathrm{ZnSO_{4}.7H_{2}O}$",
+    "$\\mathrm{MgSO_{4}.7H_{2}O}$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৭৯"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "The elements of which group are called coinage metals?",
+   "options": [
+    "IA",
+    "IB",
+    "IIA",
+    "IIB"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৭৯"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "Which of the following solutions has the highest $\\mathrm{P^{H}}$?",
+   "options": [
+    "0.1M HCl",
+    "0.1M NaOH",
+    "1M HCl",
+    "0.01M NaOH"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৮৮"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "What does pH mean?",
+   "options": [
+    "pH =- log $\\mathrm{[H^{+}]}$",
+    "pH = log $\\mathrm{[H^{+}]}$",
+    "pH =-log $\\mathrm{[OH^{-}]}$",
+    "pH = log $\\mathrm{[OH^{-}]}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৮৯"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-5",
+   "body": "Which is formalin?",
+   "options": [
+    "20% formic acid",
+    "40% formic acid",
+    "20% formaldehyde",
+    "40% formaldehyde"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৯৩"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-5",
+   "body": "Which is the formula of limestone?",
+   "options": [
+    "CaO",
+    "$\\mathrm{Ca(OH)_{2}}$",
+    "$\\mathrm{CaCO_{3}}$",
+    "$\\mathrm{CaSO_{4}}$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৯৩"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which is the formula of ribose?",
+   "options": [
+    "$\\mathrm{C_{5}H_{10}O_{5}}$",
+    "$\\mathrm{C_{6}H_{12}O_{6}}$",
+    "$\\mathrm{C_{12}H_{22}O_{11}}$",
+    "$\\mathrm{C_{6}H_{10}O_{5}}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১০৭"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "What does calcium carbide produce when it reacts with water?",
+   "options": [
+    "CaO",
+    "$\\mathrm{Ca(OH)_{2}}$",
+    "CH≡CH",
+    "Ca(OH)"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১০৭"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "By what bond are the amino acids in a protein joined?",
+   "options": [
+    "Glycosidic bond",
+    "Peptide bond",
+    "Metallic bond",
+    "Hydrogen bond"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১০৭"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which is the main component of methylated spirit?",
+   "options": [
+    "Methyl",
+    "Ethanol",
+    "Pyridine",
+    "Benzene"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১০৭"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "If 40 g of NaOH is dissolved in 2.0 L of solution, what is the concentration of the solution?",
+   "options": [
+    "0.25M",
+    "0.5M",
+    "1.0M",
+    "2.0M"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১২১"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "How much NaOH is needed to make 500 mL of 0.1 M NaOH solution?",
+   "options": [
+    "2g",
+    "5g",
+    "10g",
+    "20g"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১২১"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "Which of the following is the strongest oxidising agent?",
+   "options": [
+    "HClO",
+    "$\\mathrm{HClO_{2}}$",
+    "$\\mathrm{HClO_{3}}$",
+    "$\\mathrm{HClO_{4}}$"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১২১"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "Which of the following is an oxidising agent?",
+   "options": [
+    "$\\mathrm{SnCl_{2}}$",
+    "$\\mathrm{Na_{2}S_{2}O_{3}}$",
+    "$\\mathrm{KMnO_{4}}$",
+    "$\\mathrm{FeSO_{4}}$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১২১"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "Which of the following does not change with temperature?",
+   "options": [
+    "Normality",
+    "Molality",
+    "Molarity",
+    "None of these"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১২১"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "What colour is methyl red in an alkaline solution?",
+   "options": [
+    "Blue",
+    "Orange",
+    "Yellow",
+    "Red"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১২১"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-4",
+   "body": "Which of the following elements is the most reactive?",
+   "options": [
+    "Li",
+    "Be",
+    "Na",
+    "Rb"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১২৭"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "Which is the slope of the line perpendicular to the line through the points (3,5) and (5,4)?",
+   "options": [
+    "-1",
+    "1/2",
+    "1",
+    "2"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৩৭"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "A straight line passes through the points (0,3) and (3,6). Which is its equation?",
+   "options": [
+    "$y+x+3=0$",
+    "$y-x-3=0$",
+    "$y-x+3=0$",
+    "$y+x-3=0$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৩৮"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-5",
+   "body": "How many diagonals are formed by joining the vertices of a plane figure with n sides?",
+   "options": [
+    "$\\mathrm{{}^{n}C_{2}}$",
+    "${}^{n}C_{2}/2$!",
+    "${}^{n}C_{2}-2$",
+    "${}^{n}C_{2}-n$"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৪৬"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-5",
+   "body": "If ${}^{n}C_{6}={}^{n}C_{8}$, which is the value of n?",
+   "options": [
+    "2",
+    "6",
+    "8",
+    "14"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৪৭"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-9",
+   "body": "If $x=1/p$ and $y=\\log  P$, which is the value of dy/dx?",
+   "options": [
+    "-P",
+    "P",
+    "$P^{3}$",
+    "$P^{2}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৬৩"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-1",
+   "body": "If P={1,2,3,4}, which is the value of P-P?",
+   "options": [
+    "{0}",
+    "ϕ",
+    "0",
+    "{ϕ}"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৭৩"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-3",
+   "body": "What is the square root of 9+40i?",
+   "options": [
+    "$\\pm (3+4i)^{2}$",
+    "±(5+4i)",
+    "±(3-4i)",
+    "±(4+5i)"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৭৫"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-5",
+   "body": "Which is the general term of $(1-x)^{-2}$?",
+   "options": [
+    "$(-1)^{r}rx^{r}$",
+    "$(r+1)x^{r+1}$",
+    "$(r+1)x^{r}$",
+    "$(-1)^{r}(r+1)x^{r}$"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৮২"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-5",
+   "body": "Which is the sixth term of the series 2,6,12,20.....?",
+   "options": [
+    "28 8",
+    "36",
+    "42",
+    "44"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৮২"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-6",
+   "body": "What is the length of the latus rectum of the ellipse $9x^{2}+25y^{2}=225$?",
+   "options": [
+    "9/2",
+    "32/3",
+    "18/5",
+    "8"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৮৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "Which is a structural part of the nucleus?",
+   "options": [
+    "Cisternae",
+    "Vesicle",
+    "Cristae",
+    "Chromosome"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৯৯"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "What is a chromosome whose two arms are equal in length called?",
+   "options": [
+    "Metacentric",
+    "Submetacentric",
+    "Acrocentric",
+    "Subacrocentric"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৯৯"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "Which substance makes the carrot root yellow?",
+   "options": [
+    "Chlorophyll",
+    "Chlorophyll",
+    "Xanthophyll",
+    "Cystine"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৯৯"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-3",
+   "body": "Which of the following is a polysaccharide?",
+   "options": [
+    "Sucrose",
+    "Ribose",
+    "Glucose",
+    "Cellulose"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২০৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-3",
+   "body": "Which is a lipid-digesting enzyme?",
+   "options": [
+    "Prolidase",
+    "Gelatinase",
+    "Amylase",
+    "Lecithinase"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২০৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-4",
+   "body": "Which of the following diseases is caused by a virus?",
+   "options": [
+    "Dengue",
+    "Cholera",
+    "Typhoid",
+    "Tuberculosis"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২০৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-4",
+   "body": "Which of the following is a symptom of malaria fever?",
+   "options": [
+    "Enlargement of the spleen and liver",
+    "Unwillingness to drink water",
+    "Feeling severe hunger",
+    "Severe pain in the chest"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২০৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-6",
+   "body": "The rhizome of a fern is covered by a kind of scale leaf. What is it called?",
+   "options": [
+    "Ramentum",
+    "Crozier",
+    "Pinna",
+    "Frond"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২১৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-6",
+   "body": "What is the stem of a fern called?",
+   "options": [
+    "Stipe",
+    "Rhizome",
+    "Ribosome",
+    "None of these"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২১৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "Which plant has no fruit, only seeds?",
+   "options": [
+    "Rice",
+    "Bamboo",
+    "Jute",
+    "Cycas"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২১৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "What is the aestivation of the hibiscus flower like?",
+   "options": [
+    "Open",
+    "Twisted",
+    "Valvate",
+    "Quincuncial"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২১৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "What is the scientific name of mesta jute?",
+   "options": [
+    "Hibiscus cannabinus",
+    "Gossypium herbaceum",
+    "Hibiscus rosa-sinensis",
+    "Triticum aestivum"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২১৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-8",
+   "body": "How are the vascular bundles arranged in the stem of a monocot plant?",
+   "options": [
+    "In a ring",
+    "In parallel",
+    "In a rectangle",
+    "Scattered"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২২৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "What kind of symmetry does Homo sapiens have?",
+   "options": [
+    "Radial",
+    "Biradial",
+    "Bilateral",
+    "Spherical"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৪৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-2",
+   "body": "Which kind of food is Hydra unable to digest?",
+   "options": [
+    "Carbohydrate",
+    "Fat",
+    "Protein",
+    "Lipoprotein"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৪৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-3",
+   "body": "Which is the largest gland in the human body?",
+   "options": [
+    "Liver",
+    "Parotid",
+    "Pancreas",
+    "Pituitary"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৫১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-3",
+   "body": "What is the protein found in milk called?",
+   "options": [
+    "Albumin",
+    "Globulin",
+    "Casein",
+    "Gelatin"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৫১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "body": "What percentage of human blood is plasma?",
+   "options": [
+    "45",
+    "50",
+    "55",
+    "60"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৫৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "body": "What is the pH of human blood?",
+   "options": [
+    "6.0-6.3",
+    "6.4-6.7",
+    "6.8-7.2",
+    "7.35-7.45"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৫৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-6",
+   "body": "Which type of cell of the islets of Langerhans secretes insulin?",
+   "options": [
+    "Alpha",
+    "Beta",
+    "Delta",
+    "All of these"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৬০"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-7",
+   "body": "How many vertebrae make up the human backbone?",
+   "options": [
+    "31",
+    "32",
+    "33",
+    "34"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৬১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "With which part of the brain is the pituitary gland connected?",
+   "options": [
+    "Cerebrum",
+    "Hypothalamus",
+    "Thalamus",
+    "Cerebral peduncle"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৬৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-9",
+   "body": "Which hormone is secreted by the testes?",
+   "options": [
+    "Oestrogen",
+    "Testosterone",
+    "Prolactin",
+    "Oxytocin"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৬৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-12",
+   "body": "Which animal goes into summer sleep (aestivation)?",
+   "options": [
+    "Frog",
+    "Snake",
+    "Chameleon",
+    "Rui fish"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৭৪"
+  }
+ ]
+}

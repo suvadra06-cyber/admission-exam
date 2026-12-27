@@ -1,0 +1,1057 @@
+{
+ "set": {
+  "id": "agri-bau-1415-en",
+  "uni": "agri",
+  "unit": "BAU",
+  "year": 2014,
+  "label": "Bangladesh Agricultural University (BAU) 2014-15",
+  "source": "Agri, BAU, CVASU, SAU, SylaU Question Bank (students.bd)",
+  "origin": "past",
+  "live": true,
+  "pattern": {
+   "lang": "en"
+  }
+ },
+ "questions": [
+  {
+   "subject": "phy",
+   "chapter": "p1-2",
+   "body": "In a three-dimensional coordinate system, the initial point of a vector is (5,4,3) and its terminal point is (8,6,5). What is the magnitude of the vector?",
+   "options": [
+    "$\\sqrt{14}$",
+    "$\\sqrt{17}$",
+    "$\\sqrt{19}$",
+    "$\\sqrt{23}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৫"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-3",
+   "body": "If a body starts from rest with an acceleration of 4 $\\mathrm{ms^{-2}}$, what distance will it cover in 6 sec?",
+   "options": [
+    "24m",
+    "48m",
+    "60m",
+    "72m"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৮"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "Which is the dimension of moment of inertia?",
+   "options": [
+    "$ML^{2}$",
+    "$ML^{-2}$",
+    "$ML^{2}T^{-2}$",
+    "$ML^{2}T^{-1}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৫"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "body": "A man of mass 140lb runs up an 11ft vertical height to the upper floor in 3.8 sec. What power does he spend?",
+   "options": [
+    "0.569HP",
+    "0.7369HP",
+    "1.569HP",
+    "1.7369HP"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৯"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-6",
+   "body": "A satellite is moving round the earth with velocity V in an orbit of radius r. If the radius of the orbit decreases by 1%, by what percentage will its speed increase?",
+   "options": [
+    "0.5%",
+    "1%",
+    "1.5%",
+    "2%"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৩"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-7",
+   "body": "What is the surface tension of water in contact with air at 20°C?",
+   "options": [
+    "7.35 dyne/cm",
+    "73.5 dyne/cm",
+    "73.5 $\\mathrm{Nm^{-1}}$",
+    "7.35 $\\mathrm{Nm^{-1}}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৭"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-7",
+   "body": "What is the angle of contact between mercury and glass?",
+   "options": [
+    "8°",
+    "90°",
+    "140°",
+    "160°"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৭"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-8",
+   "body": "If the length of a seconds pendulum is increased 2.25 times, what will its period be?",
+   "options": [
+    "3 sec",
+    "6 sec",
+    "9 sec",
+    "12 sec"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৩০"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-8",
+   "body": "What will happen to the period of a simple pendulum if its bob is filled with water?",
+   "options": [
+    "It will decrease",
+    "It will increase",
+    "It will stay the same",
+    "None of these"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৩০"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-9",
+   "body": "What is the speed of sound in air at 0°C?",
+   "options": [
+    "320 $\\mathrm{ms^{-1}}$",
+    "332 $\\mathrm{ms^{-1}}$",
+    "335 $\\mathrm{ms^{-1}}$",
+    "340 $\\mathrm{ms^{-1}}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৩৩"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-9",
+   "body": "If the phase difference between two points of a wave is π/2, what is the path difference between them?",
+   "options": [
+    "λ/4",
+    "π/2",
+    "1/π",
+    "2π/3"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৩৩"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "If a body of mass 2kg falls from a height of 3m and is turned into heat, what is the amount of heat?",
+   "options": [
+    "4.01 cal",
+    "10.01 cal",
+    "14.01 cal",
+    "24.01cal"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৪০"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-3",
+   "body": "For how long must a 400W heater run to produce 96 cal of heat?",
+   "options": [
+    "1 sec",
+    "10 sec",
+    "1 min",
+    "1h"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৪৭"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-3",
+   "body": "What is the electrical energy used when a 60W lamp is lit for 5 min?",
+   "options": [
+    "1800J",
+    "16000J",
+    "18000J",
+    "30000J"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৪৮"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-3",
+   "body": "A 120W-60V lamp is connected to a 220V line. What resistance must be connected in series with the lamp for it to glow at full brightness?",
+   "options": [
+    "40Ω",
+    "80Ω",
+    "100Ω",
+    "120Ω"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৪৮"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-3",
+   "body": "A resistor has brown, black, red and gold bands. What is the highest value of the resistance?",
+   "options": [
+    "980",
+    "1050",
+    "1120",
+    "1150"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৪৮"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-4",
+   "body": "Which is the unit of magnetic permeability?",
+   "options": [
+    "T",
+    "$\\mathrm{Am^{2}}$",
+    "$TmA^{-1}$",
+    "$Wbm^{-2}$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৫১"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-6",
+   "body": "What is the critical angle of glass?",
+   "options": [
+    "15°",
+    "24°",
+    "31°",
+    "42°"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৫৪"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-6",
+   "body": "If the refractive index of an equilateral prism is $\\sqrt{2}$, what is the angle of minimum deviation?",
+   "options": [
+    "30°",
+    "45°",
+    "60°",
+    "75°"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৫৫"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-6",
+   "body": "A ray of light falls on a plane mirror and the mirror is turned through 20°. Through what angle will the reflected ray turn?",
+   "options": [
+    "40°",
+    "24°",
+    "31°",
+    "42°"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৫৫"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-6",
+   "body": "If the refractive indices of water and glycerine are 1.33 and 1.47 respectively, what is the critical angle between them?",
+   "options": [
+    "50.79°",
+    "60.79°",
+    "64.79°",
+    "74.79°"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৫৫"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-9",
+   "body": "Which rays are used to make holograms?",
+   "options": [
+    "Cathode rays",
+    "Gamma rays",
+    "Laser rays",
+    "X-rays"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৬৪"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-10",
+   "body": "Which is an insulator?",
+   "options": [
+    "Glass",
+    "Copper",
+    "Silver",
+    "Silicon"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৬৬"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which is the chemical formula of plaster of Paris?",
+   "options": [
+    "$\\mathrm{(CaSO_{4})_{2}.H_{2}O}$",
+    "$\\mathrm{CaSO_{4}.2H_{2}O}$",
+    "$\\mathrm{MgSO_{4}}$",
+    "$\\mathrm{CaSO_{4}.MgSO_{4}}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৭৯"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which is obtained from seaweed?",
+   "options": [
+    "F",
+    "Br",
+    "Cl",
+    "I"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৮০"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which is used as a medicine?",
+   "options": [
+    "$\\mathrm{FeCl_{3}}$",
+    "$\\mathrm{HClO_{4}}$",
+    "$\\mathrm{AlCl_{3}}$",
+    "$\\mathrm{HNO_{2}}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৮০"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which is the formula of pyrophosphoric acid?",
+   "options": [
+    "$\\mathrm{H_{3}PO_{2}}$",
+    "$\\mathrm{H_{3}PO_{3}}$",
+    "$\\mathrm{H_{4}P_{2}O_{7}}$",
+    "$\\mathrm{H_{3}PO_{4}}$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৮০"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which gas produces fumes in fuming nitric acid?",
+   "options": [
+    "$\\mathrm{N_{2}O}$",
+    "NO",
+    "$\\mathrm{N_{2}O_{3}}$",
+    "$\\mathrm{NO_{2}}$"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৮০"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which has an ionic bond but is also considerably covalent?",
+   "options": [
+    "NaCl",
+    "$\\mathrm{AlCl_{3}}$",
+    "$\\mathrm{NH_{3}}$",
+    "$\\mathrm{CuSO_{4}}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৮০"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "From which ore is mercury extracted?",
+   "options": [
+    "Galena",
+    "Zinc blende",
+    "Cinnabar",
+    "Orpiment"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৮০"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "What is the pH of 0.01M NaOH?",
+   "options": [
+    "10",
+    "12",
+    "2",
+    "5"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৮৯"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "If the pH of a solution rises from 5 to 7, by how many times does the H concentration decrease?",
+   "options": [
+    "2 times",
+    "100 times",
+    "200 times",
+    "300 times"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৯০"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "Which is a greenhouse gas?",
+   "options": [
+    "CO",
+    "$\\mathrm{CH_{4}}$",
+    "$\\mathrm{SO_{2}}$",
+    "$\\mathrm{N_{2}}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৯৮"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "Which gas is responsible for acid rain?",
+   "options": [
+    "$\\mathrm{CO_{2}}$",
+    "$\\mathrm{CH_{4}}$",
+    "$\\mathrm{SO_{2}}$",
+    "CFC"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৯৯"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "Which is a Lewis acid?",
+   "options": [
+    "HCl",
+    "$\\mathrm{HClO_{4}}$",
+    "$\\mathrm{AlCl_{3}}$",
+    "$\\mathrm{HNO_{2}}$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৯৯"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "Which is used as a water disinfectant?",
+   "options": [
+    "Rock phosphate",
+    "Saltpetre",
+    "Clorox",
+    "Sal ammoniac"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৯৯"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which is not an essential amino acid?",
+   "options": [
+    "Alanine",
+    "Leucine",
+    "Lysine",
+    "Valine"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১০৯"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which is made mainly of hydrocarbons?",
+   "options": [
+    "Sugar",
+    "Petrol",
+    "Nylon",
+    "Soap"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১০৯"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which is a test to detect protein?",
+   "options": [
+    "Moore's test",
+    "Bromine solution test",
+    "Lucas reagent test",
+    "Biuret test"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১০৯"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "How much $\\mathrm{Na_{2}CO_{3}}$ must be dissolved in 500mL of solution to make it a normal solution?",
+   "options": [
+    "13.25g",
+    "26.50g",
+    "62.50g",
+    "53.0g"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১২২"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "How much Fe will be obtained when 500g of $\\mathrm{Fe_{2}O_{3}}$ is reduced by CO?",
+   "options": [
+    "3500g",
+    "350g",
+    "35g",
+    "7000g"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১২২"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "If the strength of a 20% NaOH solution is expressed as molarity, what is it?",
+   "options": [
+    "5M",
+    "10M",
+    "4M",
+    "2M"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১২২"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "Which is a reducing agent?",
+   "options": [
+    "$\\mathrm{K_{2}Cr_{2}O_{7}}$",
+    "$\\mathrm{PbO_{2}}$",
+    "$\\mathrm{KMnO_{4}}$",
+    "$\\mathrm{Na_{2}S_{2}O_{3}}$"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১২২"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "Which is not an oxidising agent?",
+   "options": [
+    "$\\mathrm{K_{2}Cr_{2}O_{7}}$",
+    "$\\mathrm{Br_{2}}$",
+    "$\\mathrm{HNO_{3}}$",
+    "$\\mathrm{SnCl_{2}}$"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১২২"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-4",
+   "body": "Which is used most in making semiconductors?",
+   "options": [
+    "Ag",
+    "Si",
+    "Cu",
+    "Zn"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১২৭"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-5",
+   "body": "How much P is there in TSP fertiliser?",
+   "options": [
+    "25%",
+    "20%",
+    "12%",
+    "46%"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১২৯"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-5",
+   "body": "The sulphide of which alkali metal is used to remove hair from animal hides?",
+   "options": [
+    "K",
+    "Ca",
+    "Mg",
+    "Zn"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১২৯"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-1",
+   "body": "If A is a (3×3) matrix and I is the unit matrix of the same order, which is the value of $Al^{3}$?",
+   "options": [
+    "3A",
+    "A",
+    "3Al",
+    "- A"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৩১"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-2",
+   "body": "If $a= 2i + j + k, b= i - j + k$ and $c= i + j - k$, then a.b+ b.c+ c.a=?",
+   "options": [
+    "0",
+    "1",
+    "2",
+    "3"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৩৩"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "If the three vertices of a triangle are (-3, 0), (3, 0) and (0, 6), what are the coordinates of its centroid?",
+   "options": [
+    "(0, 0)",
+    "(0, 3)",
+    "(0, 4)",
+    "(0, 2)"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৩৮"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "What does the polar equation $r = 4a \\operatorname{cosec}$θ cotθ become when changed into a Cartesian equation?",
+   "options": [
+    "$y^{2} = 4ax$",
+    "$y^{2} + 4ax =0$",
+    "$y^{2} = 2ax$",
+    "$x^{2} + y^{2} = a^{2}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৩৯"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-5",
+   "body": "How many diagonals does a heptagon have?",
+   "options": [
+    "21",
+    "7",
+    "28",
+    "14"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৪৭"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-9",
+   "body": "How many spheres of radius 1 cm can be made from a sphere of radius 10 cm?",
+   "options": [
+    "10",
+    "100",
+    "1000",
+    "10000"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৬৪"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-6",
+   "body": "If the line $y= mx+ 3$ touches the curve $y= x^{2}+ 12$, what is the value of m?",
+   "options": [
+    "±3",
+    "±2",
+    "±6",
+    "±4"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৮৬"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-6",
+   "body": "Which is the perpendicular distance between the latus rectum and the directrix of the parabola $y^{2} + 4x = 0$?",
+   "options": [
+    "1 unit",
+    "2 units",
+    "3 units",
+    "4 units"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৮৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "In which part of the plant cell are thylakoids found?",
+   "options": [
+    "In the cytoplasm",
+    "Mitochondria",
+    "In the lysosome",
+    "In the plastid"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৯৯"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "Which part of garlic is eaten?",
+   "options": [
+    "Leaf",
+    "Stem",
+    "Scale leaf",
+    "Root"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২১৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "Which is a hesperidium fruit?",
+   "options": [
+    "Pumpkin",
+    "Tomato",
+    "Wood apple",
+    "Orange"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২১৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "Which part of a plant changes to become a bulbil?",
+   "options": [
+    "Aerial stem",
+    "Axillary bud",
+    "Fruit",
+    "Plumule"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২১৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "What kind of stamens are seen in the cucumber plant?",
+   "options": [
+    "Syngenesious",
+    "Synandrous",
+    "Polyandrous",
+    "Synandrous"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২১৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-8",
+   "body": "In which of the following tissues is food stored?",
+   "options": [
+    "Collenchyma",
+    "Chlorenchyma",
+    "Sclerenchyma",
+    "Parenchyma"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২২৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-8",
+   "body": "Which living cell has no nucleus?",
+   "options": [
+    "Sieve tube",
+    "Companion cell",
+    "Tracheid",
+    "Vessel"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২২৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-10",
+   "body": "Which part of the cotyledon is attached to the endosperm?",
+   "options": [
+    "Radicle",
+    "Hilum",
+    "Scutellum",
+    "Caruncle"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৩৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-10",
+   "body": "What is the part of the litchi that is eaten called?",
+   "options": [
+    "Endodermis",
+    "Epicarp",
+    "Aril",
+    "Endosperm"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৩৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-10",
+   "body": "What does the ovary become after fertilisation?",
+   "options": [
+    "Seed",
+    "Embryo",
+    "Endosperm",
+    "Fruit"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৩৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-11",
+   "body": "Which kind of plasmid carries genes for antibiotic resistance?",
+   "options": [
+    "F plasmid",
+    "R plasmid",
+    "Col plasmid",
+    "Virulence plasmid"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৩৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-11",
+   "body": "What is the base that tells DNA and RNA apart?",
+   "options": [
+    "Adenine",
+    "Uracil",
+    "Guanine",
+    "Cytosine"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৩৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-12",
+   "body": "In which seed is epigeal germination seen?",
+   "options": [
+    "Rice",
+    "Wheat",
+    "Date palm",
+    "Tamarind"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৩৯"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "What is the scientific name of the national bird of Bangladesh?",
+   "options": [
+    "Columba livia",
+    "Gullus domestica",
+    "Passer domesticus",
+    "Copsychus saularis"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৪৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "Which scientist is known as the father of botany?",
+   "options": [
+    "Theophrastus",
+    "Carolus Linnaeus",
+    "Hippocrates",
+    "Aristotle"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৪৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-2",
+   "body": "The head of an adult cockroach is made of how many embryonic segments?",
+   "options": [
+    "4",
+    "5",
+    "6",
+    "7"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৪৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "body": "Where does blood go from the right ventricle?",
+   "options": [
+    "Into the pulmonary artery",
+    "Into the pulmonary vein",
+    "Into the left ventricle",
+    "Into the aorta"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৫৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "body": "What is the ratio of red blood cells to white blood cells in human blood?",
+   "options": [
+    "500:1",
+    "600:1",
+    "700:1",
+    "800:1"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৫৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-5",
+   "body": "The partial pressure of oxygen in the alveolus equals how many millimetres of mercury?",
+   "options": [
+    "40",
+    "60",
+    "80",
+    "100"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৫৯"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-6",
+   "body": "What is the fold in the concave part of the human kidney called?",
+   "options": [
+    "Nephron",
+    "Hilum",
+    "Medulla",
+    "Cortex"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৬০"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-7",
+   "body": "Which is a sesamoid bone?",
+   "options": [
+    "Scapula",
+    "Ilium",
+    "Patella",
+    "Both A and B"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৬২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "Which part of the ear helps to control the body's balance?",
+   "options": [
+    "Utriculus",
+    "Sacculus",
+    "Malleus",
+    "Incus"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৬৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "Which keeps hearing and balance in the animal body?",
+   "options": [
+    "Optic",
+    "Facial",
+    "Vestibulocochlear nerve",
+    "Abducens"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৬৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "Which hormone is secreted by the posterior part of the pituitary gland?",
+   "options": [
+    "Thyroxine",
+    "Adrenocorticotropin",
+    "Vasopressin",
+    "Secretin"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৬৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "Which nerve controls the movement of the eyeball muscles?",
+   "options": [
+    "Olfactory",
+    "Optic",
+    "Trochlear",
+    "Trigeminal"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৬৬"
+  }
+ ]
+}
