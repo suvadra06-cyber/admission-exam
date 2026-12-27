@@ -1,0 +1,862 @@
+{
+ "set": {
+  "id": "agri-sau-1213-en",
+  "uni": "agri",
+  "unit": "SAU",
+  "year": 2012,
+  "label": "Sher-e-Bangla Agricultural University (SAU) 2012-13",
+  "source": "Agri, BAU, CVASU, SAU, SylaU Question Bank (students.bd)",
+  "origin": "past",
+  "live": true,
+  "pattern": {
+   "lang": "en"
+  }
+ },
+ "questions": [
+  {
+   "subject": "phy",
+   "chapter": "p1-2",
+   "body": "A person running at $\\mathrm{4ms^{-1}}$ meets rain falling vertically at $\\mathrm{6ms^{-1}}$. At what angle must he hold the umbrella to stay dry?",
+   "options": [
+    "37.3°",
+    "33.7°",
+    "27.9°",
+    "27.3°"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৬"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-7",
+   "body": "If the lateral strain of a wire is 0.0024 for a longitudinal strain of 0.01, what is the Poisson's ratio of its material?",
+   "options": [
+    "0.34",
+    "0.69",
+    "0.43",
+    "0.24"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৮"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "An engine takes in 3400 J of heat and rejects 2400 J of heat. How much work does the engine produce?",
+   "options": [
+    "100 J",
+    "200 J",
+    "500 J",
+    "1000 J"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৪২"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "If a reversible engine works between 167°C and 57°C, what is its maximum efficiency?",
+   "options": [
+    "53%",
+    "37%",
+    "35%",
+    "25%"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৪২"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "The device used to control the upper fixed point of a thermometer is called -",
+   "options": [
+    "Pyrometer",
+    "Thermostat",
+    "Heliometer",
+    "Hypsometer"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৪২"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-3",
+   "body": "An electric bulb is marked 100W-200 V. What is its resistance?",
+   "options": [
+    "200 Ω",
+    "300 Ω",
+    "400 Ω",
+    "500 Ω"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৪৯"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-5",
+   "body": "Which does an ideal transformer not change?",
+   "options": [
+    "Power",
+    "Electric current",
+    "Voltage",
+    "Work"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৫২"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-6",
+   "body": "The far point of a person's eye is 5 metres. What lens power does he need to see distant objects?",
+   "options": [
+    "+2 D",
+    "+0.2 D",
+    "-0.2 D",
+    "-2 D"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৫৬"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-6",
+   "body": "How many images are formed when an object is placed between two mirrors at an angle of 60°?",
+   "options": [
+    "4",
+    "5",
+    "6",
+    "7"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৫৭"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-6",
+   "body": "If an object is placed at an infinite distance from a concave lens, the image will be -",
+   "options": [
+    "At infinity",
+    "At the principal focus",
+    "On the same side as the object, at the optical centre",
+    "On the same side as the object, at the second principal focus"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৫৭"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-6",
+   "body": "If an object is placed at the focus of a concave mirror, the image will be -",
+   "options": [
+    "Real, inverted and small",
+    "Virtual, erect and small",
+    "Real, inverted and magnified",
+    "Real, inverted and the same size"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৫৭"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-6",
+   "body": "In which colour of cup does tea stay hot the longest?",
+   "options": [
+    "White",
+    "Black",
+    "Blue",
+    "Green"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৫৭"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-6",
+   "body": "Which of the following crystals is doubly refracting?",
+   "options": [
+    "Sodium",
+    "Potassium",
+    "Gold",
+    "Quartz"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৫৭"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-8",
+   "body": "By which law can the greenhouse effect be explained?",
+   "options": [
+    "Wien's displacement law",
+    "Kirchhoff's law",
+    "Stefan's law",
+    "Un's law"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৬২"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-9",
+   "body": "Which rays are not affected by a magnetic field?",
+   "options": [
+    "Alpha",
+    "Beta",
+    "Gamma",
+    "Cosmic"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৬৫"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "How many orbitals are there in total in the 3rd shell of an atom?",
+   "options": [
+    "3",
+    "5",
+    "8",
+    "9"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৭৩"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which is the formula of tear gas?",
+   "options": [
+    "$\\mathrm{Cl_{3}C-NO_{2}}$",
+    "$\\mathrm{P_{3}C-NO_{2}}$",
+    "$\\mathrm{H_{3}C}$ $\\mathrm{-NO_{2}}$",
+    "$\\mathrm{Cl_{2}HC}$- $\\mathrm{NO_{2}}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৮৩"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "The elements of which group show variable valency?",
+   "options": [
+    "IIB",
+    "IIIA",
+    "IVA",
+    "VIII"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৮৩"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "What type of hybridisation exists in the benzene molecule?",
+   "options": [
+    "SP",
+    "$\\mathrm{SP^{2}}$",
+    "$\\mathrm{SP^{3}}$",
+    "$\\mathrm{SP^{6}}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৮৩"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which of the following is not an amphoteric oxide?",
+   "options": [
+    "ZnO",
+    "SnO",
+    "$\\mathrm{Na_{2}O}$",
+    "$\\mathrm{Al_{2}O_{3}}$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৮৪"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "Which of the following is a greenhouse gas?",
+   "options": [
+    "CO",
+    "$\\mathrm{CH_{4}}$",
+    "$\\mathrm{SO_{2}}$",
+    "$\\mathrm{N_{2}}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১০১"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "How much ethyl alcohol is there in absolute alcohol?",
+   "options": [
+    "99.5%",
+    "95.6%",
+    "97.6%",
+    "100%"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১১২"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which is the correct formula of Nessler's reagent?",
+   "options": [
+    "$\\mathrm{KHgI_{3}}$",
+    "$\\mathrm{K_{2}Hg_{2}I_{3}}$",
+    "$\\mathrm{KAgI_{3}}$",
+    "$\\mathrm{Hg_{2}I_{4}}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১১৩"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which is used as a dry cleaning solvent?",
+   "options": [
+    "Toluene",
+    "Benzene",
+    "Methane",
+    "Alcohol"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১১৩"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which is known as denatured alcohol?",
+   "options": [
+    "Beer",
+    "Brandy",
+    "Ethanol",
+    "Methylated spirit"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১১৪"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "What is the valency of manganese in the compound $\\mathrm{K_{2}MnO_{4}}$?",
+   "options": [
+    "+2",
+    "-2",
+    "+4",
+    "+6"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১২৪"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "What is the oxidation number of Cr in the compound $\\mathrm{CrO_{3}}$?",
+   "options": [
+    "+2",
+    "+3",
+    "+4",
+    "+6"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১২৪"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "What is the concentration of a 2% aqueous solution of NaOH?",
+   "options": [
+    "0.5",
+    "0.05",
+    "0.2",
+    "0.02"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১২৫"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "How many grams of NaOH are needed to make 500 ml of 0.1 M aqueous NaOH solution?",
+   "options": [
+    "5",
+    "2",
+    "10",
+    "20"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১২৫"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-4",
+   "body": "Which is used as the oxidising agent in a dry cell?",
+   "options": [
+    "$\\mathrm{NH_{4}Cl}$",
+    "$\\mathrm{H_{2}}$ gas",
+    "$\\mathrm{CO_{2}}$",
+    "Solid $\\mathrm{MnO_{2}}$"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১২৮"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-5",
+   "body": "Which is the formula of carnallite?",
+   "options": [
+    "$\\mathrm{KCl.MgCl_{2}.6H_{2}O}$",
+    "$\\mathrm{NaCl.MgCl_{2}.6H_{2}O}$",
+    "$\\mathrm{CaCO_{3}.MgCO_{3}}$",
+    "$\\mathrm{KCl.CaC_{2}.6H_{2}O}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৩০"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "What is the area of the triangle that the line $x+y-6=0$ forms with the axes?",
+   "options": [
+    "6 square units",
+    "12 square units",
+    "18 square units",
+    "36 square units"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৪১"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-5",
+   "body": "What is the value of 0!?",
+   "options": [
+    "0",
+    "1",
+    "Infinite",
+    "None of these"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৪৮"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-5",
+   "body": "For what value of r will $\\mathrm{{}^{n}C_{r}}$ be largest?",
+   "options": [
+    "n/2",
+    "2n",
+    "0",
+    "None of these"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৪৮"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-5",
+   "body": "How many times $\\mathrm{{}^{n}C_{r}}$ is ${}^{n}P_{r}$?",
+   "options": [
+    "r",
+    "$\\mathrm{{}^{n}C_{0}}$",
+    "r!",
+    "${}^{n}P_{0}$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৪৮"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-9",
+   "body": "What is the slope of the curve $y = e^{5x}$ at the point $x=0$?",
+   "options": [
+    "$5e^{5x}$",
+    "5",
+    "5e",
+    "$5^{e}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৬৬"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-1",
+   "body": "If $A^{'}=${1,2,3} and $B^{'}$={3,4,5}, what is $(A^{'}$∪$B^{'})$?",
+   "options": [
+    "3",
+    "{3}",
+    "{1,2,3,4}",
+    "(1,2,3,4)"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৭৩"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-1",
+   "body": "How many proper subsets does the set A={2,3,5} have?",
+   "options": [
+    "4",
+    "6",
+    "8",
+    "10"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৭৩"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-4",
+   "body": "If the two roots of $x^{2}$ − $2x + k = 0$ are equal, what is the value of k?",
+   "options": [
+    "0",
+    "1",
+    "-1",
+    "None of these"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৭৯"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-6",
+   "body": "If e<1, what is the locus of the moving point?",
+   "options": [
+    "Ellipse",
+    "Parabola",
+    "Hyperbola",
+    "Circle"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৮৭"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-9",
+   "body": "A body thrown vertically upward at 9.8 metres per second rises to what maximum height?",
+   "options": [
+    "10.6 metres",
+    "2.6 metres",
+    "4.9 metres",
+    "1.2 metres"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৯৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "What is the chromosome number in the egg of the embryo sac of a diploid plant?",
+   "options": [
+    "n",
+    "2n",
+    "3n",
+    "4n"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২০১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "Where does oxidative phosphorylation take place?",
+   "options": [
+    "Chloroplast",
+    "Mitochondria",
+    "Nucleus",
+    "Ribosome"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২০১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "Which of the following is not a base of an RNA chain?",
+   "options": [
+    "Adenine",
+    "Guanine",
+    "Thymine",
+    "Cytosine"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২০১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "In which of the following is DNA absent?",
+   "options": [
+    "Lysosome",
+    "Chloroplast",
+    "Mitochondrion",
+    "Nucleus"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২০২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-3",
+   "body": "Insulin is a -",
+   "options": [
+    "Nucleic acid",
+    "Protein",
+    "Amino acid",
+    "Glucose"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২০৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-4",
+   "body": "Where does hepatic schizogony take place?",
+   "options": [
+    "In red blood cells",
+    "Liver",
+    "In white blood cells",
+    "In the stomach of the female mosquito"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২১১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-4",
+   "body": "Which virus attacks fungi?",
+   "options": [
+    "Bacteriophage",
+    "Cyanophage",
+    "Actinophage",
+    "Mycophage"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২১১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "In which plant do all the flowers of an inflorescence together form a single fruit?",
+   "options": [
+    "Ata (custard apple)",
+    "Sharifa (sugar apple)",
+    "Jackfruit",
+    "Orange"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২২০"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "In which is vexillary aestivation of the petals seen?",
+   "options": [
+    "Caesalpinioideae",
+    "Mimosoideae",
+    "Papilionoideae",
+    "Solanaceae"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২২০"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "In the plants of which family is the siliqua type of fruit seen?",
+   "options": [
+    "Brassicaceae",
+    "Solanaceae",
+    "Malvaceae",
+    "Liliaceae"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২২০"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "Which type of plant is known as a living fossil?",
+   "options": [
+    "Cycas",
+    "Pinus",
+    "Gnetum",
+    "Azolla"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২২০"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "In which medicinal plant is atropine found?",
+   "options": [
+    "Sarpagandha",
+    "Periwinkle (Nayantara)",
+    "Kalmegh",
+    "Datura"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২২০"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-10",
+   "body": "Which is responsible for the ripening of fruit?",
+   "options": [
+    "Auxin",
+    "Florigen",
+    "Ethylene",
+    "Cytochrome"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৩৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "To which class does the hilsa fish belong?",
+   "options": [
+    "Chondrichthyes",
+    "Osteicthyes",
+    "Myxini",
+    "Amphibia"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৪৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "Which has no nephridia?",
+   "options": [
+    "Earthworm",
+    "Leech",
+    "Nereis",
+    "Cockroach"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৪৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-2",
+   "body": "Into how many segments is each leg of a cockroach divided?",
+   "options": [
+    "2",
+    "3",
+    "7",
+    "5"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৪৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-3",
+   "body": "Which organ makes bile?",
+   "options": [
+    "Gall bladder",
+    "Gall bladder",
+    "Liver",
+    "Pancreas"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৫৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "body": "Under the influence of which does blood not clot?",
+   "options": [
+    "Adrenaline",
+    "Bilirubin",
+    "Heparin",
+    "Insulin"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৫৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "Which cranial nerve is involved in smell?",
+   "options": [
+    "Optic",
+    "Oculomotor",
+    "Olfactory",
+    "Trigeminal"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৬৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-9",
+   "body": "Which of the following is formed from the ectoderm of the embryo?",
+   "options": [
+    "Sertoli cells are found in -",
+    "Respiratory system",
+    "Skeletal system",
+    "Nervous system"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৬৮"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "I prefer tea...... coffee",
+   "options": [
+    "to",
+    "with",
+    "than",
+    "On"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৭৮"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "I could not make.......... What he Said",
+   "options": [
+    "in",
+    "On",
+    "Off",
+    "Out"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৭৯"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "He spoke as if he.... a leader",
+   "options": [
+    "am",
+    "is",
+    "are",
+    "were"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৮৫"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "You should have done this....you?",
+   "options": [
+    "Haven’t",
+    "Shouldn’t",
+    "Didn’t",
+    "Don’t"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৮৮"
+  }
+ ]
+}

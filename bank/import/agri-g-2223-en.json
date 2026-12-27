@@ -1,0 +1,940 @@
+{
+ "set": {
+  "id": "agri-g-2223-en",
+  "uni": "agri",
+  "unit": "Agri",
+  "year": 2022,
+  "label": "Agri Cluster 2022-23",
+  "source": "Agri, BAU, CVASU, SAU, SylaU Question Bank (students.bd)",
+  "origin": "past",
+  "live": true,
+  "pattern": {
+   "lang": "en"
+  }
+ },
+ "questions": [
+  {
+   "subject": "phy",
+   "chapter": "p1-3",
+   "body": "A force of 10 N acts on a body at rest for 10s and then stops. If the body covers 1100m in 60s from the start, what is its mass in kg?",
+   "options": [
+    "0.5",
+    "0.6",
+    "1",
+    "5"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৬"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-3",
+   "body": "A body starting from rest moves with an acceleration of 0.5 $m/s^{2}$ for 20s and then with a retardation of 0.5 $m/s^{2}$ for 20s. How many metres does it cover in 40s from the start?",
+   "options": [
+    "100",
+    "200",
+    "300",
+    "400"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৬"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-3",
+   "body": "A body is released from the top of a vertical tower parallel to the horizontal with a speed of 2 m/s. If it reaches the ground in 5s, what is the height of the tower in metres?",
+   "options": [
+    "98",
+    "100",
+    "118.5",
+    "122.5"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৭"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "A body of mass 20 kg moving at 1 m/s hits another body of mass 5 kg at rest. If the second body starts moving at 0.4 m/s after the collision, by how many kg.m/s does the momentum of the first body change?",
+   "options": [
+    "20",
+    "12",
+    "5",
+    "2"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১১"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "body": "An engine lifts 1000 kg of water from a well 50m deep in 9.8s. If the efficiency of the engine is 80%, what is its power in kW?",
+   "options": [
+    "20.5",
+    "50.0",
+    "62.5",
+    "78.5"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৭"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-6",
+   "body": "On a planet the escape velocity is half that on Earth, and its radius is also half that of Earth. What is the value of g on that planet in $m/s^{2}$?",
+   "options": [
+    "4.9",
+    "9.8",
+    "14.7",
+    "19.6"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২১"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-6",
+   "body": "The radius of a planet is 6000 km and the value of g on its surface is 10.08 $m/s^{2}$. At what height in km above the surface will the value of g be 7.00 $m/s^{2}$?",
+   "options": [
+    "700",
+    "1008",
+    "1200",
+    "9800"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২১"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-7",
+   "body": "What is the strain of a wire of radius 1 x $10^{-3}$ m when it is pulled with a force of 31.4N? $(Y=5\\times 10^{9}$ $N/m^{2})$",
+   "options": [
+    "2 x $10^{-3}$",
+    "2 x $10^{-3}$ $N/m^{2}$",
+    "6 x $10^{-3}$",
+    "6 x $10^{-3}$ $N/m^{2}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৫"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-8",
+   "body": "The effective length of a simple pendulum is 100 cm and its time period is 2s. If the effective length is 64 cm, what will the time period be in s?",
+   "options": [
+    "1.2",
+    "1.4",
+    "1.6",
+    "1.8"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৮"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "600 kJ of heat is supplied to a system while the gas pressure is kept constant at 1.0 x $10^{5}$ Pa. In this process the volume of the system expands very slowly from $\\mathrm{1.5m^{3}}$ to $\\mathrm{2.0m^{3}}$. What is the change in internal energy of the system in kJ?",
+   "options": [
+    "100",
+    "250",
+    "550",
+    "650"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৩৭"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "A wrongly calibrated thermometer reads $\\mathrm{5^{o}C}$ in melting ice and $\\mathrm{95^{o}C}$ in boiling water at normal pressure. At what temperature in $\\mathrm{{}^{o}C}$ does the thermometer give the correct reading?",
+   "options": [
+    "45",
+    "50",
+    "55",
+    "60"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৩৭"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-2",
+   "body": "In rectangle PQRS, PQ=3m and QR=4m. If charges of +4C, -5C and +3C are placed at points P, Q and R respectively, what is the potential at point S in volts?",
+   "options": [
+    "+2 x $10^{9}$",
+    "-2 x $10^{9}$",
+    "-9 x $10^{9}$",
+    "+9 x $10^{9}$"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৪৩"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-2",
+   "body": "A pith ball of mass 1 x $10^{-3}$ kg carries a charge of 2 x $\\mathrm{10^{-4}C}$. What electric field in N/C is needed to keep the ball suspended at rest in the gravitational field?",
+   "options": [
+    "40",
+    "49",
+    "50",
+    "100"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৪৩"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-3",
+   "body": "Two resistors of 3Ω and 2Ω in parallel are connected to a cell of unknown voltage, and the current is 5A. If the two resistors were connected in series, what current in A would flow?",
+   "options": [
+    "0.8",
+    "1.2",
+    "1.5",
+    "4.2"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৪৫"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-3",
+   "body": "Two resistors A and B are made of the same material. If the ratio of their lengths is 2:1 and the ratio of their diameters is 4:1, what is the ratio of their resistances?",
+   "options": [
+    "32:1",
+    "8:1",
+    "1:4",
+    "1:8"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৪৫"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "If the pH of an aqueous solution is 10, what is the highest concentration in mol/L of $\\mathrm{Mg^{2+}}$ that it can hold? $\\mathrm{[Mg(OH)_{2}}$: $\\mathrm{K_{sp}}$= 2 x $10^{-11}]$",
+   "options": [
+    "2 x $10^{-3}$",
+    "2 x $10^{-1}$",
+    "2 x $10^{-19}$",
+    "2 x $10^{-7}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৬৮"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "Which gives a yellow precipitate with $\\mathrm{K_{2}CrO_{4}}$ solution?",
+   "options": [
+    "$\\mathrm{Li^{+}}$",
+    "$\\mathrm{Pb^{2+}}$",
+    "$\\mathrm{Ca^{2+}}$",
+    "$\\mathrm{Al^{3+}}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৬৮"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "Which ion is isoelectronic with argon?",
+   "options": [
+    "$\\mathrm{Mg^{2+}}$",
+    "$\\mathrm{Ba^{2+}}$",
+    "$\\mathrm{Cl^{-}}$",
+    "$\\mathrm{Br^{-}}$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৬৮"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "What is the angle between the hybridised and unhybridised orbitals in an ethylene molecule?",
+   "options": [
+    "$180^{o}$",
+    "$120^{o}$",
+    "$90^{o}$",
+    "$109^{o}$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৭৪"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which has zero dipole moment?",
+   "options": [
+    "$\\mathrm{CF_{4}}$",
+    "$\\mathrm{CHF_{2}}$",
+    "$\\mathrm{CH_{2}F_{3}}$",
+    "$\\mathrm{CH_{3}F}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৭৪"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "To which group does the element potassium belong?",
+   "options": [
+    "Halogen",
+    "Alkali metal",
+    "Noble gas",
+    "Alkaline earth metal"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৭৪"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "What is the pH of a mixture of equal amounts of 0.5 M $\\mathrm{NH_{3}}$ and 0.5 M $\\mathrm{NH_{4}Cl}$ solutions? [pKb=4]",
+   "options": [
+    "10",
+    "9",
+    "5",
+    "4"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৮৫"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "In a first order reaction the concentration falls from 1.0 mol/L to 0.5 mol/L in 60 seconds. How many seconds will it take for the concentration to fall from 2.0 mol/L to 0.5 mol/L?",
+   "options": [
+    "25",
+    "30",
+    "120",
+    "180"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৮৫"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "The rate of a reaction doubles for every $\\mathrm{10^{o}C}$ rise in temperature. If the temperature is raised from $\\mathrm{110^{o}C}$ to $\\mathrm{150^{o}C}$, by what factor will the rate increase?",
+   "options": [
+    "4",
+    "8",
+    "16",
+    "32"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৮৫"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "If the total pressure of a mixture of 10 moles of gas A and 30 moles of gas B is 12 atm, what is the partial pressure of gas A in atm?",
+   "options": [
+    "6",
+    "2",
+    "4",
+    "3"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৯৪"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "Which is the correct order of rms velocity at the same temperature?",
+   "options": [
+    "$\\mathrm{H_{2}}$>$\\mathrm{N_{2}}$>$\\mathrm{CO_{2}}$",
+    "$\\mathrm{CO_{2}}$>$\\mathrm{N_{2}}$>$\\mathrm{H_{2}}$",
+    "$\\mathrm{N_{2}}$>$\\mathrm{CO_{2}}$>$\\mathrm{H_{2}}$",
+    "$\\mathrm{N_{2}}$>$\\mathrm{H_{2}}$>$\\mathrm{CO_{2}}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৯৪"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "How many stereoisomers are possible for the compound $\\mathrm{CH_{3}-CH=CH-CH(OH)-CH_{3}}$?",
+   "options": [
+    "2",
+    "4",
+    "8",
+    "16"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১০১"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which alkene gives propanal and propanone on ozonolysis?",
+   "options": [
+    "$\\mathrm{CH_{3}CH_{2}CH=C(CH_{3})_{2}}$",
+    "$\\mathrm{CH_{3}CH=CHCH_{3}}$",
+    "$\\mathrm{(CH_{3})_{2}C=C(CH_{3})_{2}}$",
+    "$\\mathrm{CH_{3}CH=C(CH_{3})_{2}}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১০১"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which is the most stable?",
+   "options": [
+    "$\\mathrm{CH_{3}-CH_{2}-CH=CH_{2}}$",
+    "$\\mathrm{CH_{3}-CH=CH-CH_{3}}$",
+    "$\\mathrm{CH_{2}=CH-CH_{3}}$",
+    "$\\mathrm{(CH_{3})_{2}C=C(CH_{3})_{2}}$"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১০১"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which is a heterocyclic compound?",
+   "options": [
+    "Nitrobenzene",
+    "Naphthalene",
+    "Pyridine",
+    "Benzene diazonium salt"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১০২"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-4",
+   "body": "If $\\mathrm{E^{o}_{cathode}}$= +0.80V and $\\mathrm{E^{o}_{anode}}$= -0.76V, what is the emf of the galvanic cell in volts?",
+   "options": [
+    "-0.04",
+    "+0.04",
+    "-1.56",
+    "+1.56"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১২৬"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "If the polar coordinates of a point are $(2, 120^{o})$, its Cartesian coordinates are -",
+   "options": [
+    "$(-1,\\sqrt{3})$",
+    "$(-1,-\\sqrt{3})$",
+    "$(1,\\sqrt{3})$",
+    "$(\\sqrt{3},1)$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৩৪"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "In which quadrant do the lines $x + y = 2$ and $x-y=12$ intersect?",
+   "options": [
+    "I",
+    "II",
+    "III",
+    "IV"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৩৪"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "At what angle is the line $x - 2y = 6$ inclined to the positive direction of the y-axis?",
+   "options": [
+    "$\\tan^{-1}(3)$",
+    "$\\tan^{-1}(1)$",
+    "$\\tan^{-1}(2)$",
+    "$\\tan^{-1}(-2)$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৩৪"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "Which line cuts the x-axis at a distance of 3 units from the origin?",
+   "options": [
+    "$y = 2x - 6$",
+    "$y = 2x - 4$",
+    "$y = 3x + 6$",
+    "$y = 3x - 2$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৩৪"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-4",
+   "body": "For which values of p and q respectively will the equations $15x^{2} + px -2 = 0$ and $qx^{2}+ 3x-6=0$ have the same roots?",
+   "options": [
+    "15,3",
+    "9,5",
+    "1,45",
+    "45,1"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৭৬"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-8",
+   "body": "If two sides of a parallelogram are 10 m and 8 m and the angle between them is $60^{o}$, what is the area of the parallelogram?",
+   "options": [
+    "40",
+    "$40\\sqrt{3}$",
+    "80",
+    "$80\\sqrt{3}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৯১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "Which is the start codon?",
+   "options": [
+    "UAA",
+    "UAG",
+    "UGA",
+    "AUG"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৯৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "The smallest structural unit of the cell wall is -",
+   "options": [
+    "Micelle",
+    "Micro fibril",
+    "Fibril",
+    "Fibre"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৯৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "The chromosome number in the metaphase stage of an onion root is -",
+   "options": [
+    "10",
+    "12",
+    "14",
+    "16"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৯৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "Under the influence of which are flower petals purple?",
+   "options": [
+    "Neutral pH",
+    "Acidic pH",
+    "Alkaline pH",
+    "Xanthophyll"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৯৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-2",
+   "body": "Genetically controlled cell death is called -",
+   "options": [
+    "Necrosis",
+    "Apoptosis",
+    "Karyokinesis",
+    "Cytokinesis"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২০৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-2",
+   "body": "At which stage of cell division do chromosomes take the shapes V, L, J and I?",
+   "options": [
+    "Metaphase",
+    "Telophase",
+    "Prophase",
+    "Anaphase"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২০৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-2",
+   "body": "At which stage of cell division does synapsis occur?",
+   "options": [
+    "Leptotene",
+    "Zygotene",
+    "Diplotene",
+    "Diakinesis"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২০৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-5",
+   "body": "Which has more than one nucleus in its cells?",
+   "options": [
+    "Neurospora",
+    "Oedogonium",
+    "Sphaeroplea",
+    "Ulothrix"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২১২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-8",
+   "body": "The position of water stomata (hydathodes) in a leaf is -",
+   "options": [
+    "Upper epidermis",
+    "Lower epidermis",
+    "Petiole",
+    "Margin"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২২১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "Which is absorbed most slowly by plants?",
+   "options": [
+    "K+",
+    "Ca2+",
+    "Na+",
+    "Mg2+"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২২৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-11",
+   "body": "By which process can disease-free plantlets be produced?",
+   "options": [
+    "Axillary bud culture",
+    "Meristem culture",
+    "Callus culture",
+    "Embryo culture"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৩৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-11",
+   "body": "The method of producing many plantlets from very small pieces of tissue is called -",
+   "options": [
+    "Clonal propagation",
+    "Micropropagation",
+    "Callus culture",
+    "Somatic embryogenesis"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৩৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-11",
+   "body": "The medicine made by recombinant technology that is used to treat cancer is -",
+   "options": [
+    "Lymphokines",
+    "Somatostatin",
+    "Interferon",
+    "Human urokinase"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৩৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "The radula is a feature of animals of which phylum?",
+   "options": [
+    "Mollusca",
+    "Nematoda",
+    "Arthropoda",
+    "Cnidaria"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৪১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "Which reptile has a four-chambered heart?",
+   "options": [
+    "Gharial",
+    "Lizard",
+    "Sea turtle",
+    "Crocodile"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৪১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-2",
+   "body": "Which animal has no natural death?",
+   "options": [
+    "Snail",
+    "Hydra",
+    "Leech",
+    "Jellyfish"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৪৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-3",
+   "body": "Which cell of the stomach secretes HCl?",
+   "options": [
+    "Mucous",
+    "Parietal cell",
+    "G cell",
+    "Peptic cell"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৪৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "body": "Which helps in blood clotting?",
+   "options": [
+    "K+",
+    "Mg2+",
+    "Ca2+",
+    "Na2+"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৫৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "body": "Which makes antibodies in the human body?",
+   "options": [
+    "Lymphocyte",
+    "Neutrophil",
+    "Eosinophil",
+    "Basophil"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৫৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-5",
+   "body": "At which place in the respiratory system does gas exchange take place?",
+   "options": [
+    "Alveolus",
+    "Bronchi",
+    "Bronchiole",
+    "Trachea"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৫৯"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-5",
+   "body": "Where is the Adam's apple located?",
+   "options": [
+    "Nasal cavity",
+    "Vestibule",
+    "Nasopharynx",
+    "Larynx"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৫৯"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-11",
+   "body": "Crossing an F1 organism with its parent is called -",
+   "options": [
+    "Test cross",
+    "Back cross",
+    "Monohybrid cross",
+    "Dihybrid cross"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৭০"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-11",
+   "body": "The ratio of duplicate recessive epistasis is -",
+   "options": [
+    "13:3",
+    "9:7",
+    "1:2:1",
+    "1:4:6:4:1"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৭০"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-11",
+   "body": "Why are the feathers of White Leghorn chickens white despite having the colour gene?",
+   "options": [
+    "Codominance",
+    "Complementary gene",
+    "Recessive epistasis",
+    "Dominant epistasis"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৭০"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-11",
+   "body": "Which is the sex-determination system of the grasshopper?",
+   "options": [
+    "XX-XY",
+    "XX-XO",
+    "ZZ-ZO",
+    "ZZ-ZW"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৭০"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-11",
+   "body": "In which state does a recessive lethal gene cause the death of an organism?",
+   "options": [
+    "Homozygous",
+    "Heterozygous",
+    "Hemizygous",
+    "Monozygous"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৭০"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-11",
+   "body": "Which is an example of duplicate recessive epistasis?",
+   "options": [
+    "Deaf-mutism",
+    "Thalassemia",
+    "Red-green colour blindness",
+    "Night blindness"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৭০"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "Select the pair matching Environment : Pollution",
+   "options": [
+    "Brilliant : Splendid",
+    "River : Erosion",
+    "Tree : Plantation",
+    "Song : Music"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৭৪"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Everyone performed in the event but Nishat. What part of speech is 'but' in the sentence?",
+   "options": [
+    "Conjuction",
+    "Preposition",
+    "Interjection",
+    "Adjective"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৭৮"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Dr. Muhammad Shahidullah had a great feel for language. Here 'feel' is a -",
+   "options": [
+    "Verb",
+    "Noun",
+    "Adjective",
+    "Adverb"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৭৮"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-4",
+   "body": "\"But the dreamers of the day are dangerous people\"- in whose poem does this line occur?",
+   "options": [
+    "Robert Frost",
+    "D.H. Lawrence",
+    "Langston Hughes",
+    "S.T. Coleridge"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৭৯"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "Which word is spelt correctly?",
+   "options": [
+    "Etiquette",
+    "Etiqette",
+    "Etiquete",
+    "Etequette"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৮৭"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "The manager together with ten members _______ present in the last meeting.",
+   "options": [
+    "was",
+    "were",
+    "have been",
+    "is"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৮৮"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Which word does not have verb form?",
+   "options": [
+    "Sorrow",
+    "Anger",
+    "Hate",
+    "Fame"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৮৮"
+  }
+ ]
+}

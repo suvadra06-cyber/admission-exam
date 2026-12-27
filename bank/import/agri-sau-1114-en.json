@@ -1,0 +1,979 @@
+{
+ "set": {
+  "id": "agri-sau-1114-en",
+  "uni": "agri",
+  "unit": "SAU",
+  "year": 2011,
+  "label": "Sher-e-Bangla Agricultural University (SAU) 2011-14",
+  "source": "Agri, BAU, CVASU, SAU, SylaU Question Bank (students.bd)",
+  "origin": "past",
+  "live": true,
+  "pattern": {
+   "lang": "en"
+  }
+ },
+ "questions": [
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "A coconut of mass 2kg falls straight down from a tree. If the air resistance is 8.6N, what is the acceleration of the coconut?",
+   "options": [
+    "5.5 $\\mathrm{ms^{-2}}$",
+    "3.2 $\\mathrm{ms^{-2}}$",
+    "4.1 $\\mathrm{ms^{-2}}$",
+    "4.8 $\\mathrm{ms^{-2}}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৭"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-6",
+   "body": "How many times the acceleration due to gravity on Earth is the acceleration due to gravity on the Sun?",
+   "options": [
+    "10",
+    "20",
+    "25",
+    "27"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৪"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-6",
+   "body": "The ratio of the orbital radii of Venus and Earth is 54:75, and a year on Earth is 365 days. How many days make a year on Venus?",
+   "options": [
+    "520",
+    "328",
+    "280",
+    "223"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৪"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-6",
+   "body": "If sugar is bought on a modern mass-measuring scale, where is it most profitable to buy one kilogram of sugar?",
+   "options": [
+    "In the polar regions",
+    "At the equator",
+    "At 15° N latitude",
+    "At 45° S latitude"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৪"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-7",
+   "body": "If the tension on a stretched string is made four times without changing its length, what happens to its frequency?",
+   "options": [
+    "Twice",
+    "Three times",
+    "Four times",
+    "It will stay the same"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৮"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-7",
+   "body": "What is the surface tension at the critical temperature?",
+   "options": [
+    "Zero",
+    "Half",
+    "Twice",
+    "Four times"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৮"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "The efficiency of an engine is 40% and the temperature of its sink is 7°C. What is the temperature of its source?",
+   "options": [
+    "225.2 K",
+    "466.7 K",
+    "395.8 K",
+    "299.2 K"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৪২"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "The first law of thermodynamics relates which two quantities?",
+   "options": [
+    "Work and energy",
+    "Heat and work",
+    "Work and power",
+    "Heat and power"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৪৩"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "Which of the following has the highest specific heat?",
+   "options": [
+    "Mercury",
+    "Iron",
+    "Copper",
+    "Water"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৪৩"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-2",
+   "body": "A wire 0.48m long and 0.12mm in diameter has a resistance of 15 ohm. What is the resistivity of its material?",
+   "options": [
+    "$4.63\\times 10^{-2}$ Ωm",
+    "$5.53\\times 10^{-3}$ Ωm",
+    "$3.53\\times 10^{-7}$ Ωm",
+    "$2.21\\times 10^{-7}$ Ωm"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৪৫"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-2",
+   "body": "What is the electric field intensity in air at a point 1m from a charge of 100 C?",
+   "options": [
+    "$9\\times 10^{11}$ $NC^{-1}$",
+    "$7\\times 10^{4}$ $NC^{-1}$",
+    "$10\\times 10^{-7}$ $NC^{-1}$",
+    "$5\\times 10^{4}$ $NC^{-1}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৪৫"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-3",
+   "body": "A copper wire of resistance 9 ohm is stretched to three times its length while its volume stays the same. What is its resistance now?",
+   "options": [
+    "3 ohm",
+    "9 ohm",
+    "81 ohm",
+    "27 ohm"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৪৯"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-4",
+   "body": "If the constant of a moving coil galvanometer is $2\\times 10^{-4}$ $A(rad^{-1})$, what current gives a deflection of 54°?",
+   "options": [
+    "$2.88\\times 10^{-2}$ A",
+    "$3.25\\times 10^{-3}$ A",
+    "$1.884\\times 10^{-4}$ A",
+    "$5.221\\times 10^{-3}$ A"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৫১"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-6",
+   "body": "If the angle of a prism is 60° and its minimum deviation is 30°, what is its refractive index?",
+   "options": [
+    "2.26",
+    "3.21",
+    "1.41",
+    "5.25"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৫৭"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-6",
+   "body": "How many images are formed when an object is placed between two plane mirrors at an angle of 60°?",
+   "options": [
+    "Four",
+    "Five",
+    "Seven",
+    "Six"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৫৮"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-10",
+   "body": "By what is the DC produced by a solar cell converted into AC?",
+   "options": [
+    "Rectifier",
+    "Transistor",
+    "Inverter",
+    "Amplifier"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৬৭"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-11",
+   "body": "The explosion of a star in space is called -",
+   "options": [
+    "Medinova",
+    "Rastonova",
+    "Supernova",
+    "Blackonova"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৬৭"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "What is the boiling point of water at the peak of Mount Everest?",
+   "options": [
+    "70°C",
+    "71°C",
+    "79°C",
+    "80°C"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৮৪"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which has the highest melting point?",
+   "options": [
+    "$\\mathrm{MgCl_{2}}$",
+    "NaCl",
+    "$\\mathrm{AlCl_{3}}$",
+    "$\\mathrm{FeCl_{3}}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৮৫"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which are the coinage metals?",
+   "options": [
+    "Na,K,pd",
+    "Mn,Fe,Co",
+    "Cu,Ag,Au",
+    "Zn, Al,Ni"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৮৫"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which is the formula of bauxite?",
+   "options": [
+    "$\\mathrm{NaAlO_{2}}$",
+    "$\\mathrm{Al_{2}O_{3}}$",
+    "$\\mathrm{Al_{2}O_{3}.2H_{2}O}$",
+    "$\\mathrm{Al_{2}O_{3}.5H_{2}O}$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৮৫"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which metals are used to form complex compounds?",
+   "options": [
+    "Transition metals",
+    "Alkali metal",
+    "Alkaline earth metals",
+    "Coinage metals"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৮৫"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "How many kJ of heat are produced when 12 g of graphite carbon is burnt?",
+   "options": [
+    "390.4",
+    "-391",
+    "393.4",
+    "-370.5"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৯২"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "What is the $\\mathrm{pH}$ of tears?",
+   "options": [
+    "6.4-6.7",
+    "5.8-7.0",
+    "4.8-7.5",
+    "6.6-6.9"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৯২"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "Which is the formula of triple superphosphate?",
+   "options": [
+    "$\\mathrm{Ca_{3}(PO_{4})_{2}}$",
+    "$\\mathrm{3Ca(H_{2}PO_{4})_{2}}$",
+    "$\\mathrm{CaH_{4}(PO_{4})_{2}}$",
+    "$\\mathrm{CaH_{4}PO_{4}}$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৯২"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "Which is a negative catalyst?",
+   "options": [
+    "$\\mathrm{Na_{2}SO_{3}}$",
+    "$\\mathrm{MnO_{2}}$",
+    "$\\mathrm{H_{3}PO_{4}}$",
+    "$\\mathrm{As_{2}O_{3}}$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৯২"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "Which of the following gases is a greenhouse gas?",
+   "options": [
+    "$\\mathrm{SO_{2}}$",
+    "$\\mathrm{N_{2}O}$",
+    "$\\mathrm{N_{2}}$",
+    "$\\mathrm{O_{2}}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১০১"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "Which is used as a fire extinguisher?",
+   "options": [
+    "$\\mathrm{CBr_{2}ClF}$",
+    "$\\mathrm{CH_{3}Cl}$",
+    "$\\mathrm{CH_{3}Br}$",
+    "$\\mathrm{CH_{3}CH_{2}Cl}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১০১"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "$\\mathrm{CH_{3}-CH_{2}OH}$--------->?",
+   "options": [
+    "$\\mathrm{CH_{3}COOH}$",
+    "$\\mathrm{H_{2}C=CH_{2}}$",
+    "CH≡CH",
+    "$\\mathrm{CH_{3}CHO}$"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১১৫"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Ethanol does not react with which of the following?",
+   "options": [
+    "$\\mathrm{PCl_{5}}$",
+    "$\\mathrm{CH_{3}COOH}$",
+    "Dilute $\\mathrm{HNO_{3}}$",
+    "HX"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১১৫"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which smells like ripe fruit?",
+   "options": [
+    "Ester",
+    "Carboxylic acid",
+    "Ether",
+    "Alcohol"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১১৬"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which is a non-reducing sugar?",
+   "options": [
+    "Fructose",
+    "Lactose",
+    "Maltose",
+    "Sucrose"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১১৬"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "What is the concentration in moles of a 10% $\\mathrm{Na_{2}CO_{3}}$ solution?",
+   "options": [
+    "1",
+    "0.94",
+    "1.2",
+    "1.5"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১২৬"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "If the specific gravity of $\\mathrm{98\\%H_{2}SO_{4}}$ is 1.85, what is its normality?",
+   "options": [
+    "18",
+    "20",
+    "30",
+    "36"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১২৬"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "How many oxidation numbers does nitrogen show?",
+   "options": [
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১২৬"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "If 4 ml of 0.1 M sodium hydroxide solution is added to 10 ml of 0.1 M acetic acid solution, what is the pH of the resulting solution?",
+   "options": [
+    "3.38",
+    "4.42",
+    "3.51",
+    "4.58"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১২৬"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "What is the valency of iron in the compound $\\mathrm{K_{4}[Fe(CN)_{6}]}$?",
+   "options": [
+    "4",
+    "2",
+    "3",
+    "5"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১২৬"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "If the empirical formula of a compound is $\\mathrm{CH_{2}Cl}$ and its molecular weight is 99, which of the following is its molecular formula?",
+   "options": [
+    "$\\mathrm{CH_{2}Cl_{2}}$",
+    "$\\mathrm{C_{4}H_{8}Cl_{4}}$",
+    "$\\mathrm{C_{2}H_{4}Cl_{2}}$",
+    "$\\mathrm{C_{3}H_{6}Cl_{3}}$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১২৬"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-2",
+   "body": "What is the angle between the vectors 2i+3k and 5i?",
+   "options": [
+    "0°",
+    "45°",
+    "90°",
+    "Blank"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৩৩"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "What are the coordinates of the point where the line $x+y-1=0$ cuts the x-axis?",
+   "options": [
+    "(0,1)",
+    "(1,1)",
+    "(0,2)",
+    "(1,0)"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৪১"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "What is the area in square units of the triangle that the line $x+y=4$ forms with the axes?",
+   "options": [
+    "1",
+    "2",
+    "4",
+    "8"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৪২"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-4",
+   "body": "What does the polar equation $r=a$ become in Cartesian form?",
+   "options": [
+    "$x^{2} + y^{2} = a^{2}$",
+    "$x^{2} + y^{2} = a$",
+    "$x^{2}$ − $y2 = 0$",
+    "$x^{2}$ − $y^{2} = r^{2}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৪৫"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-4",
+   "body": "If the circle $x^{2}+y^{2}+3x+6y+c=0$ touches the y-axis, what is the value of c?",
+   "options": [
+    "9",
+    "-9",
+    "36",
+    "-36"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৪৫"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-5",
+   "body": "Dipanwita has seven friends. In how many ways can she invite one or more of them?",
+   "options": [
+    "127",
+    "67",
+    "154",
+    "120"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৪৮"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-7",
+   "body": "In ∆ABC, which is the value of cos(B+C)?",
+   "options": [
+    "sinA",
+    "-sinA",
+    "CosA",
+    "-cosA"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৫৪"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-9",
+   "body": "For what value of x will the slope of the curve $y=x-x^{2}$ be zero?",
+   "options": [
+    "2/3",
+    "2",
+    "3/2",
+    "1/2"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৬৭"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-3",
+   "body": "If ω is a cube root of unity, what is the value of $\\omega^{3(m+2)}$?",
+   "options": [
+    "0",
+    "-1",
+    "1",
+    "ω"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৭৬"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-4",
+   "body": "What is the sum of the roots of the equation $x^{3}+2x^{2}+3x+4=0$?",
+   "options": [
+    "2",
+    "3",
+    "-2",
+    "1"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৮০"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-5",
+   "body": "Which is the coefficient of $x^{3}$ in the expansion of $(1+X)^{-3}$?",
+   "options": [
+    "-10",
+    "6",
+    "-6",
+    "10"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৮৪"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-5",
+   "body": "Which is the value of ${}^{n}C_{0}+{}^{n}C_{1}+{}^{n}C_{2}+....{}^{n}C_{n}$?",
+   "options": [
+    "$2^{n}+n$",
+    "$2^{n}$",
+    "$2^{n}+1$",
+    "0"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৮৪"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-8",
+   "body": "What is the moment of a force F about any point on its line of action?",
+   "options": [
+    "0",
+    "F",
+    "2F",
+    "5F"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৯২"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-10",
+   "body": "A student's SSC and HSC GPA total is 9.5, and the probability of being admitted to this university is 1/3. What is the probability of not being admitted?",
+   "options": [
+    "0",
+    "1",
+    "1/2",
+    "2/3"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৯৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "With which enzyme is DNA cut?",
+   "options": [
+    "Ligase",
+    "Restriction",
+    "Zymase",
+    "Kinase"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২০২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-4",
+   "body": "The germ of anthrax in cattle is a kind of _",
+   "options": [
+    "Bacteria",
+    "Fungus",
+    "Algae",
+    "Virus"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২১১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "Gossypium herbaceum is the scientific name of which plant?",
+   "options": [
+    "Peanut",
+    "Okra",
+    "Cotton",
+    "Mustard"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২২১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "Rauwolfia serpentina is a kind of -",
+   "options": [
+    "Mammal",
+    "A medicinal plant",
+    "Snake",
+    "A woody plant"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২২১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-8",
+   "body": "Areolar is a type of -",
+   "options": [
+    "Muscle tissue",
+    "Nervous tissue",
+    "Connective tissue",
+    "Epithelial tissue"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২২৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-8",
+   "body": "Where is the stem of a water lily?",
+   "options": [
+    "In air",
+    "In water",
+    "In mud",
+    "Partly in air and partly in water"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২২৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "Which colour is used most during photosynthesis?",
+   "options": [
+    "Red",
+    "Yellow",
+    "Orange",
+    "Violet"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৩১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "The biological process in which pyruvic acid is completely oxidised is called -",
+   "options": [
+    "Aerobic respiration",
+    "Anaerobic respiration",
+    "Combustion",
+    "Synthesis"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৩১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-10",
+   "body": "In which plant are seeds found without fruit?",
+   "options": [
+    "Banana",
+    "Rice",
+    "Cashew nut",
+    "Thuja"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৩৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-11",
+   "body": "In which are plasmids found?",
+   "options": [
+    "In mango trees",
+    "In fungi",
+    "In viruses",
+    "In bacteria"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৩৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-11",
+   "body": "What is the main component of a pearl?",
+   "options": [
+    "$SO_{2}$",
+    "$CaSO_{4}$",
+    "$CaCO_{3}$",
+    "NaCl"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৩৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "What is the classification of plants based on similarity of morphology called?",
+   "options": [
+    "Artificial classification",
+    "Natural classification",
+    "Phylogenetic classification",
+    "Synthetic classification"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৪৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-2",
+   "body": "Which is absent in the phylum Cnidaria?",
+   "options": [
+    "Diploblastic",
+    "Radial symmetry",
+    "Coelenteron",
+    "Ostia"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৪৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-3",
+   "body": "Villi are found in -",
+   "options": [
+    "The stomach",
+    "The small intestine",
+    "The oesophagus",
+    "The large intestine"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৫৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-3",
+   "body": "How many pairs of salivary glands do humans have?",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৫৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-9",
+   "body": "What is Mendel's first law called?",
+   "options": [
+    "Law of independent assortment",
+    "Law of segregation",
+    "Homozygous law",
+    "Heterozygous law"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৬৯"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-10",
+   "body": "Meningitis is a disease of which organ?",
+   "options": [
+    "Throat",
+    "Stomach",
+    "Pancreas",
+    "Brain"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৬৯"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-11",
+   "body": "Which group is the universal donor?",
+   "options": [
+    "O",
+    "A",
+    "B",
+    "AB"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৭৩"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Which one is an adjective?",
+   "options": [
+    "Badly",
+    "quickly",
+    "lonely",
+    "wholly"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৭৪"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "I called .......... him at his office.",
+   "options": [
+    "On",
+    "After",
+    "About",
+    "For"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৭৯"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Which one of the following words has one meaning is singular and a different meaning in plural?",
+   "options": [
+    "Advice",
+    "Bank",
+    "Beauty",
+    "Protection"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৮১"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "A verb that is active in form but passive in sense is known as -",
+   "options": [
+    "Causative",
+    "inchoate",
+    "reflexive",
+    "quasi passive verb"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৮৯"
+  }
+ ]
+}

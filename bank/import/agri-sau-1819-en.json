@@ -1,0 +1,914 @@
+{
+ "set": {
+  "id": "agri-sau-1819-en",
+  "uni": "agri",
+  "unit": "SAU",
+  "year": 2018,
+  "label": "Sher-e-Bangla Agricultural University (SAU) 2018-19",
+  "source": "Agri, BAU, CVASU, SAU, SylaU Question Bank (students.bd)",
+  "origin": "past",
+  "live": true,
+  "pattern": {
+   "lang": "en"
+  }
+ },
+ "questions": [
+  {
+   "subject": "phy",
+   "chapter": "p1-3",
+   "body": "What force must be applied to a body weighing 600 newtons to give it an acceleration of 0.7 m/s?",
+   "options": [
+    "43",
+    "55",
+    "75",
+    "77"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৭"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-3",
+   "body": "A body is dropped from a height of 200 metres. At the same time another body is thrown upward from the ground at 100 m/s. Where will the two bodies meet?",
+   "options": [
+    "9 metres",
+    "10 metres",
+    "180.4 metres",
+    "19 metres"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৭"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "A particle of mass m moves with uniform speed along a circular path of radius r. How much work does the centripetal force do on the particle in one full revolution?",
+   "options": [
+    "0",
+    "$2mnv^{2}$",
+    "$20mnv^{2}$",
+    "$5mnv^{2}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১২"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "A car weighing 1000 kg starting from rest reaches a velocity of 20 m/s in 10 seconds. How many newtons of force were applied to the car?",
+   "options": [
+    "100",
+    "2",
+    "20",
+    "blank"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১২"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "A wheel turns 200 times in 4 minutes 10 seconds and travels 500 metres. What is the linear velocity of a particle on its rim?",
+   "options": [
+    "5 m/s",
+    "2 m/s",
+    "2.5 m/s",
+    "3 m/s"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৩"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "On which of the following does the moment of inertia of a body not depend?",
+   "options": [
+    "Mass",
+    "Angular velocity",
+    "Size",
+    "Axis"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৩"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "body": "An electric motor can lift 1000 kg of water to the roof of a building 10 metres high in 1 minute 40 seconds. What is the power of the motor in watts?",
+   "options": [
+    "1000W",
+    "98W",
+    "980W",
+    "100W"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৮"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "body": "How many joules of work will a 6 watt motor do in 1 minute?",
+   "options": [
+    "6",
+    "360",
+    "60",
+    "3200"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৮"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-7",
+   "body": "The cross-sectional area of a wire is 0.003 $\\mathrm{m^{2}}$. If the breaking stress is $3.675\\times 10^{5}$ $N/m^{2}$, what is the breaking load?",
+   "options": [
+    "$\\mathrm{10^{2}kg}$",
+    "$10^{2}$ newton",
+    "9.8 $\\mathrm{\\times 10^{2}kg}$",
+    "$9.8\\times 10^{2}$ newton"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৫"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-10",
+   "body": "The value of gamma for oxygen gas is -",
+   "options": [
+    "1.4",
+    "1.67",
+    "1.33",
+    "1.28"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৩৫"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "A Carnot engine works between 27°C and 327°C. What is its efficiency?",
+   "options": [
+    "10%",
+    "50%",
+    "40%",
+    "75%"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৩৮"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-4",
+   "body": "How many times the geometric length is the magnetic length?",
+   "options": [
+    "0.1",
+    "0.5",
+    "0.65",
+    "0.85"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৫০"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-5",
+   "body": "The mutual inductance of two coils of wire is 0.1 H. If the current in one coil rises from 50 mA to 450 mA in 10 ms, what is the average emf induced in the second coil during this time?",
+   "options": [
+    "0.4 V",
+    "8 V",
+    "4 V",
+    "0.8 V"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৫১"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-6",
+   "body": "If the refractive indices of water and glass relative to air are 4/3 and 3/2, what is the refractive index of air relative to glass?",
+   "options": [
+    "4/3",
+    "8/9",
+    "2",
+    "3/2"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৫৩"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-7",
+   "body": "What is the speed of light in vacuum in m/s?",
+   "options": [
+    "$3\\times 10^{8}$ m/s",
+    "$3\\times 10^{10}m/s$",
+    "$3\\times 10^{11}m/s$",
+    "$3\\times 10^{12}m/s$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৫৮"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-9",
+   "body": "How many kWh of energy are released from 1kg of uranium?",
+   "options": [
+    "$2.29\\times 10^{7}$",
+    "$3.92\\times 10^{7}$",
+    "$5.25\\times 10^{7}$",
+    "$9.32\\times 10^{7}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৬৩"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "Which gives a brick-red colour in the flame test?",
+   "options": [
+    "$\\mathrm{Sn^{2+}}$",
+    "$\\mathrm{Ba^{2+}}$",
+    "$\\mathrm{Ca^{2+}}$",
+    "$\\mathrm{Ra^{2+}}$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৬৯"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "What is the full form of HPLC?",
+   "options": [
+    "High pure liquid column",
+    "High Performance liquid column",
+    "High performance liquid chromatography",
+    "Higher performance liquid chromatography"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৬৯"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "The behaviour of which could Rutherford not explain with his atomic model?",
+   "options": [
+    "Electron",
+    "Proton",
+    "Neutron",
+    "Neutrino"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৬৯"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which molecule has the highest dipole moment?",
+   "options": [
+    "$\\mathrm{CH_{3}Cl}$",
+    "$\\mathrm{CH_{3}Br}$",
+    "$\\mathrm{CH_{3}F}$",
+    "$\\mathrm{CH_{3}I}$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৭৫"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which is a giant molecule?",
+   "options": [
+    "$\\mathrm{SiO_{2}}$",
+    "$\\mathrm{CO_{2}}$",
+    "$\\mathrm{MnO_{2}}$",
+    "$\\mathrm{Cr_{2}O_{3}}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৭৫"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "Which forms the solution with the lowest pH when mixed with water?",
+   "options": [
+    "$\\mathrm{CH_{3}COCl}$",
+    "$\\mathrm{CH_{3}COOH}$",
+    "$\\mathrm{C_{6}H_{5}OH}$",
+    "$\\mathrm{CH_{3}COOCH_{3}}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৮৬"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "The pH of a dilute HCl solution is 3.0. If the solution is diluted 10 times more, the pH will be?",
+   "options": [
+    "0.3",
+    "2.0",
+    "4.0",
+    "13.0"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৮৬"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "What is the pH of a 0.005 M $\\mathrm{H_{2}SO_{4}}$ solution?",
+   "options": [
+    "2.3",
+    "2",
+    "5",
+    "3.2"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৮৬"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "In the presence of which catalyst is toluene oxidised to give benzoic acid?",
+   "options": [
+    "$\\mathrm{V_{2}O_{5}}$",
+    "$\\mathrm{AlCl_{3}}$",
+    "Pt",
+    "Ni"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৮৬"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "If 6g of urea is dissolved in 90g of water, what is the mole fraction of the solvent?",
+   "options": [
+    "0.019",
+    "0.98",
+    "0.14",
+    "0.78"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৯৫"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "The acceptable level of arsenic in our body is -",
+   "options": [
+    "0.01ppm",
+    ">0.01ppm",
+    "0.05ppm",
+    "<0.05ppm"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৯৫"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "Which is responsible for acid rain?",
+   "options": [
+    "Ethanoic acid vapour",
+    "Oxides of nitrogen and sulfur",
+    "Ammonia gas",
+    "HCl vapour"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৯৬"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "With what does a ketone react?",
+   "options": [
+    "2,4-dinitrophenylhydrazine",
+    "Tollens' reagent",
+    "Fehling's solution",
+    "All"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১০৩"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which reagent is used to make acetone from isopropyl alcohol?",
+   "options": [
+    "HCl/ $\\mathrm{ZnCl_{2}}$",
+    "$\\mathrm{Na_{2}Cr_{2}O_{7}/}$ $\\mathrm{H_{2}SO_{4}}$",
+    "NaOH",
+    "$\\mathrm{LiAlH_{4}}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১০৩"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Chemically, oils and fats are _",
+   "options": [
+    "Hydrocarbon",
+    "Alcohol",
+    "Polymer",
+    "Ester"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১০৪"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "What is the molar concentration of a 5% aqueous solution of NaOH?",
+   "options": [
+    "5.0 M",
+    "1.25 M",
+    "0.5 M",
+    "1.0 M"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১১৮"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "How much chloride ion is there in 0.5 mole of calcium chloride?",
+   "options": [
+    "$5.02\\times 10^{23}$",
+    "$6.02\\times 10^{23}$",
+    "$4.02\\times 10^{23}$",
+    "$3.02\\times 10^{23}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১১৮"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "How many carbon atoms are there in 18gm of glucose?",
+   "options": [
+    "$6.0\\times 10^{22}$",
+    "$3.6\\times 10^{23}$",
+    "$6.0\\times 10^{24}$",
+    "3.6×10"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১১৮"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-5",
+   "body": "Which cannot be recycled?",
+   "options": [
+    "Aluminium",
+    "Paper",
+    "Copper",
+    "Leather"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১২৯"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "If the Cartesian coordinates of a point are $(-1,-\\sqrt{3})$ and its polar coordinates are (r,θ), what is the value of r?",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৩৫"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "For the three points A(1, 2), B(-3,2) and C(0,0), what is the distance of A from the origin?",
+   "options": [
+    "$\\sqrt{3}$",
+    "$\\sqrt{5}$",
+    "$\\sqrt{7}$",
+    "$\\sqrt{2}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৩৫"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "What is the distance between the two straight lines 5x+12y - 23 = 0 and $5x + 12y + 29 = 0$?",
+   "options": [
+    "2",
+    "4",
+    "3",
+    "5"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৩৫"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "A straight line makes an angle of 225° with the x-axis. If its intercept on the y-axis is 2, what is its equation?",
+   "options": [
+    "$y=2-x$",
+    "$y=x-2$",
+    "$y=x+2$",
+    "$y=x$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৩৫"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-4",
+   "body": "If the diameter of a circle is doubled, by what factor will its area increase?",
+   "options": [
+    "16",
+    "17",
+    "18",
+    "19"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৪৩"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-7",
+   "body": "If $y=2sin90°$, what is the value of y?",
+   "options": [
+    "1",
+    "3",
+    "4",
+    "2"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৪৯"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-3",
+   "body": "The square root of - 2i is -",
+   "options": [
+    "±(1-i)",
+    "(1-i)",
+    "-2i",
+    "2i"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৭৪"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-3",
+   "body": "If ω is a complex cube root of unity, what is the value of $(1-\\omega )(1-\\omega^{2})(1-\\omega^{4})(1-\\omega^{8})$?",
+   "options": [
+    "18",
+    "6",
+    "9",
+    "-9"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৭৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "Which is not a function of the lysosome -",
+   "options": [
+    "Making keratin",
+    "Autolysis",
+    "Suicide",
+    "Storing protein"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৯৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "Which is not a stop codon -",
+   "options": [
+    "AUG",
+    "UAA",
+    "UAG",
+    "UUGA"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৯৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "What is the functional unit of DNA called?",
+   "options": [
+    "Cistron",
+    "Recon",
+    "Complon",
+    "Pentose"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৯৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "What is not obtained after the hydrolysis of nucleic acid -",
+   "options": [
+    "Pentose sugar",
+    "Nitrogenous base",
+    "Phosphoric acid",
+    "DNA"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৯৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-3",
+   "body": "In the cell membrane, protein is not present as ----.",
+   "options": [
+    "A structural component",
+    "An enzyme",
+    "A carrier",
+    "A water absorber"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২০৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-4",
+   "body": "Which is not a disease caused by a virus?",
+   "options": [
+    "Rabies",
+    "Typhoid",
+    "Dengue",
+    "Polio"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২০৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "In which does double fertilisation not take place?",
+   "options": [
+    "Ephedra",
+    "Cycas",
+    "Rice",
+    "Peanut"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২১৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "An example of a cymose inflorescence is -",
+   "options": [
+    "Marigold",
+    "Hibiscus",
+    "Sunflower",
+    "Cosmos"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২১৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "Which is not a hypogynous flower -",
+   "options": [
+    "Mustard",
+    "Rice",
+    "Hibiscus",
+    "Pumpkin"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২১৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "The organ in chordates that changes into the thyroid gland is -",
+   "options": [
+    "Coelenteron",
+    "Endostyle",
+    "Choanocyte",
+    "Radula"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৪১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "Which of the following is a eucoelomate?",
+   "options": [
+    "Mollusca",
+    "Hydra",
+    "Nematoda",
+    "Liver fluke"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৪১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-2",
+   "body": "How long after the larval stage of the rohu fish are the gill arches seen?",
+   "options": [
+    "6 hours",
+    "9 hours",
+    "24 hours",
+    "36 hours"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৪৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-3",
+   "body": "Which is true of bile?",
+   "options": [
+    "It has no enzymes",
+    "It has hormones",
+    "It is part of trypsin",
+    "It digests protein"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৪৯"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "body": "Which is not a function of platelets?",
+   "options": [
+    "Making a haemostatic plug",
+    "Rebuilding the endothelial lining",
+    "Producing heparin",
+    "Producing serotonin"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৫৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "body": "Which is not a type of angioplasty?",
+   "options": [
+    "Coronary stent",
+    "Atherectomy",
+    "Balloon angioplasty",
+    "Coronary artery bypass grafting"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৫৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-7",
+   "body": "Which is not a facial bone -",
+   "options": [
+    "Ethmoid",
+    "Mandible",
+    "Vomer",
+    "Palatine"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৬১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "Which is not a purely sensory nerve?",
+   "options": [
+    "Trigeminal",
+    "Auditory",
+    "Olfactory",
+    "Optic"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৬৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "Which is the organ of balance?",
+   "options": [
+    "Utriculus",
+    "Sacculus",
+    "Organ of Corti",
+    "Cochlea"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৬৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-9",
+   "body": "In which year was the first test-tube baby of Bangladesh born?",
+   "options": [
+    "2001",
+    "2010",
+    "2011",
+    "2005"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৬৮"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-3",
+   "body": "This is the school _",
+   "options": [
+    "I used to go",
+    "I used to go to",
+    "I go",
+    "I am going"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৭৫"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-3",
+   "body": "Abid felt at sea because.......",
+   "options": [
+    "he was sick of his job",
+    "he was enjoying salling",
+    "it was his first day at university",
+    "he was out of his office"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৭৫"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Change into indirect speech- He said, \"The train reached at nine.\"",
+   "options": [
+    "He said that the train has reached at nine",
+    "He said that the train had reached at nine",
+    "He said that the train reaches at nine",
+    "He said that the train have reach at nine"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৮০"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Fill in the blank-\" My friend lives ..........the Tajmohal road\"",
+   "options": [
+    "in",
+    "on",
+    "at",
+    "after"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৮২"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "You should have informed us ...... the issue.",
+   "options": [
+    "about",
+    "to",
+    "Of",
+    "with"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৮২"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "Which one is correct?",
+   "options": [
+    "Heterogenius",
+    "Heterogeneous",
+    "Heteroganius",
+    "Heteroginious"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৮৭"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Choose the passive form of \"Who will pay him\"?",
+   "options": [
+    "Who will be paid him",
+    "Who would be paid him",
+    "Whom he will be paid",
+    "By whom will he be paid"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৮৯"
+  }
+ ]
+}

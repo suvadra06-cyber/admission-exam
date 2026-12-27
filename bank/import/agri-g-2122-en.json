@@ -1,0 +1,1018 @@
+{
+ "set": {
+  "id": "agri-g-2122-en",
+  "uni": "agri",
+  "unit": "Agri",
+  "year": 2021,
+  "label": "Agri Cluster 2021-22",
+  "source": "Agri, BAU, CVASU, SAU, SylaU Question Bank (students.bd)",
+  "origin": "past",
+  "live": true,
+  "pattern": {
+   "lang": "en"
+  }
+ },
+ "questions": [
+  {
+   "subject": "phy",
+   "chapter": "p1-1",
+   "body": "1 light year =?",
+   "options": [
+    "$3\\times 10^{8}$ km",
+    "$9.46\\times 10^{12}$ km",
+    "$2.46\\times 10^{12}$ km",
+    "$5.46\\times 10^{12}$ km"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৩"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "What is the angle between action and reaction?",
+   "options": [
+    "0°",
+    "90°",
+    "180°",
+    "360°"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১১"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "The ratio of the angular velocities of the second, minute and hour hands of a clock is -",
+   "options": [
+    "720:60:1",
+    "1:60:720",
+    "1:12:720",
+    "720:12:1"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১১"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "A force of 10N is inclined at 120° to another unknown force. Their resultant is at 90° to the unknown force. The magnitude of the unknown force is -",
+   "options": [
+    "8N",
+    "7N",
+    "6N",
+    "5N"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১১"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "Which is the relation between linear acceleration and angular acceleration?",
+   "options": [
+    "α=ra",
+    "$a=\\alpha^{2}/r$",
+    "r=a/α",
+    "aαr=1"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১১"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "A fan turns 30 times per minute. What is its angular velocity?",
+   "options": [
+    "π $\\mathrm{rads^{-1}}$",
+    "2π $\\mathrm{rads^{-1}}$",
+    "15π $\\mathrm{rads^{-1}}$",
+    "60π $\\mathrm{rads^{-1}}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১১"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "body": "What is the gravitational unit of work?",
+   "options": [
+    "kgm",
+    "Nm",
+    "$\\mathrm{Nm^{2}}$",
+    "$Kgm^{2}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৮"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-8",
+   "body": "A simple pendulum 50cm long makes 40 oscillations per minute. If its length is made 200cm, how long will it take to make 60 oscillations?",
+   "options": [
+    "180s",
+    "120s",
+    "80s",
+    "20s"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৮"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-10",
+   "body": "At constant pressure the temperature and volume of a gas are 30° and 10L respectively. If the temperature on the Celsius scale is doubled, by what factor will its volume change?",
+   "options": [
+    "1.5",
+    "0.5",
+    "2",
+    "1.1"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৩৪"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-10",
+   "body": "At constant pressure, at what temperature will the root mean square velocity of a gas be half of its root mean square velocity at standard temperature and pressure?",
+   "options": [
+    "68.25K",
+    "273K",
+    "1092K",
+    "34.125K"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৩৪"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-10",
+   "body": "At normal temperature and pressure the value of R is -",
+   "options": [
+    "8.31 $JK^{-1}mol^{-1}$",
+    "8.31 $KJ^{-1}mol^{-1}$",
+    "8.31 $JK^{-1}mol$",
+    "8.31 $J^{-1}Kmol^{-1}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৩৪"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "What is the value of γ for Ne gas?",
+   "options": [
+    "1.33",
+    "1.40",
+    "1.67",
+    "1.76"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৩৭"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "The temperature of a cup of water is lowered from 100° to 35°. What is the change on the Fahrenheit scale?",
+   "options": [
+    "117°F",
+    "122°F",
+    "273°F",
+    "98°F"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৩৭"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "The change in entropy in a Carnot cycle is -",
+   "options": [
+    "Less than zero",
+    "Zero",
+    "Greater than zero",
+    "Infinite"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৩৭"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-7",
+   "body": "What is the wavelength range of visible light?",
+   "options": [
+    "$(8-4)*10^{-7}$ m",
+    "$(7-4)*10^{-7}$ m",
+    "$(10-4)*10^{-10}$ m",
+    "$(4-1)*10^{-7}$ m"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৫৮"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-7",
+   "body": "Which of the following colours of light has the longest wavelength?",
+   "options": [
+    "Blue",
+    "Yellow",
+    "Violet",
+    "Orange"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৫৮"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-10",
+   "body": "Which is the decimal number for the binary number $(10111)_{2}$?",
+   "options": [
+    "$(22)_{10}$",
+    "$(23)_{10}$",
+    "$(18)_{10}$",
+    "$(30)_{10}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৬৫"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-10",
+   "body": "What is the number after $(99)_{16}$?",
+   "options": [
+    "$(9A)_{16}$",
+    "$(A9)_{16}$",
+    "$(AA)_{16}$",
+    "$(FF)_{16}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৬৫"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "The solubility of which will decrease when pressure decreases?",
+   "options": [
+    "Nacl",
+    "$\\mathrm{CO_{2}}$",
+    "$\\mathrm{CCl_{4}}$",
+    "$\\mathrm{Na_{2}SO_{4}}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৬৮"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "The electron density of which orbital is the highest?",
+   "options": [
+    "2p",
+    "1s",
+    "2s",
+    "3s"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৭৪"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which is more stable?",
+   "options": [
+    "$d^{5}s^{2}$",
+    "$d^{9}s^{2}$",
+    "$d^{10}s^{1}$",
+    "$f^{13}s^{2}$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৭৪"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which of the following has hydrogen bonding?",
+   "options": [
+    "$\\mathrm{H_{2}S}$",
+    "$\\mathrm{NH_{3}}$",
+    "$\\mathrm{CH_{4}}$",
+    "HI"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৭৪"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which of the following elements has the highest electron affinity?",
+   "options": [
+    "N",
+    "Cl",
+    "O",
+    "F"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৭৫"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "The concentration of pure water is (mole/litre) -",
+   "options": [
+    "35.5",
+    "1.0",
+    "55.5",
+    "18.0"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৮৬"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "How many litres of $\\mathrm{CO_{2}}$ gas are produced at STP when 10g of pure $\\mathrm{CaCO_{3}}$ is heated?",
+   "options": [
+    "0.224",
+    "2.24",
+    "22.4",
+    "224.0"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৯৪"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "Which gives $\\mathrm{OH^{-}}$ ions in aqueous solution?",
+   "options": [
+    "Al $\\mathrm{(OH)_{3}}$",
+    "$\\mathrm{Fe(OH)_{3}}$",
+    "Cr $\\mathrm{(OH)_{3}}$",
+    "$\\mathrm{NH_{4}OH}$"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৯৫"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "Which pair of gases has the same rate of diffusion?",
+   "options": [
+    "$\\mathrm{CO_{2}}$ & $\\mathrm{NO_{2}}$",
+    "$\\mathrm{CO_{2}}$ & $\\mathrm{N_{2}O}$",
+    "CO & $\\mathrm{N_{2}O}$",
+    "$\\mathrm{N_{2}O}$ & $\\mathrm{NO_{2}}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৯৫"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which is an electrophile?",
+   "options": [
+    "$\\mathrm{NH_{3}}$",
+    "$\\mathrm{H_{2}O}$",
+    "$\\mathrm{OH^{-}}$",
+    "$\\mathrm{AlCl_{3}}$"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১০২"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "How many sigma bonds are there in benzene?",
+   "options": [
+    "10",
+    "12",
+    "14",
+    "16"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১০২"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which of the following is a strong acid?",
+   "options": [
+    "$\\mathrm{CH_{3}COOH}$",
+    "$\\mathrm{CF_{3}COOH}$",
+    "$\\mathrm{CCl_{3}COOH}$",
+    "$\\mathrm{CBr_{3}COOH}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১০২"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "If the concentration of glucose in blood is $2\\times 10^{-3}$ M, what is its value in ppm?",
+   "options": [
+    "180",
+    "360",
+    "120",
+    "340"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১১৬"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "How many grams of NaOH are there in 100 ml of a 5% NaOH solution?",
+   "options": [
+    "5",
+    "25",
+    "40",
+    "50"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১১৬"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-4",
+   "body": "How much electricity is needed to produce 1 mol of $\\mathrm{H_{2}}$ gas at the cathode?",
+   "options": [
+    "1F",
+    "2F",
+    "3F",
+    "4F"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১২৬"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "What are the Cartesian coordinates of the point $(\\sqrt{3},π/3)$?",
+   "options": [
+    "$(3,\\sqrt{3})$",
+    "$(2,\\sqrt{2})$",
+    "$(2/3,2/\\sqrt{3})$",
+    "$(\\sqrt{3}/2,3/2)$"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৩৪"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "What is the slope of a line perpendicular to the line 5x+2y-8=0?",
+   "options": [
+    "-5/2",
+    "-2/5",
+    "2/5",
+    "5/2"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৩৪"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "What is the distance between the straight lines $4x-3y+12=0$ and $4x-3y+3=0$?",
+   "options": [
+    "5/9 units",
+    "9/5 units",
+    "7/5 units",
+    "5/7 units"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৩৪"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-4",
+   "body": "A circle with centre (4,3) touches the circle $x^{2}+y^{2}=9$ externally. What is its diameter?",
+   "options": [
+    "2",
+    "5",
+    "8",
+    "3"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৪২"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-9",
+   "body": "For which value of x will the slope of the curve $y=x+1/x$ be zero?",
+   "options": [
+    "1",
+    "+1",
+    "+3/2",
+    "+2"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৫৮"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-9",
+   "body": "What is the minimum value of $2x^{2}-x+2$?",
+   "options": [
+    "2",
+    "15/8",
+    "3/8",
+    "17/8"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৫৮"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-9",
+   "body": "If $y=e^{-x}$, which is $y_{5}$?",
+   "options": [
+    "$-e^{-x}$",
+    "$e^{-x}$",
+    "$-5e^{-x}$",
+    "$5e^{-x}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৫৮"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-4",
+   "body": "For which value of k will the roots of the equation $x^{2}+kx+1=0$ be complex?",
+   "options": [
+    "-4<k",
+    "-1<k<1",
+    "-2<k<2",
+    "0<k<1"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৭৭"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-7",
+   "body": "$\\cot  (\\sin^{-1} 1/2)=$?",
+   "options": [
+    "$1/\\sqrt{3}$",
+    "$2/\\sqrt{3}$",
+    "$\\sqrt{3}$",
+    "$\\sqrt{3}/2$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৮৭"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-7",
+   "body": "$\\sin  \\cot^{-1} \\tan  \\cos^{-1} 3/5=$?",
+   "options": [
+    "4/3",
+    "3/4",
+    "3/5",
+    "4/5"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৮৭"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-7",
+   "body": "cosec θ+ cot θ=$\\sqrt{3}$, then what's the value of θ?",
+   "options": [
+    "π/6",
+    "π/3",
+    "π/4",
+    "2π/3"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৮৭"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-8",
+   "body": "If the resultant of two equal forces equals each of the forces, what is the angle between them?",
+   "options": [
+    "0°",
+    "30°",
+    "120°",
+    "60°"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৯১"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-8",
+   "body": "Three like parallel forces 2, 2 and p act at the three vertices of triangle ABC. If their resultant passes through the centroid of the triangle, the value of p is -",
+   "options": [
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৯১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-2",
+   "body": "The time spent in the synthesis phase of the cell cycle is -",
+   "options": [
+    "10-20%",
+    "30-40%",
+    "30-50%",
+    "70-90%"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২০৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-2",
+   "body": "Where does meiosis take place in a sporophytic plant?",
+   "options": [
+    "Somatic cell",
+    "Reproductive cell",
+    "Reproductive mother cell",
+    "In the zygote"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২০৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "Which is the fruit of the family Poaceae?",
+   "options": [
+    "Siliqua",
+    "Capsule",
+    "Caryopsis",
+    "Lomentum"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২১৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "Which plant has trimerous flowers?",
+   "options": [
+    "Hibiscus",
+    "Rice",
+    "Tomato",
+    "Tulip"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২১৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-8",
+   "body": "What is the outer covering of a root called?",
+   "options": [
+    "Epidermis",
+    "Epiblema",
+    "Hypodermis",
+    "Cortex"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২২১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-8",
+   "body": "What is the ground tissue of a leaf called?",
+   "options": [
+    "Pith",
+    "Cortex",
+    "Mesophyll",
+    "Pericycle"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২২১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-8",
+   "body": "Which is absent in the vascular bundle of a maize stem?",
+   "options": [
+    "Epidermis",
+    "Xylem",
+    "Phloem",
+    "Cambium"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২২১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-8",
+   "body": "Which has structurally weak vascular tissue?",
+   "options": [
+    "Water lily",
+    "Sundari",
+    "Hibiscus",
+    "Rice"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২২১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "Which ion has the slowest rate of absorption?",
+   "options": [
+    "Na+",
+    "K+",
+    "Mg++",
+    "Ca++"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২২৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "Which light speeds up the opening of stomata?",
+   "options": [
+    "Red",
+    "Blue",
+    "Yellow",
+    "Orange"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২২৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "Which is the tricarboxylic acid cycle?",
+   "options": [
+    "Glycolysis",
+    "Krebs cycle",
+    "C3 cycle",
+    "C4 cycle"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২২৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "Which chemical links glycolysis and the Krebs cycle?",
+   "options": [
+    "Citric acid",
+    "Pyruvic acid",
+    "Acetyl CoA",
+    "Oxaloacetic acid"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২২৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "Which accepts the hydrogen released in the citric acid cycle?",
+   "options": [
+    "GTP",
+    "ATP",
+    "NADP",
+    "FAD"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২২৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-10",
+   "body": "What is the process of forming an embryo from a male gamete without fertilisation called?",
+   "options": [
+    "Agamospermy",
+    "Apogamy",
+    "Apospory",
+    "Androgenesis"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৩১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-10",
+   "body": "What is the union of one male gamete and one egg in the embryo sac called?",
+   "options": [
+    "Chalazogamy",
+    "Syngamy",
+    "Porogamy",
+    "Mesogamy"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৩১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "What are the cells formed by cleavage called?",
+   "options": [
+    "Blastula",
+    "Blastomeres",
+    "Blastocyst",
+    "Blastocoel"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৪১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "In which animal is a heart with four complete chambers seen?",
+   "options": [
+    "Turtle",
+    "Crocodile",
+    "Lizard",
+    "Snake"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৪১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-2",
+   "body": "In which river of Bangladesh do rohu fish breed naturally?",
+   "options": [
+    "Buriganga",
+    "Surma",
+    "Halda",
+    "Jamuna"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৪৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-3",
+   "body": "Which type of food does the enzyme lactase digest?",
+   "options": [
+    "Fat",
+    "Vitamin",
+    "Protein",
+    "Carbohydrate"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৪৯"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-3",
+   "body": "What is the name of the largest gland of the body?",
+   "options": [
+    "Liver",
+    "Pancreas",
+    "Thyroid",
+    "Pituitary"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৪৯"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "body": "What is the battery of an artificial pacemaker made of?",
+   "options": [
+    "Cadmium",
+    "Lithium",
+    "Aluminium",
+    "Uranium"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৫৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "body": "The process of making which of the following is called erythropoiesis?",
+   "options": [
+    "Red blood cells",
+    "Plasma",
+    "White blood cells",
+    "Platelets"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৫৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "body": "Which of the following produces bilirubin?",
+   "options": [
+    "Red blood cells",
+    "Platelets",
+    "White blood cells",
+    "Plasma"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৫৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "body": "Which is not needed for blood clotting?",
+   "options": [
+    "Prothrombin",
+    "Platelets",
+    "Fibrinogen",
+    "Hormone"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৫৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "body": "Where do the coronary arteries supply blood?",
+   "options": [
+    "To the head",
+    "To the heart",
+    "To the reproductive organs",
+    "In the liver"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৫৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-11",
+   "body": "Which of the following genotypes will produce the largest number of gametes?",
+   "options": [
+    "aaRr",
+    "AaRr",
+    "AaRR",
+    "Aarr"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৭০"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-11",
+   "body": "What is the phenotypic ratio of the F2 generation in codominance?",
+   "options": [
+    "1:2:1",
+    "2:1",
+    "4:1",
+    "3:1"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৭০"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-3",
+   "body": "He hates------------------------kept------------------------.",
+   "options": [
+    "to be,waiting",
+    "to be,to wait",
+    "to,waiting",
+    "being kept,wait"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৭৫"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "Never----------till tomorrow what you can do today.",
+   "options": [
+    "Put up with",
+    "Put off",
+    "put down",
+    "Put up"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৭৮"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "We need to do more to------ the poor flood victims.",
+   "options": [
+    "reach out to",
+    "live up to",
+    "put up with",
+    "make up for"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৭৯"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "Which one is the incorrect spelling?",
+   "options": [
+    "deportation",
+    "depreciation",
+    "denomination",
+    "denunciation"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৮৭"
+  }
+ ]
+}

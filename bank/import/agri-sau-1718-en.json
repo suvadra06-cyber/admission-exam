@@ -1,0 +1,940 @@
+{
+ "set": {
+  "id": "agri-sau-1718-en",
+  "uni": "agri",
+  "unit": "SAU",
+  "year": 2017,
+  "label": "Sher-e-Bangla Agricultural University (SAU) 2017-18",
+  "source": "Agri, BAU, CVASU, SAU, SylaU Question Bank (students.bd)",
+  "origin": "past",
+  "live": true,
+  "pattern": {
+   "lang": "en"
+  }
+ },
+ "questions": [
+  {
+   "subject": "phy",
+   "chapter": "p1-2",
+   "body": "At what angle between two vectors will the magnitudes of their vector product and scalar product be equal?",
+   "options": [
+    "$30^{^\\circ }$",
+    "$45^{^\\circ }$",
+    "90°",
+    "$60^{^\\circ }$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৪"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-3",
+   "body": "A body falls to the ground from a height h in t seconds. At what height above the ground was it after t/2 seconds?",
+   "options": [
+    "3h/4",
+    "h/3",
+    "h/4",
+    "h/2"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৭"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "A wheel has a mass of 10 kg and a radius of gyration of 50 cm about an axis through its centre of mass. What torque is needed to give it an angular acceleration of 10 $\\mathrm{rads^{-2}}$?",
+   "options": [
+    "25N-m",
+    "10N-m",
+    "2.5N-m",
+    "5N-m"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৩"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "On which does the moment of inertia not depend?",
+   "options": [
+    "Mass",
+    "Angular velocity",
+    "Size",
+    "Axis of rotation"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৩"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "body": "One kilowatt hour = how many joules?",
+   "options": [
+    "$3.6\\times 10^{6}$",
+    "$3.6\\times 10^{7}$",
+    "$3.6\\times 10^{-6}$",
+    "$3.6\\times 10^{8}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৮"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-6",
+   "body": "If the mass and radius of the Earth are doubled, what will the acceleration due to gravity be?",
+   "options": [
+    "2g",
+    "(1/2)g",
+    "4g",
+    "There will be no change"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২২"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-7",
+   "body": "Which is the dimensional formula of surface tension?",
+   "options": [
+    "$[MT^{-2}]$",
+    "$[ML^{2}T^{-2}]$",
+    "$[MLT^{-2}]$",
+    "$[ML^{-1}T^{-2}]$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৫"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-7",
+   "body": "The Poisson's ratio of a solid is -",
+   "options": [
+    "1-2",
+    "From (-1) to (+1)",
+    "From -0.5 to +0.5",
+    "From -1 to +0.5"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৫"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-9",
+   "body": "The frequency of a seconds pendulum will be -",
+   "options": [
+    "0.5Hz",
+    "1Hz",
+    "15Hz",
+    "2Hz"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৩১"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "The work done in adiabatic compression is -",
+   "options": [
+    "Zero",
+    "Less than the change in internal energy",
+    "More than the change in internal energy",
+    "Equal to the change in internal energy"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৩৮"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-2",
+   "body": "For which connection will the effective capacitance decrease?",
+   "options": [
+    "Series",
+    "Parallel",
+    "Series Parallel Combination",
+    "None"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৪৩"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-3",
+   "body": "At what angle in degrees will the range of a projectile be greatest?",
+   "options": [
+    "90°",
+    "75°",
+    "60°",
+    "45°"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৪৭"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-3",
+   "body": "The rate of flow of charge is called -",
+   "options": [
+    "Electric potential",
+    "Electric current",
+    "Electric field intensity",
+    "Electrical conductivity"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৪৭"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-4",
+   "body": "If the horizontal and vertical components of the Earth's magnetic field at a place are equal, what is the angle of dip there?",
+   "options": [
+    "60°",
+    "30°",
+    "40°",
+    "45°"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৫০"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-6",
+   "body": "The radius of curvature of a convex lens is 20 cm. If an object is placed 10cm from the optical centre of the lens, what will the image be?",
+   "options": [
+    "V=F",
+    "V=2F",
+    "V=X",
+    "V>F"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৫৩"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-9",
+   "body": "If the half-life of radium is 1620 years, what is its decay constant?",
+   "options": [
+    "$4.28\\times 10^{-5}$",
+    "$4.28\\times 10^{-4}$",
+    "$2.28\\times 10^{-3}$",
+    "$8.52\\times 10^{-2}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৬৩"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-10",
+   "body": "The primary coil of a transformer has 200 turns and a potential difference of 200 V. If the potential difference across the secondary coil is 10 V, how many turns does it have?",
+   "options": [
+    "100",
+    "10",
+    "200",
+    "400"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৬৬"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-10",
+   "body": "What is the energy gap between the valence band and the conduction band in a semiconductor?",
+   "options": [
+    "1eV",
+    "2eV",
+    "10eV",
+    "20eV"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৬৬"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-10",
+   "body": "Which is a basic logic gate?",
+   "options": [
+    "NAND",
+    "NOR",
+    "AND",
+    "XOR"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৬৬"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-1",
+   "body": "What is the ingredient of glass cleaner?",
+   "options": [
+    "ABS",
+    "$\\mathrm{NH_{3}}$ solution",
+    "NaOH",
+    "$\\mathrm{H_{3}PO_{4}}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৬৮"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "If 40g of calcium is dissolved in 100g of water, what will the mass be after the reaction?",
+   "options": [
+    "55g",
+    "74g",
+    "138g",
+    "140g"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৭০"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "Which chromatography is used to separate lipids?",
+   "options": [
+    "PC",
+    "CLC",
+    "CC",
+    "HPLC"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৭০"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which of the following compounds is easily hydrolysed in aqueous solution?",
+   "options": [
+    "$\\mathrm{CCl_{4}}$",
+    "$\\mathrm{SiCl_{4}}$",
+    "$\\mathrm{SnCl_{2}}$",
+    "$\\mathrm{PbCl_{4}}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৭৭"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which of the following bonds, shown by a dash, is the most polar?",
+   "options": [
+    "H-Cl",
+    "$\\mathrm{H-NH_{2}}$",
+    "N-OH",
+    "H-SH"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৭৭"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which of the following properties increases as the atomic number of chlorine, bromine and iodine increases?",
+   "options": [
+    "Electronegativity",
+    "Bond enthalpy",
+    "Boiling point",
+    "First ionisation energy"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৭৮"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "Which has the highest pH?",
+   "options": [
+    "0.1M NaOH",
+    "1M $\\mathrm{NH_{4}OH}$",
+    "0.1M $\\mathrm{NH_{4}OH}$",
+    "1M NaOH"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৮৭"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "What is the value of the basicity of $\\mathrm{SO_{2}}$?",
+   "options": [
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৮৭"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "If the temperature of a reaction is raised by 20°C, its rate compared with before will -",
+   "options": [
+    "Double",
+    "Become four times",
+    "Not change",
+    "Become twenty times"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৮৭"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "The product formed in the incomplete combustion of methane is -",
+   "options": [
+    "Nitrogen dioxide",
+    "Carbon dioxide",
+    "Carbon monoxide",
+    "All of these"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৮৭"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "Which amount of gas has the same number of molecules as 9.0g of water?",
+   "options": [
+    "2.0g $\\mathrm{H_{2}}$",
+    "$\\mathrm{14.0gN_{2}}$",
+    "$\\mathrm{32.0gO_{2}}$",
+    "44.0g $\\mathrm{CO_{2}}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৯৬"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "Which is not a standard for measuring the purity of water?",
+   "options": [
+    "Do",
+    "SDS",
+    "BOD",
+    "pH"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৯৭"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which compound has the highest boiling point?",
+   "options": [
+    "$\\mathrm{CH_{3}CH_{2}CHO}$",
+    "$\\mathrm{CH_{3}CH_{2}OH}$",
+    "$\\mathrm{CH_{3}CO}$ $\\mathrm{CH_{3}}$",
+    "$\\mathrm{CH_{3}CH_{2}OCH_{3}}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১০৪"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "What are the oxidation numbers of sulfur in $\\mathrm{SO_{2}}$ and $\\mathrm{H_{2}S}$?",
+   "options": [
+    "-4 and -2",
+    "+4 and -2",
+    "+4 and +2",
+    "+2 and +2"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১১৮"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "How many moles are there in 220mg of $\\mathrm{CO_{2}}$?",
+   "options": [
+    "5",
+    "0.005",
+    "5000",
+    "10"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১১৯"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "Which ion can act as both an oxidising and a reducing agent?",
+   "options": [
+    "$\\mathrm{Al^{3+}}$",
+    "$\\mathrm{Fe^{2+}}$",
+    "$\\mathrm{Na^{+}}$",
+    "$\\mathrm{Sn^{4+}}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১১৯"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-4",
+   "body": "When a dilute solution of sodium chloride is electrolysed, what is deposited at the cathode?",
+   "options": [
+    "Cl",
+    "H",
+    "Na",
+    "All of these"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১২৭"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-4",
+   "body": "Which ion can give up electrons at the cathode?",
+   "options": [
+    "$\\mathrm{Mg^{2+}}$",
+    "$\\mathrm{Fe^{3+}}$",
+    "$\\mathrm{Mn^{2+}}$",
+    "$\\mathrm{Na^{+}}$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১২৭"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "If the ordered pairs (2x+y, 2) and (2,x-2y) are equal, what is (x,y)?",
+   "options": [
+    "(3/5, 2/5)",
+    "(6/5, -2/5)",
+    "(3/4, 2/5)",
+    "(3/5, -2/5)"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৩৫"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "What is the length of the perpendicular from the point (0,3) to the line $x=5$?",
+   "options": [
+    "3",
+    "-3",
+    "5",
+    "4"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৩৬"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "If the sides of a triangle are 13, 14 and 15, what is its area?",
+   "options": [
+    "56",
+    "84",
+    "64",
+    "80"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৩৬"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-5",
+   "body": "How many triangles can be formed by joining the vertices of a plane polygon with 12 sides?",
+   "options": [
+    "110",
+    "220",
+    "250",
+    "80"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৪৬"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-7",
+   "body": "What is the value of sin240°?",
+   "options": [
+    "$1/\\sqrt{2}$",
+    "1",
+    "0",
+    "$-\\sqrt{3}/2$"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৪৯"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-8",
+   "body": "If $f(x)=x^{2}+2x-3$ and g(x)=3x-4, then the composite function gof(2)=?",
+   "options": [
+    "11",
+    "9",
+    "3",
+    "1"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৫৫"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-3",
+   "body": "If ω is a complex cube root of unity, the value of $(1+\\omega^{4}-\\omega^{2})^{3} - (1+\\omega^{4}+\\omega^{2})^{3}$ will be -",
+   "options": [
+    "1",
+    "0",
+    "8",
+    "3"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৭৪"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-5",
+   "body": "What is the sum of the series 1+3+5+7+9+.... up to the 11th term?",
+   "options": [
+    "87",
+    "169",
+    "144",
+    "121"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৮১"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-9",
+   "body": "If a body is projected at 240 ft/s at an angle of 30°, what will its height be after 3s?",
+   "options": [
+    "180",
+    "240",
+    "216",
+    "300"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৯২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "Which is not needed for transcription?",
+   "options": [
+    "DNA template",
+    "RNA polymerase enzyme",
+    "UTP",
+    "Spliceosome"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৯৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-3",
+   "body": "The chemical formula of sucrose, the most important disaccharide of plants, is -",
+   "options": [
+    "C6H12O4",
+    "C12H12O11",
+    "C4H22O7",
+    "C9H35O3"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২০৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-3",
+   "body": "Which of the following enzymes plays the main role in destroying bacteria?",
+   "options": [
+    "Enterokinase",
+    "Lysozyme",
+    "Ptyalin",
+    "Chymotrypsin"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২০৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "What is the first bract of the spikelet in plants of the family Poaceae called?",
+   "options": [
+    "Palea",
+    "Ligule",
+    "Lemma",
+    "Pipule"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২১৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "In which light does photosynthesis take place?",
+   "options": [
+    "Green",
+    "Violet",
+    "Red",
+    "Blue"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২২৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "Which is the soluble form of nitrogen for plants?",
+   "options": [
+    "NO3-",
+    "NO3+",
+    "NO3",
+    "NH3"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২২৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "How many ATP are made in the light reaction of photosynthesis for use in the following dark reaction?",
+   "options": [
+    "38",
+    "30",
+    "18",
+    "12"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২২৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-10",
+   "body": "Which of the following is not haploid?",
+   "options": [
+    "Antipodal cell",
+    "Megaspore mother cell",
+    "Ovum",
+    "Synergid"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৩২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-11",
+   "body": "Which was the first genetically modified food approved for cultivation?",
+   "options": [
+    "Bt maize",
+    "Bt brinjal",
+    "Bt rice",
+    "Bt wheat"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৩৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-12",
+   "body": "Which is not a kind of physiological adaptation of xerophytes?",
+   "options": [
+    "High osmotic pressure",
+    "High rate of transpiration",
+    "Low enzyme activity",
+    "Low water loss"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৩৯"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "Which is not an example of radial symmetry?",
+   "options": [
+    "Sponge",
+    "Hydra",
+    "Jellyfish",
+    "Sea anemone"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৪২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-3",
+   "body": "Which of the following is called the laboratory of the human body?",
+   "options": [
+    "Liver",
+    "Pancreas",
+    "Heart",
+    "Lungs"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৪৯"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-3",
+   "body": "Which arises from the embryonic endoderm?",
+   "options": [
+    "Cloaca",
+    "Heart",
+    "Dentine of teeth",
+    "Trachea"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৫০"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "body": "What is the average length of the cardiac cycle in seconds?",
+   "options": [
+    "0.7",
+    "0.1",
+    "0.8",
+    "0.3"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৫৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "body": "Which of the following is connected to the right atrium of the heart?",
+   "options": [
+    "Systemic aorta",
+    "Pulmonary artery",
+    "Pulmonary vein",
+    "Superior and inferior vena cava"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৫৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-6",
+   "body": "Which is part of the excretory system?",
+   "options": [
+    "Duct of Bellini",
+    "ADH",
+    "Prostate",
+    "Interferon"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৬০"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "Which is not a hormone secreted by the anterior pituitary gland?",
+   "options": [
+    "Luteinising",
+    "Prolactin",
+    "Oxytocin hormone",
+    "Follicle stimulating hormone"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৬৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-10",
+   "body": "Which is part of the first line of defence of the human body?",
+   "options": [
+    "Phagocyte",
+    "Inflammation",
+    "Cerumen",
+    "Interferon"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৬৯"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-11",
+   "body": "Which is not an X-chromosome linked disorder?",
+   "options": [
+    "Colour blindness",
+    "Haemophilia",
+    "Christmas disease",
+    "Deaf-mutism"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৭১"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-3",
+   "body": "Fill in the blank \" I have _ interest in the matter\"",
+   "options": [
+    "Not",
+    "Any",
+    "None",
+    "No"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৭৬"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Change the speech \"He said good morning Mr. Jamal\"",
+   "options": [
+    "He had wished Mr jamal good morning",
+    "He wished Mr Jamal good morning",
+    "He said Mr Jamal good morning",
+    "He told Mr Jamal good morning"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৮০"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Which one of them is plural form?",
+   "options": [
+    "Gallows",
+    "News",
+    "Ethics",
+    "Scissors"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৮১"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Which sentence is correct?",
+   "options": [
+    "He is as good as I",
+    "He is as good as mine",
+    "He is as good as me",
+    "He is as good me"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৮৬"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "Chose the correct spelling -",
+   "options": [
+    "Fulfil",
+    "Fullfil",
+    "Fulfill",
+    "Fullfill"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৮৭"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Change the voice \"It is the time to do your duty\"",
+   "options": [
+    "Your duty should be done by you timely",
+    "It is time for your duty to be done",
+    "Duty should be done timely",
+    "Your duty to be done timely"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৮৯"
+  }
+ ]
+}

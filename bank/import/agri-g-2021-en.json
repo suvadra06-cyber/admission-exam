@@ -1,0 +1,992 @@
+{
+ "set": {
+  "id": "agri-g-2021-en",
+  "uni": "agri",
+  "unit": "Agri",
+  "year": 2020,
+  "label": "Agri Cluster 2020-21",
+  "source": "Agri, BAU, CVASU, SAU, SylaU Question Bank (students.bd)",
+  "origin": "past",
+  "live": true,
+  "pattern": {
+   "lang": "en"
+  }
+ },
+ "questions": [
+  {
+   "subject": "phy",
+   "chapter": "p1-2",
+   "body": "Two vectors of equal magnitude act at a point. The magnitude of their resultant equals the magnitude of either vector. What is the angle between the two vectors?",
+   "options": [
+    "120°",
+    "180°",
+    "90°",
+    "0°"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৪"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "When an electric fan is switched 'on', its angular velocity becomes 20 rad/s after ten full rotations. What is the angular acceleration?",
+   "options": [
+    "1.83 $rad/s^{2}$",
+    "8.31 $rad/s^{2}$",
+    "3.18 $rad/s^{2}$",
+    "5.17 $rad/s^{2}$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১১"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "A block of wood is pulled by a force of 200N at an angle of 60° with the horizontal. What is the effective force on the body in the horizontal direction?",
+   "options": [
+    "100N",
+    "200N",
+    "125N",
+    "Zero"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১১"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "A rifle bullet pierces one plank. If the speed of the bullet is tripled, how many planks can it pierce?",
+   "options": [
+    "3",
+    "12",
+    "8",
+    "9"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১১"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "A bullet of mass 20g is fired at 1000 $\\mathrm{ms^{-1}}$ from a rifle of mass 5kg. What is the recoil velocity of the rifle?",
+   "options": [
+    "4000 m/s",
+    "4m/s",
+    "400 m/s",
+    "40 m/s"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১১"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "A particle revolves 30 times per minute along a circular path of radius 2.0m. What is its linear velocity?",
+   "options": [
+    "$\\pi ms^{-1}$",
+    "$2\\pi ms^{-1}$",
+    "$4\\pi ms^{-1}$",
+    "$0.5\\pi ms^{-1}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১২"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "The fundamental physical quantities of mechanics are -",
+   "options": [
+    "Mass, force and time",
+    "Mass, length and time",
+    "Force, energy and time",
+    "Force, mass and time"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১২"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "body": "A current of 0.3A flows through a lamp for 2 minutes from a 6V source. How much energy does the lamp use in these 2 minutes?",
+   "options": [
+    "12j",
+    "1.8j",
+    "216j",
+    "220j"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৮"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-8",
+   "body": "The length of one simple pendulum is twice that of another. If the time period of the second pendulum is 3s, what is the time period of the first?",
+   "options": [
+    "6.20s",
+    "5.25s",
+    "4.24s",
+    "7.80s"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৯"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "A faulty thermometer reads 5°C at the ice point and 99°C at the steam point. When it reads 52°C, what is the temperature on the Fahrenheit scale?",
+   "options": [
+    "132°F",
+    "122°F",
+    "302°F",
+    "322°F"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৩৭"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "A substance's temperature does not change even after heat is applied. Which statement best explains this?",
+   "options": [
+    "The substance must be a gas",
+    "The substance is changing phase",
+    "The thermal properties of the substance are unusual",
+    "The substance is colder than its surroundings"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৩৭"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "While a car is moving, a thermodynamic process takes place inside its tyres. This process is -",
+   "options": [
+    "Isothermal process",
+    "Adiabatic process",
+    "Isochoric process",
+    "Isobaric process"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৩৭"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-3",
+   "body": "If the resistance of a copper wire is R, what is the resistance of a copper wire with twice the length and twice the radius?",
+   "options": [
+    "R/2",
+    "R/4",
+    "R",
+    "2R"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৪৬"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-6",
+   "body": "If the refractive index of an equilateral prism is $\\sqrt{2}$, what is its angle of minimum deviation?",
+   "options": [
+    "60°",
+    "150°",
+    "30°",
+    "45°"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৫২"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-6",
+   "body": "A pond is 6 feet deep. If the refractive index of water is 1.33, what is the apparent depth of the pond?",
+   "options": [
+    "7.98ft",
+    "4.10ft",
+    "0.22ft",
+    "4.51ft"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৫২"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-9",
+   "body": "Of 1kg of a radioactive element in a body, only 0.25kg remains after 48 days. What is the half-life of the element?",
+   "options": [
+    "24 days",
+    "12 days",
+    "36 days",
+    "72 days"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৬২"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-9",
+   "body": "By which process is solar energy produced?",
+   "options": [
+    "Fission",
+    "Induced fission",
+    "Chemical reaction",
+    "Fusion"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৬২"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "In which set do all the elements have unpaired electrons in their electron configuration?",
+   "options": [
+    "Ca, Sr, Ba",
+    "Na, Si, S",
+    "Ca, P, Xe",
+    "Zn, Mg, N"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৬৮"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "In which series of the hydrogen atomic spectrum are lines seen in the visible region?",
+   "options": [
+    "Paschen",
+    "Lyman",
+    "Balmar",
+    "Brackett"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৬৯"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which compound is hydrolysed most easily in aqueous solution?",
+   "options": [
+    "$\\mathrm{CCl_{4}}$",
+    "$\\mathrm{SnCl_{2}}$",
+    "$\\mathrm{SiCl_{4}}$",
+    "$\\mathrm{PbCl_{4}}$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৭৫"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which is the formula of magnesium phosphate?",
+   "options": [
+    "$\\mathrm{Mg_{2}(PO_{4})_{3}}$",
+    "$\\mathrm{MgPO_{4}}$",
+    "$\\mathrm{Mg_{2}(PO_{4})_{2}}$",
+    "$\\mathrm{Mg_{3}(PO_{4})_{2}}$"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৭৫"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which compound will decompose at the lowest temperature?",
+   "options": [
+    "$\\mathrm{Na_{2}CO_{3}}$",
+    "$\\mathrm{K_{2}CO_{3}}$",
+    "$\\mathrm{MgCO_{3}}$",
+    "$\\mathrm{BaCO_{3}}$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৭৫"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which compound has $sp^{3}d$ hybridisation?",
+   "options": [
+    "$\\mathrm{PCl_{3}}$",
+    "$\\mathrm{PCl_{5}}$",
+    "$\\mathrm{CCl_{4}}$",
+    "$\\mathrm{XeF_{6}}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৭৫"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "What is the permissible limit of arsenic in water in Bangladesh?",
+   "options": [
+    "0.01 mg/L",
+    "0.05 mg/L",
+    "1.00 mg/L",
+    "1.50 mg/L"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৯৫"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "What is the RMS velocity of an $\\mathrm{O_{2}}$ molecule at 27°C?",
+   "options": [
+    "483.62 $\\mathrm{ms^{-1}}$",
+    "438.62 $\\mathrm{ms^{-1}}$",
+    "384.52 $\\mathrm{ms^{-1}}$",
+    "583.62 $\\mathrm{ms^{-1}}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৯৫"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "Which is a Lewis acid?",
+   "options": [
+    "$\\mathrm{AlCl_{3}}$",
+    "$\\mathrm{NH_{3}}$",
+    "$\\mathrm{H_{2}O}$",
+    "$\\mathrm{CH_{3}OH}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৯৫"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "Which harmful substance is found in tannery waste?",
+   "options": [
+    "As",
+    "Pb",
+    "Ni",
+    "Cr"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৯৫"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which product forms when benzene is gently heated with acetyl chloride in the presence of anhydrous $\\mathrm{AlCl_{3}}$?",
+   "options": [
+    "Aceton",
+    "Acetophenon",
+    "Phenol",
+    "Benzyl chloride"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১০২"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "What is produced when ammonia or a primary amine reacts with an acid chloride?",
+   "options": [
+    "Acid amide",
+    "Organic acid",
+    "Alcohol",
+    "Aldehyde"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১০২"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "What do two joined peptide bonds form?",
+   "options": [
+    "Glycoside",
+    "Cellulose",
+    "Tripeptide",
+    "Dipeptide"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১০২"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which polymer is used as the non-stick coating on cookware?",
+   "options": [
+    "Orion",
+    "Teflon",
+    "Polyethene",
+    "PVC"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১০২"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "What is the concentration (PPT) of sodium chloride in sea water?",
+   "options": [
+    "15",
+    "25",
+    "35",
+    "45"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১১৬"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "How many molecules are there in 10.0g of oxygen?",
+   "options": [
+    "3.76 × $10^{23}$",
+    "6.02 × $10^{23}$",
+    "9.63 × $10^{23}$",
+    "1.88 × $10^{23}$"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১১৬"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "Which would you use in a potassium permanganate - sodium oxalate titration?",
+   "options": [
+    "Methyle orange",
+    "Starch",
+    "Diphenylamine",
+    "No indicator"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১১৭"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-4",
+   "body": "Which is a simple electrolyte?",
+   "options": [
+    "KOH",
+    "HF",
+    "$\\mathrm{C_{12}H_{22}O_{11}}$",
+    "$\\mathrm{C_{2}H_{5}OH}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১২৭"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-5",
+   "body": "Which is 'water gas'?",
+   "options": [
+    "CO + $\\mathrm{3H_{2}}$",
+    "2CO + $\\mathrm{H_{2}}$",
+    "CO + $\\mathrm{H_{2}}$",
+    "$\\mathrm{CH_{4}}$ + $\\mathrm{H_{2}}$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১২৮"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "What is the perpendicular distance from the line $y = x+4$ to the line $y = x$?",
+   "options": [
+    "$\\sqrt{2}$",
+    "$2\\sqrt{2}$",
+    "$3\\sqrt{2}$",
+    "$4\\sqrt{2}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৩৪"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "If (x + 5, 2y + 1) = (2y + 4, 3y), what is the value of x?",
+   "options": [
+    "-1",
+    "0",
+    "1",
+    "2"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৩৪"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "What is the angle between the lines $y = 2$ and $2x - 2y + 3 = 0$?",
+   "options": [
+    "30°",
+    "0°",
+    "60°",
+    "45°"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৩৪"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-4",
+   "body": "For which value of k will the equation $(x - y + 3)^{2} + (kx + 2)(y - 1) = 0$ represent a circle?",
+   "options": [
+    "1",
+    "-1",
+    "-2",
+    "2"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৪২"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-9",
+   "body": "For which value of x will the slope of $y = x + 1/x$ be zero?",
+   "options": [
+    "1",
+    "0",
+    "±1",
+    "±1/2"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৫৮"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-9",
+   "body": "If $e^{xy+1}=5$, what is the value of dy/dx?",
+   "options": [
+    "ln5/xy",
+    "-ln5/xy",
+    "-y/x",
+    "ln5/x"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৫৮"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-3",
+   "body": "If $i^{2} = -1$, what is the value of $i + i^{2} + i^{3} + .... + i^{23}$?",
+   "options": [
+    "$-1^{-1}$",
+    "i",
+    "-i",
+    "1"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৭৪"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-4",
+   "body": "If α and β are the roots of $x^{2} - 4x + 4 = 0$, what is the value of $\\alpha^{3} + \\beta^{3}$?",
+   "options": [
+    "24",
+    "32",
+    "16",
+    "8"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৭৭"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-5",
+   "body": "If $\\mathrm{{}^{n}C_{4}} = 15, n + 1C_{5}=21$, what is the value of ${}^{n}P_{5}$?",
+   "options": [
+    "6!",
+    "5",
+    "5!",
+    "6/5!"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৮০"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-7",
+   "body": "If $\\sin x + \\cos x = 2$, what is the value of $\\sin^{n}x + \\operatorname{cosec}^{n}x$?",
+   "options": [
+    "-2",
+    "-1",
+    "1",
+    "2"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৮৭"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-7",
+   "body": "If $\\tan^{-1}2 + \\tan^{-1}3 + \\tan^{-1}4 =$ θ, then tanθ =?",
+   "options": [
+    "9",
+    "7/2",
+    "3/5",
+    "4/5"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৮৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-2",
+   "body": "In which phase of cell division is the 'dance of chromosomes' seen?",
+   "options": [
+    "Prophase",
+    "Prometaphase",
+    "Anaphase",
+    "Telophase"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২০৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-2",
+   "body": "In which stage of mitosis does a chromosome split into two chromatids?",
+   "options": [
+    "Prophase",
+    "Prometaphase",
+    "Metaphase",
+    "Telophase"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২০৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-4",
+   "body": "What is the function of elaters?",
+   "options": [
+    "Making food",
+    "Storing food",
+    "Taking part in reproduction",
+    "Helping spore dispersal"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২০৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-5",
+   "body": "Which grows on rocks?",
+   "options": [
+    "Halophyte",
+    "Lithophyte",
+    "Epiphyte",
+    "Xerophyte"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২১২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "What is the source of soybean oil?",
+   "options": [
+    "Sesamum indicum",
+    "Glycine max",
+    "Arachis hypogaea",
+    "Helianthus annu"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২১৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "Which plant is called the palm fern?",
+   "options": [
+    "Thuja",
+    "Pteris",
+    "Gnetum",
+    "Cycas"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২১৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-8",
+   "body": "What causes annual rings to form?",
+   "options": [
+    "Secondary growth of the plant",
+    "Formation of cork cambium",
+    "Formation of lenticels",
+    "Growth of the cortex"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২২১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-8",
+   "body": "Where are collateral open vascular bundles found?",
+   "options": [
+    "In leaves",
+    "In monocot stems",
+    "In dicot roots",
+    "In dicot stems"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২২২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "Where does the free oxygen released in photosynthesis come from?",
+   "options": [
+    "CO2",
+    "Water",
+    "Phosphoglyceric acid",
+    "Chlorophyll"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২২৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "Where does glycolysis take place?",
+   "options": [
+    "Cytoplasm",
+    "Chloroplast",
+    "Ribosome",
+    "Mitochondria"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২২৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-11",
+   "body": "Which enzyme is called the 'knife' for DNA?",
+   "options": [
+    "Restriction endonuclease",
+    "Polymerase",
+    "Ligase",
+    "Lipase"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৩৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-2",
+   "body": "Which part of its body does a fish use to breathe under water?",
+   "options": [
+    "Gills",
+    "Fins",
+    "Lungs",
+    "Heart"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৪৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-3",
+   "body": "Which cell has more than one nucleus?",
+   "options": [
+    "Liver cell",
+    "Nerve cell",
+    "Reproductive cell",
+    "Blood corpuscle"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৪৯"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-3",
+   "body": "Which is known as the chemical laboratory of the human body?",
+   "options": [
+    "Spleen",
+    "Small intestine",
+    "Liver",
+    "Pancreas"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৪৯"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-3",
+   "body": "Which cell of the stomach wall secretes HCl?",
+   "options": [
+    "Mucous",
+    "Peptic",
+    "Parietal",
+    "Cardiac"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৪৯"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "body": "Which part of the human heart is called the pacemaker?",
+   "options": [
+    "Atrio-ventricular node",
+    "Sinoatrial node",
+    "Bundle of hig",
+    "Prukingle fibres"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৫৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-5",
+   "body": "Which is responsible for lung cancer?",
+   "options": [
+    "CO",
+    "Rn(Radon)",
+    "MnO2",
+    "H2S"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৫৯"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-7",
+   "body": "How many bones does a human baby have at birth?",
+   "options": [
+    "300",
+    "200",
+    "206",
+    "306"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৬১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "Which is the longest cell of the human body?",
+   "options": [
+    "Nerve cell",
+    "Blood cell",
+    "Liver cell",
+    "Muscle cell"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৬৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "The gland that secretes insulin is called -",
+   "options": [
+    "Liver",
+    "Lungs",
+    "Spleen",
+    "Islets of Langerhans"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৬৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "Which is called the master gland?",
+   "options": [
+    "Pituitary gland",
+    "Tryroid gland",
+    "Parotid gland",
+    "Lymph gland"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৬৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-11",
+   "body": "A gene responsible for the death of an organism is called -",
+   "options": [
+    "Dominant gene",
+    "Binding gene",
+    "Lethal gene",
+    "Complementary gene"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৭০"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-11",
+   "body": "In which book was the theory of natural selection published?",
+   "options": [
+    "Origin of life",
+    "Origin of species",
+    "Origin of organic evolution",
+    "Philosophic zoologique"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৭০"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "My husband's family speak ------- English.",
+   "options": [
+    "the",
+    "a",
+    "an",
+    "no article"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৭৫"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-3",
+   "body": "The thief said that he was ashamed of what he-",
+   "options": [
+    "has done",
+    "did",
+    "had done",
+    "done"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৭৫"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-3",
+   "body": "First language means ------ language (find the appropriate word for the blank space)",
+   "options": [
+    "important",
+    "main",
+    "natural",
+    "official"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৭৫"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Choose the correct Indirect Speech' of the following Direct Speech': Are you hungry, friends? Said the Leader.'",
+   "options": [
+    "The Leader said addressing them as friends, if they were hungry",
+    "Addressing them as friends the Leader asked if they were hungry",
+    "Addressing them as friends the Leader said if they are hungry",
+    "Approaching them as friends the Leader said if they were hungry"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৮০"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Choose the correct sentence.",
+   "options": [
+    "I don't like to discuss about politics",
+    "I don't like to discuss politics",
+    "I don't like discuss politics",
+    "I don't like discussing in politics"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৮৬"
+  }
+ ]
+}

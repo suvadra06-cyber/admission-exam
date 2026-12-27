@@ -1,0 +1,862 @@
+{
+ "set": {
+  "id": "agri-sau-1516-en",
+  "uni": "agri",
+  "unit": "SAU",
+  "year": 2015,
+  "label": "Sher-e-Bangla Agricultural University (SAU) 2015-16",
+  "source": "Agri, BAU, CVASU, SAU, SylaU Question Bank (students.bd)",
+  "origin": "past",
+  "live": true,
+  "pattern": {
+   "lang": "en"
+  }
+ },
+ "questions": [
+  {
+   "subject": "phy",
+   "chapter": "p1-3",
+   "body": "If the total energy of a particle is 3 times its rest energy, find the speed of the particle.",
+   "options": [
+    "2.82 × $10^{8}$ $\\mathrm{ms^{-1}}$",
+    "2.75 × $10^{8}$ $\\mathrm{ms^{-1}}$",
+    "2.59 × $10^{8}$ $\\mathrm{ms^{-1}}$",
+    "2.69 × $10^{8}$ $\\mathrm{ms^{-1}}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৮"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-3",
+   "body": "At what angle must a projectile be thrown so that its horizontal range equals its maximum height?",
+   "options": [
+    "$tan^{-1}$ 4",
+    "$tan^{-1}$ 3",
+    "$tan^{-1}$ 2",
+    "$tan^{-1}$ 5"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৮"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "body": "A truck of 6 tonnes is moving at 36 km per hour. What force is needed to stop it within 4m?",
+   "options": [
+    "75 × $10^{-3}$ N",
+    "75000 N",
+    "75 N",
+    "none"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৯"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "body": "Which is the condition for negative work?",
+   "options": [
+    "90°> θ >180°",
+    "90° < θ < 180°",
+    "90° = θ = 180°",
+    "θ = 45°"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৯"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-6",
+   "body": "What is the value of gravitational potential at infinity?",
+   "options": [
+    "-1",
+    "+1",
+    "+2",
+    "0"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২২"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-7",
+   "body": "In which year was Hooke's law of elasticity published?",
+   "options": [
+    "1678",
+    "1778",
+    "1878",
+    "1978"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৬"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-8",
+   "body": "A sound wave travels 1080 m in air in 3 minutes. If its wavelength is 60 cm, what is the time period of the wave?",
+   "options": [
+    "0.1 sec",
+    "1 sec",
+    "10 sec",
+    "20 sec"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৩০"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-8",
+   "body": "A seconds pendulum keeps correct time on the Earth's surface. If the Earth's radius is 4 times the Moon's radius and the Earth's mass is 81 times the Moon's mass, what will its time period be on the Moon?",
+   "options": [
+    "0.89 sec",
+    "4.5 sec",
+    "10.13 sec",
+    "5.5 sec"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৩০"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-8",
+   "body": "What happens to the time period of a simple pendulum when the temperature rises?",
+   "options": [
+    "Decreases",
+    "Increases",
+    "Stays the same",
+    "Decreases slowly"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৩০"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "Which stays constant in an adiabatic process?",
+   "options": [
+    "Temperature",
+    "Entropy",
+    "Pressure",
+    "Volume"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৪০"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-2",
+   "body": "With which device can charge be stored?",
+   "options": [
+    "Dynamo",
+    "Transistor",
+    "Capacitor",
+    "Diode"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৪৪"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-3",
+   "body": "Resistances of 4, 10 and 16 ohm are placed in the first, second and third arms of a Wheatstone bridge respectively. What resistance in the fourth arm will balance the bridge?",
+   "options": [
+    "20 ohm",
+    "6.4 ohm",
+    "2.5 ohm",
+    "40 ohm"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৪৭"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-4",
+   "body": "Which is the equation of the magnetic permeability of free space?",
+   "options": [
+    "$2\\pi \\times 10^{-7}$ $TmA^{-1}$",
+    "$2\\pi \\times 10^{7}$ $TmA^{-1}$",
+    "$4\\pi \\times 10^{-7}$ $TmA^{-1}$",
+    "$4\\pi \\times 10^{7}$ $TmA^{-1}$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৫০"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-4",
+   "body": "A wire 45 cm long carrying a current of 2 amp in a magnetic field of $10^{-2}$ Tesla feels a force of $9\\times 10^{-3}$ N. What is the angle between the magnetic field and the conductor?",
+   "options": [
+    "60°",
+    "45°",
+    "30°",
+    "90°"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৫০"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-8",
+   "body": "Which is the equation for finding the kinetic energy of an electron in a cathode ray tube?",
+   "options": [
+    "$E_{ke}$ = e/v",
+    "$E_{ke}$ = ev",
+    "$E_{ke}$ = $ev^{2}$",
+    "$E_{ke}$ = $e^{2}v$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৬০"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-1",
+   "body": "If acid gets on the skin, what should be put on the wound after washing it with water?",
+   "options": [
+    "NaOH",
+    "KOH",
+    "$\\mathrm{NaHCO_{3}}$",
+    "$\\mathrm{K_{2}Cr_{2}O_{7}+H_{2}SO_{4}}$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৬৮"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "The electron configuration of chlorine is:",
+   "options": [
+    "$2s^{2}2p^{3}$",
+    "$2s^{2}2p^{5}$",
+    "$3d^{2}3p^{3}$",
+    "$3s^{2}3p^{5}$"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৭১"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "Which is insoluble in water?",
+   "options": [
+    "$\\mathrm{BaCl_{2}}$",
+    "$\\mathrm{BaSO_{4}}$",
+    "$\\mathrm{Ba(NO_{3})_{2}}$",
+    "$\\mathrm{AgNO_{3}}$"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৭১"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "In which region of the hydrogen spectrum does the Lyman series arise?",
+   "options": [
+    "Ultraviolet",
+    "Visible",
+    "Infrared",
+    "Visible and infrared"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৭১"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which compound has a lone pair of electrons?",
+   "options": [
+    "$\\mathrm{CH_{4}}$",
+    "$\\mathrm{PCl_{5}}$",
+    "$\\mathrm{H_{2}O}$",
+    "HCl"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৭৮"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which element has the higher electronegativity?",
+   "options": [
+    "N",
+    "P",
+    "As",
+    "Bi"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৭৯"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "What type of orbital hybridisation does sulfur have in $\\mathrm{SF_{6}}$?",
+   "options": [
+    "$\\mathrm{SP^{3}}$",
+    "$\\mathrm{SP^{3}d}$",
+    "$\\mathrm{SP^{3}d^{2}}$",
+    "$\\mathrm{SP^{3}d^{3}}$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৭৯"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "What is the pH of a semimolar $\\mathrm{H_{2}SO_{4}}$ solution?",
+   "options": [
+    "0",
+    "0.5",
+    "1",
+    "2"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৮৮"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "Which is TSP fertiliser?",
+   "options": [
+    "$\\mathrm{CaSO_{4}}$",
+    "$\\mathrm{Ca(H_{2}PO_{4})_{2}}$",
+    "$\\mathrm{CaSO_{4}2H_{2}O}$",
+    "None of these"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৮৯"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-5",
+   "body": "Which is an ingredient of glass cleaner?",
+   "options": [
+    "HCl",
+    "NaOH",
+    "Isopropyl alcohol",
+    "Chloroform"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৯৩"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "How many electrons are there in the π molecular orbitals of furan?",
+   "options": [
+    "2",
+    "4",
+    "6",
+    "8"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১০৬"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which increases the reactivity of the benzene ring?",
+   "options": [
+    "-CN",
+    "$\\mathrm{-NH_{2}}$",
+    "$\\mathrm{-NO_{2}}$",
+    "-CHO"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১০৭"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which compound shows geometric isomerism?",
+   "options": [
+    "Propyne",
+    "Butene-1",
+    "Butane",
+    "Butene-2"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১০৭"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "What type of reaction do alkanes usually give?",
+   "options": [
+    "Addition",
+    "Substitution",
+    "Elimination",
+    "Saponification"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১০৭"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "What is the molarity of 0.1N $\\mathrm{H_{2}SO_{4}}$?",
+   "options": [
+    "M/5",
+    "M/10",
+    "M/20",
+    "0.01M"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১২১"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "Which is a reducing agent?",
+   "options": [
+    "$\\mathrm{Na_{2}S_{2}O_{3}}$",
+    "$\\mathrm{I_{3}}$",
+    "$\\mathrm{FeCl_{3}}$",
+    "$\\mathrm{KMnO_{4}}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১২১"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-2",
+   "body": "If two vectors are perpendicular to each other, what is the angle between them?",
+   "options": [
+    "30°",
+    "45°",
+    "60°",
+    "90°"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৩৩"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "The perpendicular distance of the line $3x + 4y = 10$ from the origin is -",
+   "options": [
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৩৭"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "The sides of a triangle are 9, 40 and 41. Which of the following is the radius of its circumcircle?",
+   "options": [
+    "20. 5",
+    "24.5",
+    "25",
+    "30"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৩৭"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "Find the equation of the locus that is always equidistant from the two given points ( b, 0) and ( -b,0).",
+   "options": [
+    "$x = b$",
+    "$y = 0$",
+    "$x = 0$",
+    "$y = b$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৩৮"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-5",
+   "body": "In how many ways can 3 letters at a time be chosen from the letters of the word ' DHAKA '?",
+   "options": [
+    "9",
+    "8",
+    "7",
+    "10"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৪৭"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-7",
+   "body": "What is the value of tan40°tan50°tan60°?",
+   "options": [
+    "tan10°",
+    "$\\sqrt{3}$",
+    "$-\\sqrt{3}$",
+    "$1 \\sqrt{3}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৫১"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-8",
+   "body": "If $f(x) = x^{2} +4$ and g(x) = 2x -1, the value of g{f(x)} is -",
+   "options": [
+    "$7x^{2}+2$",
+    "$x^{2} -2x+3$",
+    "$x^{2}+2x +1$",
+    "$2x^{2}+7$"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৫৬"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-2",
+   "body": "What is the maximum of $z = 2x + 3y$, subject to x + 2y ≤ 10, x+y ≤ 6, x ≤ 4, x,y ≥ 0?",
+   "options": [
+    "14",
+    "16",
+    "15",
+    "18"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৭৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "What is the process of copying the chemical information stored in a DNA molecule into an mRNA molecule called?",
+   "options": [
+    "Translation",
+    "Transcription",
+    "Replication",
+    "Duplication"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৯৯"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-5",
+   "body": "A lichen is formed by an alga together with which?",
+   "options": [
+    "A fungus",
+    "A moss",
+    "A fern",
+    "A virus"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২১২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-6",
+   "body": "What is the gametophyte of a fern called?",
+   "options": [
+    "Thallus",
+    "Club moss",
+    "Protonema",
+    "Prothallus"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২১৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "Which describes the anthers and pollen grains of the family Malvaceae?",
+   "options": [
+    "One-celled, heart-shaped and spiny",
+    "One-celled, kidney-shaped and spiny",
+    "Many-celled, heart-shaped and without spines",
+    "Many-celled, kidney-shaped and spiny"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২১৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "Which of the following trees is a gymnosperm?",
+   "options": [
+    "Nymphaea nouchali",
+    "Sequoia gigantea",
+    "Zea mays",
+    "Solanum melongena"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২১৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-8",
+   "body": "Where is mesophyll tissue found?",
+   "options": [
+    "Root",
+    "Stem",
+    "Leaf",
+    "Flower"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২২৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "Which statement is correct about the absorption of mineral salts by plants?",
+   "options": [
+    "In most cases they are absorbed by root hairs",
+    "No metabolic energy is directly needed",
+    "They are absorbed as ions",
+    "They are absorbed as molecules"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২২৯"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "According to the ion flow theory, which ion plays a role in closing and opening the stomata?",
+   "options": [
+    "K+",
+    "Na+",
+    "Fe++",
+    "Fl-"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২২৯"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-10",
+   "body": "Large spiny pollen grains are found in -",
+   "options": [
+    "Poaceae",
+    "Liliaceae",
+    "Malvaceae",
+    "Solanaceae"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৩৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-10",
+   "body": "Which statement is not true of the stem?",
+   "options": [
+    "During seed germination the stem starts from the plumule",
+    "The stem is green when young",
+    "The stem has nodes and internodes",
+    "The epidermis of the stem usually has no cuticle"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৩৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "Which reptile has a four-chambered heart?",
+   "options": [
+    "Crocodile",
+    "Snake",
+    "Lizard",
+    "Gharial"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৪৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-2",
+   "body": "From which part of the cockroach's alimentary canal is digested food absorbed?",
+   "options": [
+    "Crop and hepatic caeca",
+    "Mesenteron and hepatic caeca",
+    "Mesenteron and gizzard",
+    "Mesenteron and crop"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৪৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-2",
+   "body": "What is the ovipositor of a grasshopper used for?",
+   "options": [
+    "Secreting saliva",
+    "Breathing",
+    "Laying eggs",
+    "Removing waste"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৪৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-3",
+   "body": "Secreted by the alpha cells of the pancreas -",
+   "options": [
+    "Pancreatic polypeptide",
+    "Lipase",
+    "Insulin",
+    "Glucagon"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৫১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-3",
+   "body": "The polysaccharide stored in the liver from excess glucose in the blood is -",
+   "options": [
+    "Cellulose",
+    "Sucrose",
+    "Starch",
+    "Glycogen"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৫১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-3",
+   "body": "What kind of substance is interferon?",
+   "options": [
+    "Protein",
+    "Starch",
+    "Lipid",
+    "Salt"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৫১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-3",
+   "body": "Which enzyme breaks fat into fatty acids and glycerol?",
+   "options": [
+    "Amylase",
+    "Nuclease",
+    "Lipase",
+    "Lactase"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৫১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-5",
+   "body": "How many alveoli are there in the human lungs, covering a surface of about 70-90 square metres?",
+   "options": [
+    "700 million",
+    "50 million",
+    "7 million",
+    "5 thousand"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৫৯"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "Which hormone is secreted by a mixed gland?",
+   "options": [
+    "Thyroxine",
+    "Testosterone",
+    "Oxytocin",
+    "Glucagon"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৬৫"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "If CIRCLE:SPHERE",
+   "options": [
+    "Pyramid:base",
+    "line:triangle",
+    "square:cube",
+    "triangle:hexagon"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৭৪"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-4",
+   "body": "Who is the author of 'A Farewellto Arms\"-",
+   "options": [
+    "Alexander Pope",
+    "John Milton",
+    "Earnest Hemingway",
+    "T.S. Eliot"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৭৯"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Change the speech,-\"will you make coffee?\" he said.",
+   "options": [
+    "He said whether I can make coffee",
+    "He asked me if I would make coffee",
+    "He said to me if I could make coffee",
+    "He ordered me to make coffee"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৮০"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "Which person would most people expect to be the most down to earth?",
+   "options": [
+    "a poet",
+    "an artist",
+    "a singer",
+    "a farmer"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৮১"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Correct adjective of the world -\"contempt\"-is-",
+   "options": [
+    "Contempting The noun form of 'do' is",
+    "Contemptible .",
+    "Contemptable",
+    "Contemptation"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৮১"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Fill up the gap by appropriate preposition: \"Do not hanker ____money.\"",
+   "options": [
+    "to",
+    "on",
+    "for",
+    "after"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৮৩"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Choose the correct sentence:",
+   "options": [
+    "I don't like discussing politics",
+    "I like not to discuss politics",
+    "I don't like discuss politics",
+    "I don't like to discuss about politics"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৮৬"
+  }
+ ]
+}

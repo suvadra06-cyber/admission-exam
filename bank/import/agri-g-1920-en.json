@@ -1,0 +1,1174 @@
+{
+ "set": {
+  "id": "agri-g-1920-en",
+  "uni": "agri",
+  "unit": "Agri",
+  "year": 2019,
+  "label": "Agri Cluster 2019-20",
+  "source": "Agri, BAU, CVASU, SAU, SylaU Question Bank (students.bd)",
+  "origin": "past",
+  "live": true,
+  "pattern": {
+   "lang": "en"
+  }
+ },
+ "questions": [
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "A car moves along a circular path with centripetal acceleration 2 $\\mathrm{ms^{-2}}$ and speed 20 $\\mathrm{ms^{-1}}$. What is the radius of the circular path?",
+   "options": [
+    "200 m",
+    "300 m",
+    "100 m",
+    "400 m"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১২"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "A body of mass 30kg starting from rest gains a velocity of 15 $\\mathrm{ms^{-1}}$ after 3 seconds under a constant force. What is the magnitude of the force?",
+   "options": [
+    "90 N",
+    "150 N",
+    "450 N",
+    "750 N"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১২"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-7",
+   "body": "Due to which property are water droplets spherical?",
+   "options": [
+    "Viscosity",
+    "Elasticity",
+    "Surface tension",
+    "Capillarity"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৫"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-8",
+   "body": "By what factor must the length of a simple pendulum be increased to double its time period?",
+   "options": [
+    "4",
+    "2",
+    "1/2",
+    "1/4"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৯"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-8",
+   "body": "If a simple pendulum is taken to the centre of the Earth, its time period will -",
+   "options": [
+    "become zero",
+    "It will stay the same",
+    "become half",
+    "become infinite"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৯"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-9",
+   "body": "What is the intensity of the faintest sound our ears can hear?",
+   "options": [
+    "$10^{-6}$ $\\mathrm{Wm^{-2}}$",
+    "$10^{-8}$ $\\mathrm{Wm^{-2}}$",
+    "$10^{-10}$ $\\mathrm{Wm^{-2}}$",
+    "$10^{-12}$ $\\mathrm{Wm^{-2}}$"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৩১"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-9",
+   "body": "If the intensity of sound from an amplifier changes from 10 mW to 20 mW, what is the change in intensity level?",
+   "options": [
+    "9 dB",
+    "5 dB",
+    "10 dB",
+    "3 dB"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৩১"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-9",
+   "body": "By which of the following characteristics can a transverse wave be identified?",
+   "options": [
+    "Reflection",
+    "Interference",
+    "Polarisation",
+    "Diffraction"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৩১"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "If the heat absorbed and the heat rejected are $H_{1}$ and $H_{2}$ respectively, what is the efficiency of a heat engine?",
+   "options": [
+    "( 1 - $H_{2}/H_{1}$ )",
+    "( 1 - $H_{1}/H_{2}$ )",
+    "( 1 + $H_{2}/H_{1}$ )",
+    "( 1 + $H_{1}/H_{2}$ )"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৩৭"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-2",
+   "body": "Where on a charged body is the charge greatest?",
+   "options": [
+    "At the origin",
+    "On a concave surface",
+    "On a flat surface",
+    "On a convex surface"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৪৩"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-3",
+   "body": "The resistance of a conductor is 25 Ω. How much heat is produced if a current of 1 A flows through it for 5 minutes?",
+   "options": [
+    "450 cal",
+    "900 cal",
+    "1800 cal",
+    "2700 cal"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৪৬"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-3",
+   "body": "If the radius of a conductor of circular cross-section is halved, what will its resistance become?",
+   "options": [
+    "One-fourth",
+    "Half",
+    "Twice",
+    "Four times"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৪৬"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-5",
+   "body": "When a bar magnet is moved near a coil, an emf is induced in it. Which energy is converted in this process?",
+   "options": [
+    "Magnetic energy",
+    "Mechanical energy",
+    "Electrical energy",
+    "Nuclear energy"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৫১"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-7",
+   "body": "Which is not an electromagnetic wave?",
+   "options": [
+    "Radio wave",
+    "X- ray",
+    "Gamma ray",
+    "Ultrasound"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৫৮"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-7",
+   "body": "What is the distance between two consecutive nodes of a stationary wave?",
+   "options": [
+    "λ/2",
+    "λ/4",
+    "λ",
+    "3λ/4"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৫৮"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-9",
+   "body": "From which process does the Sun get its energy?",
+   "options": [
+    "Nuclear fission",
+    "Nuclear fusion",
+    "Nuclear reactor",
+    "Chemical process"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৬২"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-10",
+   "body": "A transistor radio runs at 10 mW from a 9V battery. How much current flows through the radio?",
+   "options": [
+    "1.11 A",
+    "0.9 A",
+    "0.9 mA",
+    "1.11 mA"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৬৬"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-10",
+   "body": "Which impurity must be added to pure silicon to make a P-type semiconductor?",
+   "options": [
+    "Sulfur",
+    "Antimony",
+    "Boron",
+    "Oxygen"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৬৬"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "Which is a radioactive isotope?",
+   "options": [
+    "$\\mathrm{{}^{31}P}$",
+    "$\\mathrm{{}^{32}S}$",
+    "$\\mathrm{{}^{24}Mg}$",
+    "$\\mathrm{{}^{60}Co}$"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৬৯"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "How many neutrons are there in the nucleus of a sulfur atom?",
+   "options": [
+    "15",
+    "16",
+    "18",
+    "20"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৬৯"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "Which is insoluble in water?",
+   "options": [
+    "$\\mathrm{CaCl_{2}}$",
+    "$\\mathrm{CaBr_{2}}$",
+    "$\\mathrm{CaI_{2}}$",
+    "$\\mathrm{CaF_{2}}$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৬৯"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "The alkaline solution of which compound is called Nessler's reagent?",
+   "options": [
+    "KHgI4",
+    "$\\mathrm{K_{2}HgI}$",
+    "$\\mathrm{NaHgI_{3}}$",
+    "$\\mathrm{K_{3}HgI_{3}}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৬৯"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which is the correct order of electron affinity?",
+   "options": [
+    "F>Cl>Br>I",
+    "Cl>F>Br>I",
+    "F>Cl>I>Br",
+    "I>Br>Cl>F"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৭৫"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which has the highest proton affinity?",
+   "options": [
+    "$\\mathrm{H_{2}O}$",
+    "$\\mathrm{H_{2}S}$",
+    "$\\mathrm{NH_{3}}$",
+    "$\\mathrm{PH_{3}}$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৭৫"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "How many times more acidic is a solution of pH=2 than one of pH=5?",
+   "options": [
+    "5",
+    "8",
+    "10",
+    "1000"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৮৬"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "What is the value of $\\mathrm{pK_{w}}$ of water?",
+   "options": [
+    "6",
+    "7",
+    "8",
+    "14"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৮৬"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "Which is a Lewis acid?",
+   "options": [
+    "$\\mathrm{HNO_{3}}$",
+    "$\\mathrm{H_{2}SO_{4}}$",
+    "$\\mathrm{AlCl_{3}}$",
+    "$\\mathrm{NH_{3}}$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৯৫"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "What is the boiling point of ethanol?",
+   "options": [
+    "56°C",
+    "78°C",
+    "101°C",
+    "118°C"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১০২"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Cellulose is a polymer of what?",
+   "options": [
+    "α-D glucose",
+    "α-B glucose",
+    "β-D glucose",
+    "α/β-D glucose"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১০২"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which is the chemical formula of sucrose?",
+   "options": [
+    "$\\mathrm{C_{6}H_{12}O_{6}}$",
+    "$\\mathrm{C_{12}H_{22}O_{11}}$",
+    "$\\mathrm{C_{8}H_{10}O_{5}}$",
+    "$\\mathrm{C_{5}H_{10}O_{5}}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১০২"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "What is produced in the Hofmann degradation reaction?",
+   "options": [
+    "Primary amine",
+    "Secondary amine",
+    "Acid amide",
+    "None of these"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১০৩"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "If a caustic soda solution contains 5g NaOH per litre, what is its molarity?",
+   "options": [
+    "1.25 M",
+    "12.5 M",
+    "0.125 M",
+    "1.52 M"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১১৭"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "How much $\\mathrm{K_{2}Cr_{2}O_{7}}$ is needed to completely oxidise 10 g of ferrous sulfate?",
+   "options": [
+    "2.04 g",
+    "3.23 g",
+    "4.01 g",
+    "4.04 g"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১১৭"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "How many atoms are there in 16g of oxygen?",
+   "options": [
+    "$6.023\\times 10^{23}$",
+    "$3.0115\\times 10^{23}$",
+    "$12.046\\times 10^{23}$",
+    "$1.2046\\times 10^{23}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১১৭"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "What is the oxidation number of Cr in $\\mathrm{K_{2}Cr_{2}O_{7}}$?",
+   "options": [
+    "-6",
+    "+6",
+    "+12",
+    "-12"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১১৭"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "Which is a primary standard substance?",
+   "options": [
+    "$\\mathrm{K_{2}Cr_{2}O_{7}}$",
+    "$\\mathrm{KMnO_{4}}$",
+    "$\\mathrm{H_{2}SO_{4}}$",
+    "$\\mathrm{Na_{2}S_{2}O_{3}}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১১৭"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "Which is a reducing agent?",
+   "options": [
+    "$\\mathrm{KMnO_{4}}$",
+    "$\\mathrm{MnSO_{4}}$",
+    "$\\mathrm{Na_{2}S_{2}O_{3}}$",
+    "$\\mathrm{CuSO_{4}}$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১১৭"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "Which indicator is suitable for the titration of a weak acid with a strong base?",
+   "options": [
+    "Phenolphthalein",
+    "Methyl red",
+    "Methyl orange",
+    "Bromothymol blue"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১১৭"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "What is the slope of a line perpendicular to the line $2x+3y+6=0$?",
+   "options": [
+    "- 2/3",
+    "2/3",
+    "3/2",
+    "- 3/2"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৩৪"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-4",
+   "body": "The line $3x+4y = 12$ cuts the x-axis at A and the y-axis at B. What is the length of AB?",
+   "options": [
+    "5",
+    "4",
+    "6",
+    "8"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৪২"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-4",
+   "body": "If the circle $x^{2}+y^{2}+2gx+2fy+c=0$ touches the y-axis, then -",
+   "options": [
+    "$g^{2}=c$",
+    "$f^{2}=c$",
+    "$g^{2}-f^{2}=c$",
+    "$g^{2}+f^{2}=c$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৪৩"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-5",
+   "body": "How many diagonals does a polygon with 10 sides have?",
+   "options": [
+    "45",
+    "90",
+    "25",
+    "35"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৪৫"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-5",
+   "body": "If ${}^{n}P_{4}=6 {}^{n}P_{3}$, what is the value of n?",
+   "options": [
+    "9",
+    "10",
+    "8",
+    "6"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৪৫"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-7",
+   "body": "What is the value of $\\sin^{2} ( π/4 - A) + \\sin^{2} ( π/4 + A )$?",
+   "options": [
+    "0",
+    "1",
+    "-1",
+    "1/2"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৪৯"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-7",
+   "body": "What is the fundamental period of the tangent function?",
+   "options": [
+    "π/2",
+    "π",
+    "2π",
+    "3π/2"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৪৯"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-8",
+   "body": "If $Y=f(x)=(4x-7)/(2x-4)$, what is the value of f(y)?",
+   "options": [
+    "2y",
+    "2x+5",
+    "x",
+    "-x"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৫৫"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-9",
+   "body": "What is the slope of the tangent to the curve $Y^{2}=4x$ at the point $(2,2\\sqrt{2})$?",
+   "options": [
+    "1/2",
+    "$1/\\sqrt{2}$",
+    "$1/2\\sqrt{2}$",
+    "$2\\sqrt{2}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৫৮"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-9",
+   "body": "What is the minimum value of $y= x+1/x$?",
+   "options": [
+    "-1",
+    "-2",
+    "2",
+    "0"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৫৮"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-1",
+   "body": "For the set s { x∈R: -1≤x≤3}, what is the least upper bound of s?",
+   "options": [
+    "0",
+    "3",
+    "5",
+    "-5"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৭২"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-3",
+   "body": "If $2+3i / 2-i = A+iB$ and A and B are real numbers, what is the value of B?",
+   "options": [
+    "3/5",
+    "4/5",
+    "7/5",
+    "8/5"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৭৪"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-4",
+   "body": "Under what condition is $ax^{2}+bx+c$ a perfect square?",
+   "options": [
+    "$4ac=b^{2}$",
+    "$4ac>b^{2}$",
+    "$4ac<b^{2}$",
+    "$ac=b$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৭৭"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-6",
+   "body": "Which is the focus of the parabola $5y^{2}-2x=0$?",
+   "options": [
+    "(0, 1/2)",
+    "(0,1/5)",
+    "(1/10,0)",
+    "(0,1/10)"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৮৪"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-8",
+   "body": "If the resultant of two equal forces is the square root of their product, what is the angle between them?",
+   "options": [
+    "0°",
+    "30°",
+    "60°",
+    "120°"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৯১"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-9",
+   "body": "If the horizontal range of a projectile is four times its maximum height, find the angle of projection.",
+   "options": [
+    "30°",
+    "45°",
+    "60°",
+    "80°"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৯২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "What is the chromosome number in the pollen grain of a rice flower?",
+   "options": [
+    "2n",
+    "3n",
+    "4n",
+    "n"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৯৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "What is plasmodesmata?",
+   "options": [
+    "Cell vacuole",
+    "Cytoplasmic threads",
+    "Intercellular cytoplasmic connections",
+    "None of these"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৯৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "Which is the unit of DNA?",
+   "options": [
+    "Protein",
+    "Base",
+    "Nucleotide",
+    "Deoxyribose"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৯৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "What is the scientific name of onion?",
+   "options": [
+    "Allium cepa",
+    "Triticum aestivum",
+    "Allium sativum",
+    "Oryza sativa"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৯৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-2",
+   "body": "In which phase of cell division does crossing over occur?",
+   "options": [
+    "Pachytene",
+    "Zygotene",
+    "Leptotene",
+    "Diplotene"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২০৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-4",
+   "body": "What are the structural components of a virus?",
+   "options": [
+    "Protein and fat",
+    "Protein and vitamin",
+    "Nucleic acid and protein",
+    "Fat and nucleic acid"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২০৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-4",
+   "body": "Which is a free-living nitrogen-fixing bacterium in soil?",
+   "options": [
+    "Azotobactor",
+    "Rhyzobium",
+    "Nitrosomonas",
+    "Pseudomonus"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২০৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "What is the name of the plant family that supplies protein?",
+   "options": [
+    "Gramineae",
+    "Solanaceae",
+    "Malvaceae",
+    "Fabaceae"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২১৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "In which type of plant is the rate of photosynthesis higher?",
+   "options": [
+    "CAM",
+    "C3",
+    "C4",
+    "AB"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২২৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "Where does respiration not take place?",
+   "options": [
+    "Germinating gram seed",
+    "Rice grain",
+    "Ripe mango",
+    "All of these"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২২৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "In which step of cellular respiration is the most ATP produced?",
+   "options": [
+    "Glycolysis",
+    "Pyruvate oxidation",
+    "Krebs cycle",
+    "Chemiosmosis"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২২৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-10",
+   "body": "What causes parthenocarpy?",
+   "options": [
+    "Ethylene",
+    "Auxin",
+    "Gibberellin",
+    "Cytokinin"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৩২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-12",
+   "body": "Which plant contains hydrogen cyanide?",
+   "options": [
+    "Cassava",
+    "Walnut",
+    "Sorghum",
+    "All of them"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৩৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-12",
+   "body": "What type of plant is dragon fruit?",
+   "options": [
+    "Terrestrial",
+    "Aquatic",
+    "Xerophyte",
+    "None of these"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৩৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-12",
+   "body": "What causes the greenhouse effect?",
+   "options": [
+    "Green plants",
+    "Infrared rays",
+    "UV rays",
+    "X-rays"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৩৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "What type of scales does the cartilaginous shark have?",
+   "options": [
+    "Ganoid",
+    "Cycloid",
+    "Ctenoid",
+    "Placoid"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৪১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "Which animal belongs to the phylum Arthropoda?",
+   "options": [
+    "Jellyfish",
+    "Starfish",
+    "Silverfish",
+    "Goldfish"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৪১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-2",
+   "body": "Under which condition does Hydra form a cyst?",
+   "options": [
+    "In an unfavourable environment",
+    "During asexual reproduction",
+    "During sexual reproduction",
+    "During embryonic development"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৪৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-3",
+   "body": "What causes anaemia?",
+   "options": [
+    "Haemozoin",
+    "Sporozoites",
+    "Haemolysis",
+    "Merozoites"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৪৯"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-3",
+   "body": "What does the intestinal enzyme lactase produce by breaking down lactose?",
+   "options": [
+    "Glucose",
+    "Amino acid",
+    "Ammonia",
+    "Sucrose"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৪৯"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "body": "Which has no nucleus?",
+   "options": [
+    "A cell in interphase",
+    "Red blood cells of mammals",
+    "Nerve cell",
+    "Muscle cell"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৫৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-5",
+   "body": "The vein of which organ carries the most oxygen?",
+   "options": [
+    "Brain",
+    "Heart",
+    "Kidney",
+    "Lungs"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৫৯"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-7",
+   "body": "How many types of vertebrae are there by position?",
+   "options": [
+    "3",
+    "6",
+    "5",
+    "7"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৬১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "The incus is part of what?",
+   "options": [
+    "Pinna",
+    "Outer ear",
+    "Middle ear",
+    "Inner ear"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৬৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "Which is not an endocrine gland?",
+   "options": [
+    "Liver",
+    "Pituitary gland",
+    "Thyroid gland",
+    "Pineal gland"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৬৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-9",
+   "body": "Which hormone is secreted by the testis?",
+   "options": [
+    "Oestrogen",
+    "Testosterone",
+    "Prolactin",
+    "Oxytocin"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৬৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-11",
+   "body": "Which is not a sex-linked trait?",
+   "options": [
+    "Night blindness",
+    "Blindness",
+    "Colour blindness",
+    "Myopia"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৭০"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-12",
+   "body": "Which animal goes into aestivation (summer sleep)?",
+   "options": [
+    "Vulture",
+    "Snake",
+    "Chameleon",
+    "Shrimp"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৭৩"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Select the direct form of \" Mother told me that I might go with her. \"",
+   "options": [
+    "Mother said to me, \" You may come with me.\"",
+    "Mother said to me, \" You may go with me.\"",
+    "Mother told me, \" You may go with me.\"",
+    "None of these."
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৮০"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Select the indirect form of 'Teacher said to me \" Why were you not reading? \"",
+   "options": [
+    "Teacher told me why I was not reading.",
+    "Teacher asked me why I was not reading.",
+    "Teacher asked me why we were not reading",
+    "Teacher said to me why I was not reading"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৮০"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "The plural form of ' Data ' is",
+   "options": [
+    "datas",
+    "datum",
+    "all data",
+    "None"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৮১"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Choose the correct preposition for the gaps in the sentence \" The boy is devoted study but devoid common sense?",
+   "options": [
+    "to,in",
+    "in,form",
+    "to,of",
+    "form,of"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৮২"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Choose the right option for the gap of \" two- third of the work finished.\"",
+   "options": [
+    "Have been",
+    "Has been",
+    "Are",
+    "Were"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৮৮"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Select the passive form of \" It is not feasible to catch a rat.\"",
+   "options": [
+    "A rat is not feasible to be caught",
+    "A rat is not caught feasible by it",
+    "A rat being caught by it feasible",
+    "None of these"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৮৯"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Choose the correct active voice of \" The results were reported by the research assistants. \"",
+   "options": [
+    "The results reported to the research assistants",
+    "The research assistants were reported the results",
+    "The research assistants report the results",
+    "The research assistants reported the results"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৮৯"
+  }
+ ]
+}

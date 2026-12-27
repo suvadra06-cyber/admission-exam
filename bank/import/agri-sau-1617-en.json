@@ -1,0 +1,810 @@
+{
+ "set": {
+  "id": "agri-sau-1617-en",
+  "uni": "agri",
+  "unit": "SAU",
+  "year": 2016,
+  "label": "Sher-e-Bangla Agricultural University (SAU) 2016-17",
+  "source": "Agri, BAU, CVASU, SAU, SylaU Question Bank (students.bd)",
+  "origin": "past",
+  "live": true,
+  "pattern": {
+   "lang": "en"
+  }
+ },
+ "questions": [
+  {
+   "subject": "phy",
+   "chapter": "p1-3",
+   "body": "If a cricket ball is thrown vertically upward at 49 m/s, after how long will it come back to where it started?",
+   "options": [
+    "20s",
+    "49s",
+    "10s",
+    "15s"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৭"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "A body of mass 10 kg is pulled across a surface by a horizontal force of 50N. The coefficient of kinetic friction is 0.50. What is the acceleration of the body?",
+   "options": [
+    "$\\mathrm{.5ms^{-2}}$",
+    "0.24 $\\mathrm{ms^{-2}}$",
+    "0.1 $\\mathrm{ms^{-2}}$",
+    "$\\mathrm{1.0ms^{-2}}$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৪"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "What force must act on a body of mass 30kg to raise its velocity to 36km/h in 2 minutes?",
+   "options": [
+    "2N",
+    "2.5N",
+    "300N",
+    "0.5N"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৪"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "body": "A body is dropped from a height of 90m. Where will its kinetic energy be half its potential energy?",
+   "options": [
+    "50m",
+    "60m",
+    "70m",
+    "80m"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৮"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "body": "If a crane lifts a load of 100kg at 1m/s, what is the power of the crane?",
+   "options": [
+    "980W",
+    "100w",
+    "98w",
+    "9.8w"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৯"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "body": "What is the dimension of energy?",
+   "options": [
+    "$MLT^{-2}$",
+    "$ML^{2}T^{-1}$",
+    "$M^{2}LT^{-2}$",
+    "$ML^{2}T^{-2}$"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৯"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-7",
+   "body": "In a long wire, a longitudinal strain of 0.01m gives a lateral strain of 0.0010. What is the Poisson's ratio of the wire?",
+   "options": [
+    "0.0001",
+    "0.10",
+    "0.01",
+    "1.0"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৬"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-8",
+   "body": "The time period of a pendulum is 2s. If its effective length is made 4 times, what will the time period be?",
+   "options": [
+    "2s",
+    "4s",
+    "1/4s",
+    "1/8s"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৯"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-10",
+   "body": "At constant pressure, at what temperature will the root mean square velocity of the molecules of a gas be twice that at normal temperature and pressure?",
+   "options": [
+    "546K",
+    "1092",
+    "273K",
+    "819K"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৩৫"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "How much heat is needed to turn 1 kg of ice at $0^{0}$ C into water at $0^{0}$ C?",
+   "options": [
+    "4200J/kg",
+    "336000 J/Kg",
+    "2100 J/Kg",
+    "42000 J/Kg"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৩৯"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-2",
+   "body": "Electric bulb 'A' is marked 10W-200V and bulb 'B' is marked 2W-100V. When current flows through them, what is the ratio of the currents?",
+   "options": [
+    "2:1",
+    "1:2",
+    "1:4",
+    "1:8"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৪৪"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-2",
+   "body": "In a uniform electric field the potential difference between two points A and B 25 cm apart is 125v. What is the intensity of the field?",
+   "options": [
+    "250 v/m",
+    "500v/m",
+    "500 m",
+    "200 m"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৪৪"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-6",
+   "body": "If the focal length of a convex lens is 100cm, its power will be?",
+   "options": [
+    "P=100D",
+    "1D",
+    "P=1/100D",
+    "P=1/10D"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৫৪"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-9",
+   "body": "The energy of the ground state of a hydrogen atom is -",
+   "options": [
+    "+1eV",
+    "-1eV",
+    "-13.6eV",
+    "+13.6eV"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৬৩"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-9",
+   "body": "An alpha particle is -",
+   "options": [
+    "Lithium Nucleus",
+    "Helium Nucleus",
+    "Hydrozen",
+    "Boron Nucleus"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৬৪"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-11",
+   "body": "One light year equals?",
+   "options": [
+    "$\\mathrm{9.4\\times 10^{21}km}$",
+    "$\\mathrm{9.4\\times 10^{12}km}$",
+    "$\\mathrm{9.4\\times 10^{15}km}$",
+    "$\\mathrm{9.4\\times 10^{18}km}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৬৭"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which of the following compounds is hydrolysed in aqueous solution?",
+   "options": [
+    "$\\mathrm{CCl_{4}}$",
+    "$\\mathrm{SiCl_{4}}$",
+    "$\\mathrm{SnCl_{2}}$",
+    "$\\mathrm{PbCl_{4}}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৭৮"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "What is the pH of a $10^{-2}$ M aqueous solution of sodium hydroxide?",
+   "options": [
+    "2",
+    "5",
+    "7",
+    "12"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৮৮"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "Which is a basic buffer?",
+   "options": [
+    "$\\mathrm{NaOH+CH_{3}COOH}$",
+    "HCl+NaOH",
+    "$\\mathrm{NH_{4}OH+NH_{4}Cl}$",
+    "$\\mathrm{NaOH+CH_{3}COONa}$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৮৮"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "Which of the following compounds is added to neutralise excess acidity in soil?",
+   "options": [
+    "Sadium hydroxide",
+    "Potassium chloride",
+    "Calcium hydroxide",
+    "Ammonium sulfate"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৮৮"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "20g of sodium hydroxide is dissolved to make $\\mathrm{200cm^{3}}$ of solution. What is the concentration of the solution?",
+   "options": [
+    "$2.5mol/dm^{3}$",
+    "$0.5mol/dm^{3}$",
+    "$0.1mol/dm^{3}$",
+    "$5.0mol/dm^{3}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৯৭"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "Which of the following gases is responsible for damaging iron and steel structures?",
+   "options": [
+    "carbon monoxide",
+    "Sulfer dioxaide",
+    "Methane",
+    "Carbon di oxide"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৯৭"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "In a road accident some hydrochloric acid spills on the road. Which substance can be applied in excess to neutralise the acid without leaving any basic solution on the road?",
+   "options": [
+    "sodium hydroxide",
+    "Sodium chloride",
+    "Water",
+    "Calcium carbonet"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৯৭"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "At constant pressure, the relation between the volume and temperature of a fixed mass of gas is -",
+   "options": [
+    "Avogadro's number",
+    "Graham's law",
+    "Charles's law",
+    "Boyle's law"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৯৭"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which of the following compounds does not react with alkaline $\\mathrm{KMnO_{4}}$?",
+   "options": [
+    "$\\mathrm{C_{6}H_{6}}$",
+    "$\\mathrm{CH_{2}=CH_{2}}$",
+    "$\\mathrm{CH_{3}-CH=CH}$",
+    "CH=CH"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১০৫"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "What is the name of $\\mathrm{CH_{3}NH_{2}}$?",
+   "options": [
+    "Mithile nitride",
+    "Dinitrozen mithene",
+    "Azomethene",
+    "Diazomethene"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১০৫"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "The volume of 0.2M HCl solution needed to neutralise 100ml of 0.02M $\\mathrm{Na_{2}CO_{3}}$ solution is -",
+   "options": [
+    "4.0ml",
+    "10.0ml",
+    "20ml",
+    "5.0ml"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১২০"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "Which of the following acts as both an oxidising and a reducing agent?",
+   "options": [
+    "$\\mathrm{k_{2}Cr_{2}O_{7}}$",
+    "$\\mathrm{KClO_{4}}$",
+    "$\\mathrm{H_{2}O_{2}}$",
+    "$\\mathrm{O_{2}}$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১২০"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "What is the molar concentration of a 0.1N aqueous solution of $\\mathrm{H_{3}PO_{4}}$?",
+   "options": [
+    "M/10",
+    "M/20",
+    "M/30",
+    "0.01M"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১২০"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "What type of reaction is $\\mathrm{Cu^{2+}+Zn=Zn^{2+}+Cu}$ -",
+   "options": [
+    "Neutralization reaction",
+    "Precipitation reaction",
+    "Redox reaction",
+    "Oxidation reaction"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১২১"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-4",
+   "body": "The formula of fuming sulfuric acid (oleum) is -",
+   "options": [
+    "$\\mathrm{H_{2}S_{2}O_{7}}$",
+    "$\\mathrm{P_{2}O_{2}}$",
+    "$\\mathrm{POCl_{3}}$",
+    "$\\mathrm{H_{3}PO_{4}}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১২৭"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-5",
+   "body": "The products formed by fermenting sugar are -",
+   "options": [
+    "$\\mathrm{C_{2}H_{5}OH+H_{2}O}$",
+    "$\\mathrm{C_{2}H_{5}OH+O_{2}}$",
+    "$\\mathrm{C_{2}H_{5}OH+CO_{2}}$",
+    "$\\mathrm{CO_{2}+H_{2}O}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১২৯"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "If the ordered pairs (x+y,1) and (3,x-y) are equal, what are the values of x and y?",
+   "options": [
+    "(1,2)",
+    "(2,1)",
+    "(0,1)",
+    "(1,3)"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৩৬"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-5",
+   "body": "If ${}^{n+1}C_{3}=2 \\mathrm{{}^{n}C_{2}}$, what is the value of n?",
+   "options": [
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৪৬"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-9",
+   "body": "What is the slope of the tangent to the curve $y^{2}=4x$ at the point $(2,2\\sqrt{2})$?",
+   "options": [
+    "1/2",
+    "$1/\\sqrt{2}$",
+    "$1/2\\sqrt{2}$",
+    "$2\\sqrt{2}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৬১"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-6",
+   "body": "If the straight line $y=mx+2$ touches the parabola $y^{2}=8x$, what is the value of m?",
+   "options": [
+    "1/2",
+    "-1/2",
+    "1",
+    "-1"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৮৫"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-8",
+   "body": "Forces of 4, 2 and 1 units act along the sides AB, AC and BC of equilateral triangle ABC respectively. What is the magnitude of their resultant?",
+   "options": [
+    "$3\\sqrt{3}$",
+    "$2\\sqrt{3}$",
+    "$\\sqrt{3}$",
+    "$3\\sqrt{2}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৯১"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-8",
+   "body": "The resultant of two forces of 2 units and 3 units acting at the same point is 4 units. What is the angle between the two forces?",
+   "options": [
+    "$\\cos^{-1}(1/4)$",
+    "$\\cos^{-1}(1/2)$",
+    "$\\cos^{-1}(1/3)$",
+    "cos(1/3)"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৯১"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-9",
+   "body": "A body is projected at 40 m/s at an angle of 60° with the horizontal. What is its maximum height?",
+   "options": [
+    "200/g",
+    "300/g",
+    "500/g",
+    "600/g"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৯৩"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-10",
+   "body": "A container holds 1 white and 4 red balls. 2 balls are taken from it without replacement. What is the probability that both balls are white?",
+   "options": [
+    "39/5",
+    "54/7",
+    "5/39",
+    "5/8"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৯৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "Which cell without a nucleus is considered living?",
+   "options": [
+    "Companion cell",
+    "Sieve tube",
+    "Trachea",
+    "Cambium cell"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৯৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "By which method does DNA replicate?",
+   "options": [
+    "Semi-conservative",
+    "Dispersive",
+    "Conservative",
+    "Non-conservative"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৯৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "In which of the following is DNA absent?",
+   "options": [
+    "Lysosome",
+    "Chloroplast",
+    "Mitochondria",
+    "Nucleus"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৯৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "What type of placentation does the bean flower have?",
+   "options": [
+    "Parietal",
+    "Axile",
+    "Marginal",
+    "Basal"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২১৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-8",
+   "body": "What type of vascular bundle is found in the stem of a dicot plant?",
+   "options": [
+    "Open",
+    "Closed",
+    "Concentric",
+    "Radial"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২২২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "By modern theory, which is responsible for the opening and closing of stomata?",
+   "options": [
+    "P",
+    "NO3",
+    "B",
+    "K+"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২২৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "Where are the photosynthetic units in a chloroplast?",
+   "options": [
+    "Chloroplast envelope",
+    "Thylakoid membrane",
+    "Stroma lamellae",
+    "Stroma"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২২৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "What is the name of the first stable product of the Calvin cycle?",
+   "options": [
+    "Ribulose bisphosphate",
+    "3-phosphoglyceric acid",
+    "Dihydroxyacetone phosphate",
+    "Xylulose"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২২৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "Which acts as the catalyst in forming glucose 6-phosphate from glucose?",
+   "options": [
+    "Isomerase",
+    "Aldolase",
+    "Hexokinase",
+    "Phosphoglyceromutase"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২২৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "What type of chemical is NADP?",
+   "options": [
+    "Phytohormone",
+    "An enzyme",
+    "Vitamin",
+    "Coenzyme"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২২৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-11",
+   "body": "Which acts as the vector in making transgenic plants?",
+   "options": [
+    "Plasmodium",
+    "Peniclium",
+    "Vibrio",
+    "Agrobacterium"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৩৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "body": "What is the name of the universal recipient blood group?",
+   "options": [
+    "AB",
+    "O",
+    "B",
+    "A"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৫৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "body": "What is the lifespan of an RBC in days?",
+   "options": [
+    "75",
+    "80",
+    "120",
+    "150"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৫৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "body": "Which valve helps blood enter the inside of the human heart?",
+   "options": [
+    "Semilunar valve",
+    "Bicuspid valve",
+    "Aorta",
+    "Left pulmonary artery"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৫৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "Where is the organ of Corti located?",
+   "options": [
+    "In the sacculus",
+    "In the utriculus",
+    "In the Eustachian tube",
+    "In the tympanic membrane"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৬৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "From which part of the brain do liking and hatred arise?",
+   "options": [
+    "Cerebrum",
+    "Cerebellum",
+    "Hypothalamus",
+    "Thalamus"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৬৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "How many rod cells are there in the human eye?",
+   "options": [
+    "1,250",
+    "12,500",
+    "125 million",
+    "125 billion"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৬৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "How many hormones are secreted by the anterior pituitary gland?",
+   "options": [
+    "16",
+    "6",
+    "2",
+    "3"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৬৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-11",
+   "body": "According to Mendel's first law, what is the phenotypic ratio in the F2 generation?",
+   "options": [
+    "1:3:1",
+    "3:1",
+    "9:3:3:1",
+    "9:2:2:1"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৭১"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Change the speech: \"I said, Do it\"?",
+   "options": [
+    "I said that it should be done.",
+    "I said to do it.",
+    "I said that it is yo be done",
+    "I ordered to do it."
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৮০"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Which of the following words is in the singular form?",
+   "options": [
+    "Formulae",
+    "Agenda",
+    "cases",
+    "radius"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৮১"
+  }
+ ]
+}

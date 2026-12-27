@@ -1,0 +1,1785 @@
+{
+ "set": {
+  "id": "agri-sau-1314-en",
+  "uni": "agri",
+  "unit": "SAU",
+  "year": 2013,
+  "label": "Sher-e-Bangla Agricultural University (SAU) 2013-14",
+  "source": "Agri, BAU, CVASU, SAU, SylaU Question Bank (students.bd)",
+  "origin": "past",
+  "live": true,
+  "pattern": {
+   "lang": "en"
+  }
+ },
+ "questions": [
+  {
+   "subject": "phy",
+   "chapter": "p1-2",
+   "body": "If the magnitude of a vector is 10 units, what is its component in units at an angle of $60^{^\\circ }$?",
+   "options": [
+    "5",
+    "6",
+    "7",
+    "8"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৬"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-3",
+   "body": "If a stone of mass 5 kg is dropped from a building 64m high, how long will it take to reach the ground?",
+   "options": [
+    "1.61",
+    "2.61",
+    "3.61",
+    "4.61"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৯"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "A coconut of 2kg falls straight down from a tree. If the air resistance is 8.6N, what is the acceleration of the coconut?",
+   "options": [
+    "1.5 $\\mathrm{ms^{2}}$",
+    "$\\mathrm{2.5ms^{2}}$",
+    "$\\mathrm{3.5ms^{2}}$",
+    "$\\mathrm{5.5ms^{2}}$"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৫"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "If the second hand of a wall clock is 30cm long, what is the linear velocity of its tip?",
+   "options": [
+    "3.14 $x10^{3}ms^{-1}$",
+    "3.14 $x10^{2}ms^{-1}$",
+    "3.14 $x10^{-2}ms^{-1}$",
+    "3.14 $\\mathrm{ms^{-1}}$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৫"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "A hammer of mass 1 pound strikes the head of a nail from a distance of 3 inches and stays in motion for about 1/10 second. What is the force on the head of the nail?",
+   "options": [
+    "7 Poundal",
+    "40 poundal",
+    "32 poundal",
+    "72 poundal"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৫"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "If the angular momentum of a particle is L, its moment of inertia I and its angular velocity ω, what is the relation between them?",
+   "options": [
+    "L= T/Iω",
+    "I=Lω",
+    "ω=LI",
+    "L=Iω"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৬"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "body": "If the kinetic energy of a body increases 4 times, by what factor does its momentum change?",
+   "options": [
+    "16 times",
+    "2 times",
+    "4 times",
+    "1/16 times"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২০"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "body": "A Carnot engine works between 230°C and 27°C. What is its efficiency?",
+   "options": [
+    "30%",
+    "50%",
+    "40%",
+    "60%"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২০"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-7",
+   "body": "What is the angle of contact between glass and pure mercury?",
+   "options": [
+    "About 100°",
+    "About 129°",
+    "About 90°",
+    "About 139°"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৭"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-8",
+   "body": "The amplitude of a particle in simple harmonic motion is 3cm and its maximum velocity is $6.24cms^{-1}$. What is its time period in seconds?",
+   "options": [
+    "2.03",
+    "4.03",
+    "4.02",
+    "3.02"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৩০"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-9",
+   "body": "At what temperature is the speed of sound in air three times the speed of sound at standard temperature?",
+   "options": [
+    "218k",
+    "$2000^{^\\circ }$",
+    "$\\mathrm{2184^{^\\circ }C}$",
+    "2000k"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৩৩"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-10",
+   "body": "If the surface tension of a soap solution is $20\\times 10^{-3}$ N/m, what is the surface energy of a soap bubble of radius $3\\times 10^{-3}$ m?",
+   "options": [
+    "$5.42\\times 10^{-6}$ J",
+    "$2.26\\times 10^{-6}$ J",
+    "$1.13\\times 10^{-6}$ J",
+    "$4.52\\times 10^{-6}$ J"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৩৬"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-10",
+   "body": "At constant volume, a fixed mass of gas at $\\mathrm{0^{^\\circ }C}$ and 1 Pa pressure is heated by $\\mathrm{1^{^\\circ }C}$. By how much does its pressure increase?",
+   "options": [
+    "0.00366 k",
+    "0.00399 pa",
+    "0.00366 pa",
+    "0.000399 $k^{-1}$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৩৬"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-10",
+   "body": "Because the atmosphere forms an insulating layer, what is the present average temperature of the Earth in degrees Celsius?",
+   "options": [
+    "20",
+    "15",
+    "10",
+    "25"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৩৬"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "At what temperature do the Celsius and Fahrenheit scales give the same reading?",
+   "options": [
+    "-40°",
+    "-20°",
+    "-80°",
+    "-100°"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৪১"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "A system takes in 800J of heat from its surroundings and its internal energy increases by 500J. How much work does the system do on the surroundings?",
+   "options": [
+    "305j",
+    "309 j",
+    "600 j",
+    "300 j"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৪১"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "How much heat is needed to turn 2kg of water at $\\mathrm{100^{^\\circ }C}$ into steam at $\\mathrm{100^{^\\circ }C}$?",
+   "options": [
+    "$4.2\\times 10^{3}$",
+    "$2.268\\times 10^{6}$ j",
+    "$3.36\\times 10^{6}$ j",
+    "$4.536\\times 10^{6}$ j"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৪১"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-3",
+   "body": "The electron volt is a unit of what?",
+   "options": [
+    "Current",
+    "Charge",
+    "Intensity",
+    "Work"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৪৮"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-4",
+   "body": "A small magnet is placed with its north pole pointing north. In this position a neutral point is found 10 cm from the centre of the magnet. If the magnet is turned through 180°, where will the new neutral point be found?",
+   "options": [
+    "9.3 cm",
+    "10 cm",
+    "6.3 cm",
+    "12.6 cm"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৫১"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-4",
+   "body": "The ratio of the intensity of magnetisation of a magnetic substance to the magnetic intensity is called -",
+   "options": [
+    "Magnetic susceptibility",
+    "Magnetic induction",
+    "Magnetic permeability",
+    "Magnetic field strength"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৫১"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-4",
+   "body": "At a place on Earth, the angle that the magnetic axis of a magnet freely suspended through its centre of gravity makes with the horizontal at rest is called the place's geomagnetic -",
+   "options": [
+    "Angle of declination",
+    "Angle of dip",
+    "Magnetic meridian",
+    "Geographic meridian"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৫১"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-4",
+   "body": "Where is the south pole of the Earth's magnetism located?",
+   "options": [
+    "In the Boothia Peninsula",
+    "At the equator",
+    "In Antarctica",
+    "In Victoria"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৫১"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-6",
+   "body": "If two identical lenses of focal length 30 cm are placed in contact, the power of the equivalent lens will be -",
+   "options": [
+    "0.33 D",
+    "0.066 D",
+    "3.33 D",
+    "6.66 D"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৫৫"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-6",
+   "body": "What kind of image is formed by a mirage?",
+   "options": [
+    "Real",
+    "Virtual",
+    "Both",
+    "None of these"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৫৬"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-6",
+   "body": "When light passes from one medium into another, the physical quantity that stays constant is -",
+   "options": [
+    "Velocity",
+    "Wavelength",
+    "Frequency",
+    "Wave distance"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৫৬"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-6",
+   "body": "For minimum deviation in a prism, what is the angle of emergence for an angle of incidence of $40^{^\\circ }$?",
+   "options": [
+    "$20^{^\\circ }$",
+    "$40^{^\\circ }$",
+    "$60^{^\\circ }$",
+    "$80^{^\\circ }$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৫৬"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-6",
+   "body": "If the refractive indices of glass and diamond are 1.5 and 2.5 respectively, what is their critical angle?",
+   "options": [
+    "$36.87^{^\\circ }$",
+    "$30.87^{^\\circ }$",
+    "$20.87^{^\\circ }$",
+    "$40.87^{^\\circ }$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৫৬"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-8",
+   "body": "The total energy of a particle is three times its rest energy. Find its speed.",
+   "options": [
+    "2.78 X $10^{8}$ cm/sec",
+    "8.4 X $10^{8}$ cm/sec",
+    "3.0 X $10^{8}$ cm/sec",
+    "2.83 X $10^{8}$ cm/sec"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৬১"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-8",
+   "body": "At the age of 35 an astronaut sets out in a spaceship at $2.8\\times 10^{8}$ $\\mathrm{ms^{-1}}$ to travel the galaxy, and returns after 50 years by the Earth's calendar. What is the astronaut's age now in years?",
+   "options": [
+    "60",
+    "65",
+    "80",
+    "85"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৬১"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-9",
+   "body": "The half-life of radium is 22 years. In what time will it fall to 10%?",
+   "options": [
+    "3.2 year",
+    "73.1 year",
+    "7.4 year",
+    "2.2 year"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৬৫"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-9",
+   "body": "How many times the destructive power of an atomic bomb is that of a hydrogen bomb?",
+   "options": [
+    "5",
+    "10",
+    "100",
+    "1000"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৬৫"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-10",
+   "body": "Which element is used to make an extrinsic semiconductor by doping?",
+   "options": [
+    "Ni",
+    "Pt",
+    "W",
+    "As"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৬৭"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which compound is the most ionic?",
+   "options": [
+    "NaCl",
+    "LiCl",
+    "KCl",
+    "RbCl"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৮১"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which is not formed?",
+   "options": [
+    "$\\mathrm{SF_{6}}$",
+    "$\\mathrm{SCl_{2}}$",
+    "$\\mathrm{SCl_{4}}$",
+    "$\\mathrm{SCl_{6}}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৮১"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which compound has the highest melting point?",
+   "options": [
+    "$\\mathrm{SiO_{2}}$",
+    "$\\mathrm{CO_{2}}$",
+    "CO",
+    "$\\mathrm{P_{2}O_{4}}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৮১"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "What is zinc dust?",
+   "options": [
+    "Zn powder",
+    "Impure zinc",
+    "A mixture of Zn and ZnO",
+    "$\\mathrm{ZnCO_{3}}$ powder"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৮১"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which of the following is an element of group VI?",
+   "options": [
+    "N",
+    "P",
+    "As",
+    "Se"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৮২"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Because of which bond is $\\mathrm{H_{2}O}$ a liquid?",
+   "options": [
+    "Hydrogen bond",
+    "Metallic bond",
+    "Covalent bond",
+    "Ionic bond"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৮৩"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "How many chlorine atoms are there in a DDT molecule?",
+   "options": [
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৯১"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "Which enzyme turns starch into maltose by hydrolysis?",
+   "options": [
+    "Maltose",
+    "Insulin",
+    "Zymase",
+    "Diastase"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৯১"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "1 mole of a non-volatile non-electrolyte solute is dissolved in 4 moles of solvent. What is the relative lowering of the vapour pressure of the solvent?",
+   "options": [
+    "1",
+    "4",
+    "0.2",
+    "0.25"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৯৯"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "Which element is a gas at 25°C and 1 atmosphere pressure?",
+   "options": [
+    "Chlorine",
+    "Phosphorous",
+    "Silicon",
+    "Ethers"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৯৯"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "At the same temperature and pressure, which of the following gases has the highest RMS velocity?",
+   "options": [
+    "$\\mathrm{CO_{2}}$",
+    "$\\mathrm{NH_{3}}$",
+    "$\\mathrm{O_{2}}$",
+    "$\\mathrm{H_{2}}$"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৯৯"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "What does the rate of diffusion depend on? (i) Temperature (ii) Density (iii) Molecular mass",
+   "options": [
+    "i",
+    "i & ii",
+    "ii & iii",
+    "i, ii & iii"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৯৯"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "If the total pressure of a mixture of 16 g of oxygen and 3g of hydrogen gas is 16kPa, what is the partial pressure of oxygen in the mixture?",
+   "options": [
+    "14 KPa",
+    "4 KPa",
+    "16 KPa",
+    "8 KPa"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১০০"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "What is the length of the carbon-carbon double bond in an alkene?",
+   "options": [
+    "0.139nm",
+    "0.134nm",
+    "0.154 nm",
+    "0.121 nm"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১০৯"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "How many isomeric compounds can be formed with $\\mathrm{C_{3}H_{8}O}$?",
+   "options": [
+    "3",
+    "2",
+    "1",
+    "4"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১০৯"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Compounds of which group are used especially as flavouring substances?",
+   "options": [
+    "Acids",
+    "Alkenes",
+    "Esters",
+    "Ethers"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১১০"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which is the most basic?",
+   "options": [
+    "$\\mathrm{CH_{3}}$—$\\mathrm{NH_{2}}$",
+    "$\\mathrm{CH_{3}}$—NH—$\\mathrm{CH_{3}}$",
+    "$\\mathrm{(CH_{3})_{3}N}$",
+    "Choice 4"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১১০"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which of the following alkyl halides follows the $\\mathrm{S_{N}1}$ mechanism in nucleophilic substitution?",
+   "options": [
+    "$\\mathrm{CH_{3}}$—X",
+    "$\\mathrm{(CH_{3})_{2}}$—CHX",
+    "$\\mathrm{(CH_{3})_{3}}$—CX",
+    "$\\mathrm{CH_{3}}$—$\\mathrm{CH_{2}}$—X"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১১০"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which is a method of making acetic acid from ethyl alcohol?",
+   "options": [
+    "Esterification",
+    "Addition",
+    "Neutralization",
+    "Oxidation"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১১০"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which is an electrophilic reagent?",
+   "options": [
+    "$\\mathrm{NH_{3}}$",
+    "$\\mathrm{CN^{-}}$",
+    "$\\mathrm{OH^{—}}$",
+    "$\\mathrm{BF_{3}}$"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১১০"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which one has the fewest hydrogen atoms?",
+   "options": [
+    "Propene",
+    "cyclopropane",
+    "Propane",
+    "Propyne"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১১০"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which is the formula of limestone?",
+   "options": [
+    "$\\mathrm{CaSO_{4}2H_{2}O}$",
+    "$\\mathrm{MgCO_{3}CaCO_{3}}$",
+    "$\\mathrm{CaCO_{3}}$",
+    "$\\mathrm{CaSO_{4}}$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১১১"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "In which of the following open-chain compounds are all the bonds sigma bonds?",
+   "options": [
+    "$\\mathrm{C_{10}H_{20}}$",
+    "$\\mathrm{C_{10}H_{20}O}$",
+    "$\\mathrm{C_{10}H_{18}}$",
+    "$\\mathrm{C_{10}H_{22}}$"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১১১"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which is an isomer of urea?",
+   "options": [
+    "KCNO",
+    "$\\mathrm{C_{6}H_{6}}$",
+    "$\\mathrm{NH_{4}MP_{3}}$",
+    "$\\mathrm{NH_{4}CNO}$"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১১২"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "What is the colour of indophenol?",
+   "options": [
+    "Red",
+    "Blue",
+    "Yellow",
+    "Green"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১১২"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "The molecular mass of a substance is 40. How many grams of it are needed to prepare 100 mL of a decimolar solution?",
+   "options": [
+    "0.1 g",
+    "0.4 g",
+    "4.0 g",
+    "40 g"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১২২"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "What is the colour of methyl orange in an acidic medium?",
+   "options": [
+    "Yellow",
+    "Pink",
+    "Orange",
+    "Colourless"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১২৩"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "If a solution contains 5g of NaOH per litre, what is its concentration in moles?",
+   "options": [
+    "0.125",
+    "12.5",
+    "1.25",
+    "125"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১২৩"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "How many moles of $\\mathrm{H_{2}S}$ can one mole of $\\mathrm{K_{2}Cr_{2}O_{7}}$ oxidise?",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১২৩"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "What volume of decimolar $\\mathrm{H_{2}SO_{4}}$ is needed to neutralise 10 ml of decimolar NaOH solution?",
+   "options": [
+    "10 ml",
+    "5 ml",
+    "15 ml",
+    "20 ml"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১২৩"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "What is the value of the isoelectric point of glycine?",
+   "options": [
+    "2.8",
+    "7.0",
+    "5.7",
+    "6.0"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১২৪"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-4",
+   "body": "The atomic mass of a metal M is 42gm and the formula of its sulfate is $\\mathrm{M_{2}(SO_{4})_{3}}$. What is the chemical equivalent of the metal?",
+   "options": [
+    "42 gm",
+    "21 gm",
+    "14 gm",
+    "1.45 $\\times 10^{-4}$ gm"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১২৮"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-4",
+   "body": "If one faraday of electricity is passed through molten NaCl, how much sodium is deposited at the cathode?",
+   "options": [
+    "6.023 $\\times 10^{23}$ g",
+    "23.0 g",
+    "40.0 g",
+    "11.5 g"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১২৮"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-4",
+   "body": "The centre of a circle is (3,5) and one end of a diameter is at (7,3). What are the coordinates of the other end?",
+   "options": [
+    "(3,2)",
+    "(4,1)",
+    "(2,-5)",
+    "(-1,7)"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৪৪"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-5",
+   "body": "How many different words can be formed by taking three letters at a time from the letters of the word ALGEBRA?",
+   "options": [
+    "135",
+    "125",
+    "140",
+    "130"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৪৭"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-7",
+   "body": "What is the period of sin(x + 1)?",
+   "options": [
+    "4π",
+    "None of these",
+    "2π",
+    "π 2"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৫২"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-7",
+   "body": "If tanθ = y/x, then x cos2θ + y sin2θ =?",
+   "options": [
+    "0",
+    "1",
+    "1/x",
+    "x"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৫২"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-7",
+   "body": "What is the value of sec 3630°?",
+   "options": [
+    "$2/\\sqrt{3}$",
+    "$\\sqrt{2}$",
+    "$1/\\sqrt{3}$",
+    "1/2"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৫২"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-7",
+   "body": "In triangle ABC, if (a+b+c)(b+c-a) = 3bc, what is the value of ∠A?",
+   "options": [
+    "30°",
+    "450°",
+    "60°",
+    "90°"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৫২"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-8",
+   "body": "If $f(x) = x^{2}, g(x) = x^{3} +1, h(x) = x+2$, then hogof(-3) =?",
+   "options": [
+    "730",
+    "731",
+    "732",
+    "733"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৫৭"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-9",
+   "body": "If each side of a square is increased by 20%, by how much will its area increase?",
+   "options": [
+    "44%",
+    "50%",
+    "20%",
+    "100%"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৬৫"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-10",
+   "body": "What is the area of the region bounded by $y = 4x$ and $y^{2} = x$?",
+   "options": [
+    "6/5",
+    "4/3",
+    "8/3",
+    "9/5"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৭১"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-4",
+   "body": "If one root of the equation $x^{2} - x + k = 0$ is 2, the other root will be --",
+   "options": [
+    "3",
+    "2",
+    "1",
+    "- 1"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৭৮"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-4",
+   "body": "If one root of a polynomial equation with real coefficients is (a - ib), what is another root?",
+   "options": [
+    "(a - ib)",
+    "(a + ib)",
+    "-(a - ib)",
+    "-(a + ib)"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৭৯"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-4",
+   "body": "If one root of $x^{2} +px + 12 =0$ is 4 and the roots of $x^{2} + px + q =0$ are equal, what is the value of q?",
+   "options": [
+    "3",
+    "12",
+    "4",
+    "49/4"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৭৯"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-6",
+   "body": "If the line $y = 2x + 2$ touches the parabola $y^{2} = 4ax$, what is the length of its latus rectum?",
+   "options": [
+    "4",
+    "16",
+    "36",
+    "32"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৮৬"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-7",
+   "body": "What is the value of $\\cos  \\tan^{-1} \\cot  \\sin^{-1} a$?",
+   "options": [
+    "- a",
+    "a",
+    "cos a",
+    "cot a"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৮৯"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-8",
+   "body": "The largest and smallest resultants of two concurrent forces are 17 and 7 units respectively. If the forces act at 90°, what is their resultant?",
+   "options": [
+    "11 units",
+    "12 units",
+    "13 units",
+    "14 units"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৯২"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-9",
+   "body": "What force must be applied to a body of mass 40kg at rest so that its velocity becomes 18 m/s in 6 seconds?",
+   "options": [
+    "12 N",
+    "24 N",
+    "120 N",
+    "60 N"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৯৪"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-10",
+   "body": "When three identical coins are tossed, what is the probability of getting two heads each time?",
+   "options": [
+    "2/8",
+    "5/8",
+    "3/9",
+    "3/8"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৯৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "Which type of RNA acts as an enzyme?",
+   "options": [
+    "mRNA",
+    "MinorRNA",
+    "tRNA",
+    "gRNA"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২০০"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "According to the fluid mosaic model, which is not a structural component of the cell membrane?",
+   "options": [
+    "Lipid bilayer",
+    "Starch",
+    "Cholesterol",
+    "Membrane protein"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২০০"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "Which cell organelle is called the 'packaging centre' of the cell?",
+   "options": [
+    "Golgi body",
+    "Ribosome",
+    "Centriole",
+    "Mitochondria"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২০১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "Extrachromosomal DNA",
+   "options": [
+    "Operon",
+    "Guanine",
+    "Chromatin",
+    "Plasmid"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২০১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "Which of the following is not a structural component of the cell membrane?",
+   "options": [
+    "Protein",
+    "Cholesterol",
+    "Lipid",
+    "Starch"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২০১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-3",
+   "body": "Which is a polysaccharide?",
+   "options": [
+    "Cellobiose",
+    "Cellulose",
+    "Sucrose",
+    "Ribulose"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২০৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-3",
+   "body": "What is the basic structural unit of protein?",
+   "options": [
+    "Fatty acid",
+    "Amino acid",
+    "Nitric acid",
+    "Nitrous acid"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২০৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-4",
+   "body": "What is the name of the infective stage of the malaria parasite?",
+   "options": [
+    "Sporozoite",
+    "Merozoite",
+    "Cryptozoite",
+    "Oocyst"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২১০"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-4",
+   "body": "What causes the tungro disease of rice?",
+   "options": [
+    "Virus",
+    "Bacteria",
+    "Fungus",
+    "Nematoda"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২১০"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-6",
+   "body": "Which alga contains a large amount of fucoxanthin?",
+   "options": [
+    "Sargassum",
+    "Navicual",
+    "Spirogyra",
+    "Polysiphonia"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২১৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-6",
+   "body": "What is the leaf of a fern called?",
+   "options": [
+    "Scale leaf",
+    "Frond",
+    "Pinna",
+    "Sorus"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২১৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "In which plants is transfusion tissue found?",
+   "options": [
+    "In ferns",
+    "In monocots",
+    "In gymnosperms",
+    "In dicots"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২১৯"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "In angiosperms, how many haploid megaspores does the diploid megaspore mother cell form by meiosis?",
+   "options": [
+    "Six",
+    "Four",
+    "Two",
+    "Eight"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২১৯"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-8",
+   "body": "The largest number of chloroplasts is found in -",
+   "options": [
+    "Palisade parenchyma",
+    "Lower epidermis",
+    "Spongy parenchyma",
+    "Upper epidermis"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২২৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-8",
+   "body": "The flowers of plants of which subclass have no petals?",
+   "options": [
+    "Polypetalae",
+    "Gamopetalaey",
+    "Monochlamydae",
+    "Dipetalae"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২২৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "Because of which pigment is the Aparajita (butterfly pea) flower blue?",
+   "options": [
+    "Betaxanthin",
+    "Anthocyanin",
+    "Carotene",
+    "Xanthophyll"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৩০"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-10",
+   "body": "What is the cytoplasm of the egg called?",
+   "options": [
+    "Nucleoplasm",
+    "Sarcoplasm",
+    "Ooplasm",
+    "Karyoplasm"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৩৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-10",
+   "body": "Which helps to form seedless fruit?",
+   "options": [
+    "Auxin",
+    "Florigen",
+    "Ethylene",
+    "Cytokinin"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৩৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-10",
+   "body": "When the chalaza, funiculus and micropyle lie in one straight line, what type of ovule is it?",
+   "options": [
+    "Anatropous",
+    "Campylotropous",
+    "Amphitropous",
+    "Orthotropous"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৩৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-10",
+   "body": "In which medicinal plant is serpentine found?",
+   "options": [
+    "Datura",
+    "Periwinkle (Nayantara)",
+    "Kalmegh",
+    "Sarpagandha"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৩৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-11",
+   "body": "The biggest factor in the distribution of plant species is -",
+   "options": [
+    "Soil structure",
+    "Soil temperature",
+    "Water",
+    "Organic matter in soil"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৩৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-11",
+   "body": "Who discovered the genetic code?",
+   "options": [
+    "Salim Ali",
+    "Har Gobind Khorana",
+    "Watson and Crick",
+    "Mendel"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৩৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-11",
+   "body": "Molecular farming is connected with what?",
+   "options": [
+    "An enzyme",
+    "Protein",
+    "Medicine",
+    "Antigen"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৩৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "The trochophore larva is a feature of which phylum?",
+   "options": [
+    "Arthropoda",
+    "Porifera",
+    "Cnidaria",
+    "Annelida"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৪৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "To which zoogeographical region does the lungfish belong?",
+   "options": [
+    "Oriental",
+    "Australian",
+    "Palaearctic",
+    "Ethiopian"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৪৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-2",
+   "body": "Which animal has a poisonous fluid called hypnotoxin?",
+   "options": [
+    "Hydra",
+    "Cockroach",
+    "Malaria parasite",
+    "Roundworm"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৪৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-3",
+   "body": "Which is a membrane enzyme?",
+   "options": [
+    "Ptyalin",
+    "Pepsin",
+    "Trypsin",
+    "Sucrose"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৫২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-3",
+   "body": "Some waste products that plants make through metabolism are useful to humans. Which of the following is not one of them?",
+   "options": [
+    "Resin",
+    "Volatile oil",
+    "Gum",
+    "Glutamine"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৫২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-3",
+   "body": "Which is the main source of amylase?",
+   "options": [
+    "Germinating seeds",
+    "Pancreas",
+    "Liver",
+    "Plant cells"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৫২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-3",
+   "body": "In which juice is the enzyme ptyalin found?",
+   "options": [
+    "Bile",
+    "Digestive juice",
+    "Saliva",
+    "Pancreatic juice"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৫৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-3",
+   "body": "Which is a gonadal hormone?",
+   "options": [
+    "Oestrogen",
+    "Insulin",
+    "Thyroxine",
+    "Thymosin"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৫৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-3",
+   "body": "Which enzyme helps digest fatty food -",
+   "options": [
+    "Amylase",
+    "Lipase",
+    "Pepsin",
+    "Trypsin"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৫৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-3",
+   "body": "From which gland is insulin secreted?",
+   "options": [
+    "Liver",
+    "Salivary gland",
+    "Pancreas",
+    "Pituitary"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৫৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "body": "Which white blood cell has a two-lobed nucleus?",
+   "options": [
+    "Monocyte",
+    "Neutrophil",
+    "Eosinophil",
+    "Lymphocyte"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৫৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "body": "Which cell secretes heparin?",
+   "options": [
+    "Neutrophil",
+    "Basophil",
+    "Eosinophil",
+    "Lymphocyte"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৫৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "body": "If a person has blood group O, which group of blood can they receive?",
+   "options": [
+    "A",
+    "B",
+    "AB",
+    "O"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৫৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-11",
+   "body": "Due to a lethal gene, the 3:1 phenotypic ratio of Mendel's first law changes to which ratio?",
+   "options": [
+    "2:1",
+    "1:1",
+    "1:3",
+    "1:4"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৭২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-11",
+   "body": "A gene that is prevented from expressing its own trait is called -",
+   "options": [
+    "Hypostatic gene",
+    "Epistatic gene",
+    "Lethal gene",
+    "Allele"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৭২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-12",
+   "body": "Which is known as horsetail?",
+   "options": [
+    "Selaginella",
+    "Cycas",
+    "Equisetum",
+    "Polysiphonia"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৭৪"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-3",
+   "body": "At 8:45, how one would tell the time?",
+   "options": [
+    "It is quarter before nine",
+    "It is quarter before to nine",
+    "It is quarter to nine",
+    "It is quarter for nine"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৭৭"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-3",
+   "body": "Are you eating sugar? Yes I____",
+   "options": [
+    "do",
+    "am",
+    "eat",
+    "eating"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৭৭"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-4",
+   "body": "The best way to learn a foreign language is to:",
+   "options": [
+    "read about it The author of 'Pride and Prejudice'",
+    "practice using it is-",
+    "dream about it",
+    "think about it"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৭৯"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-4",
+   "body": "The author of 'Pride and Prejudice' is-",
+   "options": [
+    "Shakespeare",
+    "Thomas Hardy",
+    "Jane Austen",
+    "John Milton"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৮০"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "What is the noun of 'Accept'",
+   "options": [
+    "Acceptance",
+    "Acceptable",
+    "Accepting",
+    "Accepted"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৮২"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "What part of speech is the underline word of the sentence I am a university student?",
+   "options": [
+    "Adverb",
+    "Pronoun",
+    "Adjective",
+    "Noun"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৮২"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Sumon is negligent - attending his class",
+   "options": [
+    "about",
+    "with",
+    "in",
+    "for"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৮৩"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "He was astonished- my courage?",
+   "options": [
+    "with",
+    "to",
+    "in",
+    "at"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৮৩"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "She has been on a diet __three weeks.",
+   "options": [
+    "from",
+    "for",
+    "since",
+    "about"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৮৩"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "I shall adhere ___ by plan.",
+   "options": [
+    "in",
+    "out",
+    "for",
+    "to"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৮৩"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "One should be careful about___ duty.",
+   "options": [
+    "his",
+    "her",
+    "their",
+    "one's"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৮৩"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Find out the correct sentence-",
+   "options": [
+    "I informed the police of the matter",
+    "I knew the police of the matter",
+    "I informed the matter of the police",
+    "I informed the matter to the police"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৮৭"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Nobody pays him due respect___?",
+   "options": [
+    "did they",
+    "do they",
+    "did anybody",
+    "does he"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৮৮"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Which one of the following word is verb?",
+   "options": [
+    "Misleading",
+    "Enticingly",
+    "entice",
+    "Entomb"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৮৮"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "I got my car___",
+   "options": [
+    "repairing",
+    "repaired",
+    "have repaired",
+    "to be repaired"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৮৯"
+  }
+ ]
+}
