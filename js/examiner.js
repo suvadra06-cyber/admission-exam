@@ -127,8 +127,8 @@ export function resultsDash(ed) {
         r.finished_at ? h('a', { href: `result.html?attempt=${r.attempt_id}` }, 'উত্তরপত্র') : null,
         r.finished_at && !r.guest ? h('button', { class: 'linkbtn', onclick: () => remark(r) }, 'মন্তব্য') : null,
         h('button', { class: 'linkbtn', onclick: async () => {
-          if (!await ask('আবার দিতে দেবে?', `${r.name || 'এই পরীক্ষার্থী'}-র আগের উত্তর মুছে যাবে।`, 'হ্যাঁ, মুছে দাও', { danger: true })) return;
-          const { error } = await sb.from('ex_attempts').delete().eq('id', r.attempt_id);
+          if (!await ask('আবার দিতে দেবে?', `${r.name || 'এই পরীক্ষার্থী'}-র আগের উত্তর আর নম্বর চিরতরে মুছে যাবে, ফেরানো যাবে না।`, 'হ্যাঁ, মুছে দাও', { danger: true })) return;
+          const { error } = await sb.rpc('ex_reset_attempt', { p_attempt: r.attempt_id });
           if (error) return toast(errText(error), 'bad');
           toast('আবার দিতে পারবে', 'good'); load();
         } }, 'আবার দিতে দাও')));

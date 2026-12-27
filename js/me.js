@@ -1,5 +1,5 @@
 // The student's own page: progress, streak and weak topics; remarks from examiners; the leaderboard.
-import { $, $$, h, sb, configured, getUser, getProfile, renderTopbar, signIn, googleIcon, toast, errText, bnNum, fmtMarks, icon, isExaminer } from './common.js';
+import { $, $$, h, sb, configured, getUser, getProfile, renderTopbar, signIn, googleIcon, toast, errText, bnNum, fmtMarks, icon, isExaminer, reportSheet } from './common.js';
 import { printSpec } from './pdf.js';
 import { bankSets, setQuestions } from './bank.js';
 import { SUBJECTS, SUBJECT_ORDER, CHAPTER_NAME, CHAPTERS } from './syllabus.js';
@@ -78,6 +78,8 @@ async function setPdf(p, btn) {
 async function remarks(box) {
   const { data, error } = await sb.rpc('ex_my_remarks');
   if (error) throw error;
+  box.append(h('div', { class: 'page-head slim', style: 'margin-bottom:10px' }, h('span', { class: 'grow small muted' }, 'কোনো সমস্যা, বা কোনো প্রশ্ন চাও?'),
+    h('button', { class: 'btn small ghost', onclick: () => reportSheet() }, 'রিপোর্ট বা অনুরোধ')));
   if (!data.length) { box.append(h('div', { class: 'empty' }, h('p', {}, 'পরীক্ষকের মন্তব্য এখানে আসবে।'))); return; }
   for (const r of data) box.append(h('div', { class: `card remark${r.read_at ? '' : ' new'}` }, h('div', { class: 'page-head slim' }, h('b', { class: 'grow' }, r.exam || 'মন্তব্য'), h('span', { class: 'small muted' }, day(r.created_at))), h('p', { class: 'pre' }, r.body),
     h('div', { class: 'small muted' }, r.host || 'পরীক্ষক', r.attempt_id ? [' · ', h('a', { href: `result.html?attempt=${r.attempt_id}` }, 'উত্তরপত্র')] : null)));
@@ -106,6 +108,7 @@ async function main() {
   if (isExaminer(profile)) { location.replace('admin.html'); return; }   // progress, remarks and the leaderboard are for students
   if (!user) { app.append(h('div', { class: 'card center join-card gate' }, icon('chart'), h('h1', {}, 'অগ্রগতি'), h('button', { class: 'btn big gbtn', onclick: () => signIn() }, googleIcon(), 'Google দিয়ে চালিয়ে যাও'))); return; }
   const tabs = h('div', { class: 'tabs' }), box = h('div', {});
+  if (profile?.premium) app.append(h('div', { class: 'card notice', style: 'display:flex;gap:8px;align-items:center' }, icon('crown'), h('b', {}, 'তুমি প্রিমিয়াম সদস্য')));
   app.append(tabs, box);
   let turn = 0;
   const open = async k => {

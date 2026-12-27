@@ -1,12 +1,12 @@
 // Admin panel: owner and admins manage people, examiner requests, exams, notices and settings.
 import { sb, configured, $, h, getUser, getProfile, renderTopbar, signIn, googleIcon, notConfiguredBox,
-  toast, errText, ROLE_NAME, isAdmin, bnNum, ask, sheet, fmtMarks } from './common.js';
+  toast, errText, ROLE_NAME, isAdmin, bnNum, ask, sheet, fmtMarks, saveCsv, ACT_WORD, ACT_ICON, icon, timeAgo } from './common.js';
 
 const app = $('#app');
 const me = { profile: null, owner: false };
 const TABS = [
-  ['overview', 'সারাংশ'], ['users', 'মানুষ'], ['requests', 'অনুরোধ'],
-  ['exams', 'পরীক্ষা'], ['marks', 'নম্বর'], ['notices', 'নোটিশ'], ['ai', 'AI'], ['activity', 'কার্যকলাপ'], ['settings', 'সেটিংস'], ['log', 'কার্যলিপি'],
+  ['overview', 'সারাংশ'], ['activity', 'কার্যকলাপ'], ['users', 'মানুষ'], ['reports', 'রিপোর্ট'], ['requests', 'অনুরোধ'],
+  ['exams', 'পরীক্ষা'], ['marks', 'নম্বর'], ['notices', 'নোটিশ'], ['ai', 'AI'], ['settings', 'সেটিংস'], ['log', 'কার্যলিপি'],
 ];
 
 const when = t => t ? new Date(t).toLocaleString('bn-BD', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
@@ -107,7 +107,27 @@ async function users() {
   search.addEventListener('input', () => { clearTimeout(t); t = setTimeout(load, 300); });
   filter.addEventListener('change', load);
   await load();
-  return h('div', {}, h('div', { class: 'row', style: 'margin-bottom:12px' }, search, filter), list);
+  return h('div', {}, h('div', { class: 'row', style: 'margin-bottom:12px' }, search, filter),
+    me.owner ? h('div', { class: 'row', style: 'margin:-4px 0 12px' }, h('button', { class: 'btn small ghost', onclick: broadcast }, 'সব শিক্ষার্থীকে মন্তব্য')) : null, list);
+}
+
+// One remark to every student (not suspended). It shows under Remarks on each one's progress page.
+async function broadcast() {
+  let n = 0; try { n = await rpc('ex_owner_student_count'); } catch { /* shown on send */ }
+  const box = h('textarea', { rows: 5, placeholder: 'সব শিক্ষার্থীর জন্য মন্তব্য লেখো', maxlength: 2000 });
+  const msg = h('p', { class: 'small', style: 'margin:0;color:var(--bad)' });
+  const send = h('button', { class: 'btn', onclick: async () => {
+    if (!box.value.trim()) return box.focus();
+    send.disabled = true; msg.textContent = '';
+    const { data, error } = await sb.rpc('ex_owner_broadcast', { p_body: box.value.trim() });
+    send.disabled = false;
+    if (error) { msg.textContent = errText(error); return; }
+    close(); toast(`${bnNum(data)} জন শিক্ষার্থীকে পাঠানো হয়েছে।`, 'good');
+  } }, `${bnNum(n)} জনকে পাঠাও`);
+  const close = sheet(h('div', { class: 'stack' }, h('h3', {}, 'সব শিক্ষার্থীকে মন্তব্য'),
+    h('p', { class: 'small muted', style: 'margin:0' }, `${bnNum(n)} জন শিক্ষার্থীর মন্তব্যে যাবে (স্থগিতরা বাদে)। পাঠানোর পর ফেরানো যায় না।`), box, msg,
+    h('div', { class: 'actions' }, h('button', { class: 'btn ghost', onclick: () => close() }, 'ফিরে যাও'), send)));
+  setTimeout(() => box.focus(), 50);
 }
 
 // Why someone is suspended (may be left empty). Resolves to null when cancelled.
@@ -151,12 +171,12 @@ function userRow(r, reload) {
   return h('div', { class: 'card user-row' },
     r.avatar_url ? h('img', { class: 'avatar', src: r.avatar_url, alt: '', referrerpolicy: 'no-referrer' }) : h('div', { class: 'avatar' }),
     h('div', { class: 'grow' },
-      h('div', {}, h('b', {}, r.full_name || '(নাম নেই)'), ' ', roleBadge(r), self ? h('span', { class: 'small muted' }, ' (তুমি)') : null,
+      h('div', {}, h('a', { href: `student.html?id=${r.id}`, class: 'name-link' }, h('b', {}, r.full_name || '(নাম নেই)')), ' ', roleBadge(r), r.premium ? h('span', { class: 'badge', style: 'margin-left:4px' }, 'প্রিমিয়াম') : null, self ? h('span', { class: 'small muted' }, ' (তুমি)') : null,
         r.requested_role ? h('span', { class: 'badge warn', style: 'margin-left:6px' }, 'পরীক্ষক হতে চায়') : null),
       h('div', { class: 'small muted' }, r.email || ''),
       h('div', { class: 'small muted' }, `${when(r.created_at)} থেকে · বানিয়েছে ${bnNum(r.exams_made)} · দিয়েছে ${bnNum(r.attempts)}`),
       r.suspended && r.suspended_reason ? h('div', { class: 'small', style: 'color:var(--bad)' }, `কারণ: ${r.suspended_reason}`) : null),
-    h('div', { class: 'user-actions' }, sel, me.owner && !self ? h('button', { class: 'btn small ghost', onclick: () => remarkSheet(r) }, 'মন্তব্য') : null, r.role === 'examiner' || r.role === 'admin' ? h('button', { class: `btn small ghost${r.premium ? ' on' : ''}`, onclick: async () => {
+    h('div', { class: 'user-actions' }, sel, h('a', { class: 'btn small ghost', href: `student.html?id=${r.id}` }, 'শিক্ষার্থীর পাতা'), me.owner && !self ? h('button', { class: 'btn small ghost', onclick: () => remarkSheet(r) }, 'মন্তব্য') : null, !self && !isOwner ? h('button', { class: `btn small ghost${r.premium ? ' on' : ''}`, onclick: async () => {
       const { error } = await sb.rpc('ex_admin_set_premium', { p_user: r.id, p_on: !r.premium }); if (error) return toast(errText(error), 'bad'); toast(r.premium ? 'প্রিমিয়াম বন্ধ হয়েছে' : 'প্রিমিয়াম চালু হয়েছে', 'good'); reload();
     } }, r.premium ? 'প্রিমিয়াম আছে' : 'প্রিমিয়াম দাও') : null, susp));
 }
@@ -267,35 +287,39 @@ async function settings() {
 // ---------------------------------------------------------------- activity (owner only)
 // Who joined, signed in, sat an exam or practised, newest first. Opening it clears the count on the menu.
 async function activity() {
-  const word = { signup: 'যোগ দিয়েছে', login: 'সাইন ইন করেছে', exam: 'পরীক্ষা দিয়েছে', practice: 'অনুশীলন করেছে' };
-  const filter = h('select', { 'aria-label': 'ধরন' }, h('option', { value: '' }, 'সব'), ...Object.entries({ signup: 'নতুন যোগ', login: 'সাইন ইন', exam: 'পরীক্ষা', practice: 'অনুশীলন' }).map(([k, t]) => h('option', { value: k }, t)));
+  const word = ACT_WORD;
+  const filter = h('select', { 'aria-label': 'ধরন' }, h('option', { value: '' }, 'সব'), ...Object.entries({ signup: 'নতুন যোগ', login: 'সাইন ইন', visit: 'সাইটে আসা', exam: 'পরীক্ষা', practice: 'অনুশীলন', report: 'রিপোর্ট' }).map(([k, t]) => h('option', { value: k }, t)));
   const list = h('div', { class: 'card' });
   const load = async () => {
     const rows = await rpc('ex_owner_activity', { p_limit: 300, p_kind: filter.value || null }) || [];
     list.replaceChildren(...(rows.length ? rows.map(r => h('div', { class: `log-row${r.seen ? '' : ' new'}` },
-      h('span', { class: 'small muted' }, when(r.at)), ' ', h('b', {}, r.name || 'অতিথি'), ` ${word[r.kind] || r.kind}`,
+      icon(ACT_ICON[r.kind] || 'clock'), ' ', h('span', { class: 'small muted' }, when(r.at)), ' ', r.user_id ? h('a', { href: `student.html?id=${r.user_id}` }, h('b', {}, r.name || 'অতিথি')) : h('b', {}, r.name || 'অতিথি'), ` ${word[r.kind] || r.kind}`,
       r.title ? h('span', { class: 'muted' }, `: ${r.title}`) : null,
       r.score != null ? h('b', {}, ` ${bnNum(fmtMarks(r.score))}${r.full_marks ? `/${bnNum(fmtMarks(r.full_marks))}` : ''}`) : null,
-      r.user_id && r.kind !== 'login' ? [' ', h('button', { class: 'linkish small', onclick: () => remarkSheet({ id: r.user_id, full_name: r.name }) }, 'মন্তব্য পাঠাও')] : null))
+      r.kind === 'report' ? [' ', h('a', { class: 'small', href: '#reports', onclick: e => { e.preventDefault(); me.show('reports'); } }, 'দেখো')] : null,
+      r.user_id && !['login', 'visit', 'report'].includes(r.kind) ? [' ', h('button', { class: 'linkish small', onclick: () => remarkSheet({ id: r.user_id, full_name: r.name }) }, 'মন্তব্য পাঠাও')] : null))
       : [h('p', { class: 'muted', style: 'margin:0' }, 'এখনো কিছু নেই।')]));
   };
   filter.addEventListener('change', () => load().catch(e => toast(errText(e), 'bad')));
   await load();
-  sb.rpc('ex_owner_seen').then(() => document.querySelectorAll('[data-nav="panel.html"] .dot-n').forEach(d => d.remove()), () => {});
+  sb.rpc('ex_owner_seen').then(() => document.querySelectorAll('.bell-open .dot-n').forEach(d => d.remove()), () => {});
   return h('div', {}, h('div', { class: 'row', style: 'margin-bottom:12px;align-items:center' }, filter, h('span', { class: 'small muted' }, 'শুধু তুমি (মালিক) এটা দেখতে পাও।')), list);
 }
 
 // The owner writes a remark to any student; it shows under Remarks on their progress page.
 function remarkSheet(r) {
   const box = h('textarea', { rows: 4, placeholder: 'মন্তব্য লেখো', maxlength: 2000 });
+  const msg = h('p', { class: 'small', style: 'margin:0;color:var(--bad)' });
   const send = h('button', { class: 'btn', onclick: async () => {
     if (!box.value.trim()) return box.focus();
     send.disabled = true;
-    const { error } = await sb.rpc('ex_owner_remark', { p_user: r.id, p_body: box.value });
-    if (error) { send.disabled = false; return toast(errText(error), 'bad'); }
+    msg.textContent = '';
+    const { error } = await sb.rpc('ex_owner_remark', { p_user: r.id, p_body: box.value.trim() });
+    send.disabled = false;
+    if (error) { msg.textContent = errText(error); return toast(errText(error), 'bad'); }
     toast('মন্তব্য পাঠানো হয়েছে।', 'good'); close();
   } }, 'পাঠাও');
-  const close = sheet(h('div', { class: 'stack' }, h('h3', {}, `${r.full_name || r.email || 'শিক্ষার্থী'}-কে মন্তব্য`), box,
+  const close = sheet(h('div', { class: 'stack' }, h('h3', {}, `${r.full_name || r.email || 'শিক্ষার্থী'}-কে মন্তব্য`), box, msg,
     h('div', { class: 'actions' }, h('button', { class: 'btn ghost', onclick: () => close() }, 'ফিরে যাও'), send)));
   setTimeout(() => box.focus(), 50);
 }
@@ -305,6 +329,7 @@ async function log() {
   const words = {
     set_role: 'ভূমিকা বদলেছে:', approve_examiner: 'পরীক্ষক অনুমোদন দিয়েছে:', reject_examiner: 'অনুরোধ বাতিল করেছে:',
     premium_on: 'প্রিমিয়াম দিয়েছে:', premium_off: 'প্রিমিয়াম বন্ধ করেছে:', suspend: 'স্থগিত করেছে:', unsuspend: 'আবার চালু করেছে:', settings: 'সেটিংস বদলেছে', ai_settings: 'AI সেটিংস বদলেছে',
+    reset_attempt: 'আবার দিতে দিয়েছে:', broadcast: 'সব শিক্ষার্থীকে মন্তব্য পাঠিয়েছে', report_done: 'রিপোর্ট শেষ করেছে:', report_open: 'রিপোর্ট আবার খুলেছে:',
   };
   const wrap = h('div', { class: 'card' });
   if (!rows.length) { wrap.append(h('p', { class: 'muted', style: 'margin:0' }, 'এখনো কিছু নেই।')); return wrap; }
@@ -323,6 +348,8 @@ function detailText(r) {
   if (!d) return '';
   if (d.from && d.to) return `${ROLE_NAME[d.from] || d.from} → ${ROLE_NAME[d.to] || d.to}`;
   if (d.reason) return `কারণ: ${d.reason}`;
+  if (d.exam) return `${d.exam}${d.score != null ? `, নম্বর ছিল ${bnNum(fmtMarks(d.score))}` : ''}`;
+  if (d.students != null) return `${bnNum(d.students)} জন`;
   if ('examiner_needs_approval' in d) return d.examiner_needs_approval ? 'অনুমোদন লাগবে' : 'অনুমোদন লাগবে না';
   return '';
 }
@@ -402,9 +429,61 @@ async function marks() {
   };
   let t; search.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => load().catch(e => toast(errText(e), 'bad')), 300); });
   await load();
-  return h('div', {}, h('div', { class: 'row', style: 'margin-bottom:12px' }, search, h('a', { class: 'btn ghost', href: 'me.html#board' }, 'লিডারবোর্ড')), list);
+  const csv = h('button', { class: 'btn ghost', onclick: async () => {
+    csv.disabled = true;
+    try {
+      const all = await rpc('ex_admin_marks_export') || [];
+      saveCsv(`Othoi marks ${new Date().toISOString().slice(0, 10)}`, ['Name', 'Email', 'Role', 'Kind', 'Title', 'Score', 'Full marks', 'Right', 'Wrong', 'Blank', 'Date'],
+        all.map(r => [r.name || '', r.email || '', r.role, r.kind, r.title, fmtMarks(r.score), r.full_marks ?? '', r.correct ?? '', r.wrong ?? '', r.skipped ?? '', r.at ? new Date(r.at).toLocaleString() : '']));
+      toast(`${bnNum(all.length)}টি নম্বর ফাইলে সেভ হয়েছে`, 'good');
+    } catch (e) { toast(errText(e), 'bad'); }
+    csv.disabled = false;
+  } }, 'CSV (সব নম্বর)');
+  return h('div', {}, h('div', { class: 'row', style: 'margin-bottom:12px' }, search, csv, h('a', { class: 'btn ghost', href: 'me.html#board' }, 'লিডারবোর্ড')), list);
 }
 
-const VIEWS = { overview, users, requests, exams, marks, notices, ai, activity, settings, log };
+// ---------------------------------------------------------------- reports and question requests from students
+async function reports() {
+  const seg = h('div', { class: 'seg' }), list = h('div', { class: 'card' });
+  let status = 'open';
+  const load = async () => {
+    const rows = await rpc('ex_reports_list', { p_status: status }) || [];
+    list.replaceChildren(...(rows.length ? rows.map(r => h('div', { class: 'report-row' },
+      h('div', { class: 'row', style: 'align-items:center;gap:6px;margin:0;flex-wrap:wrap' },
+        h('span', { class: `badge ${r.kind === 'request' ? '' : 'warn'}` }, r.kind === 'request' ? 'প্রশ্ন চাই' : 'সমস্যা'),
+        r.user_id ? h('a', { href: `student.html?id=${r.user_id}` }, h('b', {}, r.name || 'কেউ')) : h('b', {}, r.name || 'কেউ'),
+        h('span', { class: 'small muted' }, timeAgo(r.created_at)), r.page ? h('span', { class: 'small muted' }, `· ${r.page}`) : null),
+      h('p', {}, r.body),
+      h('div', { class: 'row', style: 'gap:8px;margin:0;flex-wrap:wrap' },
+        r.status === 'open' ? h('button', { class: 'btn small', onclick: () => reply(r) }, 'উত্তর দাও') : null,
+        h('button', { class: 'btn small ghost', onclick: async () => {
+          try { await rpc('ex_report_done', { p_report: r.id, p_done: r.status === 'open', p_reply: null }); load(); } catch (e) { toast(errText(e), 'bad'); }
+        } }, r.status === 'open' ? 'শেষ করো' : 'আবার খোলো'))))
+      : [h('p', { class: 'muted', style: 'margin:0' }, status === 'open' ? 'কোনো খোলা রিপোর্ট নেই।' : 'এখনো কিছু নেই।')]));
+  };
+  const reply = r => {
+    const box = h('textarea', { rows: 4, maxlength: 2000, placeholder: 'উত্তর লেখো (শিক্ষার্থীর মন্তব্যে যাবে)' });
+    const msg = h('p', { class: 'small', style: 'margin:0;color:var(--bad)' });
+    const send = h('button', { class: 'btn', onclick: async () => {
+      if (!box.value.trim()) return box.focus();
+      send.disabled = true;
+      const { error } = await sb.rpc('ex_report_done', { p_report: r.id, p_done: true, p_reply: box.value.trim() });
+      send.disabled = false;
+      if (error) { msg.textContent = errText(error); return; }
+      close(); toast('উত্তর পাঠানো হয়েছে, রিপোর্টটি শেষ হিসেবে রাখা হলো।', 'good'); load();
+    } }, 'পাঠাও');
+    const close = sheet(h('div', { class: 'stack' }, h('h3', {}, `${r.name || 'শিক্ষার্থী'}-কে উত্তর`), h('p', { class: 'small muted pre', style: 'margin:0' }, r.body), box, msg,
+      h('div', { class: 'actions' }, h('button', { class: 'btn ghost', onclick: () => close() }, 'ফিরে যাও'), send)));
+    setTimeout(() => box.focus(), 50);
+  };
+  seg.append(...[['open', 'খোলা'], ['done', 'শেষ'], [null, 'সব']].map(([k, t], i) => h('button', { class: i ? '' : 'on', onclick: ev => {
+    status = k; seg.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === ev.currentTarget)); load().catch(e => toast(errText(e), 'bad'));
+  } }, t)));
+  await load();
+  return h('div', {}, h('div', { class: 'row', style: 'margin-bottom:12px;align-items:center' }, seg,
+    h('span', { class: 'small muted' }, 'শিক্ষার্থীরা মেনুর "রিপোর্ট বা অনুরোধ" থেকে পাঠায়।')), list);
+}
+
+const VIEWS = { overview, users, requests, reports, exams, marks, notices, ai, activity, settings, log };
 
 main().catch(e => { app.innerHTML = ''; app.append(h('div', { class: 'card warn' }, errText(e))); });

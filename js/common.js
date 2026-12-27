@@ -1,6 +1,9 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.121.0';
 import { SUPABASE_URL, SUPABASE_KEY, APP_NAME } from './config.js';
-export const APP_VERSION = '7.9.0';   // shown beside the name, so anyone can see which version the phone runs
+import { lang, setLang, startEnglish } from './lang.js';
+export { lang };
+startEnglish();
+export const APP_VERSION = '7.9.1';   // shown beside the name, so anyone can see which version the phone runs
 
 export const configured = !SUPABASE_URL.startsWith('YOUR_');
 export const sb = globalThis.__MOCK_SB__ || (configured
@@ -54,7 +57,8 @@ export const fit = o => { const x = [...(o || [])].slice(0, 5).map(v => v || '')
 export const labelsFor = style => (style === 'en' ? EN : BN);
 
 const BN_DIGITS = '০১২৩৪৫৬৭৮৯';
-export const bnNum = n => String(n).replace(/[0-9]/g, d => BN_DIGITS[d]);
+const EN_UI = lang() === 'en';
+export const bnNum = n => EN_UI ? String(n) : String(n).replace(/[0-9]/g, d => BN_DIGITS[d]);
 
 export function fmtMarks(x) {
   const n = Number(x);
@@ -205,6 +209,7 @@ const ICONS = {
   shield: '<path d="M12 3l7.5 3v5.5c0 4.6-3.1 8-7.5 9.5-4.4-1.5-7.5-4.9-7.5-9.5V6z"/><path d="M9 12l2.2 2.2L15.2 10"/>',
   out: '<path d="M14 4H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h8"/><path d="M10 12h10M17 8.5l3.5 3.5-3.5 3.5"/>',
   install: '<path d="M12 4v11M8 11.5l4 4 4-4"/><path d="M5 20h14"/>',
+  globe: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.5 5.4 3.5 8.5s-1 5.9-3.5 8.5c-2.5-2.6-3.5-5.4-3.5-8.5s1-5.9 3.5-8.5z"/>',
   cap: '<path d="M12 5 2.5 9.5 12 14l9.5-4.5z"/><path d="M6.5 11.5V16c1.5 1.6 3.4 2.3 5.5 2.3s4-.7 5.5-2.3v-4.5M21.5 9.5V15"/>',
   pen: '<path d="M4 20l1-4.5L16.5 4a1.8 1.8 0 0 1 2.6 0l.9.9a1.8 1.8 0 0 1 0 2.6L8.5 19z"/><path d="M14.5 6l3.5 3.5"/>',
   bolt: '<path d="M13 3 5 13.5h6L10.5 21 19 10.5h-6z"/>',
@@ -279,7 +284,8 @@ export function renderTopbar(user, profile) {
       h('div', { class: 'nav-who' }, avatar(), h('div', { class: 'grow' }, h('div', { class: 'nav-name' }, name),
         profile?.role ? h('span', { class: `badge role-${profile.suspended ? 'suspended' : profile.role}` }, profile.suspended ? 'স্থগিত' : ROLE_NAME[profile.role]) : null)),
       ...more.map(link('sheet-item')), ...(nav?.communities || []).map(c => link('sheet-item sub')([`community.html?id=${c.id}`, 'hash', c.name])),
-      themeRow(), installBtn, h('button', { class: 'sheet-item danger', onclick: signOut }, icon('out'), h('span', {}, 'সাইন আউট'))));
+      !isAdmin(profile) ? h('button', { class: 'sheet-item', onclick: () => reportSheet() }, icon('alert'), h('span', {}, 'রিপোর্ট বা অনুরোধ')) : null,
+      themeRow(), langRow(), installBtn, h('button', { class: 'sheet-item danger', onclick: signOut }, icon('out'), h('span', {}, 'সাইন আউট'))));
     badges();
   };
   // small counts beside Remarks and each community
@@ -294,13 +300,17 @@ export function renderTopbar(user, profile) {
 
   $('#tabbar')?.remove(); $('#sidenav')?.remove();
   document.body.classList.add('has-nav');
-  bar.append(brand('top-brand'), themeButton());
+  const owner = profile?.role === 'owner' && !profile.suspended;
+  const bell = cls => h('button', { class: `${cls} bell-open`, onclick: bellSheet, 'aria-label': 'নোটিফিকেশন' }, icon('bell'), cls === 'side-i' ? h('span', {}, 'নোটিফিকেশন') : null);
+  bar.append(brand('top-brand'));
+  if (owner) bar.append(bell('bell-btn'));
+  bar.append(themeButton());
   footer();
   if (document.body.classList.contains('in-exam')) return;
   const last = cls => (user ? h('button', { class: `${cls} menu-open`, onclick: menu, 'aria-label': 'মেনু' }, icon('menu'), h('span', {}, 'মেনু'))
     : h('button', { class: cls, onclick: () => signIn() }, icon('user'), h('span', {}, 'সাইন ইন')));
   const comms = h('div', { class: 'side-sub' });
-  const side = h('nav', { id: 'sidenav', 'aria-label': 'Main' }, brand('side-brand'), ...main.map(link('side-i')), ...more.map(link('side-i')), comms, h('div', { class: 'spacer' }), h('button', { class: 'side-i side-theme', onclick: flip, 'aria-label': 'লাইট বা ডার্ক মোড' }), last('side-i'));
+  const side = h('nav', { id: 'sidenav', 'aria-label': 'Main' }, brand('side-brand'), ...main.map(link('side-i')), ...more.map(link('side-i')), owner ? bell('side-i') : null, comms, h('div', { class: 'spacer' }), h('button', { class: 'side-i side-theme', onclick: flip, 'aria-label': 'লাইট বা ডার্ক মোড' }), last('side-i'));
   comms.remove(); side.querySelector('[data-nav="community.html"]')?.after(comms);
   document.body.append(h('nav', { id: 'tabbar', 'aria-label': 'Main' }, ...main.map(link('tab-i')), last('tab-i')), side);
   showTheme(theme());
@@ -310,16 +320,104 @@ export function renderTopbar(user, profile) {
     comms.replaceChildren(...nav.communities.slice(0, 6).map(c => link('side-i sub')([`community.html?id=${c.id}`, 'hash', c.name])));
     badges(); announce(nav);
   }, () => {});
-  // the owner sees how many sign-ups and exams came in since they last looked
-  if (profile?.role === 'owner') sb.rpc('ex_owner_unseen').then(({ data: n }) => {
+  // once per tab, a signed-in visit shows in the owner's activity feed
+  if (user) { try { if (!sessionStorage.getItem('othoi_ping')) { sessionStorage.setItem('othoi_ping', '1'); sb.rpc('ex_ping').then(() => {}, () => {}); } } catch { /* private mode */ } }
+  // admins see how many reports wait; the owner's bell counts everything new on the site
+  if (isAdmin(profile)) sb.rpc('ex_reports_open').then(({ data: n }) => {
     if (!n) return;
     $$('[data-nav="panel.html"]').forEach(a => { a.querySelector('.dot-n')?.remove(); a.append(h('i', { class: 'dot-n' }, n > 9 ? '৯+' : bnNum(n))); });
   }, () => {});
+  if (owner) watchBell();
 
   if (profile?.suspended && !$('#suspended-note')) {
     bar.after(h('div', { class: 'card warn', id: 'suspended-note' }, h('b', {}, 'অ্যাকাউন্টটি স্থগিত। '),
       profile.suspended_reason ? `কারণ: ${profile.suspended_reason}` : 'ভুল হলে সাইটের মালিককে জানাও।'));
   }
+}
+
+const LANGS = [['bn', 'বাংলা'], ['en', 'English']];
+const langRow = () => h('div', { class: 'theme-row lang-row', 'data-noi18n': '1' }, h('div', { class: 'seg' }, ...LANGS.map(([k, t]) =>
+  h('button', { class: lang() === k ? 'on' : '', onclick: () => lang() !== k && setLang(k) }, icon('globe'), h('span', {}, t)))));
+
+// ---------------------------------------------------------------- the owner's bell
+export const ACT_WORD = { signup: 'নতুন যোগ দিয়েছে', login: 'সাইন ইন করেছে', visit: 'সাইটে এসেছে', exam: 'পরীক্ষা দিয়েছে', practice: 'অনুশীলন করেছে', report: 'রিপোর্ট পাঠিয়েছে' };
+export const ACT_ICON = { signup: 'user', login: 'join', visit: 'eye', exam: 'grid', practice: 'book', report: 'alert' };
+const ago = t => {
+  const m = Math.round((Date.now() - new Date(t)) / 60000);
+  if (EN_UI) return m < 1 ? 'just now' : m < 60 ? `${m} min ago` : m < 1440 ? `${Math.round(m / 60)} h ago` : new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+  return m < 1 ? 'এইমাত্র' : m < 60 ? `${bnNum(m)} মিনিট আগে` : m < 1440 ? `${bnNum(Math.round(m / 60))} ঘণ্টা আগে` : new Date(t).toLocaleDateString('bn-BD', { day: 'numeric', month: 'short' });
+};
+export const timeAgo = ago;
+let bellLast = null;
+function setBell(n) {
+  $$('.bell-open').forEach(b => { b.querySelector('.dot-n')?.remove(); if (n) b.append(h('i', { class: 'dot-n' }, n > 9 ? '৯+' : bnNum(n))); });
+}
+async function checkBell() {
+  const { data: n, error } = await sb.rpc('ex_owner_unseen');
+  if (error) return;
+  if (bellLast != null && n > bellLast) {
+    const { data: rows } = await sb.rpc('ex_owner_activity', { p_limit: 1 });
+    const r = rows?.[0], line = r ? `${r.name || 'অতিথি'} ${ACT_WORD[r.kind] || r.kind}${r.title ? `: ${r.title}` : ''}` : `${bnNum(n - bellLast)}টি নতুন কার্যকলাপ`;
+    if (document.hidden && globalThis.Notification?.permission === 'granted') {
+      const reg = await navigator.serviceWorker?.getRegistration();
+      reg?.showNotification(APP_NAME, { body: line, icon: 'icons/icon-192.png', badge: 'icons/favicon-48.png', tag: 'othoi-owner', data: { url: 'panel.html#activity' } });
+    } else toast(line);
+  }
+  bellLast = n; setBell(n);
+}
+function watchBell() {
+  checkBell();
+  setInterval(() => { if (!document.hidden || globalThis.Notification?.permission === 'granted') checkBell(); }, 45000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) checkBell(); });
+}
+async function bellSheet() {
+  const list = h('div', { class: 'bell-list' }, h('div', { class: 'center', style: 'padding:24px' }, h('span', { class: 'spin' })));
+  const perm = globalThis.Notification?.permission === 'default' ? h('button', { class: 'btn small ghost', onclick: async ev => {
+    const r = await Notification.requestPermission(); ev.target.closest('button').remove();
+    toast(r === 'granted' ? 'নোটিফিকেশন চালু হয়েছে' : 'নোটিফিকেশন বন্ধ আছে', r === 'granted' ? 'good' : '');
+  } }, 'নোটিফিকেশন চালু করো') : null;
+  sheet(h('div', { class: 'stack' }, h('div', { class: 'page-head slim' }, h('h3', { class: 'grow', style: 'margin:0' }, 'নোটিফিকেশন'), perm), list,
+    h('div', { class: 'actions' }, h('a', { class: 'btn ghost', href: 'panel.html#reports' }, 'রিপোর্ট'), h('a', { class: 'btn', href: 'panel.html#activity' }, 'সব দেখো'))), { wide: true });
+  const { data, error } = await sb.rpc('ex_owner_activity', { p_limit: 30 });
+  if (error) { list.replaceChildren(h('p', { class: 'muted' }, errText(error))); return; }
+  list.replaceChildren(...(data.length ? data.map(r => h('a', { class: `bell-row${r.seen ? '' : ' new'}`, href: r.kind === 'report' ? 'panel.html#reports' : r.user_id ? `student.html?id=${r.user_id}` : 'panel.html#activity' },
+    icon(ACT_ICON[r.kind] || 'clock'), h('span', { class: 'grow' }, h('b', {}, r.name || 'অতিথি'), ` ${ACT_WORD[r.kind] || r.kind}`,
+      r.title ? h('span', { class: 'muted' }, `: ${r.title}`) : null,
+      r.score != null ? h('b', {}, ` ${bnNum(fmtMarks(r.score))}${r.full_marks ? `/${bnNum(fmtMarks(r.full_marks))}` : ''}`) : null),
+    h('span', { class: 'small muted' }, ago(r.at)))) : [h('p', { class: 'muted' }, 'এখনো কিছু নেই।')]));
+  if (data.some(r => !r.seen)) sb.rpc('ex_owner_seen').then(() => { bellLast = 0; setBell(0); }, () => {});
+}
+
+// ---------------------------------------------------------------- a report or a question request to the admins
+export function reportSheet(preset = '') {
+  let kind = 'problem';
+  const hint = { problem: 'কী সমস্যা হয়েছে? কোন পরীক্ষা বা প্রশ্নে?', request: 'কোন বিশ্ববিদ্যালয়, ইউনিট বা সালের প্রশ্ন চাও?' };
+  const box = h('textarea', { rows: 5, maxlength: 2000, placeholder: hint.problem }, preset);
+  const seg = h('div', { class: 'seg' }, ...[['problem', 'সমস্যা জানাও'], ['request', 'প্রশ্ন চাই']].map(([k, t], i) => h('button', { class: i ? '' : 'on', onclick: ev => {
+    kind = k; seg.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === ev.currentTarget)); box.placeholder = hint[k];
+  } }, t)));
+  const msg = h('p', { class: 'small', style: 'margin:0;color:var(--bad)' });
+  const send = h('button', { class: 'btn', onclick: async () => {
+    if (box.value.trim().length < 3) return box.focus();
+    send.disabled = true; msg.textContent = '';
+    const { error } = await sb.rpc('ex_report_send', { p_kind: kind, p_body: box.value.trim(), p_page: location.pathname.split('/').pop() + location.search });
+    send.disabled = false;
+    if (error) { msg.textContent = errText(error); return; }
+    close(); toast('পাঠানো হয়েছে। অ্যাডমিনরা দেখবেন, উত্তর আসবে মন্তব্যে।', 'good');
+  } }, 'পাঠাও');
+  const close = sheet(h('div', { class: 'stack' }, h('h3', {}, 'রিপোর্ট বা অনুরোধ'),
+    h('p', { class: 'small muted', style: 'margin:0' }, 'সাইটের অ্যাডমিনরা দেখবেন। উত্তর দিলে তোমার মন্তব্যে আসবে।'), seg, box, msg,
+    h('div', { class: 'actions' }, h('button', { class: 'btn ghost', onclick: () => close() }, 'ফিরে যাও'), send)));
+  setTimeout(() => box.focus(), 50);
+}
+
+// A spreadsheet file from rows. A cell that starts like a formula gets a quote mark, so a spreadsheet never runs it.
+export function saveCsv(file, head, rows) {
+  const cell = v => { let s = v == null ? '' : String(v); if (typeof v === 'string' && /^[=+\-@\t]/.test(s)) s = `'${s}`; return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+  const text = '\ufeff' + [head, ...rows].map(r => r.map(cell).join(',')).join('\n');
+  const a = h('a', { href: URL.createObjectURL(new Blob([text], { type: 'text/csv;charset=utf-8' })), download: `${file.replace(/[\\/:*?"<>|]+/g, ' ').trim() || 'othoi'}.csv` });
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
 }
 
 // The line at the bottom of every page.
@@ -361,7 +459,11 @@ export function sheet(content, { wide = false, onClose } = {}) {
   const box = h('div', { class: `sheet${wide ? ' wide' : ''}`, role: 'dialog', 'aria-modal': 'true' }, h('div', { class: 'sheet-grab' }), content);
   const esc = ev => { if (ev.key === 'Escape') close(); };
   const close = () => { document.removeEventListener('keydown', esc); back.remove(); if (!$('.sheet-back')) document.body.classList.remove('sheet-open'); onClose?.(); };
-  back.addEventListener('click', ev => { if (ev.target === back || ev.target.closest('.sheet-item, [data-close]')) setTimeout(close, 0); });
+  // A tap beside the sheet closes it, unless something is typed in it (on phones the keyboard closing can move a tap there).
+  const typed = () => [...box.querySelectorAll('textarea, input[type=text], input:not([type])')].some(x => x.value.trim());
+  back.addEventListener('click', ev => { if ((ev.target === back && !typed()) || ev.target.closest('.sheet-item, [data-close]')) setTimeout(close, 0); });
+  // Pressing a button keeps the keyboard open, so the page doesn't jump under the finger before the tap lands.
+  box.addEventListener('mousedown', ev => { if (ev.target.closest('button') && document.activeElement?.matches?.('textarea, input')) ev.preventDefault(); });
   document.addEventListener('keydown', esc);
   back.append(box); document.body.append(back); document.body.classList.add('sheet-open');
   return close;

@@ -415,3 +415,17 @@ main > h3 { margin: 18px 0 10px; } .sec-list { display: grid; gap: 8px; } .sec-i
 .pdf-sheet { display: none; } .pp-ok { font-weight: 700; } .pp-bad { text-decoration: line-through; color: #555; } .pp-ans { padding-left: 30px; font-size: 12px; font-weight: 600; } .pp-x { margin: 2px 0 0 30px; padding: 3px 6px; border-left: 2px solid #999; font-size: 12px; }
 .pdf-paper .pp-q { margin-bottom: 11px; }
 body.pdf-look > *:not(.pdf-sheet) { display: none !important; } body.pdf-look .pdf-sheet { display: block; padding: 8px; }
+
+/* 7.9.1: the owner's bell, the student page, reports */
+.bell-btn { position: relative; width: 42px; height: 42px; display: grid; place-items: center; flex: none; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--ink); cursor: pointer; margin-left: auto; }
+.bell-btn:hover { background: var(--surface-2); } .bell-btn .dot-n { position: absolute; top: 3px; right: 1px; margin: 0; }
+#topbar .bell-btn + .theme-btn { margin-left: 0; }
+.side-i.bell-open { position: relative; }
+.bell-list { display: grid; gap: 2px; max-height: 60vh; overflow: auto; margin: 0 -6px; }
+.bell-row { display: flex; align-items: flex-start; gap: 10px; padding: 9px 8px; border-radius: 12px; color: var(--ink); text-decoration: none; line-height: 1.45; }
+.bell-row:hover { background: var(--surface-2); } .bell-row.new { background: var(--brand-soft, rgba(85,56,216,.08)); }
+.bell-row .ico { width: 18px; height: 18px; flex: none; margin-top: 3px; color: var(--brand); } .bell-row .small { flex: none; white-space: nowrap; }
+.stu-head { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; } .stu-head .avatar { width: 56px; height: 56px; }
+.stu-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; padding: 10px 0; border-bottom: 1px solid var(--line); } .stu-row:last-child { border-bottom: 0; }
+.stu-row .grow { min-width: 160px; } .stu-row .sc { font-weight: 700; white-space: nowrap; }
+.report-row { padding: 12px 0; border-bottom: 1px solid var(--line); } .report-row:last-child { border-bottom: 0; } .report-row p { margin: 6px 0; white-space: pre-wrap; }
