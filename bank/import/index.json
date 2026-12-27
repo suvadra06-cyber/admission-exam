@@ -25,13 +25,20 @@
   "uni": "med",
   "label": "মেডিকেল ২০২৪-২৫",
   "file": "med-2425.json",
-  "count": 18
+  "count": 100
  },
  {
   "id": "med-2526",
   "uni": "med",
   "label": "মেডিকেল ২০২৫-২৬",
   "file": "med-2526.json",
+  "count": 100
+ },
+ {
+  "id": "med-mix",
+  "uni": "med",
+  "label": "মেডিকেল অনুশীলন (সাল যাচাই হয়নি)",
+  "file": "med-mix.json",
   "count": 22
  },
  {

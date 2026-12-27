@@ -71,6 +71,8 @@ async function listSets() {
   // question sets that came with the site, not in the database yet
   const site = await fetch('bank/import/index.json').then(r => (r.ok ? r.json() : [])).catch(() => []);
   const missing = site.filter(s => !have.has(s.id));
+  // sets the site now has in a fuller version (more questions than the copy in the database)
+  const fuller = site.filter(s => { const d = sets.find(x => x.id === s.id); return d && s.count > count(d); });
   const total = sets.reduce((n, s) => n + count(s), 0);
   const tabs = h('div', { class: 'tabs' }, ...[['', 'সব'], ...Object.entries(UNIS).map(([k, u]) => [k, u.short])].map(([k, t]) =>
     h('button', { class: `tab${k === uni ? ' on' : ''}`, onclick: ev => { uni = k; tabs.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b === ev.currentTarget)); paint(); } }, t)));
@@ -79,6 +81,11 @@ async function listSets() {
     moreMenu([h('button', { class: 'more-item', onclick: () => file.click() }, 'ফাইল থেকে আনো (JSON/TXT)'),
       missing.length ? h('button', { class: 'more-item', onclick: () => bringOld(missing) }, `সাইটের ${bnNum(missing.length)}টি প্রশ্নপত্র আনো`) : null])),
   missing.length ? h('div', { class: 'card notice bring' }, h('span', { class: 'grow' }, `${bnNum(missing.length)}টি তৈরি প্রশ্নপত্র (${bnNum(missing.reduce((n, s) => n + s.count, 0))}টি প্রশ্ন) যোগ করা যাবে।`), h('button', { class: 'btn', onclick: ev => bringOld(missing, ev.currentTarget) }, 'সব আনো')) : '',
+  fuller.length ? h('div', { class: 'card notice bring' }, h('span', { class: 'grow' }, `${fuller.map(s => s.label).join(', ')}: পূর্ণ প্রশ্নপত্র এসেছে (${fuller.map(s => bnNum(s.count)).join(', ')}টি প্রশ্ন)।`),
+    h('button', { class: 'btn', onclick: async ev => {
+      if (!await ask('পূর্ণ প্রশ্নপত্র দিয়ে বদলাবে?', `${fuller.map(s => `${s.label}: ${bnNum(count(sets.find(x => x.id === s.id)))} থেকে ${bnNum(s.count)}টি প্রশ্ন`).join('; ')}। আগের প্রশ্নগুলো বদলে যাবে।`, 'বদলে দাও')) return;
+      bringOld(fuller, ev.currentTarget);
+    } }, 'হালনাগাদ করো')) : '',
   file, tabs, list);
   paint();
 }

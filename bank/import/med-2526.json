@@ -1,1 +1,1339 @@
-{"set":{"id":"med-2526","uni":"med","unit":"MBBS","year":2025,"label":"মেডিকেল ২০২৫-২৬","source":"https://sattacademy.com/ques-bank/mat/mcq","origin":"past","live":true},"questions":[{"subject":"phy","chapter":"p1-9","body":"ভূমিকম্পের সময় উৎপন্ন শব্দ কোন ধরনের তরঙ্গ?","options":["তড়িৎচৌম্বক তরঙ্গ","শ্রাব্য তরঙ্গ","শব্দেতর তরঙ্গ","শব্দোত্তর তরঙ্গ"],"answer":2},{"subject":"phy","chapter":"p2-8","body":"কোনটির তরঙ্গদৈর্ঘ্য সবচেয়ে কম?","options":["অবলোহিত রশ্মি","অতিবেগুনি রশ্মি","এক্স-রে","গামা রশ্মি"],"answer":3},{"subject":"phy","chapter":"p1-7","body":"পানি কচুপাতাকে ভেজায় না, কারণ এদের স্পর্শকোণ কত?","options":["$60^\\circ$","$90^\\circ$ এর বেশি","$0^\\circ$","$45^\\circ$"],"answer":1},{"subject":"phy","chapter":"p1-5","body":"200 kg ভরের বস্তুর ভরবেগ 200 kg m s$^{-1}$ হলে গতিশক্তি কত?","options":["$10$ J","$100$ J","$20$ J","$200$ J"],"answer":1},{"subject":"phy","chapter":"p1-7","body":"গ্লাসের পানিতে ভাসমান বরফ সম্পূর্ণ গলে গেলে পানির উপরিতল কী করে?","options":["উপরে ওঠে","একই জায়গায় থাকে","নিচে নামে","উপরে উঠে আবার নামে"],"answer":1},{"subject":"phy","chapter":"p1-7","body":"চক ও বোর্ডের অণুগুলোর মধ্যে আকর্ষণ বল কোন ধরনের?","options":["সংসক্তি বল","সান্দ্র বল","অভিকর্ষ বল","আসঞ্জন বল"],"answer":3},{"subject":"phy","chapter":"p1-9","body":"আলোর তীব্রতা কোনটির উপর নির্ভর করে?","options":["তরঙ্গদৈর্ঘ্য","বেগ","বিস্তার","কম্পাঙ্ক"],"answer":2},{"subject":"phy","chapter":"p1-6","body":"সূর্য থেকে পৃথিবীর গড় দূরত্ব বাড়লে সৌর বছরের দৈর্ঘ্য কী হবে?","options":["একই থাকবে","অসীম হবে","বৃদ্ধি পাবে","হ্রাস পাবে"],"answer":2},{"subject":"phy","chapter":"p2-9","body":"তেজস্ক্রিয় মৌল থেকে নিঃসৃত আলফা কণা কী?","options":["হিলিয়াম নিউক্লিয়াস","হাইড্রোজেন নিউক্লিয়াস","লিথিয়াম নিউক্লিয়াস","বোরন নিউক্লিয়াস"],"answer":0},{"subject":"phy","chapter":"p2-6","body":"25 cm ফোকাস দূরত্বের উত্তল লেন্স থেকে 25 cm দূরে বস্তু রাখলে বিম্ব কোথায় হবে?","options":["$626$ cm দূরে","অসীমে","$1$ cm দূরে","$25$ cm দূরে"],"answer":1},{"subject":"phy","chapter":"p1-8","body":"দোলকপিণ্ডের ব্যাস কমালে দোলক কীভাবে চলে?","options":["ধীরে চলে","দ্রুত চলে","দোলনকাল বাড়ে","গতি অপরিবর্তিত থাকে"],"answer":1},{"subject":"phy","chapter":"p2-2","body":"কম জায়গায় বেশি আধান সঞ্চয়ের জন্য কোন ধারক ব্যবহৃত হয়?","options":["তড়িৎবিশ্লেষ্য ধারক","পরিবর্তনশীল বায়ু ধারক","সিরামিক ধারক","অভ্র ধারক"],"answer":0},{"subject":"phy","chapter":"p2-4","body":"একই স্থানে তড়িৎক্ষেত্র ও চৌম্বকক্ষেত্র থাকলে গতিশীল আধানের উপর কোন বল কাজ করে?","options":["চৌম্বক বল","তড়িৎ বল","লরেঞ্জ বল","তড়িৎচুম্বক বল"],"answer":2},{"subject":"bio","chapter":"b2-12","body":"সূর্যের দিকে নির্দিষ্ট কোণ রেখে পিঁপড়ার চলাকে কী বলে?","options":["নেমোট্যাক্সিস","টোপোট্যাক্সিস","মেনোট্যাক্সিস","টেলোট্যাক্সিস"],"answer":2},{"subject":"bio","chapter":"b2-1","body":"বাংলাদেশের জাতীয় পাখি দোয়েল কোন গোত্রভুক্ত?","options":["Clupeidae","Muscicapidae","Gekkonidae","Bufonidae"],"answer":1},{"subject":"bio","chapter":"b2-9","body":"নিষেক ছাড়া ডিম্বাণু থেকে ভ্রূণ সৃষ্টির প্রক্রিয়াকে কী বলে?","options":["সাইটোজেনেসিস","পার্থেনোজেনেসিস","স্পোরোজেনেসিস","উওজেনেসিস"],"answer":1},{"subject":"bio","chapter":"b2-3","body":"মানুষের দুধদাঁতের সংকেত কোনটি (প্রতি অর্ধ চোয়ালে)?","options":["$I_2C_0P_1M_2$","$I_2C_2P_1M_0$","$I_2C_1P_0M_2$","$I_2C_1P_2M_3$"],"answer":2},{"subject":"bio","chapter":"b2-1","body":"সরীসৃপ উভচর থেকে কোন বৈশিষ্ট্যে ভিন্ন?","options":["ডিম ক্ষুদ্রতর","ত্বক মসৃণতর","ফুসফুস উন্নততর","স্নায়ুতন্ত্র সরলতর"],"answer":2},{"subject":"bio","chapter":"b2-8","body":"মানুষের চোখে লেন্স ও রেটিনার মাঝের প্রকোষ্ঠ কোন পদার্থে পূর্ণ?","options":["ভিট্রিয়াস হিউমার","লসিকা","হিমোসিল","অ্যাকুয়াস হিউমার"],"answer":0},{"subject":"bio","chapter":"b2-7","body":"যে অস্থিভঙ্গে অস্থির উপরের আবরণ অক্ষত থাকে তাকে কী বলে?","options":["রৈখিক ফ্র্যাকচার","তির্যক ফ্র্যাকচার","সর্পিল ফ্র্যাকচার","গ্রিনস্টিক ফ্র্যাকচার"],"answer":3},{"subject":"bio","chapter":"b2-10","body":"নিষ্ক্রিয় (মৃত) জীবাণু থেকে তৈরি টিকা কোনটি?","options":["ইনফ্লুয়েঞ্জার টিকা","হামের টিকা","ডিপথেরিয়ার টিকা","রুবেলার টিকা"],"answer":0},{"subject":"bio","chapter":"b1-9","body":"পত্ররন্ধ্র খোলায় সক্রিয় ভূমিকা রাখে কোনটি?","options":["পটাসিয়াম আয়ন","শ্বেতসার","অক্সালোঅ্যাসিটিক এসিড","ম্যালেট আয়ন"],"answer":0}]}
+{
+ "set": {
+  "id": "med-2526",
+  "uni": "med",
+  "unit": "MBBS",
+  "year": 2025,
+  "label": "মেডিকেল ২০২৫-২৬",
+  "source": "https://admissiontestbd.com/bn/medical-admission/past-questions/2026",
+  "pattern": {
+   "mark": 1,
+   "neg": 0.25,
+   "min": 60,
+   "of": 100
+  },
+  "origin": "past",
+  "live": true
+ },
+ "questions": [
+  {
+   "subject": "bio",
+   "chapter": "b1-4",
+   "body": "ভাইরাসজনিত হেপাটাইটিস যে অঙ্গকে আক্রান্ত করে তার নাম-",
+   "options": [
+    "যকৃত",
+    "মস্তিষ্ক",
+    "হৃদপিণ্ড",
+    "বৃক্ক"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "গ্লাইকোলাইসিস ও ক্রেবস চক্রকে সংযোগ করে-",
+   "options": [
+    "সাইট্রিক এসিড",
+    "সাকসিনিক এসিড",
+    "এসিটাইল কো-এ",
+    "ম্যালিক এসিড"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com",
+   "explanation": "পাইরুভিক এসিড থেকে তৈরি এসিটাইল কো-এ ক্রেবস চক্রে প্রবেশ করে।"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-4",
+   "body": "মানবদেহে ক্যান্সার সৃষ্টিকারী অন্যতম DNA ভাইরাস হলো-",
+   "options": [
+    "সিমিয়ান ভাইরাস",
+    "ফ্লাভিভাইরাস",
+    "এডেনোভাইরাস",
+    "র‍্যাবডোভাইরাস"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "বিশ্বের ক্ষুদ্রতম আবৃতবীজী উদ্ভিদের নাম-",
+   "options": [
+    "Pistia",
+    "Azolla",
+    "Eucalyptus",
+    "Wolffia"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-10",
+   "body": "হরমোন প্রয়োগ করে বীজহীন ফল উৎপাদন করার প্রক্রিয়ার নাম-",
+   "options": [
+    "অ্যাপোগ্যামি",
+    "সংকরায়ন",
+    "ইমাস্কুলেশন",
+    "পার্থেনোকার্পি"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-12",
+   "body": "বাংলাদেশ যে প্রাণিভৌগোলিক অঞ্চলে অবস্থিত তার নাম-",
+   "options": [
+    "নিআর্কটিক অঞ্চল",
+    "নিওট্রপিক্যাল অঞ্চল",
+    "প্যালিআর্কটিক অঞ্চল",
+    "ওরিয়েন্টাল অঞ্চল"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-12",
+   "body": "শাপলা যে শ্রেণির জলজ উদ্ভিদ তার নাম-",
+   "options": [
+    "মূলাবদ্ধ পত্রভাসমান",
+    "মূলাবদ্ধ নিমজ্জিত",
+    "মূলাবদ্ধ উত্থিত",
+    "মুক্ত ভাসমান"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "উদ্ভিদের অতিপ্রয়োজনীয় মাইক্রো পুষ্টি উপাদানের অন্যতম হলো-",
+   "options": [
+    "ফসফরাস",
+    "ম্যাগনেসিয়াম",
+    "জিঙ্ক",
+    "সালফার"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com",
+   "explanation": "P, Mg, S ম্যাক্রো উপাদান; Zn মাইক্রো উপাদান।"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "গ্লাইকোলাইসিস প্রক্রিয়া নিয়ন্ত্রণকারী এনজাইমের নাম-",
+   "options": [
+    "aldolase",
+    "phosphoglucokinase",
+    "phosphofructokinase",
+    "enolase"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-10",
+   "body": "উদ্ভিদে নিষিক্ত হওয়া ব্যতীত ডিম্বাণু থেকে ভ্রূণ সৃষ্টির পদ্ধতির নাম-",
+   "options": [
+    "Agamospermy",
+    "Androgenesis",
+    "Apospory",
+    "Parthenogenesis"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-8",
+   "body": "একবীজপত্রী মূলের গঠনে অনুপস্থিত থাকে-",
+   "options": [
+    "পেরিসাইকল",
+    "হাইপোডার্মিস",
+    "এন্ডোডার্মিস",
+    "কর্টেক্স"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-8",
+   "body": "পাতার গ্রাউন্ড টিস্যুর নাম-",
+   "options": [
+    "প্যালিসেড",
+    "এন্ডোডার্মিস",
+    "কর্টেক্স",
+    "মেসোফিল"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-3",
+   "body": "দাঁতের যে অংশে রক্তনালী থাকে তার নাম-",
+   "options": [
+    "পাল্প",
+    "এনামেল",
+    "সিমেন্টাম",
+    "ডেন্টিন"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-3",
+   "body": "বৃহদন্ত্রের ব্যাকটেরিয়া দ্বারা প্রস্তুতকৃত ভিটামিন হলো-",
+   "options": [
+    "ভিটামিন-D",
+    "ভিটামিন-K",
+    "ভিটামিন-A",
+    "ভিটামিন-E"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-5",
+   "body": "যে সাইনাসের প্রদাহের কারণে দুই চোখের মাঝখানে ব্যথা হয় তার নাম-",
+   "options": [
+    "ম্যাক্সিলারি সাইনাস",
+    "এথময়েড সাইনাস",
+    "স্ফেনয়েড সাইনাস",
+    "ফ্রন্টাল সাইনাস"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-3",
+   "body": "কাইমোট্রিপসিন প্রধানত যে খাদ্যকে পরিপাক করে তা হলো-",
+   "options": [
+    "মাখন",
+    "ডাল",
+    "রুটি",
+    "শাক"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com",
+   "explanation": "কাইমোট্রিপসিন প্রোটিন-পরিপাকী এনজাইম; ডাল প্রোটিনসমৃদ্ধ।"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-2",
+   "body": "হাইড্রার নিডোসাইটের কাজ হলো-",
+   "options": [
+    "শিকার ধরা",
+    "অন্তঃকোষীয় পরিপাক",
+    "ডিম্বাশয়ের পুনর্গঠন",
+    "এনজাইম ক্ষরণ"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-9",
+   "body": "মানব ভ্রূণে হৃদপিণ্ডের ক্রমবিকাশ শুরু হয়-",
+   "options": [
+    "দশম সপ্তাহে",
+    "অষ্টম সপ্তাহে",
+    "চতুর্থ সপ্তাহে",
+    "পঞ্চম সপ্তাহে"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "জেলিফিশ যে পর্বের প্রাণী তার নাম-",
+   "options": [
+    "মলাস্কা",
+    "প্লাটিহেলমিনথেস",
+    "নিডারিয়া",
+    "আর্থ্রোপোডা"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-9",
+   "body": "স্টেম কোষের উৎস হলো-",
+   "options": [
+    "yolk sac",
+    "amnion",
+    "chorion",
+    "allantois"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-7",
+   "body": "ডায়াফ্রাম যে মাংসপেশি দ্বারা গঠিত তার ধরন হলো-",
+   "options": [
+    "মসৃণ",
+    "অনৈচ্ছিক",
+    "ঐচ্ছিক",
+    "মিশ্র"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "স্বাদের সাথে সম্পর্কিত করোটিক স্নায়ু হলো-",
+   "options": [
+    "হাইপোগ্লোসাল",
+    "ফেসিয়াল",
+    "ভেগাস",
+    "অপটিক"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "যে পর্বের প্রাণীদের মধ্যে দ্বিপার্শ্বীয় ক্লিভেজ পরিলক্ষিত হয়, তা হলো-",
+   "options": [
+    "chordata",
+    "arthropoda",
+    "annelida",
+    "mollusca"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-9",
+   "body": "ভ্রূণ থেকে মায়ের শরীরে পরিবাহিত পদার্থের অন্তর্গত হলো-",
+   "options": [
+    "গ্লুকোজ",
+    "অক্সিজেন",
+    "কার্বন-ডাই-অক্সাইড",
+    "লিপিড"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com",
+   "explanation": "ভ্রূণের বর্জ্য (CO$_2$, ইউরিয়া) অমরার মাধ্যমে মায়ের রক্তে যায়।"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-6",
+   "body": "এরিথ্রোপোয়েটিন উৎপন্ন হয়-",
+   "options": [
+    "ফুসফুসে",
+    "যকৃতে",
+    "অস্থিমজ্জায়",
+    "বৃক্কে"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "অগ্ন্যাশয়ের আলফা-কোষ থেকে নিঃসৃত হয়-",
+   "options": [
+    "গ্লুকাগন",
+    "ইনসুলিন",
+    "প্যানক্রিয়েটিক পলিপেপটাইড",
+    "লাইপেজ"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-3",
+   "body": "মানবদেহে সবচেয়ে কঠিন আবরণ হলো-",
+   "options": [
+    "পেরিকার্ডিয়াম",
+    "পেরিকন্ড্রিয়াম",
+    "দাঁতের এনামেল",
+    "পেরিওস্টিয়াম"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-9",
+   "body": "দেহাভ্যন্তরের তুলনায় স্ক্রোটামের তাপমাত্রা হলো-",
+   "options": [
+    "3°C কম",
+    "2°C বেশি",
+    "3°C বেশি",
+    "2°C কম"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "বায়ুগহ্বরপূর্ণ অস্থিসম্পন্ন প্রাণীসমূহের অন্তর্গত হলো-",
+   "options": [
+    "পাখি",
+    "ব্যাঙ",
+    "মাছ",
+    "সাপ"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "body": "রক্ত জমাট বাঁধাতে সাহায্যকারী আয়নের নাম-",
+   "options": [
+    "Na$^+$",
+    "K$^+$",
+    "Ca$^{2+}$",
+    "Fe$^{2+}$"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "যে সকল পরমাণুর ভরসংখ্যা একই কিন্তু পারমাণবিক সংখ্যা ভিন্ন, তাদেরকে বলে-",
+   "options": [
+    "আইসোটোপ",
+    "আইসোটোন",
+    "আইসোমার",
+    "আইসোবার"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "কম্পোজিট কণিকার উদাহরণ হলো-",
+   "options": [
+    "quark",
+    "deuteron",
+    "lepton",
+    "electron"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com",
+   "explanation": "ডিউটেরন প্রোটন ও নিউট্রন মিলে গঠিত, তাই যৌগিক কণিকা।"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-1",
+   "body": "মারাত্মক দাহ্য পদার্থ হলো-",
+   "options": [
+    "BaCl$_2$",
+    "lindane",
+    "LPG",
+    "NH$_3$ গ্যাস"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "জীবাণুনাশক হিসেবে ব্যবহৃত অতিবেগুনি রশ্মির তরঙ্গদৈর্ঘ্য হলো-",
+   "options": [
+    "230 nm–265 nm",
+    "230 nm–380 nm",
+    "240 nm–280 nm",
+    "200 nm–400 nm"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "ধনাত্মক প্রভাবক হিসেবে ব্যবহৃত হয়-",
+   "options": [
+    "H$_3$PO$_4$",
+    "Na$_2$SO$_3$",
+    "MnO$_2$",
+    "KMnO$_4$"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com",
+   "explanation": "KClO$_3$ বিয়োজনে MnO$_2$ ধনাত্মক প্রভাবক।"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-1",
+   "body": "ল্যাবরেটরিতে ব্যবহৃত H$_2$SO$_4$ এর পরিবেশের উপর প্রভাবসমূহের মধ্যে অন্যতম হলো-",
+   "options": [
+    "মাটির খনিজ উপাদানসমূহের ক্ষয়",
+    "বায়ু দূষণ",
+    "মাটির অণুজীবের ধ্বংস",
+    "উদ্ভিদের অতিজন্ম"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "অপটিক্যাল ফাইবারের প্রধান উপাদান হলো-",
+   "options": [
+    "SiO$_2$",
+    "CuO",
+    "MgO",
+    "CaO"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "1000 mL 5% NaOH দ্রবণে বিদ্যমান NaOH এর পরিমাণ হলো-",
+   "options": [
+    "50 mg",
+    "5 g",
+    "5 mg",
+    "50 g"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com",
+   "explanation": "5% মানে 100 mL-এ 5 g, তাই 1000 mL-এ 50 g।"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "অবস্থাভেদে জারক ও বিজারক হিসাবে কাজ করে-",
+   "options": [
+    "FeO",
+    "KMnO$_4$",
+    "FeCl$_3$",
+    "H$_2$S"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com",
+   "explanation": "FeO-তে Fe$^{2+}$ জারিত হয়ে Fe$^{3+}$ বা বিজারিত হয়ে Fe হতে পারে।"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "প্রাইমারি বায়ু দূষক হলো-",
+   "options": [
+    "SO$_3$",
+    "SO$_2$",
+    "HNO$_3$",
+    "H$_2$SO$_4$"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "মেলামাইন থেকে উৎপন্ন, বৃক্কের জন্য ক্ষতিকারক পদার্থের নাম-",
+   "options": [
+    "ইউরিয়া",
+    "মেলাতুর",
+    "সায়ানুরিক এসিড",
+    "নাইলন"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "বায়ুতে সর্বাধিক ঘনত্বে বিরাজমান নিষ্ক্রিয় গ্যাস হলো-",
+   "options": [
+    "রেডন",
+    "নিয়ন",
+    "হিলিয়াম",
+    "আর্গন"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com",
+   "explanation": "বায়ুতে আর্গন প্রায় 0.93%।"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "মনোপ্রোটিক অম্লের উদাহরণ হলো-",
+   "options": [
+    "H$_2$CO$_3$",
+    "H$_2$SO$_4$",
+    "H$_3$PO$_3$",
+    "HClO$_4$"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "যে বিক্রিয়া দ্বারা সাদৃশ্যপূর্ণ উচ্চতর অ্যালকেন উৎপন্ন করা হয় তার নাম-",
+   "options": [
+    "গ্রিগনার্ড বিক্রিয়া",
+    "ক্লিমেনসেন বিজারণ",
+    "ডিকার্বক্সিলেশন",
+    "উর্টজ বিক্রিয়া"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "পৃথিবীর ওজোনস্তর ক্ষয় হলে তার পরিণতিতে ঘটতে পারে-",
+   "options": [
+    "খাদ্যনালীর ক্যান্সার",
+    "ত্বকের ক্যান্সার",
+    "অস্থিসন্ধির ব্যথা",
+    "হৃদরোগ"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-5",
+   "body": "ক্যালরিফিক মান বিচারে সবচেয়ে ভালো কয়লা হলো-",
+   "options": [
+    "লিগনাইট",
+    "বিটুমিনাস",
+    "অ্যানথ্রাসাইট",
+    "পিট"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "যে ভারী ধাতুর কারণে ব্ল্যাক-ফুট ডিজিজ হয় তার প্রতীক হলো-",
+   "options": [
+    "As",
+    "Cr",
+    "Cd",
+    "Pb"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "মোটরযানে ব্যবহৃত CNG-তে বিদ্যমান মিথেন গ্যাসের শতকরা পরিমাণ হলো-",
+   "options": [
+    "95–97",
+    "95–99",
+    "90–95",
+    "93–98"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "STP-তে কোনো গ্যাসের মোলার আয়তন হলো-",
+   "options": [
+    "24.8 L",
+    "24.4 L",
+    "22.8 L",
+    "22.4 L"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "FeCl$_3$ দ্রবণের সাহায্যে শনাক্ত করা যায়-",
+   "options": [
+    "ফেনল",
+    "অ্যালডিহাইড",
+    "কিটোন",
+    "এস্টার"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com",
+   "explanation": "ফেনল FeCl$_3$ এর সাথে বেগুনি বর্ণ দেয়।"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-5",
+   "body": "শুষ্ককারক ও নিরুদক পদার্থ উভয় হিসেবে ক্রিয়া সম্পাদন করে-",
+   "options": [
+    "SiO$_2$",
+    "Al$_2$O$_3$",
+    "KHSO$_4$",
+    "P$_2$O$_5$"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "যে রাসায়নিক দ্বারা খাদ্যদ্রব্যে ফরমালিনের উপস্থিতি নির্ণয় করা হয় তা হলো-",
+   "options": [
+    "ZnCl$_2$",
+    "PCl$_5$",
+    "2,4-DNPH",
+    "NaHCO$_3$"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com",
+   "explanation": "ফরমালডিহাইড 2,4-DNPH এর সাথে হলুদ-কমলা অধঃক্ষেপ দেয়।"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "বায়ুমণ্ডলের যে স্তরে প্রাকৃতিক দুর্যোগসমূহের উৎপত্তি হয় তা হলো-",
+   "options": [
+    "মেসোস্ফিয়ার",
+    "আয়নোস্ফিয়ার",
+    "স্ট্রাটোস্ফিয়ার",
+    "ট্রপোস্ফিয়ার"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-4",
+   "body": "রাসায়নিক বিক্রিয়ায় পরমাণুতে যে পরিবর্তন ঘটে তা হলো-",
+   "options": [
+    "প্রোটনের সংখ্যায়",
+    "ইলেকট্রনের সংখ্যায়",
+    "নিউক্লিয়নের সংখ্যায়",
+    "নিউট্রনের সংখ্যায়"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "বাংলাদেশে সুপার সাইক্লোনে বাতাসের ঘণ্টায় গতিবেগ হলো-",
+   "options": [
+    "220 km এর অধিক",
+    "118–219 km",
+    "89–117 km",
+    "62–88 km"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "body": "একটি ক্রেন দ্বারা 220 kg ভরের একটি বোঝা 0.1 m s$^{-1}$ ধ্রুববেগে উঠানো হলে, তার প্রয়োগকৃত ক্ষমতা হলো ($g=9.8$ m s$^{-2}$)-",
+   "options": [
+    "200.8 W",
+    "215.6 W",
+    "245 W",
+    "196 W"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com",
+   "explanation": "$P=mgv=220\\times9.8\\times0.1=215.6$ W"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-7",
+   "body": "সবচেয়ে কম সান্দ্রতাসম্পন্ন গ্যাস হলো-",
+   "options": [
+    "জেনন",
+    "হাইড্রোজেন",
+    "ইথেন",
+    "মিথেন"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-8",
+   "body": "সরল দোলকের সাহায্যে নির্ণয় করা যায়-",
+   "options": [
+    "মহাকর্ষীয় বিভব",
+    "মহাকর্ষীয় ধ্রুবক",
+    "মুক্তিবেগ",
+    "অভিকর্ষজ ত্বরণ"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com",
+   "explanation": "$T=2\\pi\\sqrt{L/g}$ থেকে $g$ নির্ণয় করা যায়।"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-6",
+   "body": "পৃথিবীর মুক্তিবেগ হলো-",
+   "options": [
+    "12.1 km s$^{-1}$",
+    "11.6 km s$^{-1}$",
+    "11.2 km s$^{-1}$",
+    "11.8 km s$^{-1}$"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-7",
+   "body": "রক্তচাপ মাপার যন্ত্রের নাম-",
+   "options": [
+    "স্ফিগমোম্যানোমিটার",
+    "ব্যারোমিটার",
+    "অল্টিমিটার",
+    "ল্যাকটোমিটার"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "তাপগতিবিদ্যার শূন্যতম সূত্রের উপর ভিত্তি করে তৈরি হয়-",
+   "options": [
+    "ক্যালরিমিটার",
+    "রেফ্রিজারেটর",
+    "কার্নো ইঞ্জিন",
+    "থার্মোমিটার"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-3",
+   "body": "একটি 100 W বাল্ব দিনে 5 ঘণ্টা করে 30 দিন জ্বালানো হলে ব্যবহৃত বৈদ্যুতিক শক্তির পরিমাণ-",
+   "options": [
+    "15 kWh",
+    "12 kWh",
+    "20 kWh",
+    "10 kWh"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com",
+   "explanation": "$W=0.1\\times5\\times30=15$ kWh"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-7",
+   "body": "আলোর বর্ণের ভিন্নতা যে পার্থক্যের কারণে ঘটে তা হলো-",
+   "options": [
+    "উৎস",
+    "বিস্তার",
+    "তরঙ্গদৈর্ঘ্য",
+    "তীব্রতা"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "30°C তাপমাত্রার মান কেলভিন স্কেলে-",
+   "options": [
+    "219.15 K",
+    "405.15 K",
+    "325.15 K",
+    "303.15 K"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com",
+   "explanation": "$T=30+273.15=303.15$ K"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "যে প্রক্রিয়ায় দুটি বস্তুর ঘর্ষণের ফলে তাপ উৎপন্ন হয় তা হলো-",
+   "options": [
+    "অপ্রত্যাবর্তী",
+    "রুদ্ধতাপীয়",
+    "প্রত্যাবর্তী",
+    "সমোষ্ণ"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-4",
+   "body": "ফ্লেমিংয়ের বাম-হস্ত নিয়ম অনুযায়ী বৃদ্ধাঙ্গুলি নির্দেশ করে-",
+   "options": [
+    "চৌম্বক ভ্রামক",
+    "চৌম্বক আবেশ ক্ষেত্র",
+    "বিদ্যুৎ প্রবাহ",
+    "পরিবাহীর বিক্ষেপ"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com",
+   "explanation": "তর্জনী ক্ষেত্র, মধ্যমা প্রবাহ, বৃদ্ধাঙ্গুলি বল বা গতি।"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-2",
+   "body": "তড়িৎক্ষেত্রে কোনো নির্দিষ্ট বিন্দুতে স্থাপিত একক ধনাত্মক আধান যে বল অনুভব করে তা হলো-",
+   "options": [
+    "তড়িৎ বল",
+    "তড়িৎ ফ্লাক্স",
+    "তড়িৎ প্রাবল্য",
+    "তড়িৎ বিভব"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-10",
+   "body": "সেমিকন্ডাক্টর রূপে ব্যবহৃত অপধাতুর প্রতীক হলো-",
+   "options": [
+    "Cu",
+    "Al",
+    "Ge",
+    "Zn"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "ফারেনহাইট ও সেলসিয়াস স্কেলে যে তাপমাত্রায় একই পাঠ পাওয়া যাবে তা হলো-",
+   "options": [
+    "4°",
+    "−40°",
+    "40°",
+    "−4°"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com",
+   "explanation": "$\\frac{C}{5}=\\frac{F-32}{9}$, $C=F=x$ হলে $x=-40$।"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-8",
+   "body": "স্থির কাঠামোর তুলনায় গতিশীল কাঠামোয় ঘড়ির ধীরে চলার ঘটনাকে বলে-",
+   "options": [
+    "দৈর্ঘ্য সংকোচন",
+    "কাল দীর্ঘায়ন",
+    "সময় সংকোচন",
+    "ভরের আপেক্ষিকতা"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "A prefix containing word is-",
+   "options": [
+    "immoral",
+    "immediate",
+    "immense",
+    "important"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com",
+   "explanation": "im + moral; the others are not prefix + root."
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "The word without a prefix is-",
+   "options": [
+    "irrational",
+    "irritable",
+    "irresponsible",
+    "irregular"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "\"I know you.\" The complex form of the sentence is-",
+   "options": [
+    "I know who you were.",
+    "I know who you be.",
+    "I know who you are.",
+    "I know who are you."
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "I heard the story from the horse's mouth. The underlined phrase means-",
+   "options": [
+    "from an authentic source",
+    "from a doubtful source",
+    "from an open source",
+    "from an unreliable source"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "The team is ____ eleven players. The correct phrase to fill in the gap is-",
+   "options": [
+    "made by",
+    "made out of",
+    "made up of",
+    "made of"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "\"He had to suffer for his sins.\" Keeping the same meaning, the negative form of the statement is-",
+   "options": [
+    "He had no alternative to suffer for his sins",
+    "He has no way but to suffer for his sins",
+    "He would not but suffer for his sins",
+    "He could not but suffer for his sins"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "You should never look down the poor. The corrected sentence is-",
+   "options": [
+    "You should never look down at the poor.",
+    "You should never look down to the poor.",
+    "You should never look down about the poor.",
+    "You should never look down upon the poor."
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "A person unable to pay back debts is called-",
+   "options": [
+    "poor",
+    "cheat",
+    "miser",
+    "bankrupt"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "The synonym of 'ideal' is-",
+   "options": [
+    "correct",
+    "perfect",
+    "good",
+    "appropriate"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "\"I could hardly make out the traffic signs through the fog.\" The underlined phrase means-",
+   "options": [
+    "recognize",
+    "distinguish",
+    "locate",
+    "obey"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "The supervisor took him ____ task for his negligence. The correct preposition to fill in the gap is-",
+   "options": [
+    "for",
+    "at",
+    "to",
+    "by"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com",
+   "explanation": "take someone to task = scold."
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "All his dreams were shattered ____ the event. The correct preposition to fill in the gap is-",
+   "options": [
+    "with",
+    "after",
+    "on",
+    "by"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "\"We mobilized funds for his treatment.\" Here mobilized means-",
+   "options": [
+    "spent",
+    "gave",
+    "allocated",
+    "collected"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "The phrase that expresses humility is-",
+   "options": [
+    "Yours respectfully",
+    "Faithfully yours",
+    "Sincerely yours",
+    "Yours in appreciation"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "The verb of the word 'habit' is-",
+   "options": [
+    "habitual",
+    "habituate",
+    "habitable",
+    "habitat"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "gk",
+   "chapter": "g1-3",
+   "body": "একই সময়ে বহু সমস্যা দেখা দিলে তা সমাধানের কৌশল হলো-",
+   "options": [
+    "অগ্রাহ্য করা",
+    "অগ্রাধিকার নির্ধারণ",
+    "কঠিনটি দিয়ে শুরু করা",
+    "সহজটি দিয়ে শুরু করা"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "gk",
+   "chapter": "g1-1",
+   "body": "বাংলাদেশে ইউনেস্কো স্বীকৃত বিশ্ব ঐতিহ্য স্থানসমূহের অন্তর্গত হলো-",
+   "options": [
+    "বাগেরহাট মসজিদ নগরী",
+    "ময়নামতি বৌদ্ধবিহার",
+    "বায়তুল মোকাররম মসজিদ",
+    "লালবাগ কেল্লা"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "gk",
+   "chapter": "g1-1",
+   "body": "বাংলাদেশে বায়ুর আর্দ্রতা সবচেয়ে বেশি থাকে-",
+   "options": [
+    "ময়মনসিংহে অক্টোবর মাসে",
+    "রংপুরে জুন মাসে",
+    "সিলেটে মে মাসে",
+    "চট্টগ্রামে আগস্ট মাসে"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "gk",
+   "chapter": "g1-1",
+   "body": "পলাশীর যুদ্ধ সংঘটিত হয় যে সালে-",
+   "options": [
+    "1919",
+    "1526",
+    "1757",
+    "1857"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "gk",
+   "chapter": "g1-1",
+   "body": "তীব্র ডায়রিয়া রোগে মৃত্যুর প্রধান কারণ-",
+   "options": [
+    "রক্তশূন্যতা",
+    "যকৃতের অকার্যকরতা",
+    "পরিপাকের অসুবিধা",
+    "পানিশূন্যতা"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "gk",
+   "chapter": "g1-2",
+   "body": "যে সংক্রামক রোগকে টিকা পরিপূর্ণভাবে নির্মূল করেছে তা হলো-",
+   "options": [
+    "জলবসন্ত",
+    "জলাতঙ্ক",
+    "গুটিবসন্ত",
+    "হাম"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "gk",
+   "chapter": "g1-2",
+   "body": "ভূমিকম্পের সৃষ্টি হয়-",
+   "options": [
+    "ভূ-অভ্যন্তরে তাপমাত্রার পার্থক্যের ফলে",
+    "ভূ-গোলকের ঘূর্ণন গতি বৃদ্ধির কারণে",
+    "টেকটোনিক প্লেটের সীমানায়",
+    "ভূপৃষ্ঠের অভ্যন্তরীণ ও বহিঃস্থ কোরের সম্মিলন হলে"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "gk",
+   "chapter": "g1-1",
+   "body": "বাংলাদেশে অধিক আখ উৎপাদনকারী জেলার নাম-",
+   "options": [
+    "খাগড়াছড়ি",
+    "মাদারীপুর",
+    "রাজশাহী",
+    "নরসিংদী"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "gk",
+   "chapter": "g1-1",
+   "body": "ভারতের 'চিকেন নেক' করিডোরে সন্নিহিত বাংলাদেশের অন্যতম জেলার নাম-",
+   "options": [
+    "পঞ্চগড়",
+    "কুড়িগ্রাম",
+    "সিলেট",
+    "ঠাকুরগাঁও"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "gk",
+   "chapter": "g1-3",
+   "body": "একজন মেডিকেল শিক্ষার্থী কোর্সের মাঝপথে এসে পড়াশোনার চাপে গুরুতরভাবে অবসাদগ্রস্ত হয়ে পড়ে। তার উচিত ছিল-",
+   "options": [
+    "অতিরিক্ত পরিশ্রম এড়িয়ে চলা",
+    "শিক্ষকদের সাহায্য নেওয়া",
+    "বিশ্রামের ব্যাপারে সচেতন হওয়া",
+    "ভর্তির আগে এ শিক্ষার চাপ বিষয়ে সচেতন হওয়া"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "gk",
+   "chapter": "g1-2",
+   "body": "মানব জিনোম প্রকল্প সমাপ্ত ঘোষণা করা হয় যে সালে-",
+   "options": [
+    "2015",
+    "2003",
+    "2009",
+    "2020"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "gk",
+   "chapter": "g1-3",
+   "body": "একজন শিক্ষার্থী নিজে পরীক্ষায় অকৃতকার্য হলেও বন্ধুর সফলতায় তাকে অভিনন্দন জানালো। সে একজন-",
+   "options": [
+    "নিরপেক্ষ ব্যক্তি",
+    "সৌজন্যপূর্ণ ব্যক্তি",
+    "সহানুভূতিশীল ব্যক্তি",
+    "সৎ ব্যক্তি"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "gk",
+   "chapter": "g1-1",
+   "body": "চট্টগ্রামে শাহাদতবরণকারী 'জুলাই শহীদ' হলেন-",
+   "options": [
+    "ওয়াসিম আকরাম",
+    "আবু সাঈদ",
+    "মীর মুগ্ধ",
+    "ফারহান ফাইয়াজ"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "gk",
+   "chapter": "g1-3",
+   "body": "সম্পত্তি নিয়ে বিরোধে লিপ্ত আরমান ও সালমান দুই ভাই। ভালো বন্ধু হিসেবে কারও উচিত-",
+   "options": [
+    "বিরোধ নিষ্পত্তিতে মধ্যস্থতা করা",
+    "দুর্বলের পক্ষ নেওয়া",
+    "সবলের পক্ষ নেওয়া",
+    "তাদেরকে এড়িয়ে চলা"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "gk",
+   "chapter": "g1-3",
+   "body": "ক্রিকেটার মুশফিকুর রহিম তার শততম টেস্ট ম্যাচে একটি সেঞ্চুরি করেন। তার এই সাফল্যের পেছনে রয়েছে তার-",
+   "options": [
+    "ক্রিকেট বিষয়ে জ্ঞান",
+    "দলীয় সহযোগিতা",
+    "কঠোর অনুশীলন",
+    "সহজাত প্রতিভা"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com"
+  }
+ ]
+}

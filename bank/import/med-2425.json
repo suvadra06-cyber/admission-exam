@@ -1,1 +1,1351 @@
-{"set":{"id":"med-2425","uni":"med","unit":"MBBS","year":2024,"label":"মেডিকেল ২০২৪-২৫","source":"https://sattacademy.com/ques-bank/mat/রসায়ন/mcq","origin":"past","live":true},"questions":[{"subject":"chem","chapter":"c2-1","body":"বাংলাদেশে সুপার সাইক্লোনে বাতাসের গতিবেগ ঘণ্টায় কত?","options":["220 কিমি এর বেশি","118-219 কিমি","89-118 কিমি","62-88 কিমি"],"answer":0},{"subject":"chem","chapter":"c1-2","body":"রাসায়নিক বিক্রিয়ায় পরমাণুর কোনটির পরিবর্তন ঘটে?","options":["প্রোটন সংখ্যা","ইলেকট্রন সংখ্যা","নিউট্রন সংখ্যা","নিউক্লিয়াস সংখ্যা"],"answer":1},{"subject":"chem","chapter":"c2-1","body":"বায়ুমণ্ডলের কোন স্তরে প্রাকৃতিক দুর্যোগের উৎপত্তি হয়?","options":["মেসোস্ফিয়ার","আয়নোস্ফিয়ার","স্ট্র্যাটোস্ফিয়ার","ট্রপোস্ফিয়ার"],"answer":3},{"subject":"chem","chapter":"c1-5","body":"খাদ্যে ফরমালিন শনাক্তে কোন রাসায়নিক ব্যবহৃত হয়?","options":["$\\mathrm{ZnCl_2}$","$\\mathrm{PCl_5}$","2,4-DNPH","$\\mathrm{NaHCO_3}$"],"answer":2},{"subject":"chem","chapter":"c1-1","body":"শুষ্ককারক ও নিরুদক উভয় হিসেবে কাজ করে কোনটি?","options":["$\\mathrm{SiO_2}$","$\\mathrm{Al_2O_3}$","$\\mathrm{KHSO_4}$","$\\mathrm{P_2O_5}$"],"answer":3},{"subject":"chem","chapter":"c2-2","body":"$\\mathrm{FeCl_3}$ দ্রবণ দিয়ে কোন যৌগ শনাক্ত করা যায়?","options":["ফেনল","কিটোন","অ্যালডিহাইড","এস্টার"],"answer":0},{"subject":"chem","chapter":"c2-3","body":"STP তে যেকোনো গ্যাসের মোলার আয়তন কত?","options":["$24.8$ L","$24.4$ L","$22.8$ L","$22.4$ L"],"answer":3},{"subject":"chem","chapter":"c2-1","body":"ব্ল্যাক-ফুট রোগের জন্য দায়ী ভারী ধাতু কোনটি?","options":["As","Cr","Cd","Pd"],"answer":0},{"subject":"chem","chapter":"c2-5","body":"তাপন মূল্য বিচারে সবচেয়ে ভালো কয়লা কোনটি?","options":["লিগনাইট","বিটুমিনাস","অ্যানথ্রাসাইট","পিট"],"answer":2},{"subject":"chem","chapter":"c2-1","body":"ওজোনস্তর ক্ষয় হলে কোন রোগ হতে পারে?","options":["খাদ্যনালির ক্যান্সার","ত্বকের ক্যান্সার","অস্থিসন্ধির ব্যথা","হৃদরোগ"],"answer":1},{"subject":"chem","chapter":"c2-2","body":"কোন বিক্রিয়ায় উচ্চতর সমগোত্রীয় অ্যালকেন তৈরি হয়?","options":["গ্রিগনার্ড বিক্রিয়া","ক্লিমেনসন বিজারণ","ডিকার্বক্সিলেশন","উর্টজ বিক্রিয়া"],"answer":3},{"subject":"chem","chapter":"c1-4","body":"কোনটি একক্ষারীয় (মনোপ্রোটিক) এসিড?","options":["$\\mathrm{H_2CO_3}$","$\\mathrm{H_2SO_4}$","$\\mathrm{H_3PO_3}$","$\\mathrm{HClO_4}$"],"answer":3},{"subject":"chem","chapter":"c1-4","body":"ধনাত্মক প্রভাবক হিসেবে কোনটি ব্যবহৃত হয়?","options":["$\\mathrm{H_3PO_4}$","$\\mathrm{Na_2SO_3}$","$\\mathrm{MnO_2}$","$\\mathrm{KMnO_4}$"],"answer":2},{"subject":"phy","chapter":"p2-8","body":"স্থির কাঠামোর তুলনায় গতিশীল কাঠামোর ঘড়ি ধীরে চলাকে কী বলে?","options":["দৈর্ঘ্য সংকোচন","কাল দীর্ঘায়ন","সময় সংকোচন","ভরের আপেক্ষিকতা"],"answer":1},{"subject":"bio","chapter":"b2-3","body":"তীব্র ডায়রিয়ায় মৃত্যুর প্রধান কারণ কী?","options":["রক্তশূন্যতা","যকৃতের অকার্যকারিতা","পরিপাকের অসুবিধা","পানিশূন্যতা"],"answer":3},{"subject":"bio","chapter":"b2-4","body":"রক্তচাপ মাপার যন্ত্রের নাম কী?","options":["স্ফিগমোম্যানোমিটার","ব্যারোমিটার","অল্টিমিটার","ল্যাক্টোমিটার"],"answer":0},{"subject":"bio","chapter":"b1-11","body":"মানব জিনোম প্রকল্প সমাপ্ত ঘোষণা করা হয় কোন সালে?","options":["2015","2003","2009","2020"],"answer":1},{"subject":"bio","chapter":"b2-10","body":"কোন সংক্রামক রোগ টিকার মাধ্যমে পৃথিবী থেকে সম্পূর্ণ নির্মূল হয়েছে?","options":["জলবসন্ত","জলাতঙ্ক","গুটিবসন্ত","হাম"],"answer":2}]}
+{
+ "set": {
+  "id": "med-2425",
+  "uni": "med",
+  "unit": "MBBS",
+  "year": 2024,
+  "label": "মেডিকেল ২০২৪-২৫",
+  "source": "https://admissiontestbd.com/bn/medical-admission/past-questions/2025",
+  "origin": "past",
+  "live": true,
+  "pattern": {
+   "mark": 1,
+   "neg": 0.25,
+   "min": 60,
+   "of": 100
+  }
+ },
+ "questions": [
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "বাংলাদেশে পানীয় জলে আর্সেনিকের (As) গ্রহণযোগ্য মাত্রা কত?",
+   "options": [
+    "0.01 ppm",
+    "0.05 ppm",
+    "0.5 g/L",
+    "0.1 ppm"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com",
+   "explanation": "বাংলাদেশের মানমাত্রা 0.05 ppm (WHO-এর মান 0.01 ppm)।"
+  },
+  {
+   "subject": "gk",
+   "chapter": "g1-1",
+   "body": "বাংলাদেশের ১০০ টাকার নোটে কোন মসজিদের ছবি আছে?",
+   "options": [
+    "মডেল মসজিদ",
+    "ষাট গম্বুজ মসজিদ",
+    "আতিয়া মসজিদ",
+    "তারা মসজিদ"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Which of the following sentences is correct?",
+   "options": [
+    "Can you run as fast as he could?",
+    "Can you run as fast as he runs?",
+    "Can you run as fast as he?",
+    "Can you run as fast as he can?"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "নিচের কোনটি তাপহারী (endothermic) বিক্রিয়া?",
+   "options": [
+    "C + O$_2$ = CO$_2$",
+    "N$_2$ + O$_2$ = 2NO",
+    "CH$_4$ + 2O$_2$ = CO$_2$ + 2H$_2$O",
+    "2H$_2$ + O$_2$ = 2H$_2$O"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com",
+   "explanation": "বাকি তিনটি দহন বিক্রিয়া, তাই তাপোৎপাদী।"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "\"If you succeed, I shall be happy.\" The correct simple form of the sentence is-",
+   "options": [
+    "I am happy when you succeed.",
+    "I am happy for your success.",
+    "Your success makes me happy.",
+    "Your success will make me happy."
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "gk",
+   "chapter": "g1-1",
+   "body": "স্বাধীন বাংলাদেশকে স্বীকৃতি দেওয়া প্রথম মুসলিমপ্রধান রাষ্ট্র কোনটি?",
+   "options": [
+    "ইন্দোনেশিয়া",
+    "ইরাক",
+    "মালয়েশিয়া",
+    "সেনেগাল"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Which of the following is the active form of the statement \"My book has been lost by me.\"?",
+   "options": [
+    "I had lost my book.",
+    "I lost my book.",
+    "I have lost my book.",
+    "A book of mine is lost."
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-9",
+   "body": "উন্নত প্রজাতির বীজ তৈরিতে নিচের কোনটি ব্যবহৃত হয়?",
+   "options": [
+    "এক্স-রে",
+    "লেজার রশ্মি",
+    "হাইড্রোজেন",
+    "রেডিও আইসোটোপ"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "নিচের কোনটি ক্যান্সার সৃষ্টি করতে পারে?",
+   "options": [
+    "CH$_3$COOH",
+    "HCHO",
+    "C$_2$H$_5$OH",
+    "CH$_3$OH"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com",
+   "explanation": "HCHO (ফরমালডিহাইড) ক্যান্সার-সৃষ্টিকারী।"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-2",
+   "body": "দুটি ভেক্টর রাশির মান যথাক্রমে 8 ও 6 একক। এরা পরস্পর 30° কোণে ক্রিয়াশীল হলে এদের ভেক্টর গুণফলের মান কত?",
+   "options": [
+    "16",
+    "20",
+    "48",
+    "24"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com",
+   "explanation": "$|\\vec A\\times\\vec B|=AB\\sin\\theta=8\\times6\\times\\tfrac12=24$"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "কোষ বিভাজনের সময় কোষপ্লেট তৈরিতে সাহায্য করে কোন অঙ্গাণু?",
+   "options": [
+    "লাইসোসোম",
+    "গলগি বস্তু",
+    "মাইক্রোটিউবিউলস",
+    "রাইবোসোম"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "নিচের কোনটি প্রধান গ্রিনহাউস গ্যাস?",
+   "options": [
+    "CO$_2$",
+    "CH$_4$",
+    "O$_3$",
+    "N$_2$O"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Which of the following is the passive form of the statement \"You have to admit this.\"?",
+   "options": [
+    "You are to have admitted this.",
+    "This has to be admitted by you.",
+    "This had to be admitted by you.",
+    "This is to be admitted by you."
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-11",
+   "body": "রেস্ট্রিকশন এনজাইমের কাজ-",
+   "options": [
+    "DNA অণু বৃদ্ধিকরণ",
+    "DNA খণ্ডকে জোড়া লাগানো",
+    "নির্দিষ্ট জীবে রিকম্বিনেন্ট DNA প্রবেশ করানো",
+    "কাঙ্ক্ষিত DNA-কে নির্দিষ্ট স্থানে ছেদন করা"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "gk",
+   "chapter": "g1-2",
+   "body": "অ্যান্টিসেপটিক সার্জারির জনক কে?",
+   "options": [
+    "থিওডর বিলরথ",
+    "জোসেফ লিস্টার",
+    "রবার্ট কখ",
+    "লুই পাস্তুর"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-12",
+   "body": "নিচের কোন ধরনের উদ্ভিদকে এফিমেরালস (Ephemerals) বলা হয়?",
+   "options": [
+    "খরা সহনশীল",
+    "লবণ সহনশীল",
+    "খরা এড়ানো",
+    "খরা প্রতিরোধী"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com",
+   "explanation": "এরা বর্ষায় অল্প সময়ে জীবনচক্র শেষ করে খরা এড়ায়।"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-2",
+   "body": "নিচের কোনটিতে হাইড্রার বহিঃকোষীয় পরিপাক সংঘটিত হয়?",
+   "options": [
+    "গ্যাস্ট্রোডার্মিস",
+    "হাইপোস্টোম",
+    "সিলেন্টেরন",
+    "কর্ষিকা"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "মস্তিষ্কের কোন অংশ মানুষের ক্ষুধা নিয়ন্ত্রণ করে?",
+   "options": [
+    "মেডুলা অবলংগাটা",
+    "সেরিবেলাম",
+    "হাইপোথ্যালামাস",
+    "সেরিব্রাম"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-2",
+   "body": "কুলম্বের সূত্র কোন ক্ষেত্রে প্রযোজ্য?",
+   "options": [
+    "বিন্দু চার্জ",
+    "ক্ষুদ্র চার্জ",
+    "যেকোনো চার্জ",
+    "বৃহৎ চার্জ"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "35°C তাপমাত্রায় পানিতে O$_2$ এর দ্রাব্যতা $2.3\\times10^{-4}$ mol/L। ppm এককে তা কত?",
+   "options": [
+    "6.90",
+    "0.74",
+    "7.01",
+    "7.36"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com",
+   "explanation": "$2.3\\times10^{-4}\\times32=7.36\\times10^{-3}$ g/L $=7.36$ mg/L $=7.36$ ppm"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-6",
+   "body": "ফোকাস দূরত্ব 1000 cm হলে উত্তল লেন্সের ক্ষমতা কত?",
+   "options": [
+    "+10 D",
+    "+100 D",
+    "+0.1 D",
+    "−0.1 D"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com",
+   "explanation": "$f=10$ m, $P=1/f=+0.1$ D"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "The word 'anybody' is an example of-",
+   "options": [
+    "distributive pronoun",
+    "relative pronoun",
+    "reciprocal pronoun",
+    "indefinite pronoun"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "নিচের কোনটি মালভেসি গোত্রের উদ্ভিদ?",
+   "options": [
+    "কার্পাস তুলা",
+    "আখ",
+    "যব",
+    "চোরকাঁটা"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "ডাউ পদ্ধতিতে নিচের কোনটি উৎপন্ন করা যায়?",
+   "options": [
+    "ফেনল",
+    "টলুইন",
+    "ক্লোরোবেনজিন",
+    "বেনজিন"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com",
+   "explanation": "ক্লোরোবেনজিন ও NaOH থেকে উচ্চ তাপ-চাপে ফেনল।"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-4",
+   "body": "নিচের কোনটিকে সংক্রমণক্ষম পূর্ণাঙ্গ ভাইরাস কণা বলে?",
+   "options": [
+    "প্রিয়ন",
+    "ভিরিয়ন",
+    "ভিরয়েড",
+    "নিউক্লিওক্যাপসিড"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "নিচের কোনটির কারণে পচা মাছে গন্ধ হয়?",
+   "options": [
+    "অ্যামাইড",
+    "ফ্যাটি এসিড",
+    "অ্যামিন",
+    "কিটোন"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-7",
+   "body": "ডেল্টয়েড টিউবারোসিটি কোন অস্থির অংশ?",
+   "options": [
+    "আলনা",
+    "স্ক্যাপুলা",
+    "রেডিয়াস",
+    "হিউমেরাস"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "অন্ত্রের ইমেজিং কাজে ব্যবহৃত বেরিয়াম সালফেট মিশ্রণ কোন শ্রেণিভুক্ত?",
+   "options": [
+    "কলয়েড",
+    "সাসপেনশন",
+    "অধঃক্ষেপ",
+    "কোয়াগুলেন্ট"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-3",
+   "body": "স্থির অবস্থা থেকে কোনো বস্তুকণা সুষম ত্বরণে অনুভূমিক সরলরেখা বরাবর যাত্রা শুরু করল। চতুর্থ ও তৃতীয় সেকেন্ডে তার অতিক্রান্ত দূরত্বের অনুপাত হবে-",
+   "options": [
+    "26 : 9",
+    "4 : 3",
+    "7 : 5",
+    "2 : 1"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com",
+   "explanation": "$s_{n\\text{th}}\\propto(2n-1)$, তাই $7:5$"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-10",
+   "body": "0°C তাপমাত্রায় সম্পৃক্ত জলীয় বাষ্পের চাপ 4.5 mm পারদ হলে 40°C তাপমাত্রায় সম্পৃক্ত জলীয় বাষ্পের চাপ কত?",
+   "options": [
+    "55 mm পারদ",
+    "35 mm পারদ",
+    "25 mm পারদ",
+    "9 mm পারদ"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com",
+   "explanation": "40°C-এ সম্পৃক্ত জলীয় বাষ্পচাপ প্রায় 55 mm পারদ (সারণির মান)।"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-9",
+   "body": "কোন শব্দ-তীব্রতায় কানে শ্রুতি যন্ত্রণা শুরু হয়?",
+   "options": [
+    "180 dB",
+    "120 dB",
+    "80 dB",
+    "150 dB"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "gk",
+   "chapter": "g1-2",
+   "body": "গাজায় সাম্প্রতিককালের সংঘর্ষ কবে শুরু হয়?",
+   "options": [
+    "ডিসেম্বর 2023",
+    "অক্টোবর 2023",
+    "সেপ্টেম্বর 2023",
+    "নভেম্বর 2023"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "বর্জ্য রিসাইক্লিং থেকে প্রধান কী সুফল পাওয়া যায়?",
+   "options": [
+    "দূষণ হ্রাস পায়",
+    "বিদ্যুৎ খরচ কমে",
+    "কাঁচামালের ব্যবহার বাড়ে",
+    "পণ্য উৎপাদন খরচ কমে"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "নিচের কোন মূলকটি বেনজিন বলয়ে অর্থো-প্যারা নির্দেশক?",
+   "options": [
+    "–CH$_3$",
+    "–NO$_2$",
+    "–CHO",
+    "–CN"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-5",
+   "body": "ফুসফুসের আবরণকে কী বলে?",
+   "options": [
+    "গ্লিসন ক্যাপসুল",
+    "পেরিকার্ডিয়াম",
+    "ডায়াফ্রাম",
+    "প্লুরা"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "ক্রেবস চক্র কোথায় সংঘটিত হয়?",
+   "options": [
+    "মাইটোকন্ড্রিয়া",
+    "সাইটোপ্লাজম",
+    "রাইবোসোম",
+    "ক্লোরোপ্লাস্ট"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "নিচের কোনটি মানুষের দ্বিতীয় মস্তিষ্ক হিসেবে পরিচিত?",
+   "options": [
+    "সুষুম্নাকাণ্ড",
+    "এন্টারিক স্নায়ুতন্ত্র",
+    "এক্সট্রিনসিক স্নায়ুতন্ত্র",
+    "মেডুলা অবলংগাটা"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-11",
+   "body": "জেনেটিক ইঞ্জিনিয়ারিংয়ের প্রধান জীবজ সাধনী (living tool) হলো-",
+   "options": [
+    "এফ-ফ্যাক্টর",
+    "রেস্ট্রিকশন এনজাইম",
+    "এক্সপ্লান্ট",
+    "প্লাজমিড"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "কানের কোন অংশ ভারসাম্য রক্ষায় কাজ করে?",
+   "options": [
+    "কর্টিযন্ত্র",
+    "ভেস্টিবুলার যন্ত্র",
+    "টিমপ্যানিক পর্দা",
+    "ককলিয়ার বডি"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "এনট্রপি কোথায় বেশি?",
+   "options": [
+    "মিথেন গ্যাসে",
+    "তরল পদার্থে",
+    "কঠিন পদার্থে",
+    "অক্সিজেন গ্যাসে"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com",
+   "explanation": "গ্যাসের এনট্রপি বেশি; প্রমাণ মোলার এনট্রপি O$_2$ (≈205) > CH$_4$ (≈186) J mol$^{-1}$K$^{-1}$।"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "The chairperson ______. Complete the sentence with the parts given below:",
+   "options": [
+    "gave a good speech",
+    "uttered a good speech",
+    "pronounced a good speech",
+    "made a good speech"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com",
+   "explanation": "উৎস সাইটের উত্তর \"made a good speech\"; \"gave a speech\"-ও প্রচলিত, তাই প্রশ্নটি নিয়ে মতভেদ আছে।"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "নিচের কোন হরমোনটি মানুষের ডিম্বাশয় থেকে নিঃসৃত হয়?",
+   "options": [
+    "অক্সিটোসিন",
+    "প্রোল্যাকটিন",
+    "প্রোজেস্টেরন",
+    "থাইরক্সিন"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-11",
+   "body": "এক আলোকবর্ষ সমান-",
+   "options": [
+    "$9.4\\times10^{16}$ km",
+    "$9.4\\times10^{14}$ km",
+    "$9.4\\times10^{12}$ km",
+    "$9.4\\times10^{9}$ km"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com",
+   "explanation": "$3\\times10^5$ km/s × $3.15\\times10^7$ s ≈ $9.46\\times10^{12}$ km"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-6",
+   "body": "কোন চক্রের মাধ্যমে যকৃতে ইউরিয়া তৈরি হয়?",
+   "options": [
+    "কার্বন চক্র",
+    "অরনিথিন চক্র",
+    "ক্রেবস চক্র",
+    "নাইট্রোজেন চক্র"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "He got the prize ______ hard work. Complete the sentence with the parts given below:",
+   "options": [
+    "by dint of",
+    "by engaging in",
+    "by",
+    "by using"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-10",
+   "body": "কোন অ্যান্টিবডি প্রধানত অ্যালার্জির সাথে সংশ্লিষ্ট?",
+   "options": [
+    "IgA",
+    "IgM",
+    "IgG",
+    "IgE"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-4",
+   "body": "ভাইরাসের বংশবৃদ্ধিতে পোষকের কোন অঙ্গাণুতে প্রোটিন তৈরি হয়?",
+   "options": [
+    "নিউক্লিয়াস",
+    "কোষ আবরণী",
+    "রাইবোসোম",
+    "মাইটোকন্ড্রিয়া"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-3",
+   "body": "স্থির অবস্থা থেকে যাত্রা শুরু করে একটি বস্তু 5 s-এ 167.5 m পথ অতিক্রম করলে বস্তুটির ত্বরণ কত?",
+   "options": [
+    "13.4 m s$^{-2}$",
+    "25 m s$^{-2}$",
+    "7.5 m s$^{-2}$",
+    "5 m s$^{-2}$"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com",
+   "explanation": "$s=\\tfrac12at^2\\Rightarrow a=\\dfrac{2\\times167.5}{25}=13.4$ m s$^{-2}$"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-11",
+   "body": "টিস্যু কালচারের প্রাথমিক লক্ষ্য-",
+   "options": [
+    "উন্নত বীজ তৈরি করা",
+    "নতুন ধরনের টিস্যু তৈরি করা",
+    "অধিক পরিমাণ টিস্যু তৈরি করা",
+    "প্রচুর পরিমাণে নতুন চারা উৎপাদন করা"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-3",
+   "body": "একটি বস্তু 4.9 m s$^{-1}$ বেগে খাড়া উপরের দিকে নিক্ষিপ্ত হলে এটি কত সময় শূন্যে থাকবে?",
+   "options": [
+    "2 s",
+    "1 s",
+    "4 s",
+    "3 s"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com",
+   "explanation": "$T=\\dfrac{2u}{g}=\\dfrac{2\\times4.9}{9.8}=1$ s"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "পৃথিবীতে প্রাণিকুলের অস্তিত্বের মূলে কোন রাসায়নিক প্রক্রিয়া অত্যাবশ্যক?",
+   "options": [
+    "বায়োলজিক্যাল ফিক্সেশন",
+    "অস্টওয়াল্ড পদ্ধতি",
+    "মাটিতে প্রাকৃতিক N-ফিক্সেশন",
+    "হেবার পদ্ধতি"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Complete the sentence with one of the words given below: You may accept the gift ______ you may refuse it.",
+   "options": [
+    "or",
+    "and",
+    "but",
+    "as"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-4",
+   "body": "নিচের কোনটি বিজারক পদার্থের বৈশিষ্ট্য?",
+   "options": [
+    "সংশ্লিষ্ট পরমাণুর জারণ সংখ্যা হ্রাস করা",
+    "নিজের বিজারণ ঘটানো",
+    "ইলেকট্রন হারানো",
+    "জারণ ঘটানো"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com",
+   "explanation": "বিজারক নিজে ইলেকট্রন ত্যাগ করে জারিত হয়।"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-4",
+   "body": "নিচের কোনটি জারণ-বিজারণ (redox) বিক্রিয়া?",
+   "options": [
+    "2H$_2$S + SO$_2$ → 2H$_2$O + 3S",
+    "CaCO$_3$ → CaO + CO$_2$",
+    "NaOH + HCl → NaCl + H$_2$O",
+    "CaF$_2$ + 2AgNO$_3$ → 2AgF + Ca(NO$_3$)$_2$"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com",
+   "explanation": "S-এর জারণ সংখ্যা H$_2$S-এ −2 থেকে 0 (জারণ), SO$_2$-এ +4 থেকে 0 (বিজারণ)।"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-3",
+   "body": "নিচের কোনটি purine base?",
+   "options": [
+    "Uracil",
+    "Cytosine",
+    "Thymine",
+    "Adenine"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "মানবদেহে সপ্তম করোটিক স্নায়ুর নাম কী?",
+   "options": [
+    "ট্রকলিয়ার স্নায়ু",
+    "ফেসিয়াল স্নায়ু",
+    "ভেগাস স্নায়ু",
+    "অপটিক স্নায়ু"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "কোনো দ্রবণের OH$^-$ আয়নের ঘনমাত্রা $3.5\\times10^{-4}$ M হলে তার pH কত?",
+   "options": [
+    "12.50",
+    "13.55",
+    "10.54",
+    "3.55"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com",
+   "explanation": "pOH $=-\\log(3.5\\times10^{-4})=3.46$, pH $=14-3.46=10.54$"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "body": "নিচের কোনটি অসংরক্ষণশীল বল?",
+   "options": [
+    "অভিকর্ষ বল",
+    "স্প্রিং বল",
+    "তড়িৎ বল",
+    "সান্দ্র বল"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "The sentence \"He seems to have acted rightly\" contains a-",
+   "options": [
+    "Past Continuous",
+    "Simple Past",
+    "Past Perfect",
+    "Perfect infinitive"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com",
+   "explanation": "\"to have acted\" হলো perfect infinitive।"
+  },
+  {
+   "subject": "gk",
+   "chapter": "g1-2",
+   "body": "এনজিওপ্লাস্টি করলে কী হয়?",
+   "options": [
+    "হৃদস্পন্দন বৃদ্ধি পায়",
+    "সরু ধমনি প্রশস্ত হয়",
+    "হৃদস্পন্দনের গতি ধীর হয়",
+    "রক্ত সঞ্চালনের গতি বৃদ্ধি পায়"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "10% Na$_2$CO$_3$ দ্রবণের মোলারিটি কত?",
+   "options": [
+    "0.95",
+    "9.15",
+    "1.94",
+    "0.94"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com",
+   "explanation": "1 L-এ 100 g, $100/106=0.94$ M"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "কোন বায়ুদূষক এসিড বৃষ্টি ঘটায়?",
+   "options": [
+    "SO$_2$",
+    "CO$_2$",
+    "N$_2$O",
+    "CO"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-5",
+   "body": "সংগৃহীত দুধের pH নিয়ন্ত্রণে কোনটি ব্যবহৃত হয়?",
+   "options": [
+    "KHCO$_3$",
+    "Na$_2$CO$_3$",
+    "NaHCO$_3$",
+    "H$_2$O"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com",
+   "explanation": "উৎস সাইট B ও C দুটোকেই সঠিক দেখিয়েছে; এখানে বেশি প্রচলিত NaHCO$_3$ ধরা হলো।"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "তাপের যান্ত্রিক সমতার একক-",
+   "options": [
+    "ক্যালরি/জুল",
+    "জুল/ক্যালরি",
+    "জুল-ক্যালরি",
+    "ক্যালরি/গ্রাম"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com",
+   "explanation": "$J=W/H$, একক J/cal"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "নিচের কোনটি প্রাইমারি স্ট্যান্ডার্ড পদার্থ?",
+   "options": [
+    "Na$_2$CO$_3$",
+    "NaOH",
+    "HCl",
+    "KMnO$_4$"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "body": "কোন কোষ হেপারিন তৈরি ও নিঃসরণ করে?",
+   "options": [
+    "নিউট্রোফিল",
+    "লিম্ফোসাইট",
+    "মনোসাইট",
+    "বেসোফিল"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-1",
+   "body": "একটি গোলকের ব্যাসার্ধ $r=10\\pm0.1$ cm হলে এর আয়তনের শতকরা ত্রুটি কত?",
+   "options": [
+    "3%",
+    "2%",
+    "1%",
+    "4%"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com",
+   "explanation": "$V\\propto r^3$, তাই ত্রুটি $3\\times1\\%=3\\%$"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-2",
+   "body": "রুইমাছের ডগফিশ ক্লাভিকল কোন তন্ত্রের অংশ?",
+   "options": [
+    "শ্বসনতন্ত্র",
+    "শিরাতন্ত্র",
+    "রেচনতন্ত্র",
+    "ধমনিতন্ত্র"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-2",
+   "body": "মান শূন্য নয় এমন ভেক্টরকে তার মান দিয়ে ভাগ করলে কী পাওয়া যায়?",
+   "options": [
+    "একক ভেক্টর",
+    "নাল ভেক্টর",
+    "সমতলীয় ভেক্টর",
+    "অবস্থান ভেক্টর"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "gk",
+   "chapter": "g1-2",
+   "body": "পেসমেকারের কাজ কী?",
+   "options": [
+    "রক্তকে তরল রাখে",
+    "রক্ত সঞ্চালন বৃদ্ধি করে",
+    "হৃদরোগ প্রতিরোধ করে",
+    "হৃদস্পন্দনের ধীরগতি নিয়ন্ত্রণ করে"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "The term 'Bravo' is-",
+   "options": [
+    "a conjunction",
+    "an interjection",
+    "an adverb",
+    "a preposition"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "নিচের কোনটি উভধর্মী যৌগ?",
+   "options": [
+    "H$_2$O",
+    "H$_3$O$^+$",
+    "NH$_3$",
+    "NH$_4^+$"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-9",
+   "body": "দুটি শব্দের কম্পাঙ্কের অনুপাত 5 : 6 হলে তাদের তরঙ্গদৈর্ঘ্যের অনুপাত কত?",
+   "options": [
+    "6 : 5",
+    "5 : 6",
+    "11 : 6",
+    "6 : 11"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com",
+   "explanation": "$\\lambda\\propto1/f$"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "\"I have a cow which is red.\" The principal clause in the sentence is-",
+   "options": [
+    "which is red",
+    "cow which is red",
+    "I have a cow",
+    "a cow which is red"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-6",
+   "body": "পৃথিবীর ঘূর্ণন না থাকলে পৃথিবীপৃষ্ঠে কোনো বস্তুর ওজন হবে-",
+   "options": [
+    "বৃদ্ধিপ্রাপ্ত",
+    "শূন্য",
+    "অসীম",
+    "স্বাভাবিকের সমান"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com",
+   "explanation": "$g'=g-\\omega^2R\\cos^2\\lambda$; $\\omega=0$ হলে $g$ বাড়ে।"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "The adverb of the noun 'rotation' is-",
+   "options": [
+    "rotary",
+    "rotating",
+    "rotationally",
+    "rotational"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "শিখা পরীক্ষায় ব্যবহৃত কোবাল্ট ব্লু গ্লাস কোন আলো সম্পূর্ণ শোষণ করে?",
+   "options": [
+    "হালকা বেগুনি",
+    "গোলাপি লাল",
+    "সোনালি হলুদ",
+    "নীলাভ সবুজ"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com",
+   "explanation": "Na-এর সোনালি হলুদ আলো শোষণ করে K-এর বেগুনি শিখা দেখতে সাহায্য করে।"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Complete the sentence as a generic statement with a word given below: ______ Bengalis are intelligent.",
+   "options": [
+    "All",
+    "Most",
+    "Some",
+    "The"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "He ______ when the teacher entered the room. Complete the sentence with the parts given below:",
+   "options": [
+    "will have studied",
+    "had studied",
+    "was studying",
+    "has studied"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "gk",
+   "chapter": "g1-1",
+   "body": "কোন সালে ঢাকা মেডিকেল কলেজ প্রতিষ্ঠিত হয়?",
+   "options": [
+    "1945",
+    "1936",
+    "1942",
+    "1946"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "মানবদেহে কোন ধাতুর আধিক্যে হিমোগ্লোবিনের উৎপাদন বাধাপ্রাপ্ত হয়?",
+   "options": [
+    "As",
+    "Fe",
+    "Cr",
+    "Cd"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-1",
+   "body": "নিচের কোন বর্ণটি \"পরিবেশ দূষক\" এর প্রতীক?",
+   "options": [
+    "O",
+    "T",
+    "C",
+    "N"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com",
+   "explanation": "N = Dangerous for the environment।"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-2",
+   "body": "জেনেটিকভাবে নিয়ন্ত্রিত কোষের মৃত্যুকে কী বলে?",
+   "options": [
+    "অ্যাপোপটোসিস",
+    "নেক্রোসিস",
+    "মেটাস্টেসিস",
+    "অ্যাপোফাইসিস"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "gk",
+   "chapter": "g1-2",
+   "body": "নিচের কোন এনজাইমটি জমাট রক্ত গলাতে ব্যবহৃত হয়?",
+   "options": [
+    "ট্রিপসিন",
+    "ইউরিয়েজ",
+    "ইউরোকাইনেজ",
+    "পেপসিন"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "gk",
+   "chapter": "g1-1",
+   "body": "সড়কপথে সংক্ষিপ্ত দূরত্বে টেকনাফ থেকে তেঁতুলিয়া যেতে হলে নিচের কোন জেলাটি অতিক্রম করতে হবে?",
+   "options": [
+    "নওগাঁ",
+    "লক্ষ্মীপুর",
+    "কুড়িগ্রাম",
+    "সিরাজগঞ্জ"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-5",
+   "body": "ডেটলের মূল উপাদান কী?",
+   "options": [
+    "ক্লোরো-জাইলিন",
+    "আইসোপ্রোপাইল অ্যালকোহল",
+    "ক্লোরাল",
+    "ক্লোরো-জাইলিনল"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-6",
+   "body": "নিচের কোনটি নাইট্রোজেনবিহীন পদার্থ?",
+   "options": [
+    "ল্যাকটিক এসিড",
+    "ক্রিয়েটিনিন",
+    "অ্যামোনিয়া",
+    "ইউরিয়া"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "gk",
+   "chapter": "g1-1",
+   "body": "১৯৭১ সালে স্বাধীন বাংলা ফুটবল দলের অধিনায়ক কে ছিলেন?",
+   "options": [
+    "এনায়েতুর রহমান খান",
+    "প্রতাপ শংকর হাজরা",
+    "মেজর হাফিজ উদ্দিন আহমদ",
+    "জাকারিয়া পিন্টু"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-3",
+   "body": "শর্করাজাতীয় খাদ্য থেকে লিভারে সঞ্চিত উপাদান কোনটি?",
+   "options": [
+    "ফ্রুক্টোজ",
+    "গ্লাইকোজেন",
+    "সুক্রোজ",
+    "গ্লুকোজ"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "gk",
+   "chapter": "g1-1",
+   "body": "মুক্তিযুদ্ধকালে বাংলাদেশে ফিল্ড হাসপাতাল সূচনা করেন কে?",
+   "options": [
+    "ক্যাপ্টেন আক্তার আহমেদ",
+    "ডা. এম এ মবিন",
+    "ক্যাপ্টেন সিতারা বেগম",
+    "ডা. জাফরুল্লাহ চৌধুরী"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com",
+   "explanation": "উৎস সাইট এই প্রশ্নের উত্তর নিয়ে সন্দেহ উল্লেখ করেছে; অনেকে ডা. জাফরুল্লাহ চৌধুরী ও ডা. মবিনকেও উল্লেখ করেন।"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-8",
+   "body": "সরল দোলকের সাম্যাবস্থায় কোনটি সর্বোচ্চ হয়?",
+   "options": [
+    "বেগ",
+    "প্রত্যয়নী বল",
+    "সরণ",
+    "ত্বরণ"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "সোডিয়াম ক্লোরাইড দ্রবণের বৈশিষ্ট্য কোনটি?",
+   "options": [
+    "এর কণাগুলো যেকোনো মাধ্যমে দৃশ্যমান",
+    "এটি টিনডাল প্রভাব দেখায়",
+    "এর ব্রাউনীয় গতি আছে",
+    "মিশ্রণের স্থিতি সুস্থিত"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com",
+   "explanation": "প্রকৃত দ্রবণ সুস্থিত; টিনডাল প্রভাব ও ব্রাউনীয় গতি কলয়েডের বৈশিষ্ট্য।"
+  },
+  {
+   "subject": "gk",
+   "chapter": "g1-1",
+   "body": "ইখতিয়ার উদ্দিন মুহাম্মদ বিন বখতিয়ার খিলজি কোন শাসককে পরাজিত করে বাংলার রাজধানী নবদ্বীপ জয় করেন?",
+   "options": [
+    "প্রতাপাদিত্য",
+    "বল্লাল সেন",
+    "লক্ষ্মণ সেন",
+    "ঈসা খান"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-6",
+   "body": "পূর্ণবয়স্ক সুস্থ মানুষের দুই বৃক্কে প্রতি মিনিটে মোট রক্ত সঞ্চালনের পরিমাণ-",
+   "options": [
+    "250 mL",
+    "150 mL",
+    "375 mL",
+    "1200 mL"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "The word 'artisan' means-",
+   "options": [
+    "an artist",
+    "a producer",
+    "a craftsperson",
+    "a craft"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-3",
+   "body": "কোনটির উপস্থিতিতে স্নেহপদার্থের ইমালসিফিকেশন হয়?",
+   "options": [
+    "বাইল সল্ট",
+    "এনজাইম",
+    "ভিটামিন",
+    "হরমোন"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-4",
+   "body": "গ্যালভানোমিটারের তড়িৎ বর্তনীতে শান্ট ব্যবহারের উদ্দেশ্য-",
+   "options": [
+    "বিদ্যুৎ প্রবাহ কমানো",
+    "বিদ্যুৎ প্রবাহ বাড়ানো",
+    "বিভব পার্থক্য কমানো",
+    "বিভব পার্থক্য বাড়ানো"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com",
+   "explanation": "শান্ট গ্যালভানোমিটারের মধ্য দিয়ে প্রবাহ কমিয়ে একে রক্ষা করে।"
+  },
+  {
+   "subject": "gk",
+   "chapter": "g1-1",
+   "body": "বৈষম্যবিরোধী আন্দোলন চলাকালে আবু সাঈদ কবে শহীদ হন?",
+   "options": [
+    "21 জুলাই 2024",
+    "16 জুলাই 2024",
+    "20 জুলাই 2024",
+    "15 জুলাই 2024"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-4",
+   "body": "ভূচৌম্বকত্বের মৌলিক উপাদান কয়টি?",
+   "options": [
+    "4",
+    "3",
+    "2",
+    "5"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com",
+   "explanation": "বিচ্যুতি, বিনতি ও অনুভূমিক উপাংশ।"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-11",
+   "body": "রিকম্বিনেন্ট DNA প্রযুক্তির মাধ্যমে সৃষ্ট উদ্ভিদকে কী বলে?",
+   "options": [
+    "হাইব্রিড",
+    "সাইব্রিড",
+    "ক্লোন",
+    "ট্রান্সজেনিক"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  }
+ ]
+}
