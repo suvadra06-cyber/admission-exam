@@ -1,1 +1,1720 @@
-{"set":{"id":"jnu-a-2526","uni":"jnu","unit":"A","year":2025,"label":"জবি ক ইউনিট ২০২৫-২৬","source":"https://sattacademy.com/জগন্নাথ-বিশ্ববিদ্যালয়-a-ইউনিট-বিজ্ঞান-অনুষদ-ও-লাইফ-এন্ড-আর্থ-সায়েন্স-অনুষদ-26122/রসায়ন/mcq-questions","origin":"past","live":true},"questions":[{"subject":"chem","chapter":"c1-4","body":"কোন শর্তে এনথালপি পরিবর্তন $\\Delta H$ অন্তঃস্থ শক্তির পরিবর্তন $\\Delta E$ এর সমান হয়?","options":["তাপমাত্রা স্থির হলে","আয়তন স্থির হলে","চাপ স্থির হলে","বিক্রিয়ক ও উৎপাদের গ্যাসীয় মোলসংখ্যা সমান হলে"],"answer":3},{"subject":"chem","chapter":"c2-1","body":"কোনটি সেকেন্ডারি বায়ু দূষক?","options":["CO","NO","PAN","হাইড্রোকার্বন"],"answer":2},{"subject":"chem","chapter":"c2-2","body":"কোন কার্বোক্যাটায়ন সবচেয়ে বেশি স্থিতিশীল?","options":["মিথাইল","অ্যালাইল","বেনজাইল","ভিনাইল"],"answer":2},{"subject":"chem","chapter":"c1-1","body":"পানিশোষক (শুষ্ককারক) হিসেবে কোনটি ব্যবহৃত হয়?","options":["$\\mathrm{KCl}$","অনার্দ্র $\\mathrm{MgSO_4}$","$\\mathrm{MgSO_4\\cdot7H_2O}$","$\\mathrm{Al_2O_3}$"],"answer":1},{"subject":"chem","chapter":"c1-5","body":"জাইমেজ এনজাইম কোন বিক্রিয়ায় কাজ করে?","options":["তেল + $\\mathrm{H_2}$ → বনস্পতি ঘি","$\\mathrm{2H_2O_2\\to2H_2O+O_2}$","$\\mathrm{C_6H_{12}O_6\\to2C_2H_5OH+2CO_2}$","$\\mathrm{2NO_2+H_2O\\to HNO_3+HNO_2}$"],"answer":2},{"subject":"chem","chapter":"c2-3","body":"STP তে 11.2 লিটার $\\mathrm{CO_2}$ এ কত মোল আছে?","options":["$0.25$","$0.50$","$1.25$","$2.00$"],"answer":1},{"subject":"chem","chapter":"c2-3","body":"কোনটি স্ব-নির্দেশক নয়?","options":["$\\mathrm{K_2CO_3}$","$\\mathrm{KMnO_4}$","আয়োডিন","সবগুলো"],"answer":0},{"subject":"chem","chapter":"c1-4","body":"$\\mathrm{NH_4SH(s)\\rightleftharpoons NH_3(g)+H_2S(g)}$ বিক্রিয়ায় $K_p$ ও $K_c$ এর সম্পর্ক কোনটি?","options":["$K_p=K_c(RT)^{-2}$","$K_p=K_c(RT)^{2}$","$K_p=K_cRT$","$K_p=K_c(RT)^{-1}$"],"answer":1},{"subject":"chem","chapter":"c2-4","body":"কোন বিক্রিয়ায় জারণ সংখ্যার পরিবর্তন হয় না?","options":["$\\mathrm{Zn+CuSO_4\\to ZnSO_4+Cu}$","$\\mathrm{HCl+NaOH\\to NaCl+H_2O}$","$\\mathrm{2Fe^{3+}+2I^-\\to2Fe^{2+}+I_2}$","$\\mathrm{2H_2O_2\\to2H_2O+O_2}$"],"answer":1},{"subject":"chem","chapter":"c1-3","body":"$[\\mathrm{Cu(NH_3)_4}]^{2+}$ আয়নের রং কী?","options":["সবুজ","গাঢ় নীল","গোলাপি","হলুদ"],"answer":1},{"subject":"chem","chapter":"c1-3","body":"$[\\mathrm{Fe(CN)_6}]^{4-}$ আয়নে কেন্দ্রীয় পরমাণুর জারণ সংখ্যা ও সন্নিবেশ সংখ্যা কত?","options":["$+4,\\;6$","$+2,\\;-6$","$+2,\\;6$","$-2,\\;-6$"],"answer":2},{"subject":"chem","chapter":"c1-4","body":"$0.5\\%$ (w/v) NaOH জলীয় দ্রবণের pH কত?","options":["$12.5$","$11.25$","$13.09$","$10.23$"],"answer":2},{"subject":"phy","chapter":"p1-10","body":"মূল গড় বর্গবেগ $c$ ও তাপমাত্রার সম্পর্ক কোনটি?","options":["$c=\\frac32RT$","$c=\\sqrt{\\frac{3RT}{M}}$","$c=\\sqrt{\\frac{3RT}{2M}}$","$c=\\sqrt{\\frac{3RT}{4M}}$"],"answer":1},{"subject":"phy","chapter":"p1-5","body":"প্রতি সেকেন্ডে 10 L পানি 10 m উপরে তুলতে ন্যূনতম কত ক্ষমতার পাম্প লাগবে? ($g=9.8$ m s$^{-2}$)","options":["$9.8$ W","$98$ W","$980$ W","$0.98$ W"],"answer":2},{"subject":"phy","chapter":"p1-1","body":"স্ক্রু গজের বৃত্তাকার স্কেলে 50 ভাগ এবং পিচ 1 mm হলে লঘিষ্ঠ গণন কত?","options":["$0.1$ mm","$0.01$ mm","$0.2$ mm","$0.02$ mm"],"answer":3},{"subject":"phy","chapter":"p2-5","body":"খুব উচ্চ কম্পাঙ্কে ধারক কীভাবে আচরণ করে?","options":["ওপেন সার্কিট","শর্ট সার্কিট","বিবর্ধক","অর্ধপরিবাহী"],"answer":1},{"subject":"phy","chapter":"p2-3","body":"রোধকের ব্যান্ডে লাল, লাল, বাদামি রং থাকলে রোধ কত?","options":["$240\\,\\Omega$","$470\\,\\Omega$","$220\\,\\Omega$","$450\\,\\Omega$"],"answer":2},{"subject":"phy","chapter":"p2-10","body":"$(1101)_2$ = দশমিকে কত?","options":["$13$","$14$","$15$","$16$"],"answer":0},{"subject":"phy","chapter":"p1-2","body":"$\\vec r=5\\hat i+2\\hat j+3\\hat k$ এবং এর একক ভেক্টর $\\hat r$ এর স্কেলার গুণফল কত?","options":["$\\sqrt{10}$","$\\frac{1}{\\sqrt{10}}$","$\\sqrt{38}$","$\\frac{1}{\\sqrt{38}}$"],"answer":2},{"subject":"phy","chapter":"p1-4","body":"বস্তুর উপর বাহ্যিক বলের লব্ধি শূন্য হলে কোনটি সঠিক?","options":["$\\vec a=0$","$\\vec v=0$","$\\vec a$ = ধ্রুবক (অশূন্য)","সবগুলো"],"answer":0},{"subject":"phy","chapter":"p1-10","body":"আয়তন স্থির রেখে $27^\\circ$C এ কোনো গ্যাসের চাপ $4.5\\times10^5$ Pa হলে $127^\\circ$C এ চাপ কত?","options":["$6\\times10^5$ Pa","$4.5\\times10^5$ Pa","$9\\times10^5$ Pa","$6.5\\times10^5$ Pa"],"answer":0},{"subject":"phy","chapter":"p2-1","body":"রুদ্ধতাপীয় প্রক্রিয়ায় আদর্শ গ্যাসের ক্ষেত্রে কোনটি সঠিক?","options":["$PV^\\gamma$ = ধ্রুবক","$TV^{\\gamma-1}$ = ধ্রুবক","ক ও খ উভয়ই","কোনোটিই নয়"],"answer":2},{"subject":"phy","chapter":"p2-2","body":"একটি গোলকের ভেতরে $4\\times10^{-3}$ C চার্জ থাকলে পৃষ্ঠের মোট তড়িৎ ফ্লাক্স কত? ($\\varepsilon_0=8.854\\times10^{-12}$ C$^2$N$^{-1}$m$^{-2}$)","options":["$4.5\\times10^{8}$ N m$^2$C$^{-1}$","$4.5\\times10^{-8}$ N m$^2$C$^{-1}$","$4.9\\times10^{-9}$ N m$^2$C$^{-1}$","$1.2\\times10^{-8}$ N m$^2$C$^{-1}$"],"answer":0},{"subject":"phy","chapter":"p2-8","body":"কোন উৎসের ফোটনের শক্তি সবচেয়ে বেশি?","options":["নীল আলো","হলুদ আলো","বেতার তরঙ্গ","এক্স-রে"],"answer":3},{"subject":"phy","chapter":"p2-6","body":"স্থির পুকুরে 2.0 m গভীরে থাকা মাছকে উপর থেকে মাছরাঙা কত গভীরে দেখবে? (পানির প্রতিসরাঙ্ক 1.33)","options":["$1.75$ m","$1.45$ m","$1.50$ m","$1.65$ m"],"answer":2},{"subject":"phy","chapter":"p1-9","body":"2 Hz কম্পাঙ্কের উৎস 2 মিনিটে কতটি তরঙ্গ সৃষ্টি করবে?","options":["$2\\times60$","$2\\times120$","$\\frac{120}{2}$","$\\frac{2}{60}$"],"answer":1},{"subject":"phy","chapter":"p1-9","body":"বিন্দু উৎস থেকে $d$ দূরত্বে তরঙ্গের তীব্রতা $I$ হলে $2d$ দূরত্বে তীব্রতা কত?","options":["$\\frac I2$","$\\frac I4$","$4I$","$2I$"],"answer":1},{"subject":"math","chapter":"m1-9","body":"$\\lim_{x\\to0}\\dfrac{\\ln(1+x)}{x}$ = কত?","options":["$0$","$0.5$","$-1$","$1$"],"answer":3},{"subject":"bio","chapter":"b2-4","body":"কোন শ্বেত রক্তকণিকায় হেপারিন থাকে?","options":["বেসোফিল","নিউট্রোফিল","ইওসিনোফিল","লিম্ফোসাইট"],"answer":0},{"subject":"bio","chapter":"b2-10","body":"HIV মূলত কোন কোষকে আক্রমণ করে?","options":["$\\mathrm{CD8^+}$ কোষ","B কোষ","ম্যাক্রোফেজ","সহায়ক T কোষ"],"answer":3},{"subject":"bio","chapter":"b1-9","body":"অক্সিজেনের অনুপস্থিতিতে শ্বসনের কোন ধাপ ঘটে?","options":["ক্রেবস চক্র","অ্যাসিটাইল কো-এ গঠন","গ্লাইকোলাইসিস","ইলেকট্রন পরিবহন তন্ত্র"],"answer":2}]}
+{
+ "set": {
+  "id": "jnu-a-2526",
+  "uni": "jnu",
+  "unit": "A",
+  "year": 2025,
+  "label": "জবি ক ইউনিট ২০২৫-২৬",
+  "source": "https://exambd.net/2025/12/jnu-a-unit-2025-26.html",
+  "origin": "past",
+  "live": true
+ },
+ "questions": [
+  {
+   "subject": "phy",
+   "chapter": "p2-10",
+   "body": "তাপমাত্রা বাড়ালে অর্ধপরিবাহীর রোধ-",
+   "options": [
+    "কমবে",
+    "বৃদ্ধি পাবে",
+    "অপরিবর্তিত থাকবে",
+    "শূন্য হবে"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-7",
+   "body": "কোনটির সান্দ্রতা সবচেয়ে বেশি?",
+   "options": [
+    "পানি",
+    "কেরোসিন",
+    "গ্লিসারিন",
+    "বাতাস"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-1",
+   "body": "একটি স্ক্রু গজের বৃত্তাকার স্কেলের ভাগ সংখ্যা 50 এবং পিচ এর মান 1 mm হলে এর লঘিষ্ঠ ধ্রুবকের মান কত?",
+   "options": [
+    "0.1 mm",
+    "0.01 mm",
+    "0.2 mm",
+    "0.02 mm"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "লঘিষ্ঠ গণন = পিচ ÷ ভাগ সংখ্যা = 1 mm ÷ 50 = 0.02 mm।"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "body": "প্রতি সেকেন্ডে 10 L পানি 10 m উপরে তোলার জন্য অন্তত কত ক্ষমতার পাম্প দরকার?",
+   "options": [
+    "9.8 W",
+    "98 W",
+    "980 W",
+    "0.98 W"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "P = mgh/t = 10 kg × 9.8 × 10 m ÷ 1 s = 980 W।"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-5",
+   "body": "খুব উচ্চ ফ্রিকোয়েন্সিতে ধারক কি হিসেবে কাজ করে?",
+   "options": [
+    "ওপেন সার্কিট",
+    "শর্ট সার্কিট",
+    "পরিবর্ধক",
+    "সেমিকন্ডাক্টর"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-3",
+   "body": "একটি হুইটস্টোন ব্রিজের চার বাহুতে যথাক্রমে 6, 3, 4 ও 6 Ω মানের চারটি রোধ রয়েছে। চতুর্থ বাহুর রোধের সাথে কত রোধ সমান্তরালে ব্যবহার করলে ব্রিজটি সাম্যাবস্থায় থাকবে?",
+   "options": [
+    "3 Ω",
+    "4 Ω",
+    "5 Ω",
+    "6 Ω"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "সাম্যে 6/3 = 4/R, তাই R = 2 Ω দরকার। 6 Ω এর সাথে 3 Ω সমান্তরালে দিলে 6×3/(6+3) = 2 Ω।"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-3",
+   "body": "রোধের ব্যান্ডে যদি লাল, লাল, বাদামী রং থাকে তাহলে এর মান কত হবে?",
+   "options": [
+    "240 Ω",
+    "470 Ω",
+    "220 Ω",
+    "450 Ω"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "লাল = 2, লাল = 2, বাদামি = ×10, তাই 22 × 10 = 220 Ω।"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "body": "একটি বস্তুর ভরবেগ P. যদি বস্তুটির গতিশক্তি দ্বিগুণ করা হয়, তবে তার ভরবেগ কত হবে?",
+   "options": [
+    "2P",
+    "8P",
+    "√2 P",
+    "4P"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "p = √(2mK)। K দ্বিগুণ হলে p হয় √2 গুণ।"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-4",
+   "body": "একটি সুষম চৌম্বকক্ষেত্র B⃗ এর সমান্তরালে v⃗ বেগে গতিশীল একটি আধান q এর উপর প্রযুক্ত বলের মান-",
+   "options": [
+    "Bqv",
+    "q/(Bv)",
+    "0",
+    "qv/B"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-7",
+   "body": "ইয়ং এর দ্বি-চির পরীক্ষায় চিরগুলোর দূরত্ব অর্ধেক এবং চির ও পর্দার দূরত্ব দ্বিগুণ করা হলে ডোরা প্রস্থের কি হবে?",
+   "options": [
+    "দ্বিগুণ হবে",
+    "অর্ধেক হবে",
+    "চারগুণ হবে",
+    "কোনোটিই নয়"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "ডোরা প্রস্থ β = λD/d। D দ্বিগুণ ও d অর্ধেক হলে β চারগুণ।"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "জড়তার ভ্রামক সংক্রান্ত সমান্তরাল অক্ষ উপপাদ্যের সমীকরণ হলো-",
+   "options": [
+    "I_G = I + Mh²",
+    "I = I_G + Mh²",
+    "I = I_G + M²h",
+    "I_G = I + M²h"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-9",
+   "body": "হাইড্রোজেনের n-তম কক্ষপথের শক্তির সমীকরণ-",
+   "options": [
+    "E_n = (1/n)×(−13.6 eV)",
+    "E_n = (1/n)×(13.6 eV)",
+    "E_n = (1/n²)×(−13.6 eV)",
+    "E_n = (1/n²)×(13.6 eV)"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-10",
+   "body": "(1101)₂ = (?)₁₀",
+   "options": [
+    "13",
+    "14",
+    "15",
+    "16"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-6",
+   "body": "কোনটি মহাকর্ষীয় ধ্রুবকের একক নির্দেশ করে?",
+   "options": [
+    "Nm²kg⁻²",
+    "m³kg⁻¹s⁻¹",
+    "m²kg⁻²s⁻¹",
+    "Nm⁻¹kg⁻¹"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-10",
+   "body": "কমন অ্যামিটার অ্যাম্প্লিফায়ার ট্রানজিস্টার এর ইনপুট ও আউটপুট সিগন্যাল এর মধ্যে কত ডিগ্রি ফেজ পার্থক্য থাকে?",
+   "options": [
+    "0°",
+    "180°",
+    "90°",
+    "360°"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-2",
+   "body": "একটি ভেক্টর r⃗ = 5î + 2ĵ + 3k̂ এর সাথে এর একক ভেক্টর r̂ এর স্কেলার গুণফল হবে-",
+   "options": [
+    "√10",
+    "1/√10",
+    "√38",
+    "1/√38"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "r⃗·r̂ = |r⃗| = √(25 + 9 + 4) = √38। উৎসের PDF-এ ĵ এর সহগ 2 ছাপা ছিল, অপশনের সাথে মেলে না; অন্য উৎস (sattacademy) অনুযায়ী ভেক্টরটি হবে এমন যার মান √38।"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "বস্তুর উপর প্রযুক্ত বাহ্যিক বলের লব্ধি যখন শূন্য হয়, তখন-",
+   "options": [
+    "a⃗ = 0",
+    "v⃗ = 0",
+    "a⃗ = ধ্রুবক",
+    "সবগুলো"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-10",
+   "body": "27°C তাপমাত্রায় কোন গ্যাসের চাপ 4.5×10⁵ Pa হলে 127°C তাপমাত্রায় চাপ কত হবে?",
+   "options": [
+    "6×10⁵ Pa",
+    "4.5×10⁵ Pa",
+    "9×10⁵ Pa",
+    "6.5×10⁵ Pa"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "স্থির আয়তনে P/T ধ্রুব: P₂ = 4.5×10⁵ × 400/300 = 6×10⁵ Pa।"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "রুদ্ধতাপীয় প্রক্রিয়ায় আদর্শ গ্যাসের সমীকরণ-",
+   "options": [
+    "PV^γ = ধ্রুবক",
+    "TV^(γ−1) = ধ্রুবক",
+    "A ও B উভয়ই",
+    "কোনোটিই নয়"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-2",
+   "body": "একটি গোলকের ভিতর 4×10⁻³ C চার্জ আছে। গোলকের পৃষ্ঠে মোট বৈদ্যুতিক ফ্লাক্স কত? [ε₀ = 8.854×10⁻¹² C²N⁻¹m⁻²]",
+   "options": [
+    "4.5×10⁸ Nm²/C",
+    "4.5×10⁻⁸ Nm²/C",
+    "4.9×10⁻⁹ Nm²/C",
+    "1.2×10⁻⁸ Nm²/C"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "গাউসের সূত্র: φ = q/ε₀ = 4×10⁻³ ÷ 8.854×10⁻¹² ≈ 4.5×10⁸ Nm²/C।"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "কার্নো চক্রের চতুর্থ ধাপে কী ঘটে?",
+   "options": [
+    "সমোষ্ণ প্রসারণ",
+    "সমোষ্ণ সংকোচন",
+    "রুদ্ধতাপীয় সংকোচন",
+    "রুদ্ধতাপীয় প্রসারণ"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-7",
+   "body": "ইয়ং এর গুণাঙ্কের মাত্রা সমীকরণ-",
+   "options": [
+    "[MLT⁻²]",
+    "[ML⁻¹T⁻²]",
+    "[ML⁻¹T⁻¹]",
+    "[MLT⁻³]"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-6",
+   "body": "পৃথিবীর অভ্যন্তরে কত গভীরতায় গেলে মহাকর্ষীয় ত্বরণের মান পৃথিবী পৃষ্ঠের মানের অর্ধেক হবে?",
+   "options": [
+    "R/2",
+    "R/3",
+    "R/4",
+    "R/6"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "গভীরতায় g' = g(1 − d/R)। g' = g/2 হলে d = R/2।"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-10",
+   "body": "মূল গড় বর্গ বেগের সাথে তাপমাত্রার সম্পর্ক-",
+   "options": [
+    "c = (3/2)RT",
+    "c = √(3RT/M)",
+    "c = √(3RT/2M)",
+    "c = √(3RT/4M)"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-8",
+   "body": "কোনটি হতে সবচেয়ে বেশি শক্তির ফোটন নির্গত হয়?",
+   "options": [
+    "নীল আলো",
+    "হলুদ আলো",
+    "রেডিও তরঙ্গ",
+    "এক্সরে"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-6",
+   "body": "একটি স্থির পুকুরের পানির উপর থেকে 2.0 মিটার গভীরে একটি ছোট মাছ অবস্থান করছে। মাছরাঙা পাখির নিকট ঐ ছোট মাছটিকে কতটুকু গভীরে মনে হবে? উল্লেখ্য বায়ুর সাপেক্ষে পানির প্রতিসরাঙ্ক 1.33।",
+   "options": [
+    "1.75 m",
+    "1.45 m",
+    "1.50 m",
+    "1.65 m"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "আপাত গভীরতা = প্রকৃত গভীরতা ÷ μ = 2.0 ÷ 1.33 ≈ 1.50 m।"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-3",
+   "body": "একটি ব্যাটারির অভ্যন্তরীণ রোধ 1Ω. ভোল্টমিটার দিয়ে ব্যাটারির তড়িচ্চালক বল মাপলে 1% ত্রুটি পাওয়া যায়। ভোল্টমিটারের রোধ কত?",
+   "options": [
+    "89 Ω",
+    "87 Ω",
+    "97 Ω",
+    "99 Ω"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "ভোল্টমিটার পড়ে E·Rv/(Rv + r)। ত্রুটি r/(Rv + r) = 1% হলে Rv + r = 100 Ω, তাই Rv = 99 Ω।"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "body": "কাজের পরিমাণ সবচেয়ে বেশি, হয় যখন প্রযুক্ত বল ও সরণের মধ্যে কোণের মান হয়-",
+   "options": [
+    "0°",
+    "45°",
+    "90°",
+    "30°"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-6",
+   "body": "পৃথিবীর ঘূর্ণন না থাকলে পৃথিবীর পৃষ্ঠের কোনো স্থানে বস্তুর ওজন-",
+   "options": [
+    "বৃদ্ধি পাবে",
+    "শূন্য হবে",
+    "অসীম হবে",
+    "অপরিবর্তিত থাকবে"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-9",
+   "body": "একটি তরঙ্গের কম্পাঙ্ক 2 Hz হলে 2 মিনিটে কয়টি তরঙ্গ উৎপন্ন হবে?",
+   "options": [
+    "2×60",
+    "2×120",
+    "120/2",
+    "2/60"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "তরঙ্গ সংখ্যা = কম্পাঙ্ক × সময় = 2 × 120 s = 240।"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-7",
+   "body": "হলোগ্রাফি তৈরিতে কোন রশ্মি ব্যবহৃত হয়?",
+   "options": [
+    "ক্যাথোড রশ্মি",
+    "গামা রশ্মি",
+    "লেজার রশ্মি",
+    "এক্স রশ্মি"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-9",
+   "body": "উৎস থেকে d দূরত্বে তরঙ্গের তীব্রতা যদি I হয়, তবে উৎস থেকে 2d দূরত্বে তরঙ্গের তীব্রতা কত হবে?",
+   "options": [
+    "I/2",
+    "I/4",
+    "4I",
+    "2I"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "তীব্রতা ∝ 1/d², দূরত্ব দ্বিগুণে তীব্রতা I/4।"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "স্থিতাবস্থায় কোন গ্যাসীয় আয়নটির সর্বাধিক অযুগ্ম ইলেকট্রন থাকবে?",
+   "options": [
+    "Cr³⁺",
+    "Co³⁺",
+    "Ni²⁺",
+    "Cu²⁺"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "Co³⁺ (3d⁶) এ 4টি অযুগ্ম ইলেকট্রন, Cr³⁺ এ 3, Ni²⁺ এ 2, Cu²⁺ এ 1।"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "রাসায়নিক বিক্রিয়ায় কখন ΔH = ΔE হয়?",
+   "options": [
+    "তাপমাত্রা স্থির হলে",
+    "আয়তন স্থির হলে",
+    "চাপ স্থির হলে",
+    "মোলসংখ্যা সমান হলে"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "ΔH = ΔE + ΔnRT, তাই গ্যাসীয় মোলসংখ্যা অপরিবর্তিত (Δn = 0) হলে ΔH = ΔE। উৎসের PDF উত্তর দিয়েছিল \"আয়তন স্থির হলে\"; অন্য উৎস (sattacademy) ও সূত্র অনুযায়ী সঠিক উত্তর এটি।"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "কোনটি সেকেন্ডারি বায়ু দূষক?",
+   "options": [
+    "CO",
+    "NO",
+    "PAN",
+    "Hydrocarbon"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "কোন যৌগটি সবচেয়ে কম পোলার?",
+   "options": [
+    "H₂O",
+    "NH₃",
+    "CO₂",
+    "HF"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "কোনটি মেসো যৌগ?",
+   "options": [
+    "2,3-বিউটেন ডাইঅল",
+    "ল্যাকটিক অ্যাসিড",
+    "২-বিউটানল",
+    "1-প্রোপানল"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "কোন কার্বোক্যাটায়নটি সবচেয়ে বেশি স্থিতিশীল?",
+   "options": [
+    "মিথাইল",
+    "অ্যালাইল",
+    "বেনজাইল",
+    "ভিনাইল"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "কোন অ্যাসিডটির pKa এর মান সবচেয়ে বেশি?",
+   "options": [
+    "CH₃COOH",
+    "Cl₂CHCOOH",
+    "ClCH₂COOH",
+    "C₆H₅COOH"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-1",
+   "body": "কোন যৌগটি পানিশূন্য করার কাজে ব্যবহৃত হয়?",
+   "options": [
+    "KCl",
+    "MgSO₄",
+    "MgSO₄.7H₂O",
+    "Al₂O₃"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "MRI যন্ত্রের সাহায্যে মানবদেহের রোগ নির্ণয়ে কোন মৌলটির ভূমিকা রয়েছে?",
+   "options": [
+    "Neon",
+    "Oxygen",
+    "Hydrogen",
+    "Silicon"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "কোনটি সর্বাধিক তড়িৎ ঋণাত্মকতা নির্দেশ করে?",
+   "options": [
+    "1s²2s²3s¹",
+    "1s²2s²2p⁴",
+    "1s²2s²2p⁵",
+    "1s²2s²2p⁶3s²2p⁵"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "অ্যালডিহাইড মূলক সনাক্তকরণে কোনটি ব্যবহৃত হয়?",
+   "options": [
+    "AgNO₃ + NH₄OH",
+    "10% NaHCO₃",
+    "Br₂ + CCl₄",
+    "2,4-DNPH"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "কোন বিক্রিয়ায় জাইমেস এনজাইম কার্যকরী?",
+   "options": [
+    "Oil + H₂ → কৃত্রিম ঘি",
+    "2H₂O₂ → 2H₂O + O₂",
+    "C₆H₁₂O₆ (aq) → 2C₂H₅OH (aq) + 2CO₂ (g)",
+    "2NO₂ (g) + H₂O (l) → HNO₃ (aq) + HNO₂ (aq)"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-4",
+   "body": "কোনটি জারণ-বিজারণ বিক্রিয়া?",
+   "options": [
+    "CaCO₃ + Heat → CaO + CO₂",
+    "NaOH + HCl → NaCl + H₂O",
+    "CaF₂ + 2AgNO₃ → 2AgF + Ca(NO₃)₂",
+    "2H₂S + SO₂ → 2H₂O + 3S"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "কোন অ্যাসিডের সাথে NaOH-এর বিক্রিয়ার প্রশমন তাপ সবচেয়ে বেশি?",
+   "options": [
+    "HNO₃",
+    "HF",
+    "HCl",
+    "H₂SO₄"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "STP-তে CO₂-এর 11.2 লিটারে মোল সংখ্যা কত?",
+   "options": [
+    "0.25 মোল",
+    "0.50 মোল",
+    "1.25 মোল",
+    "2.00 মোল"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "কোনটি Self-indicator নয়?",
+   "options": [
+    "K₂CO₃",
+    "KMnO₄",
+    "Iodine",
+    "সবগুলো"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "WHO-এর মতে খাবার পানিতে আর্সেনিকের সহনীয় মাত্রা কত ppm?",
+   "options": [
+    "0.05",
+    "0.01",
+    "0.005",
+    "0.001"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-4",
+   "body": "NaCl-এর জলীয় দ্রবণের তড়িৎ-বিশ্লেষণে কোনটি উৎপন্ন হয় না?",
+   "options": [
+    "Na",
+    "Cl₂",
+    "H₂",
+    "NaOH"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "সম-আয়ন প্রভাবে বাফার দ্রবণের-",
+   "options": [
+    "দুর্বল ইলেক্ট্রোলাইটের দ্রাব্যতা হ্রাস পায়",
+    "সবল ইলেক্ট্রোলাইটের দ্রাব্যতা হ্রাস পায়",
+    "A ও B উভয়ই",
+    "কোনোটিই নয়"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-5",
+   "body": "মাতৃদুগ্ধে ল্যাকটোজের পরিমাণ কত?",
+   "options": [
+    "4.1%",
+    "5.0%",
+    "7.0%",
+    "6.4%"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "NH₄SH(s) ⇌ NH₃(g) + H₂S(g) বিক্রিয়ার Kp ও Kc এর মধ্যে সম্পর্ক কোনটি?",
+   "options": [
+    "Kp = Kc(RT)⁻²",
+    "Kp = Kc(RT)²",
+    "Kp = Kc RT",
+    "Kp = Kc(RT)⁻¹"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "25°C তাপমাত্রায় পানিতে CaSO₄-এর দ্রাব্যতা 0.68 gL⁻¹ হলে এর দ্রাব্যতার গুণফল কত?",
+   "options": [
+    "2.5×10⁻⁵ mol²L⁻²",
+    "3.5×10⁻⁵ mol²L⁻²",
+    "1.25×10⁻⁵ mol²L⁻²",
+    "3.75×10⁻⁴ mol²L⁻²"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "দ্রাব্যতা s = 0.68 ÷ 136 = 0.005 mol/L, Ksp = s² = 2.5×10⁻⁵।"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-4",
+   "body": "কোন বিক্রিয়ার জারণ সংখ্যা পরিবর্তন হয় না?",
+   "options": [
+    "Zn + CuSO₄ → ZnSO₄ + Cu",
+    "HCl + NaOH → NaCl + H₂O",
+    "2Fe³⁺ + 2I⁻ → 2Fe²⁺ + I₂",
+    "2H₂O₂ → 2H₂O + O₂"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "উৎসের PDF-এ ঘ অপশনে 2H₂O ছাপা ছিল, এটি 2H₂O₂ হবে।"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "[Cu(NH₃)₄]²⁺ এর রং-",
+   "options": [
+    "সবুজ",
+    "নীল",
+    "গোলাপী",
+    "হলুদ"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "300°C তাপমাত্রায় ও Ni এর উপস্থিতিতে CO + H₂ → উৎপাদ কোনটি?",
+   "options": [
+    "ইথেন",
+    "মিথেন",
+    "মিথানল",
+    "ফরমালডিহাইড"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "কোন যৌগটি ক্যানিজারো বিক্রিয়া প্রদর্শন করে না?",
+   "options": [
+    "HCHO",
+    "CH₃CHO",
+    "C₆H₅CHO",
+    "(CH₃)₃CCHO"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "α-হাইড্রোজেনযুক্ত অ্যালডিহাইড (CH₃CHO) ক্যানিজারো বিক্রিয়া দেয় না।"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "কোন উপাদানের আকার সবচেয়ে ছোট?",
+   "options": [
+    "Na⁺",
+    "F⁻",
+    "Ne",
+    "O²⁻"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "10% Na₂CO₃ দ্রবণের মোলার ঘনমাত্রা কত হবে?",
+   "options": [
+    "0.9434 mol kg⁻¹",
+    "0.9434 mol L⁻¹",
+    "0.9434 mol L⁻²",
+    "9.4340 mol L⁻¹"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "10% (w/v) মানে 100 g/L; 100 ÷ 106 = 0.9434 mol/L।"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "[Fe(CN)₆]⁴⁻ আয়নে কেন্দ্রীয় পরমাণুর জারণ সংখ্যা ও সন্নিবেশ সংখ্যা হলো-",
+   "options": [
+    "+4, 6",
+    "+2, −6",
+    "+2, 6",
+    "−2, −6"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "0.5% NaOH জলীয় দ্রবণের pH কত?",
+   "options": [
+    "12.5",
+    "11.25",
+    "13.09",
+    "10.23"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "0.5% NaOH = 5 g/L = 0.125 M, pOH = 0.90, pH ≈ 13.09।"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "25°C তাপমাত্রায় 2 মোল H₂ এবং 1 মোল O₂ বিক্রিয়া করলে 54 kJ শক্তি নির্গত হয়। প্রতি মোলে ΔH কত?",
+   "options": [
+    "−27 kJ/mol",
+    "−54 kJ/mol",
+    "−108 kJ/mol",
+    "−13.5 kJ/mol"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "2H₂ + O₂ → 2H₂O এ 54 kJ নির্গত; প্রতি মোল পানি উৎপাদনে −27 kJ/mol।"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "কোনটি প্যারাম্যাগনেটিক?",
+   "options": [
+    "CH₄",
+    "CO",
+    "O₂",
+    "N₂"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-2",
+   "body": "α এর কোন মানের জন্য αî − 2ĵ + k̂ এবং 2αî − αĵ − 4k̂ পরস্পর লম্ব হবে?",
+   "options": [
+    "−2, 1",
+    "−4, 1",
+    "−2, −1",
+    "4, 1"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "লম্ব হলে ডট গুণফল শূন্য: 2α² + 2α − 4 = 0, তাই α = 1 বা −2।"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-5",
+   "body": "MATHEMATICS শব্দটির বর্ণগুলোকে কত রকমের সাজানো যাবে যেখানে প্রথমে এবং শেষ স্থানে T থাকবে?",
+   "options": [
+    "10080",
+    "9680",
+    "50720",
+    "90720"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "দুই প্রান্তে T বসিয়ে বাকি ৯টি বর্ণ (M, A দুইবার করে): 9!/(2!·2!) = 90720।"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-1",
+   "body": "∣3 − 1/x∣ < 1/2 অসমতাটির সমাধান সেট-",
+   "options": [
+    "2/7 < x < 2/5",
+    "−4/7 < x < −2/5",
+    "1/8 < x < 1/7",
+    "1/5 > x > 1/7"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "5/2 < 1/x < 7/2, তাই 2/7 < x < 2/5।"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-4",
+   "body": "a এবং b এর মান কত হলে ax² + 2bxy − 2y² + 8x + 12y + 6 = 0 একটি বৃত্তের সমীকরণ হবে?",
+   "options": [
+    "(−2, 1)",
+    "(2, 0)",
+    "(0, −2)",
+    "(−2, 0)"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "বৃত্তে x² ও y² এর সহগ সমান (a = −2) এবং xy পদ থাকে না (b = 0)।"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-9",
+   "body": "lim(x→0) ln(1 + x)/x = ?",
+   "options": [
+    "0",
+    "0.5",
+    "−1",
+    "1"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "তিনটি রেখা, x + y = 6, x − y = −2 এবং px − y + 13 = 0 সমরেখ হলে, p এর মান কত?",
+   "options": [
+    "2",
+    "−9/2",
+    "0",
+    "1"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "প্রথম দুই রেখা মিলিত হয় (2, 4) বিন্দুতে; 2p − 4 + 13 = 0, তাই p = −9/2।"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-9",
+   "body": "যদি y = 1/x হয়, তবে y এর 20 তম অন্তরক সহগ কত?",
+   "options": [
+    "20!/x²⁰",
+    "21!/x²¹",
+    "20!/x²¹",
+    "22!/x²²"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "1/x এর n-তম অন্তরক (−1)ⁿ n!/xⁿ⁺¹; n = 20 এ 20!/x²¹।"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-10",
+   "body": "y = x² এবং y = 4 দ্বারা সীমাবদ্ধ ক্ষেত্রের ক্ষেত্রফল কত?",
+   "options": [
+    "16/3",
+    "8/3",
+    "32/3",
+    "4/3"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "∫₋₂² (4 − x²) dx = 16 − 16/3 = 32/3।"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-1",
+   "body": "যদি $A=\\begin{bmatrix}2x&0\\\\x&x\\end{bmatrix}$ এবং $A^{-1}=\\begin{bmatrix}1&0\\\\-1&2\\end{bmatrix}$ হয়, তবে x এর মান কত?",
+   "options": [
+    "1/2",
+    "1",
+    "3/2",
+    "0"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "A⁻¹ = [[1/(2x), 0], [−1/(2x), 1/x]]; এটি দেওয়া ম্যাট্রিক্সের সমান হলে x = 1/2।"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-8",
+   "body": "f(x) = (3x − 5)/(x − 2) হলে, f⁻¹(2) এর মান কত?",
+   "options": [
+    "1",
+    "2",
+    "4",
+    "1/2"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "(3x − 5)/(x − 2) = 2 থেকে x = 1।"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-10",
+   "body": "∫₀¹⁰ ∣x − 5∣ dx এর মান কত?",
+   "options": [
+    "5",
+    "25/2",
+    "25",
+    "50"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "দুইটি ত্রিভুজের ক্ষেত্রফল: 2 × (½ × 5 × 5) = 25।"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-9",
+   "body": "x + 1/x এর গুরুমান (maximum value) কোনটি?",
+   "options": [
+    "−2",
+    "−1",
+    "1",
+    "2"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-9",
+   "body": "স্থিরাবস্থা হতে খাড়া নিম্নমুখী গমনের ক্ষেত্রে পতনকাল কত?",
+   "options": [
+    "√(h/g)",
+    "√(2h/g)",
+    "√(h/2g)",
+    "√(g/h)"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "(0, 2) এবং (−2, 0) বিন্দুগামী সরলরেখা x অক্ষের ধনাত্মক দিকের সাথে কত ডিগ্রি কোণ উৎপন্ন করে?",
+   "options": [
+    "120°",
+    "90°",
+    "60°",
+    "45°"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-10",
+   "body": "∫ 1/(x ln x) dx = ?",
+   "options": [
+    "ln(ln x) + c",
+    "1/(ln x) + c",
+    "ln x + c",
+    "x ln x + c"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-9",
+   "body": "বক্ররেখা y = ln(1 + x²) এর x = 1 বিন্দুতে স্পর্শকের ঢাল কত?",
+   "options": [
+    "1",
+    "2/3",
+    "1/2",
+    "2"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-1",
+   "body": "$A=\\begin{bmatrix}\\cos\\theta&-\\sin\\theta\\\\\\sin\\theta&\\cos\\theta\\end{bmatrix}$ এবং $|A^2|=1$ হলে θ এর মান কত?",
+   "options": [
+    "0°, 45°",
+    "30°, 0°",
+    "0°, 60°",
+    "0°, 30°"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "এই ম্যাট্রিক্সের নির্ণায়ক সবসময় 1, তাই |A²| = 1 যেকোনো θ এর জন্য সত্য। প্রশ্নটি ত্রুটিপূর্ণ; উৎসের উত্তর (ক) রাখা হয়েছে।"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-4",
+   "body": "x² + y² − 4x − 6y + c = 0 বৃত্তটি x-অক্ষকে স্পর্শ করলে c এর মান কত?",
+   "options": [
+    "2",
+    "4",
+    "1",
+    "−2"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-9",
+   "body": "একটি বস্তু 40 ms⁻¹ বেগে অনুভূমিকের সাথে 30° কোণে নিক্ষেপ করা হলো। কত সময় পরে বস্তুটি ভূমিতে ফিরে আসবে?",
+   "options": [
+    "2 সেকেন্ড",
+    "4 সেকেন্ড",
+    "5 সেকেন্ড",
+    "2.4 সেকেন্ড"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "T = 2u sinθ/g = 2 × 40 × ½ ÷ 9.8 ≈ 4 s।"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-6",
+   "body": "y² = 4x + 8y পরাবৃত্তের শীর্ষবিন্দুটির স্থানাঙ্ক কত?",
+   "options": [
+    "(−4, 4)",
+    "(4, 4)",
+    "(4, −4)",
+    "(−4, −4)"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "(y − 4)² = 4(x + 4), শীর্ষ (−4, 4)।"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-7",
+   "body": "sin(3sin⁻¹x) এর মান কত?",
+   "options": [
+    "3x − x²",
+    "3x − 4x³",
+    "4x³ − 3x",
+    "3x − 4x²"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-5",
+   "body": "(1 + x)²⁰ এর বিস্তৃতিতে xʳ এর সহগ xʳ⁻¹ এর সহগের দ্বিগুণ হলে, r এর মান কত?",
+   "options": [
+    "7",
+    "8",
+    "9",
+    "10"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "C(20, r) = 2·C(20, r−1) থেকে (21 − r)/r = 2, তাই r = 7।"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-6",
+   "body": "25x² + 16y² = 400 উপবৃত্তের উৎকেন্দ্রিকতা কত?",
+   "options": [
+    "3/5",
+    "4/5",
+    "5/4",
+    "5/3"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "x²/16 + y²/25 = 1, e = √(1 − 16/25) = 3/5।"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-7",
+   "body": "যদি 2cosθ − 1 = 0 হয়, তবে θ এর মান কত?",
+   "options": [
+    "2nπ ± π/6; n ∈ Z",
+    "nπ ± π/6; n ∈ Z",
+    "nπ ± π/3; n ∈ Z",
+    "2nπ ± π/3; n ∈ Z"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-10",
+   "body": "একটি বাক্সে 5টি কালো, 4টি লাল এবং 3টি সাদা বল আছে। দৈবচয়নের মাধ্যমে বাক্স হতে 1টি বল নেওয়া হলে, বলটি লাল না হওয়ার সম্ভাবনা কত?",
+   "options": [
+    "3/8",
+    "1/6",
+    "3/4",
+    "2/3"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-6",
+   "body": "tanθ = 3/4 হলে (sinθ − cosθ)/(sinθ + cosθ) এর মান কত?",
+   "options": [
+    "7",
+    "1/7",
+    "−1/7",
+    "−7"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-10",
+   "body": "∫₀^(π/2) √(1 + sin x) dx এর মান কত?",
+   "options": [
+    "π/2",
+    "2",
+    "√2",
+    "1/2"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "√(1 + sin x) = sin(x/2) + cos(x/2); 0 থেকে π/2 পর্যন্ত সমাকলন = 2।"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-3",
+   "body": "√i + √(−i) এর মান কত?",
+   "options": [
+    "√2",
+    "−√2",
+    "1",
+    "2"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-4",
+   "body": "6x² − 5x + 1 = 0 সমীকরণের মূলদ্বয় α ও β হলে, 1/α ও 1/β মূল বিশিষ্ট সমীকরণ কোনটি?",
+   "options": [
+    "x² − 5x − 1 = 0",
+    "x² − 5x + 6 = 0",
+    "x² − x + 5 = 0",
+    "x² − x − 5 = 0"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "মূলগুলোর বিপরীত নিলে সহগ উল্টে যায়: x² − 5x + 6 = 0। উৎসের PDF-এ কোনো অপশনই সঠিক ছিল না এবং উত্তর চিহ্নিত ছিল না; খ অপশনটি ঠিক করে দেওয়া হয়েছে।"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-8",
+   "body": "g(x) = √(1 − x²) ফাংশনটির ডোমেইন কত?",
+   "options": [
+    "(−∞, 1]",
+    "[−1, ∞)",
+    "[0, 1]",
+    "[−1, 1]"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-7",
+   "body": "(1 + tanA)(1 − tanB) = 2 হলে, A − B = ?",
+   "options": [
+    "π/2",
+    "−π/4",
+    "π/4",
+    "π/6"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "1 + tanA − tanB − tanA·tanB = 2 থেকে tan(A − B) = 1, তাই A − B = π/4।"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-8",
+   "body": "একটি বিন্দুতে দুটি বল 120° কোণে ক্রিয়াশীল। বৃহত্তম বলটির মান 12 N এবং তাদের লব্ধি ক্ষুদ্রতর বলটির সাথে লম্ব হলে, ক্ষুদ্রতর বলটির মান কত?",
+   "options": [
+    "43 N",
+    "6 N",
+    "8 N",
+    "63 N"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "লব্ধি ক্ষুদ্রতর বল P এর সাথে লম্ব হলে P + 12 cosα = 0। 60° কোণে এটি সম্ভব নয়; উৎসের PDF-এ উত্তর চিহ্নিত ছিল না। কোণ 120° ধরলে P = 6 N, তাই প্রশ্নে কোণ 120° করা হয়েছে।"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "ফ্লোরাল ডায়াগ্রাম সর্বপ্রথম কোন বিজ্ঞানী প্রবর্তন করেন?",
+   "options": [
+    "JH Barnhart",
+    "MFX Bichart",
+    "V Honert",
+    "A W Eichler"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "কোনটি জটিল টিস্যু?",
+   "options": [
+    "প্যারেনকাইমা",
+    "কোলেনকাইমা",
+    "জাইলেম",
+    "স্ক্লেরেনকাইমা"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "প্রোটিন সংশ্লেষণের জন্য কোনটি প্রযোজ্য?",
+   "options": [
+    "Ribosome + mRNA + tRNA",
+    "Mitochondria + cristae + ETS",
+    "Chloroplast + Thylakoid + Granum",
+    "Lysozyme + Enzyme + Granule"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-6",
+   "body": "কোনটি নেফ্রনের অংশ নয়?",
+   "options": [
+    "Renal pelvis",
+    "Glomerulus",
+    "Loop of Henle",
+    "Collecting duct"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "দেহের ভারসাম্য ও সমন্বয় নিয়ন্ত্রণ করে মস্তিষ্কের কোন অংশ?",
+   "options": [
+    "The brain",
+    "Spinal cord",
+    "Cerebellum",
+    "Pons"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-8",
+   "body": "পর-পরাগায়ণ ঘটে কোন উদ্ভিদে?",
+   "options": [
+    "শিমুল",
+    "সরিষা",
+    "ধুতুরা",
+    "বরবটি"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-5",
+   "body": "কোনটি জলজ ছত্রাক?",
+   "options": [
+    "Agaricus",
+    "Helminthosporium",
+    "Penicillium",
+    "Saprolegnia"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "মানুষের দেহে রক্তচাপ নিয়ন্ত্রণ করে কোন হরমোন?",
+   "options": [
+    "ADH",
+    "Insulin",
+    "Thyroxine",
+    "Glucagon"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-11",
+   "body": "টিস্যু কালচারের জনক কোন বিজ্ঞানী?",
+   "options": [
+    "Gottlieb Haberlandt",
+    "Carl Nageli",
+    "S. J. Singer",
+    "Stephen Hales"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-6",
+   "body": "de Historia Plantarum গ্রন্থের প্রণেতা কে?",
+   "options": [
+    "Theophrastus",
+    "Linnaeus",
+    "Aristotle",
+    "Bentham"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "Malacology-তে কোন বিষয়ে আলোচনা করা হয়?",
+   "options": [
+    "পাখি বিষয়ে",
+    "শামুক-ঝিনুক বিষয়ে",
+    "কৃমি বিষয়ে",
+    "মাছ বিষয়ে"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "শিখাকোষ কোন প্রাণীর বৈশিষ্ট্য?",
+   "options": [
+    "Flatworm",
+    "Roundworm",
+    "Earthworm",
+    "Grasshopper"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-10",
+   "body": "কোন অণু মানবদেহে রোগ প্রতিরোধ ক্ষমতা প্রদান করে?",
+   "options": [
+    "Lysosome",
+    "Myosin",
+    "Immunoglobulin",
+    "Insulin"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "কোন হরমোন রক্তে সোডিয়ামের মাত্রা নিয়ন্ত্রণ করে?",
+   "options": [
+    "Renin",
+    "Insulin",
+    "Aldosterone",
+    "Angiotensin"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-10",
+   "body": "HIV ভাইরাস মূলত কোন কোষকে আক্রমণ করে?",
+   "options": [
+    "CD8+",
+    "B cells",
+    "Macrophage",
+    "T cell"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-3",
+   "body": "রুই মাছের 'প্রাকৃতিক জিন ব্যাংক' বলা হয় কোনটিকে?",
+   "options": [
+    "পদ্মা নদী",
+    "হালদা নদী",
+    "হাকালুকি হাওড়",
+    "টাঙ্গুয়ার হাওড়"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-10",
+   "body": "শ্বসনের কোন ধাপটি অক্সিজেনের অনুপস্থিতিতে ঘটে?",
+   "options": [
+    "Krebs cycle",
+    "Acetyl CoA",
+    "Glycolysis",
+    "Electron Transport System"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-6",
+   "body": "Cycas-এর কোরালয়েড মূলে পাওয়া যায়-",
+   "options": [
+    "Azolla + Nostoc",
+    "Anabaena + Azolla",
+    "Anabaena + Nostoc",
+    "Nostoc + Mycorrhizae"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-2",
+   "body": "কোন রাসায়নিক পদার্থ ক্ষরণের মাধ্যমে Hydra-র নেমাটোসিস্ট থলের ভেতরে অভিস্রবণিক চাপ বেড়ে যায়?",
+   "options": [
+    "Poly-β-glutinant",
+    "Poly-γ-glutamate",
+    "Poly-γ-glutinant",
+    "Poly-β-glutamate"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-10",
+   "body": "মায়ের দুধে কোন ধরনের ইমিউনোগ্লোবিউলিন পাওয়া যায়?",
+   "options": [
+    "IgA",
+    "IgE",
+    "IgG",
+    "IgM"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-11",
+   "body": "DNA-এর একটি হেলিক্সের অনুক্রম ATGC হলে সম্পূরক সূত্রের অনুক্রম কোনটি?",
+   "options": [
+    "TACG",
+    "ATCG",
+    "TUCG",
+    "UACG"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-12",
+   "body": "কোনটি Connecting fossil?",
+   "options": [
+    "Archaeopteryx",
+    "Eohippus",
+    "Mesohippus",
+    "Pliohippus"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-2",
+   "body": "ঘাসফড়িং-এর শ্বসন অঙ্গে গ্যাস পরিবহনের প্রধান উপায় কোনটি?",
+   "options": [
+    "সক্রিয় পরিবহন",
+    "হিমোলিম্ফ সঞ্চালন",
+    "সরাসরি কলায় ব্যাপন",
+    "প্রতিস্রোত কৌশল"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-5",
+   "body": "ফুসফুসের সর্বমোট বায়ু ধারণ ক্ষমতাকে কি বলে?",
+   "options": [
+    "Vital capacity",
+    "Water tide",
+    "Tidal volume",
+    "Residual volume"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-4",
+   "body": "কোন ব্যাকটেরিয়া সমুদ্রে পেট্রোলিয়াম বিয়োজনে সাহায্য করে?",
+   "options": [
+    "Clostridium butyricum",
+    "Agrobacterium tumefaciens",
+    "Pseudomonas aeruginosa",
+    "Bacillus subtilis"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "উৎসের PDF-এ \"Agrobacterium trillium\" ছাপা ছিল, সঠিক নাম Agrobacterium tumefaciens।"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "body": "কোন শ্বেত রক্তকণিকায় হেপারিন থাকে?",
+   "options": [
+    "Basophil",
+    "Neutrophil",
+    "Eosinophil",
+    "Lymphocyte"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-7",
+   "body": "জিফয়েড প্রসেস কোনটির অংশ?",
+   "options": [
+    "বক্ষাস্থি চক্র",
+    "শ্রোণীচক্র",
+    "উরঃফলক",
+    "মেরুদণ্ড"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-12",
+   "body": "\"ব্যক্তিজনি জাতিজনির পুনরাবৃত্তি ঘটায়\" মতবাদটি কে দিয়েছেন?",
+   "options": [
+    "Aristotle",
+    "Johann Mendel",
+    "William Harvey",
+    "Ernst Haeckel"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "মৌচাকের ফাটল ও ছিদ্র মেরামতের কাজে ব্যবহৃত হয় কোনটি?",
+   "options": [
+    "ফেরোমন",
+    "প্রোপোলিস",
+    "মোম",
+    "রয়েল জেলি"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "Choanocyte নামক কোষ কোন প্রাণীতে দেখা যায়?",
+   "options": [
+    "Obelia",
+    "Taenia",
+    "Sycon",
+    "Hydra"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-4",
+   "body": "একসূত্রক (single stranded) DNA ভাইরাস কোনটি?",
+   "options": [
+    "Vaccinia",
+    "Ebola",
+    "Coliphage",
+    "Influenza"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-2",
+   "body": "কোষ বিভাজনের কোন দশায় টেট্রাড (tetrad) অবস্থা তৈরি হয়?",
+   "options": [
+    "Pachytene",
+    "Leptotene",
+    "Diakinesis",
+    "Synapsis"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  }
+ ]
+}
