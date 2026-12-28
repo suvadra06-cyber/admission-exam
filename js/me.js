@@ -29,7 +29,7 @@ async function progress(box) {
   const sum = {};
   for (const p of d.practice) for (const [k, [r, w]] of Object.entries(p.by_topic || {})) { sum[k] ||= [0, 0]; sum[k][0] += r; sum[k][1] += w; }
   const stat = (ic, v, k, href) => h(href ? 'a' : 'div', { class: 'stat with-ic', href }, icon(ic), h('b', {}, bnNum(v)), h('span', {}, k));
-  box.append(h('div', { class: 'dash-stats four' }, stat('flame', d.streak, 'টানা দিন'), stat('check', d.points, 'পয়েন্ট'), stat('book', d.practice.length + d.exams.length, 'পরীক্ষা'), stat('notebook', d.mistakes, 'ভুলের খাতা', 'practice.html?mode=mistakes')));
+  box.append(h('div', { class: 'dash-stats four' }, stat('flame', d.streak, 'টানা দিন'), stat('check', d.points ?? 0, 'পয়েন্ট'), stat('book', d.practice.length + d.exams.length, 'পরীক্ষা'), stat('notebook', d.mistakes, 'ভুলের খাতা', 'practice.html?mode=mistakes')));
   if (!d.practice.length && !d.exams.length) { box.append(h('div', { class: 'empty' }, h('p', {}, 'একটি পরীক্ষা দিলেই এখানে অগ্রগতি দেখা যাবে।'), h('a', { class: 'btn', href: 'practice.html' }, 'শুরু করো'))); return; }
 
   if (d.practice.length) {

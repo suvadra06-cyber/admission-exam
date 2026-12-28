@@ -192,7 +192,7 @@ async function teacherHome(user, profile, first) {
     tile('v', 'admin.html?new=1', 'pen', 'নতুন পরীক্ষা'), tile('m', 'admin.html', 'grid', admin ? 'সব পরীক্ষা' : 'আমার পরীক্ষা'),
     tile('s', 'community.html', 'people', 'কমিউনিটি'), admin ? tile('p', 'bank.html', 'bank', 'প্রশ্নব্যাংক') : tile('p', 'doubt.html', 'help', 'প্রশ্ন জিজ্ঞাসা')));
   await notices();
-  if (owner) { app.append(h('p', { class: 'small', style: 'margin:-4px 0 0' }, h('a', { href: 'index.html?view=student' }, 'শিক্ষার্থীরা হোমে কী দেখে, দেখো'))); ownerFeed(); }
+  if (owner) { app.append(h('div', { class: 'row', style: 'margin:-2px 0 4px' }, h('a', { class: 'btn ghost small', href: 'index.html?view=student' }, icon('eye'), h('span', {}, 'শিক্ষার্থীরা হোমে কী দেখে, দেখো')))); ownerFeed(); }
   let q = sb.from('ex_exams').select('id, title, status, live, starts_at, created_by').order('created_at', { ascending: false }).limit(admin ? 8 : 20);
   if (!admin) q = q.eq('created_by', user.id);
   const [{ data: exams }, { data: stats }] = await Promise.all([q, sb.rpc('ex_exam_stats')]);

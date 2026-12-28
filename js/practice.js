@@ -62,7 +62,8 @@ function renderHome() {
   h('div', { class: 'tiles' }, way('v', 'practice.html?mode=quick', 'bolt', 'দ্রুত পরীক্ষা'), way('m', 'practice.html?mode=custom', 'sliders', 'নিজের মতো পরীক্ষা'),
     way('s', 'practice.html?mode=ai', 'spark', 'AI প্রশ্নপত্র'), way('p', 'practice.html?mode=mistakes', 'notebook', 'ভুলের খাতা')),
   h('div', { class: 'sec-h' }, h('h2', {}, 'বিশ্ববিদ্যালয়')),
-  h('div', { class: 'uni-grid' }, ...Object.entries(UNIS).map(([k, u]) => {
+  // universities with papers first, the ones still to come after them
+  h('div', { class: 'uni-grid' }, ...Object.entries(UNIS).sort(([a], [b]) => (setsOf(b).length ? 1 : 0) - (setsOf(a).length ? 1 : 0)).map(([k, u]) => {
     const n = setsOf(k).length;
     return h(n ? 'a' : 'div', { class: `uni${n ? '' : ' soon'}`, href: n ? `practice.html?uni=${k}` : null }, h('b', {}, u.short), h('span', {}, n ? `${bnNum(n)}টি প্রশ্নপত্র` : 'শীঘ্রই আসছে'));
   })));
