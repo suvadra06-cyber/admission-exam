@@ -152,7 +152,7 @@ async function applySignInChoice(p) {
 // Google sign-in. First Google's own small account picker over the page (no browser bar, names this site),
 // then, if that can't show here, the full Google page as before.
 const GOOGLE_CLIENT_ID = '369607119279-utjmck42n0522qfiua6f6jccgcl24m97.apps.googleusercontent.com';
-let gisLoad = null, gisBusy = false;
+let gisLoad = null, gisBusy = false, gisTried = false;
 function loadGis() {
   if (window.google?.accounts?.id) return Promise.resolve();
   return gisLoad ||= new Promise((res, rej) => {
@@ -184,19 +184,25 @@ function googlePopup() {
         end('ok');
       },
     });
+    const t0 = Date.now();
     google.accounts.id.prompt(n => {
       if (n.isSkippedMoment?.()) {
         const r = n.getSkippedReason?.();
-        end(r === 'user_cancel' || r === 'tap_outside' ? 'cancel' : 'fallback');
+        // a close faster than a person could read it means the picker never really showed
+        end((r === 'user_cancel' || r === 'tap_outside') && Date.now() - t0 > 1500 ? 'cancel' : 'fallback');
       } else if (n.isNotDisplayed?.()) end('fallback');
     });
+    setTimeout(() => { if (!done) toast(lang() === 'en' ? 'No Google window? Tap the button again.' : 'Google এর ছোট উইন্ডো না এলে বোতামটি আবার চাপুন।'); }, 4000);
   });
 }
 
 export async function signIn(as) {
   if (as === 'examiner' || as === 'examinee') localStorage.setItem('ex_signin_as', as);
   else localStorage.removeItem('ex_signin_as');
-  if (!gisBusy && localStorage.getItem('ex_gis_off') !== '1') {
+  if (gisBusy) { try { google.accounts.id.cancel(); } catch {} gisBusy = false; }
+  else if (!gisTried && localStorage.getItem('ex_gis_off') !== '1') {
+    // the small picker is tried once per visit; a second tap always opens the full Google page
+    gisTried = true;
     const r = await googlePopup().catch(() => 'fallback');
     if (r === 'ok') { location.replace(location.href.split('#')[0]); return; }
     if (r === 'cancel') return;
