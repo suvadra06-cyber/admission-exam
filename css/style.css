@@ -677,3 +677,60 @@ a.act-main:hover { background: var(--surface-2); } a.act-main:active { transform
 .card.ch-row { display: flex; align-items: center; gap: 12px; padding: 14px 16px; margin: 0; animation: v8-rise .3s var(--ease) both; }
 .pr-head .backlink .ico { width: 17px; height: 17px; margin-right: 2px; }
 .view-q .view-opts { gap: 6px; } .view-q .view-opts .opt { min-height: 40px; padding: 6px 10px; }
+
+/* ---------- v8.3 Nirnayok look: the answer sheet ----------
+   Timing marks down the left edge of the main cards (like a real OMR sheet), option bubbles for shortcuts,
+   a filled bubble before every heading, and a faint bubble grid behind everything. */
+body { background-image: radial-gradient(circle, color-mix(in srgb, var(--brand) 9%, transparent) 1.4px, transparent 1.6px); background-size: 26px 26px; background-attachment: fixed; }
+html[data-theme=dark] body { background-image: radial-gradient(circle, rgba(165,148,255,.07) 1.4px, transparent 1.6px); }
+body.in-exam, body.at-auth { background-image: none; }
+@media print { body { background-image: none !important; } }
+
+/* home card: deep ink with timing marks and a ক খ গ ঘ row where গ is filled */
+.hello.hero { background: linear-gradient(140deg, #2a1d78 0%, #4a2fd0 58%, #6a4fe8 100%); padding: 22px 18px 22px 30px; border-radius: 20px; }
+html[data-theme=dark] .hello.hero { background: linear-gradient(140deg, #1f1650 0%, #34249a 60%, #4c37c4 100%); }
+.hello.hero::before { width: 8px; height: auto; inset: 14px auto 14px 12px; border-radius: 2px; top: 14px; right: auto;
+  background: repeating-linear-gradient(to bottom, rgba(255,255,255,.55) 0 7px, transparent 7px 15px); }
+.hello.hero::after { width: 190px; height: 190px; right: -60px; bottom: auto; top: -80px; background: radial-gradient(circle, rgba(63,214,180,.28), transparent 70%); }
+.hero-bub { position: absolute; top: 14px; right: 16px; display: flex; gap: 6px; }
+.hero-bub span { width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.45); color: rgba(255,255,255,.75); font-size: 11px; font-weight: 700; }
+.hero-bub span.on { border-color: transparent; background: #3fd6b4; color: #0d2a23; box-shadow: 0 0 0 3px rgba(63,214,180,.22); }
+.hello.hero { min-height: 128px; } .hello.hero .streak { align-self: flex-end; }
+
+/* shortcuts: the icon sits in an answer bubble, with its option letter in the corner */
+.tile { position: relative; overflow: hidden; }
+.tile .ti { border-radius: 50%; background: transparent !important; border: 2px solid var(--brand-line); color: var(--brand) !important; transition: background .2s var(--ease), border-color .2s var(--ease), color .2s var(--ease); }
+.tile:hover .ti, .tile:active .ti { background: var(--brand) !important; border-color: var(--brand); color: #fff !important; }
+html[data-theme=dark] .tile:hover .ti, html[data-theme=dark] .tile:active .ti { color: #16122a !important; }
+.tile .opt-l { position: absolute; top: 6px; right: 9px; font-style: normal; font-size: 11px; font-weight: 700; color: var(--muted); opacity: .55; }
+.tile::after { content: ''; position: absolute; left: 0; top: 12px; bottom: 12px; width: 3px; border-radius: 0 3px 3px 0; background: var(--logo-2, #14a88a); opacity: 0; transition: opacity .2s; }
+.tile:hover::after, .tile:focus-visible::after { opacity: 1; }
+
+/* headings: a filled answer bubble in place of the bar */
+.sec-h h2::before { width: 14px; height: 14px; border-radius: 50%; background: var(--logo-2, #14a88a); box-shadow: 0 0 0 3px color-mix(in srgb, var(--logo-2, #14a88a) 22%, transparent); }
+
+/* the active tab gets a small filled bubble above it */
+.tab-i[aria-current]::before { content: ''; position: absolute; top: 3px; left: 50%; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: var(--logo-2, #14a88a); }
+
+/* push and install nudges */
+.nudge { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 14px; margin: 0 0 14px; border: 1px solid var(--brand-line); border-radius: 16px; background: var(--surface); box-shadow: var(--shadow); }
+.nudge .grow { display: grid; gap: 2px; min-width: 180px; } .nudge small { color: var(--muted); font-size: 13px; }
+.nudge-ic { width: 40px; height: 40px; display: grid; place-items: center; flex: none; border-radius: 50%; background: var(--mint-soft); color: var(--mint-deep); }
+.nudge-btns { display: flex; gap: 8px; margin-left: auto; }
+.push-row { display: grid; gap: 8px; padding: 10px 12px; margin: 4px 0; border: 1px solid var(--line); border-radius: 12px; }
+.push-row:empty { display: none; }
+.push-head { display: flex; align-items: center; gap: 10px; } .push-head .grow { display: grid; gap: 1px; } .push-head small { color: var(--muted); font-size: 12.5px; line-height: 1.35; }
+.push-row > .btn { justify-self: start; }
+.switch { position: relative; width: 46px; height: 28px; flex: none; border: 0; border-radius: 99px; background: var(--line); cursor: pointer; transition: background .2s var(--ease); }
+.switch::after { content: ''; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25); transition: transform .2s var(--ease); }
+.switch.on { background: var(--logo-2, #14a88a); } .switch.on::after { transform: translateX(18px); } .switch:disabled { opacity: .6; }
+.install-bar { position: fixed; left: 12px; right: 12px; bottom: calc(76px + var(--safe-b, 0px)); z-index: 40; display: flex; align-items: center; gap: 10px; padding: 10px 10px 10px 12px; border: 1px solid var(--brand-line); border-radius: 18px; background: var(--surface); box-shadow: 0 14px 40px rgba(30,16,100,.22); animation: v8-rise .35s var(--ease) both; }
+body:not(.has-nav) .install-bar, body.at-auth .install-bar { bottom: calc(16px + var(--safe-b, 0px)); }
+@media (min-width: 900px) { .install-bar { left: auto; right: 20px; bottom: 20px; width: 420px; } }
+.install-bar .grow { display: grid; gap: 1px; min-width: 0; } .install-bar b { font-size: 14.5px; } .install-bar small { color: var(--muted); font-size: 12.5px; line-height: 1.3; }
+.ib-logo { width: 42px; height: 42px; flex: none; display: grid; place-items: center; border-radius: 12px; background: linear-gradient(140deg, #6a4fe8, #3a249f); }
+.ib-logo .ib-mark { width: 34px; height: 34px; } .ib-logo svg { --logo-1: #fff; --logo-2: #3fd6b4; }
+.ib-x { width: 32px; height: 32px; flex: none; border: 0; border-radius: 50%; background: transparent; color: var(--muted); font-size: 22px; line-height: 1; cursor: pointer; }
+.install-sheet { display: grid; gap: 14px; } .install-hero { display: flex; align-items: center; gap: 12px; } .install-hero h3 { margin: 0; }
+.install-logo { width: 54px; height: 54px; flex: none; } .install-logo svg { width: 100%; height: 100%; }
+.install-steps { margin: 0; padding-left: 22px; display: grid; gap: 8px; } .install-steps li { padding-left: 4px; }

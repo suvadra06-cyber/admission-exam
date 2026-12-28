@@ -1,6 +1,7 @@
 import { sb, configured, $, h, getUser, getProfile, renderTopbar, signIn, googleIcon, notConfiguredBox, fmtMarks, toast, errText,
   isExaminer, isAdmin, logoMark, themeButton, icon, bnNum, codeFrom, qparam, APP_VERSION, activityRow } from './common.js';
 import { bankSets } from './bank.js';
+import { pushCard } from './push.js';
 import { UNIS, CHAPTER_NAME } from './syllabus.js';
 
 const app = $('#app');
@@ -13,6 +14,11 @@ function codeBox() {
 }
 
 // The sign-in background: rows of OMR answer bubbles, one filled in each row, rising slowly and faded in the middle.
+// The row of answer bubbles in the corner of the home card, one of them filled.
+function heroBubbles() {
+  return h('div', { class: 'hero-bub', 'aria-hidden': 'true' }, ...['ক', 'খ', 'গ', 'ঘ'].map((l, i) => h('span', { class: i === 2 ? 'on' : '' }, l)));
+}
+
 function omrBg() {
   const rows = [2, 0, 3, 1].map((on, r) => [0, 1, 2, 3].map(i => `<circle cx="${18 + i * 28}" cy="${20 + r * 36}" r="8"${i === on ? ' class="on"' : ''}/>`).join('')).join('');
   return h('div', { class: 'omr-bg', 'aria-hidden': 'true', html: `<svg><defs><pattern id="omrp" width="132" height="144" patternUnits="userSpaceOnUse">${rows}</pattern></defs><rect width="100%" height="100%" fill="url(#omrp)"/></svg>` });
@@ -76,15 +82,19 @@ async function main() {
   if (peek) app.append(h('div', { class: 'card notice' }, 'আপনি শিক্ষার্থীর চোখে হোম দেখছেন। ', h('a', { href: 'index.html' }, 'নিজের হোমে ফিরুন')));
   const streak = h('a', { class: 'streak hidden', href: 'me.html' }, icon('flame'), h('b', {}));
   const hour = new Date().getHours(), greet = hour < 12 ? 'সুপ্রভাত' : hour < 17 ? 'শুভ দুপুর' : hour < 20 ? 'শুভ সন্ধ্যা' : 'শুভ রাত্রি';
-  app.append(h('div', { class: 'hello hero' }, h('div', { class: 'hero-t' }, h('span', { class: 'hero-k' }, greet), h('h1', {}, first ? `হ্যালো, ${first}` : 'হ্যালো'), h('p', { class: 'hero-sub' }, 'আজ কোন অধ্যায় ঝালিয়ে নেবেন?')), streak));
+  app.append(h('div', { class: 'hello hero' }, heroBubbles(), h('div', { class: 'hero-t' }, h('span', { class: 'hero-k' }, greet), h('h1', {}, first ? `হ্যালো, ${first}` : 'হ্যালো'), h('p', { class: 'hero-sub' }, 'আজ কোন অধ্যায় ঝালিয়ে নেবেন?')), streak));
   const progressP = sb.rpc('ex_my_progress').then(({ data }) => data, () => null);
   progressP.then(data => { if (data?.streak) { streak.lastChild.textContent = `${bnNum(data.streak)} দিন`; streak.classList.remove('hidden'); } });
-  const tile = (cls, href, ic, t) => h('a', { class: `tile ${cls}`, href }, h('span', { class: 'ti' }, icon(ic)), h('b', {}, t));
+  const LET = ['ক', 'খ', 'গ', 'ঘ', 'ঙ', 'চ']; let ti = 0;
+  const tile = (cls, href, ic, t) => h('a', { class: `tile ${cls}`, href }, h('span', { class: 'ti' }, icon(ic)), h('b', {}, t), h('i', { class: 'opt-l', 'aria-hidden': 'true' }, LET[ti++ % 6]));
   app.append(h('div', { class: 'tiles' },
     tile('v', 'practice.html?mode=quick', 'bolt', 'দ্রুত পরীক্ষা'), tile('m', 'practice.html?mode=chapter', 'list', 'অধ্যায়ভিত্তিক পরীক্ষা'),
     tile('s', 'practice.html#bank', 'bank', 'প্রশ্নব্যাংক'), tile('p', 'practice.html?mode=custom', 'sliders', 'নিজের মতো পরীক্ষা'),
     tile('m', 'practice.html?mode=mistakes', 'notebook', 'ভুলের খাতা'), tile('s', 'doubt.html', 'help', 'প্রশ্ন জিজ্ঞাসা')));
 
+  const pushSlot = h('div', {});
+  app.append(pushSlot);
+  pushCard().then(c => { if (c) pushSlot.replaceWith(c); }, () => {});
   const suggBox = h('div', {});
   app.append(suggBox);
   await notices();
@@ -195,8 +205,9 @@ async function suggestions(box, exams, byExam, progressP) {
 // Teachers set, run and mark exams, so their home is about their exams, not about taking any.
 async function teacherHome(user, profile, first) {
   const admin = isAdmin(profile), owner = profile.role === 'owner';
-  app.append(h('div', { class: 'hello hero t' }, h('div', { class: 'hero-t' }, h('span', { class: 'hero-k' }, { owner: 'মালিক', admin: 'অ্যাডমিন' }[profile.role] || 'পরীক্ষক'), h('h1', {}, first ? `হ্যালো, ${first}` : 'হ্যালো'), h('p', { class: 'hero-sub' }, 'পরীক্ষা বানান, চালান আর ফল দেখুন এক জায়গায়।'))));
-  const tile = (cls, href, ic, t) => h('a', { class: `tile ${cls}`, href }, h('span', { class: 'ti' }, icon(ic)), h('b', {}, t));
+  app.append(h('div', { class: 'hello hero t' }, heroBubbles(), h('div', { class: 'hero-t' }, h('span', { class: 'hero-k' }, { owner: 'মালিক', admin: 'অ্যাডমিন' }[profile.role] || 'পরীক্ষক'), h('h1', {}, first ? `হ্যালো, ${first}` : 'হ্যালো'), h('p', { class: 'hero-sub' }, 'পরীক্ষা বানান, চালান আর ফল দেখুন এক জায়গায়।'))));
+  const LET = ['ক', 'খ', 'গ', 'ঘ', 'ঙ', 'চ']; let ti = 0;
+  const tile = (cls, href, ic, t) => h('a', { class: `tile ${cls}`, href }, h('span', { class: 'ti' }, icon(ic)), h('b', {}, t), h('i', { class: 'opt-l', 'aria-hidden': 'true' }, LET[ti++ % 6]));
   app.append(h('div', { class: 'tiles' },
     tile('v', 'admin.html?new=1', 'pen', 'নতুন পরীক্ষা'), tile('m', 'admin.html', 'grid', admin ? 'সব পরীক্ষা' : 'আমার পরীক্ষা'),
     tile('s', 'community.html', 'people', 'কমিউনিটি'), admin ? tile('p', 'bank.html', 'bank', 'প্রশ্নব্যাংক') : tile('p', 'doubt.html', 'help', 'প্রশ্ন জিজ্ঞাসা')));

@@ -2,10 +2,10 @@
 // This site's own files: network first, so updates show at once.
 // Libraries with a fixed version (supabase-js, pdf.js, OCR, KaTeX) and fonts: kept after the first
 // download, so pages open fast. Sign-in, database and AI calls are never touched here.
-const CACHE = 'nirnayok-v8-2-0';
+const CACHE = 'nirnayok-v8-3-0';
 const LIBS = 'othoi-libs-v2';
 const LIB_HOSTS = ['esm.sh', 'cdn.jsdelivr.net', 'tessdata.projectnaptha.com'];
-const SHELL = ['./', './index.html', './admin.html', './exam.html', './join.html', './result.html', './panel.html', './student.html', './js/student.js', './js/lang.js', './js/vendor/supabase-2.121.0.mjs',
+const SHELL = ['./', './index.html', './admin.html', './exam.html', './join.html', './result.html', './panel.html', './student.html', './js/student.js', './js/lang.js', './js/push.js', './js/vendor/supabase-2.121.0.mjs',
   './print.html', './practice.html', './bank.html', './me.html', './community.html', './doubt.html', './check.html', './css/style.css', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png',
   ...[400, 500, 600, 700].flatMap(w => [`./fonts/hind-bengali-${w}.woff2`, `./fonts/hind-latin-${w}.woff2`]), './fonts/quicksand-700.woff2', './fonts/kalpurush-400.woff2',
   ...['common', 'config', 'home', 'exam', 'guard', 'result', 'practice', 'bank', 'syllabus', 'math', 'aihelper', 'me', 'community', 'doubt', 'photo', 'pdf'].map(f => `./js/${f}.js`)];
@@ -47,8 +47,22 @@ self.addEventListener('fetch', ev => {
   );
 });
 
-// A tap on a notice opens the page it is about.
+// A push from the server (new test, post, remark or announcement): show it even when the app is closed.
+self.addEventListener('push', ev => {
+  let m = {};
+  try { m = ev.data ? ev.data.json() : {}; } catch { m = { body: ev.data?.text() }; }
+  ev.waitUntil(self.registration.showNotification(m.title || 'নির্ণায়ক', {
+    body: m.body || 'নতুন বার্তা আছে', icon: 'icons/icon-192.png', badge: 'icons/badge-96.png',
+    tag: m.tag || undefined, renotify: !!m.tag, data: { url: m.url || './' },
+  }));
+});
+
+// A tap on a notification opens the page it is about, in the app window if one is open.
 self.addEventListener('notificationclick', ev => {
   ev.notification.close();
-  ev.waitUntil(self.clients.openWindow(new URL(ev.notification.data?.url || './', self.registration.scope).href));
+  const url = new URL(ev.notification.data?.url || './', self.registration.scope).href;
+  ev.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => {
+    const w = list.find(c => c.url.startsWith(self.registration.scope));
+    return w ? w.navigate(url).then(c => (c || w).focus()).catch(() => self.clients.openWindow(url)) : self.clients.openWindow(url);
+  }));
 });

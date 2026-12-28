@@ -1,9 +1,10 @@
 import { createClient } from './vendor/supabase-2.121.0.mjs';   // kept in this site, so pages never wait on an outside server
 import { SUPABASE_URL, SUPABASE_KEY, APP_NAME } from './config.js';
+import { pushRow, pushResync, installNudge, installNow, standalone } from './push.js';
 import { lang, setLang, startEnglish } from './lang.js';
 export { lang };
 startEnglish();
-export const APP_VERSION = '8.2.0';   // shown beside the name, so anyone can see which version the phone runs
+export const APP_VERSION = '8.3.0';   // shown beside the name, so anyone can see which version the phone runs
 
 export const configured = !SUPABASE_URL.startsWith('YOUR_');
 export const sb = globalThis.__MOCK_SB__ || (configured
@@ -161,24 +162,11 @@ export async function signOut() {
   location.href = 'index.html';
 }
 
-// Install as an app (Android Chrome shows this when the site can be installed)
-let installPrompt = null;
-const installBtn = h('button', { class: 'sheet-item hidden',
-  onclick: async () => {
-    if (!installPrompt) return;
-    installPrompt.prompt();
-    try { await installPrompt.userChoice; } catch { /* closed */ }
-    installPrompt = null;
-    installBtn.classList.add('hidden');
-  } });
+// Install as an app: the menu row, and a bar at the bottom while the app is not installed (see push.js).
+const installBtn = h('button', { class: 'sheet-item', onclick: () => installNow() });
 if (typeof window !== 'undefined') {
-  setTimeout(() => installBtn.append(icon('install'), h('span', {}, 'অ্যাপ ইনস্টল করুন')), 0);
-  window.addEventListener('beforeinstallprompt', ev => {
-    ev.preventDefault();
-    installPrompt = ev;
-    installBtn.classList.remove('hidden');
-  });
-  window.addEventListener('appinstalled', () => { installPrompt = null; installBtn.classList.add('hidden'); });
+  setTimeout(() => { installBtn.append(icon('install'), h('span', {}, 'অ্যাপ ইনস্টল করুন')); if (standalone()) installBtn.classList.add('hidden'); }, 0);
+  window.addEventListener('load', () => { if (!/(exam|check|print)\.html$/.test(location.pathname)) installNudge(); });
   if ('serviceWorker' in navigator) {
     // When a new version of the site takes over, reload once so the page runs the new code at once.
     // Never where someone may be in an exam or have unsaved work, so nobody loses their place.
@@ -313,7 +301,7 @@ export function renderTopbar(user, profile) {
         profile?.role ? h('span', { class: `badge role-${profile.suspended ? 'suspended' : profile.role}` }, profile.suspended ? 'স্থগিত' : ROLE_NAME[profile.role]) : null)),
       ...more.map(link('sheet-item')), ...(nav?.communities || []).map(c => link('sheet-item sub')([`community.html?id=${c.id}`, 'hash', c.name])),
       !isAdmin(profile) ? h('button', { class: 'sheet-item', onclick: () => reportSheet() }, icon('alert'), h('span', {}, 'রিপোর্ট বা অনুরোধ')) : null,
-      themeRow(), langRow(), installBtn, h('button', { class: 'sheet-item danger', onclick: signOut }, icon('out'), h('span', {}, 'সাইন আউট'))));
+      pushRow(), themeRow(), langRow(), installBtn, h('button', { class: 'sheet-item danger', onclick: signOut }, icon('out'), h('span', {}, 'সাইন আউট'))));
     badges();
   };
   // small counts beside Remarks and each community
@@ -359,6 +347,7 @@ export function renderTopbar(user, profile) {
     comms.replaceChildren(...nav.communities.slice(0, 6).map(c => link('side-i sub')([`community.html?id=${c.id}`, 'hash', c.name])));
     badges(); announce(nav);
   }, () => {});
+  if (user) pushResync(user.id);
   // once per tab, a signed-in visit shows in the owner's activity feed
   if (user) { try { if (!sessionStorage.getItem('othoi_ping')) { sessionStorage.setItem('othoi_ping', '1'); sb.rpc('ex_ping').then(() => {}, () => {}); } } catch { /* private mode */ } }
   // admins see how many reports wait; the owner's bell counts everything new on the site
