@@ -1,9 +1,0 @@
-// Cloudflare Workers static site for Nirnayok (nirnayok.<account>.workers.dev).
-// The same files keep being served from GitHub Pages too.
-{
-  "name": "nirnayok",
-  "compatibility_date": "2026-12-01",
-  "assets": {
-    "directory": "./"
-  }
-}
