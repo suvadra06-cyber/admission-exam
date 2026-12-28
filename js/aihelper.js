@@ -17,7 +17,7 @@ export async function callHelper(body) {
       code = 'too_slow';
       if (status === 546) msg = 'Othoi AI বেশি সময় নিয়েছে।';
     } else if (/Failed to send a request|Failed to fetch|NetworkError|Load failed/i.test(msg)) {
-      code = 'network'; msg = 'AI সার্ভারে পৌঁছানো যায়নি। ইন্টারনেট দেখো।';
+      code = 'network'; msg = 'AI সার্ভারে পৌঁছানো যায়নি। ইন্টারনেট দেখুন।';
     } else if (/not found/i.test(msg) && status === 404) msg = 'সার্ভারে AI এখনো চালু হয়নি।';
     const err = new Error(msg);
     err.status = status; err.code = code;
@@ -178,14 +178,14 @@ export function aiCard(ctx) {
   const sections = () => ed.exam.sections.map(s => ({ key: s.key, name: s.name_bn || s.name }));
   const results = [];   // { q, keep, pngBlob, pngUrl }
 
-  const ask = h('textarea', { rows: 3, placeholder: 'যেমন: এই উদ্দীপক থেকে ৫টি MCQ লেখো…' });
+  const ask = h('textarea', { rows: 3, placeholder: 'যেমন: এই উদ্দীপক থেকে ৫টি MCQ লিখুন…' });
   const count = h('input', { type: 'number', min: 1, max: 30, placeholder: '৫', style: 'width:90px' });
   const logEl = h('div', { class: 'small muted' });
   const msgEl = h('div', { class: 'small' });
   const list = h('div', {});
-  const addBtn = h('button', { class: 'btn hidden', onclick: addChosen }, 'বাছাই করাগুলো যোগ করো');
-  const goBtn = h('button', { class: 'btn', onclick: run }, 'লেখো');
-  const explainBtn = h('button', { class: 'btn ghost', onclick: explainAll }, 'সব প্রশ্নের সমাধান লেখো');
+  const addBtn = h('button', { class: 'btn hidden', onclick: addChosen }, 'বাছাই করাগুলো যোগ করুন');
+  const goBtn = h('button', { class: 'btn', onclick: run }, 'লিখুন');
+  const explainBtn = h('button', { class: 'btn ghost', onclick: explainAll }, 'সব প্রশ্নের সমাধান লিখুন');
 
   const L = () => labelsFor(ed.exam.option_labels);
   const secName = k => sections().find(s => s.key === k)?.name || k;
@@ -209,7 +209,7 @@ export function aiCard(ctx) {
         r.pngUrl ? h('img', { class: 'qimg', src: r.pngUrl, alt: '' }) : null,
         h('ol', { class: 'ai-opts' }, ...q.options.map((o, k) =>
           h('li', { class: k === q.answer ? 'right' : '' }, h('b', {}, L()[k] + ' '), mathEl('span', {}, o || '—')))),
-        q.answer == null ? h('div', { class: 'small', style: 'color:var(--bad)' }, 'উত্তর নেই, যোগ করার পর বসাও।') : null,
+        q.answer == null ? h('div', { class: 'small', style: 'color:var(--bad)' }, 'উত্তর নেই, যোগ করার পর বসান।') : null,
         q.explanation ? mathEl('div', { class: 'small muted', style: 'white-space:pre-line' }, q.explanation) : null));
     });
   }
@@ -225,7 +225,7 @@ export function aiCard(ctx) {
 
   async function run() {
     const text = ask.value.trim();
-    if (!text) return toast('কী চাও লেখো।', 'bad');
+    if (!text) return toast('কী চান লিখুন।', 'bad');
     goBtn.disabled = true; msgEl.textContent = '';
     results.length = 0; renderResults();
     const base = { mode: 'make', exam_id: ed.exam.id, sections: sections(), text, count: Number(count.value) || undefined };
@@ -249,7 +249,7 @@ export function aiCard(ctx) {
 
   function addChosen() {
     const chosen = results.filter(r => r.keep);
-    if (!chosen.length) return toast('প্রশ্নে টিক দাও।', 'bad');
+    if (!chosen.length) return toast('প্রশ্নে টিক দিন।', 'bad');
     let n = Math.max(0, ...ed.qs.map(q => q.number));
     for (const r of chosen) {
       const q = r.q;
@@ -263,7 +263,7 @@ export function aiCard(ctx) {
     results.splice(0, results.length, ...results.filter(r => !r.keep));
     renderResults();
     ctx.refresh();
-    toast(`${bnNum(chosen.length)}টি প্রশ্ন যোগ হয়েছে। দেখে সেভ করো।`, 'good');
+    toast(`${bnNum(chosen.length)}টি প্রশ্ন যোগ হয়েছে। দেখে সেভ করুন।`, 'good');
   }
 
   async function explainAll() {
@@ -300,7 +300,7 @@ export function aiCard(ctx) {
         logEl.textContent = `আজ ব্যবহার: ${bnNum(out.used_today)}/${bnNum(out.limit)}`;
       }
       ctx.refresh();
-      toast(`${bnNum(done)}টি সমাধান লেখা হয়েছে।` + (changed ? ` ${bnNum(changed)}টি উত্তর ঠিক করা হয়েছে।` : '') + ' সেভ করো।', 'good');
+      toast(`${bnNum(done)}টি সমাধান লেখা হয়েছে।` + (changed ? ` ${bnNum(changed)}টি উত্তর ঠিক করা হয়েছে।` : '') + ' সেভ করুন।', 'good');
     } catch (err) {
       msgEl.textContent = errText(err); toast(errText(err), 'bad');
     } finally { explainBtn.disabled = false; }

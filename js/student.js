@@ -13,7 +13,7 @@ async function main() {
   const user = await getUser();
   const me = user ? await getProfile(user) : null;
   renderTopbar(user, me);
-  if (!user) { app.replaceChildren(h('div', { class: 'card center' }, h('button', { class: 'btn big gbtn', onclick: () => signIn() }, googleIcon(), 'Google দিয়ে চালিয়ে যাও'))); return; }
+  if (!user) { app.replaceChildren(h('div', { class: 'card center' }, h('button', { class: 'btn big gbtn', onclick: () => signIn() }, googleIcon(), 'Google দিয়ে চালিয়ে যান'))); return; }
   if (!isAdmin(me)) { app.replaceChildren(h('div', { class: 'card warn' }, 'এই পাতা মালিক ও অ্যাডমিনের জন্য।')); return; }
   const id = qparam('id');
   if (!id) { location.replace('panel.html#users'); return; }
@@ -34,7 +34,7 @@ async function draw() {
     const { error: e } = await sb.rpc('ex_admin_set_premium', { p_user: p.id, p_on: !p.premium });
     if (e) return toast(errText(e), 'bad');
     p.premium = !p.premium; toast(p.premium ? 'প্রিমিয়াম চালু হয়েছে' : 'প্রিমিয়াম বন্ধ হয়েছে', 'good'); draw();
-  } }, p.premium ? 'প্রিমিয়াম আছে' : 'প্রিমিয়াম দাও') : null;
+  } }, p.premium ? 'প্রিমিয়াম আছে' : 'প্রিমিয়াম দিন') : null;
   const head = h('div', { class: 'card' },
     h('a', { class: 'small', href: 'panel.html#users' }, '← মানুষ'),
     h('div', { class: 'stu-head', style: 'margin-top:10px' },
@@ -49,7 +49,7 @@ async function draw() {
       `যোগ দিয়েছে ${when(p.created_at)}`, p.last_seen ? ` · শেষ দেখা ${timeAgo(p.last_seen)}` : p.last_sign_in_at ? ` · শেষ সাইন ইন ${timeAgo(p.last_sign_in_at)}` : ''),
     p.suspended && p.suspended_reason ? h('div', { class: 'small', style: 'color:var(--bad)' }, `কারণ: ${p.suspended_reason}`) : null,
     h('div', { class: 'row', style: 'margin-top:12px;flex-wrap:wrap;gap:8px' },
-      owner && !self ? h('button', { class: 'btn small', onclick: () => remark(p) }, 'মন্তব্য পাঠাও') : null, premBtn,
+      owner && !self ? h('button', { class: 'btn small', onclick: () => remark(p) }, 'মন্তব্য পাঠান') : null, premBtn,
       h('button', { class: 'btn small ghost', onclick: () => saveCsv(`${name} - marks`, ['Kind', 'Title', 'Score', 'Full marks', 'Right', 'Wrong', 'Blank', 'Date'], [
         ...d.exams.filter(x => x.finished_at).map(x => ['exam', x.title, fmtMarks(x.score), x.full_marks ?? '', x.correct ?? '', x.wrong ?? '', x.skipped ?? '', new Date(x.finished_at).toLocaleString()]),
         ...d.practice.map(x => ['practice', x.title, fmtMarks(x.score), x.full_marks ?? '', x.right ?? '', x.wrong ?? '', x.skip ?? '', new Date(x.at).toLocaleString()])]) }, 'CSV')));
@@ -71,11 +71,11 @@ async function draw() {
       x.finished_at ? h('span', { class: 'sc' }, marks(x.score, x.full_marks)) : h('span', { class: 'badge warn' }, 'চলছে'),
       x.finished_at ? h('a', { class: 'btn small ghost', href: `result.html?attempt=${x.id}` }, 'উত্তরপত্র') : null,
       h('button', { class: 'btn small ghost', onclick: async () => {
-        if (!await ask('আবার দিতে দেবে?', `${name}-র "${x.title}" পরীক্ষার উত্তর আর নম্বর চিরতরে মুছে যাবে, ফেরানো যাবে না। তারপর আবার দিতে পারবে।`, 'হ্যাঁ, মুছে দাও', { danger: true })) return;
+        if (!await ask('আবার দিতে দেবেন?', `${name}-র "${x.title}" পরীক্ষার উত্তর আর নম্বর চিরতরে মুছে যাবে, ফেরানো যাবে না। তারপর আবার দিতে পারবে।`, 'হ্যাঁ, মুছে দিন', { danger: true })) return;
         const { error: e } = await sb.rpc('ex_reset_attempt', { p_attempt: x.id });
         if (e) return toast(errText(e), 'bad');
         toast('মুছে দেওয়া হয়েছে, এখন আবার দিতে পারবে', 'good'); draw();
-      } }, 'আবার দিতে দাও'))) : [h('p', { class: 'muted', style: 'margin:0' }, 'এখনো কোনো পরীক্ষা দেয়নি।')]));
+      } }, 'আবার দিতে দিন'))) : [h('p', { class: 'muted', style: 'margin:0' }, 'এখনো কোনো পরীক্ষা দেয়নি।')]));
 
   const practice = h('div', { class: 'card' }, h('h2', {}, 'অনুশীলনগুলো'),
     ...(d.practice.length ? d.practice.slice(0, 60).map(x => h('div', { class: 'stu-row' },
@@ -98,7 +98,7 @@ async function draw() {
 }
 
 function remark(p) {
-  const box = h('textarea', { rows: 4, placeholder: 'মন্তব্য লেখো', maxlength: 2000 });
+  const box = h('textarea', { rows: 4, placeholder: 'মন্তব্য লিখুন', maxlength: 2000 });
   const msg = h('p', { class: 'small', style: 'margin:0;color:var(--bad)' });
   const send = h('button', { class: 'btn', onclick: async () => {
     if (!box.value.trim()) return box.focus();
@@ -107,9 +107,9 @@ function remark(p) {
     send.disabled = false;
     if (error) { msg.textContent = errText(error); return; }
     close(); toast('মন্তব্য পাঠানো হয়েছে।', 'good'); draw();
-  } }, 'পাঠাও');
+  } }, 'পাঠান');
   const close = sheet(h('div', { class: 'stack' }, h('h3', {}, `${p.full_name || 'শিক্ষার্থী'}-কে মন্তব্য`), box, msg,
-    h('div', { class: 'actions' }, h('button', { class: 'btn ghost', onclick: () => close() }, 'ফিরে যাও'), send)));
+    h('div', { class: 'actions' }, h('button', { class: 'btn ghost', onclick: () => close() }, 'ফিরে যান'), send)));
   setTimeout(() => box.focus(), 50);
 }
 

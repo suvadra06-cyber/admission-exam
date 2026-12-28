@@ -3,7 +3,7 @@ import { SUPABASE_URL, SUPABASE_KEY, APP_NAME } from './config.js';
 import { lang, setLang, startEnglish } from './lang.js';
 export { lang };
 startEnglish();
-export const APP_VERSION = '8.0.1';   // shown beside the name, so anyone can see which version the phone runs
+export const APP_VERSION = '8.1.0';   // shown beside the name, so anyone can see which version the phone runs
 
 export const configured = !SUPABASE_URL.startsWith('YOUR_');
 export const sb = globalThis.__MOCK_SB__ || (configured
@@ -34,13 +34,13 @@ export function h(tag, attrs = {}, ...children) {
 // One line-icon set for the whole site. A button whose label is known gets its icon by itself,
 // so the same action looks the same on every page.
 const LABEL_ICON = [
-  [/^(মুছে দাও|মুছো|অ্যাকাউন্ট মুছো|টিক ছাড়া)/, 'trash'], [/^(সেভ|বসাও$|হয়েছে$|ঠিক আছে$|আবার চালু|চালু করো|অনুমোদন)/, 'check'], [/^(\+|যোগ করো|প্রথম|বিষয় যোগ|একটি প্রশ্ন যোগ)/, 'plus'],
-  [/^(খোলো|দেখো|পরীক্ষার্থীর চোখে|পরীক্ষার পাতা|দেখাও|শিক্ষার্থীদের দেখাও)/, 'eye'], [/^(লুকাও|শিক্ষার্থীদের থেকে)/, 'eyeoff'], [/লিংক কপি|^কপি/, 'copy'], [/^(গ্রুপে|শেয়ার|পাঠাও|প্রকাশ করো|জমা দাও|মন্তব্য পাঠাও)/, 'send'],
-  [/^(ফলাফল|ফল)/, 'chart'], [/^(PDF|র‍্যাঙ্কশিট)/, 'print'], [/^CSV/, 'download'], [/^(প্রশ্ন ল্যাব)/, 'flask'], [/^(আপলোড|ফাইল|সাইটের)/, 'upload'], [/^(ছবি$|ছবি \/|ছবি দাও|ছবি তোলো)/, 'camera'],
-  [/AI|সেরা সেট/, 'spark'], [/^(উত্তরমালা|উত্তরপত্রে)/, 'key'], [/^(হাতে লেখো|নিজে লেখো|লেখো)/, 'pen'], [/^(ব্যাংক থেকে|প্রশ্নব্যাংক)/, 'bank'], [/^(নোট থেকে)/, 'note'], [/^(বদলে নতুন|আবার|রিফ্রেশ|নতুন পরীক্ষা|ফেরাও|র‍্যান্ডম)/, 'redo'],
-  [/^(সেটিংস)/, 'gear'], [/^প্রশ্ন$/, 'list'], [/^(ত্রুটি)/, 'alert'], [/^(বন্ধ করো|থামাও|স্থগিত|বাতিল)/, 'stop'], [/^(শুরু|পরীক্ষা শুরু|চালিয়ে)/, 'play'], [/^(জয়েন)/, 'join'], [/^(পূর্ণ সেট|বিশ্ববিদ্যালয়)/, 'uni'],
-  [/^(দ্রুত)/, 'bolt'], [/^(নিজের মতো|অধ্যায়)/, 'sliders'], [/^(ভুলের খাতা|ভুলগুলো)/, 'notebook'], [/^(আরও কঠিন)/, 'up'], [/চিত্র/, 'shape'], [/^(খাতা দেখো|খাতা)/, 'pen'], [/^(মন্তব্য)/, 'chat'], [/^(১, ২)/, 'list'],
-  [/^(সারাংশ|অগ্রগতি)/, 'chart'], [/^(লিডারবোর্ড)/, 'trophy'], [/মুছো$/, 'trash'], [/^নোটিফিকেশন/, 'bell'], [/ছাড়ো$/, 'out'], [/^(সমাধান দাও)/, 'spark'], [/^(সব আনো)/, 'download'], [/^(মানুষ|সদস্য)/, 'people'], [/^(অনুরোধ)/, 'user'], [/^(পরীক্ষা$)/, 'grid'], [/^(নোটিশ|ঘোষণা)/, 'bell'], [/^(কার্যলিপি)/, 'clock'], [/^(নম্বর)/, 'chart'], [/^(ব্র্যান্ড)/, 'crown'], [/^(উত্তরপত্র$)/, 'eye'], [/^(তৈরি করো)/, 'check'],
+  [/^(মুছে দিন|মুছুন|অ্যাকাউন্ট মুছুন|টিক ছাড়া)/, 'trash'], [/^(সেভ|বসান$|হয়েছে$|ঠিক আছে$|আবার চালু|চালু করুন|অনুমোদন)/, 'check'], [/^(\+|যোগ করুন|প্রথম|বিষয় যোগ|একটি প্রশ্ন যোগ)/, 'plus'],
+  [/^(খুলুন|দেখুন|পরীক্ষার্থীর চোখে|পরীক্ষার পাতা|দেখান|শিক্ষার্থীদের দেখান)/, 'eye'], [/^(লুকান|শিক্ষার্থীদের থেকে)/, 'eyeoff'], [/লিংক কপি|^কপি/, 'copy'], [/^(গ্রুপে|শেয়ার|পাঠান|প্রকাশ করুন|জমা দিন|মন্তব্য পাঠান)/, 'send'],
+  [/^(ফলাফল|ফল)/, 'chart'], [/^(PDF|র‍্যাঙ্কশিট)/, 'print'], [/^CSV/, 'download'], [/^(প্রশ্ন ল্যাব)/, 'flask'], [/^(আপলোড|ফাইল|সাইটের)/, 'upload'], [/^(ছবি$|ছবি \/|ছবি দিন|ছবি তুলুন)/, 'camera'],
+  [/AI|সেরা সেট/, 'spark'], [/^(উত্তরমালা|উত্তরপত্রে)/, 'key'], [/^(হাতে লিখুন|নিজে লিখুন|লিখুন)/, 'pen'], [/^(ব্যাংক থেকে|প্রশ্নব্যাংক)/, 'bank'], [/^(নোট থেকে)/, 'note'], [/^(বদলে নতুন|আবার|রিফ্রেশ|নতুন পরীক্ষা|ফেরান|র‍্যান্ডম)/, 'redo'],
+  [/^(সেটিংস)/, 'gear'], [/^প্রশ্ন$/, 'list'], [/^(ত্রুটি)/, 'alert'], [/^(বন্ধ করুন|থামান|স্থগিত|বাতিল)/, 'stop'], [/^(শুরু|পরীক্ষা শুরু|চালিয়ে)/, 'play'], [/^(জয়েন)/, 'join'], [/^(পূর্ণ সেট|বিশ্ববিদ্যালয়)/, 'uni'],
+  [/^(দ্রুত)/, 'bolt'], [/^(নিজের মতো|অধ্যায়)/, 'sliders'], [/^(ভুলের খাতা|ভুলগুলো)/, 'notebook'], [/^(আরও কঠিন)/, 'up'], [/চিত্র/, 'shape'], [/^(খাতা দেখুন|খাতা)/, 'pen'], [/^(মন্তব্য)/, 'chat'], [/^(১, ২)/, 'list'],
+  [/^(সারাংশ|অগ্রগতি)/, 'chart'], [/^(লিডারবোর্ড)/, 'trophy'], [/মুছুন$/, 'trash'], [/^নোটিফিকেশন/, 'bell'], [/ছাড়ুন$/, 'out'], [/^(সমাধান দিন)/, 'spark'], [/^(সব আনুন)/, 'download'], [/^(মানুষ|সদস্য)/, 'people'], [/^(অনুরোধ)/, 'user'], [/^(পরীক্ষা$)/, 'grid'], [/^(নোটিশ|ঘোষণা)/, 'bell'], [/^(কার্যলিপি)/, 'clock'], [/^(নম্বর)/, 'chart'], [/^(ব্র্যান্ড)/, 'crown'], [/^(উত্তরপত্র$)/, 'eye'], [/^(তৈরি করুন)/, 'check'],
 ];
 function addIcon(el, text) {
   if (!/\b(btn|more-item|way|tab|sheet-item)\b/.test(el.className) || el.classList.contains('noicon') || el.closest?.('.seg')) return;
@@ -78,11 +78,11 @@ export function toast(msg, kind = '') {
 const DB_TEXT = [
   [/exam link is not open/i, 'এই লিংকের পরীক্ষা খোলা নেই।'], [/exam is closed|not open/i, 'এই পরীক্ষা এখন বন্ধ।'],
   [/browser has already submitted/i, 'এই ব্রাউজার থেকে পরীক্ষাটি একবার দেওয়া হয়েছে।'], [/not started yet/i, 'পরীক্ষা এখনো শুরু হয়নি।'], [/live exam is over/i, 'লাইভ পরীক্ষা শেষ।'], [/result opens when/i, 'লাইভ পরীক্ষা শেষ হলে ফল দেখা যাবে।'],
-  [/only members of the community/i, 'এই পরীক্ষা শুধু কমিউনিটির সদস্যদের জন্য।'], [/invite link is not valid/i, 'আমন্ত্রণ লিংকটি ঠিক নয়।'], [/guest has no account/i, 'অতিথির অ্যাকাউন্ট নেই, তাই মন্তব্য পাঠানো যায় না।'], [/already has 6 pages/i, 'সময় শেষ, বা ৬টি পাতা দেওয়া হয়ে গেছে।'], [/marks must be/i, 'নম্বর পূর্ণমানের মধ্যে দাও।'], [/premium only/i, 'এটি প্রিমিয়াম সুবিধা।'], [/please write your name/i, 'তোমার নাম লেখো।'],
-  [/please sign in|sign in first/i, 'আগে সাইন ইন করো।'], [/account is suspended/i, 'অ্যাকাউন্টটি স্থগিত।'], [/exam is full/i, 'এই পরীক্ষায় আর জায়গা নেই।'],
+  [/only members of the community/i, 'এই পরীক্ষা শুধু কমিউনিটির সদস্যদের জন্য।'], [/invite link is not valid/i, 'আমন্ত্রণ লিংকটি ঠিক নয়।'], [/guest has no account/i, 'অতিথির অ্যাকাউন্ট নেই, তাই মন্তব্য পাঠানো যায় না।'], [/already has 6 pages/i, 'সময় শেষ, বা ৬টি পাতা দেওয়া হয়ে গেছে।'], [/marks must be/i, 'নম্বর পূর্ণমানের মধ্যে দিন।'], [/premium only/i, 'এটি প্রিমিয়াম সুবিধা।'], [/please write your name/i, 'আপনার নাম লিখুন।'],
+  [/please sign in|sign in first/i, 'আগে সাইন ইন করুন।'], [/account is suspended/i, 'অ্যাকাউন্টটি স্থগিত।'], [/exam is full/i, 'এই পরীক্ষায় আর জায়গা নেই।'],
   [/already submitted/i, 'আগেই জমা দেওয়া হয়েছে।'], [/time is over/i, 'সময় শেষ।'], [/attempt not found/i, 'উত্তরপত্রটি পাওয়া যায়নি।'],
-  [/please choose/i, 'ঐচ্ছিক বিষয় বেছে নাও।'], [/not your exam/i, 'এটি তোমার পরীক্ষা নয়।'], [/failed to fetch|networkerror|load failed/i, 'ইন্টারনেট সংযোগ দেখো।'],
-  [/daily limit|today's limit|AI papers today/i, 'আজকের AI ব্যবহারের সীমা শেষ। রাত ১২টার পর আবার পারবে।'], [/free limit is used up/i, 'Othoi AI এখন ব্যস্ত। একটু পরে চেষ্টা করো।'],
+  [/please choose/i, 'ঐচ্ছিক বিষয় বেছে নিন।'], [/not your exam/i, 'এটি আপনার পরীক্ষা নয়।'], [/failed to fetch|networkerror|load failed/i, 'ইন্টারনেট সংযোগ দেখুন।'],
+  [/daily limit|today's limit|AI papers today/i, 'আজকের AI ব্যবহারের সীমা শেষ। রাত ১২টার পর আবার পারবেন।'], [/free limit is used up/i, 'Othoi AI এখন ব্যস্ত। একটু পরে চেষ্টা করুন।'],
   [/Gemini model is busy/i, 'Othoi AI এখন ব্যস্ত। একটু পরে আবার চেষ্টা হচ্ছে।'], [/no Gemini key/i, 'Othoi AI এখনো চালু হয়নি।'],
 ];
 export const rawError = e => (e && (e.message || e.error_description || e.msg)) || String(e);
@@ -105,13 +105,13 @@ export async function getUser() {
 function stuckNote() {
   if (document.getElementById('stuck-note')) return;
   const box = h('div', { class: 'card warn', id: 'stuck-note', style: 'margin:16px' },
-    h('b', {}, 'লোড হতে বেশি সময় লাগছে। '), 'ইন্টারনেট দেখে আবার চেষ্টা করো। না হলে একবার সাইন আউট করে আবার ঢোকো।',
+    h('b', {}, 'লোড হতে বেশি সময় লাগছে। '), 'ইন্টারনেট দেখে আবার চেষ্টা করুন। না হলে একবার সাইন আউট করে আবার ঢুকুন।',
     h('div', { class: 'row', style: 'margin-top:10px;gap:8px' },
-      h('button', { class: 'btn small', onclick: () => location.reload() }, 'আবার চেষ্টা করো'),
+      h('button', { class: 'btn small', onclick: () => location.reload() }, 'আবার চেষ্টা করুন'),
       h('button', { class: 'btn small ghost', onclick: () => {
         try { Object.keys(localStorage).filter(k => k.startsWith('sb-')).forEach(k => localStorage.removeItem(k)); } catch { /* private mode */ }
         location.replace('index.html');
-      } }, 'সাইন আউট করে আবার ঢোকো')));
+      } }, 'সাইন আউট করে আবার ঢুকুন')));
   (document.getElementById('app') || document.body).prepend(box);
 }
 // Any page whose start-up fails shows the problem instead of spinning for ever.
@@ -143,7 +143,7 @@ async function applySignInChoice(p) {
   if (p.requested_role) return p;
   const { data, error } = await sb.rpc('ex_choose_role', { p_role: 'examiner' });
   if (error) { toast(errText(error), 'bad'); return p; }
-  if (data === 'examiner') { toast('তুমি এখন পরীক্ষক।', 'good'); return { ...p, role: 'examiner', onboarded: true }; }
+  if (data === 'examiner') { toast('আপনি এখন পরীক্ষক।', 'good'); return { ...p, role: 'examiner', onboarded: true }; }
   toast('পরীক্ষক হওয়ার অনুরোধ পাঠানো হয়েছে।', 'good');
   return { ...p, onboarded: true, requested_role: 'examiner', requested_at: new Date().toISOString() };
 }
@@ -172,7 +172,7 @@ const installBtn = h('button', { class: 'sheet-item hidden',
     installBtn.classList.add('hidden');
   } });
 if (typeof window !== 'undefined') {
-  setTimeout(() => installBtn.append(icon('install'), h('span', {}, 'অ্যাপ ইনস্টল করো')), 0);
+  setTimeout(() => installBtn.append(icon('install'), h('span', {}, 'অ্যাপ ইনস্টল করুন')), 0);
   window.addEventListener('beforeinstallprompt', ev => {
     ev.preventDefault();
     installPrompt = ev;
@@ -264,6 +264,7 @@ const ICONS = {
   share: '<circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1"/>',
   calendar: '<rect x="4" y="5.5" width="16" height="14" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/>', target: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8"/>', pin: '<path d="M12 21s6.5-5.6 6.5-11a6.5 6.5 0 0 0-13 0c0 5.4 6.5 11 6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
   download: '<path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/>',
+  dots: '<circle cx="12" cy="5.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="18.5" r="1.3" fill="currentColor"/>',
 };
 export function icon(name) {
   const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -291,10 +292,10 @@ export function renderTopbar(user, profile) {
   const ex = isExaminer(profile);
   // Teachers get a teacher's menu: no practice, joining, progress or leaderboard, since they don't sit exams.
   const main = ex ? [
-    ['index.html', 'home', 'হোম'], ['admin.html', 'grid', 'পরীক্ষা'], ['community.html', 'people', 'কমিউনিটি'],
+    ['index.html', 'home', 'হোম'], ['admin.html', 'grid', 'লাইভ পরীক্ষা'], ['community.html', 'people', 'কমিউনিটি'],
     isAdmin(profile) ? ['panel.html', 'shield', 'অ্যাডমিন'] : ['doubt.html', 'help', 'প্রশ্ন জিজ্ঞাসা'],
   ] : [
-    ['index.html', 'home', 'হোম'], ['practice.html', 'book', 'অনুশীলন'], ['join.html', 'join', 'জয়েন'], ['me.html', 'chart', 'অগ্রগতি'],
+    ['index.html', 'home', 'হোম'], ['practice.html', 'book', 'অনুশীলন'], ['join.html', 'join', 'লাইভ পরীক্ষা'], ['me.html', 'chart', 'অগ্রগতি'],
   ];
   const more = !user ? [] : ex ? [
     ['me.html', 'user', 'প্রোফাইল'], ['admin.html?new=1', 'pen', 'নতুন পরীক্ষা'],
@@ -334,7 +335,7 @@ export function renderTopbar(user, profile) {
   if (!document.body.classList.contains('in-exam') && (!roots.includes(file) || location.search)) {
     const parent = { 'result.html': 'me.html', 'student.html': 'panel.html', 'bank.html': 'panel.html', 'print.html': 'admin.html', 'check.html': 'admin.html', 'doubt.html': 'index.html', 'privacy.html': 'index.html' }[file] || file;
     document.body.classList.add('has-back');
-    bar.append(h('button', { class: 'back-btn', type: 'button', 'aria-label': 'ফিরে যাও', title: 'ফিরে যাও', onclick: () => {
+    bar.append(h('button', { class: 'back-btn', type: 'button', 'aria-label': 'ফিরে যান', title: 'ফিরে যান', onclick: () => {
       const own = document.querySelector('#app .backlink'); if (own) { own.click(); return; }   // the page knows best where back is
       const same = document.referrer && new URL(document.referrer).origin === location.origin;
       if (same && history.length > 1) history.back(); else location.href = parent === file ? 'index.html' : parent;
@@ -369,7 +370,7 @@ export function renderTopbar(user, profile) {
 
   if (profile?.suspended && !$('#suspended-note')) {
     bar.after(h('div', { class: 'card warn', id: 'suspended-note' }, h('b', {}, 'অ্যাকাউন্টটি স্থগিত। '),
-      profile.suspended_reason ? `কারণ: ${profile.suspended_reason}` : 'ভুল হলে সাইটের মালিককে জানাও।'));
+      profile.suspended_reason ? `কারণ: ${profile.suspended_reason}` : 'ভুল হলে সাইটের মালিককে জানান।'));
   }
 }
 
@@ -428,9 +429,9 @@ async function bellSheet() {
   const perm = globalThis.Notification?.permission === 'default' ? h('button', { class: 'btn small ghost', onclick: async ev => {
     const r = await Notification.requestPermission(); ev.target.closest('button').remove();
     toast(r === 'granted' ? 'নোটিফিকেশন চালু হয়েছে' : 'নোটিফিকেশন বন্ধ আছে', r === 'granted' ? 'good' : '');
-  } }, 'নোটিফিকেশন চালু করো') : null;
+  } }, 'নোটিফিকেশন চালু করুন') : null;
   sheet(h('div', { class: 'stack' }, h('div', { class: 'page-head slim' }, h('h3', { class: 'grow', style: 'margin:0' }, 'নোটিফিকেশন'), perm), list,
-    h('div', { class: 'actions' }, h('a', { class: 'btn ghost', href: 'panel.html#reports' }, 'রিপোর্ট'), h('a', { class: 'btn', href: 'panel.html#activity' }, 'সব দেখো'))), { wide: true });
+    h('div', { class: 'actions' }, h('a', { class: 'btn ghost', href: 'panel.html#reports' }, 'রিপোর্ট'), h('a', { class: 'btn', href: 'panel.html#activity' }, 'সব দেখুন'))), { wide: true });
   const { data, error } = await sb.rpc('ex_owner_activity', { p_limit: 30 });
   if (error) { list.replaceChildren(h('p', { class: 'muted' }, errText(error))); return; }
   list.replaceChildren(...(data.length ? data.map(r => activityRow(r)) : [h('p', { class: 'muted' }, 'এখনো কিছু নেই।')]));
@@ -440,9 +441,9 @@ async function bellSheet() {
 // ---------------------------------------------------------------- a report or a question request to the admins
 export function reportSheet(preset = '') {
   let kind = 'problem';
-  const hint = { problem: 'কী সমস্যা হয়েছে? কোন পরীক্ষা বা প্রশ্নে?', request: 'কোন বিশ্ববিদ্যালয়, ইউনিট বা সালের প্রশ্ন চাও?' };
+  const hint = { problem: 'কী সমস্যা হয়েছে? কোন পরীক্ষা বা প্রশ্নে?', request: 'কোন বিশ্ববিদ্যালয়, ইউনিট বা সালের প্রশ্ন চান?' };
   const box = h('textarea', { rows: 5, maxlength: 2000, placeholder: hint.problem }, preset);
-  const seg = h('div', { class: 'seg' }, ...[['problem', 'সমস্যা জানাও'], ['request', 'প্রশ্ন চাই']].map(([k, t], i) => h('button', { class: i ? '' : 'on', onclick: ev => {
+  const seg = h('div', { class: 'seg' }, ...[['problem', 'সমস্যা জানান'], ['request', 'প্রশ্ন চাই']].map(([k, t], i) => h('button', { class: i ? '' : 'on', onclick: ev => {
     kind = k; seg.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === ev.currentTarget)); box.placeholder = hint[k];
   } }, t)));
   const msg = h('p', { class: 'small', style: 'margin:0;color:var(--bad)' });
@@ -453,10 +454,10 @@ export function reportSheet(preset = '') {
     send.disabled = false;
     if (error) { msg.textContent = errText(error); return; }
     close(); toast('পাঠানো হয়েছে। অ্যাডমিনরা দেখবেন, উত্তর আসবে মন্তব্যে।', 'good');
-  } }, 'পাঠাও');
+  } }, 'পাঠান');
   const close = sheet(h('div', { class: 'stack' }, h('h3', {}, 'রিপোর্ট বা অনুরোধ'),
-    h('p', { class: 'small muted', style: 'margin:0' }, 'সাইটের অ্যাডমিনরা দেখবেন। উত্তর দিলে তোমার মন্তব্যে আসবে।'), seg, box, msg,
-    h('div', { class: 'actions' }, h('button', { class: 'btn ghost', onclick: () => close() }, 'ফিরে যাও'), send)));
+    h('p', { class: 'small muted', style: 'margin:0' }, 'সাইটের অ্যাডমিনরা দেখবেন। উত্তর দিলে আপনার মন্তব্যে আসবে।'), seg, box, msg,
+    h('div', { class: 'actions' }, h('button', { class: 'btn ghost', onclick: () => close() }, 'ফিরে যান'), send)));
   setTimeout(() => box.focus(), 50);
 }
 
@@ -519,7 +520,7 @@ export function sheet(content, { wide = false, onClose } = {}) {
 }
 
 // "Are you sure?" in the site's own look. Resolves to true or false.
-export function ask(title, text, yes = 'হ্যাঁ', { danger = false, no = 'ফিরে যাও' } = {}) {
+export function ask(title, text, yes = 'হ্যাঁ', { danger = false, no = 'ফিরে যান' } = {}) {
   return new Promise(ok => {
     let answer = false;
     const close = sheet(h('div', {}, h('h3', {}, title), text ? h('p', { class: 'muted' }, text) : null,
@@ -603,7 +604,7 @@ export function googleIcon() {
 export function notConfiguredBox() {
   return h('div', { class: 'card warn' },
     h('h2', {}, 'ডেটাবেস যুক্ত হয়নি'),
-    h('p', {}, 'js/config.js ফাইলে Supabase URL আর publishable key বসাও।'));
+    h('p', {}, 'js/config.js ফাইলে Supabase URL আর publishable key বসান।'));
 }
 
 // Server clock offset in ms (server - local)
@@ -634,7 +635,7 @@ export function sectionName(sections, key) {
     const box = h('div', { class: 'card warn', id: 'auth-error' },
       h('h2', {}, 'সাইন ইন শেষ হয়নি'),
       h('p', {}, msg),
-      h('p', { class: 'small muted' }, 'একটু পরে আবার চেষ্টা করো।'));
+      h('p', { class: 'small muted' }, 'একটু পরে আবার চেষ্টা করুন।'));
     const main = document.querySelector('main') || document.body;
     main.before(box);
   }, 800);
@@ -678,7 +679,7 @@ export function qparam(name) {
     const close = document.createElement('button');
     close.type = 'button'; close.className = 'lb-close'; close.textContent = '✕';
     const hint = document.createElement('div');
-    hint.className = 'lb-hint'; hint.textContent = 'বড় করতে ছবিতে চাপো';
+    hint.className = 'lb-hint'; hint.textContent = 'বড় করতে ছবিতে চাপুন';
     const box = document.createElement('div');
     box.className = 'lightbox';
     box.append(close, big, hint);
@@ -687,7 +688,7 @@ export function qparam(name) {
     box.onclick = ev => { if (ev.target === box) done(); };
     big.onclick = () => {
       if (big.classList.toggle('x2')) hint.textContent = 'আবার চাপলে ছোট হবে';
-      else hint.textContent = 'বড় করতে ছবিতে চাপো';
+      else hint.textContent = 'বড় করতে ছবিতে চাপুন';
     };
     document.addEventListener('keydown', function esc(ev) { if (ev.key === 'Escape') { done(); document.removeEventListener('keydown', esc); } });
     document.body.classList.add('lb-open');

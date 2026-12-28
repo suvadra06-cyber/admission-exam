@@ -119,11 +119,11 @@ export async function editPhoto(file, title = 'খাতার ছবি') {
     const okBtn = h('button', { class: 'btn big', onclick: async () => {
       // the four corners must still go round the page the right way
       const area = pts.reduce((s, p, i) => { const q = pts[(i + 1) % 4]; return s + p.x * q.y - q.x * p.y; }, 0) / 2;
-      if (area < pic.width * pic.height * 0.01) { toast('কোণগুলো ঠিক জায়গায় বসাও।', 'bad'); return; }
+      if (area < pic.width * pic.height * 0.01) { toast('কোণগুলো ঠিক জায়গায় বসান।', 'bad'); return; }
       okBtn.disabled = true;
       await new Promise(r => setTimeout(r, 30));
       end(await toJpeg(straighten(pic, pts, clean)));
-    } }, 'এই পাতাটি নাও');
+    } }, 'এই পাতাটি নিন');
     const back = h('div', { class: 'ph-edit', role: 'dialog', 'aria-modal': 'true', 'aria-label': title },
       h('div', { class: 'ph-head' }, h('button', { class: 'ph-x', 'aria-label': 'বাতিল', onclick: () => end(null) }, icon('cross')), h('b', {}, title), h('span', { class: 'ph-x', style: 'visibility:hidden' })),
       stage,
@@ -146,8 +146,8 @@ export function photoButtons(onPage, { max = 6, count = () => 0 } = {}) {
     }
   } });
   const a = input(true), b = input(false);
-  return h('div', { class: 'photo-btns' }, a, b, h('button', { class: 'btn', onclick: () => a.click() }, 'ছবি তোলো'),
-    h('button', { class: 'btn ghost', onclick: () => b.click() }, 'ফাইল থেকে দাও'));
+  return h('div', { class: 'photo-btns' }, a, b, h('button', { class: 'btn', onclick: () => a.click() }, 'ছবি তুলুন'),
+    h('button', { class: 'btn ghost', onclick: () => b.click() }, 'ফাইল থেকে দিন'));
 }
 
 export const blobToBase64 = b => new Promise((ok, bad) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.onerror = bad; r.readAsDataURL(b); });

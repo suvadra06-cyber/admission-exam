@@ -41,8 +41,8 @@ async function main() {
 
   const id = qparam('id');
   if (!user) {
-    app.append(h('div', { class: 'card center' }, h('h2', {}, 'পরীক্ষা দিতে সাইন ইন করো'),
-      h('button', { class: 'btn big gbtn', onclick: () => signIn() }, googleIcon(), 'Google দিয়ে চালিয়ে যাও')));
+    app.append(h('div', { class: 'card center' }, h('h2', {}, 'পরীক্ষা দিতে সাইন ইন করুন'),
+      h('button', { class: 'btn big gbtn', onclick: () => signIn() }, googleIcon(), 'Google দিয়ে চালিয়ে যান')));
     return;
   }
   const { data: exam, error } = await sb.from('ex_exams').select('*').eq('id', id).maybeSingle();
@@ -67,9 +67,9 @@ async function teacherStop() {
   const code = JOIN != null ? codeFrom(JOIN) : null;
   if (!id && code) { const { data } = await sb.rpc('ex_join_info', { p_code: code }); id = data?.id || null; }
   app.append(h('div', { class: 'card center join-card gate' }, icon('lock'), h('h1', {}, 'পরীক্ষকরা পরীক্ষা দেন না'),
-    h('p', { class: 'muted' }, 'তুমি পরীক্ষক হিসেবে সাইন ইন করেছ। প্রশ্নপত্র উত্তরসহ দেখতে বা ফল দেখতে নিচের বোতাম চাপো।'),
+    h('p', { class: 'muted' }, 'আপনি পরীক্ষক হিসেবে সাইন ইন করেছেন। প্রশ্নপত্র উত্তরসহ দেখতে বা ফল দেখতে নিচের বোতাম চাপুন।'),
     h('div', { class: 'row', style: 'justify-content:center;gap:8px;flex-wrap:wrap' },
-      id ? h('a', { class: 'btn', href: `print.html?exam=${id}` }, 'প্রশ্নপত্র দেখো') : null,
+      id ? h('a', { class: 'btn', href: `print.html?exam=${id}` }, 'প্রশ্নপত্র দেখুন') : null,
       id ? h('a', { class: 'btn ghost', href: `admin.html?exam=${id}&tab=res` }, 'ফলাফল') : h('a', { class: 'btn', href: 'admin.html' }, 'পরীক্ষা পাতা'))));
 }
 
@@ -91,12 +91,12 @@ async function joinMain(user) {
     if (data?.attempt) { state.attemptId = data.attempt; state.token = data.token; keepJoin(data); return data.finished ? goResult() : startPaper(); }
     if (err && /already submitted/i.test(rawError(err))) { app.append(h('div', { class: 'card warn join-card' }, h('h2', {}, info.title), errText(err))); return; }
   }
-  if (!info.member) { app.append(h('div', { class: 'card warn join-card' }, h('h2', {}, info.title), user ? `এই পরীক্ষা শুধু “${info.community || ''}” কমিউনিটির সদস্যদের জন্য।` : 'সাইন ইন করো।',
-    user ? null : h('button', { class: 'btn big gbtn', onclick: () => signIn() }, googleIcon(), 'Google দিয়ে চালিয়ে যাও'))); return; }
+  if (!info.member) { app.append(h('div', { class: 'card warn join-card' }, h('h2', {}, info.title), user ? `এই পরীক্ষা শুধু “${info.community || ''}” কমিউনিটির সদস্যদের জন্য।` : 'সাইন ইন করুন।',
+    user ? null : h('button', { class: 'btn big gbtn', onclick: () => signIn() }, googleIcon(), 'Google দিয়ে চালিয়ে যান'))); return; }
   if (info.status !== 'published') { app.append(h('div', { class: 'card warn join-card' }, 'এই পরীক্ষা এখন বন্ধ।')); return; }
   if (!user && !info.allow_guests) {
     app.append(h('div', { class: 'card center join-card' }, h('h2', {}, info.title), h('p', { class: 'muted' }, 'এই পরীক্ষা দিতে সাইন ইন লাগবে।'),
-      h('button', { class: 'btn big gbtn', onclick: () => signIn() }, googleIcon(), 'Google দিয়ে চালিয়ে যাও')));
+      h('button', { class: 'btn big gbtn', onclick: () => signIn() }, googleIcon(), 'Google দিয়ে চালিয়ে যান')));
     return;
   }
   showIntro(async (chosen, name) => {
@@ -130,7 +130,7 @@ function showIntro(begin, askName = false) {
     const opts = e.sections.filter(s => s.group === g);
     picks[g] = new Set();
     return h('div', { class: 'card join-card' },
-      h('h2', {}, k === 1 ? 'ঐচ্ছিক বিষয় বেছে নাও' : `${bnNum(k)}টি ঐচ্ছিক বিষয় বেছে নাও`),
+      h('h2', {}, k === 1 ? 'ঐচ্ছিক বিষয় বেছে নিন' : `${bnNum(k)}টি ঐচ্ছিক বিষয় বেছে নিন`),
       h('div', { class: 'row' }, ...opts.map(s => h('label', { class: 'opt', style: 'border:1px solid var(--line)' },
         h('input', { type: k === 1 ? 'radio' : 'checkbox', name: `g_${g}`, value: s.key, onchange: ev => {
           if (k === 1) picks[g] = new Set([s.key]);
@@ -139,7 +139,7 @@ function showIntro(begin, askName = false) {
         h('span', {}, `${s.name_bn || s.name} (${bnNum(s.count)}টি প্রশ্ন)`)))));
   });
 
-  const nameInp = askName ? h('input', { type: 'text', placeholder: 'তোমার নাম', maxlength: 60, autocomplete: 'off' }) : null;
+  const nameInp = askName ? h('input', { type: 'text', placeholder: 'আপনার নাম', maxlength: 60, autocomplete: 'off' }) : null;
   const total = compulsory.reduce((n, x) => n + x.count, 0);
   const fact = (ic, t) => h('div', { class: 'fact' }, icon(ic), h('span', {}, t));
   const rules = h('div', { class: 'card join-card' },
@@ -154,9 +154,9 @@ function showIntro(begin, askName = false) {
 
   const startBtn = h('button', { class: 'btn big', onclick: async () => {
     const chosen = groups.flatMap(([g]) => [...picks[g]]);
-    for (const [g, k] of groups) if (picks[g].size !== k) { toast('ঐচ্ছিক বিষয় বেছে নাও।', 'bad'); return; }
+    for (const [g, k] of groups) if (picks[g].size !== k) { toast('ঐচ্ছিক বিষয় বেছে নিন।', 'bad'); return; }
     const name = nameInp ? nameInp.value.trim() : '';
-    if (nameInp && !name) { toast('তোমার নাম লেখো।', 'bad'); nameInp.focus(); return; }
+    if (nameInp && !name) { toast('আপনার নাম লিখুন।', 'bad'); nameInp.focus(); return; }
     startBtn.disabled = true;
     try { if (await begin(chosen, name) === 'done') return; } catch (err) { startBtn.disabled = false; toast(errText(err), 'bad'); return; }
     startPaper();
@@ -240,7 +240,7 @@ function renderPaper() {
     progress,
     h('span', { class: 'tabcount', id: 'tabcount', hidden: true }),
     h('div', { class: 'spacer' }),
-    h('button', { class: 'btn', onclick: () => askSubmit() }, 'জমা দাও'));
+    h('button', { class: 'btn', onclick: () => askSubmit() }, 'জমা দিন'));
 
   const tabs = h('div', { class: 'tabs' },
     h('button', { class: 'tab on', onclick: ev => filterSec(null, ev.target) }, 'সব'),
@@ -284,7 +284,7 @@ function writtenBox(q) {
         const { error } = await sb.rpc('ex_written_clear', { p_attempt: state.attemptId, p_token: tok(), p_question: q.id });
         if (error) return toast(errText(error), 'bad');
         state.written.delete(q.id); mine.length = 0; paint(); refreshCounts();
-      } }, 'সব সরিয়ে আবার দাও') : '');
+      } }, 'সব সরিয়ে আবার দিন') : '');
   };
   const send = async blob => {
     const wait = h('div', { class: 'w-page busy' }, h('span', { class: 'spin' })); thumbs.append(wait);
@@ -355,9 +355,9 @@ async function choose(q, i) {
 
 async function askSubmit() {
   const left = state.questions.length - doneCount();
-  const ok = await modal('জমা দেবে?',
+  const ok = await modal('জমা দেবেন?',
     h('p', {}, left > 0 ? `${bnNum(left)}টি প্রশ্নের উত্তর দেওয়া হয়নি। ` : '', 'জমা দেওয়ার পর আর উত্তর দেওয়া যাবে না।'),
-    [{ label: 'ফিরে যাও', cls: 'ghost', value: false }, { label: 'জমা দাও', value: true }]);
+    [{ label: 'ফিরে যান', cls: 'ghost', value: false }, { label: 'জমা দিন', value: true }]);
   if (ok) finish(false);
 }
 

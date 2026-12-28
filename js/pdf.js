@@ -17,9 +17,9 @@ function build(spec) {
       h('span', {}, new Date().toLocaleDateString(en ? 'en-GB' : 'bn-BD', { day: 'numeric', month: 'long', year: 'numeric' })),
       spec.score != null ? h('span', {}, `${t('নম্বর', 'Score')}: ${num(spec.score)}`) : null,
       spec.right != null ? h('span', {}, `${t('সঠিক', 'Correct')} ${num(spec.right)} · ${t('ভুল', 'Wrong')} ${num(spec.wrong)} · ${t('উত্তর নেই', 'Not answered')} ${num(spec.skipped)}`) : null),
-    h('p', { class: 'pp-inst' }, spec.keyHidden
-      ? t('সঠিক উত্তর এখনো প্রকাশ হয়নি; এখানে প্রশ্ন আর তোমার উত্তর আছে।', 'The answer key is not out yet; this has the questions and your answers.')
-      : t('✓ সঠিক উত্তর · ✗ তোমার ভুল উত্তর · প্রতিটি প্রশ্নের নিচে ব্যাখ্যা', '✓ right answer · ✗ your wrong answer · explanation under each question'))));
+    h('p', { class: 'pp-inst' }, spec.inst ? spec.inst : spec.keyHidden
+      ? t('সঠিক উত্তর এখনো প্রকাশ হয়নি; এখানে প্রশ্ন আর আপনার উত্তর আছে।', 'The answer key is not out yet; this has the questions and your answers.')
+      : t('✓ সঠিক উত্তর · ✗ আপনার ভুল উত্তর · প্রতিটি প্রশ্নের নিচে ব্যাখ্যা', '✓ right answer · ✗ your wrong answer · explanation under each question'))));
   const keyRows = [];
   for (const g of spec.groups) {
     const body = h('div', { class: 'pp-body' });
@@ -34,12 +34,12 @@ function build(spec) {
           h('div', {}, it.body ? mathEl('div', { class: 'qbody' }, it.body) : null, it.img ? h('img', { src: it.img, alt: '' }) : null)),
         opts.length ? h('div', { class: 'pp-opts' }, ...opts.map((o, i) => {
           const ok = known && i === it.correct, bad = it.choice === i && !(known && i === it.correct);
-          return h('div', { class: ok ? 'pp-ok' : bad ? 'pp-bad' : '' }, h('span', { class: 'pp-l' }, `(${L[i]})`), ' ', mathEl('span', {}, o || ''), ok ? ' ✓' : bad && known ? ' ✗' : bad ? ` ${t('(তোমার)', '(yours)')}` : '');
+          return h('div', { class: ok ? 'pp-ok' : bad ? 'pp-bad' : '' }, h('span', { class: 'pp-l' }, `(${L[i]})`), ' ', mathEl('span', {}, o || ''), ok ? ' ✓' : bad && known ? ' ✗' : bad ? ` ${t('(আপনার)', '(yours)')}` : '');
         })) : null,
         h('div', { class: 'pp-ans' },
           known ? `${t('উত্তর', 'Answer')}: (${L[it.correct]})` : null,
           known && it.choice !== undefined ? ' · ' : null,
-          it.choice === undefined ? null : it.choice == null ? t('তুমি উত্তর দাওনি', 'Not answered') : `${t('তোমার উত্তর', 'Your answer')}: (${L[it.choice]})`),
+          it.choice === undefined ? null : it.choice == null ? t('আপনি উত্তর দেননি', 'Not answered') : `${t('আপনার উত্তর', 'Your answer')}: (${L[it.choice]})`),
         known && (it.x || '').trim() ? h('div', { class: 'pp-x' }, h('b', {}, `${t('ব্যাখ্যা', 'Explanation')}: `), mathEl('span', {}, it.x)) : null,
         it.src ? h('div', { class: 'pp-src' }, it.src) : null));
       if (known) keyRows.push(`${num(it.n)}. ${L[it.correct]}`);

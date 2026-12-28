@@ -51,7 +51,7 @@ export function shareCard(ed, onSaved) {
     catch { linkSheet(link); }
   };
   const share = async () => {
-    if (navigator.share) { try { await navigator.share({ title: e.title, text: `${e.title} পরীক্ষা দাও:`, url: link }); } catch { /* closed */ } }
+    if (navigator.share) { try { await navigator.share({ title: e.title, text: `${e.title} পরীক্ষা দিন:`, url: link }); } catch { /* closed */ } }
     else copy();
   };
   const guests = h('input', { type: 'checkbox', checked: e.allow_guests !== false, onchange: ev => save({ allow_guests: ev.target.checked }) });
@@ -63,7 +63,7 @@ export function shareCard(ed, onSaved) {
       h('div', { class: 'sharebox' }, h('code', {}, link), h('button', { class: 'btn small ghost', onclick: copy }, 'কপি')),
       h('div', { class: 'lab-row' },
         h('span', { class: 'small muted' }, 'কোড: ', h('b', {}, e.share_code)),
-        h('button', { class: 'btn small', onclick: share }, 'গ্রুপে পাঠাও')),
+        h('button', { class: 'btn small', onclick: share }, 'গ্রুপে পাঠান')),
       e.status !== 'published' ? h('div', { class: 'small muted' }, 'প্রকাশ করলে লিংক চালু হবে।') : null));
 }
 
@@ -96,11 +96,11 @@ export function resultsDash(ed) {
       h('div', { class: 'stat' }, h('b', {}, scores.length ? bnNum(fmtMarks(Math.max(...scores))) : '—'), h('span', {}, 'সর্বোচ্চ')),
       h('div', { class: 'stat' }, h('b', {}, scores.length ? bnNum(fmtMarks(Math.round(avg * 100) / 100)) : '—'), h('span', {}, 'গড়')),
       h('div', { class: 'stat' }, h('b', { style: flagged ? 'color:var(--bad)' : '' }, bnNum(flagged)), h('span', {}, 'ট্যাব বদলেছে'))));
-    const search = h('input', { type: 'search', placeholder: 'নাম খোঁজো', value: filter, oninput: ev => paint(ev.target.value) });
+    const search = h('input', { type: 'search', placeholder: 'নাম খুঁজুন', value: filter, oninput: ev => paint(ev.target.value) });
     body.append(h('div', { class: 'res-tools' }, search,
       h('button', { class: 'btn small', onclick: () => downloadCsv(ed.exam, rows) }, 'CSV'),
       h('button', { class: 'btn small ghost', onclick: () => printSheet(ed.exam, rows) }, 'র‍্যাঙ্কশিট (PDF)'),
-      ed.qs.some(q => q.qtype === 'written') ? h('a', { class: 'btn small', href: `check.html?exam=${ed.exam.id}` }, 'খাতা দেখো') : null,
+      ed.qs.some(q => q.qtype === 'written') ? h('a', { class: 'btn small', href: `check.html?exam=${ed.exam.id}` }, 'খাতা দেখুন') : null,
       h('button', { class: 'btn small ghost', onclick: load }, 'রিফ্রেশ')));
     const list = h('div', {});
     body.append(list);
@@ -127,11 +127,11 @@ export function resultsDash(ed) {
         r.finished_at ? h('a', { href: `result.html?attempt=${r.attempt_id}` }, 'উত্তরপত্র') : null,
         r.finished_at && !r.guest ? h('button', { class: 'linkbtn', onclick: () => remark(r) }, 'মন্তব্য') : null,
         h('button', { class: 'linkbtn', onclick: async () => {
-          if (!await ask('আবার দিতে দেবে?', `${r.name || 'এই পরীক্ষার্থী'}-র আগের উত্তর আর নম্বর চিরতরে মুছে যাবে, ফেরানো যাবে না।`, 'হ্যাঁ, মুছে দাও', { danger: true })) return;
+          if (!await ask('আবার দিতে দেবেন?', `${r.name || 'এই পরীক্ষার্থী'}-র আগের উত্তর আর নম্বর চিরতরে মুছে যাবে, ফেরানো যাবে না।`, 'হ্যাঁ, মুছে দিন', { danger: true })) return;
           const { error } = await sb.rpc('ex_reset_attempt', { p_attempt: r.attempt_id });
           if (error) return toast(errText(error), 'bad');
           toast('আবার দিতে পারবে', 'good'); load();
-        } }, 'আবার দিতে দাও')));
+        } }, 'আবার দিতে দিন')));
   }
   return card;
 }
@@ -144,7 +144,7 @@ function remark(r) {
     if (!t.value.trim()) return t.focus();
     const { error } = await sb.rpc('ex_remark_send', { p_attempt: r.attempt_id, p_body: t.value.trim() });
     if (error) return toast(errText(error), 'bad'); close(); toast('পাঠানো হয়েছে', 'good');
-  } }, 'পাঠাও')))); t.focus();
+  } }, 'পাঠান')))); t.focus();
 }
 
 const csvCell = v => { let s = v == null ? '' : String(v); if (typeof v === 'string' && /^[=+\-@\t]/.test(s)) s = `'${s}`; return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
@@ -200,7 +200,7 @@ export function questionLab(ed, add) {
   const WAYS = [
     ['bank', 'bank', 'ব্যাংক থেকে', 'বিগত বছরের আসল প্রশ্ন, অধ্যায় বেছে'],
     ['ai', 'spark', 'Othoi AI', 'অধ্যায় দিলে নতুন প্রশ্ন বানিয়ে দেবে'],
-    ['write', 'pen', 'নিজে লেখো', 'একটা একটা করে প্রশ্ন টাইপ করো'],
+    ['write', 'pen', 'নিজে লিখুন', 'একটা একটা করে প্রশ্ন টাইপ করুন'],
     ['vary', 'rotate', 'বদলে নতুন', 'ব্যাংকের প্রশ্ন একটু বদলে নতুন'],
     ['note', 'notebook', 'নোট থেকে', 'ক্লাস নোটের ছবি বা PDF থেকে'],
   ];
@@ -213,7 +213,7 @@ export function questionLab(ed, add) {
     h('span', { class: 'lw-i' }, icon(ic)), h('span', { class: 'lw-t' }, h('b', {}, t), h('span', {}, d)))));
   const head = h('div', { class: 'lab-head' });
   const card = h('div', { class: 'card lab-card' },
-    h('div', { class: 'lab-top' }, h('h3', {}, 'প্রশ্ন যোগ করো'), progress), picker, head, pane);
+    h('div', { class: 'lab-top' }, h('h3', {}, 'প্রশ্ন যোগ করুন'), progress), picker, head, pane);
 
   const secSelect = () => h('select', {}, ...secs.map(s => h('option', { value: s.key }, s.name_bn || s.name)));
   const levelSeg = () => h('div', { class: 'lab-row' }, h('span', { class: 'small muted' }, 'লেভেল'),
@@ -257,7 +257,7 @@ export function questionLab(ed, add) {
     let fig = null;
     const figBox = h('div', { class: 'lab-fig' });
     const file = h('input', { type: 'file', accept: 'image/*', class: 'hidden', onchange: () => { if (file.files[0]) setFig(file.files[0]); file.value = ''; } });
-    const setFig = b => { fig = b; figBox.replaceChildren(...(b ? [h('img', { src: URL.createObjectURL(b), alt: '' }), h('button', { class: 'btn ghost small', onclick: () => setFig(null) }, 'সরাও')] : [])); };
+    const setFig = b => { fig = b; figBox.replaceChildren(...(b ? [h('img', { src: URL.createObjectURL(b), alt: '' }), h('button', { class: 'btn ghost small', onclick: () => setFig(null) }, 'সরান')] : [])); };
     const want = h('input', { type: 'text', placeholder: 'চিত্রের বর্ণনা, যেমন: 6Ω ও 3Ω সমান্তরালে' });
     const draw = h('button', { class: 'btn ghost', onclick: async () => {
       if (!want.value.trim()) return want.focus();
@@ -266,7 +266,7 @@ export function questionLab(ed, add) {
         const out = await callHelper({ mode: 'make', exam_id: ed.exam.id, sections: secs.map(s => ({ key: s.key, name: s.name })), count: 1,
           text: `Write one MCQ whose figure is exactly this, and draw that figure in diagram_svg: ${want.value.trim()}` });
         const png = out.questions?.[0]?.diagram_svg ? await svgToPng(out.questions[0].diagram_svg) : null;
-        if (!png) throw new Error('চিত্রটি আঁকা যায়নি। অন্যভাবে লেখো।');
+        if (!png) throw new Error('চিত্রটি আঁকা যায়নি। অন্যভাবে লিখুন।');
         setFig(png);
       } catch (err) { toast(errText(err), 'bad'); }
       finally { draw.disabled = false; draw.textContent = 'AI আঁকুক'; }
@@ -274,13 +274,13 @@ export function questionLab(ed, add) {
     const optBox = h('div', { class: 'lab-opts' }, ...opts.map((o, i) => h('div', { class: 'lab-opt' }, marks[i], o.box)));
     return [h('div', { class: 'lab-row' }, kind, sel), body.box, optBox, fullRow,
       h('details', { class: 'plain' }, h('summary', {}, 'চিত্র'), h('div', { class: 'stack' },
-        h('div', { class: 'lab-row' }, h('button', { class: 'btn ghost', onclick: () => file.click() }, 'ছবি দাও'), file), h('div', { class: 'lab-row' }, want, draw), figBox)),
+        h('div', { class: 'lab-row' }, h('button', { class: 'btn ghost', onclick: () => file.click() }, 'ছবি দিন'), file), h('div', { class: 'lab-row' }, want, draw), figBox)),
       sol.box,
       h('button', { class: 'btn', onclick: () => {
-        if ((!body.el.value.trim() && !fig) || (!written && opts.some(o => !o.el.value.trim()))) return toast(written ? 'প্রশ্নটি লেখো।' : 'প্রশ্ন আর চারটি অপশন লেখো।', 'bad');
+        if ((!body.el.value.trim() && !fig) || (!written && opts.some(o => !o.el.value.trim()))) return toast(written ? 'প্রশ্নটি লিখুন।' : 'প্রশ্ন আর চারটি অপশন লিখুন।', 'bad');
         add([{ section_key: sel.value, body: body.el.value.trim(), options: written ? [] : opts.map(o => o.el.value.trim()), correct: written ? null : right, ...(written ? { qtype: 'written', marks: Math.max(0.25, Number(full.value) || 1) } : {}), explanation: sol.el.value.trim(), blob: fig, origin: 'own' }]);
         body.clear(); sol.clear(); opts.forEach(o => o.clear()); setFig(null); want.value = ''; body.el.focus();
-      } }, 'যোগ করো')];
+      } }, 'যোগ করুন')];
   }
 
   function bankPane() {
@@ -322,10 +322,10 @@ export function questionLab(ed, add) {
         ...(q.svg ? { blob: await svgToPng(q.svg), drawn: true } : { image_url: q.img || null }) }))));
       info.textContent = `${bnNum(chosen.length)}টি প্রশ্ন যোগ হয়েছে (ব্যাংকে ছিল ${bnNum(pool.length)}টি)।`;
     };
-    return [h('div', { class: 'lab-row' }, sel, uni), h('div', { class: 'lab-note' }, 'অধ্যায় বাছো (না বাছলে সব অধ্যায়)'), ch.el,
+    return [h('div', { class: 'lab-row' }, sel, uni), h('div', { class: 'lab-note' }, 'অধ্যায় বাছুন (না বাছলে সব অধ্যায়)'), ch.el,
       h('div', { class: 'lab-row' }, h('span', { class: 'small muted' }, 'কয়টি'), n), levelSeg(),
       h('div', { class: 'lab-row' },
-        h('button', { class: 'btn ghost', onclick: () => take(false) }, 'র‍্যান্ডম নাও'),
+        h('button', { class: 'btn ghost', onclick: () => take(false) }, 'র‍্যান্ডম নিন'),
         h('button', { class: 'btn', onclick: () => take(true) }, 'AI বেছে দিক')),
       info];
   }
@@ -343,22 +343,22 @@ export function questionLab(ed, add) {
         if (!pool.length) throw new Error('এই বাছাইয়ে ব্যাংকে প্রশ্ন নেই।');
         const out = await callHelper({ mode: 'vary', level, exam_id: ed.exam.id, questions: pool.map(q => ({ s: q.s, ch: q.ch, q: q.q, o: q.o })) });
         const old = new Set(pool.map(q => q.q.replace(/\s+/g, ''))), qs = (out.questions || []).filter(q => !old.has(q.q.replace(/\s+/g, '')));
-        if (!qs.length) throw new Error('AI কোনো প্রশ্ন দেয়নি। আবার চেষ্টা করো।');
+        if (!qs.length) throw new Error('AI কোনো প্রশ্ন দেয়নি। আবার চেষ্টা করুন।');
         add(qs.map(q => ({ section_key: sel.value, body: q.q, options: q.o, correct: q.a, explanation: q.x, origin: 'ai' }))); info.textContent = `${bnNum(qs.length)}টি নতুন প্রশ্ন যোগ হয়েছে।`;
       } catch (e) { info.textContent = errText(e); toast(errText(e), 'bad'); }
       btn.disabled = false;
-    } }, 'বদলে নতুন বানাও');
-    return [sel, h('div', { class: 'lab-note' }, 'অধ্যায় বাছো (না বাছলে সব অধ্যায়)'), ch.el, h('div', { class: 'lab-row' }, h('span', { class: 'small muted' }, 'কয়টি (১৫ পর্যন্ত)'), n), levelSeg(), btn, info];
+    } }, 'বদলে নতুন বানান');
+    return [sel, h('div', { class: 'lab-note' }, 'অধ্যায় বাছুন (না বাছলে সব অধ্যায়)'), ch.el, h('div', { class: 'lab-row' }, h('span', { class: 'small muted' }, 'কয়টি (১৫ পর্যন্ত)'), n), levelSeg(), btn, info];
   }
 
   // Questions from the examiner's own class note (PDF or photos), for topics the past papers don't cover.
   function notePane() {
     const sel = secSelect(), info = h('div', { class: 'lab-note' }), files = [], names = h('div', { class: 'filechips' });
     const n = h('input', { type: 'number', min: 1, max: 30, value: 10, 'aria-label': 'কয়টি' });
-    const paint = () => names.replaceChildren(...files.map((f, i) => h('span', { class: 'filechip' }, f.name, h('button', { 'aria-label': 'সরাও', onclick: () => { files.splice(i, 1); paint(); } }, '✕'))));
+    const paint = () => names.replaceChildren(...files.map((f, i) => h('span', { class: 'filechip' }, f.name, h('button', { 'aria-label': 'সরান', onclick: () => { files.splice(i, 1); paint(); } }, '✕'))));
     const file = h('input', { type: 'file', accept: 'image/*,application/pdf', multiple: true, class: 'hidden', onchange: () => { files.push(...file.files); file.value = ''; paint(); } });
     const btn = h('button', { class: 'btn', onclick: async () => {
-      if (!files.length) return toast('আগে নোটের ছবি বা PDF দাও।', 'bad');
+      if (!files.length) return toast('আগে নোটের ছবি বা PDF দিন।', 'bad');
       btn.disabled = true; info.textContent = 'নোট পড়া হচ্ছে…';
       try {
         const { renderPages } = await import('./reader.js'), pages = await renderPages(files, { maxPages: 18 });
@@ -371,12 +371,12 @@ export function questionLab(ed, add) {
           const out = await callHelper({ mode: 'note', level, count: share, subject: subjOf(secs.find(s => s.key === sel.value) || {}) || '', exam_id: ed.exam.id, images: part.map(p => ({ mime: 'image/jpeg', data: canvasToJpeg(p.canvas) })) });
           got.push(...(out.questions || []));
         }
-        if (!got.length) throw new Error('নোট থেকে প্রশ্ন বানানো যায়নি। আরও স্পষ্ট ছবি দাও।');
+        if (!got.length) throw new Error('নোট থেকে প্রশ্ন বানানো যায়নি। আরও স্পষ্ট ছবি দিন।');
         add(got.map(q => ({ section_key: sel.value, body: q.q, options: q.o, correct: q.a, explanation: q.x, origin: 'ai', source: 'ক্লাস নোট' }))); info.textContent = `${bnNum(got.length)}টি প্রশ্ন যোগ হয়েছে।${pages.cut ? ' প্রথম ১৮ পাতা পড়া হয়েছে।' : ''}`;
       } catch (e) { info.textContent = errText(e); toast(errText(e), 'bad'); }
       btn.disabled = false;
-    } }, 'প্রশ্ন বানাও');
-    return [sel, file, h('button', { class: 'btn ghost', onclick: () => file.click() }, 'ছবি / PDF দাও'), names, h('div', { class: 'lab-row' }, h('span', { class: 'small muted' }, 'কয়টি (৩০ পর্যন্ত)'), n), levelSeg(), btn, info];
+    } }, 'প্রশ্ন বানান');
+    return [sel, file, h('button', { class: 'btn ghost', onclick: () => file.click() }, 'ছবি / PDF দিন'), names, h('div', { class: 'lab-row' }, h('span', { class: 'small muted' }, 'কয়টি (৩০ পর্যন্ত)'), n), levelSeg(), btn, info];
   }
 
   function aiPane() {
@@ -398,13 +398,13 @@ export function questionLab(ed, add) {
       try {
         const out = await callHelper({ mode: 'paper', exam_id: ed.exam.id, level, qtype, uni: ed.exam.title, want: [{ s: subj, n: want, chapters }], examples });
         const qs = out.questions || [];
-        if (!qs.length) throw new Error('AI কোনো প্রশ্ন দেয়নি। আবার চেষ্টা করো।');
+        if (!qs.length) throw new Error('AI কোনো প্রশ্ন দেয়নি। আবার চেষ্টা করুন।');
         add(qs.map(q => ({ section_key: sel.value, body: q.q, options: q.o, correct: q.a, explanation: q.x || '', origin: 'ai' })));
         info.textContent = `${bnNum(qs.length)}টি নতুন প্রশ্ন যোগ হয়েছে।`;
       } catch (err) { info.textContent = errText(err); toast(errText(err), 'bad'); }
       finally { clearInterval(tick); btn.disabled = false; }
-    } }, 'AI দিয়ে বানাও');
-    return [sel, h('div', { class: 'lab-note' }, 'অধ্যায় বাছো (না বাছলে পুরো সিলেবাস)'), ch.el,
+    } }, 'AI দিয়ে বানান');
+    return [sel, h('div', { class: 'lab-note' }, 'অধ্যায় বাছুন (না বাছলে পুরো সিলেবাস)'), ch.el,
       h('div', { class: 'lab-row' }, h('span', { class: 'small muted' }, 'কয়টি (১৫ পর্যন্ত)'), n), levelSeg(),
       h('div', { class: 'lab-row' }, h('span', { class: 'small muted' }, 'ধরন'), seg(QTYPES, qtype, v => { qtype = v; })), btn, info];
   }

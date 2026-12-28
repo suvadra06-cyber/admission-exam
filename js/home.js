@@ -28,7 +28,7 @@ function authScreen() {
         h('h1', { class: 'auth-name' }, 'othoi', h('small', { class: 'ver' }, `v${APP_VERSION}`)),
         h('p', { class: 'auth-tag' }, 'প্রতিটি দাগে ', h('em', {}, 'এক ধাপ এগিয়ে')),
         h('div', { class: 'auth-card' },
-          h('button', { class: 'btn big gbtn', onclick: () => signIn() }, googleIcon(), 'Google দিয়ে চালিয়ে যাও'),
+          h('button', { class: 'btn big gbtn', onclick: () => signIn() }, googleIcon(), 'Google দিয়ে চালিয়ে যান'),
           h('div', { class: 'auth-or' }, 'পরীক্ষার কোড আছে?'), codeBox()))));
 }
 
@@ -37,7 +37,7 @@ function roleScreen(profile) {
     btn.disabled = true;
     const { data, error } = await sb.rpc('ex_choose_role', { p_role: role });
     if (error) { btn.disabled = false; return toast(errText(error), 'bad'); }
-    if (role === 'examiner') toast(data === 'examiner' ? 'তুমি এখন পরীক্ষক।' : 'অনুরোধ পাঠানো হয়েছে। অনুমোদন পেলে জানতে পারবে।', 'good');
+    if (role === 'examiner') toast(data === 'examiner' ? 'আপনি এখন পরীক্ষক।' : 'অনুরোধ পাঠানো হয়েছে। অনুমোদন পেলে জানতে পারবেন।', 'good');
     setTimeout(() => { location.href = role === 'examiner' && data === 'examiner' ? 'admin.html' : 'index.html'; }, 700);
   };
   const first = (profile?.full_name || '').split(' ')[0];
@@ -50,7 +50,7 @@ function roleScreen(profile) {
     h('div', { class: 'auth-card solo' },
       logoMark('auth-logo'),
       h('h1', { class: 'auth-hi' }, first ? `স্বাগতম, ${first}` : 'স্বাগতম'),
-      h('p', { class: 'muted' }, 'তুমি কে?'),
+      h('p', { class: 'muted' }, 'আপনি কে?'),
       h('div', { class: 'roles' },
         opt('examinee', 'cap', 'শিক্ষার্থী', 'পরীক্ষা দেবো'),
         opt('examiner', 'pen', 'পরীক্ষক', 'পরীক্ষা নেবো'))));
@@ -70,16 +70,17 @@ async function main() {
   // the owner can look at the students' home (suggestions, exams) without being able to sit anything
   const peek = profile?.role === 'owner' && qparam('view') === 'student';
   if (isExaminer(profile) && !peek) return teacherHome(user, profile, first);
-  if (peek) app.append(h('div', { class: 'card notice' }, 'তুমি শিক্ষার্থীর চোখে হোম দেখছ। ', h('a', { href: 'index.html' }, 'নিজের হোমে ফেরো')));
+  if (peek) app.append(h('div', { class: 'card notice' }, 'আপনি শিক্ষার্থীর চোখে হোম দেখছেন। ', h('a', { href: 'index.html' }, 'নিজের হোমে ফিরুন')));
   const streak = h('a', { class: 'streak hidden', href: 'me.html' }, icon('flame'), h('b', {}));
   const hour = new Date().getHours(), greet = hour < 12 ? 'সুপ্রভাত' : hour < 17 ? 'শুভ দুপুর' : hour < 20 ? 'শুভ সন্ধ্যা' : 'শুভ রাত্রি';
-  app.append(h('div', { class: 'hello hero' }, h('div', { class: 'hero-t' }, h('span', { class: 'hero-k' }, greet), h('h1', {}, first ? `হ্যালো, ${first}` : 'হ্যালো'), h('p', { class: 'hero-sub' }, 'আজ কোন অধ্যায় ঝালিয়ে নেবে?')), streak));
+  app.append(h('div', { class: 'hello hero' }, h('div', { class: 'hero-t' }, h('span', { class: 'hero-k' }, greet), h('h1', {}, first ? `হ্যালো, ${first}` : 'হ্যালো'), h('p', { class: 'hero-sub' }, 'আজ কোন অধ্যায় ঝালিয়ে নেবেন?')), streak));
   const progressP = sb.rpc('ex_my_progress').then(({ data }) => data, () => null);
   progressP.then(data => { if (data?.streak) { streak.lastChild.textContent = `${bnNum(data.streak)} দিন`; streak.classList.remove('hidden'); } });
   const tile = (cls, href, ic, t) => h('a', { class: `tile ${cls}`, href }, h('span', { class: 'ti' }, icon(ic)), h('b', {}, t));
   app.append(h('div', { class: 'tiles' },
-    tile('v', 'practice.html?mode=quick', 'bolt', 'দ্রুত পরীক্ষা'), tile('m', 'practice.html?mode=custom', 'sliders', 'নিজের মতো'),
-    tile('s', 'practice.html', 'cap', 'বিশ্ববিদ্যালয়'), tile('p', 'doubt.html', 'help', 'প্রশ্ন জিজ্ঞাসা')));
+    tile('v', 'practice.html?mode=quick', 'bolt', 'দ্রুত পরীক্ষা'), tile('m', 'practice.html?mode=chapter', 'list', 'অধ্যায়ভিত্তিক পরীক্ষা'),
+    tile('s', 'practice.html#bank', 'bank', 'প্রশ্নব্যাংক'), tile('p', 'practice.html?mode=custom', 'sliders', 'নিজের মতো পরীক্ষা'),
+    tile('m', 'practice.html?mode=mistakes', 'notebook', 'ভুলের খাতা'), tile('s', 'doubt.html', 'help', 'প্রশ্ন জিজ্ঞাসা')));
 
   const suggBox = h('div', {});
   app.append(suggBox);
@@ -107,7 +108,7 @@ async function main() {
   suggestions(suggBox, exams, byExam, progressP).catch(() => {});
 
   const grid = h('div', { class: 'exam-grid' });
-  app.append(h('div', { class: 'sec-h' }, h('h2', {}, 'পরীক্ষা')), grid);
+  app.append(h('div', { class: 'sec-h' }, h('h2', {}, 'লাইভ পরীক্ষা')), grid);
   if (!exams.length) grid.append(h('div', { class: 'empty' }, h('p', {}, 'এখন কোনো পরীক্ষা খোলা নেই।')));
 
   for (const e of exams) {
@@ -117,8 +118,8 @@ async function main() {
     const href = e.visibility !== 'public' ? `join.html?c=${e.share_code}` : `exam.html?id=${e.id}`;
     let action;
     if (a && a.finished_at) action = h('a', { class: 'btn ghost', href: `result.html?attempt=${a.id}` }, `ফল: ${bnNum(fmtMarks(a.score))}`);
-    else if (a) action = h('a', { class: 'btn', href }, 'চালিয়ে যাও');
-    else if (e.status === 'published') action = h('a', { class: 'btn', href }, 'শুরু করো');
+    else if (a) action = h('a', { class: 'btn', href }, 'চালিয়ে যান');
+    else if (e.status === 'published') action = h('a', { class: 'btn', href }, 'শুরু করুন');
     else action = h('span', { class: 'badge gray' }, 'বন্ধ');
     grid.append(h('div', { class: 'card exam-card' },
       h('div', {}, e.format_id && fmt[e.format_id] ? h('span', { class: 'badge' }, fmt[e.format_id].name_bn || fmt[e.format_id].name) : null,
@@ -155,11 +156,11 @@ async function suggestions(box, exams, byExam, progressP) {
     const share = Math.max(...unis.map(k => (uniW[k] || 0) / (total || 1)));
     const k = unis.find(x => uniW[x]) || unis[0];
     pool.push({ w: 1 + 8 * share + (s.year >= 2024 ? 0.5 : 0), href: `practice.html?set=${encodeURIComponent(s.id)}`, title: s.label, tag: UNIS[k].short,
-      why: uniW[k] && top[0] === k ? 'তুমি সবচেয়ে বেশি এটার প্রস্তুতি নিচ্ছ' : uniW[k] ? 'তোমার প্রস্তুতির বিশ্ববিদ্যালয়' : 'বিগত বছরের প্রশ্ন' });
+      why: uniW[k] && top[0] === k ? 'আপনি সবচেয়ে বেশি এটার প্রস্তুতি নিচ্ছ' : uniW[k] ? 'আপনার প্রস্তুতির বিশ্ববিদ্যালয়' : 'বিগত বছরের প্রশ্ন' });
   }
   for (const e of exams || []) {
     if (byExam[e.id] || e.status !== 'published') continue;
-    pool.push({ w: 6, href: e.visibility !== 'public' ? `join.html?c=${e.share_code}` : `exam.html?id=${e.id}`, title: e.title, tag: e.live ? 'লাইভ' : 'মডেল টেস্ট', why: 'নতুন পরীক্ষা, এখনো দাওনি' });
+    pool.push({ w: 6, href: e.visibility !== 'public' ? `join.html?c=${e.share_code}` : `exam.html?id=${e.id}`, title: e.title, tag: e.live ? 'লাইভ' : 'মডেল টেস্ট', why: 'নতুন পরীক্ষা, এখনো দেননি' });
   }
   // weakest chapters: at least 4 answers and under half right
   const sum = {};
@@ -168,11 +169,11 @@ async function suggestions(box, exams, byExam, progressP) {
   const fixed = [];
   // a full model test in the real pattern of the university they prepare for most, made from the bank for them
   const mu = top.find(k => sets.some(s => s.uni === k || s.pattern?.also?.includes(k))) || Object.keys(UNIS).find(k => sets.some(s => s.uni === k));
-  if (mu) fixed.push({ href: `practice.html?mode=model&uni=${mu}`, title: `${UNIS[mu].short} পূর্ণ মডেল টেস্ট`, tag: 'Othoi AI Special Model Test', why: weak.length ? 'তোমার দুর্বল অধ্যায় আর নতুন প্রশ্ন মিলিয়ে' : 'আসল পরীক্ষার মতো, নতুন প্রশ্ন আগে' });
+  if (mu) fixed.push({ href: `practice.html?mode=model&uni=${mu}`, title: `${UNIS[mu].short} পূর্ণ মডেল টেস্ট`, tag: 'Othoi AI Special Model Test', why: weak.length ? 'আপনার দুর্বল অধ্যায় আর নতুন প্রশ্ন মিলিয়ে' : 'আসল পরীক্ষার মতো, নতুন প্রশ্ন আগে' });
   // the newest Othoi AI model test (MT-1, MT-2, ...) of that university that they haven't taken yet
   const mtNum = s => Number(s.id.split('-').pop()) || 0;
   const mt = mu && sets.filter(s => /^othoi-mt-/.test(s.id) && s.uni === mu && !done.has(s.id)).sort((a, b) => mtNum(b) - mtNum(a))[0];
-  if (mt) { fixed.push({ href: `practice.html?set=${encodeURIComponent(mt.id)}`, title: `${UNIS[mu].short}: ${mt.label}`, tag: 'Othoi AI', why: 'Othoi AI-এর নতুন মডেল টেস্ট, এখনো দাওনি' }); for (let i = pool.length - 1; i >= 0; i--) if (pool[i].href === fixed.at(-1).href) pool.splice(i, 1); }
+  if (mt) { fixed.push({ href: `practice.html?set=${encodeURIComponent(mt.id)}`, title: `${UNIS[mu].short}: ${mt.label}`, tag: 'Othoi AI', why: 'Othoi AI-এর নতুন মডেল টেস্ট, এখনো দেননি' }); for (let i = pool.length - 1; i >= 0; i--) if (pool[i].href === fixed.at(-1).href) pool.splice(i, 1); }
   if (weak.length) fixed.push({ href: `practice.html?mode=custom&ch=${weak.join(',')}`, title: weak.map(c => CHAPTER_NAME[c]).join(', '), tag: 'দুর্বল অধ্যায়', why: 'এখানে অর্ধেকের কম সঠিক হয়েছে' });
   else if ((prog?.mistakes || 0) >= 5) fixed.push({ href: 'practice.html?mode=mistakes', title: 'ভুলের খাতা', tag: `${bnNum(prog.mistakes)}টি প্রশ্ন`, why: 'আগে ভুল হওয়া প্রশ্ন আবার' });
 
@@ -180,7 +181,7 @@ async function suggestions(box, exams, byExam, progressP) {
     const picked = pool.map(x => ({ x, k: Math.random() ** (1 / x.w) })).sort((a, b) => b.k - a.k).slice(0, 4 - fixed.length).map(o => o.x);
     const items = [...fixed, ...picked];
     if (!items.length) { box.replaceChildren(); return; }
-    box.replaceChildren(h('div', { class: 'sec-h' }, h('h2', {}, 'তোমার জন্য'), h('button', { class: 'btn ghost small', onclick: draw, 'aria-label': 'আরও দেখাও' }, icon('rotate'))),
+    box.replaceChildren(h('div', { class: 'sec-h' }, h('h2', {}, 'আপনার জন্য'), h('button', { class: 'btn ghost small', onclick: draw, 'aria-label': 'আরও দেখান' }, icon('rotate'))),
       h('div', { class: 'sugg-grid' }, ...items.map(it => h('a', { class: 'card sugg', href: it.href },
         h('span', { class: 'badge' }, it.tag), h('b', {}, it.title), h('span', { class: 'small muted' }, it.why)))));
   };
@@ -191,13 +192,13 @@ async function suggestions(box, exams, byExam, progressP) {
 // Teachers set, run and mark exams, so their home is about their exams, not about taking any.
 async function teacherHome(user, profile, first) {
   const admin = isAdmin(profile), owner = profile.role === 'owner';
-  app.append(h('div', { class: 'hello hero t' }, h('div', { class: 'hero-t' }, h('span', { class: 'hero-k' }, { owner: 'মালিক', admin: 'অ্যাডমিন' }[profile.role] || 'পরীক্ষক'), h('h1', {}, first ? `হ্যালো, ${first}` : 'হ্যালো'), h('p', { class: 'hero-sub' }, 'পরীক্ষা বানাও, চালাও আর ফল দেখো এক জায়গায়।'))));
+  app.append(h('div', { class: 'hello hero t' }, h('div', { class: 'hero-t' }, h('span', { class: 'hero-k' }, { owner: 'মালিক', admin: 'অ্যাডমিন' }[profile.role] || 'পরীক্ষক'), h('h1', {}, first ? `হ্যালো, ${first}` : 'হ্যালো'), h('p', { class: 'hero-sub' }, 'পরীক্ষা বানান, চালান আর ফল দেখুন এক জায়গায়।'))));
   const tile = (cls, href, ic, t) => h('a', { class: `tile ${cls}`, href }, h('span', { class: 'ti' }, icon(ic)), h('b', {}, t));
   app.append(h('div', { class: 'tiles' },
     tile('v', 'admin.html?new=1', 'pen', 'নতুন পরীক্ষা'), tile('m', 'admin.html', 'grid', admin ? 'সব পরীক্ষা' : 'আমার পরীক্ষা'),
     tile('s', 'community.html', 'people', 'কমিউনিটি'), admin ? tile('p', 'bank.html', 'bank', 'প্রশ্নব্যাংক') : tile('p', 'doubt.html', 'help', 'প্রশ্ন জিজ্ঞাসা')));
   await notices();
-  if (owner) { app.append(h('div', { class: 'row', style: 'margin:-2px 0 4px' }, h('a', { class: 'btn ghost small', href: 'index.html?view=student' }, icon('eye'), h('span', {}, 'শিক্ষার্থীরা হোমে কী দেখে, দেখো')))); ownerFeed(); }
+  if (owner) { app.append(h('div', { class: 'row', style: 'margin:-2px 0 4px' }, h('a', { class: 'btn ghost small', href: 'index.html?view=student' }, icon('eye'), h('span', {}, 'শিক্ষার্থীরা হোমে কী দেখে, দেখুন')))); ownerFeed(); }
   let q = sb.from('ex_exams').select('id, title, status, live, starts_at, created_by').order('created_at', { ascending: false }).limit(admin ? 8 : 20);
   if (!admin) q = q.eq('created_by', user.id);
   const [{ data: exams }, { data: stats }] = await Promise.all([q, sb.rpc('ex_exam_stats')]);
@@ -205,7 +206,7 @@ async function teacherHome(user, profile, first) {
   const word = { draft: 'খসড়া', published: 'চলছে', closed: 'বন্ধ' };
   const list = h('div', { class: 'card' });
   app.append(h('div', { class: 'sec-h' }, h('h2', {}, admin ? 'সাম্প্রতিক পরীক্ষা' : 'আমার পরীক্ষা'), h('a', { class: 'btn ghost small', href: 'admin.html' }, 'সব')), list);
-  if (!exams?.length) { list.append(h('div', { class: 'empty' }, h('p', {}, 'এখনো কোনো পরীক্ষা নেই।'), h('a', { class: 'btn', href: 'admin.html?new=1' }, 'প্রথম পরীক্ষা বানাও'))); return; }
+  if (!exams?.length) { list.append(h('div', { class: 'empty' }, h('p', {}, 'এখনো কোনো পরীক্ষা নেই।'), h('a', { class: 'btn', href: 'admin.html?new=1' }, 'প্রথম পরীক্ষা বানান'))); return; }
   for (const e of exams) {
     const s = st[e.id] || {};
     list.append(h('a', { class: 'topic', href: `admin.html?exam=${e.id}${s.finished ? '&tab=res' : ''}` },
@@ -220,7 +221,7 @@ async function ownerFeed() {
   app.append(box);
   const { data, error } = await sb.rpc('ex_owner_activity', { p_limit: 6 });
   if (error || !data?.length) return;
-  box.append(h('div', { class: 'sec-h' }, h('h2', {}, 'সাম্প্রতিক কার্যকলাপ'), h('a', { class: 'btn ghost small', href: 'panel.html#activity' }, 'সব দেখো', icon('next'))),
+  box.append(h('div', { class: 'sec-h' }, h('h2', {}, 'সাম্প্রতিক কার্যকলাপ'), h('a', { class: 'btn ghost small', href: 'panel.html#activity' }, 'সব দেখুন', icon('next'))),
     h('div', { class: 'card act-list' }, ...data.map(r => activityRow(r))));
 }
 
@@ -231,7 +232,7 @@ async function notices() {
   let shut = []; try { shut = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch { /* none */ }
   for (const n of (data || []).filter(n => !shut.includes(n.id))) {
     const card = h('div', { class: 'card notice notice-x' },
-      h('button', { class: 'x', type: 'button', 'aria-label': 'বন্ধ করো', title: 'বন্ধ করো', onclick: () => {
+      h('button', { class: 'x', type: 'button', 'aria-label': 'বন্ধ করুন', title: 'বন্ধ করুন', onclick: () => {
         shut = [...shut.filter(x => x !== n.id), n.id].slice(-50); localStorage.setItem(KEY, JSON.stringify(shut));
         card.classList.add('gone'); setTimeout(() => card.remove(), 220);
       } }, '×'),

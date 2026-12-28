@@ -30,7 +30,7 @@ async function progress(box) {
   for (const p of d.practice) for (const [k, [r, w]] of Object.entries(p.by_topic || {})) { sum[k] ||= [0, 0]; sum[k][0] += r; sum[k][1] += w; }
   const stat = (ic, v, k, href) => h(href ? 'a' : 'div', { class: 'stat with-ic', href }, icon(ic), h('b', {}, bnNum(v)), h('span', {}, k));
   box.append(h('div', { class: 'dash-stats four' }, stat('flame', d.streak, 'টানা দিন'), stat('check', d.points ?? 0, 'পয়েন্ট'), stat('book', d.practice.length + d.exams.length, 'পরীক্ষা'), stat('notebook', d.mistakes, 'ভুলের খাতা', 'practice.html?mode=mistakes')));
-  if (!d.practice.length && !d.exams.length) { box.append(h('div', { class: 'empty' }, h('p', {}, 'একটি পরীক্ষা দিলেই এখানে অগ্রগতি দেখা যাবে।'), h('a', { class: 'btn', href: 'practice.html' }, 'শুরু করো'))); return; }
+  if (!d.practice.length && !d.exams.length) { box.append(h('div', { class: 'empty' }, h('p', {}, 'একটি পরীক্ষা দিলেই এখানে অগ্রগতি দেখা যাবে।'), h('a', { class: 'btn', href: 'practice.html' }, 'শুরু করুন'))); return; }
 
   if (d.practice.length) {
     // the graph, for all subjects or one
@@ -46,7 +46,7 @@ async function progress(box) {
 
     // weak topics: at least 4 answers and under 50 % right
     const weak = Object.entries(sum).filter(([k, [r, w]]) => CHAPTER_NAME[k] && r + w >= 4 && pct(r, w) < 50).sort((a, b) => pct(...a[1]) - pct(...b[1])).slice(0, 5);
-    if (weak.length) box.append(h('div', { class: 'card' }, h('h2', {}, 'যেখানে জোর দাও'), ...weak.map(([k, [r, w]]) => h('div', { class: 'topic' }, h('span', { class: 'grow' }, CHAPTER_NAME[k]), h('b', { class: 'low' }, `${bnNum(pct(r, w))}%`),
+    if (weak.length) box.append(h('div', { class: 'card' }, h('h2', {}, 'যেখানে জোর দিন'), ...weak.map(([k, [r, w]]) => h('div', { class: 'topic' }, h('span', { class: 'grow' }, CHAPTER_NAME[k]), h('b', { class: 'low' }, `${bnNum(pct(r, w))}%`),
       h('a', { class: 'btn small ghost', href: `practice.html?mode=custom&ch=${k}` }, 'অনুশীলন')))));
 
     box.append(h('div', { class: 'card' }, h('h2', {}, 'বিষয় ও অধ্যায়'), ...subs.map(s => { const [r, w] = sum[s]; const chs = CHAPTERS[s].filter(([c]) => sum[c]);
@@ -54,7 +54,7 @@ async function progress(box) {
         ...chs.map(([c, n]) => h('div', { class: 'topic' }, h('span', { class: 'grow' }, n), h('span', { class: 'small muted' }, `${bnNum(sum[c][0])}/${bnNum(sum[c][0] + sum[c][1])}`), h('b', {}, pct(...sum[c]) == null ? '—' : `${bnNum(pct(...sum[c]))}%`)))); })));
   }
   if (d.exams.length) box.append(h('div', { class: 'card' }, h('h2', {}, 'পরীক্ষার ফল'), ...d.exams.map(e => h('a', { class: 'topic', href: `result.html?attempt=${e.id}` }, h('span', { class: 'grow' }, e.title, h('div', { class: 'small muted' }, day(e.at))), e.rank ? h('span', { class: 'badge gray' }, `মেধাক্রম ${bnNum(e.rank)}`) : null, h('b', {}, bnNum(fmtMarks(e.score)))))));
-  if (d.exams.length) box.lastChild.append(h('p', { class: 'small muted', style: 'margin:8px 0 0' }, 'যেকোনো ফল খুলে উত্তরসহ পুরো প্রশ্নপত্র PDF হিসেবে নামাতে পারো।'));
+  if (d.exams.length) box.lastChild.append(h('p', { class: 'small muted', style: 'margin:8px 0 0' }, 'যেকোনো ফল খুলে উত্তরসহ পুরো প্রশ্নপত্র PDF হিসেবে নামাতে পারেন।'));
   if (d.practice.length) box.append(h('div', { class: 'card' }, h('h2', {}, 'আগের অনুশীলন'), ...d.practice.slice(-15).reverse().map(p => h('div', { class: 'topic' }, h('span', { class: 'grow' }, p.title, h('div', { class: 'small muted' }, day(p.at))), h('b', {}, `${bnNum(fmtMarks(p.score))}/${bnNum(fmtMarks(p.full_marks))}`),
     p.set_id ? h('button', { class: 'btn small ghost', title: 'উত্তরসহ PDF', 'aria-label': 'উত্তরসহ PDF', onclick: ev => setPdf(p, ev.currentTarget) }, icon('download')) : null))));
 }
@@ -78,7 +78,7 @@ async function setPdf(p, btn) {
 async function remarks(box) {
   const { data, error } = await sb.rpc('ex_my_remarks');
   if (error) throw error;
-  box.append(h('div', { class: 'page-head slim', style: 'margin-bottom:10px' }, h('span', { class: 'grow small muted' }, 'কোনো সমস্যা, বা কোনো প্রশ্ন চাও?'),
+  box.append(h('div', { class: 'page-head slim', style: 'margin-bottom:10px' }, h('span', { class: 'grow small muted' }, 'কোনো সমস্যা, বা কোনো প্রশ্ন চান?'),
     h('button', { class: 'btn small ghost', onclick: () => reportSheet() }, 'রিপোর্ট বা অনুরোধ')));
   if (!data.length) { box.append(h('div', { class: 'empty' }, h('p', {}, 'পরীক্ষকের মন্তব্য এখানে আসবে।'))); return; }
   for (const r of data) box.append(h('div', { class: `card remark${r.read_at ? '' : ' new'}` }, h('div', { class: 'page-head slim' }, h('b', { class: 'grow' }, r.exam || 'মন্তব্য'), h('span', { class: 'small muted' }, day(r.created_at))), h('p', { class: 'pre' }, r.body),
@@ -91,7 +91,7 @@ async function board(box) {
     list.replaceChildren(h('div', { class: 'center' }, h('span', { class: 'spin' })));
     const { data, error } = await sb.rpc('ex_leaderboard', { p_days: days });
     if (error) return toast(errText(error), 'bad');
-    list.replaceChildren(...(data.length ? data.map(r => h('div', { class: `lb${r.me ? ' me' : ''}` }, h('b', { class: `lb-r r${r.rank}` }, bnNum(r.rank)), avatar(r.avatar, r.name), h('span', { class: 'grow name' }, r.name, r.me ? h('span', { class: 'small muted' }, ' (তুমি)') : null),
+    list.replaceChildren(...(data.length ? data.map(r => h('div', { class: `lb${r.me ? ' me' : ''}` }, h('b', { class: `lb-r r${r.rank}` }, bnNum(r.rank)), avatar(r.avatar, r.name), h('span', { class: 'grow name' }, r.name, r.me ? h('span', { class: 'small muted' }, ' (আপনি)') : null),
       r.streak ? h('span', { class: 'lb-s' }, icon('flame'), bnNum(r.streak)) : null, h('b', { class: 'lb-p' }, bnNum(r.points)))) : [h('p', { class: 'muted center' }, 'এখনো কেউ নেই।')]));
   };
   const seg = h('div', { class: 'seg' }, ...[[7, 'এই সপ্তাহ'], [30, 'এই মাস'], [null, 'সব সময়']].map(([d, t], i) => h('button', { class: i ? '' : 'on', onclick: ev => { seg.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === ev.currentTarget)); show(d); } }, t)));
@@ -118,7 +118,7 @@ function profileCard(user, profile) {
       h('button', { class: 'btn ghost small', onclick: () => editProfile(user, profile) }, icon('pen'), 'সম্পাদনা')),
     profile?.bio ? h('p', { class: 'prof-bio' }, profile.bio) : null,
     facts.length ? h('div', { class: 'prof-facts' }, ...facts.map(([ic, t]) => h('span', { class: 'prof-fact' }, icon(ic), t))) : null,
-    missing ? h('button', { class: 'prof-nudge', onclick: () => editProfile(user, profile) }, icon('plus'), ex ? 'প্রতিষ্ঠানের নাম যোগ করো' : 'কলেজ, HSC সাল আর লক্ষ্য যোগ করো') : null);
+    missing ? h('button', { class: 'prof-nudge', onclick: () => editProfile(user, profile) }, icon('plus'), ex ? 'প্রতিষ্ঠানের নাম যোগ করুন' : 'কলেজ, HSC সাল আর লক্ষ্য যোগ করুন') : null);
 }
 
 function editProfile(user, profile) {
@@ -129,7 +129,7 @@ function editProfile(user, profile) {
   const year = h('select', {}, h('option', { value: '' }, '—'), ...[2024, 2025, 2026, 2027, 2028].map(y => h('option', { value: y, selected: profile?.hsc_year === y }, bnNum(y))));
   const target = h('select', {}, h('option', { value: '' }, '—'), ...Object.entries(UNIS).map(([k, u]) => h('option', { value: k, selected: profile?.target_uni === k }, u.short)));
   const dist = h('input', { value: profile?.district || '', maxlength: 40, placeholder: 'যেমন: ঢাকা' });
-  const bio = h('textarea', { maxlength: 300, rows: 3, placeholder: ex ? 'কোন বিষয় পড়াও, কত বছর ধরে' : 'নিজের সম্পর্কে এক লাইন' }, profile?.bio || '');
+  const bio = h('textarea', { maxlength: 300, rows: 3, placeholder: ex ? 'কোন বিষয় পড়ান, কত বছর ধরে' : 'নিজের সম্পর্কে এক লাইন' }, profile?.bio || '');
   const save = h('button', { class: 'btn big', type: 'submit' }, 'সংরক্ষণ');
   const form = h('form', { class: 'prof-form', onsubmit: async ev => {
     ev.preventDefault(); save.disabled = true;
@@ -151,7 +151,7 @@ async function main() {
   const profile = await getProfile(user);
   renderTopbar(user, profile);
   app.replaceChildren();
-  if (!user) { app.append(h('div', { class: 'card center join-card gate' }, icon('chart'), h('h1', {}, 'অগ্রগতি'), h('button', { class: 'btn big gbtn', onclick: () => signIn() }, googleIcon(), 'Google দিয়ে চালিয়ে যাও'))); return; }
+  if (!user) { app.append(h('div', { class: 'card center join-card gate' }, icon('chart'), h('h1', {}, 'অগ্রগতি'), h('button', { class: 'btn big gbtn', onclick: () => signIn() }, googleIcon(), 'Google দিয়ে চালিয়ে যান'))); return; }
   app.append(profileCard(user, profile));
   if (isExaminer(profile)) return;   // teachers see their profile here; progress, remarks and the leaderboard are for students
   const tabs = h('div', { class: 'tabs' }), box = h('div', {});

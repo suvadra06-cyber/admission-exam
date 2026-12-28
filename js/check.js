@@ -28,18 +28,18 @@ const urls = async paths => { const { data, error } = await sb.storage.from(BUCK
 async function open(i) {
   at = i;
   const r = rows[i], box = $('#ck'), left = rows.filter(x => !x.checked_at).length;
-  const pick = h('select', { 'aria-label': 'উত্তর বেছে নাও', onchange: async ev => { if (await leave()) open(Number(ev.target.value)); else ev.target.value = at; } }, ...rows.map((x, k) => h('option', { value: k, selected: k === i }, `${x.checked_at ? '✓ ' : ''}প্রশ্ন ${bnNum(x.number)} · ${x.name}`)));
+  const pick = h('select', { 'aria-label': 'উত্তর বেছে নিন', onchange: async ev => { if (await leave()) open(Number(ev.target.value)); else ev.target.value = at; } }, ...rows.map((x, k) => h('option', { value: k, selected: k === i }, `${x.checked_at ? '✓ ' : ''}প্রশ্ন ${bnNum(x.number)} · ${x.name}`)));
   const pages = h('div', { class: 'ck-pages' }, h('div', { class: 'center' }, h('span', { class: 'spin' })));
   const marks = h('input', { type: 'number', min: 0, max: r.full_marks, step: 0.25, inputmode: 'decimal', value: r.marks ?? '', 'aria-label': 'নম্বর' }), comment = h('textarea', { rows: 2, maxlength: 1000, placeholder: 'মন্তব্য (ঐচ্ছিক)' }, r.comment || '');
   const quick = [0, 0.25, 0.5, 0.75, 1].map(k => Math.round(r.full_marks * k * 4) / 4);
   const sheets = [];
   let dirty = false;
-  const leave = async () => !dirty || ask('সেভ না করে যাবে?', 'এই পাতার দাগ আর নম্বর হারিয়ে যাবে।', 'হ্যাঁ, যাও', { danger: true });
+  const leave = async () => !dirty || ask('সেভ না করে যাবেন?', 'এই পাতার দাগ আর নম্বর হারিয়ে যাবে।', 'হ্যাঁ, যান', { danger: true });
   marks.oninput = comment.oninput = () => { dirty = true; };
   const step = async d => { const n = at + d; if (n >= 0 && n < rows.length && await leave()) open(n); };
   const saveBtn = h('button', { class: 'btn big', onclick: async () => {
     const m = Number(marks.value);
-    if (marks.value === '' || !(m >= 0 && m <= r.full_marks)) { toast(`০ থেকে ${bnNum(fmtMarks(r.full_marks))} এর মধ্যে নম্বর দাও।`, 'bad'); marks.focus(); return; }
+    if (marks.value === '' || !(m >= 0 && m <= r.full_marks)) { toast(`০ থেকে ${bnNum(fmtMarks(r.full_marks))} এর মধ্যে নম্বর দিন।`, 'bad'); marks.focus(); return; }
     saveBtn.disabled = true;
     try {
       const marked = [...(r.marked || [])];
@@ -79,7 +79,7 @@ function toolbar() {
   const TOOLS = [['pen', 'pen', 'কলম'], ['tick', 'tick', 'ঠিক'], ['cross', 'cross', 'ভুল'], ['text', 'text', 'লেখা'], ['erase', 'eraser', 'মোছা'], ['hand', 'eye', 'শুধু দেখা']];
   const btns = TOOLS.map(([k, ic, name]) => h('button', { class: `ck-t${k === t.tool ? ' on' : ''}`, title: name, 'aria-label': name, onclick: ev => { t.tool = k; btns.forEach(b => b.classList.toggle('on', b === ev.currentTarget)); document.querySelectorAll('.ck-canvas').forEach(c => { c.style.touchAction = k === 'hand' ? 'auto' : 'none'; }); } }, icon(ic)));
   const cols = COLORS.map((c, i) => h('button', { class: `ck-c${i ? '' : ' on'}`, style: `--c:${c}`, 'aria-label': ['লাল', 'সবুজ', 'নীল'][i], onclick: ev => { t.color = c; cols.forEach(b => b.classList.toggle('on', b === ev.currentTarget)); } }));
-  t.el = h('div', { class: 'ck-tools' }, ...btns, h('span', { class: 'ck-sep' }), ...cols, h('span', { class: 'ck-sep' }), h('button', { class: 'ck-t', title: 'ফেরাও', 'aria-label': 'ফেরাও', onclick: () => t.last?.undo() }, icon('undo')));
+  t.el = h('div', { class: 'ck-tools' }, ...btns, h('span', { class: 'ck-sep' }), ...cols, h('span', { class: 'ck-sep' }), h('button', { class: 'ck-t', title: 'ফেরান', 'aria-label': 'ফেরান', onclick: () => t.last?.undo() }, icon('undo')));
   return t;
 }
 

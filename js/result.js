@@ -54,7 +54,7 @@ async function main() {
 
   const w = a.details?.written;
   if (w && w.checked < w.total) app.append(h('div', { class: 'card notice' }, `লিখিত ${bnNum(w.total - w.checked)}টি উত্তর দেখা বাকি। দেখা হলে নম্বর যোগ হবে।`));
-  if (e.again && t) app.append(h('div', { class: 'row after' }, h('a', { class: 'btn ghost', href: `join.html?c=${e.code}&again=1`, onclick: () => { try { sessionStorage.removeItem(`join_${e.code}`); } catch { /* private mode */ } } }, 'আবার পরীক্ষা দাও')));
+  if (e.again && t) app.append(h('div', { class: 'row after' }, h('a', { class: 'btn ghost', href: `join.html?c=${e.code}&again=1`, onclick: () => { try { sessionStorage.removeItem(`join_${e.code}`); } catch { /* private mode */ } } }, 'আবার পরীক্ষা দিন')));
   if (e.live) {
     const { data: lr } = await sb.rpc('ex_live_ranks', { p_attempt: a.id, p_token: t || null });
     if (lr?.list) app.append(h('h3', {}, 'মেধাতালিকা'), h('div', { class: 'card' }, ...lr.list.map(x => h('div', { class: `lb${x.me ? ' me' : ''}` }, h('b', { class: `lb-r r${x.rank}` }, bnNum(x.rank)), h('span', { class: 'grow name' }, x.name), h('b', { class: 'lb-p' }, bnNum(fmtMarks(x.score)))))));
@@ -78,7 +78,7 @@ async function main() {
         $$('.filters .tab').forEach(t => t.classList.toggle('on', t === ev.target));
         $$('#review .qcard').forEach(c => c.classList.toggle('hidden', k !== 'all' && c.dataset.kind !== k));
       } }, label)));
-  app.append(h('h3', {}, 'তোমার উত্তরপত্র'), showKey ? filters : h('p', { class: 'muted' }, 'সঠিক উত্তর পরে দেখানো হবে।'), list);
+  app.append(h('h3', {}, 'আপনার উত্তরপত্র'), showKey ? filters : h('p', { class: 'muted' }, 'সঠিক উত্তর পরে দেখানো হবে।'), list);
 
   for (const it of items) {
     if (it.qtype === 'written') { list.append(writtenCard(it, pics[it.id])); continue; }
@@ -101,7 +101,7 @@ async function main() {
       it.explanation ? mathEl('div', { class: 'small pr-sol' }, it.explanation) : null,
       it.origin === 'ai' ? h('div', { class: 'small muted pr-src' }, 'Othoi AI-এর প্রশ্ন') : it.origin === 'bank' && it.source ? h('div', { class: 'small muted pr-src' }, it.source) : null));
   }
-  app.append(h('div', { class: 'center', style: 'margin-top:20px' }, h('a', { class: 'btn ghost', href: 'index.html' }, 'হোমে ফিরে যাও')));
+  app.append(h('div', { class: 'center', style: 'margin-top:20px' }, h('a', { class: 'btn ghost', href: 'index.html' }, 'হোমে ফিরে যান')));
 }
 
 function writtenCard(it, p) {

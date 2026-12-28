@@ -24,7 +24,7 @@ async function main() {
   renderTopbar(user, profile);
   app.innerHTML = '';
   if (!user) {
-    app.append(h('div', { class: 'card center' }, h('h2', {}, 'প্রশ্নব্যাংক'), h('button', { class: 'btn big gbtn', onclick: () => signIn() }, googleIcon(), 'Google দিয়ে চালিয়ে যাও')));
+    app.append(h('div', { class: 'card center' }, h('h2', {}, 'প্রশ্নব্যাংক'), h('button', { class: 'btn big gbtn', onclick: () => signIn() }, googleIcon(), 'Google দিয়ে চালিয়ে যান')));
     return;
   }
   if (!isAdmin(profile)) { app.append(h('div', { class: 'card warn' }, 'এই পাতা মালিক ও অ্যাডমিনের জন্য।')); return; }
@@ -37,7 +37,7 @@ async function listSets() {
   const { data: sets, error } = await sb.from('ex_bank_sets').select('*, ex_bank_questions(count)').order('created_at', { ascending: false });
   app.innerHTML = '';
   if (error) {
-    app.append(h('div', { class: 'card warn' }, /ex_bank_sets/.test(error.message || '') ? 'ডেটাবেসে প্রশ্নব্যাংকের টেবিল নেই। supabase/update-9.sql চালাও।' : errText(error)));
+    app.append(h('div', { class: 'card warn' }, /ex_bank_sets/.test(error.message || '') ? 'ডেটাবেসে প্রশ্নব্যাংকের টেবিল নেই। supabase/update-9.sql চালান।' : errText(error)));
     return;
   }
   const count = s => s.ex_bank_questions?.[0]?.count ?? 0;
@@ -55,17 +55,17 @@ async function listSets() {
     h('a', { class: 't', href: `bank.html?set=${s.id}` }, h('b', {}, s.label), ' ',
       s.origin === 'ai' ? h('span', { class: 'badge ai' }, 'Othoi AI') : null, s.live ? null : h('span', { class: 'badge warn' }, 'লুকানো'),
       h('div', { class: 'small muted' }, `${UNIS[s.uni]?.short || s.uni} · ${bnNum(count(s))}টি প্রশ্ন`)),
-    h('a', { class: 'btn small', href: `bank.html?set=${s.id}` }, 'খোলো'),
+    h('a', { class: 'btn small', href: `bank.html?set=${s.id}` }, 'খুলুন'),
     moreMenu([
       h('button', { class: 'more-item', onclick: async () => {
         const { error: e } = await sb.from('ex_bank_sets').update({ live: !s.live }).eq('id', s.id);
         if (e) return toast(errText(e), 'bad'); s.live = !s.live; paint();
-      } }, s.live ? 'শিক্ষার্থীদের থেকে লুকাও' : 'শিক্ষার্থীদের দেখাও'),
+      } }, s.live ? 'শিক্ষার্থীদের থেকে লুকান' : 'শিক্ষার্থীদের দেখান'),
       h('button', { class: 'more-item danger', onclick: async () => {
-        if (!await ask('প্রশ্নপত্রটি মুছবে?', `“${s.label}” আর এর ${bnNum(count(s))}টি প্রশ্ন মুছে যাবে।`, 'মুছে দাও', { danger: true })) return;
+        if (!await ask('প্রশ্নপত্রটি মুছবেন?', `“${s.label}” আর এর ${bnNum(count(s))}টি প্রশ্ন মুছে যাবে।`, 'মুছে দিন', { danger: true })) return;
         const { error: e } = await sb.from('ex_bank_sets').delete().eq('id', s.id);
         if (e) return toast(errText(e), 'bad'); sets.splice(sets.indexOf(s), 1); paint();
-      } }, 'মুছে দাও')]));
+      } }, 'মুছে দিন')]));
 
   const have = new Set(sets.map(s => s.id));
   // question sets that came with the site, not in the database yet
@@ -81,20 +81,20 @@ async function listSets() {
     h('button', { class: `tab${k === uni ? ' on' : ''}`, onclick: ev => { uni = k; tabs.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b === ev.currentTarget)); paint(); } }, t)));
   app.append(h('div', { class: 'page-head' }, h('div', { class: 'grow' }, h('h1', {}, 'প্রশ্নব্যাংক'), h('span', { class: 'small muted' }, `${bnNum(sets.length)}টি প্রশ্নপত্র · ${bnNum(total)}টি প্রশ্ন`)),
     h('a', { class: 'btn', href: 'bank.html?set=new' }, '+ প্রশ্নপত্র'),
-    moreMenu([h('button', { class: 'more-item', onclick: () => file.click() }, 'ফাইল থেকে আনো (JSON/TXT)'),
-      missing.length ? h('button', { class: 'more-item', onclick: () => bringOld(missing) }, `সাইটের ${bnNum(missing.length)}টি প্রশ্নপত্র আনো`) : null])),
-  missing.length ? h('div', { class: 'card notice bring' }, h('span', { class: 'grow' }, `${bnNum(missing.length)}টি তৈরি প্রশ্নপত্র (${bnNum(missing.reduce((n, s) => n + s.count, 0))}টি প্রশ্ন) যোগ করা যাবে।`), h('button', { class: 'btn', onclick: ev => bringOld(missing, ev.currentTarget) }, 'সব আনো')) : '',
+    moreMenu([h('button', { class: 'more-item', onclick: () => file.click() }, 'ফাইল থেকে আনুন (JSON/TXT)'),
+      missing.length ? h('button', { class: 'more-item', onclick: () => bringOld(missing) }, `সাইটের ${bnNum(missing.length)}টি প্রশ্নপত্র আনুন`) : null])),
+  missing.length ? h('div', { class: 'card notice bring' }, h('span', { class: 'grow' }, `${bnNum(missing.length)}টি তৈরি প্রশ্নপত্র (${bnNum(missing.reduce((n, s) => n + s.count, 0))}টি প্রশ্ন) যোগ করা যাবে।`), h('button', { class: 'btn', onclick: ev => bringOld(missing, ev.currentTarget) }, 'সব আনুন')) : '',
   fuller.length ? h('div', { class: 'card notice bring' }, h('span', { class: 'grow' }, `${fuller.map(s => s.label).join(', ')}: পূর্ণ প্রশ্নপত্র এসেছে (${fuller.map(s => bnNum(s.count)).join(', ')}টি প্রশ্ন)।`),
     h('button', { class: 'btn', onclick: async ev => {
-      if (!await ask('পূর্ণ প্রশ্নপত্র দিয়ে বদলাবে?', `${fuller.map(s => `${s.label}: ${bnNum(count(sets.find(x => x.id === s.id)))} থেকে ${bnNum(s.count)}টি প্রশ্ন`).join('; ')}। আগের প্রশ্নগুলো বদলে যাবে।`, 'বদলে দাও')) return;
+      if (!await ask('পূর্ণ প্রশ্নপত্র দিয়ে বদলাবেন?', `${fuller.map(s => `${s.label}: ${bnNum(count(sets.find(x => x.id === s.id)))} থেকে ${bnNum(s.count)}টি প্রশ্ন`).join('; ')}। আগের প্রশ্নগুলো বদলে যাবে।`, 'বদলে দিন')) return;
       bringOld(fuller, ev.currentTarget);
-    } }, 'হালনাগাদ করো')) : '',
+    } }, 'হালনাগাদ করুন')) : '',
   ruled.length ? h('div', { class: 'card notice bring' }, h('span', { class: 'grow' }, `${ruled.map(s => s.label).join(', ')}: আসল পরীক্ষার নিয়ম (নম্বর, সময়, বিষয় বাছাই) এসেছে। প্রশ্ন বদলাবে না।`),
     h('button', { class: 'btn', onclick: async ev => {
       ev.currentTarget.disabled = true;
       for (const s of ruled) { const { error: e } = await sb.from('ex_bank_sets').update({ pattern: s.pattern }).eq('id', s.id); if (e) { toast(errText(e), 'bad'); return; } }
       toast('নিয়ম ঠিক হয়েছে'); location.reload();
-    } }, 'নিয়ম ঠিক করো')) : '',
+    } }, 'নিয়ম ঠিক করুন')) : '',
   file, tabs, list);
   paint();
 }
@@ -119,9 +119,9 @@ async function importSets(texts) {
   let ok = 0, n = 0;
   try {
     const papers = texts.flatMap(parseBankFile);
-    if (papers.some(p => !p.set)) throw new Error('ফাইলে কোন প্রশ্নপত্র তা লেখা নেই। প্রশ্নপত্র খুলে সেখানে ফাইলটি দাও।');
+    if (papers.some(p => !p.set)) throw new Error('ফাইলে কোন প্রশ্নপত্র তা লেখা নেই। প্রশ্নপত্র খুলে সেখানে ফাইলটি দিন।');
     const { data: same } = await sb.from('ex_bank_sets').select('id, label').in('id', papers.map(p => p.set.id));
-    if (same?.length && !await ask('আগের প্রশ্ন বদলে যাবে', `${same.map(s => s.label).join(', ')} আগে থেকেই আছে। ফাইলের প্রশ্ন দিয়ে বদলে দেবে?`, 'বদলে দাও', { danger: true })) return;
+    if (same?.length && !await ask('আগের প্রশ্ন বদলে যাবে', `${same.map(s => s.label).join(', ')} আগে থেকেই আছে। ফাইলের প্রশ্ন দিয়ে বদলে দেবেন?`, 'বদলে দিন', { danger: true })) return;
     for (const p of papers) {
       const { data, error } = await sb.rpc('ex_bank_import', { p });
       if (error) throw error;
@@ -238,8 +238,8 @@ function addCard(touch) {
   const names = h('div', { class: 'filechips' });
   const read = h('button', { class: 'btn', onclick: () => run(picked.splice(0)) });
   const paint = () => {
-    names.replaceChildren(...picked.map((f, i) => h('span', { class: 'filechip' }, f.name, h('button', { 'aria-label': 'সরাও', onclick: () => { picked.splice(i, 1); paint(); } }, '✕'))));
-    read.classList.toggle('hidden', !picked.length); setLabel(read, `${bnNum(picked.length)}টি ফাইল পড়ো`);
+    names.replaceChildren(...picked.map((f, i) => h('span', { class: 'filechip' }, f.name, h('button', { 'aria-label': 'সরান', onclick: () => { picked.splice(i, 1); paint(); } }, '✕'))));
+    read.classList.toggle('hidden', !picked.length); setLabel(read, `${bnNum(picked.length)}টি ফাইল পড়ুন`);
   };
   const fill = h('div', {}), eta = h('div', { class: 'eta' }), logEl = h('div', { class: 'small muted' });
   const prog = h('div', { class: 'hidden' }, h('div', { class: 'barrow' }, h('div', { class: 'bar' }, fill), eta), logEl);
@@ -280,16 +280,16 @@ function addCard(touch) {
   };
   const paste = () => {
     const ta = h('textarea', { rows: 9, placeholder: 'phy|p1-3|প্রশ্ন|ক|খ|গ|ঘ|2|সমাধান' });
-    const close = sheet(h('div', { class: 'stack' }, h('h3', {}, 'লেখা থেকে যোগ করো'), h('p', { class: 'small muted' }, 'প্রতি লাইনে একটি প্রশ্ন, বা JSON।'), ta,
-      h('div', { class: 'actions' }, h('button', { class: 'btn ghost', onclick: () => textFile.click() }, 'ফাইল দাও'),
-        h('button', { class: 'btn', onclick: () => { if (addText(ta.value)) close(); } }, 'যোগ করো'))), { wide: true });
+    const close = sheet(h('div', { class: 'stack' }, h('h3', {}, 'লেখা থেকে যোগ করুন'), h('p', { class: 'small muted' }, 'প্রতি লাইনে একটি প্রশ্ন, বা JSON।'), ta,
+      h('div', { class: 'actions' }, h('button', { class: 'btn ghost', onclick: () => textFile.click() }, 'ফাইল দিন'),
+        h('button', { class: 'btn', onclick: () => { if (addText(ta.value)) close(); } }, 'যোগ করুন'))), { wide: true });
     ta.focus();
   };
   paint();
   return h('div', { class: 'card' }, h('div', { class: 'ways flat' },
     h('button', { class: 'way', onclick: () => files.click() }, 'ছবি / PDF'),
     h('button', { class: 'way', onclick: paste }, 'লেখা / ফাইল'),
-    h('button', { class: 'way', onclick: () => { st.qs.push(toQ({ subject: st.qs.at(-1)?.subject || 'phy', chapter: null, body: '', options: ['', '', '', ''], answer: null, explanation: null })); st.filter = 'all'; touch(); renderBar(); renderList(true); } }, 'হাতে লেখো')),
+    h('button', { class: 'way', onclick: () => { st.qs.push(toQ({ subject: st.qs.at(-1)?.subject || 'phy', chapter: null, body: '', options: ['', '', '', ''], answer: null, explanation: null })); st.filter = 'all'; touch(); renderBar(); renderList(true); } }, 'হাতে লিখুন')),
   files, textFile, names, read, prog);
 }
 
@@ -314,7 +314,7 @@ async function tagChapters(list, log) {
 
 // ---------------------------------------------------------------- review
 const problems = q => [!q.body.trim() && !q.figure_svg && !q.image_url ? 'প্রশ্ন খালি' : '', q.qtype !== 'written' && q.options.some(o => !o.trim()) ? 'অপশন খালি' : '', q.qtype !== 'written' && q.answer == null ? 'উত্তর নেই' : '',
-  !q.chapter ? 'অধ্যায় নেই' : '', q.paper ? 'চিত্র মেলেনি' : '', (q.warn || []).some(w => /paper/.test(w)) ? 'কাগজের সাথে মেলাও' : ''].filter(Boolean);
+  !q.chapter ? 'অধ্যায় নেই' : '', q.paper ? 'চিত্র মেলেনি' : '', (q.warn || []).some(w => /paper/.test(w)) ? 'কাগজের সাথে মেলান' : ''].filter(Boolean);
 
 function renderBar() {
   const box = $('#bankbar'); if (!box) return;
@@ -322,13 +322,13 @@ function renderBar() {
   const off = st.qs.filter(q => !q.keep).length;
   const chip = (k, t) => h('button', { class: `chip${st.filter === k ? ' on' : ''}`, onclick: () => { st.filter = k; renderBar(); renderList(); } }, t);
   box.replaceChildren(h('div', { class: 'qtools' },
-    chip('all', `সব ${bnNum(st.qs.length)}`), bad ? chip('bad', `দেখো ${bnNum(bad)}`) : null, h('div', { class: 'spacer' }),
+    chip('all', `সব ${bnNum(st.qs.length)}`), bad ? chip('bad', `দেখুন ${bnNum(bad)}`) : null, h('div', { class: 'spacer' }),
     moreMenu([
-      h('button', { class: 'more-item', onclick: async () => { toast('অধ্যায় বসানো হচ্ছে…'); await tagChapters(st.qs); touchSave(); renderBar(); renderList(); toast('হয়ে গেছে', 'good'); } }, 'AI দিয়ে অধ্যায় বসাও'),
-      h('button', { class: 'more-item', onclick: solveMissing }, 'AI দিয়ে উত্তর ও সমাধান লেখো'),
-      off ? h('button', { class: 'more-item danger', onclick: () => { st.qs = st.qs.filter(q => q.keep); touchSave(); renderBar(); renderList(); } }, `টিক ছাড়া ${bnNum(off)}টি বাদ দাও`) : null,
+      h('button', { class: 'more-item', onclick: async () => { toast('অধ্যায় বসানো হচ্ছে…'); await tagChapters(st.qs); touchSave(); renderBar(); renderList(); toast('হয়ে গেছে', 'good'); } }, 'AI দিয়ে অধ্যায় বসান'),
+      h('button', { class: 'more-item', onclick: solveMissing }, 'AI দিয়ে উত্তর ও সমাধান লিখুন'),
+      off ? h('button', { class: 'more-item danger', onclick: () => { st.qs = st.qs.filter(q => q.keep); touchSave(); renderBar(); renderList(); } }, `টিক ছাড়া ${bnNum(off)}টি বাদ দিন`) : null,
     ], 'আরও'),
-    h('button', { class: `btn${st.dirty ? ' pulse' : ''}`, id: 'banksave', onclick: saveSet }, 'সেভ করো')));
+    h('button', { class: `btn${st.dirty ? ' pulse' : ''}`, id: 'banksave', onclick: saveSet }, 'সেভ করুন')));
 }
 const touchSave = () => { st.dirty = true; $('#banksave')?.classList.add('pulse'); };
 
@@ -369,7 +369,7 @@ function renderList(toEnd = false) {
   const list = st.qs.filter(q => st.filter === 'all' || (q.keep && problems(q).length));
   if (toEnd) shown = Math.max(shown, list.length);
   box.replaceChildren(...list.slice(0, shown).map(card),
-    list.length > shown ? h('button', { class: 'btn ghost wide', onclick: () => { shown += 40; renderList(); } }, 'আরও দেখাও') : '',
+    list.length > shown ? h('button', { class: 'btn ghost wide', onclick: () => { shown += 40; renderList(); } }, 'আরও দেখান') : '',
     list.length ? '' : h('div', { class: 'empty' }, h('p', {}, 'এখনো প্রশ্ন নেই।')));
   if (toEnd) box.querySelector('.edq:last-of-type')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
@@ -387,7 +387,7 @@ function card(q) {
     const src = q.image_url || (q.figure_svg ? svgUrl(q.figure_svg) : null);
     el.replaceChildren(
       h('div', { class: 'edq-head' },
-        h('label', { class: 'keep' }, h('input', { type: 'checkbox', checked: q.keep, 'aria-label': 'রাখো', onchange: ev => { q.keep = ev.target.checked; el.classList.toggle('dropped', !q.keep); touchSave(); renderBar(); } })),
+        h('label', { class: 'keep' }, h('input', { type: 'checkbox', checked: q.keep, 'aria-label': 'রাখুন', onchange: ev => { q.keep = ev.target.checked; el.classList.toggle('dropped', !q.keep); touchSave(); renderBar(); } })),
         h('b', {}, bnNum(st.qs.indexOf(q) + 1)),
         h('select', { 'aria-label': 'বিষয়', onchange: ev => { q.subject = ev.target.value; q.chapter = null; touchSave(); paint(); } }, ...SUBJECT_ORDER.map(s => h('option', { value: s, selected: s === q.subject }, SUBJECTS[s]))),
         chap,
@@ -405,12 +405,12 @@ function card(q) {
           toast('চিত্র আঁকা হচ্ছে…');
           try { const png = await drawFigure(q.paper, q.body, 'bank', 0, { tikz: true }); if (!png) return toast('আঁকা চিত্রটি মেলেনি।', 'bad'); q.figure_svg = png.svg; q.figure_tikz = png.tikz; q.paper = null; touchSave(); paint(); }
           catch (e) { toast(errText(e), 'bad'); }
-        } }, 'চিত্র আবার আঁকো') : null,
-        h('button', { class: 'more-item', onclick: () => { const w = q.qtype !== 'written'; q.qtype = w ? 'written' : 'mcq'; q.options = w ? [] : ['', '', '', '']; q.answer = null; q.marks = w ? 10 : null; touchSave(); paint(); } }, q.qtype === 'written' ? 'MCQ বানাও' : 'লিখিত প্রশ্ন বানাও'),
-        h('button', { class: 'more-item', onclick: () => pic.click() }, 'ছবি দাও'),
+        } }, 'চিত্র আবার আঁকুন') : null,
+        h('button', { class: 'more-item', onclick: () => { const w = q.qtype !== 'written'; q.qtype = w ? 'written' : 'mcq'; q.options = w ? [] : ['', '', '', '']; q.answer = null; q.marks = w ? 10 : null; touchSave(); paint(); } }, q.qtype === 'written' ? 'MCQ বানান' : 'লিখিত প্রশ্ন বানান'),
+        h('button', { class: 'more-item', onclick: () => pic.click() }, 'ছবি দিন'),
         h('button', { class: 'more-item', onclick: () => tikzSheet(q, () => { touchSave(); paint(); }) }, 'SVG / TikZ কোড'),
-        src ? h('button', { class: 'more-item', onclick: () => { q.figure_svg = q.figure_tikz = q.image_url = q.blob = null; touchSave(); paint(); } }, 'ছবি সরাও') : null,
-        h('button', { class: 'more-item danger', onclick: () => { st.qs = st.qs.filter(x => x !== q); touchSave(); renderBar(); renderList(); } }, 'মুছে দাও')])));
+        src ? h('button', { class: 'more-item', onclick: () => { q.figure_svg = q.figure_tikz = q.image_url = q.blob = null; touchSave(); paint(); } }, 'ছবি সরান') : null,
+        h('button', { class: 'more-item danger', onclick: () => { st.qs = st.qs.filter(x => x !== q); touchSave(); renderBar(); renderList(); } }, 'মুছে দিন')])));
   };
   paint();
   return el;
@@ -425,7 +425,7 @@ function tikzSheet(q, done) {
       if (s && !(await svgToPng(s))) return toast('SVG কোডে ভুল আছে।', 'bad');
       q.figure_svg = s || null; q.figure_tikz = tikz.value.trim() || null; if (s) { q.image_url = q.blob = q.paper = null; }
       close(); done();
-    } }, 'বসাও'))), { wide: true });
+    } }, 'বসান'))), { wide: true });
 }
 
 // ---------------------------------------------------------------- save
@@ -438,7 +438,7 @@ const upload = async (blob, name) => {
 
 async function saveSet() {
   const s = st.set, btn = $('#banksave');
-  const need = !s.label.trim() ? 'প্রশ্নপত্রের নাম লেখো।' : !s.source.trim() ? 'উৎস লেখো। উৎস ছাড়া প্রশ্নব্যাংকে রাখা যায় না।' : '';
+  const need = !s.label.trim() ? 'প্রশ্নপত্রের নাম লিখুন।' : !s.source.trim() ? 'উৎস লিখুন। উৎস ছাড়া প্রশ্নব্যাংকে রাখা যায় না।' : '';
   if (need) { toast(need, 'bad'); app.querySelector('details.card').open = true; return; }
   const keep = st.qs.filter(q => q.keep);
   const empty = keep.findIndex(q => (!q.body.trim() && !q.figure_svg && !q.image_url));
@@ -459,7 +459,7 @@ async function saveSet() {
     history.replaceState(null, '', `bank.html?set=${s.id}`);
     toast('সেভ হয়েছে', 'good');
     renderSet();
-  } catch (e) { toast('সেভ হয়নি: ' + errText(e), 'bad'); btn.disabled = false; setLabel(btn, 'সেভ করো'); }
+  } catch (e) { toast('সেভ হয়নি: ' + errText(e), 'bad'); btn.disabled = false; setLabel(btn, 'সেভ করুন'); }
 }
 
 window.addEventListener('beforeunload', ev => { if (st.dirty) { ev.preventDefault(); ev.returnValue = ''; } });

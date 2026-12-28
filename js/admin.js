@@ -18,18 +18,18 @@ async function main() {
   renderTopbar(user, profile);
   app.innerHTML = '';
   if (!user) {
-    app.append(h('div', { class: 'card center' }, h('h2', {}, 'পরীক্ষক'), h('button', { class: 'btn big gbtn', onclick: () => signIn('examiner') }, googleIcon(), 'Google দিয়ে চালিয়ে যাও')));
+    app.append(h('div', { class: 'card center' }, h('h2', {}, 'পরীক্ষক'), h('button', { class: 'btn big gbtn', onclick: () => signIn('examiner') }, googleIcon(), 'Google দিয়ে চালিয়ে যান')));
     return;
   }
   me.profile = profile;
   if (!isExaminer(profile)) {
     const pending = profile?.requested_role === 'examiner';
-    app.append(h('div', { class: 'card warn' }, h('h2', {}, 'তুমি এখনো পরীক্ষক নও'),
-      h('p', {}, pending ? 'তোমার অনুরোধ অনুমোদনের অপেক্ষায় আছে।' : 'অনুরোধ পাঠাও, অনুমোদন পেলেই পরীক্ষা নিতে পারবে।'),
+    app.append(h('div', { class: 'card warn' }, h('h2', {}, 'আপনি এখনো পরীক্ষক নন'),
+      h('p', {}, pending ? 'আপনার অনুরোধ অনুমোদনের অপেক্ষায় আছে।' : 'অনুরোধ পাঠান, অনুমোদন পেলেই পরীক্ষা নিতে পারবেন।'),
       pending || profile?.suspended ? null : h('button', { class: 'btn', onclick: async () => {
         const { data, error } = await sb.rpc('ex_request_examiner');
         if (error) return toast(errText(error), 'bad');
-        toast(data === 'examiner' ? 'তুমি এখন পরীক্ষক।' : 'অনুরোধ পাঠানো হয়েছে।', 'good');
+        toast(data === 'examiner' ? 'আপনি এখন পরীক্ষক।' : 'অনুরোধ পাঠানো হয়েছে।', 'good');
         setTimeout(() => location.reload(), 900);
       } }, 'পরীক্ষক হতে চাই')));
     return;
@@ -74,7 +74,7 @@ async function listView() {
       }).select().single();
       if (error) { make.disabled = false; return toast(errText(error), 'bad'); }
       location.href = `admin.html?exam=${data.id}${lab ? '&add=lab' : ''}`;
-    } }, 'তৈরি করো');
+    } }, 'তৈরি করুন');
     sheet(h('div', { class: 'stack' }, h('h3', {}, 'নতুন পরীক্ষা'),
       h('div', { class: 'fmt-grid' }, ...(formats || []).map((f, i) => h('label', { class: 'fmt-card' },
         h('input', { type: 'radio', name: 'fmt', checked: i === 0, onchange: () => { picked = f; neg.set(Number(f.marks_wrong)); } }),
@@ -91,7 +91,7 @@ async function listView() {
 
   const list = h('div', {});
   app.append(list);
-  if (!exams?.length) list.append(h('div', { class: 'empty' }, h('p', {}, 'এখনো কোনো পরীক্ষা নেই।'), h('button', { class: 'btn', onclick: () => newExam(false) }, 'প্রথম পরীক্ষা বানাও')));
+  if (!exams?.length) list.append(h('div', { class: 'empty' }, h('p', {}, 'এখনো কোনো পরীক্ষা নেই।'), h('button', { class: 'btn', onclick: () => newExam(false) }, 'প্রথম পরীক্ষা বানান')));
   for (const e of exams || []) {
     const s = st[e.id] || {};
     list.append(h('div', { class: 'card admin-exam' },
@@ -101,21 +101,21 @@ async function listView() {
         e.visibility === 'private' ? h('span', { class: 'badge gray' }, 'প্রাইভেট') : null,
         h('div', { class: 'small muted' }, `${bnNum(s.questions ?? 0)}টি প্রশ্ন · ${bnNum(s.finished ?? 0)} জন জমা দিয়েছে`
           + (admin && e.created_by && e.created_by !== me.profile.id ? ` · ${names[e.created_by] || 'অন্য পরীক্ষক'}` : ''))),
-      h('a', { class: 'btn small', href: `admin.html?exam=${e.id}` }, 'খোলো'),
+      h('a', { class: 'btn small', href: `admin.html?exam=${e.id}` }, 'খুলুন'),
       moreMenu([
       h('a', { class: 'more-item', href: `admin.html?exam=${e.id}&tab=res` }, 'ফলাফল'),
       h('a', { class: 'more-item', href: `admin.html?exam=${e.id}&add=lab` }, 'প্রশ্ন ল্যাব'),
       h('a', { class: 'more-item', href: `print.html?exam=${e.id}` }, 'প্রশ্নপত্র ও উত্তর'),
       e.share_code ? h('button', { class: 'more-item', onclick: async () => {
         try { await navigator.clipboard.writeText(joinLink(e)); toast('লিংক কপি হয়েছে', 'good'); } catch { linkSheet(joinLink(e)); }
-      } }, 'লিংক কপি করো') : null,
+      } }, 'লিংক কপি করুন') : null,
       h('button', { class: 'more-item danger', onclick: async () => {
-        if (!await ask('পরীক্ষাটি মুছবে?', `“${e.title}”, এর সব প্রশ্ন আর ফলাফল মুছে যাবে।`, 'মুছে দাও', { danger: true })) return;
+        if (!await ask('পরীক্ষাটি মুছবেন?', `“${e.title}”, এর সব প্রশ্ন আর ফলাফল মুছে যাবে।`, 'মুছে দিন', { danger: true })) return;
         await removeImages(e.id);
         const { error } = await sb.from('ex_exams').delete().eq('id', e.id);
         if (error) return toast(errText(error), 'bad');
         location.reload();
-      } }, 'মুছে দাও')])));
+      } }, 'মুছে দিন')])));
   }
 }
 
@@ -125,18 +125,18 @@ const statusBadge = e => h('span', { class: `badge ${STATUS[e.status]?.[0] || ''
 // Premium: the examiner's own name and logo on printed papers, beside Othoi's.
 function brandSheet() {
   const p = me.profile;
-  if (!p.premium && p.role !== 'owner') { sheet(h('div', { class: 'stack' }, h('h3', {}, 'প্রিমিয়াম সুবিধা'), h('p', { class: 'muted' }, 'প্রিন্ট করা প্রশ্নপত্রে নিজের নাম ও লোগো দেওয়া যায়। চালু করতে সাইটের মালিককে জানাও।'), h('div', { class: 'actions' }, h('button', { class: 'btn', 'data-close': '1' }, 'ঠিক আছে')))); return; }
+  if (!p.premium && p.role !== 'owner') { sheet(h('div', { class: 'stack' }, h('h3', {}, 'প্রিমিয়াম সুবিধা'), h('p', { class: 'muted' }, 'প্রিন্ট করা প্রশ্নপত্রে নিজের নাম ও লোগো দেওয়া যায়। চালু করতে সাইটের মালিককে জানান।'), h('div', { class: 'actions' }, h('button', { class: 'btn', 'data-close': '1' }, 'ঠিক আছে')))); return; }
   let logo = p.brand_logo || null;
   const name = h('input', { type: 'text', maxlength: 80, placeholder: 'কোচিং বা ব্যাচের নাম', value: p.brand_name || '' }), prev = h('div', { class: 'lab-fig' });
-  const show = () => prev.replaceChildren(...(logo ? [h('img', { src: logo, alt: '' }), h('button', { class: 'linkbtn', onclick: () => { logo = null; show(); } }, 'সরাও')] : []));
+  const show = () => prev.replaceChildren(...(logo ? [h('img', { src: logo, alt: '' }), h('button', { class: 'linkbtn', onclick: () => { logo = null; show(); } }, 'সরান')] : []));
   const file = h('input', { type: 'file', accept: 'image/*', class: 'hidden', onchange: async () => {
     const bmp = await createImageBitmap(file.files[0]).catch(() => null); file.value = ''; if (!bmp) return toast('ছবিটি খোলা যায়নি।', 'bad');
     const k = Math.min(1, 320 / Math.max(bmp.width, bmp.height)), c = document.createElement('canvas'); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k); c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height); logo = c.toDataURL('image/png'); show();
   } });
-  const close = sheet(h('div', { class: 'stack' }, h('h3', {}, 'তোমার ব্র্যান্ড'), name, prev, file, h('button', { class: 'btn ghost', onclick: () => file.click() }, 'লোগোর ছবি দাও'), h('div', { class: 'actions' }, h('button', { class: 'btn', onclick: async () => {
+  const close = sheet(h('div', { class: 'stack' }, h('h3', {}, 'আপনার ব্র্যান্ড'), name, prev, file, h('button', { class: 'btn ghost', onclick: () => file.click() }, 'লোগোর ছবি দিন'), h('div', { class: 'actions' }, h('button', { class: 'btn', onclick: async () => {
     const { error } = await sb.rpc('ex_set_brand', { p_name: name.value, p_logo: logo }); if (error) return toast(errText(error), 'bad');
     p.brand_name = name.value.trim(); p.brand_logo = logo; close(); toast('সেভ হয়েছে', 'good');
-  } }, 'সেভ করো')))); show();
+  } }, 'সেভ করুন')))); show();
 }
 
 async function removeImages(examId) {
@@ -169,8 +169,8 @@ function renderEditor() {
   const e = ed.exam;
   app.innerHTML = '';
   const statusBtn = e.status === 'published'
-    ? h('button', { class: 'btn ghost', onclick: () => setStatus('closed') }, 'বন্ধ করো')
-    : h('button', { class: 'btn', onclick: () => setStatus('published') }, e.status === 'closed' ? 'আবার চালু করো' : 'প্রকাশ করো');
+    ? h('button', { class: 'btn ghost', onclick: () => setStatus('closed') }, 'বন্ধ করুন')
+    : h('button', { class: 'btn', onclick: () => setStatus('published') }, e.status === 'closed' ? 'আবার চালু করুন' : 'প্রকাশ করুন');
   app.append(h('a', { class: 'backlink', href: 'admin.html' }, '← পরীক্ষা'),
     h('div', { class: 'page-head' }, h('div', { class: 'grow' }, h('h1', {}, e.title), statusBadge(e)), statusBtn,
       moreMenu([
@@ -234,14 +234,14 @@ function settingsCard() {
       f.wrong.el,
       h('div', { class: 'small muted', style: 'margin:10px 0 6px' }, 'বিষয় ও প্রশ্নসংখ্যা'),
       subj.el,
-      h('div', { class: 'toggles' }, h('label', { class: 'check' }, f.show, 'ফলাফলে সঠিক উত্তর দেখাও'), h('label', { class: 'check' }, f.many, 'এক ব্রাউজার থেকে একাধিকবার দেওয়া যাবে'), h('label', { class: 'check' }, f.login, 'সাইন ইন বাধ্যতামূলক'),
+      h('div', { class: 'toggles' }, h('label', { class: 'check' }, f.show, 'ফলাফলে সঠিক উত্তর দেখান'), h('label', { class: 'check' }, f.many, 'এক ব্রাউজার থেকে একাধিকবার দেওয়া যাবে'), h('label', { class: 'check' }, f.login, 'সাইন ইন বাধ্যতামূলক'),
         h('label', { class: 'check' }, f.live, 'লাইভ পরীক্ষা (সবাই একসাথে শুরু)'), f.at),
       h('button', { class: 'btn', onclick: async () => {
         const sub = subj.read();
         if (sub.error) return toast(sub.error, 'bad');
-        if (f.live.checked && !f.at.value) { f.at.focus(); return toast('লাইভ পরীক্ষার তারিখ ও সময় দাও।', 'bad'); }
+        if (f.live.checked && !f.at.value) { f.at.focus(); return toast('লাইভ পরীক্ষার তারিখ ও সময় দিন।', 'bad'); }
         const removed = ed.exam.sections.filter(x => !sub.sections.some(y => y.key === x.key)).map(x => x.key);
-        if (removed.some(k => ed.qs.some(q => q.section_key === k))) return toast('আগে ওই বিষয়ের প্রশ্নগুলো সরাও বা মুছো।', 'bad');
+        if (removed.some(k => ed.qs.some(q => q.section_key === k))) return toast('আগে ওই বিষয়ের প্রশ্নগুলো সরান বা মুছুন।', 'bad');
         if (!(Number(f.right.value) > 0)) return toast('সঠিক উত্তরের নম্বর ০-র বেশি হতে হবে।', 'bad');
         const patch = { title: f.title.value.trim() || e.title, instructions: f.instructions.value.trim() || null,
           duration_min: Number(f.duration.value), marks_correct: Number(f.right.value), marks_wrong: f.wrong.value(),
@@ -254,7 +254,7 @@ function settingsCard() {
         if (ed.finished && removed.length) toast('কেউ কেউ আগের বিষয় নিয়ে পরীক্ষা দিয়ে ফেলেছে।', '');
         toast('সেটিংস সেভ হয়েছে', 'good');
         renderEditor();
-      } }, 'সেভ করো')));
+      } }, 'সেভ করুন')));
 }
 
 // A time for a datetime-local box, in this device's own time zone.
@@ -263,10 +263,10 @@ const localTime = t => { const d = new Date(t); return new Date(d - d.getTimezon
 async function setStatus(status) {
   if (status === 'published') {
     const unsaved = ed.qs.some(q => !q.saved);
-    if (unsaved) return toast('আগে প্রশ্ন সেভ করো।', 'bad');
-    if (!ed.qs.length) return toast('আগে প্রশ্ন যোগ করো।', 'bad');
+    if (unsaved) return toast('আগে প্রশ্ন সেভ করুন।', 'bad');
+    if (!ed.qs.length) return toast('আগে প্রশ্ন যোগ করুন।', 'bad');
     const noKey = ed.qs.filter(q => q.correct == null && q.qtype !== 'written').length;
-    if (noKey && !await ask('উত্তর ছাড়া প্রশ্ন আছে', `${bnNum(noKey)}টি প্রশ্নে সঠিক উত্তর নেই। এগুলোর নম্বর কেউ পাবে না।`, 'তবু প্রকাশ করো')) return;
+    if (noKey && !await ask('উত্তর ছাড়া প্রশ্ন আছে', `${bnNum(noKey)}টি প্রশ্নে সঠিক উত্তর নেই। এগুলোর নম্বর কেউ পাবে না।`, 'তবু প্রকাশ করুন')) return;
   }
   const patch = { status, ...(status === 'published' && !ed.exam.published_at ? { published_at: new Date().toISOString() } : {}) };
   const { data, error } = await sb.from('ex_exams').update(patch).eq('id', ed.exam.id).select().single();
@@ -279,7 +279,7 @@ async function setStatus(status) {
     if (blank) notes.push(`${bnNum(blank)}টি প্রশ্নে অপশন খালি`);
     for (const s of ed.exam.sections) { const n = ed.qs.filter(q => q.section_key === s.key).length; if (s.count && n !== s.count) notes.push(`${s.name_bn || s.name} ${bnNum(n)}/${bnNum(s.count)}`); }
   }
-  toast(status === 'published' ? `প্রকাশ হয়েছে।${notes.length ? ' দেখে নাও: ' + notes.join(', ') : ''}` : 'পরীক্ষা বন্ধ হয়েছে।', notes.length ? '' : 'good');
+  toast(status === 'published' ? `প্রকাশ হয়েছে।${notes.length ? ' দেখে নিন: ' + notes.join(', ') : ''}` : 'পরীক্ষা বন্ধ হয়েছে।', notes.length ? '' : 'good');
 }
 
 // ---------------------------------------------------------------- upload + read
@@ -290,8 +290,8 @@ function uploadCard() {
   const photoInput = h('input', { type: 'file', accept: 'image/*', multiple: true, class: 'hidden' });
   const queue = [];
   const queueList = h('div', { class: 'queue' });
-  const readBtn = h('button', { class: 'btn primary', onclick: () => { const files = queue.splice(0); renderQueue(); run(files); } }, 'পড়ো');
-  const clearBtn = h('button', { class: 'btn ghost', onclick: () => { queue.length = 0; renderQueue(); } }, 'বাদ দাও');
+  const readBtn = h('button', { class: 'btn primary', onclick: () => { const files = queue.splice(0); renderQueue(); run(files); } }, 'পড়ুন');
+  const clearBtn = h('button', { class: 'btn ghost', onclick: () => { queue.length = 0; renderQueue(); } }, 'বাদ দিন');
   const queueBox = h('div', { class: 'queue-box hidden' }, queueList,
     h('div', { class: 'row', style: 'gap:8px;margin-top:8px' }, readBtn, clearBtn));
   const thumbUrls = new WeakMap();
@@ -307,10 +307,10 @@ function uploadCard() {
         h('span', { class: 'qbtns' },
           h('button', { class: 'btn ghost small', title: 'উপরে', disabled: i === 0, onclick: () => { [queue[i - 1], queue[i]] = [queue[i], queue[i - 1]]; renderQueue(); } }, '↑'),
           h('button', { class: 'btn ghost small', title: 'নিচে', disabled: i === queue.length - 1, onclick: () => { [queue[i + 1], queue[i]] = [queue[i], queue[i + 1]]; renderQueue(); } }, '↓'),
-          h('button', { class: 'btn ghost small', title: 'সরাও', onclick: () => { queue.splice(i, 1); renderQueue(); } }, '✕')));
+          h('button', { class: 'btn ghost small', title: 'সরান', onclick: () => { queue.splice(i, 1); renderQueue(); } }, '✕')));
     }));
     queueBox.classList.toggle('hidden', !queue.length);
-    readBtn.textContent = `${bnNum(queue.length)}টি ফাইল পড়ো`;
+    readBtn.textContent = `${bnNum(queue.length)}টি ফাইল পড়ুন`;
   }
   function addFiles(list) {
     const ok = [...(list || [])].filter(f => f.type.startsWith('image/') || f.type === 'application/pdf' || /\.(pdf|jpe?g|png|webp|heic)$/i.test(f.name));
@@ -366,8 +366,8 @@ function uploadCard() {
         const need = res.added.filter(q => (q.warnings || []).some(w => w !== 'no answer' || q.correct == null)).length;
         const want = ed.exam.sections.reduce((a, s) => a + (s.count || 0), 0);
         log(`${bnNum(Math.round((Date.now() - t0) / 1000))} সেকেন্ডে ${bnNum(res.added.length)}টি প্রশ্ন।` +
-          (want && ed.qs.length > want ? ` দরকার ${bnNum(want)}টি: বাকিগুলোর টিক তুলে দাও।` : '') +
-          (need ? ` ${bnNum(need)}টি দেখে নাও (হলুদ)।` : '') + (res.notes.length ? ' ' + res.notes.join(' ') : ''), 1);
+          (want && ed.qs.length > want ? ` দরকার ${bnNum(want)}টি: বাকিগুলোর টিক তুলে দিন।` : '') +
+          (need ? ` ${bnNum(need)}টি দেখে নিন (হলুদ)।` : '') + (res.notes.length ? ' ' + res.notes.join(' ') : ''), 1);
         $('#qlist')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
         // Pages the AI could not read came out by OCR only: have the AI fix those questions straight away.
         const ocrOnly = res.added.filter(q => q._check === 'ocr-only');
@@ -382,7 +382,7 @@ function uploadCard() {
       await addParsed(parsed, pages, replace.checked);
       const withWarn = parsed.questions.filter(q => q.warnings.length).length;
       log(`${bnNum(parsed.questions.length)}টি প্রশ্ন` + (parsed.keyFound ? `, ${bnNum(parsed.keyFound)}টির উত্তর` : '') +
-        (withWarn ? `। ${bnNum(withWarn)}টি দেখে নাও (হলুদ)।` : '।'), 1);
+        (withWarn ? `। ${bnNum(withWarn)}টি দেখে নিন (হলুদ)।` : '।'), 1);
     } catch (err) {
       console.error(err);
       log('ফাইল পড়া যায়নি: ' + errText(err));
@@ -395,7 +395,7 @@ function uploadCard() {
   return h('div', { class: 'card' },
     drop, input, photoInput, queueBox,
     h('div', { class: 'row', style: 'margin-top:10px;align-items:center' },
-      h('label', { class: 'small', style: 'display:flex;gap:8px;align-items:center;flex:0 0 auto' }, replace, 'আগের প্রশ্ন বদলে দাও'),
+      h('label', { class: 'small', style: 'display:flex;gap:8px;align-items:center;flex:0 0 auto' }, replace, 'আগের প্রশ্ন বদলে দিন'),
       h('label', { class: 'small mode-label' }, h('span', {}, 'পড়ার ধরন'), mode)),
     prog, stepsBox, pagesEl);
 }
@@ -413,7 +413,7 @@ function labAdd(list) {
   }
   ed.show = null;
   renderCounts(); renderQuestions();
-  toast(`${bnNum(list.length)}টি প্রশ্ন যোগ হয়েছে। সেভ করো।`, 'good');
+  toast(`${bnNum(list.length)}টি প্রশ্ন যোগ হয়েছে। সেভ করুন।`, 'good');
 }
 
 async function addParsed(parsed, pages, replaceAll) {
@@ -481,8 +481,8 @@ async function fixWithAi(q, { draw = false } = {}) {
   if (q._busy) return;
   // no picture of the printed question (typed, or only its drawn figure is left): fix the text itself
   if (!hasPaper(q)) {
-    if (!hasText(q)) { q._checkNote = 'আগে প্রশ্নটি লেখো।'; renderQuestions(); return; }
-    if (q.qtype === 'written') { toast('লিখিত প্রশ্ন নিজে ঠিক করো।'); return; }
+    if (!hasText(q)) { q._checkNote = 'আগে প্রশ্নটি লিখুন।'; renderQuestions(); return; }
+    if (q.qtype === 'written') { toast('লিখিত প্রশ্ন নিজে ঠিক করুন।'); return; }
     return repairQs([q], { solo: true });
   }
   if (!isDrawn(q) && !isChosen(q)) draw = true;
@@ -560,7 +560,7 @@ async function repairQs(list, { solo = false, onDone } = {}) {
           const got = new Map((out.items || []).map(it => [it.i, it]));
           part.forEach((q, i) => {
             const it = got.get(i);
-            if (!it) { failed++; q._checkNote = 'AI এই প্রশ্ন ফেরত দেয়নি। আবার চেষ্টা করো।'; q._failed = true; return; }
+            if (!it) { failed++; q._checkNote = 'AI এই প্রশ্ন ফেরত দেয়নি। আবার চেষ্টা করুন।'; q._failed = true; return; }
             q._undo ||= { body: q.body, options: [...q.options], correct: q.correct, faults: q._faultsWere || q._faults, check: q._check };
             const notes = [...it.changed];
             const dup = (q._faultsWere || q._faults || []).filter(f => /এর সাথে একই/.test(f));
@@ -632,8 +632,8 @@ function keyCard() {
           }
           toast(`${bnNum(n)}টি প্রশ্নে উত্তর বসেছে।`, n ? 'good' : 'bad');
           renderQuestions();
-        } }, 'বসাও'),
-        h('button', { class: 'btn ghost', style: 'flex:0', onclick: () => showKeySheet() }, 'উত্তরপত্রে দাগাও'))));
+        } }, 'বসান'),
+        h('button', { class: 'btn ghost', style: 'flex:0', onclick: () => showKeySheet() }, 'উত্তরপত্রে দাগান'))));
 }
 
 function showKeySheet() {
@@ -682,50 +682,50 @@ function renderCounts() {
   if (ed.show === 'fixed' && !fixedN) ed.show = null;
   const viewChip = (kind, n, label, cls) => n ? h('button', { class: `badge ${cls} chipbtn${ed.show === kind ? ' on' : ''}`,
     onclick: () => { ed.show = ed.show === kind ? null : kind; renderCounts(); renderQuestionsNow(); } },
-    ed.show === kind ? `${label} ${bnNum(n)} · সব দেখাও` : `${label} ${bnNum(n)}`) : null;
+    ed.show === kind ? `${label} ${bnNum(n)} · সব দেখান` : `${label} ${bnNum(n)}`) : null;
   const faultChip = [viewChip('faulty', faulty, 'ত্রুটি', 'bad'), viewChip('fixed', fixedN, 'ঠিক করা', 'good')];
   if (!ed.qs.length) return;
   box.append(h('div', { class: 'countbar' },
     h('div', { class: 'counts' }, ...chips, h('span', { class: `badge ${keyed === kept.length && keyed ? '' : 'warn'}` }, `উত্তর ${bnNum(keyed)}/${bnNum(kept.length)}`), faultChip,
       offN ? h('span', { class: 'badge muted' }, `বাদ ${bnNum(offN)}`) : null),
     (fixable || repeats.length) && !ed.batch ? h('div', { class: 'faultbar' },
-      fixable ? h('button', { class: 'btn ai small', onclick: () => fixFaulty() }, `${bnNum(fixable)}টি ত্রুটি ঠিক করো`) : null,
+      fixable ? h('button', { class: 'btn ai small', onclick: () => fixFaulty() }, `${bnNum(fixable)}টি ত্রুটি ঠিক করুন`) : null,
       repeats.length ? h('button', { class: 'btn ghost small', onclick: () => { repeats.forEach(q => { q._keep = false; }); renderCounts(); renderQuestions();
-        toast(`${bnNum(repeats.length)}টি একই প্রশ্নের টিক তোলা হয়েছে।`); } }, `একই ${bnNum(repeats.length)}টির টিক তোলো`) : null) : null));
+        toast(`${bnNum(repeats.length)}টি একই প্রশ্নের টিক তোলা হয়েছে।`); } }, `একই ${bnNum(repeats.length)}টির টিক তুলুন`) : null) : null));
 }
 
 function questionsToolbar() {
   const item = (text, fn, cls = '') => h('button', { class: `more-item ${cls}`, onclick: fn }, text);
   return h('div', { class: 'qtools' },
     moreMenu([
-      item('AI দিয়ে সব ঠিক করো', () => fixAll()),
-      item('ত্রুটি খোঁজো', () => findFaulty()),
-      item('ত্রুটি ঠিক করো', () => fixFaulty()),
-      item('সেরা সেট বেছে দাও', () => suggestSet()),
-      item('লিখিত প্রশ্ন যোগ করো', () => { labAdd([{ section_key: ed.qs.at(-1)?.section_key || ed.exam.sections[0].key, body: '', options: [], correct: null, origin: 'own', qtype: 'written', marks: 5 }]); setTimeout(() => $(`#edq-${ed.qs.at(-1).id}`)?.scrollIntoView({ block: 'center', behavior: 'smooth' }), 200); }),
-      item('একটি প্রশ্ন যোগ করো', () => {
+      item('AI দিয়ে সব ঠিক করুন', () => fixAll()),
+      item('ত্রুটি খুঁজুন', () => findFaulty()),
+      item('ত্রুটি ঠিক করুন', () => fixFaulty()),
+      item('সেরা সেট বেছে দিন', () => suggestSet()),
+      item('লিখিত প্রশ্ন যোগ করুন', () => { labAdd([{ section_key: ed.qs.at(-1)?.section_key || ed.exam.sections[0].key, body: '', options: [], correct: null, origin: 'own', qtype: 'written', marks: 5 }]); setTimeout(() => $(`#edq-${ed.qs.at(-1).id}`)?.scrollIntoView({ block: 'center', behavior: 'smooth' }), 200); }),
+      item('একটি প্রশ্ন যোগ করুন', () => {
         const n = Math.max(0, ...ed.qs.map(q => q.number)) + 1;
         ed.qs.push({ id: crypto.randomUUID(), number: n, section_key: ed.qs.at(-1)?.section_key || ed.exam.sections[0].key, body: '', options: ['', '', '', ''], correct: null, explanation: '', image_url: null, body_as_image: false, saved: false, isNew: true, warnings: [], origin: 'own', _flash: true });
         ed.show = null; renderQuestions(); renderCounts();
         setTimeout(() => $(`#edq-${ed.qs.at(-1).id} textarea`)?.focus({ preventScroll: true }), 400);
       }),
-      item('১, ২, ৩… নম্বর দাও', () => {
+      item('১, ২, ৩… নম্বর দিন', () => {
         ed.qs.sort((a, b) => a.number - b.number).forEach((q, i) => { if (q.number !== i + 1) { q.number = i + 1; q.saved = false; } });
         renderQuestions(); $('#saveall')?.classList.add('pulse');
       }),
-      item('সব লেখা হিসেবে দেখাও', () => { let n = 0; ed.qs.forEach(q => { if (q.body_as_image) { q.body_as_image = false; q.saved = false; n++; } }); renderQuestions(); toast(n ? `${bnNum(n)}টি প্রশ্ন এখন লেখা হিসেবে আছে।` : 'সব প্রশ্ন আগেই লেখা হিসেবে আছে।', n ? 'good' : ''); }),
+      item('সব লেখা হিসেবে দেখান', () => { let n = 0; ed.qs.forEach(q => { if (q.body_as_image) { q.body_as_image = false; q.saved = false; n++; } }); renderQuestions(); toast(n ? `${bnNum(n)}টি প্রশ্ন এখন লেখা হিসেবে আছে।` : 'সব প্রশ্ন আগেই লেখা হিসেবে আছে।', n ? 'good' : ''); }),
       h('a', { class: 'more-item', href: `print.html?exam=${ed.exam.id}`, target: '_blank' }, 'PDF / প্রিন্ট'),
-      item('টিক ছাড়াগুলো মুছো', async () => {
+      item('টিক ছাড়াগুলো মুছুন', async () => {
         const drop = ed.qs.filter(q => q._keep === false);
-        if (!drop.length) return toast('যেগুলো চাও না সেগুলোর টিক তোলো।', '');
-        if (!await ask('মুছে দেবে?', `${bnNum(drop.length)}টি প্রশ্ন বাদ যাবে। সেভ করলে স্থায়ী হবে।`, 'মুছে দাও', { danger: true })) return;
+        if (!drop.length) return toast('যেগুলো চান না সেগুলোর টিক তুলুন।', '');
+        if (!await ask('মুছে দেবেন?', `${bnNum(drop.length)}টি প্রশ্ন বাদ যাবে। সেভ করলে স্থায়ী হবে।`, 'মুছে দিন', { danger: true })) return;
         drop.forEach(q => { if (!q.isNew) ed.deleted.add(q.id); });
         ed.qs = ed.qs.filter(q => q._keep !== false);
         renderQuestions(); renderCounts(); $('#saveall')?.classList.add('pulse');
       }, 'danger'),
     ], 'আরও'),
     h('div', { class: 'spacer' }),
-    h('button', { class: 'btn', id: 'saveall', onclick: saveAll }, 'সেভ করো'));
+    h('button', { class: 'btn', id: 'saveall', onclick: saveAll }, 'সেভ করুন'));
 }
 
 // ---------------------------------------------------------------- whole-list jobs
@@ -737,7 +737,7 @@ function startJob(title) {
   const label = h('span', { class: 'job-t' }, title);
   const job = { stopped: false };
   ed.job = job;
-  const stop = h('button', { class: 'btn ghost small', onclick: () => { job.stopped = true; stop.disabled = true; stop.textContent = 'থামছে…'; } }, 'থামাও');
+  const stop = h('button', { class: 'btn ghost small', onclick: () => { job.stopped = true; stop.disabled = true; stop.textContent = 'থামছে…'; } }, 'থামান');
   bar.innerHTML = '';
   bar.append(h('div', { class: 'job-top' }, label, etaEl, h('div', { class: 'spacer' }), stop), h('div', { class: 'bar' }, fill));
   bar.classList.remove('hidden');
@@ -785,7 +785,7 @@ async function fixAll(only, title = 'ঠিক করা হচ্ছে') {
     renderCounts(); renderQuestionsNow();
     const left = list.filter(q => q._faults?.length).length;
     job.end(`${job.stopped ? 'থামানো হয়েছে। ' : ''}${bnNum(Math.max(0, finished - failed))}/${bnNum(list.length)} ঠিক হয়েছে` +
-      `${failed ? `, ${bnNum(failed)}টি হয়নি` : ''}${left ? `, ${bnNum(left)}টিতে ত্রুটি বাকি` : ''}। সেভ করো।`);
+      `${failed ? `, ${bnNum(failed)}টি হয়নি` : ''}${left ? `, ${bnNum(left)}টিতে ত্রুটি বাকি` : ''}। সেভ করুন।`);
     $('#saveall')?.classList.add('pulse');
   }
 }
@@ -795,7 +795,7 @@ async function fixFaulty() {
   // Not checked yet: find the faulty ones first, then fix them in the same go.
   if (!ed.qs.some(q => q._faults) && !ed.checked) { await findFaulty(); if (ed.batch) return; }
   const bad = pick();
-  if (!bad.length) return toast(ed.qs.some(q => q._faults) ? 'শুধু একই প্রশ্নগুলো বাকি। টিক তুলে দাও।' : 'কোনো ত্রুটি নেই।', '');
+  if (!bad.length) return toast(ed.qs.some(q => q._faults) ? 'শুধু একই প্রশ্নগুলো বাকি। টিক তুলে দিন।' : 'কোনো ত্রুটি নেই।', '');
   await fixAll(bad);
 }
 
@@ -894,12 +894,12 @@ const ORIGIN = { ai: 'Othoi AI', bank: 'প্রশ্নব্যাংক' };
 // The warnings kept on a question, as shown.
 const WARN_BN = { 'no answer': 'উত্তর নেই', 'an option is empty': 'অপশন খালি', 'mentions a figure, none found': 'চিত্র পাওয়া যায়নি',
   'figure not redrawn': 'চিত্র মেলেনি', 'option picture not redrawn': 'অপশনের চিত্র মেলেনি', 'read by OCR only': 'শুধু OCR',
-  'AI and OCR read this differently, check it against the paper': 'কাগজের সাথে মেলাও' };
+  'AI and OCR read this differently, check it against the paper': 'কাগজের সাথে মেলান' };
 
 const CHECK_BADGE = {
   agree: ['good', '✓ মিলেছে'],
   rechecked: ['good', '✓ আবার পড়া'],
-  differ: ['warn', 'কাগজের সাথে মেলাও'],
+  differ: ['warn', 'কাগজের সাথে মেলান'],
   'no-ocr': ['gray', 'শুধু AI'],
   'ocr-only': ['warn', 'শুধু OCR'],
   waiting: ['gray', 'মেলানো হচ্ছে…'],
@@ -938,7 +938,7 @@ function renderQuestionsNow() {
     const badge = CHECK_BADGE[q._check];
     const card = h('div', { class: `edq${warn.length ? ' has-warn' : ''}${q._keep === false ? ' dropped' : ''}${q._flash ? ' flash' : ''}${q._busy ? ' busy' : ''}${q._faults?.length ? ' faulty' : ''}`, id: `edq-${q.id}` },
       h('div', { class: 'edq-head' },
-        h('label', { class: 'keep', title: 'রাখো' }, h('input', { type: 'checkbox', checked: q._keep !== false, onchange: ev => { q._keep = ev.target.checked; card.classList.toggle('dropped', !q._keep); dirty(); renderCounts(); } })),
+        h('label', { class: 'keep', title: 'রাখুন' }, h('input', { type: 'checkbox', checked: q._keep !== false, onchange: ev => { q._keep = ev.target.checked; card.classList.toggle('dropped', !q._keep); dirty(); renderCounts(); } })),
         h('input', { type: 'number', 'aria-label': 'নম্বর', value: q.number, onchange: ev => { q.number = Number(ev.target.value); dirty(); } }),
         q._orig != null && q._orig !== q.number ? h('span', { class: 'small muted' }, `(ছাপা ${bnNum(q._orig)})`) : null,
         h('select', { onchange: ev => { q.section_key = ev.target.value; dirty(); renderCounts(); } },
@@ -950,9 +950,9 @@ function renderQuestionsNow() {
         h('div', { class: 'spacer' })),
       q._busy ? h('div', { class: 'busyline' }, h('span', { class: 'spin' }), 'কাজ চলছে…') : null,
       q._faults?.length ? h('div', { class: 'faultnote' }, h('b', {}, 'ত্রুটি: '), q._faults.join(' · '),
-        q._aiAnswer != null && q._aiAnswer !== q.correct ? h('button', { class: 'btn small', onclick: () => { q.correct = q._aiAnswer; q._faults = q._faults.filter(f => !/উত্তর/.test(f)); if (!q._faults.length) q._faults = null; dirty(); renderCounts(); renderQuestions(); } }, `${L[q._aiAnswer]} বসাও`) : null) : null,
+        q._aiAnswer != null && q._aiAnswer !== q.correct ? h('button', { class: 'btn small', onclick: () => { q.correct = q._aiAnswer; q._faults = q._faults.filter(f => !/উত্তর/.test(f)); if (!q._faults.length) q._faults = null; dirty(); renderCounts(); renderQuestions(); } }, `${L[q._aiAnswer]} বসান`) : null) : null,
       q._checkNote ? h('div', { class: `ainote${q._failed ? ' bad' : ''}` }, 'AI: ', q._checkNote,
-        q._undo && !q._busy ? h('button', { class: 'btn ghost small', onclick: () => undoFix(q) }, 'ফেরাও') : null) : null,
+        q._undo && !q._busy ? h('button', { class: 'btn ghost small', onclick: () => undoFix(q) }, 'ফেরান') : null) : null,
       ...mathBox('textarea', { placeholder: 'প্রশ্ন (সূত্র $…$ এর মধ্যে)' }, q.body, v => { q.body = v; dirty(); }),
       q.qtype === 'written' ? h('label', { class: 'lab-row' }, h('span', { class: 'badge' }, 'লিখিত'), h('span', { class: 'small muted' }, 'পূর্ণমান'), h('input', { type: 'number', min: 0.25, step: 0.25, class: 'w-marks', value: q.marks || 1, onchange: ev => { q.marks = Math.max(0.25, Number(ev.target.value) || 1); dirty(); } }))
         : h('div', { class: 'edq-opts' }, ...L.slice(0, Math.max(4, q.options.length)).map((l, i) => h('label', { class: 'edq-opt' },
@@ -964,26 +964,26 @@ function renderQuestionsNow() {
       h('div', { class: 'edq-img' },
         img ? h('img', { src: img, alt: '' }) : null,
         h('div', { class: 'edq-tools' },
-          hasPaper(q) || hasText(q) ? h('button', { class: 'btn ai small', disabled: q._busy || ed.batch, onclick: () => fixWithAi(q) }, 'AI দিয়ে ঠিক করো') : null,
+          hasPaper(q) || hasText(q) ? h('button', { class: 'btn ai small', disabled: q._busy || ed.batch, onclick: () => fixWithAi(q) }, 'AI দিয়ে ঠিক করুন') : null,
           img && q.body_as_image ? h('label', { class: 'small switch' },
             h('input', { type: 'checkbox', checked: q.body_as_image, onchange: ev => { q.body_as_image = ev.target.checked; dirty(); } }), 'ছবি হিসেবে') : null,
           moreMenu([
             ...figButtons(q),
-            hasPaper(q) ? h('button', { class: 'more-item', disabled: q._busy || ed.batch, onclick: () => fixWithAi(q, { draw: true }) }, 'চিত্র আবার আঁকো') : null,
-            ed.pages.length ? h('button', { class: 'more-item', onclick: () => cropDialog(q) }, 'চিত্রের জায়গা দেখাও') : null,
-            h('label', { class: 'more-item' }, 'ছবি দাও', h('input', { type: 'file', accept: 'image/*', class: 'hidden', onchange: ev => {
+            hasPaper(q) ? h('button', { class: 'more-item', disabled: q._busy || ed.batch, onclick: () => fixWithAi(q, { draw: true }) }, 'চিত্র আবার আঁকুন') : null,
+            ed.pages.length ? h('button', { class: 'more-item', onclick: () => cropDialog(q) }, 'চিত্রের জায়গা দেখান') : null,
+            h('label', { class: 'more-item' }, 'ছবি দিন', h('input', { type: 'file', accept: 'image/*', class: 'hidden', onchange: ev => {
               const f = ev.target.files[0]; if (!f) return;
               q._blob = f; q._preview = URL.createObjectURL(f); q._userPic = true; dirty(); renderQuestions();
             } })),
-            img ? h('button', { class: 'more-item', onclick: () => { q._blob = null; q._preview = null; q.image_url = null; q.body_as_image = false; dirty(); renderQuestions(); } }, 'ছবি সরাও') : null,
-            q.qtype === 'written' ? null : h('button', { class: 'more-item', disabled: q._busy || ed.batch, onclick: () => harder(q) }, 'আরও কঠিন করো'),
-            h('button', { class: 'more-item', onclick: () => { q.qtype = q.qtype === 'written' ? 'mcq' : 'written'; if (q.qtype === 'written') q.marks ||= 5; dirty(); renderCounts(); renderQuestions(); } }, q.qtype === 'written' ? 'MCQ বানাও' : 'লিখিত প্রশ্ন বানাও'),
-            q.qtype === 'written' ? null : h('button', { class: 'more-item', onclick: () => { q.options = q.options.length > 4 ? q.options.slice(0, 4) : [...q.options, '']; if (q.correct > q.options.length - 1) q.correct = null; dirty(); renderQuestions(); } }, q.options.length > 4 ? 'পঞ্চম অপশন সরাও' : 'পঞ্চম অপশন দাও'),
+            img ? h('button', { class: 'more-item', onclick: () => { q._blob = null; q._preview = null; q.image_url = null; q.body_as_image = false; dirty(); renderQuestions(); } }, 'ছবি সরান') : null,
+            q.qtype === 'written' ? null : h('button', { class: 'more-item', disabled: q._busy || ed.batch, onclick: () => harder(q) }, 'আরও কঠিন করুন'),
+            h('button', { class: 'more-item', onclick: () => { q.qtype = q.qtype === 'written' ? 'mcq' : 'written'; if (q.qtype === 'written') q.marks ||= 5; dirty(); renderCounts(); renderQuestions(); } }, q.qtype === 'written' ? 'MCQ বানান' : 'লিখিত প্রশ্ন বানান'),
+            q.qtype === 'written' ? null : h('button', { class: 'more-item', onclick: () => { q.options = q.options.length > 4 ? q.options.slice(0, 4) : [...q.options, '']; if (q.correct > q.options.length - 1) q.correct = null; dirty(); renderQuestions(); } }, q.options.length > 4 ? 'পঞ্চম অপশন সরান' : 'পঞ্চম অপশন দিন'),
             h('button', { class: 'more-item danger', onclick: async () => {
-              if (!await ask(`প্রশ্ন ${bnNum(q.number)} মুছবে?`, ed.finished && !q.isNew ? 'এর দেওয়া উত্তরগুলোও মুছে যাবে।' : '', 'মুছে দাও', { danger: true })) return;
+              if (!await ask(`প্রশ্ন ${bnNum(q.number)} মুছবেন?`, ed.finished && !q.isNew ? 'এর দেওয়া উত্তরগুলোও মুছে যাবে।' : '', 'মুছে দিন', { danger: true })) return;
               if (!q.isNew) ed.deleted.add(q.id);
               ed.qs = ed.qs.filter(x => x !== q); renderQuestions(); renderCounts();
-            } }, 'মুছে দাও'),
+            } }, 'মুছে দিন'),
           ]))),
       h('div', { class: 'small muted', style: 'margin-top:8px' }, q.qtype === 'written' ? 'নমুনা উত্তর' : 'সমাধান'),
       ...mathBox('textarea', { class: 'solution', placeholder: 'সমাধান, প্রতি লাইনে এক ধাপ' }, q.explanation, v => { q.explanation = v; dirty(); }));
@@ -1003,7 +1003,7 @@ function renderQuestionsNow() {
 function figButtons(q) {
   const f = q._figs;
   if (!f?.drawn || q._blob === f.drawn || isDrawn(q)) return [];
-  return [h('button', { class: 'more-item', onclick: () => { q._blob = f.drawn; q._preview = URL.createObjectURL(f.drawn); q._userPic = false; q.body_as_image = false; q.saved = false; renderQuestions(); } }, 'আঁকা চিত্রটি দাও')];
+  return [h('button', { class: 'more-item', onclick: () => { q._blob = f.drawn; q._preview = URL.createObjectURL(f.drawn); q._userPic = false; q.body_as_image = false; q.saved = false; renderQuestions(); } }, 'আঁকা চিত্রটি দিন')];
 }
 
 // The examiner shows where the figure is on the page; it is then redrawn and checked. The cut itself is never shown.
@@ -1039,12 +1039,12 @@ function cropDialog(q) {
   wrap.addEventListener('pointerup', () => { start = null; });
   back.append(h('div', { class: 'modal wide' },
     h('h3', {}, `প্রশ্ন ${bnNum(q.number)}-এর চিত্র`),
-    h('p', { class: 'small muted' }, 'শুধু চিত্রটির চারপাশে টেনে বাক্স আঁকো।'),
+    h('p', { class: 'small muted' }, 'শুধু চিত্রটির চারপাশে টেনে বাক্স আঁকুন।'),
     pick, h('div', { style: 'margin-top:10px;max-height:65vh;overflow:auto' }, wrap),
     h('div', { class: 'actions' },
       h('button', { class: 'btn ghost', onclick: () => back.remove() }, 'বাতিল'),
       h('button', { class: 'btn', onclick: async () => {
-        if (!box || box.x1 - box.x0 < 10) return toast('আগে চিত্রের চারপাশে টেনে বাক্স আঁকো।', 'bad');
+        if (!box || box.x1 - box.x0 < 10) return toast('আগে চিত্রের চারপাশে টেনে বাক্স আঁকুন।', 'bad');
         const r = await loadReader();
         const cut = await r.cropToBlob(ed.pages[pageIdx].canvas, box, 4);
         back.remove();
@@ -1053,10 +1053,10 @@ function cropDialog(q) {
           const png = await drawFigure(cut, q.body, ed.exam.id);
           q.warnings = (q.warnings || []).filter(w => w !== 'figure not redrawn' && w !== 'mentions a figure, none found');
           if (png) { q._figs.drawn = png; q._blob = png; q._preview = URL.createObjectURL(png); q._userPic = false; q.saved = false; }
-          else { q.warnings.push('figure not redrawn'); toast('আঁকা চিত্রটি মূলের সাথে মেলেনি। আবার চেষ্টা করো।', 'bad'); }
+          else { q.warnings.push('figure not redrawn'); toast('আঁকা চিত্রটি মূলের সাথে মেলেনি। আবার চেষ্টা করুন।', 'bad'); }
         } catch (err) { toast(errText(err), 'bad'); }
         q._busy = false; renderQuestions();
-      } }, 'আঁকো'))));
+      } }, 'আঁকুন'))));
   document.body.append(back);
   show();
 }
@@ -1064,7 +1064,7 @@ function cropDialog(q) {
 async function saveAll() {
   const btn = $('#saveall');
   const nums = ed.qs.map(q => q.number);
-  if (nums.some(n => !Number.isInteger(n) || n < 1)) return toast('সব প্রশ্নে ১ বা তার বেশি নম্বর দাও।', 'bad');
+  if (nums.some(n => !Number.isInteger(n) || n < 1)) return toast('সব প্রশ্নে ১ বা তার বেশি নম্বর দিন।', 'bad');
   const dup = nums.find((n, i) => nums.indexOf(n) !== i);
   if (dup) return toast(`${bnNum(dup)} নম্বর দুইবার আছে।`, 'bad');
   btn.disabled = true; setLabel(btn, 'সেভ হচ্ছে…');
@@ -1120,7 +1120,7 @@ async function saveAll() {
   } catch (err) {
     toast('সেভ হয়নি: ' + errText(err), 'bad');
   } finally {
-    btn.disabled = false; setLabel(btn, 'সেভ করো');
+    btn.disabled = false; setLabel(btn, 'সেভ করুন');
     renderQuestions(); renderCounts();
   }
 }
@@ -1145,7 +1145,7 @@ function negField(getRight, initialWrong) {
   const num = h('input', { type: 'number', step: '0.01', min: 0 });
   const note = h('div', { class: 'small muted' });
   for (const p of NEG_PRESETS) sel.append(h('option', { value: String(p.v) }, p.label));
-  sel.append(h('option', { value: 'custom' }, 'নিজে লেখো'));
+  sel.append(h('option', { value: 'custom' }, 'নিজে লিখুন'));
   const round = x => Math.round(x * 10000) / 10000;
   const refresh = () => {
     const right = getRight() || 0;
@@ -1206,7 +1206,7 @@ function subjectEditor(exam) {
         sections.push({ key, name: name || name_bn, name_bn: name_bn || null, count: Math.max(0, Number(r.querySelector('.cnt').value) || 0),
           group: r.querySelector('.opt').checked ? 'opt' : null });
       }
-      if (!sections.length) return { error: 'অন্তত একটি বিষয় দাও।' };
+      if (!sections.length) return { error: 'অন্তত একটি বিষয় দিন।' };
       const opts = sections.filter(x => x.group).length;
       const need = Math.max(1, Number(pickN.value) || 1);
       if (opts && need > opts) return { error: `${bnNum(opts)}টি ঐচ্ছিক থেকে ${bnNum(need)}টি বাছা যায় না।` };

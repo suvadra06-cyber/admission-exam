@@ -329,7 +329,7 @@ export async function autoRead({ ed, files, replaceAll, log, steps, loadReader, 
     log: () => {},
     onPage: (page, k) => { plan(8 + 1); ed.pages.push({ ...page, method: 'ai' }); pageState[k] = 'অপেক্ষায়'; showPages(); queue.push(readPage(page, k)); pump(); startOcr(first + k, page.canvas); },
   });
-  if (pages.cut) notes.push(`একবারে প্রথম ${bnNum(pages.length)} পাতা পড়া হয়েছে। বাকিগুলো পরের বার দাও।`);
+  if (pages.cut) notes.push(`একবারে প্রথম ${bnNum(pages.length)} পাতা পড়া হয়েছে। বাকিগুলো পরের বার দিন।`);
   if (!pages.length) throw new Error('ফাইলে কোনো পাতা পাওয়া যায়নি।');
   while (running || queue.length) await new Promise(ok => { wake = ok; });
   steps.set('read', added.length ? 'done' : 'failed', `${bnNum(added.length)}টি`);
@@ -397,7 +397,7 @@ export async function autoRead({ ed, files, replaceAll, log, steps, loadReader, 
     if (!figs.total) { steps.set('draw', 'skipped', ''); return; }
     await Promise.all(figs.jobs);
     // A figure whose drawing did not match the paper is flagged, never shown as a cut of the page.
-    if (figs.drew < figs.total) notes.push(`চিত্র: ${bnNum(figs.total - figs.drew)}টি মেলেনি, লাল দাগ দেওয়া আছে (⋯ › চিত্র আবার আঁকো)${figs.err ? ` (${figs.err})` : ''}।`);
+    if (figs.drew < figs.total) notes.push(`চিত্র: ${bnNum(figs.total - figs.drew)}টি মেলেনি, লাল দাগ দেওয়া আছে (⋯ › চিত্র আবার আঁকুন)${figs.err ? ` (${figs.err})` : ''}।`);
     steps.set('draw', figs.drew ? 'done' : 'failed', `${bnNum(figs.drew)}/${bnNum(figs.total)}`);
   })();
 

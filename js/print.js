@@ -13,8 +13,8 @@ async function main() {
   renderTopbar(user, profile);
   app.innerHTML = '';
   if (!user) {
-    app.append(h('div', { class: 'card center' }, h('h2', {}, 'প্রিন্ট করতে সাইন ইন করো'),
-      h('button', { class: 'btn big gbtn', onclick: () => signIn('examiner') }, googleIcon(), 'Google দিয়ে চালিয়ে যাও')));
+    app.append(h('div', { class: 'card center' }, h('h2', {}, 'প্রিন্ট করতে সাইন ইন করুন'),
+      h('button', { class: 'btn big gbtn', onclick: () => signIn('examiner') }, googleIcon(), 'Google দিয়ে চালিয়ে যান')));
     return;
   }
   const id = qparam('exam');
@@ -92,8 +92,8 @@ function render(e, qs, keys, brand) {
       await Promise.all([...paper.querySelectorAll('img')].map(img => img.complete ? null : new Promise(ok => { img.onload = img.onerror = ok; })));
       window.print();
     } catch (err) { toast(errText(err), 'bad'); }
-    finally { printBtn.disabled = false; printBtn.textContent = 'PDF সেভ করো'; }
-  } }, 'PDF সেভ করো');
+    finally { printBtn.disabled = false; printBtn.textContent = 'PDF সেভ করুন'; }
+  } }, 'PDF সেভ করুন');
 
   app.append(h('div', { class: 'card no-print' },
     h('div', { class: 'row', style: 'align-items:center;gap:14px;flex-wrap:wrap' },

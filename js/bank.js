@@ -1,9 +1,10 @@
 // The question bank as the site reads it (tables ex_bank_sets and ex_bank_questions). Signed-in people only.
-// A question here is { id, set, n, s: subject, ch: chapter, lv: level, q: text, o: options, a: 0-4, x: solution, img: figure, w: written?, m: marks }.
+// A question here is { id, set, n, s: subject, ch: chapter, lv: level, q: text, o: options, a: 0-4, x: solution, img: figure, w: written?, m: marks,
+//   rep: in how many past papers the same question was asked (1 = once), key: the group of those repeats }.
 import { sb } from './common.js';
 
 const PAGE = 1000;   // the database gives at most 1000 rows at a time
-const COLS = 'id, set_id, number, subject, chapter, level, qtype, marks, body, options, answer, explanation, figure_svg, image_url, source';
+const COLS = 'id, set_id, number, subject, chapter, level, qtype, marks, body, options, answer, explanation, figure_svg, image_url, source, seen_n, seen_key';
 let setsP = null;
 const cache = new Map();
 
@@ -18,7 +19,7 @@ export function bankSets() {
 }
 
 const shape = (q, ai) => ({ id: q.id, set: q.set_id, n: q.number, s: q.subject, ch: q.chapter, lv: q.level, q: q.body, o: q.options || [], a: q.answer, x: q.explanation || '',
-  img: q.image_url || (q.figure_svg ? svgUrl(q.figure_svg) : null), svg: q.figure_svg || null, src: q.source, ai: !!ai, w: q.qtype === 'written', m: q.marks });
+  img: q.image_url || (q.figure_svg ? svgUrl(q.figure_svg) : null), svg: q.figure_svg || null, src: q.source, ai: !!ai, w: q.qtype === 'written', m: q.marks, rep: q.seen_n || 1, key: q.seen_key ?? null });
 
 async function pull(build) {
   const out = [];
