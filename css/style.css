@@ -734,3 +734,55 @@ body:not(.has-nav) .install-bar, body.at-auth .install-bar { bottom: calc(16px +
 .install-sheet { display: grid; gap: 14px; } .install-hero { display: flex; align-items: center; gap: 12px; } .install-hero h3 { margin: 0; }
 .install-logo { width: 54px; height: 54px; flex: none; } .install-logo svg { width: 100%; height: 100%; }
 .install-steps { margin: 0; padding-left: 22px; display: grid; gap: 8px; } .install-steps li { padding-left: 4px; }
+
+/* ---------- v8.4 minimal: no glow ----------
+   Flat colours, no coloured shadows or halos, no gradients on buttons, cards or icons. Fonts unchanged. */
+:root { --shadow: none; --shadow-hover: none; --g-brand: var(--brand); --g-mint: var(--mint); --g-sun: #f2a516; --g-pink: #e0457b; }
+@media screen { html[data-theme=dark] { --shadow: none; } }
+body { background: var(--bg); background-image: radial-gradient(circle, color-mix(in srgb, var(--brand) 7%, transparent) 1.2px, transparent 1.4px); background-size: 26px 26px; background-attachment: fixed; }
+html[data-theme=dark] body { background-image: radial-gradient(circle, rgba(165,148,255,.05) 1.2px, transparent 1.4px); }
+body.in-exam, body.at-auth { background: var(--bg); background-image: none; }
+
+/* buttons: one flat colour */
+.btn:not(.ghost):not(.danger):not(.good):not(.gbtn) { background: var(--brand); box-shadow: none; }
+html[data-theme=dark] .btn:not(.ghost):not(.danger):not(.good):not(.gbtn) { background: var(--fill, #6a4fe8); }
+.btn:not(.ghost):not(.danger):not(.good):not(.gbtn):hover { filter: none; background: var(--brand-deep); }
+html[data-theme=dark] .btn:not(.ghost):not(.danger):not(.good):not(.gbtn):hover { background: var(--fill-h, #5c41d6); }
+.btn.pulse { animation: none; }
+.gbtn { box-shadow: none; }
+
+/* cards, tiles and tabs: a thin line, no shadow */
+.card, .tile, .uni, .jobbar, .stat.with-ic, .nudge, .lab-way:hover, .tabs .tab.on, .seg button.on { box-shadow: none; }
+.card, .tile, .stat.with-ic { border: 1px solid var(--line); }
+a.card:hover, .uni-card:hover, .pr-way:hover { transform: none; box-shadow: none; border-color: var(--brand-line, var(--line)); }
+#tabbar { box-shadow: none; }
+
+/* home card: flat ink, timing marks kept, no light spot */
+.hello.hero, html[data-theme=dark] .hello.hero { background: #33259a; box-shadow: none; }
+html[data-theme=dark] .hello.hero { background: #261d66; }
+.hello.hero.t { background: #22285c; }
+.hello.hero::after { display: none; }
+.hero-bub span.on { box-shadow: none; }
+
+/* shortcut icons: plain line icon on a soft round patch of its own colour */
+.tile .ti, .tile.v .ti, .tile.m .ti, .tile.s .ti, .tile.p .ti { border: 0; box-shadow: none; }
+.tile.v .ti { background: var(--brand-soft) !important; color: var(--brand) !important; }
+.tile.m .ti { background: var(--mint-soft) !important; color: var(--mint-deep) !important; }
+.tile.s .ti { background: var(--sun-soft) !important; color: var(--sun) !important; }
+.tile.p .ti { background: var(--bad-soft) !important; color: var(--bad) !important; }
+.tile:hover .ti, .tile:active .ti { filter: none; }
+
+/* small accents without halos */
+.sec-h h2::before { width: 12px; height: 12px; box-shadow: none; }
+.sugg::before, .exam-card::before { background: var(--brand); }
+.sugg-grid > :nth-child(4n+2)::before { background: var(--mint); } .sugg-grid > :nth-child(4n+3)::before { background: #f2a516; } .sugg-grid > :nth-child(4n+4)::before { background: #e0457b; }
+.exam-card:has(.badge.live)::before { background: #e0455a; }
+.act-row.new { background: var(--surface-2); }
+.prof-card { background: var(--surface); }
+.prof-top .avatar { box-shadow: 0 0 0 2px var(--line); }
+.ib-logo { background: #4a2fd0; }
+
+/* sign-in screen: plain background, flat card and tile */
+.auth-card { box-shadow: none; border-color: var(--line); }
+.auth-tile, html[data-theme=dark] .auth-tile { box-shadow: none; border-color: var(--line); }
+html[data-theme=dark] .auth-tile { background: var(--surface); }
