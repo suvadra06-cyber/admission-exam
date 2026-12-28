@@ -99,7 +99,7 @@ async function main() {
         return h('div', { class: cls }, h('span', { class: bcls }, l), mathEl('span', {}, (it.options || [])[i] || ''));
       })),
       it.explanation ? mathEl('div', { class: 'small pr-sol' }, it.explanation) : null,
-      it.origin === 'ai' ? h('div', { class: 'small muted pr-src' }, 'Othoi AI-এর প্রশ্ন') : it.origin === 'bank' && it.source ? h('div', { class: 'small muted pr-src' }, it.source) : null));
+      it.origin === 'ai' ? h('div', { class: 'small muted pr-src' }, 'Disha AI-এর প্রশ্ন') : it.origin === 'bank' && it.source ? h('div', { class: 'small muted pr-src' }, it.source) : null));
   }
   app.append(h('div', { class: 'center', style: 'margin-top:20px' }, h('a', { class: 'btn ghost', href: 'index.html' }, 'হোমে ফিরে যান')));
 }

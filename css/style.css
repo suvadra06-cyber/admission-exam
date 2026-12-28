@@ -1,4 +1,4 @@
-/* Othoi v7.0. One file, mobile first.
+/* Nirnayok (formerly Othoi). One file, mobile first.
    1 tokens  2 base  3 navigation  4 controls  5 cards and lists  6 sheets and menus  7 sign-in  8 home
    9 exam  10 results  11 practice  12 examiner  13 editor  14 print
    15 photo of an answer  16 checking  17 progress and communities */
@@ -46,7 +46,7 @@
   --good: #57d28c; --good-soft: #14321f; --bad: #ff8590; --bad-soft: #401c23; --bad-ink: #ffb5bc; --bad-fill: #cf3044; --good-fill: #1a7f4b; --mint-fill: #0e806a;
   --toast: #353043; --hint: #847d96; --glass: #353043; --ring: #655e78; --glow-1: #2a2152; --glow-2: #12322c; --gold: #f0c04a; --silver: #b9c1cd; --bronze: #dd9a63;
   --shadow: 0 1px 2px rgba(0,0,0,.35); --shadow-lg: 0 16px 44px rgba(0,0,0,.6);
-  --logo-0: #121019; --logo-1: #8f78ff; --logo-2: #3fd6b4; --logo-3: #5b3fe0; } }
+  --logo-0: #121019; --logo-1: #a594ff; --logo-2: #3fd6b4; --logo-3: #5b3fe0; } }
 .print-paper { --ink: #000; --muted: #555; --line: #ccc; --surface: #fff; --logo-0: #fff; --logo-1: #5538d8; --logo-2: #14a88a; --logo-3: #3a249f; }
 
 /* ---------------------------------------------------------------- 2 base */
@@ -226,23 +226,31 @@ body.at-auth main > * { animation: none; }
 .auth-card { width: 100%; margin-top: 18px; padding: 20px; text-align: center; background: var(--surface); border: 1px solid var(--glass); border-radius: 26px; box-shadow: 0 18px 50px rgba(30,16,100,.18); }
 .auth-card.solo { width: min(440px, 100%); padding: 24px; } .auth-card.solo .auth-logo { width: 96px; height: 96px; margin: 0 auto 6px; }
 .auth-logo { display: block; }
-/* the scene */
-.auth-art { position: relative; width: min(208px, 28dvh); aspect-ratio: 1; margin: 0 0 8px; } .auth-art .auth-logo { position: absolute; inset: 19% 15% 15% 21%; }
-.orbits, .orbits svg { position: absolute; inset: 0; width: 100%; height: 100%; } .orbits svg { overflow: visible; fill: none; stroke: var(--brand-line); stroke-width: 1.4; opacity: .8; animation: spin 40s linear infinite; } .orbits .d1 { fill: var(--logo-2, #14a88a); stroke: none; }
-.sea { position: fixed; left: 0; right: 0; bottom: 0; height: 150px; overflow: hidden; pointer-events: none; } .sea svg { position: absolute; left: 0; bottom: 0; width: 400%; max-width: none; height: 100%; animation: drift 26s linear infinite; }
-.sea svg:nth-child(1) { fill: #7a62ea; opacity: .4; animation-duration: 38s; animation-direction: reverse; } .sea svg:nth-child(2) { fill: #3a249f; } @keyframes drift { to { transform: translateX(-50%); } }
-html[data-theme=dark] .sea svg:nth-child(2) { fill: #2a1a78; }
-body.at-auth #footer { position: relative; z-index: 1; color: #e9e4ff; }
+/* the scene: the mark on a soft tile, four answer bubbles under it, গ fills in */
+.auth-art { position: relative; display: grid; justify-items: center; gap: 14px; margin: 0 0 6px; }
+.auth-tile { width: min(132px, 22dvh); aspect-ratio: 1; display: grid; place-items: center; border-radius: 32%; background: var(--surface); border: 1px solid var(--glass); box-shadow: 0 18px 44px rgba(40,24,140,.16), inset 0 1px 0 rgba(255,255,255,.6); }
+html[data-theme=dark] .auth-tile { background: linear-gradient(160deg, #241e3d, #17132a); box-shadow: 0 18px 44px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.06); }
+.auth-tile .auth-logo { width: 80%; height: 80%; }
+.auth-opts { display: flex; gap: 10px; } .auth-opts span { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; border: 1.6px solid var(--brand-line); color: var(--muted); font-size: 14px; font-weight: 700; }
+.auth-opts span.on { border-color: transparent; background: var(--logo-2, #14a88a); color: #fff; animation: fillup .5s 1.1s var(--ease) both; }
+html[data-theme=dark] .auth-opts span.on { color: #0d1f1a; }
+.omr-bg { position: fixed; inset: 0; pointer-events: none; overflow: hidden; -webkit-mask: radial-gradient(70% 60% at 50% 45%, transparent 35%, #000 100%); mask: radial-gradient(70% 60% at 50% 45%, transparent 35%, #000 100%); }
+.omr-bg svg { position: absolute; left: 0; top: 0; width: 100%; height: calc(100% + 144px); animation: rise 40s linear infinite; }
+.omr-bg circle { fill: none; stroke: var(--brand-line); stroke-width: 1.3; opacity: .55; } .omr-bg circle.on { fill: var(--logo-2, #14a88a); stroke: none; opacity: .22; }
+@keyframes rise { to { transform: translateY(-144px); } }
+@media (prefers-reduced-motion: reduce) { .omr-bg svg { animation: none; } }
+body.at-auth #footer { position: relative; z-index: 1; }
 .auth-logo svg { overflow: visible; }
-.auth-logo svg > path:nth-of-type(1), .auth-logo svg > path:nth-of-type(2) { stroke-dasharray: 100; animation: draw 1s var(--ease) both; } .auth-logo svg > path:nth-of-type(2) { animation-delay: .15s; }
-.auth-logo svg > circle { transform-origin: 22.5px 25.5px; animation: fillup .6s .55s var(--ease) both; }
-/* the water settles into the ball after the ball appears */
-.auth-logo svg > path:nth-of-type(3) { animation: water .7s .95s var(--ease) both; } .auth-logo svg > path:nth-of-type(4) { animation: water .7s .8s var(--ease) both; } @keyframes water { from { transform: translateY(5px); opacity: 0; } }
-.auth-logo svg > g > path { animation: pen .7s .35s var(--ease) both; }
-@keyframes draw { from { stroke-dashoffset: 100; } } @keyframes fillup { from { transform: scale(0); } } @keyframes pen { from { transform: translateY(-14px); opacity: 0; } }
-.auth-name { font: 700 44px/1.05 var(--round); letter-spacing: -.03em; } .auth-name .ver { margin-left: 6px; letter-spacing: 0; }
+.auth-logo svg > g > path:nth-of-type(1) { animation: pen .6s .2s var(--ease) both; }
+.auth-logo svg > g > path:nth-of-type(2) { stroke-dasharray: 30; animation: draw .7s .45s var(--ease) both; }
+.auth-logo svg > g > circle { transform-box: fill-box; transform-origin: center; animation: fillup .5s .95s var(--ease) both; }
+@keyframes draw { from { stroke-dashoffset: 30; } } @keyframes fillup { from { transform: scale(0); } } @keyframes pen { from { transform: translateY(-8px); opacity: 0; } }
+.auth-name { font: 700 46px/1.15 'Hind Siliguri', var(--round); letter-spacing: 0; color: var(--ink); }
+.auth-latin { margin-top: 2px; font: 700 13px/1 var(--round); letter-spacing: .32em; color: var(--brand); } .auth-latin .ver { margin-left: 8px; letter-spacing: 0; color: var(--muted); font-weight: 600; }
+.auth-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 14px; } .auth-chips span { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 99px; background: var(--brand-soft); color: var(--brand); font-size: 13px; font-weight: 600; } .auth-chips svg { width: 15px; height: 15px; }
+.auth-legal { display: inline-block; margin-top: 14px; }
 .auth-hi { font-size: 26px; margin-bottom: 4px; }
-.auth-tag { margin: 6px 0 0; font-size: 18px; font-weight: 600; color: var(--muted); } .auth-tag em { font-style: normal; color: var(--brand); }
+.auth-tag { margin: 12px 0 0; font-size: 17px; font-weight: 600; color: var(--muted); } .auth-tag em { font-style: normal; color: var(--brand); }
 .auth-or { display: flex; align-items: center; gap: 12px; margin: 24px 0 12px; color: var(--muted); font-size: 14px; } .auth-or::before, .auth-or::after { content: ''; flex: 1; height: 1px; background: var(--line); }
 .codebox { display: flex; gap: 8px; } .codebox input { flex: 1; min-width: 0; text-align: center; font-weight: 600; } .codebox .btn { flex: none; }
 .roles { display: grid; gap: 12px; margin-top: 20px; }
@@ -251,8 +259,7 @@ body.at-auth #footer { position: relative; z-index: 1; color: #e9e4ff; }
 .role-opt .ri { width: 52px; height: 52px; display: grid; place-items: center; border-radius: 50%; background: var(--mint-soft); color: var(--mint-deep); flex: none; } .role-opt.examiner .ri { background: var(--brand-soft); color: var(--brand); }
 @media (min-width: 900px) {
   .auth { padding: 24px 40px 60px; } .auth-in { width: min(1060px, 100%); grid-template-columns: minmax(0, 1fr) 400px; align-items: center; gap: 90px; }
-  .auth-art { width: min(400px, 56dvh); margin: 0; justify-self: center; } .auth-side { text-align: left; } .auth-name { font-size: 76px; } .auth-tag { font-size: 25px; } .auth-side .auth-card { margin-top: 28px; padding: 26px; }
-  .sea { height: 165px; } .sea svg { width: 200%; }
+  .auth-art { margin: 0; justify-self: center; gap: 22px; } .auth-tile { width: min(250px, 38dvh); } .auth-opts span { width: 40px; height: 40px; font-size: 17px; } .auth-side { text-align: left; } .auth-chips { justify-content: flex-start; } .auth-name { font-size: 72px; } .auth-tag { font-size: 22px; } .auth-side .auth-card { margin-top: 28px; padding: 26px; }
 }
 @media (max-height: 620px) and (max-width: 899px) { .auth-art { display: none; } }
 

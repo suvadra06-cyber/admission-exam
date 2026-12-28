@@ -15,7 +15,7 @@ export async function callHelper(body) {
     try { const j = await error.context?.json(); if (j?.error) msg = j.error; if (j?.code) code = j.code; } catch { /* keep message */ }
     if (status === 546 || status === 504 || code === 'too_slow') {
       code = 'too_slow';
-      if (status === 546) msg = 'Othoi AI বেশি সময় নিয়েছে।';
+      if (status === 546) msg = 'Disha AI বেশি সময় নিয়েছে।';
     } else if (/Failed to send a request|Failed to fetch|NetworkError|Load failed/i.test(msg)) {
       code = 'network'; msg = 'AI সার্ভারে পৌঁছানো যায়নি। ইন্টারনেট দেখুন।';
     } else if (/not found/i.test(msg) && status === 404) msg = 'সার্ভারে AI এখনো চালু হয়নি।';
@@ -307,7 +307,7 @@ export function aiCard(ctx) {
   }
 
   return h('details', { class: 'card' },
-    h('summary', {}, h('b', {}, 'Othoi AI'), null),
+    h('summary', {}, h('b', {}, 'Disha AI'), null),
     h('div', { style: 'margin-top:12px' },
       h('label', { class: 'field' }, h('span', {}, 'কী লিখবে'), ask),
       h('div', { class: 'row', style: 'align-items:center' },
@@ -316,5 +316,5 @@ export function aiCard(ctx) {
       logEl, msgEl, list, addBtn,
       h('hr', {}),
       explainBtn,
-      h('p', { class: 'small muted' }, 'লেখা ও ছবি Othoi AI-এর সার্ভারে পাঠানো হয়। বিস্তারিত গোপনীয়তা পাতায়।')));
+      h('p', { class: 'small muted' }, 'লেখা ও ছবি Disha AI-এর সার্ভারে পাঠানো হয়। বিস্তারিত গোপনীয়তা পাতায়।')));
 }

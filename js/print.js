@@ -43,7 +43,7 @@ function render(e, qs, keys, brand) {
     paper.innerHTML = '';
     paper.classList.toggle('one-col', !opt.cols);
     paper.append(h('header', { class: 'pp-head' },
-      h('div', { class: 'pp-brand' }, logoMark('pp-logo'), 'Othoi', brand ? h('span', { class: 'pp-own' }, brand.logo ? h('img', { src: brand.logo, alt: '' }) : null, brand.name || '') : null),
+      h('div', { class: 'pp-brand' }, logoMark('pp-logo'), 'Nirnayok', brand ? h('span', { class: 'pp-own' }, brand.logo ? h('img', { src: brand.logo, alt: '' }) : null, brand.name || '') : null),
       h('h1', {}, e.title),
       h('div', { class: 'pp-meta' },
         h('span', {}, `সময়: ${bnNum(e.duration_min)} মিনিট`),
@@ -63,7 +63,7 @@ function render(e, qs, keys, brand) {
               q.image_url ? h('img', { src: q.image_url, alt: '' }) : null)),
           q.qtype === 'written' ? h('div', { class: 'pp-src' }, `${bnNum(fmtMarks(q.marks || 1))} নম্বর`) : h('div', { class: 'pp-opts' }, ...L.slice(0, Math.max(4, (q.options || []).length)).map((l, i) => h('div', {}, h('span', { class: 'pp-l' }, `(${l})`), ' ',
             mathEl('span', {}, (q.options || [])[i] || '')))),
-          q.origin === 'ai' ? h('div', { class: 'pp-src' }, 'Othoi AI') : q.origin === 'bank' && q.source ? h('div', { class: 'pp-src' }, q.source) : null));
+          q.origin === 'ai' ? h('div', { class: 'pp-src' }, 'Disha AI') : q.origin === 'bank' && q.source ? h('div', { class: 'pp-src' }, q.source) : null));
       }
     }
     paper.append(body);
@@ -79,7 +79,7 @@ function render(e, qs, keys, brand) {
             h('div', { class: 'pp-qtop' }, h('b', {}, `${bnNum(q.number)}.`), mathEl('div', { class: 'qbody' }, keys[q.id].explanation))))));
       }
     }
-    paper.append(h('footer', { class: 'pp-foot' }, '© 2026 Othoi, by Suvadra'));
+    paper.append(h('footer', { class: 'pp-foot' }, '© 2026 Nirnayok, by Suvadra'));
   };
 
   const tick = (k, label) => h('label', { class: 'small', style: 'display:flex;gap:6px;align-items:center' },

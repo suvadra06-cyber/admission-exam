@@ -3,4 +3,4 @@
 export const SUPABASE_URL = 'https://momqgnhkbgkcgirhltmj.supabase.co';
 export const SUPABASE_KEY = 'sb_publishable_iM3DuRpgS-BdKDzCE8Toow_RmmykrYx';
 
-export const APP_NAME = 'Othoi';
+export const APP_NAME = 'Nirnayok';

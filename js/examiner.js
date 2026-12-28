@@ -174,12 +174,12 @@ th,td{border-bottom:1px solid #e6e3f2;padding:7px 6px;text-align:left}th{backgro
 td.n{text-align:right;font-variant-numeric:tabular-nums}.top{font-weight:700}.flag{color:#c92a2a}
 .brand{display:flex;align-items:center;gap:8px;font-weight:800;color:#5538d8;margin-bottom:14px}
 .foot{margin-top:18px;text-align:center;font-size:11px;color:#6b6785}@media print{body{margin:10mm}}</style></head><body>
-<div class="brand">${LOGO_SVG.replace('<svg', '<svg width="30" height="30"')} Othoi</div>
+<div class="brand">${LOGO_SVG.replace('<svg', '<svg width="30" height="30"')} Nirnayok</div>
 <h1>${esc(exam.title)}</h1>
 <div class="sub">${done.length} জন · পূর্ণমান ${fmtMarks(full * Number(exam.marks_correct))} · সঠিকে +${fmtMarks(exam.marks_correct)}, ভুলে −${fmtMarks(exam.marks_wrong)} · ${new Date().toLocaleString()}</div>
 <table><thead><tr><th>মেধা</th><th>নাম</th><th>নম্বর</th><th>সঠিক</th><th>ভুল</th><th>বাকি</th><th>সময়</th><th>ট্যাব বদল</th></tr></thead><tbody>
 ${done.map((r, i) => `<tr class="${i < 3 ? 'top' : ''}"><td>${r.rank ?? ''}</td><td>${esc(r.name)}${r.guest ? ' (অতিথি)' : ''}</td><td class="n">${fmtMarks(r.score)}</td><td class="n">${r.correct}</td><td class="n">${r.wrong}</td><td class="n">${r.skipped}</td><td class="n">${fmtTime(took(r))}</td><td class="n ${r.tab_switches ? 'flag' : ''}">${r.tab_switches || 0}</td></tr>`).join('')}
-</tbody></table><div class="foot">© 2026 Othoi, by Suvadra</div></body></html>`;
+</tbody></table><div class="foot">© 2026 Nirnayok, by Suvadra</div></body></html>`;
   // printed from a hidden frame, so no pop-up is needed; the print window saves it as a PDF
   document.getElementById('print-frame')?.remove();
   const fr = h('iframe', { id: 'print-frame', style: 'position:fixed;width:0;height:0;border:0;right:0;bottom:0', title: 'Ranking' });
@@ -199,7 +199,7 @@ export function questionLab(ed, add) {
   // Five ways in, each a card that says in a line what it does; picking one opens just that one.
   const WAYS = [
     ['bank', 'bank', 'ব্যাংক থেকে', 'বিগত বছরের আসল প্রশ্ন, অধ্যায় বেছে'],
-    ['ai', 'spark', 'Othoi AI', 'অধ্যায় দিলে নতুন প্রশ্ন বানিয়ে দেবে'],
+    ['ai', 'spark', 'Disha AI', 'অধ্যায় দিলে নতুন প্রশ্ন বানিয়ে দেবে'],
     ['write', 'pen', 'নিজে লিখুন', 'একটা একটা করে প্রশ্ন টাইপ করুন'],
     ['vary', 'rotate', 'বদলে নতুন', 'ব্যাংকের প্রশ্ন একটু বদলে নতুন'],
     ['note', 'notebook', 'নোট থেকে', 'ক্লাস নোটের ছবি বা PDF থেকে'],

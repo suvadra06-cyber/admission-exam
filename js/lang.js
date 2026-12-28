@@ -43,7 +43,7 @@ const W = {
   'খসড়া': 'Draft', 'লোড হচ্ছে…': 'Loading…', 'লিখুন': 'Write', 'যোগ করুন': 'Add', 'সরান': 'Remove', 'বদলে দিন': 'Change',
   'PDF ডাউনলোড': 'Download PDF', 'উত্তরসহ PDF': 'PDF with answers', 'PDF / প্রিন্ট': 'PDF / print', 'স্বাগতম': 'Welcome', 'আপনার জন্য': 'For you',
   'দুর্বল অধ্যায়': 'Weak chapters', 'ভুলের খাতা': 'Mistake notebook', 'সাম্প্রতিক পরীক্ষা': 'Recent exams', 'সব পরীক্ষা': 'All exams',
-  'Othoi AI আপনার জন্য আসল পরীক্ষার মতো পূর্ণ প্রশ্নপত্র বানায়': 'Othoi AI makes you a full paper in the real exam pattern', 'Othoi AI প্রশ্নপত্র': 'Othoi AI paper', 'Othoi AI-এর প্রশ্ন': 'Othoi AI question', 'বদলে নতুন': 'Make another', 'পূর্ণ মডেল টেস্ট': 'Full model test',
+  'Disha AI আপনার জন্য আসল পরীক্ষার মতো পূর্ণ প্রশ্নপত্র বানায়': 'Disha AI makes you a full paper in the real exam pattern', 'Disha AI প্রশ্নপত্র': 'Disha AI paper', 'Disha AI-এর প্রশ্ন': 'Disha AI question', 'বদলে নতুন': 'Make another', 'পূর্ণ মডেল টেস্ট': 'Full model test',
   'আসল পরীক্ষার মতো পূর্ণ প্রশ্নপত্র, প্রশ্নব্যাংকের আসল প্রশ্ন থেকে আপনার জন্য বেছে বানানো।': 'A full paper like the real exam, picked for you from real questions in the bank.',
   'আমার পরীক্ষা': 'My exams', 'দ্রুত পরীক্ষা': 'Quick test', 'নিজের মতো পরীক্ষা': 'Custom test', 'বিশ্ববিদ্যালয়': 'University',
   'মেধাতালিকা': 'Merit list', 'এই সপ্তাহ': 'This week', 'এই মাস': 'This month', 'সব সময়': 'All time', 'সর্বোচ্চ': 'Highest', 'গড়': 'Average',

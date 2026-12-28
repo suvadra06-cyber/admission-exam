@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Othoi",
-  "short_name": "Othoi",
+  "name": "Nirnayok নির্ণায়ক",
+  "short_name": "Nirnayok",
   "description": "ভর্তি পরীক্ষার প্রস্তুতি: আসল প্রশ্নব্যাংক, মক টেস্ট, লাইভ পরীক্ষা, পরীক্ষকের প্রাইভেট পরীক্ষা।",
   "lang": "bn",
   "start_url": "./index.html?source=app",

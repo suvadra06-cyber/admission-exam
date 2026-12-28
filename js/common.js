@@ -3,7 +3,7 @@ import { SUPABASE_URL, SUPABASE_KEY, APP_NAME } from './config.js';
 import { lang, setLang, startEnglish } from './lang.js';
 export { lang };
 startEnglish();
-export const APP_VERSION = '8.1.0';   // shown beside the name, so anyone can see which version the phone runs
+export const APP_VERSION = '8.2.0';   // shown beside the name, so anyone can see which version the phone runs
 
 export const configured = !SUPABASE_URL.startsWith('YOUR_');
 export const sb = globalThis.__MOCK_SB__ || (configured
@@ -82,13 +82,13 @@ const DB_TEXT = [
   [/please sign in|sign in first/i, 'আগে সাইন ইন করুন।'], [/account is suspended/i, 'অ্যাকাউন্টটি স্থগিত।'], [/exam is full/i, 'এই পরীক্ষায় আর জায়গা নেই।'],
   [/already submitted/i, 'আগেই জমা দেওয়া হয়েছে।'], [/time is over/i, 'সময় শেষ।'], [/attempt not found/i, 'উত্তরপত্রটি পাওয়া যায়নি।'],
   [/please choose/i, 'ঐচ্ছিক বিষয় বেছে নিন।'], [/not your exam/i, 'এটি আপনার পরীক্ষা নয়।'], [/failed to fetch|networkerror|load failed/i, 'ইন্টারনেট সংযোগ দেখুন।'],
-  [/daily limit|today's limit|AI papers today/i, 'আজকের AI ব্যবহারের সীমা শেষ। রাত ১২টার পর আবার পারবেন।'], [/free limit is used up/i, 'Othoi AI এখন ব্যস্ত। একটু পরে চেষ্টা করুন।'],
-  [/Gemini model is busy/i, 'Othoi AI এখন ব্যস্ত। একটু পরে আবার চেষ্টা হচ্ছে।'], [/no Gemini key/i, 'Othoi AI এখনো চালু হয়নি।'],
+  [/daily limit|today's limit|AI papers today/i, 'আজকের AI ব্যবহারের সীমা শেষ। রাত ১২টার পর আবার পারবেন।'], [/free limit is used up/i, 'Disha AI এখন ব্যস্ত। একটু পরে চেষ্টা করুন।'],
+  [/Gemini model is busy/i, 'Disha AI এখন ব্যস্ত। একটু পরে আবার চেষ্টা হচ্ছে।'], [/no Gemini key/i, 'Disha AI এখনো চালু হয়নি।'],
 ];
 export const rawError = e => (e && (e.message || e.error_description || e.msg)) || String(e);
 export function errText(e) {
   const t = rawError(e);
-  return DB_TEXT.find(([re]) => re.test(t))?.[1] || t.replace(/(google )?gemini[\w.-]*/gi, 'Othoi AI');
+  return DB_TEXT.find(([re]) => re.test(t))?.[1] || t.replace(/(google )?gemini[\w.-]*/gi, 'Disha AI');
 }
 
 // If reading the sign-in takes too long (slow network, a stuck token refresh), stop waiting
@@ -192,8 +192,8 @@ if (typeof window !== 'undefined') {
   }
 }
 
-// The Othoi mark: an answer circle (and an O) filled by a pencil; the ball is deep water, which is what অথৈ means. Same drawing as brand/logo.svg.
-export const LOGO_SVG = '<svg aria-hidden="true" viewBox="0 0 48 48"><path d="M37.57 18.79A16.5 16.5 0 1 1 29.21 10.43" fill="none" style="stroke:var(--logo-2,#14a88a)" stroke-width="2.8" stroke-linecap="round" opacity=".5"/><path d="M37.57 18.79A16.5 16.5 0 0 1 9.86 36.11" fill="none" style="stroke:var(--logo-2,#14a88a)" stroke-width="2.8" stroke-linecap="round"/><circle cx="22.5" cy="25.5" r="10.5" style="fill:var(--logo-1,#5538d8)" opacity="1"/><path d="M12.04 24.6C16.48 27.20 18.32 27.20 22.5 24.6S28.52 22.00 32.96 24.6A10.5 10.5 0 1 1 12.04 24.6Z" fill="#fff" opacity="0.2"/><path d="M12.17 27.4C16.56 24.40 18.37 24.40 22.5 27.4S28.44 30.40 32.83 27.4A10.5 10.5 0 0 1 12.17 27.4Z" style="fill:var(--logo-3,#3a249f)"/><g transform="translate(28.6 19.4) rotate(45)"><path d="M0 0 3.3-6.4V-18.2A2.1 2.1 0 0 0 1.2-20.3H-1.2A2.1 2.1 0 0 0-3.3-18.2V-6.4Z" style="fill:var(--logo-2,#14a88a)"/><path d="M-3.3-15.4H3.3" style="stroke:var(--logo-0,#fff)" stroke-width="1.2"/></g></svg>';
+// The Nirnayok mark (logo 15): ন, the first letter of নির্ণায়ক, whose headline runs on into a filled answer bubble. Same drawing as brand/logo.svg.
+export const LOGO_SVG = '<svg aria-hidden="true" viewBox="0 0 48 48"><g transform="translate(-.6 -6.6)"><path d="M27.11 44H22.35Q22.15 42.57 21.77 41.11Q21.4 39.65 20.77 38.05Q20.14 36.45 19.15 35.45Q18.17 34.45 16.98 34.45Q15.82 34.45 15.24 35.19Q14.67 35.94 14.67 37.17Q14.67 38.12 14.84 39.04H10.21Q9.9 37.78 9.9 36.69Q9.9 34 11.57 32.13Q13.24 30.26 16.2 30.26Q20.34 30.26 22.35 34.31V24.99H8.31V21.19H29.69V24.99H27.11Z" style="fill:var(--logo-1,#5538d8)"/><path d="M5.6 23.09H33.4" style="stroke:var(--logo-1,#5538d8)" stroke-width="3.8" stroke-linecap="round"/><circle cx="39.6" cy="23.09" r="5.6" style="fill:var(--logo-2,#14a88a)"/><circle cx="38.1" cy="21.6" r="1.6" fill="#fff" opacity=".4"/></g></svg>';
 export function logoMark(cls = 'logo') {
   const s = h('span', { class: cls });
   s.innerHTML = LOGO_SVG;
@@ -465,7 +465,7 @@ export function reportSheet(preset = '') {
 export function saveCsv(file, head, rows) {
   const cell = v => { let s = v == null ? '' : String(v); if (typeof v === 'string' && /^[=+\-@\t]/.test(s)) s = `'${s}`; return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
   const text = '\ufeff' + [head, ...rows].map(r => r.map(cell).join(',')).join('\n');
-  const a = h('a', { href: URL.createObjectURL(new Blob([text], { type: 'text/csv;charset=utf-8' })), download: `${file.replace(/[\\/:*?"<>|]+/g, ' ').trim() || 'othoi'}.csv` });
+  const a = h('a', { href: URL.createObjectURL(new Blob([text], { type: 'text/csv;charset=utf-8' })), download: `${file.replace(/[\\/:*?"<>|]+/g, ' ').trim() || 'nirnayok'}.csv` });
   document.body.append(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 4000);
 }

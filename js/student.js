@@ -26,7 +26,7 @@ async function draw() {
   const { data: d, error } = await sb.rpc('ex_owner_student', { p_user: id });
   if (error) { app.replaceChildren(h('div', { class: 'card warn' }, errText(error))); return; }
   const p = d.profile, name = p.full_name || p.email || 'শিক্ষার্থী';
-  document.title = `${name} | Othoi`;
+  document.title = `${name} | নির্ণায়ক`;
   const self = p.id === me.id;
 
   // ---- who they are

@@ -122,7 +122,7 @@ async function listView() {
 const STATUS = { draft: ['warn', 'খসড়া'], published: ['good', 'চালু'], closed: ['gray', 'বন্ধ'] };
 const statusBadge = e => h('span', { class: `badge ${STATUS[e.status]?.[0] || ''}` }, STATUS[e.status]?.[1] || e.status);
 
-// Premium: the examiner's own name and logo on printed papers, beside Othoi's.
+// Premium: the examiner's own name and logo on printed papers, beside Nirnayok's.
 function brandSheet() {
   const p = me.profile;
   if (!p.premium && p.role !== 'owner') { sheet(h('div', { class: 'stack' }, h('h3', {}, 'প্রিমিয়াম সুবিধা'), h('p', { class: 'muted' }, 'প্রিন্ট করা প্রশ্নপত্রে নিজের নাম ও লোগো দেওয়া যায়। চালু করতে সাইটের মালিককে জানান।'), h('div', { class: 'actions' }, h('button', { class: 'btn', 'data-close': '1' }, 'ঠিক আছে')))); return; }
@@ -180,7 +180,7 @@ function renderEditor() {
   // Ways to add questions: one open at a time.
   const ways = {
     up: ['আপলোড', uploadCard()], lab: ['প্রশ্ন ল্যাব', questionLab(ed, labAdd)],
-    ai: ['Othoi AI', aiCard({ ed, loadReader, refresh: () => { ed.show = null; renderCounts(); renderQuestions(); } })], key: ['উত্তরমালা', keyCard()],
+    ai: ['Disha AI', aiCard({ ed, loadReader, refresh: () => { ed.show = null; renderCounts(); renderQuestions(); } })], key: ['উত্তরমালা', keyCard()],
   };
   const wayBtns = h('div', { class: 'ways' }, ...Object.entries(ways).map(([k, [label]]) => h('button', { class: 'way', dataset: { k }, onclick: () => openWay(ed.way === k ? null : k) }, label)));
   const openWay = k => {
@@ -320,7 +320,7 @@ function uploadCard() {
     queueBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
   const mode = h('select', { class: 'mode-select' },
-    h('option', { value: 'ai', selected: true }, 'Othoi AI (সেরা)'),
+    h('option', { value: 'ai', selected: true }, 'Disha AI (সেরা)'),
     h('option', { value: 'auto' }, 'PDF লেখা / OCR'),
     h('option', { value: 'ocr' }, 'শুধু OCR'));
   const stepDefs = [['read', 'প্রশ্ন পড়া'], ['check', 'মিলিয়ে দেখা'], ['draw', 'চিত্র আঁকা'], ['solve', 'সমাধান'], ['number', 'নম্বর']];
@@ -890,7 +890,7 @@ async function suggestSet() {
 }
 
 // Where a question came from. Only the notable ones get a badge; an AI-made question always does.
-const ORIGIN = { ai: 'Othoi AI', bank: 'প্রশ্নব্যাংক' };
+const ORIGIN = { ai: 'Disha AI', bank: 'প্রশ্নব্যাংক' };
 // The warnings kept on a question, as shown.
 const WARN_BN = { 'no answer': 'উত্তর নেই', 'an option is empty': 'অপশন খালি', 'mentions a figure, none found': 'চিত্র পাওয়া যায়নি',
   'figure not redrawn': 'চিত্র মেলেনি', 'option picture not redrawn': 'অপশনের চিত্র মেলেনি', 'read by OCR only': 'শুধু OCR',

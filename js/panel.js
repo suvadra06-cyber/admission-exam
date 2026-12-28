@@ -289,7 +289,7 @@ async function settings() {
 async function activity() {
   // filter chips instead of a drop-down: one tap shows one kind
   let kind = '';
-  const KINDS = [['', 'সব'], ['exam', 'পরীক্ষা'], ['practice', 'অনুশীলন'], ['signup', 'নতুন যোগ'], ['report', 'রিপোর্ট'], ['mt', 'Othoi AI মডেল টেস্ট'], ['login', 'সাইন ইন'], ['visit', 'সাইটে আসা']];
+  const KINDS = [['', 'সব'], ['exam', 'পরীক্ষা'], ['practice', 'অনুশীলন'], ['signup', 'নতুন যোগ'], ['report', 'রিপোর্ট'], ['mt', 'Disha AI মডেল টেস্ট'], ['login', 'সাইন ইন'], ['visit', 'সাইটে আসা']];
   const chips = h('div', { class: 'act-chips' }, ...KINDS.map(([k, t]) => h('button', { class: `chip${k ? '' : ' on'}`, dataset: { k }, onclick: ev => {
     kind = k; chips.querySelectorAll('.chip').forEach(b => b.classList.toggle('on', b === ev.currentTarget)); load().catch(e => toast(errText(e), 'bad'));
   } }, t)));
@@ -361,7 +361,7 @@ async function ai() {
   const site = h('input', { type: 'number', min: 0, max: 5000, value: st.site_limit, disabled: !me.owner });
   const wrap = h('div', {});
   wrap.append(h('div', { class: 'card' },
-    h('h2', {}, 'Othoi AI'),
+    h('h2', {}, 'Disha AI'),
     h('p', { class: 'small muted' }, `আজ ব্যবহার: ${bnNum(st.used_today)}`),
     h('label', { class: 'field' }, h('span', {}, 'AI যে নিয়ম মানবে'), rules),
     h('div', { class: 'row' },
@@ -375,10 +375,10 @@ async function ai() {
       } catch (e) { toast(errText(e), 'bad'); }
     } }, 'সেভ করুন')));
 
-  // Othoi AI model tests: how often a new MT-n goes up for each university (owner only)
+  // Disha AI model tests: how often a new MT-n goes up for each university (owner only)
   if (me.owner) {
-    const box = h('div', { class: 'card' }, h('h2', {}, 'Othoi AI মডেল টেস্ট'),
-      h('p', { class: 'small muted' }, 'Othoi AI নিজে আসল প্যাটার্নে পূর্ণ মডেল টেস্ট (MT-১, MT-২ …) বানিয়ে প্রশ্নব্যাংকে প্রকাশ করে।'));
+    const box = h('div', { class: 'card' }, h('h2', {}, 'Disha AI মডেল টেস্ট'),
+      h('p', { class: 'small muted' }, 'Disha AI নিজে আসল প্যাটার্নে পূর্ণ মডেল টেস্ট (MT-১, MT-২ …) বানিয়ে প্রশ্নব্যাংকে প্রকাশ করে।'));
     const rows = h('div', { class: 'stack' }); box.append(rows); wrap.append(box);
     const EVERY = [['', 'নিজে থেকে নয়'], ['24', 'প্রতিদিন'], ['72', '৩ দিনে একটি'], ['168', 'সপ্তাহে একটি']];
     const loadMt = async () => {
@@ -392,7 +392,7 @@ async function ai() {
           h('div', { class: 'grow' }, h('b', {}, p.name), h('div', { class: 'small muted' }, [`প্রকাশ: ${bnNum(p.made - p.making - p.failed)}টি`, p.making ? 'একটি তৈরি হচ্ছে' : '', p.failed ? `${bnNum(p.failed)}টি আটকে গেছে` : '',
             p.next_at ? `পরেরটা: ${when(p.next_at)}` : ''].filter(Boolean).join(' · '))),
           sel, h('button', { class: 'btn ghost small', style: 'flex:0 0 auto', disabled: p.making > 0, onclick: async () => {
-            try { await rpc('ex_mt_set', { p_uni: p.uni, p_every_hours: p.every_hours, p_now: true }); toast('Othoi AI নতুনটি বানানো শুরু করবে', 'good'); loadMt(); } catch (e) { toast(errText(e), 'bad'); }
+            try { await rpc('ex_mt_set', { p_uni: p.uni, p_every_hours: p.every_hours, p_now: true }); toast('Disha AI নতুনটি বানানো শুরু করবে', 'good'); loadMt(); } catch (e) { toast(errText(e), 'bad'); }
           } }, 'এখনই একটি'));
       }));
     };
@@ -457,7 +457,7 @@ async function marks() {
     csv.disabled = true;
     try {
       const all = await rpc('ex_admin_marks_export') || [];
-      saveCsv(`Othoi marks ${new Date().toISOString().slice(0, 10)}`, ['Name', 'Email', 'Role', 'Kind', 'Title', 'Score', 'Full marks', 'Right', 'Wrong', 'Blank', 'Date'],
+      saveCsv(`Nirnayok marks ${new Date().toISOString().slice(0, 10)}`, ['Name', 'Email', 'Role', 'Kind', 'Title', 'Score', 'Full marks', 'Right', 'Wrong', 'Blank', 'Date'],
         all.map(r => [r.name || '', r.email || '', r.role, r.kind, r.title, fmtMarks(r.score), r.full_marks ?? '', r.correct ?? '', r.wrong ?? '', r.skipped ?? '', r.at ? new Date(r.at).toLocaleString() : '']));
       toast(`${bnNum(all.length)}টি নম্বর ফাইলে সেভ হয়েছে`, 'good');
     } catch (e) { toast(errText(e), 'bad'); }

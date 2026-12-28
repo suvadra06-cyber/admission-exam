@@ -1,4 +1,4 @@
-# Othoi v7.3
+# Nirnayok (নির্ণায়ক)
 
 University admission mock exams for Bangladesh: practice from real past papers, live and private exams, written answers checked by hand, communities, and an AI doubt solver.
 The pages are plain files on GitHub Pages. Sign-in, data and AI run on Supabase (free plan) and Google Gemini (free tier).

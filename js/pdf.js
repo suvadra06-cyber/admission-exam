@@ -10,7 +10,7 @@ function build(spec) {
   const t = (bn, e) => (en ? e : bn);
   const paper = h('div', { class: 'print-paper pdf-paper' });
   paper.append(h('header', { class: 'pp-head' },
-    h('div', { class: 'pp-brand' }, logoMark('pp-logo'), 'Othoi'),
+    h('div', { class: 'pp-brand' }, logoMark('pp-logo'), 'Nirnayok'),
     h('h1', {}, spec.title),
     h('div', { class: 'pp-meta' },
       spec.name ? h('span', {}, spec.name) : null,
@@ -47,7 +47,7 @@ function build(spec) {
     paper.append(body);
   }
   if (keyRows.length) paper.append(h('h2', { class: 'pp-sec pp-break' }, t('উত্তরমালা', 'Answer key')), h('div', { class: 'pp-key' }, ...keyRows.map(k => h('span', {}, k))));
-  paper.append(h('footer', { class: 'pp-foot' }, '© 2026 Othoi, by Suvadra'));
+  paper.append(h('footer', { class: 'pp-foot' }, '© 2026 Nirnayok, by Suvadra'));
   return paper;
 }
 

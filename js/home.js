@@ -12,24 +12,27 @@ function codeBox() {
   return h('div', { class: 'codebox' }, inp, h('button', { class: 'btn', onclick: go }, 'জয়েন'));
 }
 
-// Deep water along the bottom of the sign-in screens: two waves that drift slowly. অথৈ means water without a floor.
-function sea() {
-  const wave = y => `<svg viewBox="0 0 2880 200" preserveAspectRatio="none"><path d="M0 ${y}${Array.from({ length: 4 }, (_, i) => `C${i * 720 + 130} ${y - 44} ${i * 720 + 230} ${y - 44} ${i * 720 + 360} ${y}S${i * 720 + 590} ${y + 44} ${i * 720 + 720} ${y}`).join('')}V200H0Z"/></svg>`;
-  return h('div', { class: 'sea', 'aria-hidden': 'true', html: [70, 108].map(wave).join('') });
+// The sign-in background: rows of OMR answer bubbles, one filled in each row, rising slowly and faded in the middle.
+function omrBg() {
+  const rows = [2, 0, 3, 1].map((on, r) => [0, 1, 2, 3].map(i => `<circle cx="${18 + i * 28}" cy="${20 + r * 36}" r="8"${i === on ? ' class="on"' : ''}/>`).join('')).join('');
+  return h('div', { class: 'omr-bg', 'aria-hidden': 'true', html: `<svg><defs><pattern id="omrp" width="132" height="144" patternUnits="userSpaceOnUse">${rows}</pattern></defs><rect width="100%" height="100%" fill="url(#omrp)"/></svg>` });
 }
 
-// The sign-in screen. Only the mark in one thin orbit, the name, and the card.
+// The sign-in screen: the mark on its tile above four answer bubbles, where গ fills in (নির্ণায়ক decides), then the name and the card.
 function authScreen() {
-  return h('section', { class: 'auth' }, themeButton('corner'), sea(),
+  const opts = h('div', { class: 'auth-opts' }, ...['ক', 'খ', 'গ', 'ঘ'].map((l, i) => h('span', { class: i === 2 ? 'on' : '' }, l)));
+  return h('section', { class: 'auth' }, themeButton('corner'), omrBg(),
     h('div', { class: 'auth-in' },
-      h('div', { class: 'auth-art', 'aria-hidden': 'true' },
-        h('div', { class: 'orbits', html: '<svg viewBox="0 0 500 500"><circle cx="250" cy="250" r="240"/><circle class="d1" cx="250" cy="10" r="8"/></svg>' }), logoMark('auth-logo')),
+      h('div', { class: 'auth-art', 'aria-hidden': 'true' }, h('div', { class: 'auth-tile' }, logoMark('auth-logo')), opts),
       h('div', { class: 'auth-side' },
-        h('h1', { class: 'auth-name' }, 'othoi', h('small', { class: 'ver' }, `v${APP_VERSION}`)),
-        h('p', { class: 'auth-tag' }, 'প্রতিটি দাগে ', h('em', {}, 'এক ধাপ এগিয়ে')),
+        h('h1', { class: 'auth-name' }, 'নির্ণায়ক'),
+        h('div', { class: 'auth-latin' }, 'NIRNAYOK', h('small', { class: 'ver' }, `v${APP_VERSION}`)),
+        h('p', { class: 'auth-tag' }, 'ভর্তি পরীক্ষার প্রস্তুতি, ', h('em', {}, 'আসল পরীক্ষার মতো')),
+        h('div', { class: 'auth-chips' }, ...[['list', 'ভার্চুয়াল ওএমআর'], ['spark', 'Disha AI মডেল টেস্ট'], ['bolt', 'লাইভ পরীক্ষা']].map(([ic, t]) => h('span', {}, icon(ic), t))),
         h('div', { class: 'auth-card' },
           h('button', { class: 'btn big gbtn', onclick: () => signIn() }, googleIcon(), 'Google দিয়ে চালিয়ে যান'),
-          h('div', { class: 'auth-or' }, 'পরীক্ষার কোড আছে?'), codeBox()))));
+          h('div', { class: 'auth-or' }, 'পরীক্ষার কোড আছে?'), codeBox(),
+          h('a', { class: 'auth-legal small muted', href: 'privacy.html' }, 'গোপনীয়তা নীতি')))));
 }
 
 function roleScreen(profile) {
@@ -46,7 +49,7 @@ function roleScreen(profile) {
       h('span', { class: 'ri' }, icon(ic)), h('span', {}, h('b', {}, title), h('span', { class: 'd' }, desc)));
     return b;
   };
-  return h('section', { class: 'auth solo' }, themeButton('corner'), sea(),
+  return h('section', { class: 'auth solo' }, themeButton('corner'), omrBg(),
     h('div', { class: 'auth-card solo' },
       logoMark('auth-logo'),
       h('h1', { class: 'auth-hi' }, first ? `স্বাগতম, ${first}` : 'স্বাগতম'),
@@ -169,11 +172,11 @@ async function suggestions(box, exams, byExam, progressP) {
   const fixed = [];
   // a full model test in the real pattern of the university they prepare for most, made from the bank for them
   const mu = top.find(k => sets.some(s => s.uni === k || s.pattern?.also?.includes(k))) || Object.keys(UNIS).find(k => sets.some(s => s.uni === k));
-  if (mu) fixed.push({ href: `practice.html?mode=model&uni=${mu}`, title: `${UNIS[mu].short} পূর্ণ মডেল টেস্ট`, tag: 'Othoi AI Special Model Test', why: weak.length ? 'আপনার দুর্বল অধ্যায় আর নতুন প্রশ্ন মিলিয়ে' : 'আসল পরীক্ষার মতো, নতুন প্রশ্ন আগে' });
-  // the newest Othoi AI model test (MT-1, MT-2, ...) of that university that they haven't taken yet
+  if (mu) fixed.push({ href: `practice.html?mode=model&uni=${mu}`, title: `${UNIS[mu].short} পূর্ণ মডেল টেস্ট`, tag: 'Disha AI Special Model Test', why: weak.length ? 'আপনার দুর্বল অধ্যায় আর নতুন প্রশ্ন মিলিয়ে' : 'আসল পরীক্ষার মতো, নতুন প্রশ্ন আগে' });
+  // the newest Disha AI model test (MT-1, MT-2, ...) of that university that they haven't taken yet
   const mtNum = s => Number(s.id.split('-').pop()) || 0;
   const mt = mu && sets.filter(s => /^othoi-mt-/.test(s.id) && s.uni === mu && !done.has(s.id)).sort((a, b) => mtNum(b) - mtNum(a))[0];
-  if (mt) { fixed.push({ href: `practice.html?set=${encodeURIComponent(mt.id)}`, title: `${UNIS[mu].short}: ${mt.label}`, tag: 'Othoi AI', why: 'Othoi AI-এর নতুন মডেল টেস্ট, এখনো দেননি' }); for (let i = pool.length - 1; i >= 0; i--) if (pool[i].href === fixed.at(-1).href) pool.splice(i, 1); }
+  if (mt) { fixed.push({ href: `practice.html?set=${encodeURIComponent(mt.id)}`, title: `${UNIS[mu].short}: ${mt.label}`, tag: 'Disha AI', why: 'Disha AI-এর নতুন মডেল টেস্ট, এখনো দেননি' }); for (let i = pool.length - 1; i >= 0; i--) if (pool[i].href === fixed.at(-1).href) pool.splice(i, 1); }
   if (weak.length) fixed.push({ href: `practice.html?mode=custom&ch=${weak.join(',')}`, title: weak.map(c => CHAPTER_NAME[c]).join(', '), tag: 'দুর্বল অধ্যায়', why: 'এখানে অর্ধেকের কম সঠিক হয়েছে' });
   else if ((prog?.mistakes || 0) >= 5) fixed.push({ href: 'practice.html?mode=mistakes', title: 'ভুলের খাতা', tag: `${bnNum(prog.mistakes)}টি প্রশ্ন`, why: 'আগে ভুল হওয়া প্রশ্ন আবার' });
 
