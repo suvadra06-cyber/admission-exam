@@ -4,7 +4,7 @@ import { pushRow, pushResync, installNudge, installNow, standalone } from './pus
 import { lang, setLang, startEnglish } from './lang.js';
 export { lang };
 startEnglish();
-export const APP_VERSION = '8.3.0';   // shown beside the name, so anyone can see which version the phone runs
+export const APP_VERSION = '8.3.1';   // shown beside the name, so anyone can see which version the phone runs
 
 export const configured = !SUPABASE_URL.startsWith('YOUR_');
 export const sb = globalThis.__MOCK_SB__ || (configured
@@ -181,7 +181,7 @@ if (typeof window !== 'undefined') {
 }
 
 // The Nirnayok mark (logo 15): ন, the first letter of নির্ণায়ক, whose headline runs on into a filled answer bubble. Same drawing as brand/logo.svg.
-export const LOGO_SVG = '<svg aria-hidden="true" viewBox="0 0 48 48"><g transform="translate(-.6 -6.6)"><path d="M27.11 44H22.35Q22.15 42.57 21.77 41.11Q21.4 39.65 20.77 38.05Q20.14 36.45 19.15 35.45Q18.17 34.45 16.98 34.45Q15.82 34.45 15.24 35.19Q14.67 35.94 14.67 37.17Q14.67 38.12 14.84 39.04H10.21Q9.9 37.78 9.9 36.69Q9.9 34 11.57 32.13Q13.24 30.26 16.2 30.26Q20.34 30.26 22.35 34.31V24.99H8.31V21.19H29.69V24.99H27.11Z" style="fill:var(--logo-1,#5538d8)"/><path d="M5.6 23.09H33.4" style="stroke:var(--logo-1,#5538d8)" stroke-width="3.8" stroke-linecap="round"/><circle cx="39.6" cy="23.09" r="5.6" style="fill:var(--logo-2,#14a88a)"/><circle cx="38.1" cy="21.6" r="1.6" fill="#fff" opacity=".4"/></g></svg>';
+export const LOGO_SVG = '<svg aria-hidden="true" viewBox="0 0 48 48"><g transform="translate(0 -6)"><path d="M27.11 44H22.35Q22.15 42.57 21.77 41.11Q21.4 39.65 20.77 38.05Q20.14 36.45 19.15 35.45Q18.17 34.45 16.98 34.45Q15.82 34.45 15.24 35.19Q14.67 35.94 14.67 37.17Q14.67 38.12 14.84 39.04H10.21Q9.9 37.78 9.9 36.69Q9.9 34 11.57 32.13Q13.24 30.26 16.2 30.26Q20.34 30.26 22.35 34.31V24.99H8.31V21.19H29.69V24.99H27.11Z" style="fill:var(--logo-1,#5538d8)"/><path d="M6 21H33" style="stroke:var(--logo-1,#5538d8)" stroke-width="3.2" stroke-linecap="round"/><circle cx="39" cy="21" r="5.4" style="fill:var(--logo-2,#14a88a)"/><circle cx="37.6" cy="19.6" r="1.5" fill="#fff" opacity=".4"/></g></svg>';
 export function logoMark(cls = 'logo') {
   const s = h('span', { class: cls });
   s.innerHTML = LOGO_SVG;
