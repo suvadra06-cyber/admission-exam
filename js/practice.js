@@ -188,11 +188,11 @@ async function renderChapter() {
   if (![10, 20, 30].includes(pref.chN)) pref.chN = 20;
   const list = h('div', { class: 'ch-list' });
   const fill = () => {
-    const s = pref.chS, mine2 = qs.filter(q => q.s === s), counts = {}, reps = {};
-    mine2.forEach(q => { counts[q.ch] = (counts[q.ch] || 0) + 1; if (q.rep > 1) reps[q.ch] = (reps[q.ch] || 0) + 1; });
+    const s = pref.chS, mine2 = qs.filter(q => q.s === s), counts = {};
+    mine2.forEach(q => { counts[q.ch] = (counts[q.ch] || 0) + 1; });
     const rows = CHAPTERS[s].filter(([c]) => counts[c]);
     list.replaceChildren(...rows.map(([c, name]) => h('div', { class: 'card ch-row' }, h('div', { class: 'grow' }, h('b', {}, name),
-      h('div', { class: 'small muted' }, [`${bnNum(counts[c])}টি প্রশ্ন`, reps[c] ? `${bnNum(reps[c])}টি একাধিকবার এসেছে` : ''].filter(Boolean).join(' · '))),
+      h('div', { class: 'small muted' }, `${bnNum(counts[c])}টি প্রশ্ন`)),
       h('button', { class: 'btn small', onclick: () => startChapter(s, c, mine2.filter(q => q.ch === c)) }, icon('play'), h('span', {}, 'পরীক্ষা দিন')))));
     if (!rows.length) list.replaceChildren(h('div', { class: 'empty' }, h('p', {}, 'এই বিষয়ে এখনো অধ্যায় অনুযায়ী প্রশ্ন নেই।')));
   };
