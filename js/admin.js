@@ -79,7 +79,7 @@ async function listView() {
       h('div', { class: 'fmt-grid' }, ...(formats || []).map((f, i) => h('label', { class: 'fmt-card' },
         h('input', { type: 'radio', name: 'fmt', checked: i === 0, onchange: () => { picked = f; neg.set(Number(f.marks_wrong)); } }),
         h('span', {}, h('b', {}, f.name_bn || f.name),
-          h('span', { class: 'small muted' }, `${bnNum(f.sections.filter(x => !x.group).reduce((n, x) => n + x.count, 0) + Object.entries(f.pick_groups || {}).reduce((n, [g, k]) => n + k * (f.sections.find(x => x.group === g)?.count || 0), 0))} MCQ · ${bnNum(f.duration_min)} মিনিট`))))),
+          h('span', { class: 'small muted' }, `${bnNum((f.sections || []).filter(x => !x.group).reduce((n, x) => n + x.count, 0) + Object.entries(f.pick_groups || {}).reduce((n, [g, k]) => n + k * ((f.sections || []).find(x => x.group === g)?.count || 0), 0))} MCQ · ${bnNum(f.duration_min)} মিনিট`))))),
       title, visSeg, comm, neg.el, make));
   };
   if (qparam('new')) setTimeout(() => newExam(false, communities.some(c => c.id === qparam('community')) ? qparam('community') : ''), 0);

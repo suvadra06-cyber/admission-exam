@@ -1,5 +1,5 @@
 // Examiner tools in the exam editor: sharing, the results dashboard and the Question Lab.
-import { sb, h, toast, errText, fmtMarks, bnNum, ask, sheet, LOGO_SVG, fit } from './common.js';
+import { sb, h, toast, errText, fmtMarks, bnNum, ask, sheet, LOGO_SVG, fit, icon } from './common.js';
 import { bankSets, bankQuestions } from './bank.js';
 import { setMath, hasMath } from './math.js';
 import { callHelper, svgToPng, canvasToJpeg } from './aihelper.js';
@@ -196,10 +196,24 @@ export function questionLab(ed, add) {
   const secs = ed.exam.sections;
   let level = 'moderate';
   const pane = h('div', { class: 'lab-pane' });
-  const card = h('div', { class: 'card' },
-    h('div', {},
-      h('div', { class: 'lab-tabs' }, seg([['write', 'নিজে লেখো'], ['bank', 'ব্যাংক থেকে'], ['vary', 'বদলে নতুন'], ['ai', 'Othoi AI'], ['note', 'নোট থেকে']], 'bank', v => show(v))),
-      pane));
+  // Five ways in, each a card that says in a line what it does; picking one opens just that one.
+  const WAYS = [
+    ['bank', 'bank', 'ব্যাংক থেকে', 'বিগত বছরের আসল প্রশ্ন, অধ্যায় বেছে'],
+    ['ai', 'spark', 'Othoi AI', 'অধ্যায় দিলে নতুন প্রশ্ন বানিয়ে দেবে'],
+    ['write', 'pen', 'নিজে লেখো', 'একটা একটা করে প্রশ্ন টাইপ করো'],
+    ['vary', 'rotate', 'বদলে নতুন', 'ব্যাংকের প্রশ্ন একটু বদলে নতুন'],
+    ['note', 'notebook', 'নোট থেকে', 'ক্লাস নোটের ছবি বা PDF থেকে'],
+  ];
+  const progress = h('div', { class: 'lab-prog' });
+  const paintProgress = () => progress.replaceChildren(...secs.map(s => {
+    const got = have(s.key), full = s.count || 0, done = full && got >= full;
+    return h('span', { class: `lab-pill${done ? ' done' : ''}` }, h('b', {}, s.name_bn || s.name || SUBJECTS[s.key] || SUBJECTS[subjOf(s)] || s.key), ` ${bnNum(got)}/${bnNum(full)}`);
+  }));
+  const picker = h('div', { class: 'lab-ways' }, ...WAYS.map(([k, ic, t, d]) => h('button', { class: 'lab-way', onclick: () => show(k) },
+    h('span', { class: 'lw-i' }, icon(ic)), h('span', { class: 'lw-t' }, h('b', {}, t), h('span', {}, d)))));
+  const head = h('div', { class: 'lab-head' });
+  const card = h('div', { class: 'card lab-card' },
+    h('div', { class: 'lab-top' }, h('h3', {}, 'প্রশ্ন যোগ করো'), progress), picker, head, pane);
 
   const secSelect = () => h('select', {}, ...secs.map(s => h('option', { value: s.key }, s.name_bn || s.name)));
   const levelSeg = () => h('div', { class: 'lab-row' }, h('span', { class: 'small muted' }, 'লেভেল'),
@@ -207,16 +221,18 @@ export function questionLab(ed, add) {
   const have = key => ed.qs.filter(q => q.section_key === key).length;
   const need = key => Math.max(0, (secs.find(s => s.key === key)?.count || 0) - have(key));
 
+  // Chapters as chips in syllabus order: tap to pick, tap again to drop. None picked means all.
   function chapterBox(sel) {
-    const box = h('div', { class: 'lab-ch' });
+    const box = h('div', { class: 'lab-chips' });
     const fill = () => {
       box.innerHTML = '';
       const subj = subjOf(secs.find(s => s.key === sel.value) || {});
       if (!subj) { box.append(h('div', { class: 'lab-note' }, 'এই বিষয়ের অধ্যায় তালিকা নেই।')); return; }
-      for (const [code, name] of CHAPTERS[subj]) box.append(h('label', { class: 'small', style: 'display:flex;gap:8px;padding:4px 0' }, h('input', { type: 'checkbox', value: code }), name));
+      for (const [code, name] of CHAPTERS[subj]) box.append(h('button', { type: 'button', class: 'lab-chip', dataset: { code }, 'aria-pressed': 'false',
+        onclick: ev => { const b = ev.currentTarget, on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); } }, name));
     };
     sel.addEventListener('change', fill); fill();
-    return { el: box, picked: () => [...box.querySelectorAll('input:checked')].map(i => i.value), subj: () => subjOf(secs.find(s => s.key === sel.value) || {}) };
+    return { el: box, picked: () => [...box.querySelectorAll('[aria-pressed=true]')].map(b => b.dataset.code), subj: () => subjOf(secs.find(s => s.key === sel.value) || {}) };
   }
 
   // Text box with its LaTeX shown typeset underneath.
@@ -306,7 +322,7 @@ export function questionLab(ed, add) {
         ...(q.svg ? { blob: await svgToPng(q.svg), drawn: true } : { image_url: q.img || null }) }))));
       info.textContent = `${bnNum(chosen.length)}টি প্রশ্ন যোগ হয়েছে (ব্যাংকে ছিল ${bnNum(pool.length)}টি)।`;
     };
-    return [h('div', { class: 'lab-row' }, sel, uni), h('div', { class: 'lab-note' }, 'অধ্যায় (কিছু না বাছলে সব)'), ch.el,
+    return [h('div', { class: 'lab-row' }, sel, uni), h('div', { class: 'lab-note' }, 'অধ্যায় বাছো (না বাছলে সব অধ্যায়)'), ch.el,
       h('div', { class: 'lab-row' }, h('span', { class: 'small muted' }, 'কয়টি'), n), levelSeg(),
       h('div', { class: 'lab-row' },
         h('button', { class: 'btn ghost', onclick: () => take(false) }, 'র‍্যান্ডম নাও'),
@@ -332,7 +348,7 @@ export function questionLab(ed, add) {
       } catch (e) { info.textContent = errText(e); toast(errText(e), 'bad'); }
       btn.disabled = false;
     } }, 'বদলে নতুন বানাও');
-    return [sel, h('div', { class: 'lab-note' }, 'অধ্যায় (কিছু না বাছলে সব)'), ch.el, h('div', { class: 'lab-row' }, h('span', { class: 'small muted' }, 'কয়টি (১৫ পর্যন্ত)'), n), levelSeg(), btn, info];
+    return [sel, h('div', { class: 'lab-note' }, 'অধ্যায় বাছো (না বাছলে সব অধ্যায়)'), ch.el, h('div', { class: 'lab-row' }, h('span', { class: 'small muted' }, 'কয়টি (১৫ পর্যন্ত)'), n), levelSeg(), btn, info];
   }
 
   // Questions from the examiner's own class note (PDF or photos), for topics the past papers don't cover.
@@ -388,15 +404,22 @@ export function questionLab(ed, add) {
       } catch (err) { info.textContent = errText(err); toast(errText(err), 'bad'); }
       finally { clearInterval(tick); btn.disabled = false; }
     } }, 'AI দিয়ে বানাও');
-    return [sel, h('div', { class: 'lab-note' }, 'অধ্যায় (কিছু না বাছলে পুরো সিলেবাস)'), ch.el,
+    return [sel, h('div', { class: 'lab-note' }, 'অধ্যায় বাছো (না বাছলে পুরো সিলেবাস)'), ch.el,
       h('div', { class: 'lab-row' }, h('span', { class: 'small muted' }, 'কয়টি (১৫ পর্যন্ত)'), n), levelSeg(),
       h('div', { class: 'lab-row' }, h('span', { class: 'small muted' }, 'ধরন'), seg(QTYPES, qtype, v => { qtype = v; })), btn, info];
   }
 
   function show(v) {
-    pane.innerHTML = '';
+    pane.innerHTML = ''; head.innerHTML = '';
+    picker.classList.toggle('hidden', !!v);
+    if (!v) return;
+    const w = WAYS.find(x => x[0] === v) || WAYS[0];
+    head.append(h('button', { class: 'back-btn', 'aria-label': 'অন্য উপায়', onclick: () => show(null) }, icon('back')),
+      h('span', { class: 'lw-i' }, icon(w[1])), h('div', {}, h('b', {}, w[2]), h('div', { class: 'small muted' }, w[3])));
     pane.append(...({ write: writePane, ai: aiPane, vary: varyPane, note: notePane }[v] || bankPane)());
   }
-  show('bank');
+  // every add re-counts the sections
+  const add0 = add; add = list => { const r = add0(list); Promise.resolve(r).finally(paintProgress); return r; };
+  paintProgress(); show(null);
   return card;
 }

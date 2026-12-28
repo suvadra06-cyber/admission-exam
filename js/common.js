@@ -3,7 +3,7 @@ import { SUPABASE_URL, SUPABASE_KEY, APP_NAME } from './config.js';
 import { lang, setLang, startEnglish } from './lang.js';
 export { lang };
 startEnglish();
-export const APP_VERSION = '7.11.0';   // shown beside the name, so anyone can see which version the phone runs
+export const APP_VERSION = '8.0.0';   // shown beside the name, so anyone can see which version the phone runs
 
 export const configured = !SUPABASE_URL.startsWith('YOUR_');
 export const sb = globalThis.__MOCK_SB__ || (configured
@@ -221,6 +221,7 @@ export const themeButton = cls => h('button', { class: `theme-btn ${cls || ''}`,
 const themeRow = () => h('div', { class: 'theme-row' }, h('div', { class: 'seg' }, ...THEMES.map(([k, ic, t]) => h('button', { class: theme() === k ? 'on' : '', dataset: { t: k }, onclick: () => setTheme(k) }, icon(ic), h('span', {}, t)))));
 
 const ICONS = {
+  back: '<path d="M15 5l-7 7 7 7"/>', next: '<path d="M9 5l7 7-7 7"/>',
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',
   moon: '<path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/>',
   phone: '<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
@@ -261,6 +262,7 @@ const ICONS = {
   rotate: '<path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3L4 9.5"/><path d="M4 4.5v5h5"/>', crop: '<path d="M7 2.5V17h14.5M2.5 7H17v14.5"/>', undo: '<path d="M8 5 3.5 9.5 8 14M3.5 9.5H14a5.5 5.5 0 0 1 0 11H9"/>', tick: '<path d="M4.5 12.5l5 5L19.5 7"/>', cross: '<path d="M6 6l12 12M18 6 6 18"/>', text: '<path d="M5 6V4.5h14V6M12 4.5v15M9 19.5h6"/>', eraser: '<path d="M8.5 19.5 3.5 14.5l10-10 7 7-8 8zM8.5 9.5l7 7M8.5 19.5h12"/>',
   spark: '<path d="M12 4l1.8 5.2L19 11l-5.2 1.8L12 18l-1.8-5.2L5 11l5.2-1.8z"/><path d="M19 16v4M17 18h4"/>',
   share: '<circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1"/>',
+  calendar: '<rect x="4" y="5.5" width="16" height="14" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/>', target: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8"/>', pin: '<path d="M12 21s6.5-5.6 6.5-11a6.5 6.5 0 0 0-13 0c0 5.4 6.5 11 6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
   download: '<path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/>',
 };
 export function icon(name) {
@@ -276,7 +278,7 @@ export function icon(name) {
 export function renderTopbar(user, profile) {
   const bar = $('#topbar');
   if (!bar) return;
-  bar.innerHTML = '';
+  bar.innerHTML = ''; document.body.classList.remove('has-back');
   const file = location.pathname.split('/').pop() || 'index.html';
   const here = { 'exam.html': 'join.html', 'result.html': 'index.html', 'print.html': 'admin.html', 'check.html': 'admin.html', 'bank.html': 'panel.html' }[file] || file;
   const name = profile?.full_name || user?.user_metadata?.full_name || 'আমি';
@@ -295,7 +297,7 @@ export function renderTopbar(user, profile) {
     ['index.html', 'home', 'হোম'], ['practice.html', 'book', 'অনুশীলন'], ['join.html', 'join', 'জয়েন'], ['me.html', 'chart', 'অগ্রগতি'],
   ];
   const more = !user ? [] : ex ? [
-    ['admin.html?new=1', 'pen', 'নতুন পরীক্ষা'],
+    ['me.html', 'user', 'প্রোফাইল'], ['admin.html?new=1', 'pen', 'নতুন পরীক্ষা'],
     isAdmin(profile) ? ['doubt.html', 'help', 'প্রশ্ন জিজ্ঞাসা'] : null,
     isAdmin(profile) ? ['bank.html', 'bank', 'প্রশ্নব্যাংক'] : null,
   ].filter(Boolean) : [
@@ -306,7 +308,7 @@ export function renderTopbar(user, profile) {
   let nav = null;
   const menu = () => {
     sheet(h('div', { class: 'menu-sheet' },
-      h('div', { class: 'nav-who' }, avatar(), h('div', { class: 'grow' }, h('div', { class: 'nav-name' }, name),
+      h('a', { class: 'nav-who', href: 'me.html', 'data-close': '' }, avatar(), h('div', { class: 'grow' }, h('div', { class: 'nav-name' }, name),
         profile?.role ? h('span', { class: `badge role-${profile.suspended ? 'suspended' : profile.role}` }, profile.suspended ? 'স্থগিত' : ROLE_NAME[profile.role]) : null)),
       ...more.map(link('sheet-item')), ...(nav?.communities || []).map(c => link('sheet-item sub')([`community.html?id=${c.id}`, 'hash', c.name])),
       !isAdmin(profile) ? h('button', { class: 'sheet-item', onclick: () => reportSheet() }, icon('alert'), h('span', {}, 'রিপোর্ট বা অনুরোধ')) : null,
@@ -327,6 +329,17 @@ export function renderTopbar(user, profile) {
   document.body.classList.add('has-nav');
   const owner = profile?.role === 'owner' && !profile.suspended;
   const bell = cls => h('button', { class: `${cls} bell-open`, onclick: bellSheet, 'aria-label': 'নোটিফিকেশন' }, icon('bell'), cls === 'side-i' ? h('span', {}, 'নোটিফিকেশন') : null);
+  // a back button on every page that is not a main tab (and on a tab page opened deeper, with ?... or #...)
+  const roots = ['index.html', 'practice.html', 'join.html', 'me.html', 'admin.html', 'community.html', 'panel.html'];
+  if (!document.body.classList.contains('in-exam') && (!roots.includes(file) || location.search)) {
+    const parent = { 'result.html': 'me.html', 'student.html': 'panel.html', 'bank.html': 'panel.html', 'print.html': 'admin.html', 'check.html': 'admin.html', 'doubt.html': 'index.html', 'privacy.html': 'index.html' }[file] || file;
+    document.body.classList.add('has-back');
+    bar.append(h('button', { class: 'back-btn', type: 'button', 'aria-label': 'ফিরে যাও', title: 'ফিরে যাও', onclick: () => {
+      const own = document.querySelector('#app .backlink'); if (own) { own.click(); return; }   // the page knows best where back is
+      const same = document.referrer && new URL(document.referrer).origin === location.origin;
+      if (same && history.length > 1) history.back(); else location.href = parent === file ? 'index.html' : parent;
+    } }, icon('back')));
+  }
   bar.append(brand('top-brand'));
   if (owner) bar.append(bell('bell-btn'));
   bar.append(themeButton());
@@ -373,6 +386,21 @@ const ago = t => {
   return m < 1 ? 'এইমাত্র' : m < 60 ? `${bnNum(m)} মিনিট আগে` : m < 1440 ? `${bnNum(Math.round(m / 60))} ঘণ্টা আগে` : new Date(t).toLocaleDateString('bn-BD', { day: 'numeric', month: 'short' });
 };
 export const timeAgo = ago;
+// One line of site activity, the same everywhere: photo with a small coloured sign of what happened, who did what, the mark, when.
+// Tapping the row opens that student; extra buttons (like "send a remark") go on the right.
+export function activityRow(r, { extra = null } = {}) {
+  const name = r.name || 'অতিথি';
+  const face = r.avatar ? h('img', { class: 'act-face', src: r.avatar, alt: '', referrerpolicy: 'no-referrer' }) : h('span', { class: 'act-face letter' }, name.trim()[0] || '?');
+  const pct = r.score != null && r.full_marks ? Math.round(r.score / r.full_marks * 100) : null;
+  const href = r.kind === 'report' ? 'panel.html#reports' : r.user_id ? `student.html?id=${r.user_id}` : null;
+  const main = h(href ? 'a' : 'div', { class: 'act-main', href },
+    h('span', { class: `act-av k-${r.kind}` }, face, h('span', { class: 'act-k' }, icon(ACT_ICON[r.kind] || 'clock'))),
+    h('span', { class: 'act-t' }, h('span', {}, h('b', {}, name), ` ${ACT_WORD[r.kind] || r.kind}`),
+      r.title ? h('span', { class: 'act-sub' }, r.title) : null),
+    h('span', { class: 'act-r' }, r.score != null ? h('b', { class: `act-score${pct == null ? '' : pct >= 60 ? ' good' : pct < 33 ? ' bad' : ''}` }, `${bnNum(fmtMarks(r.score))}${r.full_marks ? `/${bnNum(fmtMarks(r.full_marks))}` : ''}`) : null,
+      h('span', { class: 'act-at' }, ago(r.at))));
+  return h('div', { class: `act-row${r.seen === false ? ' new' : ''}` }, main, extra);
+}
 let bellLast = null;
 function setBell(n) {
   $$('.bell-open').forEach(b => { b.querySelector('.dot-n')?.remove(); if (n) b.append(h('i', { class: 'dot-n' }, n > 9 ? '৯+' : bnNum(n))); });
@@ -405,11 +433,7 @@ async function bellSheet() {
     h('div', { class: 'actions' }, h('a', { class: 'btn ghost', href: 'panel.html#reports' }, 'রিপোর্ট'), h('a', { class: 'btn', href: 'panel.html#activity' }, 'সব দেখো'))), { wide: true });
   const { data, error } = await sb.rpc('ex_owner_activity', { p_limit: 30 });
   if (error) { list.replaceChildren(h('p', { class: 'muted' }, errText(error))); return; }
-  list.replaceChildren(...(data.length ? data.map(r => h('a', { class: `bell-row${r.seen ? '' : ' new'}`, href: r.kind === 'report' ? 'panel.html#reports' : r.user_id ? `student.html?id=${r.user_id}` : 'panel.html#activity' },
-    icon(ACT_ICON[r.kind] || 'clock'), h('span', { class: 'grow' }, h('b', {}, r.name || 'অতিথি'), ` ${ACT_WORD[r.kind] || r.kind}`,
-      r.title ? h('span', { class: 'muted' }, `: ${r.title}`) : null,
-      r.score != null ? h('b', {}, ` ${bnNum(fmtMarks(r.score))}${r.full_marks ? `/${bnNum(fmtMarks(r.full_marks))}` : ''}`) : null),
-    h('span', { class: 'small muted' }, ago(r.at)))) : [h('p', { class: 'muted' }, 'এখনো কিছু নেই।')]));
+  list.replaceChildren(...(data.length ? data.map(r => activityRow(r)) : [h('p', { class: 'muted' }, 'এখনো কিছু নেই।')]));
   if (data.some(r => !r.seen)) sb.rpc('ex_owner_seen').then(() => { bellLast = 0; setBell(0); }, () => {});
 }
 

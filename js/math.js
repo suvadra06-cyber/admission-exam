@@ -32,7 +32,7 @@ export function splitMath(text) {
       const open = display ? 2 : 1;
       const close = display ? s.indexOf('$$', i + 2) : s.indexOf('$', i + 1);
       const inner = close > 0 ? s.slice(i + open, close) : '';
-      const ok = close > 0 && inner.trim() && (display || (!/^\s|\s$/.test(inner) && !/\n/.test(inner) && !/[\u0980-\u09FF]/.test(inner)));
+      const ok = close > 0 && inner.trim() && (display || ((!/^\s|\s$/.test(inner) || /\\[a-zA-Z]/.test(inner)) && !/\n/.test(inner) && (!/[\u0980-\u09FF]/.test(inner) || /[\\^_{}=]/.test(inner))));
       if (ok) {
         if (plain) { out.push({ t: plain }); plain = ''; }
         out.push({ m: inner, display });
@@ -65,6 +65,23 @@ function bare(t) {
   return out.length ? out : [{ t }];
 }
 
+// Small repairs before typesetting: Bangla digits become 0-9, Bangla words outside \text{} are wrapped in \text{},
+// a doubled superscript like 1^{^\circ} loses the extra ^, and bmatrix rows written with \\\ keep one row break.
+const BN_DIG = '০১২৩৪৫৬৭৮৯';
+export function fixTex(m) {
+  let s = String(m).replace(/[০-৯]/g, d => String(BN_DIG.indexOf(d))).replace(/\^\{\^/g, '^{');
+  // wrap Bangla runs that are not already inside a \text{...}
+  let out = '', i = 0;
+  while (i < s.length) {
+    const t = s.slice(i).match(/^\\(?:text|mathrm|textrm|mbox)\{/);
+    if (t) { let d = 1, j = i + t[0].length; while (j < s.length && d) { if (s[j] === '{') d++; else if (s[j] === '}') d--; j++; } out += s.slice(i, j); i = j; continue; }
+    const b = s.slice(i).match(/^[\u0980-\u09FF][\u0980-\u09FF\s]*/);
+    if (b) { const w = b[0].replace(/\s+$/, ''); out += `\\text{${w}}`; i += w.length; continue; }
+    out += s[i++];
+  }
+  return out;
+}
+
 export const hasMath = text => splitMath(text).some(p => p.m != null || p.img);
 
 // Fill an element with the text; formulas are typeset as soon as KaTeX has loaded.
@@ -85,7 +102,7 @@ export function setMath(el, text) {
       try {
         // (images and plain text are already in place)
         // trust:false and no \href etc: KaTeX output is plain markup, safe to insert
-        slots[k].innerHTML = katex.renderToString(p.m, { displayMode: p.display, throwOnError: false, strict: 'ignore', trust: false, output: 'html' });
+        slots[k].innerHTML = katex.renderToString(fixTex(p.m), { displayMode: p.display, throwOnError: false, strict: 'ignore', trust: false, output: 'html' });
       } catch { /* keep the raw formula */ }
     });
   }).catch(() => { /* offline: the raw formulas stay readable */ });

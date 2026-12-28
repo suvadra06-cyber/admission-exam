@@ -1,5 +1,5 @@
 import { sb, configured, $, h, getUser, getProfile, renderTopbar, signIn, googleIcon, notConfiguredBox, fmtMarks, toast, errText,
-  isExaminer, isAdmin, logoMark, themeButton, icon, bnNum, codeFrom, qparam, APP_VERSION } from './common.js';
+  isExaminer, isAdmin, logoMark, themeButton, icon, bnNum, codeFrom, qparam, APP_VERSION, activityRow } from './common.js';
 import { bankSets } from './bank.js';
 import { UNIS, CHAPTER_NAME } from './syllabus.js';
 
@@ -72,7 +72,8 @@ async function main() {
   if (isExaminer(profile) && !peek) return teacherHome(user, profile, first);
   if (peek) app.append(h('div', { class: 'card notice' }, 'তুমি শিক্ষার্থীর চোখে হোম দেখছ। ', h('a', { href: 'index.html' }, 'নিজের হোমে ফেরো')));
   const streak = h('a', { class: 'streak hidden', href: 'me.html' }, icon('flame'), h('b', {}));
-  app.append(h('div', { class: 'hello' }, h('h1', {}, first ? `হ্যালো, ${first}` : 'হ্যালো'), streak));
+  const hour = new Date().getHours(), greet = hour < 12 ? 'সুপ্রভাত' : hour < 17 ? 'শুভ দুপুর' : hour < 20 ? 'শুভ সন্ধ্যা' : 'শুভ রাত্রি';
+  app.append(h('div', { class: 'hello hero' }, h('div', { class: 'hero-t' }, h('span', { class: 'hero-k' }, greet), h('h1', {}, first ? `হ্যালো, ${first}` : 'হ্যালো'), h('p', { class: 'hero-sub' }, 'আজ কোন অধ্যায় ঝালিয়ে নেবে?')), streak));
   const progressP = sb.rpc('ex_my_progress').then(({ data }) => data, () => null);
   progressP.then(data => { if (data?.streak) { streak.lastChild.textContent = `${bnNum(data.streak)} দিন`; streak.classList.remove('hidden'); } });
   const tile = (cls, href, ic, t) => h('a', { class: `tile ${cls}`, href }, h('span', { class: 'ti' }, icon(ic)), h('b', {}, t));
@@ -190,7 +191,7 @@ async function suggestions(box, exams, byExam, progressP) {
 // Teachers set, run and mark exams, so their home is about their exams, not about taking any.
 async function teacherHome(user, profile, first) {
   const admin = isAdmin(profile), owner = profile.role === 'owner';
-  app.append(h('div', { class: 'hello' }, h('h1', {}, first ? `হ্যালো, ${first}` : 'হ্যালো'), h('span', { class: `badge role-${profile.role}` }, { owner: 'মালিক', admin: 'অ্যাডমিন' }[profile.role] || 'পরীক্ষক')));
+  app.append(h('div', { class: 'hello hero t' }, h('div', { class: 'hero-t' }, h('span', { class: 'hero-k' }, { owner: 'মালিক', admin: 'অ্যাডমিন' }[profile.role] || 'পরীক্ষক'), h('h1', {}, first ? `হ্যালো, ${first}` : 'হ্যালো'), h('p', { class: 'hero-sub' }, 'পরীক্ষা বানাও, চালাও আর ফল দেখো এক জায়গায়।'))));
   const tile = (cls, href, ic, t) => h('a', { class: `tile ${cls}`, href }, h('span', { class: 'ti' }, icon(ic)), h('b', {}, t));
   app.append(h('div', { class: 'tiles' },
     tile('v', 'admin.html?new=1', 'pen', 'নতুন পরীক্ষা'), tile('m', 'admin.html', 'grid', admin ? 'সব পরীক্ষা' : 'আমার পরীক্ষা'),
@@ -219,16 +220,23 @@ async function ownerFeed() {
   app.append(box);
   const { data, error } = await sb.rpc('ex_owner_activity', { p_limit: 6 });
   if (error || !data?.length) return;
-  const word = { signup: 'নতুন যোগ দিয়েছে', login: 'সাইন ইন করেছে', exam: 'পরীক্ষা দিয়েছে', practice: 'অনুশীলন করেছে' };
-  box.append(h('div', { class: 'sec-h' }, h('h2', {}, 'সাম্প্রতিক কার্যকলাপ'), h('a', { class: 'btn ghost small', href: 'panel.html#activity' }, 'সব')),
-    h('div', { class: 'card' }, ...data.map(r => h('div', { class: 'topic' }, h('span', { class: 'grow' }, h('b', {}, r.name || 'অতিথি'), ` ${word[r.kind] || r.kind}`, r.title ? h('div', { class: 'small muted' }, r.title) : null),
-      r.score != null ? h('b', {}, bnNum(fmtMarks(r.score))) : null, h('span', { class: 'small muted' }, new Date(r.at).toLocaleString('bn-BD', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }))))));
+  box.append(h('div', { class: 'sec-h' }, h('h2', {}, 'সাম্প্রতিক কার্যকলাপ'), h('a', { class: 'btn ghost small', href: 'panel.html#activity' }, 'সব দেখো', icon('next'))),
+    h('div', { class: 'card act-list' }, ...data.map(r => activityRow(r))));
 }
 
 async function notices() {
   const { data } = await sb.from('ex_announcements').select('id, title, body, created_at').eq('active', true).order('created_at', { ascending: false }).limit(5);
-  for (const n of data || []) {
-    app.append(h('div', { class: 'card notice' }, h('b', {}, n.title), n.body ? h('p', { style: 'margin:6px 0 0;white-space:pre-line' }, n.body) : null));
+  // a student can close a notice with ×; it stays closed on this device
+  const KEY = 'othoi-closed-notices';
+  let shut = []; try { shut = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch { /* none */ }
+  for (const n of (data || []).filter(n => !shut.includes(n.id))) {
+    const card = h('div', { class: 'card notice notice-x' },
+      h('button', { class: 'x', type: 'button', 'aria-label': 'বন্ধ করো', title: 'বন্ধ করো', onclick: () => {
+        shut = [...shut.filter(x => x !== n.id), n.id].slice(-50); localStorage.setItem(KEY, JSON.stringify(shut));
+        card.classList.add('gone'); setTimeout(() => card.remove(), 220);
+      } }, '×'),
+      h('b', {}, n.title), n.body ? h('p', { style: 'margin:6px 0 0;white-space:pre-line' }, n.body) : null);
+    app.append(card);
   }
 }
 

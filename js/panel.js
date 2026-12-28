@@ -1,6 +1,6 @@
 // Admin panel: owner and admins manage people, examiner requests, exams, notices and settings.
 import { sb, configured, $, h, getUser, getProfile, renderTopbar, signIn, googleIcon, notConfiguredBox,
-  toast, errText, ROLE_NAME, isAdmin, bnNum, ask, sheet, fmtMarks, saveCsv, ACT_WORD, ACT_ICON, icon, timeAgo } from './common.js';
+  toast, errText, ROLE_NAME, isAdmin, bnNum, ask, sheet, fmtMarks, saveCsv, ACT_WORD, ACT_ICON, icon, timeAgo, activityRow } from './common.js';
 
 const app = $('#app');
 const me = { profile: null, owner: false };
@@ -64,7 +64,7 @@ async function rpc(name, args) {
 
 // ---------------------------------------------------------------- overview
 async function overview() {
-  const o = await rpc('ex_admin_overview');
+  const o = await rpc('ex_admin_overview') || {};
   const tile = (n, label, tab) => h('button', { class: 'stat', onclick: tab ? () => me.show(tab) : null },
     h('div', { class: 'stat-n' }, bnNum(n ?? 0)), h('div', { class: 'small muted' }, label));
   return h('div', {},
@@ -271,7 +271,7 @@ async function notices() {
 
 // ---------------------------------------------------------------- settings (owner)
 async function settings() {
-  const o = await rpc('ex_admin_overview');
+  const o = await rpc('ex_admin_overview') || {};
   const box = h('input', { type: 'checkbox', checked: !!o.needs_approval });
   box.addEventListener('change', async () => {
     const { error } = await sb.rpc('ex_owner_settings', { p_examiner_needs_approval: box.checked });
@@ -287,23 +287,23 @@ async function settings() {
 // ---------------------------------------------------------------- activity (owner only)
 // Who joined, signed in, sat an exam or practised, newest first. Opening it clears the count on the menu.
 async function activity() {
-  const word = ACT_WORD;
-  const filter = h('select', { 'aria-label': 'ধরন' }, h('option', { value: '' }, 'সব'), ...Object.entries({ mt: 'Othoi AI মডেল টেস্ট', signup: 'নতুন যোগ', login: 'সাইন ইন', visit: 'সাইটে আসা', exam: 'পরীক্ষা', practice: 'অনুশীলন', report: 'রিপোর্ট' }).map(([k, t]) => h('option', { value: k }, t)));
-  const list = h('div', { class: 'card' });
+  // filter chips instead of a drop-down: one tap shows one kind
+  let kind = '';
+  const KINDS = [['', 'সব'], ['exam', 'পরীক্ষা'], ['practice', 'অনুশীলন'], ['signup', 'নতুন যোগ'], ['report', 'রিপোর্ট'], ['mt', 'Othoi AI মডেল টেস্ট'], ['login', 'সাইন ইন'], ['visit', 'সাইটে আসা']];
+  const chips = h('div', { class: 'act-chips' }, ...KINDS.map(([k, t]) => h('button', { class: `chip${k ? '' : ' on'}`, dataset: { k }, onclick: ev => {
+    kind = k; chips.querySelectorAll('.chip').forEach(b => b.classList.toggle('on', b === ev.currentTarget)); load().catch(e => toast(errText(e), 'bad'));
+  } }, t)));
+  const list = h('div', { class: 'card act-list' });
   const load = async () => {
-    const rows = await rpc('ex_owner_activity', { p_limit: 300, p_kind: filter.value || null }) || [];
-    list.replaceChildren(...(rows.length ? rows.map(r => h('div', { class: `log-row${r.seen ? '' : ' new'}` },
-      icon(ACT_ICON[r.kind] || 'clock'), ' ', h('span', { class: 'small muted' }, when(r.at)), ' ', r.user_id ? h('a', { href: `student.html?id=${r.user_id}` }, h('b', {}, r.name || 'অতিথি')) : h('b', {}, r.name || 'অতিথি'), ` ${word[r.kind] || r.kind}`,
-      r.title ? h('span', { class: 'muted' }, `: ${r.title}`) : null,
-      r.score != null ? h('b', {}, ` ${bnNum(fmtMarks(r.score))}${r.full_marks ? `/${bnNum(fmtMarks(r.full_marks))}` : ''}`) : null,
-      r.kind === 'report' ? [' ', h('a', { class: 'small', href: '#reports', onclick: e => { e.preventDefault(); me.show('reports'); } }, 'দেখো')] : null,
-      r.user_id && !['login', 'visit', 'report'].includes(r.kind) ? [' ', h('button', { class: 'linkish small', onclick: () => remarkSheet({ id: r.user_id, full_name: r.name }) }, 'মন্তব্য পাঠাও')] : null))
-      : [h('p', { class: 'muted', style: 'margin:0' }, 'এখনো কিছু নেই।')]));
+    list.replaceChildren(h('div', { class: 'center', style: 'padding:24px' }, h('span', { class: 'spin' })));
+    const rows = await rpc('ex_owner_activity', { p_limit: 300, p_kind: kind || null }) || [];
+    list.replaceChildren(...(rows.length ? rows.map(r => activityRow(r, {
+      extra: r.user_id && !['login', 'visit', 'report'].includes(r.kind) ? h('button', { class: 'act-btn', title: 'মন্তব্য পাঠাও', 'aria-label': 'মন্তব্য পাঠাও', onclick: () => remarkSheet({ id: r.user_id, full_name: r.name }) }, icon('chat')) : null,
+    })) : [h('p', { class: 'muted', style: 'margin:0' }, 'এখনো কিছু নেই।')]));
   };
-  filter.addEventListener('change', () => load().catch(e => toast(errText(e), 'bad')));
   await load();
   sb.rpc('ex_owner_seen').then(() => document.querySelectorAll('.bell-open .dot-n').forEach(d => d.remove()), () => {});
-  return h('div', {}, h('div', { class: 'row', style: 'margin-bottom:12px;align-items:center' }, filter, h('span', { class: 'small muted' }, 'শুধু তুমি (মালিক) এটা দেখতে পাও।')), list);
+  return h('div', {}, chips, h('p', { class: 'small muted', style: 'margin:0 0 10px' }, 'শুধু তুমি (মালিক) এটা দেখতে পাও।'), list);
 }
 
 // The owner writes a remark to any student; it shows under Remarks on their progress page.

@@ -286,7 +286,7 @@ async function makeAi(uni, u, subs, picked, btn, info) {
   const questions = got.flat().filter(q => q && !known.has(bare(q))).map((q, i) => ({ ...q, set: null, ai: true, id: `ai${i}` }));
   if (!questions.length) { info.textContent = lastErr ? errText(lastErr) : 'AI কোনো প্রশ্ন দেয়নি। আবার চেষ্টা করো।'; toast(info.textContent, 'bad'); return; }
   questions.sort((a, b) => SUBJECT_ORDER.indexOf(a.s) - SUBJECT_ORDER.indexOf(b.s));
-  startTest({ title: `${u.short}: AI প্রশ্নপত্র`, questions, uni, kind: 'ai', ai: true, rule: ruleOf(u, questions.length) });
+  startTest({ title: `${u.short}: Othoi AI প্রশ্নপত্র`, questions, uni, kind: 'ai', ai: true, rule: ruleOf(u, questions.length) });
 }
 
 // ---------------------------------------------------------------- a full model test, put together for this student from the bank
@@ -382,6 +382,11 @@ const qText = q => h('div', { class: 'qtext' }, mathEl('div', { class: 'qbody' }
 
 function startTest({ title, questions, uni = null, kind, set = null, ai = false, lang: l = 'bn', rule }) {
   if (!questions.length) { toast('কোনো প্রশ্ন পাওয়া যায়নি।', 'bad'); return; }
+  // made-up tests (not a real past paper) come subject by subject, and inside a subject chapter by chapter in syllabus order
+  if (kind !== 'set') {
+    const at = Object.fromEntries(Object.values(CHAPTERS).flatMap(list => list.map(([c], i) => [c, i])));
+    questions = questions.map((q, i) => ({ q, i })).sort((a, b) => (SUBJECT_ORDER.indexOf(a.q.s) - SUBJECT_ORDER.indexOf(b.q.s)) || ((at[a.q.ch] ?? 99) - (at[b.q.ch] ?? 99)) || (a.i - b.i)).map(x => x.q);
+  }
   test = { v: 2, user: user.id, title, uni, kind, set, ai, lang: l, qs: questions.map((q, i) => ({ ...q, svg: undefined, n: i + 1 })), answers: {}, mark: rule.mark, neg: rule.neg, deadline: Date.now() + rule.min * 60_000 };
   save(CUR, test); renderTest();
 }

@@ -1,8 +1,8 @@
 // The student's own page: progress, streak and weak topics; remarks from examiners; the leaderboard.
-import { $, $$, h, sb, configured, getUser, getProfile, renderTopbar, signIn, googleIcon, toast, errText, bnNum, fmtMarks, icon, isExaminer, reportSheet } from './common.js';
+import { $, $$, h, sb, configured, getUser, getProfile, renderTopbar, signIn, googleIcon, toast, errText, bnNum, fmtMarks, icon, isExaminer, reportSheet, sheet, ROLE_NAME } from './common.js';
 import { printSpec } from './pdf.js';
 import { bankSets, setQuestions } from './bank.js';
-import { SUBJECTS, SUBJECT_ORDER, CHAPTER_NAME, CHAPTERS } from './syllabus.js';
+import { SUBJECTS, SUBJECT_ORDER, CHAPTER_NAME, CHAPTERS, UNIS } from './syllabus.js';
 
 const app = $('#app');
 const NS = 'http://www.w3.org/2000/svg';
@@ -99,16 +99,62 @@ async function board(box) {
   await show(7);
 }
 
+// The person's own profile: photo, name, institution, HSC year, target university, district and a short line about them.
+function profileCard(user, profile) {
+  const name = profile?.full_name || user.user_metadata?.full_name || '';
+  const ex = isExaminer(profile);
+  const facts = [
+    profile?.institution ? [ex ? 'uni' : 'cap', profile.institution] : null,
+    !ex && profile?.hsc_year ? ['calendar', `HSC ${bnNum(profile.hsc_year)}`] : null,
+    !ex && profile?.target_uni && UNIS[profile.target_uni] ? ['target', `লক্ষ্য: ${UNIS[profile.target_uni].short}`] : null,
+    profile?.district ? ['pin', profile.district] : null,
+  ].filter(Boolean);
+  const missing = !profile?.institution || (!ex && (!profile?.hsc_year || !profile?.target_uni));
+  return h('div', { class: 'card prof-card' },
+    h('div', { class: 'prof-top' }, avatar(user.user_metadata?.avatar_url, name),
+      h('div', { class: 'grow' }, h('h1', { class: 'prof-name' }, name || 'নাম নেই'),
+        h('div', { class: 'prof-badges' }, profile?.role ? h('span', { class: `badge role-${profile.role}` }, ROLE_NAME?.[profile.role] || profile.role) : null,
+          profile?.premium ? h('span', { class: 'badge prem' }, icon('crown'), 'প্রিমিয়াম') : null)),
+      h('button', { class: 'btn ghost small', onclick: () => editProfile(user, profile) }, icon('pen'), 'সম্পাদনা')),
+    profile?.bio ? h('p', { class: 'prof-bio' }, profile.bio) : null,
+    facts.length ? h('div', { class: 'prof-facts' }, ...facts.map(([ic, t]) => h('span', { class: 'prof-fact' }, icon(ic), t))) : null,
+    missing ? h('button', { class: 'prof-nudge', onclick: () => editProfile(user, profile) }, icon('plus'), ex ? 'প্রতিষ্ঠানের নাম যোগ করো' : 'কলেজ, HSC সাল আর লক্ষ্য যোগ করো') : null);
+}
+
+function editProfile(user, profile) {
+  const ex = isExaminer(profile);
+  const f = (label, el) => h('label', { class: 'field' }, h('span', {}, label), el);
+  const name = h('input', { value: profile?.full_name || '', maxlength: 60, required: true });
+  const inst = h('input', { value: profile?.institution || '', maxlength: 120, placeholder: ex ? 'যেমন: উদ্ভাস, ঢাকা' : 'যেমন: নটর ডেম কলেজ' });
+  const year = h('select', {}, h('option', { value: '' }, '—'), ...[2024, 2025, 2026, 2027, 2028].map(y => h('option', { value: y, selected: profile?.hsc_year === y }, bnNum(y))));
+  const target = h('select', {}, h('option', { value: '' }, '—'), ...Object.entries(UNIS).map(([k, u]) => h('option', { value: k, selected: profile?.target_uni === k }, u.short)));
+  const dist = h('input', { value: profile?.district || '', maxlength: 40, placeholder: 'যেমন: ঢাকা' });
+  const bio = h('textarea', { maxlength: 300, rows: 3, placeholder: ex ? 'কোন বিষয় পড়াও, কত বছর ধরে' : 'নিজের সম্পর্কে এক লাইন' }, profile?.bio || '');
+  const save = h('button', { class: 'btn big', type: 'submit' }, 'সংরক্ষণ');
+  const form = h('form', { class: 'prof-form', onsubmit: async ev => {
+    ev.preventDefault(); save.disabled = true;
+    const row = { full_name: name.value.trim() || profile?.full_name, institution: inst.value.trim() || null, district: dist.value.trim() || null, bio: bio.value.trim() || null };
+    if (!ex) Object.assign(row, { hsc_year: year.value ? Number(year.value) : null, target_uni: target.value || null });
+    const { error } = await sb.from('ex_profiles').update(row).eq('id', user.id);
+    save.disabled = false;
+    if (error) { toast(errText(error), 'bad'); return; }
+    toast('প্রোফাইল সংরক্ষণ হয়েছে', 'good'); close(); location.reload();
+  } },
+    h('h2', {}, 'প্রোফাইল'), f('নাম', name), f(ex ? 'প্রতিষ্ঠান' : 'কলেজ', inst),
+    ex ? null : h('div', { class: 'two' }, f('HSC সাল', year), f('লক্ষ্য', target)), f('জেলা', dist), f('পরিচয়', bio), save);
+  const close = sheet(form);
+}
+
 const TABS = [['progress', 'অগ্রগতি', progress], ['remarks', 'মন্তব্য', remarks], ['board', 'লিডারবোর্ড', board]];
 async function main() {
   const user = configured ? await getUser() : null;
   const profile = await getProfile(user);
   renderTopbar(user, profile);
   app.replaceChildren();
-  if (isExaminer(profile)) { location.replace('admin.html'); return; }   // progress, remarks and the leaderboard are for students
   if (!user) { app.append(h('div', { class: 'card center join-card gate' }, icon('chart'), h('h1', {}, 'অগ্রগতি'), h('button', { class: 'btn big gbtn', onclick: () => signIn() }, googleIcon(), 'Google দিয়ে চালিয়ে যাও'))); return; }
+  app.append(profileCard(user, profile));
+  if (isExaminer(profile)) return;   // teachers see their profile here; progress, remarks and the leaderboard are for students
   const tabs = h('div', { class: 'tabs' }), box = h('div', {});
-  if (profile?.premium) app.append(h('div', { class: 'card notice', style: 'display:flex;gap:8px;align-items:center' }, icon('crown'), h('b', {}, 'তুমি প্রিমিয়াম সদস্য')));
   app.append(tabs, box);
   let turn = 0;
   const open = async k => {

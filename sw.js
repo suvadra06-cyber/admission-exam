@@ -2,12 +2,12 @@
 // This site's own files: network first, so updates show at once.
 // Libraries with a fixed version (supabase-js, pdf.js, OCR, KaTeX) and fonts: kept after the first
 // download, so pages open fast. Sign-in, database and AI calls are never touched here.
-const CACHE = 'othoi-v7-11-0';
+const CACHE = 'othoi-v8-0-0';
 const LIBS = 'othoi-libs-v2';
 const LIB_HOSTS = ['esm.sh', 'cdn.jsdelivr.net', 'tessdata.projectnaptha.com'];
 const SHELL = ['./', './index.html', './admin.html', './exam.html', './join.html', './result.html', './panel.html', './student.html', './js/student.js', './js/lang.js', './js/vendor/supabase-2.121.0.mjs',
   './print.html', './practice.html', './bank.html', './me.html', './community.html', './doubt.html', './check.html', './css/style.css', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png',
-  ...[400, 500, 600, 700].flatMap(w => [`./fonts/hind-bengali-${w}.woff2`, `./fonts/hind-latin-${w}.woff2`]), './fonts/quicksand-700.woff2',
+  ...[400, 500, 600, 700].flatMap(w => [`./fonts/hind-bengali-${w}.woff2`, `./fonts/hind-latin-${w}.woff2`]), './fonts/quicksand-700.woff2', './fonts/kalpurush-400.woff2',
   ...['common', 'config', 'home', 'exam', 'guard', 'result', 'practice', 'bank', 'syllabus', 'math', 'aihelper', 'me', 'community', 'doubt', 'photo', 'pdf'].map(f => `./js/${f}.js`)];
 
 self.addEventListener('install', ev => {
