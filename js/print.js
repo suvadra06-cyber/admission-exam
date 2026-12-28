@@ -63,7 +63,7 @@ function render(e, qs, keys, brand) {
               q.image_url ? h('img', { src: q.image_url, alt: '' }) : null)),
           q.qtype === 'written' ? h('div', { class: 'pp-src' }, `${bnNum(fmtMarks(q.marks || 1))} নম্বর`) : h('div', { class: 'pp-opts' }, ...L.slice(0, Math.max(4, (q.options || []).length)).map((l, i) => h('div', {}, h('span', { class: 'pp-l' }, `(${l})`), ' ',
             mathEl('span', {}, (q.options || [])[i] || '')))),
-          q.origin === 'ai' ? h('div', { class: 'pp-src' }, 'AI-তৈরি') : q.origin === 'bank' && q.source ? h('div', { class: 'pp-src' }, q.source) : null));
+          q.origin === 'ai' ? h('div', { class: 'pp-src' }, 'Othoi AI') : q.origin === 'bank' && q.source ? h('div', { class: 'pp-src' }, q.source) : null));
       }
     }
     paper.append(body);

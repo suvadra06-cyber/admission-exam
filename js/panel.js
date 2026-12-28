@@ -288,7 +288,7 @@ async function settings() {
 // Who joined, signed in, sat an exam or practised, newest first. Opening it clears the count on the menu.
 async function activity() {
   const word = ACT_WORD;
-  const filter = h('select', { 'aria-label': 'ধরন' }, h('option', { value: '' }, 'সব'), ...Object.entries({ signup: 'নতুন যোগ', login: 'সাইন ইন', visit: 'সাইটে আসা', exam: 'পরীক্ষা', practice: 'অনুশীলন', report: 'রিপোর্ট' }).map(([k, t]) => h('option', { value: k }, t)));
+  const filter = h('select', { 'aria-label': 'ধরন' }, h('option', { value: '' }, 'সব'), ...Object.entries({ mt: 'Othoi AI মডেল টেস্ট', signup: 'নতুন যোগ', login: 'সাইন ইন', visit: 'সাইটে আসা', exam: 'পরীক্ষা', practice: 'অনুশীলন', report: 'রিপোর্ট' }).map(([k, t]) => h('option', { value: k }, t)));
   const list = h('div', { class: 'card' });
   const load = async () => {
     const rows = await rpc('ex_owner_activity', { p_limit: 300, p_kind: filter.value || null }) || [];
@@ -361,7 +361,7 @@ async function ai() {
   const site = h('input', { type: 'number', min: 0, max: 5000, value: st.site_limit, disabled: !me.owner });
   const wrap = h('div', {});
   wrap.append(h('div', { class: 'card' },
-    h('h2', {}, 'AI সাহায্যকারী'),
+    h('h2', {}, 'Othoi AI'),
     h('p', { class: 'small muted' }, `আজ ব্যবহার: ${bnNum(st.used_today)}`),
     h('label', { class: 'field' }, h('span', {}, 'AI যে নিয়ম মানবে'), rules),
     h('div', { class: 'row' },
@@ -374,6 +374,30 @@ async function ai() {
         toast('সেভ হয়েছে', 'good');
       } catch (e) { toast(errText(e), 'bad'); }
     } }, 'সেভ করো')));
+
+  // Othoi AI model tests: how often a new MT-n goes up for each university (owner only)
+  if (me.owner) {
+    const box = h('div', { class: 'card' }, h('h2', {}, 'Othoi AI মডেল টেস্ট'),
+      h('p', { class: 'small muted' }, 'Othoi AI নিজে আসল প্যাটার্নে পূর্ণ মডেল টেস্ট (MT-১, MT-২ …) বানিয়ে প্রশ্নব্যাংকে প্রকাশ করে।'));
+    const rows = h('div', { class: 'stack' }); box.append(rows); wrap.append(box);
+    const EVERY = [['', 'নিজে থেকে নয়'], ['24', 'প্রতিদিন'], ['72', '৩ দিনে একটি'], ['168', 'সপ্তাহে একটি']];
+    const loadMt = async () => {
+      let list = [];
+      try { list = await rpc('ex_mt_status') || []; } catch (e) { rows.replaceChildren(h('p', { class: 'small muted' }, errText(e))); return; }
+      rows.replaceChildren(...list.map(p => {
+        const sel = h('select', { 'aria-label': `${p.name}: কত দিন পরপর` }, ...EVERY.map(([v, t]) => h('option', { value: v, selected: String(p.every_hours ?? '') === v }, t)),
+          ...(p.every_hours && !EVERY.some(([v]) => v === String(p.every_hours)) ? [h('option', { value: String(p.every_hours), selected: true }, `${bnNum(p.every_hours)} ঘণ্টায় একটি`)] : []));
+        sel.onchange = async () => { try { await rpc('ex_mt_set', { p_uni: p.uni, p_every_hours: sel.value ? Number(sel.value) : null, p_now: false }); toast('সেভ হয়েছে', 'good'); loadMt(); } catch (e) { toast(errText(e), 'bad'); } };
+        return h('div', { class: 'row', style: 'align-items:center;margin:0' },
+          h('div', { class: 'grow' }, h('b', {}, p.name), h('div', { class: 'small muted' }, [`প্রকাশ: ${bnNum(p.made - p.making - p.failed)}টি`, p.making ? 'একটি তৈরি হচ্ছে' : '', p.failed ? `${bnNum(p.failed)}টি আটকে গেছে` : '',
+            p.next_at ? `পরেরটা: ${when(p.next_at)}` : ''].filter(Boolean).join(' · '))),
+          sel, h('button', { class: 'btn ghost small', style: 'flex:0 0 auto', disabled: p.making > 0, onclick: async () => {
+            try { await rpc('ex_mt_set', { p_uni: p.uni, p_every_hours: p.every_hours, p_now: true }); toast('Othoi AI নতুনটি বানানো শুরু করবে', 'good'); loadMt(); } catch (e) { toast(errText(e), 'bad'); }
+          } }, 'এখনই একটি'));
+      }));
+    };
+    loadMt();
+  }
 
   // notes library
   const list = h('div', {});

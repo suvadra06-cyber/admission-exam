@@ -58,9 +58,9 @@ function renderHome() {
   app.replaceChildren();
   const way = (cls, href, ic, t) => h('a', { class: `tile ${cls}`, href }, h('span', { class: 'ti' }, icon(ic)), h('b', {}, t));
   put(head('অনুশীলন'), h('a', { class: 'card mt-hero', href: 'practice.html?mode=model' }, h('span', { class: 'ti' }, icon('spark')),
-    h('span', { class: 'grow' }, h('b', {}, 'AI মডেল টেস্ট'), h('span', { class: 'small muted' }, 'আসল পরীক্ষার মতো পূর্ণ প্রশ্নপত্র, তোমার জন্য বেছে বানানো')), icon('play')),
+    h('span', { class: 'grow' }, h('b', {}, 'Othoi AI Special Model Test'), h('span', { class: 'small muted' }, 'Othoi AI তোমার জন্য আসল পরীক্ষার মতো পূর্ণ প্রশ্নপত্র বানায়')), icon('play')),
   h('div', { class: 'tiles' }, way('v', 'practice.html?mode=quick', 'bolt', 'দ্রুত পরীক্ষা'), way('m', 'practice.html?mode=custom', 'sliders', 'নিজের মতো পরীক্ষা'),
-    way('s', 'practice.html?mode=ai', 'spark', 'AI প্রশ্নপত্র'), way('p', 'practice.html?mode=mistakes', 'notebook', 'ভুলের খাতা')),
+    way('s', 'practice.html?mode=ai', 'spark', 'Othoi AI প্রশ্নপত্র'), way('p', 'practice.html?mode=mistakes', 'notebook', 'ভুলের খাতা')),
   h('div', { class: 'sec-h' }, h('h2', {}, 'বিশ্ববিদ্যালয়')),
   // universities with papers first, the ones still to come after them
   h('div', { class: 'uni-grid' }, ...Object.entries(UNIS).sort(([a], [b]) => (setsOf(b).length ? 1 : 0) - (setsOf(a).length ? 1 : 0)).map(([k, u]) => {
@@ -74,8 +74,8 @@ async function renderUni(key) {
   const u = UNIS[key], list = setsOf(key), mine = ++turn;
   app.replaceChildren();
   put(head(u.name, 'practice.html'), factsOf(u), h('div', { class: 'ways flat uni-ways' }, h('a', { class: 'way', href: `practice.html?mode=quick&uni=${key}` }, 'দ্রুত পরীক্ষা'),
-    h('a', { class: 'way', href: `practice.html?mode=custom&uni=${key}` }, 'নিজের মতো'), h('a', { class: 'way', href: `practice.html?mode=ai&uni=${key}` }, 'AI প্রশ্নপত্র'),
-    h('a', { class: 'way', href: `practice.html?mode=model&uni=${key}` }, 'AI মডেল টেস্ট')));
+    h('a', { class: 'way', href: `practice.html?mode=custom&uni=${key}` }, 'নিজের মতো'), h('a', { class: 'way', href: `practice.html?mode=ai&uni=${key}` }, 'Othoi AI প্রশ্নপত্র'),
+    h('a', { class: 'way', href: `practice.html?mode=model&uni=${key}` }, 'Othoi AI Special Model Test')));
   if (!list.length) { put(h('div', { class: 'empty' }, h('p', {}, 'শীঘ্রই আসছে'))); return; }
   const box = h('div', { class: 'list' }, h('div', { class: 'center' }, h('span', { class: 'spin' }))); put(box);
   const qs = await setQuestions(list);
@@ -86,7 +86,7 @@ async function renderUni(key) {
       const own = qs.filter(q => q.set === s.id), mcq = own.filter(q => !q.w && q.a != null), wr = own.filter(q => q.w);
       const done = mcq.filter(q => seen.has(q.id)).length;
       const en = twinOf(s), pick = () => (en && pref.lang === 'en' ? en : s);
-      return h('div', { class: 'card pr-set' }, h('div', { class: 'grow' }, h('b', {}, s.label), s.ai ? h('span', { class: 'badge ai' }, 'AI-তৈরি') : null,
+      return h('div', { class: 'card pr-set' }, h('div', { class: 'grow' }, h('b', {}, s.label), s.ai ? h('span', { class: 'badge ai' }, 'Othoi AI') : null,
         h('div', { class: 'small muted' }, [mcq.length ? `${bnNum(mcq.length)}টি MCQ` : '', wr.length ? `${bnNum(wr.length)}টি লিখিত` : '', done ? `দেখা ${bnNum(done)}` : ''].filter(Boolean).join(' · ')),
         s.pattern?.choose ? h('div', { class: 'small muted' }, ruleLine(s.pattern)) : null,
         h('div', { class: 'small muted' }, sourceEl(s.src)),
@@ -249,7 +249,7 @@ async function renderAi(uni) {
   const say = () => { info.textContent = chosen.size ? `${bnNum(chosen.size)}টি অধ্যায়` : 'পুরো সিলেবাস'; };
   start.onclick = () => makeAi(uni, u, subs, chosen, start, info);
   app.replaceChildren();
-  put(head('AI প্রশ্নপত্র', 'practice.html'), h('div', { class: 'card pr-panel' },
+  put(head('Othoi AI প্রশ্নপত্র', 'practice.html'), h('div', { class: 'card pr-panel' },
     h('select', { 'aria-label': 'বিশ্ববিদ্যালয়', onchange: ev => renderAi(ev.target.value) }, ...Object.entries(UNIS).map(([k, x]) => h('option', { value: k, selected: k === uni }, x.short))),
     factsOf(u), optPick(u, () => renderAi(uni)), chips(sizes.map(n => [n, n === full ? `পূর্ণ (${bnNum(n)})` : bnNum(n)]), pref.aiN, v => { pref.aiN = v; keep(); }), chips(LEVELS, pref.level, v => { pref.level = v; keep(); }),
     h('div', { class: 'pr-chapters' }, ...subs.map(s => h('details', { class: 'pr-subj' }, h('summary', {}, SUBJECTS[s]), ...CHAPTERS[s].map(([c, n]) => h('label', { class: 'pr-ch' }, h('input', { type: 'checkbox', onchange: ev => { ev.target.checked ? chosen.add(c) : chosen.delete(c); say(); } }), h('span', {}, n)))))), info, start));
@@ -327,7 +327,7 @@ function buildModel(u, subs, own, all, weak) {
 }
 async function renderModel(uni) {
   const mine = ++turn;
-  app.replaceChildren(); put(head('AI মডেল টেস্ট', 'practice.html'));
+  app.replaceChildren(); put(head('Othoi AI Special Model Test', 'practice.html'));
   const wait = h('div', { class: 'center' }, h('span', { class: 'spin' })); put(wait);
   const prog = await myProgress();
   if (mine !== turn) return;
@@ -347,7 +347,7 @@ async function renderModel(uni) {
       h('p', { class: 'small muted', style: 'margin:0' }, `${bnNum(n)}টি প্রশ্ন, নতুন ${bnNum(fresh)}টি${wk ? `, তোমার দুর্বল অধ্যায় থেকে ${bnNum(wk)}টি` : ''}`),
       ...built.plan.map(x => h('div', { class: 'mt-row' }, h('b', {}, `${SUBJECTS[x.s]} ${bnNum(x.n)}`), h('span', { class: 'small muted' }, x.top.join(', ') || 'সব অধ্যায়'))));
   };
-  const start = h('button', { class: 'btn big', onclick: () => startTest({ title: `${u.short}: AI মডেল টেস্ট`, questions: built.questions, uni, kind: 'model', rule: ruleOf(u, built.questions.length) }) }, 'শুরু');
+  const start = h('button', { class: 'btn big', onclick: () => startTest({ title: `${u.short}: Othoi AI Special Model Test`, questions: built.questions, uni, kind: 'model', rule: ruleOf(u, built.questions.length) }) }, 'শুরু');
   const again = h('button', { class: 'btn ghost', onclick: () => { built = buildModel(u, subs, own, all, weak); paint(); } }, 'বদলে নতুন');
   put(h('div', { class: 'card pr-panel' },
     h('p', { class: 'muted', style: 'margin:0' }, 'আসল পরীক্ষার মতো পূর্ণ প্রশ্নপত্র, প্রশ্নব্যাংকের আসল প্রশ্ন থেকে তোমার জন্য বেছে বানানো।'),
@@ -400,7 +400,7 @@ function renderTest() {
     const list = test.qs.filter(q => q.s === s);
     paper.append(h('h3', { class: 'sec-title', dataset: { sec: s } }, subj(s), h('span', { class: 'badge gray' }, tr(`${bnNum(list.length)}টি`, list.length))), ...list.map(questionCard));
   }
-  app.replaceChildren(h('div', { class: 'exam-head' }, h('span', { class: 'title' }, test.title, test.ai ? h('span', { class: 'badge ai' }, 'AI-তৈরি') : null), h('span', { class: 'timer', id: 'timer' }, '--:--'), h('span', { class: 'progress', id: 'progress' }), submit),
+  app.replaceChildren(h('div', { class: 'exam-head' }, h('span', { class: 'title' }, test.title, test.ai ? h('span', { class: 'badge ai' }, 'Othoi AI') : null), h('span', { class: 'timer', id: 'timer' }, '--:--'), h('span', { class: 'progress', id: 'progress' }), submit),
     subs.length > 1 ? h('div', { class: 'tabs' }, h('button', { class: 'tab on', onclick: ev => only(null, ev.currentTarget) }, tr('সব', 'All')), ...subs.map(s => h('button', { class: 'tab', onclick: ev => only(s, ev.currentTarget) }, subj(s)))) : '',
     h('div', { class: 'exam-paper' }, paper));
   test.qs.forEach(refreshQ); refreshCount(); tick(); timerId = setInterval(tick, 500); scrollTo(0, 0);
@@ -458,7 +458,7 @@ function answerCard(q, c, judged = true) {
   h('div', { class: 'opts' }, ...labelsFor(lang).slice(0, optCount(q)).map((l, i) => h('div', { class: ['opt', i === q.a ? 'is-correct' : '', i === c && i !== q.a ? 'is-wrong' : ''].join(' ') },
     h('span', { class: ['bubble', i === c ? 'filled' : '', i === q.a ? 'correct' : '', i === c && i !== q.a ? 'wrong' : ''].join(' ') }, l), mathEl('span', {}, q.o[i] || '')))),
   q.x ? mathEl('div', { class: 'small pr-sol' }, q.x) : null,
-  h('div', { class: 'small muted pr-src' }, [tr(CHAPTER_NAME[q.ch], ''), set?.label, q.src].filter(Boolean).join(' · '), q.ai ? ' · AI-তৈরি প্রশ্ন' : null));
+  h('div', { class: 'small muted pr-src' }, [tr(CHAPTER_NAME[q.ch], ''), set?.label, q.src].filter(Boolean).join(' · '), q.ai ? ' · Othoi AI-এর প্রশ্ন' : null));
 }
 
 function renderResult(r) {
@@ -466,7 +466,7 @@ function renderResult(r) {
   const subs = SUBJECT_ORDER.filter(s => r.qs.some(q => q.s === s));
   const stat = (v, k, cls = '') => h('div', { class: `stat ${cls}` }, h('div', { class: 'v' }, num(v)), h('div', { class: 'k' }, k));
   app.replaceChildren();
-  put(h('h1', { class: 'pr-title' }, r.title, r.ai ? h('span', { class: 'badge ai' }, 'AI-তৈরি') : null),
+  put(h('h1', { class: 'pr-title' }, r.title, r.ai ? h('span', { class: 'badge ai' }, 'Othoi AI') : null),
     h('div', { class: 'score-hero' }, stat(fmtMarks(r.score), tr(`${bnNum(fmtMarks(r.full))} এর মধ্যে`, `out of ${fmtMarks(r.full)}`), 'main'), stat(r.right, tr('সঠিক', 'Correct'), 'ok'), stat(r.wrong, tr('ভুল', 'Wrong'), 'no'), stat(r.skipped, tr('উত্তর নেই', 'Not answered'))),
     subs.length > 1 ? h('div', { class: 'sec-list' }, ...subs.map(s => { const l = r.qs.filter(q => q.s === s), ok = l.filter(q => r.answers[q.n] === q.a).length; return h('div', { class: 'sec-item' }, h('span', { class: 'name' }, subj(s)), h('span', { class: 'meter' }, h('i', { style: `width:${Math.round(ok / l.length * 100)}%` })), h('span', { class: 'small muted' }, `${num(ok)}/${num(l.length)}`)); })) : null,
     h('div', { class: 'row after' }, h('a', { class: 'btn', href: 'practice.html' }, tr('নতুন পরীক্ষা', 'New test')), h('a', { class: 'btn ghost', href: 'me.html' }, tr('অগ্রগতি', 'Progress')),

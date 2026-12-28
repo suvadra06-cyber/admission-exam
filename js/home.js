@@ -167,7 +167,11 @@ async function suggestions(box, exams, byExam, progressP) {
   const fixed = [];
   // a full model test in the real pattern of the university they prepare for most, made from the bank for them
   const mu = top.find(k => sets.some(s => s.uni === k || s.pattern?.also?.includes(k))) || Object.keys(UNIS).find(k => sets.some(s => s.uni === k));
-  if (mu) fixed.push({ href: `practice.html?mode=model&uni=${mu}`, title: `${UNIS[mu].short} পূর্ণ মডেল টেস্ট`, tag: 'AI মডেল টেস্ট', why: weak.length ? 'তোমার দুর্বল অধ্যায় আর নতুন প্রশ্ন মিলিয়ে' : 'আসল পরীক্ষার মতো, নতুন প্রশ্ন আগে' });
+  if (mu) fixed.push({ href: `practice.html?mode=model&uni=${mu}`, title: `${UNIS[mu].short} পূর্ণ মডেল টেস্ট`, tag: 'Othoi AI Special Model Test', why: weak.length ? 'তোমার দুর্বল অধ্যায় আর নতুন প্রশ্ন মিলিয়ে' : 'আসল পরীক্ষার মতো, নতুন প্রশ্ন আগে' });
+  // the newest Othoi AI model test (MT-1, MT-2, ...) of that university that they haven't taken yet
+  const mtNum = s => Number(s.id.split('-').pop()) || 0;
+  const mt = mu && sets.filter(s => /^othoi-mt-/.test(s.id) && s.uni === mu && !done.has(s.id)).sort((a, b) => mtNum(b) - mtNum(a))[0];
+  if (mt) { fixed.push({ href: `practice.html?set=${encodeURIComponent(mt.id)}`, title: `${UNIS[mu].short}: ${mt.label}`, tag: 'Othoi AI', why: 'Othoi AI-এর নতুন মডেল টেস্ট, এখনো দাওনি' }); for (let i = pool.length - 1; i >= 0; i--) if (pool[i].href === fixed.at(-1).href) pool.splice(i, 1); }
   if (weak.length) fixed.push({ href: `practice.html?mode=custom&ch=${weak.join(',')}`, title: weak.map(c => CHAPTER_NAME[c]).join(', '), tag: 'দুর্বল অধ্যায়', why: 'এখানে অর্ধেকের কম সঠিক হয়েছে' });
   else if ((prog?.mistakes || 0) >= 5) fixed.push({ href: 'practice.html?mode=mistakes', title: 'ভুলের খাতা', tag: `${bnNum(prog.mistakes)}টি প্রশ্ন`, why: 'আগে ভুল হওয়া প্রশ্ন আবার' });
 

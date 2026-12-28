@@ -3,7 +3,7 @@ import { SUPABASE_URL, SUPABASE_KEY, APP_NAME } from './config.js';
 import { lang, setLang, startEnglish } from './lang.js';
 export { lang };
 startEnglish();
-export const APP_VERSION = '7.10.1';   // shown beside the name, so anyone can see which version the phone runs
+export const APP_VERSION = '7.11.0';   // shown beside the name, so anyone can see which version the phone runs
 
 export const configured = !SUPABASE_URL.startsWith('YOUR_');
 export const sb = globalThis.__MOCK_SB__ || (configured
@@ -82,12 +82,13 @@ const DB_TEXT = [
   [/please sign in|sign in first/i, 'আগে সাইন ইন করো।'], [/account is suspended/i, 'অ্যাকাউন্টটি স্থগিত।'], [/exam is full/i, 'এই পরীক্ষায় আর জায়গা নেই।'],
   [/already submitted/i, 'আগেই জমা দেওয়া হয়েছে।'], [/time is over/i, 'সময় শেষ।'], [/attempt not found/i, 'উত্তরপত্রটি পাওয়া যায়নি।'],
   [/please choose/i, 'ঐচ্ছিক বিষয় বেছে নাও।'], [/not your exam/i, 'এটি তোমার পরীক্ষা নয়।'], [/failed to fetch|networkerror|load failed/i, 'ইন্টারনেট সংযোগ দেখো।'],
-  [/daily limit|today's limit|AI papers today/i, 'আজকের AI ব্যবহারের সীমা শেষ। রাত ১২টার পর আবার পারবে।'], [/free limit is used up/i, 'Gemini-র ফ্রি সীমা এখন শেষ। একটু পরে চেষ্টা করো।'],
+  [/daily limit|today's limit|AI papers today/i, 'আজকের AI ব্যবহারের সীমা শেষ। রাত ১২টার পর আবার পারবে।'], [/free limit is used up/i, 'Othoi AI এখন ব্যস্ত। একটু পরে চেষ্টা করো।'],
+  [/Gemini model is busy/i, 'Othoi AI এখন ব্যস্ত। একটু পরে আবার চেষ্টা হচ্ছে।'], [/no Gemini key/i, 'Othoi AI এখনো চালু হয়নি।'],
 ];
 export const rawError = e => (e && (e.message || e.error_description || e.msg)) || String(e);
 export function errText(e) {
   const t = rawError(e);
-  return DB_TEXT.find(([re]) => re.test(t))?.[1] || t;
+  return DB_TEXT.find(([re]) => re.test(t))?.[1] || t.replace(/(google )?gemini[\w.-]*/gi, 'Othoi AI');
 }
 
 // If reading the sign-in takes too long (slow network, a stuck token refresh), stop waiting
@@ -364,8 +365,8 @@ const langRow = () => h('div', { class: 'theme-row lang-row', 'data-noi18n': '1'
   h('button', { class: lang() === k ? 'on' : '', onclick: () => lang() !== k && setLang(k) }, icon('globe'), h('span', {}, t)))));
 
 // ---------------------------------------------------------------- the owner's bell
-export const ACT_WORD = { signup: 'নতুন যোগ দিয়েছে', login: 'সাইন ইন করেছে', visit: 'সাইটে এসেছে', exam: 'পরীক্ষা দিয়েছে', practice: 'অনুশীলন করেছে', report: 'রিপোর্ট পাঠিয়েছে' };
-export const ACT_ICON = { signup: 'user', login: 'join', visit: 'eye', exam: 'grid', practice: 'book', report: 'alert' };
+export const ACT_WORD = { mt: 'নতুন মডেল টেস্ট প্রকাশ করেছে', signup: 'নতুন যোগ দিয়েছে', login: 'সাইন ইন করেছে', visit: 'সাইটে এসেছে', exam: 'পরীক্ষা দিয়েছে', practice: 'অনুশীলন করেছে', report: 'রিপোর্ট পাঠিয়েছে' };
+export const ACT_ICON = { mt: 'spark', signup: 'user', login: 'join', visit: 'eye', exam: 'grid', practice: 'book', report: 'alert' };
 const ago = t => {
   const m = Math.round((Date.now() - new Date(t)) / 60000);
   if (EN_UI) return m < 1 ? 'just now' : m < 60 ? `${m} min ago` : m < 1440 ? `${Math.round(m / 60)} h ago` : new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });

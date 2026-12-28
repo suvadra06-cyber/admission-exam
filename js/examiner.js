@@ -198,7 +198,7 @@ export function questionLab(ed, add) {
   const pane = h('div', { class: 'lab-pane' });
   const card = h('div', { class: 'card' },
     h('div', {},
-      h('div', { class: 'lab-tabs' }, seg([['write', 'নিজে লেখো'], ['bank', 'ব্যাংক থেকে'], ['vary', 'বদলে নতুন'], ['ai', 'AI নতুন'], ['note', 'নোট থেকে']], 'bank', v => show(v))),
+      h('div', { class: 'lab-tabs' }, seg([['write', 'নিজে লেখো'], ['bank', 'ব্যাংক থেকে'], ['vary', 'বদলে নতুন'], ['ai', 'Othoi AI'], ['note', 'নোট থেকে']], 'bank', v => show(v))),
       pane));
 
   const secSelect = () => h('select', {}, ...secs.map(s => h('option', { value: s.key }, s.name_bn || s.name)));
