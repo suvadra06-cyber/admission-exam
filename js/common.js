@@ -1,9 +1,9 @@
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.121.0';
+import { createClient } from './vendor/supabase-2.121.0.mjs';   // kept in this site, so pages never wait on an outside server
 import { SUPABASE_URL, SUPABASE_KEY, APP_NAME } from './config.js';
 import { lang, setLang, startEnglish } from './lang.js';
 export { lang };
 startEnglish();
-export const APP_VERSION = '7.9.1';   // shown beside the name, so anyone can see which version the phone runs
+export const APP_VERSION = '7.9.2';   // shown beside the name, so anyone can see which version the phone runs
 
 export const configured = !SUPABASE_URL.startsWith('YOUR_');
 export const sb = globalThis.__MOCK_SB__ || (configured
@@ -90,11 +90,34 @@ export function errText(e) {
   return DB_TEXT.find(([re]) => re.test(t))?.[1] || t;
 }
 
+// If reading the sign-in takes too long (slow network, a stuck token refresh), stop waiting
+// and show a way out instead of a spinner that never ends.
+const SLOW_MS = 12000;
 export async function getUser() {
   if (!sb) return null;
-  const { data } = await sb.auth.getSession();
-  return data.session ? data.session.user : null;
+  const t = setTimeout(stuckNote, SLOW_MS);
+  try {
+    const { data } = await sb.auth.getSession();
+    return data.session ? data.session.user : null;
+  } finally { clearTimeout(t); }
 }
+function stuckNote() {
+  if (document.getElementById('stuck-note')) return;
+  const box = h('div', { class: 'card warn', id: 'stuck-note', style: 'margin:16px' },
+    h('b', {}, 'লোড হতে বেশি সময় লাগছে। '), 'ইন্টারনেট দেখে আবার চেষ্টা করো। না হলে একবার সাইন আউট করে আবার ঢোকো।',
+    h('div', { class: 'row', style: 'margin-top:10px;gap:8px' },
+      h('button', { class: 'btn small', onclick: () => location.reload() }, 'আবার চেষ্টা করো'),
+      h('button', { class: 'btn small ghost', onclick: () => {
+        try { Object.keys(localStorage).filter(k => k.startsWith('sb-')).forEach(k => localStorage.removeItem(k)); } catch { /* private mode */ }
+        location.replace('index.html');
+      } }, 'সাইন আউট করে আবার ঢোকো')));
+  (document.getElementById('app') || document.body).prepend(box);
+}
+// Any page whose start-up fails shows the problem instead of spinning for ever.
+addEventListener('unhandledrejection', ev => {
+  const app = document.getElementById('app');
+  if (app && app.querySelector(':scope > .center > .spin')) { console.error(ev.reason); stuckNote(); }
+});
 
 // Roles: owner > admin > examiner > examinee
 export const ROLE_NAME = { owner: 'মালিক', admin: 'অ্যাডমিন', examiner: 'পরীক্ষক', examinee: 'শিক্ষার্থী' };
@@ -103,7 +126,8 @@ export const isExaminer = p => !!p && !p.suspended && (isAdmin(p) || p.role === 
 
 export async function getProfile(user) {
   if (!user) return null;
-  const { data } = await sb.from('ex_profiles').select('*').eq('id', user.id).maybeSingle();
+  const t = setTimeout(stuckNote, SLOW_MS);
+  const { data } = await Promise.resolve(sb.from('ex_profiles').select('*').eq('id', user.id).maybeSingle()).finally(() => clearTimeout(t));
   if (data) return await applySignInChoice(data);
   return data;
 }
