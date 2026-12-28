@@ -4,7 +4,7 @@ import { pushRow, pushResync, installNudge, installNow, standalone } from './pus
 import { lang, setLang, startEnglish } from './lang.js';
 export { lang };
 startEnglish();
-export const APP_VERSION = '8.4.0';   // shown beside the name, so anyone can see which version the phone runs
+export const APP_VERSION = '8.4.1';   // shown beside the name, so anyone can see which version the phone runs
 
 export const configured = !SUPABASE_URL.startsWith('YOUR_');
 export const sb = globalThis.__MOCK_SB__ || (configured
@@ -149,9 +149,58 @@ async function applySignInChoice(p) {
   return { ...p, onboarded: true, requested_role: 'examiner', requested_at: new Date().toISOString() };
 }
 
+// Google sign-in. First Google's own small account picker over the page (no browser bar, names this site),
+// then, if that can't show here, the full Google page as before.
+const GOOGLE_CLIENT_ID = '369607119279-utjmck42n0522qfiua6f6jccgcl24m97.apps.googleusercontent.com';
+let gisLoad = null, gisBusy = false;
+function loadGis() {
+  if (window.google?.accounts?.id) return Promise.resolve();
+  return gisLoad ||= new Promise((res, rej) => {
+    const s = document.createElement('script');
+    s.src = 'https://accounts.google.com/gsi/client'; s.async = true;
+    s.onload = () => res(); s.onerror = () => { gisLoad = null; rej(new Error('gis')); };
+    document.head.append(s);
+    setTimeout(() => rej(new Error('gis timeout')), 8000);
+  });
+}
+async function sha256hex(t) {
+  const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t));
+  return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+}
+// 'ok' signed in, 'cancel' the person closed the picker, 'fallback' it couldn't show
+function googlePopup() {
+  return new Promise(async resolve => {
+    let done = false; const end = v => { if (!done) { done = true; gisBusy = false; resolve(v); } };
+    try { await loadGis(); } catch { return end('fallback'); }
+    const raw = crypto.randomUUID() + crypto.randomUUID();
+    const nonce = await sha256hex(raw);
+    gisBusy = true;
+    google.accounts.id.initialize({
+      client_id: GOOGLE_CLIENT_ID, nonce, context: 'signin', auto_select: false, cancel_on_tap_outside: true,
+      use_fedcm_for_prompt: true, itp_support: true,
+      callback: async ({ credential }) => {
+        const { error } = await sb.auth.signInWithIdToken({ provider: 'google', token: credential, nonce: raw });
+        if (error) { console.warn('id token sign-in', error); return end('fallback'); }
+        end('ok');
+      },
+    });
+    google.accounts.id.prompt(n => {
+      if (n.isSkippedMoment?.()) {
+        const r = n.getSkippedReason?.();
+        end(r === 'user_cancel' || r === 'tap_outside' ? 'cancel' : 'fallback');
+      } else if (n.isNotDisplayed?.()) end('fallback');
+    });
+  });
+}
+
 export async function signIn(as) {
   if (as === 'examiner' || as === 'examinee') localStorage.setItem('ex_signin_as', as);
   else localStorage.removeItem('ex_signin_as');
+  if (!gisBusy && localStorage.getItem('ex_gis_off') !== '1') {
+    const r = await googlePopup().catch(() => 'fallback');
+    if (r === 'ok') { location.replace(location.href.split('#')[0]); return; }
+    if (r === 'cancel') return;
+  }
   const redirectTo = location.href.split('#')[0];
   const { error } = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo } });
   if (error) toast(errText(error), 'bad');
