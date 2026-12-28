@@ -1,7 +1,8 @@
 // Othoi AI model tests (Supabase Edge Function, Deno).
 // A schedule (pg_cron, every 2 minutes) wakes this function while a test is being made. Each run asks the
-// database for one piece of work, ex_mt_claim(): up to 12 questions of one subject of one test. It writes
-// them in the university's real style with the AI and saves them with ex_mt_save(). When the last piece is
+// database for one piece of work, ex_mt_claim(): up to 12 questions of one subject of one test. About 4 in 10
+// are real past questions, the most repeated first; the AI writes the rest on what the most repeated questions
+// test, in the university's real style, and ex_mt_save() saves the piece. When the last piece is
 // in, the database puts the test live as "Othoi AI MT-n". The database decides what is due and spaces the
 // runs, so a stray call does nothing. Secrets: GEMINI_API_KEY (already set for ai-helper).
 
@@ -171,13 +172,18 @@ Deno.serve(async (req) => {
     const past: Record<string, number> = w.chapters || {};
     const total = Object.values(past).reduce((a, b) => a + b, 0);
     const chapters = (CHAPTERS[s] || []).map(([code, name]) => `${code} ${name}` + (total ? ` (${Math.round(100 * (past[code] || 0) / total)}% of past questions)` : '')).join('; ');
-    const examples = (w.examples || []).map((e: any) => `- ${String(e.q).replace(/\s+/g, ' ')} | ${(e.o || []).slice(0, 4).join(' / ')}`).join('\n');
-    const avoid = (w.avoid || []).map((t: string) => `- ${String(t).replace(/\s+/g, ' ')}`).join('\n');
+    // About 4 in 10 are real past questions, the most repeated first; the AI writes the rest.
+    const reuse: any[] = (w.reuse || []).slice(0, n);
+    const need = n - reuse.length;
+    const examples = (w.examples || []).map((e: any) => `- (asked in ${e.times || 1} past paper${(e.times || 1) > 1 ? 's' : ''}) ${String(e.q).replace(/\s+/g, ' ')} | ${(e.o || []).slice(0, 4).join(' / ')}`).join('\n');
+    const avoid = [...(w.avoid || []), ...reuse.map((r) => r.q)].map((t: string) => `- ${String(t).replace(/\s+/g, ' ')}`).join('\n');
     const english = s === 'eng';
     const prompt =
-      `Write ${n} new MCQ questions of ${SUBJ[s]} for a full model test of ${UNI[w.uni] || w.uni}, in the same style, level and spread as its real admission test.\n` +
+      `Write ${need} new MCQ questions of ${SUBJ[s]} for a full model test of ${UNI[w.uni] || w.uni}, in the same style, level and spread as its real admission test.\n` +
       (CHAPTERS[s]?.length ? `Chapters (put the chapter code in ch). Ask most from the chapters the real test asks most, and spread the rest:\n${chapters}\n\n` : 'Put "" in ch.\n\n') +
-      `Real past questions of this test, to show the level and style only (never copy or lightly change them):\n${examples || '(none)'}\n\n` +
+      `The past questions asked most often in these admission tests, with how many past papers asked each or a near copy of it. ` +
+      `These are the topics and question types most likely to come again. Ask mainly about the concepts, formulas and question types they test, ` +
+      `with new numbers and wording (never copy or lightly change them):\n${examples || '(none)'}\n\n` +
       (avoid ? `This test already has these questions; ask about other things:\n${avoid}\n\n` : '') +
       `Rules: write every question fresh, ${english ? 'in English' : 'in Bangla'}, like the real test: short stems, a mix of easy, moderate and hard the way the real test is, ` +
       'mostly numerical problems and key concepts the real test asks every year. Exactly 4 options each, all of the same kind, only one correct; wrong options are the mistakes students really make. ' +
@@ -185,7 +191,7 @@ Deno.serve(async (req) => {
       'No question needs a figure. No two questions test the same thing. explanation is the solution in the note style.';
 
     let got: any[] = [];
-    for (let round = 0; round < 2 && got.length < n && deadline - Date.now() > 30_000; round++) {
+    for (let round = 0; round < 2 && got.length < need && deadline - Date.now() > 30_000; round++) {
       const out = await write(key, prompt, deadline);
       const codes = new Set((CHAPTERS[s] || []).map(([c]) => c));
       const seen = new Set(got.map((q) => q.stem));
@@ -198,9 +204,13 @@ Deno.serve(async (req) => {
         }
       }
     }
-    if (got.length < n) return json({ error: `Only ${got.length} of ${n} questions came back; will try again` }, 200);
-    const saved = await rpc('ex_mt_save', { p_job: w.job, p_i: w.i, p_questions: got.slice(0, n) });
-    return json({ ok: true, set: w.set, subject: s, n, left: saved?.left });
+    if (got.length < need) return json({ error: `Only ${got.length} of ${need} questions came back; will try again` }, 200);
+    // spread the past questions through the piece
+    const fresh = got.slice(0, need), all: any[] = [];
+    const every = reuse.length ? n / reuse.length : Infinity;
+    for (let k = 0, r = 0; k < n; k++) all.push(r < reuse.length && k >= Math.floor(r * every + every / 2) - 1 ? { reuse: reuse[r++].id } : fresh.shift() ?? { reuse: reuse[r++].id });
+    const saved = await rpc('ex_mt_save', { p_job: w.job, p_i: w.i, p_questions: all });
+    return json({ ok: true, set: w.set, subject: s, n, past: reuse.length, left: saved?.left });
   } catch (e) {
     console.log(JSON.stringify({ error: e instanceof Error ? e.message : String(e) }));
     return json({ error: e instanceof Error ? e.message : String(e) }, 500);
