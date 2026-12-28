@@ -650,25 +650,25 @@ begin
   k2 := floor(cnt * 0.4);
   select coalesce(jsonb_agg(jsonb_build_object('id', id, 'q', left(body, 160), 'times', seen_n) order by ord), '[]') into ru from (
     select id, body, seen_n, row_number() over (order by seen_n desc, own desc, r) ord from (
-      select distinct on (coalesce(q.seen_key, -q.id)) q.id, q.body, q.seen_n,
+      select distinct on (coalesce(q.seen_key::text, q.id::text)) q.id, q.body, q.seen_n,
              (s.uni = j.uni or s.pattern -> 'also' ? j.uni) own, random() r
         from ex_bank_questions q join ex_bank_sets s on s.id = q.set_id
        where s.origin = 'past' and coalesce(s.pattern ->> 'lang', '') <> 'en' and s.live
          and q.subject = subj and q.qtype = 'mcq' and q.answer is not null and coalesce(array_length(q.options, 1), 0) between 4 and 5
          and not exists (select 1 from ex_bank_questions u join ex_bank_sets us on us.id = u.set_id
                           where us.origin = 'ai' and us.uni = j.uni and u.source = 'repeat:' || coalesce(q.seen_key::text, 'q' || q.id))
-       order by coalesce(q.seen_key, -q.id), (s.uni = j.uni or s.pattern -> 'also' ? j.uni) desc, random()) c
+       order by coalesce(q.seen_key::text, q.id::text), (s.uni = j.uni or s.pattern -> 'also' ? j.uni) desc, random()) c
      where seen_n >= 2 or own) t
    where ord <= k2;
 
   -- what the AI writes from: the most repeated past questions of this subject (how many papers asked each)
   select coalesce(jsonb_agg(jsonb_build_object('q', left(body, 220), 'o', options, 'times', seen_n) order by seen_n desc), '[]') into ex from (
    select * from (
-    select distinct on (coalesce(q.seen_key, -q.id)) q.body, q.options, q.seen_n, random() r
+    select distinct on (coalesce(q.seen_key::text, q.id::text)) q.body, q.options, q.seen_n, random() r
       from ex_bank_questions q join ex_bank_sets s on s.id = q.set_id
      where s.origin = 'past' and coalesce(s.pattern ->> 'lang', '') <> 'en'
        and q.subject = subj and q.qtype = 'mcq' and q.figure_svg is null and q.image_url is null
-     order by coalesce(q.seen_key, -q.id), (s.uni = j.uni or s.pattern -> 'also' ? j.uni) desc) d
+     order by coalesce(q.seen_key::text, q.id::text), (s.uni = j.uni or s.pattern -> 'also' ? j.uni) desc) d
    order by seen_n desc, r limit 14) t;
   select coalesce(jsonb_agg(left(body, 120)), '[]') into av from ex_bank_questions where set_id = j.set_id and subject = subj;
 
@@ -706,7 +706,7 @@ begin
       on conflict (set_id, number) do nothing;
     elsif q ? 'reuse' then
       -- a real past question, copied with its answer, solution and figure
-      select * into src from ex_bank_questions x where x.id = (q ->> 'reuse')::bigint
+      select * into src from ex_bank_questions x where x.id = (q ->> 'reuse')::uuid
          and exists (select 1 from ex_bank_sets s where s.id = x.set_id and s.origin = 'past');
       if not found or src.subject <> subj then raise exception 'Question % is not a past question of this subject', i + 1; end if;
       insert into ex_bank_questions (set_id, number, subject, chapter, level, qtype, marks, body, options, answer, explanation, figure_tikz, figure_svg, image_url, source)
