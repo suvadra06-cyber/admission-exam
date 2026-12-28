@@ -57,7 +57,9 @@ const head = (title, back) => h('div', {}, back ? h('a', { class: 'backlink', hr
 function renderHome() {
   app.replaceChildren();
   const way = (cls, href, ic, t) => h('a', { class: `tile ${cls}`, href }, h('span', { class: 'ti' }, icon(ic)), h('b', {}, t));
-  put(head('অনুশীলন'), h('div', { class: 'tiles' }, way('v', 'practice.html?mode=quick', 'bolt', 'দ্রুত পরীক্ষা'), way('m', 'practice.html?mode=custom', 'sliders', 'নিজের মতো পরীক্ষা'),
+  put(head('অনুশীলন'), h('a', { class: 'card mt-hero', href: 'practice.html?mode=model' }, h('span', { class: 'ti' }, icon('spark')),
+    h('span', { class: 'grow' }, h('b', {}, 'AI মডেল টেস্ট'), h('span', { class: 'small muted' }, 'আসল পরীক্ষার মতো পূর্ণ প্রশ্নপত্র, তোমার জন্য বেছে বানানো')), icon('play')),
+  h('div', { class: 'tiles' }, way('v', 'practice.html?mode=quick', 'bolt', 'দ্রুত পরীক্ষা'), way('m', 'practice.html?mode=custom', 'sliders', 'নিজের মতো পরীক্ষা'),
     way('s', 'practice.html?mode=ai', 'spark', 'AI প্রশ্নপত্র'), way('p', 'practice.html?mode=mistakes', 'notebook', 'ভুলের খাতা')),
   h('div', { class: 'sec-h' }, h('h2', {}, 'বিশ্ববিদ্যালয়')),
   h('div', { class: 'uni-grid' }, ...Object.entries(UNIS).map(([k, u]) => {
@@ -71,7 +73,8 @@ async function renderUni(key) {
   const u = UNIS[key], list = setsOf(key), mine = ++turn;
   app.replaceChildren();
   put(head(u.name, 'practice.html'), factsOf(u), h('div', { class: 'ways flat uni-ways' }, h('a', { class: 'way', href: `practice.html?mode=quick&uni=${key}` }, 'দ্রুত পরীক্ষা'),
-    h('a', { class: 'way', href: `practice.html?mode=custom&uni=${key}` }, 'নিজের মতো'), h('a', { class: 'way', href: `practice.html?mode=ai&uni=${key}` }, 'AI প্রশ্নপত্র')));
+    h('a', { class: 'way', href: `practice.html?mode=custom&uni=${key}` }, 'নিজের মতো'), h('a', { class: 'way', href: `practice.html?mode=ai&uni=${key}` }, 'AI প্রশ্নপত্র'),
+    h('a', { class: 'way', href: `practice.html?mode=model&uni=${key}` }, 'AI মডেল টেস্ট')));
   if (!list.length) { put(h('div', { class: 'empty' }, h('p', {}, 'শীঘ্রই আসছে'))); return; }
   const box = h('div', { class: 'list' }, h('div', { class: 'center' }, h('span', { class: 'spin' }))); put(box);
   const qs = await setQuestions(list);
@@ -285,6 +288,72 @@ async function makeAi(uni, u, subs, picked, btn, info) {
   startTest({ title: `${u.short}: AI প্রশ্নপত্র`, questions, uni, kind: 'ai', ai: true, rule: ruleOf(u, questions.length) });
 }
 
+// ---------------------------------------------------------------- a full model test, put together for this student from the bank
+// The real paper's pattern (subjects, number of questions, marks, time). Inside each subject the chapters come in the
+// same proportion as in this university's past papers, with extra weight on the student's weak chapters, and questions
+// they haven't met come first. Nothing new is written: every question is a real one from the bank.
+let progP = null;
+const myProgress = () => (progP ||= sb.rpc('ex_my_progress').then(({ data }) => data, () => null));
+function weakChapters(prog) {
+  const sum = {};
+  for (const p of prog?.practice || []) for (const [c, [r, w]] of Object.entries(p.by_topic || {})) if (CHAPTER_NAME[c]) { sum[c] ||= [0, 0]; sum[c][0] += r; sum[c][1] += w; }
+  return new Set(Object.entries(sum).filter(([, [r, w]]) => r + w >= 4 && r / (r + w) < 0.5).map(([c]) => c));
+}
+function topUni(prog) {
+  const w = {};
+  (prog?.practice || []).slice(-40).forEach((p, i, a) => { if (UNIS[p.uni]) w[p.uni] = (w[p.uni] || 0) + 1 + i / a.length; });
+  return Object.entries(w).sort((a, b) => b[1] - a[1])[0]?.[0] || null;
+}
+function buildModel(u, subs, own, all, weak) {
+  const out = [], plan = [];
+  for (const s of subs) {
+    const need = u.subj[s];
+    let pool = own.filter(q => q.s === s && !q.ai);
+    if (pool.length < need) pool = [...pool, ...own.filter(q => q.s === s && q.ai)];
+    if (pool.length < need) { const have = new Set(pool.map(q => q.q.replace(/\s+/g, ''))); pool = [...pool, ...all.filter(q => q.s === s && !have.has(q.q.replace(/\s+/g, '')))]; }
+    // chapter weights from this university's own past papers, weak chapters count half as much again
+    const w = {}, avail = {};
+    own.filter(q => q.s === s && !q.ai).forEach(q => { const c = q.ch || '-'; w[c] = (w[c] || 0) + 1; });
+    pool.forEach(q => { const c = q.ch || '-'; avail[c] = (avail[c] || 0) + 1; w[c] ||= 0.5; });
+    for (const c of Object.keys(w)) if (weak.has(c)) w[c] *= 1.5;
+    const share = allocate(w, avail, need);
+    const picked = Object.entries(share).flatMap(([c, n]) => draw(pool.filter(q => (q.ch || '-') === c), n));
+    out.push(...shuffle(picked));
+    plan.push({ s, n: picked.length, need, weak: picked.filter(q => weak.has(q.ch)).length, fresh: picked.filter(q => !seen.has(q.id)).length,
+      top: Object.entries(share).filter(([c, n]) => n && CHAPTER_NAME[c]).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([c]) => CHAPTER_NAME[c]) });
+  }
+  return { questions: out, plan };
+}
+async function renderModel(uni) {
+  const mine = ++turn;
+  app.replaceChildren(); put(head('AI মডেল টেস্ট', 'practice.html'));
+  const wait = h('div', { class: 'center' }, h('span', { class: 'spin' })); put(wait);
+  const prog = await myProgress();
+  if (mine !== turn) return;
+  const first = Object.keys(UNIS).find(k => setsOf(k).length);
+  uni = setsOf(uni).length ? uni : setsOf(topUni(prog)).length ? topUni(prog) : setsOf(pref.uni).length ? pref.uni : first;
+  if (!uni) { wait.replaceWith(h('div', { class: 'empty' }, h('p', {}, 'শীঘ্রই আসছে'))); return; }
+  pref.uni = uni; keep();
+  const u = UNIS[uni], subs = subjectsOf(u), weak = weakChapters(prog);
+  const [own, all] = await Promise.all([bankQuestions(uni), bankQuestions('')]);
+  if (mine !== turn) return;
+  wait.remove();
+  let built = buildModel(u, subs, own, all, weak);
+  const box = h('div', { class: 'mt-plan' });
+  const paint = () => {
+    const n = built.questions.length, fresh = built.plan.reduce((t, x) => t + x.fresh, 0), wk = built.plan.reduce((t, x) => t + x.weak, 0);
+    box.replaceChildren(
+      h('p', { class: 'small muted', style: 'margin:0' }, `${bnNum(n)}টি প্রশ্ন, নতুন ${bnNum(fresh)}টি${wk ? `, তোমার দুর্বল অধ্যায় থেকে ${bnNum(wk)}টি` : ''}`),
+      ...built.plan.map(x => h('div', { class: 'mt-row' }, h('b', {}, `${SUBJECTS[x.s]} ${bnNum(x.n)}`), h('span', { class: 'small muted' }, x.top.join(', ') || 'সব অধ্যায়'))));
+  };
+  const start = h('button', { class: 'btn big', onclick: () => startTest({ title: `${u.short}: AI মডেল টেস্ট`, questions: built.questions, uni, kind: 'model', rule: ruleOf(u, built.questions.length) }) }, 'শুরু');
+  const again = h('button', { class: 'btn ghost', onclick: () => { built = buildModel(u, subs, own, all, weak); paint(); } }, 'বদলে নতুন');
+  put(h('div', { class: 'card pr-panel' },
+    h('p', { class: 'muted', style: 'margin:0' }, 'আসল পরীক্ষার মতো পূর্ণ প্রশ্নপত্র, প্রশ্নব্যাংকের আসল প্রশ্ন থেকে তোমার জন্য বেছে বানানো।'),
+    uniPick(uni, renderModel), factsOf(u), optPick(u, () => renderModel(uni)), box, h('div', { class: 'actions' }, again, start)));
+  paint();
+}
+
 // ---------------------------------------------------------------- the mistake notebook
 async function renderMistakes() {
   const mine = ++turn; lang = 'bn';
@@ -424,6 +493,7 @@ async function main() {
   if (mode === 'quick') return renderQuick(uni);
   if (mode === 'custom' || mode === 'chapter') return renderCustom(UNIS[uni] ? uni : '', (qparam('ch') || '').split(',').filter(c => CHAPTER_NAME[c]));
   if (mode === 'ai') return renderAi(uni);
+  if (mode === 'model') return renderModel(uni);
   if (mode === 'mistakes') return renderMistakes();
   if (qparam('set')) return renderShared(qparam('set'));
   if (UNIS[uni]) return renderUni(uni);

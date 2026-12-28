@@ -429,3 +429,10 @@ body.pdf-look > *:not(.pdf-sheet) { display: none !important; } body.pdf-look .p
 .stu-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; padding: 10px 0; border-bottom: 1px solid var(--line); } .stu-row:last-child { border-bottom: 0; }
 .stu-row .grow { min-width: 160px; } .stu-row .sc { font-weight: 700; white-space: nowrap; }
 .report-row { padding: 12px 0; border-bottom: 1px solid var(--line); } .report-row:last-child { border-bottom: 0; } .report-row p { margin: 6px 0; white-space: pre-wrap; }
+
+/* AI model test */
+.mt-hero { display: flex; align-items: center; gap: 14px; margin: 0 0 12px; color: var(--ink); text-decoration: none; border-color: var(--brand); }
+.mt-hero .ti { width: 46px; height: 46px; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--brand-soft); color: var(--brand); }
+.mt-hero .grow { display: grid; gap: 2px; } .mt-hero b { font-size: 16px; } .mt-hero > .ico { color: var(--brand); }
+.mt-plan { display: grid; gap: 8px; }
+.mt-row { display: grid; gap: 2px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 14px; }

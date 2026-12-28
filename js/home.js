@@ -165,6 +165,9 @@ async function suggestions(box, exams, byExam, progressP) {
   for (const p of practice) for (const [c, [r, w]] of Object.entries(p.by_topic || {})) if (CHAPTER_NAME[c]) { sum[c] ||= [0, 0]; sum[c][0] += r; sum[c][1] += w; }
   const weak = Object.entries(sum).filter(([, [r, w]]) => r + w >= 4 && r / (r + w) < 0.5).sort((a, b) => a[1][0] / (a[1][0] + a[1][1]) - b[1][0] / (b[1][0] + b[1][1])).slice(0, 3).map(([c]) => c);
   const fixed = [];
+  // a full model test in the real pattern of the university they prepare for most, made from the bank for them
+  const mu = top.find(k => sets.some(s => s.uni === k || s.pattern?.also?.includes(k))) || Object.keys(UNIS).find(k => sets.some(s => s.uni === k));
+  if (mu) fixed.push({ href: `practice.html?mode=model&uni=${mu}`, title: `${UNIS[mu].short} পূর্ণ মডেল টেস্ট`, tag: 'AI মডেল টেস্ট', why: weak.length ? 'তোমার দুর্বল অধ্যায় আর নতুন প্রশ্ন মিলিয়ে' : 'আসল পরীক্ষার মতো, নতুন প্রশ্ন আগে' });
   if (weak.length) fixed.push({ href: `practice.html?mode=custom&ch=${weak.join(',')}`, title: weak.map(c => CHAPTER_NAME[c]).join(', '), tag: 'দুর্বল অধ্যায়', why: 'এখানে অর্ধেকের কম সঠিক হয়েছে' });
   else if ((prog?.mistakes || 0) >= 5) fixed.push({ href: 'practice.html?mode=mistakes', title: 'ভুলের খাতা', tag: `${bnNum(prog.mistakes)}টি প্রশ্ন`, why: 'আগে ভুল হওয়া প্রশ্ন আবার' });
 
