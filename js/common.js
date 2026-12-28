@@ -3,7 +3,7 @@ import { SUPABASE_URL, SUPABASE_KEY, APP_NAME } from './config.js';
 import { lang, setLang, startEnglish } from './lang.js';
 export { lang };
 startEnglish();
-export const APP_VERSION = '8.0.0';   // shown beside the name, so anyone can see which version the phone runs
+export const APP_VERSION = '8.0.1';   // shown beside the name, so anyone can see which version the phone runs
 
 export const configured = !SUPABASE_URL.startsWith('YOUR_');
 export const sb = globalThis.__MOCK_SB__ || (configured
