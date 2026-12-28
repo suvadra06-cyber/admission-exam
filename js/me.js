@@ -71,14 +71,14 @@ async function setPdf(p, btn) {
     const en = s.pattern?.lang === 'en', subs = SUBJECT_ORDER.filter(k => qs.some(q => q.s === k));
     await printSpec({ title: s.label, lang: en ? 'en' : 'bn', score: `${fmtMarks(p.score)} / ${fmtMarks(p.full_marks)}`, right: p.right_n, wrong: p.wrong_n, skipped: p.skip_n,
       groups: subs.map(k => ({ name: SUBJECTS[k], qs: qs.filter(q => q.s === k) })),
-      item: q => ({ n: q.n, body: q.q, img: q.img, opts: q.o, choice: last.has(q.id) ? last.get(q.id) : null, correct: q.a, x: q.x, src: q.src }) });
+      item: q => ({ n: q.n, body: q.q, img: q.img, opts: q.o, choice: last.has(q.id) ? last.get(q.id) : null, correct: q.a, x: q.x, src: '' }) });
   } catch (e) { toast(errText(e), 'bad'); } finally { btn.disabled = false; }
 }
 
 async function remarks(box) {
   const { data, error } = await sb.rpc('ex_my_remarks');
   if (error) throw error;
-  box.append(h('div', { class: 'page-head slim', style: 'margin-bottom:10px' }, h('span', { class: 'grow small muted' }, 'কোনো সমস্যা, বা কোনো প্রশ্ন চান?'),
+  box.append(h('div', { class: 'page-head slim', style: 'margin-bottom:10px' }, h('span', { class: 'grow' }),
     h('button', { class: 'btn small ghost', onclick: () => reportSheet() }, 'রিপোর্ট বা অনুরোধ')));
   if (!data.length) { box.append(h('div', { class: 'empty' }, h('p', {}, 'পরীক্ষকের মন্তব্য এখানে আসবে।'))); return; }
   for (const r of data) box.append(h('div', { class: `card remark${r.read_at ? '' : ' new'}` }, h('div', { class: 'page-head slim' }, h('b', { class: 'grow' }, r.exam || 'মন্তব্য'), h('span', { class: 'small muted' }, day(r.created_at))), h('p', { class: 'pre' }, r.body),
@@ -95,7 +95,7 @@ async function board(box) {
       r.streak ? h('span', { class: 'lb-s' }, icon('flame'), bnNum(r.streak)) : null, h('b', { class: 'lb-p' }, bnNum(r.points)))) : [h('p', { class: 'muted center' }, 'এখনো কেউ নেই।')]));
   };
   const seg = h('div', { class: 'seg' }, ...[[7, 'এই সপ্তাহ'], [30, 'এই মাস'], [null, 'সব সময়']].map(([d, t], i) => h('button', { class: i ? '' : 'on', onclick: ev => { seg.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === ev.currentTarget)); show(d); } }, t)));
-  box.append(h('div', { class: 'page-head' }, seg, h('span', { class: 'small muted' }, 'প্রতিটি নতুন সঠিক উত্তরে ১ পয়েন্ট')), list);
+  box.append(h('div', { class: 'page-head' }, seg), list);
   await show(7);
 }
 

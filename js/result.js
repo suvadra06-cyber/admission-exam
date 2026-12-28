@@ -50,7 +50,7 @@ async function main() {
     score: `${fmtMarks(a.score)} / ${fmtMarks(r.full_marks)}`, right: a.correct, wrong: a.wrong, skipped: a.skipped,
     groups: order.length ? order.map(k => ({ name: sectionName(e.sections, k), qs: items.filter(it => it.section === k) })) : [{ name: '', qs: items }],
     item: it => ({ n: it.number, body: it.image_url && (it.body_as_image || !it.body) ? '' : it.body, img: it.image_url, opts: it.qtype === 'written' ? [] : L.slice(0, Math.max(4, (it.options || []).length)).map((_, i) => (it.options || [])[i] || ''),
-      choice: it.choice ?? null, correct: it.correct ?? null, x: it.explanation, src: it.origin === 'bank' ? it.source : '' }) }), 'PDF ডাউনলোড (উত্তরসহ)')));
+      choice: it.choice ?? null, correct: it.correct ?? null, x: it.explanation, src: '' }) }), 'PDF ডাউনলোড (উত্তরসহ)')));
 
   const w = a.details?.written;
   if (w && w.checked < w.total) app.append(h('div', { class: 'card notice' }, `লিখিত ${bnNum(w.total - w.checked)}টি উত্তর দেখা বাকি। দেখা হলে নম্বর যোগ হবে।`));
@@ -98,8 +98,7 @@ async function main() {
         const bcls = ['bubble', isChoice ? 'filled' : '', isCorrect ? 'correct' : '', isChoice && !isCorrect && it.correct != null ? 'wrong' : ''].join(' ');
         return h('div', { class: cls }, h('span', { class: bcls }, l), mathEl('span', {}, (it.options || [])[i] || ''));
       })),
-      it.explanation ? mathEl('div', { class: 'small pr-sol' }, it.explanation) : null,
-      it.origin === 'ai' ? h('div', { class: 'small muted pr-src' }, 'Disha AI-এর প্রশ্ন') : it.origin === 'bank' && it.source ? h('div', { class: 'small muted pr-src' }, it.source) : null));
+      it.explanation ? mathEl('div', { class: 'small pr-sol' }, it.explanation) : null));
   }
   app.append(h('div', { class: 'center', style: 'margin-top:20px' }, h('a', { class: 'btn ghost', href: 'index.html' }, 'হোমে ফিরে যান')));
 }

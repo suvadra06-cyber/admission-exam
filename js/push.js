@@ -135,7 +135,7 @@ export function installSteps() {
       ? ['ওপরের ⋮ বা ••• মেনুতে ট্যাপ করুন', '"Open in Chrome" বা "ব্রাউজারে খুলুন" বেছে নিন', 'Chrome-এ খুললে "ইনস্টল করুন" বাটন আসবে']
       : ['ওপরের ডান কোণে Chrome-এর ⋮ মেনুতে ট্যাপ করুন', '"অ্যাপ ইনস্টল করুন" বা "হোম স্ক্রিনে যোগ করুন" বেছে নিন', '"ইনস্টল করুন" চাপুন'];
   sheet(h('div', { class: 'install-sheet' },
-    h('div', { class: 'install-hero' }, logoMark('install-logo'), h('div', {}, h('h3', {}, 'নির্ণায়ক অ্যাপ ইনস্টল করুন'), h('p', { class: 'muted small' }, 'এক ট্যাপে খুলবে, পুরো স্ক্রিনে চলবে, নোটিফিকেশন পাবেন'))),
+    h('div', { class: 'install-hero' }, logoMark('install-logo'), h('div', {}, h('h3', {}, 'নির্ণায়ক অ্যাপ ইনস্টল করুন'))),
     h('ol', { class: 'install-steps' }, ...steps.map(s => h('li', {}, s))),
     h('button', { class: 'btn block', 'data-close': '' }, 'ঠিক আছে')));
 }

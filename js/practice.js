@@ -59,7 +59,7 @@ function renderHome() {
   app.replaceChildren();
   const way = (cls, href, ic, t) => h('a', { class: `tile ${cls}`, href }, h('span', { class: 'ti' }, icon(ic)), h('b', {}, t));
   put(head('অনুশীলন'), h('a', { class: 'card mt-hero', href: 'practice.html?mode=model' }, h('span', { class: 'ti' }, icon('spark')),
-    h('span', { class: 'grow' }, h('b', {}, 'Disha AI Special Model Test'), h('span', { class: 'small muted' }, 'Disha AI আপনার জন্য আসল পরীক্ষার মতো পূর্ণ প্রশ্নপত্র তৈরি করে')), icon('play')),
+    h('span', { class: 'grow' }, h('b', {}, 'Disha AI Special Model Test')), icon('play')),
   h('div', { class: 'tiles' }, way('v', 'practice.html?mode=quick', 'bolt', 'দ্রুত পরীক্ষা'), way('m', 'practice.html?mode=chapter', 'list', 'অধ্যায়ভিত্তিক পরীক্ষা'),
     way('s', 'practice.html?mode=custom', 'sliders', 'নিজের মতো পরীক্ষা'), way('p', 'practice.html?mode=ai', 'spark', 'Disha AI প্রশ্নপত্র'),
     way('m', 'practice.html?mode=mistakes', 'notebook', 'ভুলের খাতা'), way('s', 'doubt.html', 'help', 'প্রশ্ন জিজ্ঞাসা')),
@@ -102,7 +102,6 @@ function setCard(s, own, key) {
   return h('div', { class: 'card pr-set' },
     h('div', { class: 'grow' }, h('b', {}, s.label), s.ai ? h('span', { class: 'badge ai' }, 'Disha AI') : null,
       h('div', { class: 'small muted' }, [mcq.length ? `${bnNum(mcq.length)}টি MCQ` : '', wr.length ? `${bnNum(wr.length)}টি লিখিত` : '', done ? `দেখা হয়েছে ${bnNum(done)}টি` : ''].filter(Boolean).join(' · ')),
-      s.pattern?.choose ? h('div', { class: 'small muted' }, ruleLine(s.pattern)) : null,
       en ? chips([['bn', 'বাংলা'], ['en', 'English']], pref.lang, v => { pref.lang = v; keep(); }) : null),
     h('div', { class: 'set-acts' },
       mcq.length ? h('button', { class: 'btn small ghost', onclick: () => { location.href = `practice.html?view=${encodeURIComponent(pick().id)}`; } }, icon('eye'), h('span', {}, 'প্রশ্ন দেখুন')) : null,
@@ -178,7 +177,7 @@ async function renderView(id) {
 // ---------------------------------------------------------------- chapter-wise exam: one chapter, its past questions, the most asked first
 async function renderChapter() {
   const mine = ++turn;
-  app.replaceChildren(); put(head('অধ্যায়ভিত্তিক পরীক্ষা', 'practice.html'), h('p', { class: 'muted lead' }, 'একটি অধ্যায় বেছে নিন। সেই অধ্যায়ের বিগত বছরের প্রশ্ন থেকে পরীক্ষা হবে; যে প্রশ্ন বেশি বার এসেছে, সেটি আগে আসবে।'));
+  app.replaceChildren(); put(head('অধ্যায়ভিত্তিক পরীক্ষা', 'practice.html'));
   const wait = h('div', { class: 'center' }, h('span', { class: 'spin' })); put(wait);
   const qs = await bankQuestions('').catch(e => { toast(errText(e), 'bad'); return []; });
   if (mine !== turn) return;
@@ -269,11 +268,10 @@ async function renderShared(id) {
   const key = UNIS[s.uni] ? s.uni : (s.pattern?.also || []).find(k => UNIS[k]) || 'jnu', u = UNIS[key];
   const box = h('div', { class: 'center' }, h('span', { class: 'spin' }));
   put(head(s.label, `practice.html?uni=${key}`), h('div', { class: 'card center join-card' }, h('span', { class: 'badge' }, u.short), h('h2', {}, s.label),
-    s.pattern?.choose ? h('p', { class: 'small muted' }, ruleLine(s.pattern)) : null, box));
+    box));
   const qs = await setQuestions([s]).catch(() => []), mcq = qs.filter(q => !q.w && q.a != null);
   box.replaceChildren(h('p', { class: 'muted' }, `${bnNum(mcq.length)}টি MCQ`), mcq.length ? h('div', { class: 'row', style: 'justify-content:center;gap:8px' }, h('button', { class: 'btn big', onclick: () => startSet(s, key) }, 'শুরু করুন'), shareBtn(s)) : null);
 }
-const sourceEl = src => (/^https?:\/\//.test(src || '') ? h('a', { href: src, target: '_blank', rel: 'noopener' }, 'উৎস') : `উৎস: ${src || '—'}`);
 
 // Written past questions: read, solve on paper, then open the solution.
 function renderWritten(s, qs, en = false) {
@@ -475,7 +473,6 @@ async function renderModel(uni) {
   const start = h('button', { class: 'btn big', onclick: () => startTest({ title: `${u.short}: Disha AI Special Model Test`, questions: built.questions, uni, kind: 'model', rule: ruleOf(u, built.questions.length) }) }, 'শুরু');
   const again = h('button', { class: 'btn ghost', onclick: () => { built = buildModel(u, subs, own, all, weak); paint(); } }, 'বদলে নতুন');
   put(h('div', { class: 'card pr-panel' },
-    h('p', { class: 'muted', style: 'margin:0' }, 'আসল পরীক্ষার মতো পূর্ণ প্রশ্নপত্র, প্রশ্নব্যাংকের আসল প্রশ্ন থেকে আপনার জন্য বেছে বানানো।'),
     uniPick(uni, renderModel), factsOf(u), optPick(u, () => renderModel(uni)), box, h('div', { class: 'actions' }, again, start)));
   paint();
 }
@@ -588,7 +585,7 @@ function answerCard(q, c, judged = true) {
   h('div', { class: 'opts' }, ...labelsFor(lang).slice(0, optCount(q)).map((l, i) => h('div', { class: ['opt', i === q.a ? 'is-correct' : '', i === c && i !== q.a ? 'is-wrong' : ''].join(' ') },
     h('span', { class: ['bubble', i === c ? 'filled' : '', i === q.a ? 'correct' : '', i === c && i !== q.a ? 'wrong' : ''].join(' ') }, l), mathEl('span', {}, q.o[i] || '')))),
   q.x ? mathEl('div', { class: 'small pr-sol' }, q.x) : null,
-  h('div', { class: 'small muted pr-src' }, [tr(CHAPTER_NAME[q.ch], ''), set?.label, q.src].filter(Boolean).join(' · '), q.ai ? ' · Disha AI-এর প্রশ্ন' : null));
+  q.ch && CHAPTER_NAME[q.ch] ? h('div', { class: 'small muted pr-src' }, tr(CHAPTER_NAME[q.ch], '')) : null);
 }
 
 function renderResult(r) {
@@ -602,7 +599,7 @@ function renderResult(r) {
     h('div', { class: 'row after' }, h('a', { class: 'btn', href: 'practice.html' }, tr('নতুন পরীক্ষা', 'New test')), h('a', { class: 'btn ghost', href: 'me.html' }, tr('অগ্রগতি', 'Progress')),
       pdfButton(() => ({ title: r.title, lang, score: `${fmtMarks(r.score)} / ${fmtMarks(r.full)}`, right: r.right, wrong: r.wrong, skipped: r.skipped,
         groups: subs.length ? subs.map(s => ({ name: subj(s), qs: r.qs.filter(q => q.s === s) })) : [{ name: '', qs: r.qs }],
-        item: q => ({ n: q.n, body: q.q, img: q.img, opts: q.o.slice(0, optCount(q)), choice: r.answers[q.n] ?? null, correct: q.a, x: q.x, src: q.src }) }), tr('PDF ডাউনলোড', 'Download PDF'))),
+        item: q => ({ n: q.n, body: q.q, img: q.img, opts: q.o.slice(0, optCount(q)), choice: r.answers[q.n] ?? null, correct: q.a, x: q.x, src: '' }) }), tr('PDF ডাউনলোড', 'Download PDF'))),
     h('div', { class: 'filters' }, ...[['all', tr('সব', 'All')], ['wrong', tr('ভুল', 'Wrong')], ['skip', tr('উত্তর নেই', 'Not answered')]].map(([k, t], i) => h('button', { class: `tab${i ? '' : ' on'}`, onclick: ev => {
       $$('.filters .tab').forEach(b => b.classList.toggle('on', b === ev.currentTarget)); $$('.pr-ans').forEach(c => c.classList.toggle('hidden', k !== 'all' && c.dataset.kind !== k)); } }, t))),
     r.qs.map(q => answerCard(q, r.answers[q.n] ?? null)));

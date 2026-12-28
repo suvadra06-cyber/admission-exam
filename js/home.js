@@ -80,7 +80,7 @@ async function main() {
   if (peek) app.append(h('div', { class: 'card notice' }, 'আপনি শিক্ষার্থীর চোখে হোম দেখছেন। ', h('a', { href: 'index.html' }, 'নিজের হোমে ফিরুন')));
   const streak = h('a', { class: 'streak hidden', href: 'me.html' }, icon('flame'), h('b', {}));
   const hour = new Date().getHours(), greet = hour < 12 ? 'সুপ্রভাত' : hour < 17 ? 'শুভ দুপুর' : hour < 20 ? 'শুভ সন্ধ্যা' : 'শুভ রাত্রি';
-  app.append(h('div', { class: 'hello hero' }, heroBubbles(), h('div', { class: 'hero-t' }, h('span', { class: 'hero-k' }, greet), h('h1', {}, first ? `হ্যালো, ${first}` : 'হ্যালো'), h('p', { class: 'hero-sub' }, 'আজ কোন অধ্যায় ঝালিয়ে নেবেন?')), streak));
+  app.append(h('div', { class: 'hello hero' }, heroBubbles(), h('div', { class: 'hero-t' }, h('span', { class: 'hero-k' }, greet), h('h1', {}, first ? `হ্যালো, ${first}` : 'হ্যালো')), streak));
   const progressP = sb.rpc('ex_my_progress').then(({ data }) => data, () => null);
   progressP.then(data => { if (data?.streak) { streak.lastChild.textContent = `${bnNum(data.streak)} দিন`; streak.classList.remove('hidden'); } });
   const LET = ['ক', 'খ', 'গ', 'ঘ', 'ঙ', 'চ']; let ti = 0;
@@ -194,7 +194,7 @@ async function suggestions(box, exams, byExam, progressP) {
     if (!items.length) { box.replaceChildren(); return; }
     box.replaceChildren(h('div', { class: 'sec-h' }, h('h2', {}, 'আপনার জন্য'), h('button', { class: 'btn ghost small', onclick: draw, 'aria-label': 'আরও দেখান' }, icon('rotate'))),
       h('div', { class: 'sugg-grid' }, ...items.map(it => h('a', { class: 'card sugg', href: it.href },
-        h('span', { class: 'badge' }, it.tag), h('b', {}, it.title), h('span', { class: 'small muted' }, it.why)))));
+        h('span', { class: 'badge' }, it.tag), h('b', {}, it.title)))));
   };
   draw();
 }
@@ -203,7 +203,7 @@ async function suggestions(box, exams, byExam, progressP) {
 // Teachers set, run and mark exams, so their home is about their exams, not about taking any.
 async function teacherHome(user, profile, first) {
   const admin = isAdmin(profile), owner = profile.role === 'owner';
-  app.append(h('div', { class: 'hello hero t' }, heroBubbles(), h('div', { class: 'hero-t' }, h('span', { class: 'hero-k' }, { owner: 'মালিক', admin: 'অ্যাডমিন' }[profile.role] || 'পরীক্ষক'), h('h1', {}, first ? `হ্যালো, ${first}` : 'হ্যালো'), h('p', { class: 'hero-sub' }, 'পরীক্ষা বানান, চালান আর ফল দেখুন এক জায়গায়।'))));
+  app.append(h('div', { class: 'hello hero t' }, heroBubbles(), h('div', { class: 'hero-t' }, h('span', { class: 'hero-k' }, { owner: 'মালিক', admin: 'অ্যাডমিন' }[profile.role] || 'পরীক্ষক'), h('h1', {}, first ? `হ্যালো, ${first}` : 'হ্যালো'))));
   const LET = ['ক', 'খ', 'গ', 'ঘ', 'ঙ', 'চ']; let ti = 0;
   const tile = (cls, href, ic, t) => h('a', { class: `tile ${cls}`, href }, h('span', { class: 'ti' }, icon(ic)), h('b', {}, t), h('i', { class: 'opt-l', 'aria-hidden': 'true' }, LET[ti++ % 6]));
   app.append(h('div', { class: 'tiles' },
