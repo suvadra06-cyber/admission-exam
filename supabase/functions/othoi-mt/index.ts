@@ -122,6 +122,41 @@ async function write(key: string, prompt: string, deadline: number) {
   throw new Error(last);
 }
 
+// The English version of a finished test: the same questions, word for word in exam English.
+// The database keeps the answer, chapter and figure of the Bangla question, so only the words come back.
+async function translate(key: string, w: any, deadline: number) {
+  const items: any[] = w.items || [];
+  const n = Number(w.n);
+  if (items.length !== n) throw new Error(`Expected ${n} Bangla questions, got ${items.length}`);
+  const list = items.map((q, k) => JSON.stringify({ k: k + 1, subject: q.s, stem: q.q, options: q.o, explanation: q.x || '' })).join('\n');
+  const prompt =
+    `Translate these ${n} Bangla MCQ questions of a Bangladeshi university admission model test into English, for students who studied HSC in the English version.\n` +
+    'Use the standard English terms of the HSC English-version textbooks (displacement, acceleration due to gravity, electronegativity, determinant, etc.).\n' +
+    'Rules: translate stem, every option and the explanation; keep the same order of questions and of options; keep every number, unit and LaTeX formula exactly as written (only translate Bangla words, and change Bangla digits to 0-9); ' +
+    'never solve again, never change which option is right, never add or drop an option; options carry no labels. ' +
+    'In the explanation keep one step per line and write "Here," for "এখানে,", "We know," for "আমরা জানি," and end with "Answer: (A)" style using A B C D for ক খ গ ঘ. ' +
+    'English-subject questions are already English: copy them as they are. Put "" in ch and the same answer index you see as correct (it is ignored).\n\n' +
+    `Questions (one JSON per line):\n${list}`;
+  let got: any[] = [];
+  for (let round = 0; round < 2 && got.length !== n && deadline - Date.now() > 30_000; round++) {
+    const out = await write(key, prompt, deadline);
+    const qs = out?.questions || [];
+    if (qs.length !== n) continue;
+    got = qs.map((q: any, k: number) => {
+      const src = items[k];
+      if (src.s === 'eng' || src.s === 'ban') return { stem: src.q, options: src.o, explanation: src.x || '' };
+      return { stem: String(q?.stem || '').slice(0, 1500),
+        options: (Array.isArray(q?.options) ? q.options : []).map((o: any) => String(o).replace(/^\s*[A-Dকখগঘ][).]\s*/, '').slice(0, 300)),
+        explanation: String(q?.explanation || '').slice(0, 2500) };
+    });
+    const ok = got.every((q, k) => q.stem && q.options.length === (items[k].o || []).length && q.options.every(Boolean));
+    if (!ok) got = [];
+  }
+  if (got.length !== n) return { error: `English version: only ${got.length} of ${n} came back; will try again` };
+  const saved = await rpc('ex_mt_save', { p_job: w.job, p_i: w.i, p_questions: got });
+  return { ok: true, set: w.set, english: true, n, left: saved?.left };
+}
+
 Deno.serve(async (req) => {
   if (req.method !== 'POST') return json({ error: 'Use POST' }, 405);
   const deadline = Date.now() + BUDGET_MS;
@@ -130,6 +165,7 @@ Deno.serve(async (req) => {
     if (!key) return json({ error: 'No AI key' }, 503);
     const w = await rpc('ex_mt_claim', {});
     if (!w) return json({ idle: true });
+    if (w.mode === 'tr') return json(await translate(key, w, deadline));
 
     const s = String(w.s), n = Number(w.n);
     const past: Record<string, number> = w.chapters || {};
