@@ -1,0 +1,29 @@
+# Draws the TikZ figures of Othoi AI model tests (XeLaTeX + dvisvgm) and sends them to the app.
+# Runs every 10 minutes; when no figure is waiting it stops after one quick check, before installing anything.
+name: Draw MT figures
+on:
+  schedule: [{ cron: '*/10 * * * *' }]
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write   # GitHub's signed token, which the tikz-sync function checks
+concurrency: { group: tikz, cancel-in-progress: false }
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - id: check
+        run: node tools/tikz-sync.mjs count
+      - if: steps.check.outputs.todo != '0'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends texlive-xetex texlive-pictures texlive-latex-extra texlive-fonts-recommended dvisvgm fonts-noto-core python3-fonttools python3-brotli > /dev/null
+          mkdir -p ~/.fonts
+          python3 -c "from fontTools.ttLib import TTFont; f=TTFont('fonts/kalpurush-400.woff2'); f.flavor=None; f.save('$HOME/.fonts/Kalpurush.ttf')"
+          fc-cache -f > /dev/null
+      - if: steps.check.outputs.todo != '0'
+        run: node tools/tikz-sync.mjs

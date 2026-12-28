@@ -9,6 +9,21 @@
 const DEFAULT_MODELS = "gemini-3.8-flash,gemini-3.6-flash,gemini-3.5-flash,gemini-3.5-flash-lite,gemini-3.1-flash-lite";
 const BUDGET_MS = 120_000;
 
+// Subjects whose real tests ask figure questions, and the kinds of figure
+const FIGURES: Record<string, string> = {
+  phy: 'circuits, ray diagrams, forces on a block or incline, velocity-time graphs, vectors, pendulums',
+  math: 'straight lines and circles on axes, triangles with angles, graphs of functions, vectors, forces at a point',
+  chem: 'structures of organic compounds, apparatus, energy diagrams',
+  bio: 'labelled diagrams of cells, organs and plant parts',
+};
+// The same check as the database's ex_tikz_ok(): one tikzpicture, nothing that reads or writes files
+function tikzOk(t: unknown): boolean {
+  if (typeof t !== 'string') return false;
+  const x = t.trim();
+  return x.length >= 40 && x.length <= 6000 && /^\\begin\{tikzpicture\}/.test(x) && /\\end\{tikzpicture\}$/.test(x) && !/\^\^/.test(x) &&
+    !/\\(input|include|write|openout|openin|read|immediate|directlua|catcode|def|let|csname|special|usepackage|documentclass|end\{document|loop|newcommand|renewcommand|jobname|outer|pdf|shipout|everypar|everyjob|lowercase|uppercase|scantokens|expandafter)/i.test(x);
+}
+
 // HSC chapters, the same list as js/syllabus.js
 const CHAPTERS: Record<string, [string, string][]> = {"phy":[["p1-1","ভৌতজগৎ ও পরিমাপ"],["p1-2","ভেক্টর"],["p1-3","গতিবিদ্যা"],["p1-4","নিউটনিয়ান বলবিদ্যা"],["p1-5","কাজ, শক্তি ও ক্ষমতা"],["p1-6","মহাকর্ষ ও অভিকর্ষ"],["p1-7","পদার্থের গাঠনিক ধর্ম"],["p1-8","পর্যাবৃত্ত গতি"],["p1-9","তরঙ্গ"],["p1-10","আদর্শ গ্যাস ও গ্যাসের গতিতত্ত্ব"],["p2-1","তাপগতিবিদ্যা"],["p2-2","স্থির তড়িৎ"],["p2-3","চল তড়িৎ"],["p2-4","তড়িৎ প্রবাহের চৌম্বক ক্রিয়া ও চুম্বকত্ব"],["p2-5","তাড়িতচৌম্বক আবেশ ও পরিবর্তী প্রবাহ"],["p2-6","জ্যামিতিক আলোকবিজ্ঞান"],["p2-7","ভৌত আলোকবিজ্ঞান"],["p2-8","আধুনিক পদার্থবিজ্ঞানের সূচনা"],["p2-9","পরমাণুর মডেল ও নিউক্লিয়ার পদার্থবিজ্ঞান"],["p2-10","সেমিকন্ডাক্টর ও ইলেকট্রনিক্স"],["p2-11","জ্যোতির্বিজ্ঞান"]],"chem":[["c1-1","ল্যাবরেটরির নিরাপদ ব্যবহার"],["c1-2","গুণগত রসায়ন"],["c1-3","মৌলের পর্যায়বৃত্ত ধর্ম ও রাসায়নিক বন্ধন"],["c1-4","রাসায়নিক পরিবর্তন"],["c1-5","কর্মমুখী রসায়ন"],["c2-1","পরিবেশ রসায়ন"],["c2-2","জৈব রসায়ন"],["c2-3","পরিমাণগত রসায়ন"],["c2-4","তড়িৎ রসায়ন"],["c2-5","অর্থনৈতিক রসায়ন"]],"math":[["m1-1","ম্যাট্রিক্স ও নির্ণায়ক"],["m1-2","ভেক্টর"],["m1-3","সরলরেখা"],["m1-4","বৃত্ত"],["m1-5","বিন্যাস ও সমাবেশ"],["m1-6","ত্রিকোণমিতিক অনুপাত"],["m1-7","সংযুক্ত কোণ"],["m1-8","ফাংশন ও লেখচিত্র"],["m1-9","অন্তরীকরণ"],["m1-10","যোগজীকরণ"],["m2-1","বাস্তব সংখ্যা ও অসমতা"],["m2-2","যোগাশ্রয়ী প্রোগ্রাম"],["m2-3","জটিল সংখ্যা"],["m2-4","বহুপদী"],["m2-5","দ্বিপদী বিস্তৃতি"],["m2-6","কণিক"],["m2-7","বিপরীত ত্রিকোণমিতিক ফাংশন ও ত্রিকোণমিতিক সমীকরণ"],["m2-8","স্থিতিবিদ্যা"],["m2-9","সমতলে বস্তুকণার গতি"],["m2-10","বিস্তার পরিমাপ ও সম্ভাবনা"]],"bio":[["b1-1","কোষ ও এর গঠন"],["b1-2","কোষ বিভাজন"],["b1-3","কোষ রসায়ন"],["b1-4","অণুজীব"],["b1-5","শৈবাল ও ছত্রাক"],["b1-6","ব্রায়োফাইটা ও টেরিডোফাইটা"],["b1-7","নগ্নবীজী ও আবৃতবীজী"],["b1-8","টিস্যু ও টিস্যুতন্ত্র"],["b1-9","উদ্ভিদ শারীরতত্ত্ব"],["b1-10","উদ্ভিদ প্রজনন"],["b1-11","জীবপ্রযুক্তি"],["b1-12","জীবের পরিবেশ, বিস্তার ও সংরক্ষণ"],["b2-1","প্রাণীর বিভিন্নতা ও শ্রেণিবিন্যাস"],["b2-2","প্রাণীর পরিচিতি"],["b2-3","পরিপাক ও শোষণ"],["b2-4","রক্ত ও সঞ্চালন"],["b2-5","শ্বসন"],["b2-6","বর্জ্য ও নিষ্কাশন"],["b2-7","চলন ও অঙ্গচালনা"],["b2-8","সমন্বয় ও নিয়ন্ত্রণ"],["b2-9","মানব জীবনের ধারাবাহিকতা"],["b2-10","মানবদেহের প্রতিরক্ষা"],["b2-11","জিনতত্ত্ব ও বিবর্তন"],["b2-12","প্রাণীর আচরণ"]],"eng":[["e1-1","Grammar"],["e1-2","Vocabulary"],["e1-3","Comprehension"],["e1-4","Literature"]],"ban":[["n1-1","সাহিত্য"],["n1-2","ব্যাকরণ"],["n1-3","বানান ও শব্দ"]],"ict":[["i1-1","বিশ্ব ও বাংলাদেশ প্রেক্ষিত"],["i1-2","কমিউনিকেশন সিস্টেমস ও নেটওয়ার্কিং"],["i1-3","সংখ্যা পদ্ধতি ও ডিজিটাল ডিভাইস"],["i1-4","ওয়েব ডিজাইন ও HTML"],["i1-5","প্রোগ্রামিং ভাষা"],["i1-6","ডেটাবেজ ম্যানেজমেন্ট সিস্টেম"]],"gk":[["g1-1","বাংলাদেশ"],["g1-2","আন্তর্জাতিক"],["g1-3","মানবিক গুণাবলি"]]};
 const SUBJ: Record<string, string> = { phy: "Physics (পদার্থবিজ্ঞান)", chem: "Chemistry (রসায়ন)", math: "Higher Math (উচ্চতর গণিত)", bio: "Biology (জীববিজ্ঞান)",
@@ -63,7 +78,7 @@ const PAPER_SCHEMA = {
         properties: {
           ch: { type: 'STRING' }, stem: { type: 'STRING' },
           options: { type: 'ARRAY', items: { type: 'STRING' } },
-          answer: { type: 'INTEGER' }, explanation: { type: 'STRING' },
+          answer: { type: 'INTEGER' }, explanation: { type: 'STRING' }, tikz: { type: 'STRING' },
         },
         required: ['ch', 'stem', 'options', 'answer', 'explanation'],
       },
@@ -188,7 +203,12 @@ Deno.serve(async (req) => {
       `Rules: write every question fresh, ${english ? 'in English' : 'in Bangla'}, like the real test: short stems, a mix of easy, moderate and hard the way the real test is, ` +
       'mostly numerical problems and key concepts the real test asks every year. Exactly 4 options each, all of the same kind, only one correct; wrong options are the mistakes students really make. ' +
       'Solve each question yourself before writing it, and check that the answer index points to the right option. Use only values that give clean answers. ' +
-      'No question needs a figure. No two questions test the same thing. explanation is the solution in the note style.';
+      (FIGURES[s] ? `Figure questions: the real test asks some with a figure (${FIGURES[s]}). Make about 1 in 6 of your questions such a figure question, ` +
+        'with the figure as TikZ code in tikz: only one \\begin{tikzpicture} ... \\end{tikzpicture}, under 40 lines, plain TikZ with these libraries only: ' +
+        'arrows.meta, calc, patterns, decorations.pathmorphing, decorations.markings, angles, quotes, shapes. Labels as $...$ math or short Bangla words. ' +
+        'Put every value and label the question needs on the figure, and make the stem refer to it ("চিত্রে ..."). For every other question tikz is "". '
+        : 'No question needs a figure; tikz is "". ') +
+      'No two questions test the same thing. explanation is the solution in the note style.';
 
     let got: any[] = [];
     for (let round = 0; round < 2 && got.length < need && deadline - Date.now() > 30_000; round++) {
@@ -198,7 +218,8 @@ Deno.serve(async (req) => {
       for (const q of out?.questions || []) {
         const item = { ch: codes.has(String(q?.ch)) ? String(q.ch) : '', stem: firm(String(q?.stem || '')).slice(0, 1500),
           options: (Array.isArray(q?.options) ? q.options : []).slice(0, 4).map((o: any) => String(o).replace(/^\s*[কখগঘA-D][).]\s*/, '').slice(0, 300)),
-          answer: Number(q?.answer), explanation: String(q?.explanation || '').slice(0, 2500) };
+          answer: Number(q?.answer), explanation: String(q?.explanation || '').slice(0, 2500), tikz: tikzOk(q?.tikz) ? String(q.tikz).trim() : '' };
+        if (!item.tikz && /চিত্রে|চিত্রটি|চিত্রের|figure/i.test(item.stem)) continue;   // refers to a figure it did not draw
         if (item.stem && !seen.has(item.stem) && item.options.length === 4 && item.options.every(Boolean) && new Set(item.options).size === 4 && item.answer >= 0 && item.answer <= 3) {
           got.push(item); seen.add(item.stem);
         }
