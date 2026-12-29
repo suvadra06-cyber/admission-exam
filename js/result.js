@@ -2,6 +2,7 @@ import { mathEl } from './math.js';
 import { pdfButton } from './pdf.js';
 import { sb, configured, $, $$, h, getUser, getProfile, renderTopbar, notConfiguredBox, fmtMarks, toast, errText,
   labelsFor, bnNum, qparam, sectionName, icon } from './common.js';
+import { T, reportButton } from './qtools.js';
 
 const app = $('#app');
 
@@ -57,6 +58,16 @@ async function main() {
       h('div', { class: 'stat' }, h('div', { class: 'v' }, bnNum(a.skipped)), h('div', { class: 'k' }, 'উত্তর নেই')),
       h('div', { class: 'stat' }, h('div', { class: 'v' }, `${bnNum(r.rank)}`), h('div', { class: 'k' }, `মেধাক্রম (${bnNum(r.total_finished)} জন)`))));
 
+  // marks cut for wrong answers (only when the exam cuts marks), and the percentile among everyone who sat this exam
+  const pill = (v, k) => h('div', { class: 'res-pill' }, h('b', {}, v), h('span', {}, k));
+  const neg = Number(e.marks_wrong) || 0, lost = Math.round((a.wrong || 0) * neg * 100) / 100;
+  const more = h('div', { class: 'res-more', hidden: !(neg > 0) }, neg > 0 ? pill(`−${bnNum(fmtMarks(lost))}`, T('ভুলে কাটা', 'Lost to wrong answers')) : null);
+  app.append(more);
+  sb.rpc('ex_attempt_percentile', { p_attempt: a.id, p_token: t || null }).then(({ data: pc }) => {
+    if (pc == null) return;
+    more.append(pill(bnNum(Math.round(Number(pc))), T('পার্সেন্টাইল', 'Percentile'))); more.hidden = false;
+  }, () => {});
+
   // the whole paper with answers and explanations, as a PDF
   const order = (e.sections || []).map(x => x.key).filter(k => items.some(it => it.section === k));
   app.append(h('div', { class: 'row after' }, pdfButton(() => ({ title: e.title, lang: 'bn', labels: e.option_labels, keyHidden: !showKey,
@@ -111,7 +122,8 @@ async function main() {
         const bcls = ['bubble', isChoice ? 'filled' : '', isCorrect ? 'correct' : '', isChoice && !isCorrect && it.correct != null ? 'wrong' : ''].join(' ');
         return h('div', { class: cls }, h('span', { class: bcls }, l), mathEl('span', {}, (it.options || [])[i] || ''));
       })),
-      it.explanation ? mathEl('div', { class: 'small pr-sol' }, it.explanation) : null));
+      it.explanation ? mathEl('div', { class: 'small pr-sol' }, it.explanation) : null,
+      user && a.user_id === user.id ? h('div', { class: 'qfoot' }, h('span', {}), reportButton('exam', it.id)) : null));
   }
   app.append(h('div', { class: 'center', style: 'margin-top:20px' }, h('a', { class: 'btn ghost', href: 'index.html' }, 'হোমে ফিরে যান')));
 }

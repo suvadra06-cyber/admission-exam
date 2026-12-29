@@ -1,11 +1,14 @@
 // Admin panel: owner and admins manage people, examiner requests, exams, notices and settings.
 import { sb, configured, $, h, getUser, getProfile, renderTopbar, signIn, googleIcon, notConfiguredBox,
-  toast, errText, ROLE_NAME, isAdmin, bnNum, ask, sheet, fmtMarks, saveCsv, ACT_WORD, ACT_ICON, icon, timeAgo, activityRow } from './common.js';
+  toast, errText, ROLE_NAME, isAdmin, bnNum, ask, sheet, fmtMarks, saveCsv, ACT_WORD, ACT_ICON, icon, timeAgo, activityRow, BN } from './common.js';
+import { mathEl } from './math.js';
+import { T, reasonName, chapterName } from './qtools.js';
+import { SUBJECTS } from './syllabus.js';
 
 const app = $('#app');
 const me = { profile: null, owner: false };
 const TABS = [
-  ['overview', 'সারাংশ'], ['activity', 'কার্যকলাপ'], ['users', 'মানুষ'], ['reports', 'রিপোর্ট'], ['requests', 'অনুরোধ'],
+  ['overview', 'সারাংশ'], ['activity', 'কার্যকলাপ'], ['users', 'মানুষ'], ['reports', 'রিপোর্ট'], ['qreports', T('প্রশ্নে ভুল', 'Question reports')], ['requests', 'অনুরোধ'],
   ['exams', 'পরীক্ষা'], ['marks', 'নম্বর'], ['notices', 'নোটিশ'], ['ai', 'AI'], ['settings', 'সেটিংস'], ['log', 'কার্যলিপি'],
 ];
 
@@ -508,6 +511,37 @@ async function reports() {
     h('span', { class: 'small muted' }, 'শিক্ষার্থীরা মেনুর "রিপোর্ট বা অনুরোধ" থেকে পাঠায়।')), list);
 }
 
-const VIEWS = { overview, users, requests, reports, exams, marks, notices, ai, activity, settings, log };
+// ---------------------------------------------------------------- reports on single questions (from practice and exam reviews)
+async function qreports() {
+  const seg = h('div', { class: 'seg' }), list = h('div', { class: 'card' });
+  let status = 'open';
+  const load = async () => {
+    const rows = await rpc('ex_qreports_list', { p_status: status }) || [];
+    list.replaceChildren(...(rows.length ? rows.map(r => {
+      const opts = (r.options || []).map((o, i) => h('div', { class: `qr-opt${i === r.answer ? ' ok' : ''}` }, h('b', {}, BN[i] || i + 1), mathEl('span', {}, o || '')));
+      return h('div', { class: 'report-row qr-row' },
+        h('div', { class: 'row', style: 'align-items:center;gap:6px;margin:0;flex-wrap:wrap' },
+          h('span', { class: 'badge warn' }, `${bnNum(r.n)} ${T('জন', r.n === 1 ? 'report' : 'reports')}`),
+          h('b', {}, r.set_label || '—'), r.number ? h('span', { class: 'small muted' }, `#${bnNum(r.number)}`) : null,
+          h('span', { class: 'small muted' }, [SUBJECTS[r.subject] || r.subject, r.chapter ? chapterName(r.chapter) : '', r.source === 'exam' ? T('পরীক্ষা', 'Exam') : ''].filter(Boolean).join(' · ')),
+          h('span', { class: 'small muted' }, timeAgo(r.last_at))),
+        mathEl('div', { class: 'qbody qr-body' }, r.body || ''), r.image ? h('span', { class: 'badge gray' }, T('চিত্র আছে', 'Has figure')) : null,
+        opts.length ? h('div', { class: 'qr-opts' }, ...opts) : null,
+        h('div', { class: 'chips qr-reasons' }, ...Object.entries(r.reasons || {}).map(([k, c]) => h('span', { class: 'badge bad' }, `${reasonName(k)} ×${bnNum(c)}`))),
+        ...(r.notes || []).map(n => h('p', { class: 'small muted qr-note' }, `“${n}”`)),
+        h('div', { class: 'row', style: 'gap:8px;margin:0;flex-wrap:wrap' },
+          h('button', { class: 'btn small ghost', onclick: async () => {
+            try { await rpc('ex_qreport_done', { p_source: r.source, p_question: r.question_id, p_done: r.status === 'open' }); load(); } catch (e) { toast(errText(e), 'bad'); }
+          } }, r.status === 'open' ? 'শেষ করুন' : 'আবার খুলুন')));
+    }) : [h('p', { class: 'muted', style: 'margin:0' }, status === 'open' ? T('কোনো খোলা রিপোর্ট নেই।', 'No open reports.') : T('এখনো কিছু নেই।', 'Nothing yet.'))]));
+  };
+  seg.append(...[['open', 'খোলা'], ['done', 'শেষ'], [null, 'সব']].map(([k, t], i) => h('button', { class: i ? '' : 'on', onclick: ev => {
+    status = k; seg.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === ev.currentTarget)); load().catch(e => toast(errText(e), 'bad'));
+  } }, t)));
+  await load();
+  return h('div', {}, h('div', { class: 'row', style: 'margin-bottom:12px;align-items:center' }, seg), list);
+}
+
+const VIEWS = { overview, users, requests, reports, qreports, exams, marks, notices, ai, activity, settings, log };
 
 main().catch(e => { app.innerHTML = ''; app.append(h('div', { class: 'card warn' }, errText(e))); });

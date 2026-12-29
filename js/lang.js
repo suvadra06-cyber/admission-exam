@@ -52,6 +52,8 @@ const W = {
   'সদস্য দেখুন': 'Members', 'নোটিফিকেশন চালু করুন': 'Turn on notifications', 'Google দিয়ে চালিয়ে যান': 'Continue with Google',
   'পদার্থবিজ্ঞান': 'Physics', 'রসায়ন': 'Chemistry', 'জীববিজ্ঞান': 'Biology', 'উচ্চতর গণিত': 'Higher Math', 'গণিত': 'Math', 'ইংরেজি': 'English', 'বাংলা': 'Bangla',
   'সাধারণ জ্ঞান': 'General knowledge', 'মডেল টেস্ট': 'Model test', 'প্রিমিয়াম': 'Premium',
+  // 8.7.0: palette, question reports, result extras, chapter heatmap
+  'পার্সেন্টাইল': 'Percentile', 'ভুলে কাটা': 'Lost to wrong answers', 'ভুল জানান': 'Report', 'জানানো হয়েছে': 'Reported', 'অধ্যায় হিটম্যাপ': 'Chapter heatmap', 'প্রশ্নে ভুল': 'Question reports',
 };
 // Words that start a longer label, like "← ফলাফল".
 const PREFIX = [['← ', '← ']];

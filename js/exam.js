@@ -3,6 +3,7 @@ import { sb, configured, $, $$, h, getUser, getProfile, renderTopbar, signIn, go
   fmtMarks, toast, errText, rawError, labelsFor, bnNum, serverOffset, qparam, codeFrom, sheet, enterExam, deviceId, icon, isExaminer } from './common.js';
 import { photoButtons, blobToBase64 } from './photo.js';
 import { trackSwitches } from './guard.js';
+import { makePalette, showCard } from './qtools.js';
 
 const app = $('#app');
 const state = {
@@ -234,12 +235,17 @@ function renderPaper() {
   const total = state.questions.length;
 
   const progress = h('span', { class: 'progress', id: 'progress' });
+  // question palette: jump to any question, flag some to look at again (flags stay on this tab, answers are never changed)
+  state.pal = makePalette({ key: `flags_${state.attemptId}`, jump: id => showCard(document.getElementById(`q-${id}`)),
+    list: () => secs.flatMap(s => state.questions.filter(q => q.section_key === s.key).map(q => ({ id: q.id, n: q.number, sec: s.key, secName: s.name_bn || s.name,
+      done: q.qtype === 'written' ? !!state.written.get(q.id) : state.answers.has(q.id) }))) });
   const head = h('div', { class: 'exam-head' },
     h('span', { class: 'title' }, e.title),
     h('span', { class: 'timer', id: 'timer' }, '--:--'),
     progress,
     h('span', { class: 'tabcount', id: 'tabcount', hidden: true }),
     h('div', { class: 'spacer' }),
+    total ? state.pal.button : null,
     h('button', { class: 'btn', onclick: () => askSubmit() }, 'জমা দিন'));
 
   const tabs = h('div', { class: 'tabs' },
@@ -255,7 +261,7 @@ function renderPaper() {
   if (!total) paper.append(h('div', { class: 'card warn' }, 'এই পরীক্ষায় এখনো প্রশ্ন নেই।'));
 
   app.innerHTML = '';
-  app.append(head, secs.length > 1 ? tabs : null || '', h('div', { class: 'exam-paper' }, paper));
+  app.append(head, secs.length > 1 ? tabs : null || '', h('div', { class: 'exam-paper' }, paper), total ? state.pal.side : '');
   refreshAll();
 }
 
@@ -264,7 +270,8 @@ function questionCard(q, L) {
   const top = h('div', { class: 'qtop' }, h('span', { class: 'qnum' }, `${bnNum(q.number)}.`),
     h('div', { class: 'qtext' }, showImg ? null : mathEl('div', { class: 'qbody' }, q.body),
       q.image_url ? h('img', { class: 'qimg', src: q.image_url, alt: `প্রশ্ন ${bnNum(q.number)}`, loading: 'lazy' }) : null),
-    q.qtype === 'written' ? h('span', { class: 'badge gray' }, `${bnNum(fmtMarks(q.marks || 1))} নম্বর`) : h('span', { class: 'lockmark', id: `lock-${q.id}` }));
+    q.qtype === 'written' ? h('span', { class: 'badge gray' }, `${bnNum(fmtMarks(q.marks || 1))} নম্বর`) : h('span', { class: 'lockmark', id: `lock-${q.id}` }),
+    state.pal ? state.pal.flagBtn(q.id) : null);
   if (q.qtype === 'written') return h('div', { class: 'qcard written', id: `q-${q.id}`, dataset: { sec: q.section_key } }, top, writtenBox(q));
   return h('div', { class: 'qcard', id: `q-${q.id}`, dataset: { sec: q.section_key } }, top,
     h('div', { class: 'opts' }, ...L.slice(0, Math.max(4, (q.options || []).length)).map((l, i) => {
@@ -330,6 +337,7 @@ const doneCount = () => state.answers.size + [...state.written.values()].filter(
 function refreshCounts() {
   const n = doneCount(), total = state.questions.length;
   const p = $('#progress'); if (p) p.textContent = `${bnNum(n)}/${bnNum(total)}`;
+  state.pal?.refresh();
 }
 
 function refreshAll() { state.questions.forEach(refreshQuestion); refreshCounts(); }

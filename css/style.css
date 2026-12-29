@@ -789,3 +789,64 @@ html[data-theme=dark] .auth-tile { background: var(--surface); }
 /* stays on screen when submitting an exam failed */
 .submit-bar { position: fixed; left: 12px; right: 12px; bottom: calc(14px + var(--safe-b, 0px)); z-index: 60; display: flex; align-items: center; gap: 10px; padding: 12px 14px; border: 1px solid var(--bad, #c0392b); border-radius: 14px; background: var(--surface); box-shadow: var(--shadow); font-size: 14px; }
 .submit-bar span { flex: 1; }
+
+/* ---------------------------------------------------------------- 8.7.0: question palette, question reports, result extras, chapter heatmap */
+/* palette: a number grid to jump to a question; flags are only reminders (an answer is never changed from here) */
+.exam-head .pal-btn { gap: 6px; padding: 6px 10px; }
+.pal-n { min-width: 20px; padding: 0 6px; border-radius: 99px; background: var(--sun-soft); color: var(--sun); font: 700 12px/20px var(--font); text-align: center; }
+.pal-n[hidden] { display: none; }
+.pal-seg { margin: 4px 0 14px; }
+.pal-seg button { display: inline-flex; align-items: center; gap: 6px; }
+.pal-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; }
+.pal-dot.flag { background: var(--sun); } .pal-dot.left { border: 1.5px solid var(--ring); }
+.pal-grid { display: grid; gap: 8px; }
+.pal-sec { margin-top: 4px; color: var(--muted); font-size: 13px; font-weight: 600; }
+.pal-cells { display: grid; grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: 6px; }
+.pal-cell { min-width: 0; height: 40px; padding: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); font: 600 14px/1 var(--font); font-variant-numeric: tabular-nums; cursor: pointer; }
+.pal-cell.done { background: var(--fill); border-color: var(--brand); color: #fff; }
+.pal-cell.flag { background: var(--sun-soft); border-color: var(--sun-line); color: var(--sun); }
+.pal-cell.flag.done { background: var(--fill); border: 2px solid var(--sun); color: #fff; }
+@media (hover: hover) { .pal-cell:hover { border-color: var(--brand-line); } }
+.pal-none { padding: 6px 0; }
+.pal-side { display: none; }
+@media (min-width: 1240px) {
+  .in-exam .pal-side { display: block; position: fixed; top: 84px; right: 16px; z-index: 20; width: 200px; max-height: calc(100dvh - 104px); overflow-y: auto; overscroll-behavior: contain;
+    padding: 12px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+  .pal-side .pal-cells { grid-template-columns: repeat(auto-fill, minmax(34px, 1fr)); gap: 5px; } .pal-side .pal-cell { height: 34px; font-size: 13px; }
+}
+.qflag { flex: none; display: grid; place-items: center; width: 32px; height: 32px; margin: -4px -6px 0 0; padding: 0; border: 0; border-radius: 9px; background: none; color: var(--hint); cursor: pointer; }
+.qflag .ico { width: 18px; height: 18px; } .qflag.on { color: var(--sun); } .qflag.on .ico { fill: color-mix(in srgb, currentColor 30%, transparent); }
+@media (hover: hover) { .qflag:hover { background: var(--surface-2); } }
+.pal-hit { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+/* report this question: one small button under the question */
+.qfoot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; } .qfoot .pr-src { margin-top: 0; }
+.qrep-btn { flex: none; display: inline-flex; align-items: center; gap: 5px; min-height: 32px; padding: 4px 8px; margin: 0 -6px -4px 0; border: 0; border-radius: 9px; background: none; color: var(--muted); font: 500 13px/1.2 var(--font); cursor: pointer; }
+.qrep-btn .ico { width: 16px; height: 16px; } .qrep-btn.sent { color: var(--good); }
+@media (hover: hover) { .qrep-btn:hover { background: var(--surface-2); } }
+.qr-row .qr-body { margin: 8px 0 4px; }
+.qr-opts { display: grid; gap: 4px; margin: 8px 0; } @media (min-width: 560px) { .qr-opts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.qr-opt { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 4px 8px; border-radius: 8px; font-size: 14px; } .qr-opt > span { min-width: 0; overflow-wrap: anywhere; }
+.qr-opt.ok { background: var(--good-soft); } .qr-opt.ok b { color: var(--good); }
+.qr-reasons { gap: 6px; margin: 6px 0; } .qr-note { margin: 2px 0; white-space: pre-wrap; }
+
+/* result: marks lost to wrong answers, percentile */
+.res-more { display: flex; flex-wrap: wrap; gap: 8px; margin: -8px 0 18px; } .res-more[hidden] { display: none; }
+.res-pill { display: inline-flex; align-items: baseline; gap: 8px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.res-pill b { font-size: 18px; font-variant-numeric: tabular-nums; } .res-pill span { color: var(--muted); font-size: 14px; }
+
+/* chapter heatmap: a darker cell comes up more often in past papers */
+.card.heat { display: grid; gap: 10px; margin: 12px 0 0; padding: 14px 16px; }
+.heat-h { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.heat-key { display: inline-flex; gap: 3px; } .heat-key i { width: 14px; height: 10px; border-radius: 3px; }
+.heat-row { display: grid; gap: 6px; } .heat-lab { font-weight: 600; }
+.heat-cells { display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 6px; }
+.heat-cell { display: grid; place-items: center; min-width: 0; min-height: 46px; padding: 5px 2px; border: 1px solid transparent; border-radius: 10px; background: var(--surface-2); color: var(--ink); font: inherit; line-height: 1.15; cursor: pointer; }
+.heat-cell b { font-size: 14px; } .heat-cell span { font-size: 12px; opacity: .8; } .heat-cell:disabled { cursor: default; }
+.heat-cell.h0, .heat-key .h0 { background: var(--surface-2); color: var(--hint); }
+.heat-cell.h1, .heat-key .h1 { background: color-mix(in srgb, var(--fill) 16%, var(--surface)); }
+.heat-cell.h2, .heat-key .h2 { background: color-mix(in srgb, var(--fill) 38%, var(--surface)); }
+.heat-cell.h3, .heat-key .h3 { background: color-mix(in srgb, var(--fill) 68%, var(--surface)); color: #fff; }
+.heat-cell.h4, .heat-key .h4 { background: var(--fill); color: #fff; }
+@media (hover: hover) { .heat-cell:not(:disabled):hover { border-color: var(--brand); } }
+.card.ch-row { scroll-margin-top: calc(70px + var(--safe-t)); }
