@@ -163,7 +163,7 @@ async function renderView(id) {
   order.forEach((q, i) => {
     if (q.s !== last) { last = q.s; put(h('h3', { class: 'sec-title' }, subj(q.s))); }
     const L = labelsFor(lang);
-    put(h('div', { class: 'qcard view-q' }, h('div', { class: 'qtop' }, h('span', { class: 'qnum' }, `${num(i + 1)}.`), qText(q), q.rep > 1 ? h('span', { class: 'badge rep', title: tr('বিগত প্রশ্নপত্রে যতবার এসেছে', 'Times asked in past papers') }, tr(`${bnNum(q.rep)} বার এসেছে`, `asked ${q.rep}×`)) : null),
+    put(h('div', { class: 'qcard view-q' }, h('div', { class: 'qtop' }, h('span', { class: 'qnum' }, `${num(i + 1)}.`), qText(q)),
       h('div', { class: 'opts view-opts' }, ...q.o.slice(0, optCount(q)).map((o, k) => h('div', { class: 'opt' }, h('span', { class: 'bubble' }, L[k]), mathEl('span', {}, o || '')))),
       h('details', { class: 'plain view-ans', ontoggle: ev => ev.target.closest('.qcard').classList.toggle('shown', ev.target.open) }, h('summary', {}, tr('উত্তর', 'Answer')),
         h('div', { class: 'ans-line' }, h('span', { class: 'bubble correct' }, L[q.a]), mathEl('span', {}, q.o[q.a] || '')),
