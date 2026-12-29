@@ -21,10 +21,23 @@ async function main() {
     if (live?.ends_at) {
       const off = new Date(live.now) - Date.now(), c = h('b', {});
       app.append(h('div', { class: 'card center join-card live-wait' }, h('span', { class: 'badge live' }, 'লাইভ'), h('h2', {}, 'উত্তরপত্র জমা হয়েছে'), h('p', { class: 'muted' }, 'পরীক্ষা শেষ হলে ফল ও মেধাতালিকা দেখা যাবে।'), h('div', { class: 'count one' }, h('div', {}, c, h('span', {}, 'বাকি')))));
-      const run = setInterval(() => { const s = Math.ceil((new Date(live.ends_at) - Date.now() - off) / 1000); c.textContent = bnNum(`${Math.floor(Math.max(0, s) / 60)}:${String(Math.max(0, s) % 60).padStart(2, '0')}`); if (s < -1) { clearInterval(run); location.reload(); } }, 500);
+      // after the end the result can take a moment: wait a little longer each time instead of reloading non-stop
+      const key = `res_wait_${qparam('attempt')}`;
+      let tries = 0; try { tries = Number(sessionStorage.getItem(key)) || 0; } catch { /* private mode */ }
+      const run = setInterval(() => {
+        const s = Math.ceil((new Date(live.ends_at) - Date.now() - off) / 1000);
+        c.textContent = bnNum(`${Math.floor(Math.max(0, s) / 60)}:${String(Math.max(0, s) % 60).padStart(2, '0')}`);
+        if (s < -1 - Math.min(30, 3 * 2 ** tries) * (tries ? 1 : 0)) {
+          clearInterval(run);
+          try { sessionStorage.setItem(key, String(tries + 1)); } catch { /* private mode */ }
+          location.reload();
+        }
+      }, 500);
       return;
     }
-    app.append(h('div', { class: 'card warn' }, errText(error))); return;
+    app.append(h('div', { class: 'card warn' }, errText(error),
+      h('div', { style: 'margin-top:10px' }, h('button', { class: 'btn small', onclick: () => location.reload() }, 'আবার চেষ্টা করুন'))));
+    return;
   }
 
   const a = r.attempt, e = r.exam, L = labelsFor(e.option_labels);

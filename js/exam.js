@@ -6,7 +6,7 @@ import { trackSwitches } from './guard.js';
 
 const app = $('#app');
 const state = {
-  exam: null, attempt: null, questions: [], answers: new Map(), written: new Map(), pending: new Set(),
+  exam: null, attempt: null, questions: [], answers: new Map(), written: new Map(), pending: new Set(), saving: new Set(),
   offset: 0, timerId: null, finishing: false,
 };
 
@@ -341,7 +341,10 @@ async function choose(q, i) {
   state.pending.add(q.id);
   const root = document.getElementById(`q-${q.id}`); if (root) root.dataset.pendingChoice = i;
   refreshQuestion(q);
-  const { data, error } = await sb.rpc('ex_join_answer', { p_attempt: state.attemptId, p_token: tok(), p_question: q.id, p_choice: i });
+  const call = sb.rpc('ex_join_answer', { p_attempt: state.attemptId, p_token: tok(), p_question: q.id, p_choice: i });
+  state.saving.add(call);
+  const { data, error } = await call;
+  state.saving.delete(call);
   state.pending.delete(q.id);
   if (error) {
     toast(errText(error), 'bad');
@@ -366,12 +369,32 @@ async function finish(auto) {
   state.finishing = true;
   clearInterval(state.timerId);
   if (auto) toast('সময় শেষ। জমা হচ্ছে…');
-  // wait for answers still being saved
-  for (let k = 0; k < 20 && state.pending.size; k++) await new Promise(r => setTimeout(r, 250));
+  // wait for answers still being saved (up to 15 seconds), so a slow network doesn't lose them
+  if (state.saving.size) await Promise.race([Promise.allSettled([...state.saving]), new Promise(r => setTimeout(r, 15000))]);
   const { error } = await sb.rpc('ex_join_finish', { p_attempt: state.attemptId, p_token: tok() });
-  if (error) { state.finishing = false; toast(errText(error), 'bad'); return; }
+  // already submitted (for example by an earlier try whose reply was lost): go to the result
+  if (error && !/already submitted/i.test(rawError(error))) { submitFailed(error); return; }
+  submitBar?.remove(); submitBar = null;
   tracker?.stop();
   goResult();
+}
+
+// If submitting fails (no internet, server busy), keep a bar on screen with a retry button and try again by itself.
+// The answers are already saved one by one; this only marks the paper as submitted.
+let submitBar = null, retryTimer = null, retryN = 0;
+function submitFailed(error) {
+  state.finishing = false;
+  clearTimeout(retryTimer);
+  if (!submitBar) {
+    submitBar = h('div', { class: 'submit-bar', role: 'alert' },
+      h('span', {}, 'জমা দেওয়া যায়নি। আপনার উত্তরগুলো সেভ আছে, আবার চেষ্টা করা হচ্ছে…'),
+      h('button', { class: 'btn small', onclick: () => { clearTimeout(retryTimer); finish(false); } }, 'আবার জমা দিন'));
+    document.body.append(submitBar);
+    window.addEventListener('online', () => { if (submitBar && !state.finishing) finish(false); });
+  }
+  submitBar.querySelector('span').title = errText(error);
+  retryN++;
+  retryTimer = setTimeout(() => { if (submitBar && !state.finishing) finish(false); }, Math.min(30000, 2000 * 2 ** Math.min(retryN, 4)));
 }
 
 main().catch(e => { app.innerHTML = ''; app.append(h('div', { class: 'card warn' }, errText(e))); });

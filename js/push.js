@@ -27,10 +27,13 @@ export async function pushState() {
 
 async function serverKey() {
   const r = await fetch(FN);
+  if (!r.ok) throw new Error('নোটিফিকেশন সার্ভার এখন সাড়া দিচ্ছে না');
   const { key } = await r.json();
   if (!key) throw new Error('no key');
   return key;
 }
+// the service worker may fail to start (blocked storage, old browser): don't wait for it forever
+const swReady = () => Promise.race([navigator.serviceWorker.ready, new Promise((_, no) => setTimeout(() => no(new Error('অ্যাপটি এই ব্রাউজারে পুরো চালু হয়নি। পাতাটি আবার খুলুন।')), 10000))]);
 const keyBytes = k => Uint8Array.from(atob(k.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((k.length + 3) % 4)), c => c.charCodeAt(0));
 
 async function save(sub) {
@@ -44,7 +47,7 @@ export async function pushOn() {
   if (!pushSupported()) throw new Error('এই ব্রাউজারে নোটিফিকেশন চলে না');
   const p = await Notification.requestPermission();
   if (p !== 'granted') throw new Error(p === 'denied' ? 'নোটিফিকেশন ব্লক করা আছে। ব্রাউজারের সাইট সেটিংস থেকে চালু করুন।' : 'অনুমতি দেওয়া হয়নি');
-  const reg = await navigator.serviceWorker.ready;
+  const reg = await swReady();
   let sub = await reg.pushManager.getSubscription();
   if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: keyBytes(await serverKey()) });
   await save(sub);
@@ -59,12 +62,22 @@ export async function pushOff() {
   await sub.unsubscribe().catch(() => {});
 }
 
+// On sign-out: this phone stops getting the account's notifications, so the next person using it doesn't see them.
+// The phone keeps its permission, and the next account to sign in here is linked to it again (pushResync).
+export async function pushForget() {
+  try { sessionStorage.removeItem('nk_push_sync'); localStorage.removeItem('nk_push_user'); } catch { /* private mode */ }
+  if (!pushSupported()) return;
+  const reg = await navigator.serviceWorker.getRegistration();
+  const sub = await reg?.pushManager.getSubscription();
+  if (sub) await sb.rpc('ex_push_drop', { p_endpoint: sub.endpoint }).then(() => {}, () => {});
+}
+
 // On each visit: if this phone already said yes, make sure the server has it for whoever is signed in now.
 export async function pushResync(userId) {
   try {
     if (!pushSupported() || Notification.permission !== 'granted') return;
     if (sessionStorage.getItem('nk_push_sync') === userId) return;
-    const reg = await navigator.serviceWorker.ready;
+    const reg = await swReady();
     let sub = await reg.pushManager.getSubscription();
     if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: keyBytes(await serverKey()) });
     await save(sub);

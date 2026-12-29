@@ -24,7 +24,8 @@ export function draw(tikz, work) {
 // Pixel size, a white card behind it, and no XML header, so it shows the same in light and dark mode.
 export function tidy(s) {
   s = s.replace(/<\?xml[^>]*>\s*/, '').replace(/<!--[^]*?-->\s*/g, '');
-  const m = s.match(/viewBox='([-\d.]+) ([-\d.]+) ([-\d.]+) ([-\d.]+)'/);
+  const m = s.match(/viewBox=['"]([-\d.]+) ([-\d.]+) ([-\d.]+) ([-\d.]+)['"]/);
+  if (!m) return s.replace(/\n/g, ''); // no size to read: keep the drawing as it is
   const [x, y, w, h] = m.slice(1).map(Number); const k = 1.6; // pt to on-screen px, a little larger than print
   s = s.replace(/width='[^']*' height='[^']*'/, `width='${Math.round(w * k)}' height='${Math.round(h * k)}'`);
   return s.replace(/(<svg[^>]*>)/, `$1<rect x='${x}' y='${y}' width='${w}' height='${h}' fill='#fff'/>`).replace(/\n/g, '');

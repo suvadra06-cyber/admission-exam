@@ -5,16 +5,18 @@ import { $, $$, h, sb, configured, getUser, getProfile, renderTopbar, signIn, go
 import { pdfButton, printSpec } from './pdf.js';
 import { callHelper } from './aihelper.js';
 import { bankSets, bankQuestions, setQuestions, questionsByIds, seenMap, inEnglish } from './bank.js';
+import { lang as siteLang } from './lang.js';
 import { SUBJECTS, SUBJECTS_EN, SUBJECT_ORDER, CHAPTERS, CHAPTER_NAME, UNIS, LEVELS } from './syllabus.js';
 
 const app = $('#app');
-const CUR = 'practice_cur';
+const CUR = 'practice_cur', CUR_A = 'practice_cur_a', UNSENT = 'practice_unsent';
 let user = null, profile = null, sets = [], seen = new Map();
 let test = null, timerId = null, turn = 0;
 
 const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
-const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* storage full */ } };
-const pref = { lang: 'bn', opt: 'math', n: 25, size: 50, level: 'moderate', aiN: 15, uni: '', chS: '', chN: 20, ...load('practice_pref2', {}) };
+const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } };
+// the paper language starts as the site's language; a switch on a paper changes it from there
+const pref = { lang: siteLang(), opt: 'math', n: 25, size: 50, level: 'moderate', aiN: 15, uni: '', chS: '', chN: 20, ...load('practice_pref2', {}) };
 const keep = () => save('practice_pref2', pref);
 const put = (...xs) => app.append(...xs.flat().filter(Boolean));
 const setOf = id => sets.find(s => s.id === id);
@@ -517,7 +519,10 @@ function startTest({ title, questions, uni = null, kind, set = null, ai = false,
     questions = questions.map((q, i) => ({ q, i })).sort((a, b) => (SUBJECT_ORDER.indexOf(a.q.s) - SUBJECT_ORDER.indexOf(b.q.s)) || ((at[a.q.ch] ?? 99) - (at[b.q.ch] ?? 99)) || (a.i - b.i)).map(x => x.q);
   }
   test = { v: 2, user: user.id, title, uni, kind, set, ai, lang: l, qs: questions.map((q, i) => ({ ...q, svg: undefined, n: i + 1 })), answers: {}, mark: rule.mark, neg: rule.neg, deadline: Date.now() + rule.min * 60_000 };
-  save(CUR, test); renderTest();
+  // the paper is stored once; each tap stores only the answers (CUR_A), so tapping stays quick on slow phones
+  localStorage.removeItem(CUR_A);
+  if (!save(CUR, test)) toast(tr('ফোনের জায়গা কম, পরীক্ষা বন্ধ হলে আবার খোলা যাবে না।', 'Phone storage is full: this test cannot be resumed if closed.'), 'bad');
+  renderTest();
 }
 const stopTimer = () => { clearInterval(timerId); timerId = null; };
 
@@ -551,7 +556,7 @@ function choose(q, i) {
   if (!test) return;
   if (test.answers[q.n] != null) { toast(tr('এই উত্তর লক হয়ে গেছে।', 'This answer is locked.')); return; }
   if (Date.now() >= test.deadline) { finishTest(true); return; }
-  test.answers[q.n] = i; save(CUR, test); refreshQ(q); refreshCount();
+  test.answers[q.n] = i; save(CUR_A, { at: test.deadline, a: test.answers }); refreshQ(q); refreshCount();
 }
 function refreshQ(q) {
   const c = test.answers[q.n], el = document.getElementById(`q-${q.n}`), on = c != null;
@@ -570,18 +575,32 @@ function tick() {
 async function finishTest(auto) {
   if (!test) return;
   const r = test; test = null; stopTimer();
-  localStorage.removeItem(CUR);
+  localStorage.removeItem(CUR); localStorage.removeItem(CUR_A);
   document.body.classList.remove('in-exam'); renderTopbar(user, profile);
   if (auto) toast(tr('সময় শেষ।', 'Time is up.'));
   r.right = r.qs.filter(q => r.answers[q.n] === q.a).length; r.wrong = Object.keys(r.answers).length - r.right; r.skipped = r.qs.length - r.right - r.wrong;
   r.score = Math.round((r.right * r.mark - r.wrong * r.neg) * 100) / 100; r.full = Math.round(r.qs.length * r.mark * 100) / 100;
   renderResult(r);
-  const { error } = await sb.rpc('ex_practice_save', { p: { title: r.title, uni: r.uni, kind: r.kind, set: r.set, mark: r.mark, neg: r.neg,
+  const payload = { title: r.title, uni: r.uni, kind: r.kind, set: r.set, mark: r.mark, neg: r.neg,
     answers: r.qs.filter(q => !String(q.id).startsWith('ai')).map(q => ({ id: q.id, c: r.answers[q.n] ?? null })),
-    ai: r.qs.filter(q => String(q.id).startsWith('ai')).map(q => ({ s: q.s, ch: q.ch, ok: r.answers[q.n] == null ? null : r.answers[q.n] === q.a })) } });
-  if (error) { toast('ফল সেভ হয়নি: ' + errText(error), 'bad'); return; }
-  const now = new Date().toISOString();
-  r.qs.forEach(q => { const c = r.answers[q.n]; seen.set(q.id, { at: now, wrong: c == null ? !!seen.get(q.id)?.wrong : c !== q.a }); });
+    ai: r.qs.filter(q => String(q.id).startsWith('ai')).map(q => ({ s: q.s, ch: q.ch, ok: r.answers[q.n] == null ? null : r.answers[q.n] === q.a })) };
+  // kept on the phone until the account has it, so a failed save is not lost
+  save(UNSENT, { user: user.id, p: payload });
+  if (await sendResult(payload)) {
+    const now = new Date().toISOString();
+    r.qs.forEach(q => { const c = r.answers[q.n]; seen.set(q.id, { at: now, wrong: c == null ? !!seen.get(q.id)?.wrong : c !== q.a }); });
+  }
+}
+async function sendResult(p) {
+  const { error } = await sb.rpc('ex_practice_save', { p });
+  if (!error) { localStorage.removeItem(UNSENT); document.querySelector('.save-retry')?.remove(); return true; }
+  if (!document.querySelector('.save-retry')) {
+    const bar = h('div', { class: 'card warn save-retry' }, h('p', {}, tr('ফল অ্যাকাউন্টে সেভ হয়নি। ফোনে রাখা আছে।', 'The result was not saved to your account yet. It is kept on this phone.')),
+      h('button', { class: 'btn small', onclick: async () => { bar.querySelector('button').disabled = true; if (!(await sendResult(p))) bar.querySelector('button').disabled = false; } }, tr('আবার সেভ করুন', 'Save again')));
+    app.prepend(bar);
+  }
+  toast(tr('ফল সেভ হয়নি: ', 'Result not saved: ') + errText(error), 'bad');
+  return false;
 }
 
 // ---------------------------------------------------------------- result
@@ -621,7 +640,9 @@ async function main() {
   app.replaceChildren();
   if (!user) { put(h('div', { class: 'card center join-card gate' }, icon('lock'), h('h1', {}, 'অনুশীলন'), h('p', { class: 'muted' }, 'বিগত বছরের প্রশ্ন আর অনুশীলনের জন্য সাইন ইন করুন।'), h('button', { class: 'btn big gbtn', onclick: () => signIn() }, googleIcon(), 'Google দিয়ে চালিয়ে যান'))); return; }
   if (isExaminer(profile)) { put(h('div', { class: 'card center join-card gate' }, icon('lock'), h('h1', {}, 'অনুশীলন শিক্ষার্থীদের জন্য'), h('p', { class: 'muted' }, 'পরীক্ষক হিসেবে আপনি পরীক্ষা নিন, দিন না। প্রশ্নপত্র বানাতে বা দেখতে পরীক্ষা পাতায় যান।'), h('a', { class: 'btn', href: 'admin.html' }, 'পরীক্ষা পাতা'))); return; }
-  const cur = load(CUR, null);
+  const cur = load(CUR, null), curA = load(CUR_A, null), unsent = load(UNSENT, null);
+  if (cur && curA?.at === cur.deadline) cur.answers = curA.a || cur.answers;
+  if (unsent?.user === user.id) sendResult(unsent.p).catch(() => {});
   [sets, seen] = await Promise.all([bankSets().catch(e => { toast(errText(e), 'bad'); return []; }), seenMap().catch(() => new Map())]);
   if (cur?.v === 2 && cur.user === user.id) { test = cur; if (Date.now() >= cur.deadline) return finishTest(true); return renderTest(); }
   const mode = qparam('mode'), uni = qparam('uni');

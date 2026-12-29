@@ -1,10 +1,10 @@
 import { createClient } from './vendor/supabase-2.121.0.mjs';   // kept in this site, so pages never wait on an outside server
 import { SUPABASE_URL, SUPABASE_KEY, APP_NAME } from './config.js';
-import { pushRow, pushResync, installNudge, installNow, standalone } from './push.js';
+import { pushRow, pushResync, pushForget, installNudge, installNow, standalone } from './push.js';
 import { lang, setLang, startEnglish } from './lang.js';
 export { lang };
 startEnglish();
-export const APP_VERSION = '8.5.1';   // shown beside the name, so anyone can see which version the phone runs
+export const APP_VERSION = '8.6.0';   // shown beside the name, so anyone can see which version the phone runs
 
 export const configured = !SUPABASE_URL.startsWith('YOUR_');
 export const sb = globalThis.__MOCK_SB__ || (configured
@@ -81,7 +81,7 @@ const DB_TEXT = [
   [/browser has already submitted/i, 'এই ব্রাউজার থেকে পরীক্ষাটি একবার দেওয়া হয়েছে।'], [/not started yet/i, 'পরীক্ষা এখনো শুরু হয়নি।'], [/live exam is over/i, 'লাইভ পরীক্ষা শেষ।'], [/result opens when/i, 'লাইভ পরীক্ষা শেষ হলে ফল দেখা যাবে।'],
   [/only members of the community/i, 'এই পরীক্ষা শুধু কমিউনিটির সদস্যদের জন্য।'], [/invite link is not valid/i, 'আমন্ত্রণ লিংকটি ঠিক নয়।'], [/guest has no account/i, 'অতিথির অ্যাকাউন্ট নেই, তাই মন্তব্য পাঠানো যায় না।'], [/already has 6 pages/i, 'সময় শেষ, বা ৬টি পাতা দেওয়া হয়ে গেছে।'], [/marks must be/i, 'নম্বর পূর্ণমানের মধ্যে দিন।'], [/premium only/i, 'এটি প্রিমিয়াম সুবিধা।'], [/please write your name/i, 'আপনার নাম লিখুন।'],
   [/please sign in|sign in first/i, 'আগে সাইন ইন করুন।'], [/account is suspended/i, 'অ্যাকাউন্টটি স্থগিত।'], [/exam is full/i, 'এই পরীক্ষায় আর জায়গা নেই।'],
-  [/already submitted/i, 'আগেই জমা দেওয়া হয়েছে।'], [/time is over/i, 'সময় শেষ।'], [/attempt not found/i, 'উত্তরপত্রটি পাওয়া যায়নি।'],
+  [/already submitted/i, 'আগেই জমা দেওয়া হয়েছে।'], [/browser could not be recognised/i, 'এই ব্রাউজারটি চেনা যায়নি। যে ব্রাউজারে পরীক্ষা শুরু করেছিলেন, সেখান থেকে খুলুন।'], [/time is over/i, 'সময় শেষ।'], [/attempt not found/i, 'উত্তরপত্রটি পাওয়া যায়নি।'],
   [/please choose/i, 'ঐচ্ছিক বিষয় বেছে নিন।'], [/not your exam/i, 'এটি আপনার পরীক্ষা নয়।'], [/failed to fetch|networkerror|load failed/i, 'ইন্টারনেট সংযোগ দেখুন।'],
   [/daily limit|today's limit|AI papers today/i, 'আজকের AI ব্যবহারের সীমা শেষ। রাত ১২টার পর আবার পারবেন।'], [/free limit is used up/i, 'Disha AI এখন ব্যস্ত। একটু পরে চেষ্টা করুন।'],
   [/Gemini model is busy/i, 'Disha AI এখন ব্যস্ত। একটু পরে আবার চেষ্টা হচ্ছে।'], [/no Gemini key/i, 'Disha AI এখনো চালু হয়নি।'],
@@ -190,7 +190,7 @@ function googlePopup() {
         const r = n.getSkippedReason?.();
         // a close faster than a person could read it means the picker never really showed
         end((r === 'user_cancel' || r === 'tap_outside') && Date.now() - t0 > 1500 ? 'cancel' : 'fallback');
-      } else if (n.isNotDisplayed?.()) end('fallback');
+      } else if (n.isNotDisplayed?.()) end('nodisplay');
     });
     setTimeout(() => { if (!done) toast(lang() === 'en' ? 'No Google window? Tap the button again.' : 'Google এর ছোট উইন্ডো না এলে বোতামটি আবার চাপুন।'); }, 4000);
   });
@@ -204,6 +204,7 @@ export async function signIn(as) {
     // the small picker is tried once per visit; a second tap always opens the full Google page
     gisTried = true;
     const r = await googlePopup().catch(() => 'fallback');
+    if (r === 'nodisplay') { try { localStorage.setItem('ex_gis_off', '1'); } catch { /* private mode */ } }
     if (r === 'ok') { location.replace(location.href.split('#')[0]); return; }
     if (r === 'cancel') return;
   }
@@ -213,6 +214,8 @@ export async function signIn(as) {
 }
 
 export async function signOut() {
+  await Promise.race([pushForget().catch(() => {}), new Promise(r => setTimeout(r, 3000))]);
+  try { ['nav_n', 'othoi_ping'].forEach(k => sessionStorage.removeItem(k)); } catch { /* private mode */ }
   await sb.auth.signOut();
   location.href = 'index.html';
 }
@@ -220,6 +223,7 @@ export async function signOut() {
 // Install as an app: the menu row, and a bar at the bottom while the app is not installed (see push.js).
 const installBtn = h('button', { class: 'sheet-item', onclick: () => installNow() });
 if (typeof window !== 'undefined') {
+  window.addEventListener('appinstalled', () => installBtn.classList.add('hidden'));
   setTimeout(() => { installBtn.append(icon('install'), h('span', {}, 'অ্যাপ ইনস্টল করুন')); if (standalone()) installBtn.classList.add('hidden'); }, 0);
   window.addEventListener('load', () => { if (!/(exam|check|print)\.html$/.test(location.pathname)) installNudge(); });
   if ('serviceWorker' in navigator) {
@@ -228,7 +232,8 @@ if (typeof window !== 'undefined') {
     const hadController = !!navigator.serviceWorker.controller;
     let reloaded = false;
     navigator.serviceWorker.addEventListener('controllerchange', () => {
-      if (!hadController || reloaded || /(exam|join|practice|admin|bank)\.html$/.test(location.pathname)) return;
+      const typing = [...document.querySelectorAll('textarea, input[type=text], [contenteditable=true]')].some(el => (el.value ?? el.textContent ?? '').trim());
+      if (!hadController || reloaded || typing || /(exam|join|practice|admin|bank|check|panel|doubt|community)\.html$/.test(location.pathname)) return;
       reloaded = true; location.reload();
     });
     window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
@@ -653,12 +658,19 @@ export function notConfiguredBox() {
 
 // Server clock offset in ms (server - local)
 export async function serverOffset() {
-  try {
-    const t0 = Date.now();
-    const { data } = await sb.rpc('ex_server_time');
-    const t1 = Date.now();
-    return new Date(data).getTime() - (t0 + t1) / 2;
-  } catch { return 0; }
+  // a failed call returns no time: never turn that into an offset (it would make the timer wrong by years)
+  for (let i = 0; i < 3; i++) {
+    try {
+      const t0 = Date.now();
+      const { data, error } = await sb.rpc('ex_server_time');
+      const t1 = Date.now();
+      const at = data ? new Date(data).getTime() : NaN;
+      if (!error && Number.isFinite(at)) return at - (t0 + t1) / 2;
+    } catch { /* try again */ }
+    await new Promise(r => setTimeout(r, 600 * (i + 1)));
+  }
+  console.warn('server time not reached; using the phone clock');
+  return 0;
 }
 
 export function sectionName(sections, key) {
@@ -683,8 +695,10 @@ export function sectionName(sections, key) {
     const main = document.querySelector('main') || document.body;
     main.before(box);
   }, 800);
-  // clean the address so a reload doesn't show it again
-  history.replaceState(null, '', location.pathname);
+  // clean the address so a reload doesn't show it again, keeping the exam code or id in it
+  ['error', 'error_code', 'error_description'].forEach(k => q.delete(k));
+  const rest = q.toString();
+  history.replaceState(null, '', location.pathname + (rest ? '?' + rest : ''));
 })();
 
 export function qparam(name) {
