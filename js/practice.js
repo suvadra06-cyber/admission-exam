@@ -4,7 +4,7 @@ import { mathEl } from './math.js';
 import { $, $$, h, sb, configured, getUser, getProfile, renderTopbar, signIn, googleIcon, toast, errText, labelsFor, bnNum, fmtMarks, enterExam, ask, sheet, etaClock, icon, qparam, isExaminer } from './common.js';
 import { pdfButton, printSpec } from './pdf.js';
 import { callHelper } from './aihelper.js';
-import { bankSets, bankQuestions, setQuestions, questionsByIds, seenMap } from './bank.js';
+import { bankSets, bankQuestions, setQuestions, questionsByIds, seenMap, inEnglish } from './bank.js';
 import { SUBJECTS, SUBJECTS_EN, SUBJECT_ORDER, CHAPTERS, CHAPTER_NAME, UNIS, LEVELS } from './syllabus.js';
 
 const app = $('#app');
@@ -470,10 +470,17 @@ async function renderModel(uni) {
       h('p', { class: 'small muted', style: 'margin:0' }, `${bnNum(n)}টি প্রশ্ন, নতুন ${bnNum(fresh)}টি${wk ? `, আপনার দুর্বল অধ্যায় থেকে ${bnNum(wk)}টি` : ''}`),
       ...built.plan.map(x => h('div', { class: 'mt-row' }, h('b', {}, `${SUBJECTS[x.s]} ${bnNum(x.n)}`), h('span', { class: 'small muted' }, x.top.join(', ') || 'সব অধ্যায়'))));
   };
-  const start = h('button', { class: 'btn big', onclick: () => startTest({ title: `${u.short}: Disha AI Special Model Test`, questions: built.questions, uni, kind: 'model', rule: ruleOf(u, built.questions.length) }) }, 'শুরু');
+  const start = h('button', { class: 'btn big', onclick: async () => {
+    const en = pref.lang === 'en';
+    start.disabled = true;
+    const questions = en ? await inEnglish(built.questions).catch(e => { toast(errText(e), 'bad'); return null; }) : built.questions;
+    start.disabled = false;
+    if (questions) startTest({ title: `${u.short}: Disha AI Special Model Test`, questions, uni, kind: 'model', lang: en ? 'en' : 'bn', rule: ruleOf(u, questions.length) });
+  } }, 'শুরু');
+  const langPick = chips([['bn', 'বাংলা'], ['en', 'English']], pref.lang === 'en' ? 'en' : 'bn', v => { pref.lang = v; keep(); });
   const again = h('button', { class: 'btn ghost', onclick: () => { built = buildModel(u, subs, own, all, weak); paint(); } }, 'বদলে নতুন');
   put(h('div', { class: 'card pr-panel' },
-    uniPick(uni, renderModel), factsOf(u), optPick(u, () => renderModel(uni)), box, h('div', { class: 'actions' }, again, start)));
+    uniPick(uni, renderModel), factsOf(u), optPick(u, () => renderModel(uni)), langPick, box, h('div', { class: 'actions' }, again, start)));
   paint();
 }
 

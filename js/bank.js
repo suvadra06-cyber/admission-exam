@@ -49,6 +49,18 @@ export async function bankQuestions(uni = '') {
   return (await setQuestions((await bankSets()).filter(s => s.pattern?.lang !== 'en' && (!uni || s.uni === uni || s.pattern?.also?.includes(uni))))).filter(q => !q.w && q.a != null);
 }
 
+// The same questions in English: each paper's English twin (its id plus "-en") has the same question under the same
+// number with the same answer, so only the words are swapped and the id, answer, subject and chapter stay.
+export async function inEnglish(qs) {
+  const byId = new Map((await bankSets()).map(s => [s.id, s]));
+  const twins = [...new Set(qs.map(q => q.set))].map(id => byId.get(`${id}-en`)).filter(Boolean);
+  const at = new Map((await setQuestions(twins)).map(q => [`${q.set}#${q.n}#${q.s}`, q]));
+  return qs.map(q => {
+    const e = at.get(`${q.set}-en#${q.n}#${q.s}`);
+    return e && e.a === q.a && e.o.length === q.o.length ? { ...q, q: e.q, o: e.o, x: e.x || q.x, img: e.img || q.img, svg: e.svg || q.svg } : q;
+  });
+}
+
 export async function questionsByIds(ids) {
   const ai = new Set((await bankSets()).filter(s => s.ai).map(s => s.id)), out = [];
   for (let i = 0; i < ids.length; i += 100) {
