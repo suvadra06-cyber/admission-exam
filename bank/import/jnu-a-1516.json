@@ -1,0 +1,1446 @@
+{
+ "set": {
+  "id": "jnu-a-1516",
+  "uni": "jnu",
+  "unit": "A",
+  "year": 2015,
+  "label": "জবি ক ইউনিট ২০১৫-১৬",
+  "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key",
+  "origin": "past",
+  "live": true,
+  "pattern": {
+   "mark": 1,
+   "neg": 0,
+   "min": 60,
+   "of": 72,
+   "must": [
+    "phy",
+    "chem"
+   ],
+   "choose": 2,
+   "from": [
+    "math",
+    "bio",
+    "ban",
+    "eng"
+   ],
+   "groups": [
+    [
+     "math",
+     "bio"
+    ],
+    [
+     "ban",
+     "eng"
+    ]
+   ],
+   "lang": "bn"
+  }
+ },
+ "questions": [
+  {
+   "subject": "phy",
+   "chapter": "p1-2",
+   "body": "A⃗ ও B⃗ দুটি ভেক্টর রাশি (vector quantity) হলে কোনটি সঠিক?",
+   "options": [
+    "A⃗ × B⃗ = B⃗ × A⃗",
+    "A⃗ × B⃗ = −B⃗ × A⃗",
+    "কোনটিই নয়",
+    "a ও b উভয়ই"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-3",
+   "body": "একটি প্রক্ষেপককে (projectile) X- অক্ষের সাথে θ কোণে v₀ আদিবেগে (initial velocity) শূন্যে নিক্ষেপ করলে এর পাল্লা (range) হবে-",
+   "options": [
+    "R = v₀ sin 2θ/g",
+    "R = v₀² sin θ/g",
+    "R = v₀² sin 2θ/g",
+    "R = v₀² sin 2θ/2g"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-7",
+   "body": "ইয়ং এর দ্বি-চির (double slit) পরীক্ষা সমর্থন করে-",
+   "options": [
+    "আলোর তরঙ্গ তত্ত্বকে",
+    "আলোর কণা তত্ত্বকে",
+    "আলোর কণা ও তরঙ্গ উভয় তত্ত্বকে",
+    "কোনটিই নয়"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "PVᵞ = ধ্রুবক সমীকরণে দ্বিপরমাণুক (diatomic) গ্যাসের ক্ষেত্রে γ এর মান কত?",
+   "options": [
+    "1.33",
+    "1.40",
+    "1.20",
+    "কোনটিই নয়"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-2",
+   "body": "একটি বল নলে (tube of force) কত সংখ্যক বল রেখা (lines of force) থাকে?",
+   "options": [
+    "ε",
+    "2ε",
+    "1/ε",
+    "ε/2"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-7",
+   "body": "তাপমাত্রা বৃদ্ধি পেলে তল টান (Surface tension)-",
+   "options": [
+    "হ্রাস পায়",
+    "স্থির থাকে",
+    "বৃদ্ধি পায়",
+    "শূন্য হয়"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-4",
+   "body": "নিচের কোন ধাতুটির চৌম্বক প্রবণতা (Magnetic susceptibility) সবচেয়ে বেশি?",
+   "options": [
+    "কোবাল্ট",
+    "শক্ত লোহা",
+    "নিকেল",
+    "নরম লোহা"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-9",
+   "body": "দুটি সুরশলাকা (tuning fork)- এর কম্পাঙ্ক (frequency) যথাক্রমে 128 Hz এবং 384 Hz। বায়ুতে এদের সৃষ্ট শব্দের তরঙ্গ দৈর্ঘ্য (wave length)-এর অনুপাত —",
+   "options": [
+    "1 : 3",
+    "1 : 5",
+    "5 : 1",
+    "3 : 1"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-8",
+   "body": "সরল ছন্দিত স্পন্দন (simple harmonic oscillation)- এর ক্ষেত্রে কোনটি সঠিক সমীকরণ?",
+   "options": [
+    "d²x/dt² + w²t = 0",
+    "d²x/dt² + w²x = 0",
+    "d²x/dy² + w²x = 0",
+    "d²x/dy² + w² = 0"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-9",
+   "body": "অগ্রগামী তরঙ্গ (progressive wave)- এর রাশিমালা-",
+   "options": [
+    "E = 2π²a²f²ρ",
+    "E = 2π²a²f²ρ²",
+    "E = 2π²a²fρ",
+    "E = 2π²af²ρ²"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-4",
+   "body": "স্থির চার্জের উপর চৌম্বক বল (magnetic force)-",
+   "options": [
+    "অত্যন্ত কম",
+    "অত্যন্ত বেশি",
+    "শূন্য",
+    "কোনটিই নয়"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "কৌণিক ভরবেগ (angular momentum)- এর ক্ষেত্রে কোনটি সঠিক?",
+   "options": [
+    "L⃗ = r⃗·p⃗",
+    "L⃗ = p⃗ × r⃗",
+    "L⃗ = r⃗ × p⃗",
+    "L⃗ = p⃗·r⃗"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-7",
+   "body": "Path difference (α) এবং Phase difference (δ) এর ক্ষেত্রে কোনটি সঠিক?",
+   "options": [
+    "α = 2π/δλ",
+    "α = 2πδ/λ",
+    "α = λδ/2π",
+    "α = 2πδλ"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-6",
+   "body": "1 watt সমান কত Lumen?",
+   "options": [
+    "550",
+    "620",
+    "600",
+    "621"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-3",
+   "body": "কোন রোধের চতুর্থ পট্টি (band) সোনালী –এর মান কত?",
+   "options": [
+    "5%",
+    "10%",
+    "20%",
+    "0%"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-9",
+   "body": "কোন শ্রেণিকক্ষে শব্দের তীব্রতা (intensity of sound) 1 × 10⁻⁸ Wm⁻² হলে, তীব্রতা লেভেল হবে-",
+   "options": [
+    "30 dB",
+    "40 dB",
+    "50 dB",
+    "70 dB"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-10",
+   "body": "Extrinsic Semiconductor কোনটি?",
+   "options": [
+    "SiAs",
+    "As",
+    "Si",
+    "কোনটিই নয়"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-9",
+   "body": "নিচের কোনটির গতিশক্তি (kinetic energy) সবচেয়ে বেশি?",
+   "options": [
+    "γ − ray",
+    "α − ray",
+    "β − ray",
+    "Sound"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "তাপমাত্রা বৃদ্ধি বিক্রিয়ার হার (rate of reaction) বৃদ্ধির কারণ –",
+   "options": [
+    "সংঘর্ষ সংখ্যা বৃদ্ধি",
+    "সক্রিয় অণুর সংখ্যা বৃদ্ধি",
+    "সক্রিয়ন শক্তি হ্রাস",
+    "সক্রিয়ন শক্তি বৃদ্ধি"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "নিম্নের ইলেকট্রন বিন্যাসের কোনটির পারমাণবিক ব্যাসার্ধ (atomic radius) সবচেয়ে বেশি?",
+   "options": [
+    "1s²2s²2p¹",
+    "1s²2s²",
+    "1s²2s¹",
+    "1s²2s²2p²"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "নিচের কোনটি অর্থো-প্যারা নির্দেশক (ortho-para directing)?",
+   "options": [
+    "−SO₃H",
+    "−NO₂",
+    "−NH₂",
+    "−COOH"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "1Å সমান কত?",
+   "options": [
+    "10⁻⁹m",
+    "10⁻⁸m",
+    "10⁻¹⁰m",
+    "10⁻⁶m"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "25% Na₂CO₃ দ্রবণের ঘনমাত্রা মোলারিটি (molarity)- তে কত?",
+   "options": [
+    "2.20 M",
+    "2.10 M",
+    "0.94 M",
+    "2.36 M"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "K₄[Fe(CN)₆] জটিল যৌগে Fe এর জারণ সংখ্যা (oxidation number) কত?",
+   "options": [
+    "+4",
+    "+3",
+    "+2",
+    "None"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "কক্ষ তাপমাত্রায় 75g ভরের NaCl এর একটি সম্পৃক্ত দ্রবণে (saturated solution) 20g NaCl দ্রবীভূত আছে। এ তাপমাত্রায় NaCl এর দ্রাব্যতা (solubility) কত?",
+   "options": [
+    "40.33",
+    "39.22",
+    "36.36",
+    "26.26"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "দুইটি এনানসিওমারের সমতুল মিশ্রণকে (equimolar mixture of two enantiomers) কী বলে?",
+   "options": [
+    "কাইরাল মিশ্রণ (Chiral mixture)",
+    "মেসোযৌগ (Meso compound)",
+    "রেসিমিক মিশ্রণ (Racemic mixture)",
+    "None"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "নিম্নের কোনটি অ্যালডল ঘনীভবন (Aldol condensation) বিক্রিয়া প্রদর্শন করে?",
+   "options": [
+    "(CH₃)₂ − C − CHO",
+    "CH₃ − CHO",
+    "H − CHO",
+    "Ph − CHO"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "সাইক্লোহেক্সানোন (cyclohexanone)- এ কয়টি σ (সিগমা) বন্ধন রয়েছে?",
+   "options": [
+    "10",
+    "5",
+    "7",
+    "17"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "2- বিউটানল (2-Butanol) কে গাঢ় H₂SO₄ সহ উত্তপ্ত করলে কোনটি অধিক পরিমাণে উৎপন্ন হবে?",
+   "options": [
+    "2-বিউটানোন",
+    "2-বিউটিন",
+    "1-বিউটিন",
+    "বিউটান্যাল"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "শিখা পরীক্ষা (Flame test)-এর মাধ্যমে বিভিন্ন ধাতব মৌল শনাক্ত করতে যে এসিডে প্লাটিনাম তার ভিজিয়ে নেয়া হয়-",
+   "options": [
+    "HCl",
+    "H₂SO₄",
+    "HNO₃",
+    "CH₃COOH"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "⁹₄Be + X → ¹²₆C + ¹₀n বিক্রিয়ায় 'X' কণাটি কী?",
+   "options": [
+    "γ − ray",
+    "β − particle",
+    "α − particle",
+    "Neutron"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "CH₃CN যৌগের কার্বনসমূহে কী ধরণের সংকরণ (Hybridization) বিদ্যমান?",
+   "options": [
+    "sp², sp²",
+    "sp³, sp",
+    "sp², sp",
+    "sp³, sp²"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "কোনটি জ্যামিতিক সমানুতা (geometrical isomerism) প্রদর্শন করে?",
+   "options": [
+    "2-বিউটিন",
+    "1-পেনটিন",
+    "1-বিউটিন",
+    "1-ক্লোরো-1-পেনটিন"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-1",
+   "body": "কোন পদার্থ কাঁচের পাত্রকে ক্ষয় করে?",
+   "options": [
+    "HF",
+    "HCl",
+    "Aqua − regia",
+    "H₃PO₄"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-4",
+   "body": "Zn/Zn²⁺ (E⁰ = +0.76v) অ্যানোড (Anode) হলে নিচের কোনটি ক্যাথোড (Cathode) রূপে ব্যবহার করা যাবে?",
+   "options": [
+    "Ca/Ca²⁺ (E⁰ = +2.87v)",
+    "Al / Al³⁺ (E⁰ = +1.66v)",
+    "Mg/Mg²⁺ (E⁰ = +2.36v)",
+    "Co²⁺/Co (E⁰ = +0.28v)"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "কলাম ক্রোমাটোগ্রাফি (Column Chromatography)- তে স্থির (stationary) মাধ্যম হিসেবে ব্যবহৃত হয় না-",
+   "options": [
+    "সেলুলোজ",
+    "এলুমিনা",
+    "সিলিকা",
+    "উল"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-1",
+   "body": "$x\\le\\frac{1}{2}$ বা $x\\ge\\frac{9}{2}$ কে পরমমান (absolute value) আকারে প্রকাশ করলে হবে –",
+   "options": [
+    "$|2x-5|\\le4$",
+    "$|5-2x|\\ge4$",
+    "$|5-2x|\\le4$",
+    "$|5-2x|\\le\\frac{1}{4}$"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-5",
+   "body": "$|x|<1$ হলে $\\left(\\frac{1-x}{1+x}\\right)^2$ এর বিস্তৃতিতে $x^0$ এর সহগ কত?",
+   "options": [
+    "$-4$",
+    "$4$",
+    "$1$",
+    "$40$"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-7",
+   "body": "$\\sin\\theta-\\cos\\theta=0$ হলে $\\theta$ এর ক্ষুদ্রতম ধনাত্মক মান কোনটি?",
+   "options": [
+    "$\\frac{\\pi}{4}$",
+    "$\\frac{\\pi}{3}$",
+    "$\\frac{\\pi}{6}$",
+    "$\\frac{\\pi}{2}$"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-6",
+   "body": "$\\cot A=\\frac{12}{5}$ হলে $\\sin A+\\cos A$ এর মান কত?",
+   "options": [
+    "$\\frac{13}{17}$",
+    "$-\\frac{7}{13}$",
+    "$\\frac{17}{13}$",
+    "$-\\frac{13}{17}$"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-2",
+   "body": "$2\\underline{i}+\\underline{j}-\\underline{k},\\ 3\\underline{i}-2\\underline{j}+4\\underline{k}$ এবং $\\underline{i}-3\\underline{j}+a\\underline{k}$ ভেক্টর তিনটি সমতলীয় (coplanar) হলে a এর মান কত?",
+   "options": [
+    "$-4$",
+    "$3$",
+    "$2$",
+    "$5$"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "যদি $(x,y),(2,3)$ এবং $(5,-1)$ একই সরলরেখায় অবস্থিত হয়, তবে নিচের কোনটি সঠিক?",
+   "options": [
+    "$3x+4y+17=0$",
+    "$4x+3y-17=0$",
+    "$4x-3y-17=0$",
+    "$3x+4y-17=0$"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-5",
+   "body": "'CALCULUS' শব্দটিকে কত উপায়ে সাজালে 'U' বর্ণটি সবসময় শুরুতে এবং শেষে উভয় জায়গায় থাকবে?",
+   "options": [
+    "90",
+    "280",
+    "180",
+    "360"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-10",
+   "body": "$\\int\\log x\\,dx$ সমান কত?",
+   "options": [
+    "$x\\log x-x$",
+    "$x$",
+    "$\\frac{1}{x}$",
+    "$x\\log x+x$"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-9",
+   "body": "একটি গাড়ি স্থিতাবস্থা হতে সমত্বরণ (uniform acceleration)-এ চলা শুরু করে 5 সেকেন্ডে 75 m/s গতিবেগ প্রাপ্ত হল। গাড়িটির ত্বরণ (acceleration) কত?",
+   "options": [
+    "$18\\ \\text{m/s}^2$",
+    "$12\\ \\text{m/s}^2$",
+    "$15\\ \\text{m/s}^2$",
+    "$7\\ \\text{m/s}^2$"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-4",
+   "body": "$x^2+y^2-by=0$ বৃত্ত (circle)- এর সমীকরণ পোলার স্থানাঙ্ক (polar coordinate)-এর মাধ্যমে প্রকাশ করলে সমীকরণটি হবে –",
+   "options": [
+    "$r=b\\sin\\theta$",
+    "$r=b\\cos\\theta$",
+    "$x=y\\sin\\theta$",
+    "$r=b$"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-10",
+   "body": "$\\int_0^{\\frac{\\pi}{2}}\\sin^2 x\\,dx$ সমান কত?",
+   "options": [
+    "$\\frac{\\pi}{2}$",
+    "$0$",
+    "$\\frac{\\pi}{4}$",
+    "$1$"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "$y=3x+7$ এবং $3y-x=8$ সরলরেখাদ্বয়ের মধ্যে অন্তর্ভুক্ত সূক্ষ্মকোণের মান কত?",
+   "options": [
+    "$\\tan^{-1}\\left(\\frac{4}{3}\\right)$",
+    "$\\tan^{-1}\\left(\\frac{1}{2}\\right)$",
+    "$\\tan^{-1}(1)$",
+    "$\\tan^{-1}\\left(\\frac{3}{4}\\right)$"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-8",
+   "body": "যদি $f(x)=|x|$ হয় তবে $f(x)$ এর রেঞ্জ কত?",
+   "options": [
+    "$[0,\\infty)$",
+    "$(-\\infty,\\infty)$",
+    "$(0,\\infty)$",
+    "কোনটিই নয়"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-4",
+   "body": "$(5+3i)$ মূল (root) বিশিষ্ট দ্বিঘাত সমীকরণ (quadratic equation)- টি হবে-",
+   "options": [
+    "$x^2+5x-34=0$",
+    "$x^2+5x+34=0$",
+    "$x^2-10x+34=0$",
+    "$x^2-5x-34=0$"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-7",
+   "body": "$2(\\sec x+\\cos x)=5$ সমীকরণের সাধারণ সমাধান কোনটি?",
+   "options": [
+    "$2n\\pi\\pm\\frac{\\pi}{3}$",
+    "$2n\\pi+\\frac{\\pi}{3}$",
+    "$n\\pi+\\frac{\\pi}{3}$",
+    "$2n\\pi\\pm\\frac{\\pi}{6}$"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-6",
+   "body": "$\\frac{x^2}{16}-\\frac{y^2}{9}=1$ অধিবৃত্ত (Hyperbola)- এর নিয়ামক রেখা (Directrix)- এর সমীকরণ কোনটি?",
+   "options": [
+    "$5x=48$",
+    "$5x=\\pm16$",
+    "$5x=16$",
+    "$x=16$"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-6",
+   "body": "$4x^2+9y^2=36$ উপবৃত্ত (ellipse) দ্বারা আবদ্ধ ক্ষেত্রের ক্ষেত্রফল কত?",
+   "options": [
+    "$8\\pi$ বর্গ একক",
+    "$2\\pi$ বর্গ একক",
+    "$6\\pi$ বর্গ একক",
+    "$12\\pi$ বর্গ একক"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-9",
+   "body": "$\\sqrt{e^{\\sqrt{x}}}$ এর অন্তরক সহগ (derivative) কত?",
+   "options": [
+    "$\\frac{-\\sqrt{e^{\\sqrt{x}}}}{4\\sqrt{x}}$",
+    "$\\frac{\\sqrt{e^{\\sqrt{x}}}}{4\\sqrt{x}}$",
+    "$\\frac{\\sqrt{e^{\\sqrt{x}}}}{2\\sqrt{x}}$",
+    "$\\frac{e^{\\sqrt{x}}}{4\\sqrt{x}\\cdot\\sqrt{e^{\\sqrt{x}}}}$"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "body": "রক্তজমাটে (Blood clotting) কোন ধাতব আয়ন অংশগ্রহণ করে?",
+   "options": [
+    "Ca⁺⁺",
+    "Mg⁺⁺",
+    "Cu⁺⁺",
+    "Fe⁺⁺"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-5",
+   "body": "Agar কী?",
+   "options": [
+    "কালচার মিডিয়ায় ব্যবহৃত প্রোটিন",
+    "কালচার মিডিয়ায় ব্যবহৃত লিপিড",
+    "কালচার মিডিয়ায় ব্যবহৃত কার্বোহাইড্রেট",
+    "কালচার মিডিয়ায় ব্যবহৃত সল্ট"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-5",
+   "body": "Zoospore পাওয়া যায় কোন ছত্রাক (fungus)- এ?",
+   "options": [
+    "Saprolegnia",
+    "Aspergillus",
+    "Penicillium",
+    "Rhizopus"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-4",
+   "body": "কোন প্রোটিন উৎপাদনে অণুজীবের ভূমিকা আছে?",
+   "options": [
+    "মাছের প্রোটিন",
+    "উদ্ভিজ্জ প্রোটিন",
+    "প্রাণিজ প্রোটিন",
+    "সবগুলো"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "মুক্তা (Pearl) এর প্রধান উপাদান কোনটি?",
+   "options": [
+    "আরগোনাইট",
+    "পানি",
+    "কনকিওলিন",
+    "সোডিয়াম কার্বনেট"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "নিচের কোনটি সঠিক Genetic Code?",
+   "options": [
+    "UAP PAT GCA",
+    "AUG GUC CUA",
+    "AUG CUG DPAA",
+    "AAA GGC CRC"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-4",
+   "body": "গনোরিয়া রোগ সৃষ্টিকারী ব্যাকটেরিয়ার নাম কী?",
+   "options": [
+    "Neisseria gonorrhoeae",
+    "Treponema pallidum",
+    "Treponema gonorrhoeae",
+    "Neisseria palidum"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-2",
+   "body": "রুই মাছের আঁইশ (scale) কে কী বলে?",
+   "options": [
+    "টিনয়েড আঁইশ",
+    "প্লাকয়েড আঁইশ",
+    "সাইক্লয়েড আঁইশ",
+    "গ্যানয়েড আঁইশ"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "প্রোক্যারিওটিক (Prokaryotic) জীবের উদাহরণ হল-",
+   "options": [
+    "মস ও ফার্ন",
+    "ভাইরাস ও ব্যাকটেরিয়া",
+    "ব্যাকটেরিয়া ও শৈবাল",
+    "ব্যাকটেরিয়া ও সায়ানোব্যাকটেরিয়া"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-3",
+   "body": "কোনটি এনজাইম নয়?",
+   "options": [
+    "সেলুলোজ",
+    "পেকটিন",
+    "অ্যামাইলেজ",
+    "প্রোটিয়েজ"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-5",
+   "body": "আলুর বিলম্বিত ধ্বসা রোগ (Late blight of potato) হয় কোন ছত্রাক (fungus) দ্বারা?",
+   "options": [
+    "Penicillium camemberti",
+    "Phytophthora infestans",
+    "Helminthosporium oryzae",
+    "Mucor rouxiil"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "কোন গ্রন্থি (Gland) থেকে ইনসুলিন (Insulin) নিঃসৃত হয়?",
+   "options": [
+    "প্লীহা",
+    "যকৃত",
+    "অগ্ন্যাশয়",
+    "থাইরয়েড"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "নিচের কোনটি স্নায়ুর প্রেরক (Neurotransmitter)?",
+   "options": [
+    "গ্লুকাগন",
+    "ইনসুলিন",
+    "অ্যাসিটাইল কোলিন",
+    "প্লাজমা প্রোটিন"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-2",
+   "body": "প্রোফেজ-1 (Prophase-1) এর কোন উপপর্যায়ে ক্রসিং ওভার (crossing over) ঘটে?",
+   "options": [
+    "প্যাকাইটিন",
+    "জাইগোটিন",
+    "লেপ্টোটিন",
+    "ডিপ্লোটিন"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-11",
+   "body": "বাংলাদেশের প্রথম GM উদ্ভিদ কোনটি?",
+   "options": [
+    "Bt-ডাল",
+    "Bt-কলা",
+    "Bt-তুলা",
+    "Bt-বেগুন"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "স্পাইকলেট (Spikelet) পুষ্পবিন্যাস দেখা যায় কোন উদ্ভিদে?",
+   "options": [
+    "কাঁঠাল",
+    "আম",
+    "ধান",
+    "কলা"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-11",
+   "body": "নিচের কোনটিকে 'Molecular Scissors' বলা হয়?",
+   "options": [
+    "Restriction enzyme",
+    "Protease enzyme",
+    "Amylase enzyme",
+    "Ligase enzyme"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-11",
+   "body": "'Survival of the fittest' তত্ত্বের প্রবক্তা কে?",
+   "options": [
+    "Charles Darwin",
+    "Charles Morgan",
+    "Gregor Mendle",
+    "Lamerk"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-3",
+   "body": "'ভূত'-এর বিপরীত শব্দ-",
+   "options": [
+    "গোপন",
+    "মুক্ত",
+    "বর্তমান",
+    "ভবিষ্যত"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-3",
+   "body": "যে ব্যক্তির দু'হাত সমানে চলে-",
+   "options": [
+    "সব্যসাচী",
+    "দ্বিজ",
+    "দোহাতী",
+    "পরভর্তৃকা"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-2",
+   "body": "'জনতা' শব্দটি কোন জাতীয় অর্থদ্যোতকতা নির্দেশ করে?",
+   "options": [
+    "নামবাচকতা",
+    "ভাববাচকতা",
+    "জাতিবাচকতা",
+    "সমষ্টিবাচকতা"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-2",
+   "body": "দেশি শব্দ কোনটি?",
+   "options": [
+    "নেমন্তন্ন",
+    "চন্দ্র",
+    "ঢেঁকি",
+    "মাথা"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-3",
+   "body": "সাপের খোলসকে এককথায় কী বলে?",
+   "options": [
+    "নির্মোক",
+    "শ্লোক",
+    "অজিন",
+    "বালাম"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-2",
+   "body": "'সৌভাগ্য' শব্দটির সঠিক প্রকৃতি-প্রত্যয় কোনটি?",
+   "options": [
+    "সৌভগ+ষ্ণ্য",
+    "সুভগ+ষ্ণ",
+    "সুভগ+ষ্ণ্য",
+    "সৌভগ+ষ্ণ"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-2",
+   "body": "ধ্বনি নির্দেশক চিহ্নকে বলে-",
+   "options": [
+    "উপসর্গ",
+    "অক্ষর",
+    "বর্ণ",
+    "শব্দ"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-2",
+   "body": "বচন অর্থ কী?",
+   "options": [
+    "ক্রমের ধারণা",
+    "গণনার ধারণা",
+    "পরিমাপের ধারণা",
+    "সংখ্যার ধারণা"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-3",
+   "body": "কোন বানানগুচ্ছ অশুদ্ধ?",
+   "options": [
+    "মন্ত্রিত্ব, বৃহস্পতি, অস্তিত্ব",
+    "ব্যবসা, সায়াহ্ন, পূর্বাহ্ন",
+    "দ্বন্দ্ব, রন্ধ্র, পণ্ড",
+    "মূর্খ, মুখ্য, সূক্ষ্ম"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-2",
+   "body": "'যত গর্জে তত বর্ষে না।' এ বাক্যটি কিসের উদাহরণ?",
+   "options": [
+    "নির্ধারক বিশেষণ",
+    "বিশেষ্যের বিশেষণ",
+    "ক্রিয়া বিশেষণ",
+    "সাপেক্ষ সর্বনাম"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-1",
+   "body": "'পাঞ্জেরি' শব্দের রূপকার্থ-",
+   "options": [
+    "আলোকবর্তিকা",
+    "দেশ",
+    "নেতা",
+    "জাহাজের মাস্তুল"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-1",
+   "body": "\"তার বাগানের বড় শখ ছিল, যদিও আজ পর্যন্ত তা কল্পনাতেই পুষ্পিত হয়েছে।\" উক্তিটি কোন গল্পের?",
+   "options": [
+    "বিলাসী",
+    "হৈমন্তী",
+    "একটি তুলসী গাছের কাহিনী",
+    "সৌদামিনী মালো"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-2",
+   "body": "'অহরহ'-এর সন্ধিবিচ্ছেদ কোনটি?",
+   "options": [
+    "অহঃ+অহঃ",
+    "অহঃ+অহ",
+    "অহঃ+রহ",
+    "অহর+হ"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-2",
+   "body": "'ছিঃ ছিঃ তার সাথে পারলে না।' বাক্যটি কি অর্থে ব্যবহৃত?",
+   "options": [
+    "দুঃখ",
+    "ধিক্কার",
+    "ঘৃণা",
+    "লজ্জা"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-2",
+   "body": "'মিছা' শব্দটির ধ্বনি পরিবর্তনের সূত্র কোনটি?",
+   "options": [
+    "ব্যঞ্জন বিপর্যয়",
+    "অন্তস্বরাগম",
+    "স্বরসংগতি",
+    "সমীভবন"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-2",
+   "body": "'চন্দ্রবিন্দু' আসলে পরিবর্তিত রূপ-",
+   "options": [
+    "আনুনাসিক ধ্বনির",
+    "সর্বনামের",
+    "ঘর্ষণ বর্ণের",
+    "বর্গীয় বর্ণের"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-1",
+   "body": "'লালসালু' উপন্যাসটি কোন ভাষায় অনূদিত হয়?",
+   "options": [
+    "জার্মানি ও ইংরেজি",
+    "ইংরেজি ও ফরাসি",
+    "শুধু ফরাসি",
+    "কোনটিই নয়"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-1",
+   "body": "আঠারো বছর বয়সীর প্রাণ কেমন?",
+   "options": [
+    "তীব্র আর প্রখর",
+    "অভিজ্ঞতাসম্পন্ন",
+    "বিদ্রোহী ও প্রতিবাদী",
+    "অসামাজিকতায় পূর্ণ"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-3",
+   "body": "Read the passage and answer: Conflict is a normal part of any healthy relationship. After all, two people cannot be expected to agree on everything all the time. Learning how to deal with conflict rather than avoiding it is crucial. When conflict is mismanaged, it can cause great harm to a relationship, but when handled in a respectful, positive way, conflict provides an opportunity to strengthen the bond between two people. By learning skills for conflict resolution, you can keep your personal and professional relationship strong and growing. To resolve conflict successfully remember the following: Listen for what is felt as well as said; Make conflict resolution the priority rather than winning or being right; Focus on the present; Be willing to forgive.\n\nWhat does the passage highlight?",
+   "options": [
+    "conflict is very Bad.",
+    "Conflict does a great harm to our relationship.",
+    "Conflict is to be avoided anyhow.",
+    "Conflict is to be resolved successfully."
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-3",
+   "body": "Read the passage and answer: Conflict is a normal part of any healthy relationship. After all, two people cannot be expected to agree on everything all the time. Learning how to deal with conflict rather than avoiding it is crucial. When conflict is mismanaged, it can cause great harm to a relationship, but when handled in a respectful, positive way, conflict provides an opportunity to strengthen the bond between two people. By learning skills for conflict resolution, you can keep your personal and professional relationship strong and growing. To resolve conflict successfully remember the following: Listen for what is felt as well as said; Make conflict resolution the priority rather than winning or being right; Focus on the present; Be willing to forgive.\n\nWhat is to be avoided in conflict resolution?",
+   "options": [
+    "forgiving attitude",
+    "winning attitude",
+    "focusing on the present",
+    "listening to what the opposition says"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-3",
+   "body": "Read the passage and answer: Conflict is a normal part of any healthy relationship. After all, two people cannot be expected to agree on everything all the time. Learning how to deal with conflict rather than avoiding it is crucial. When conflict is mismanaged, it can cause great harm to a relationship, but when handled in a respectful, positive way, conflict provides an opportunity to strengthen the bond between two people. By learning skills for conflict resolution, you can keep your personal and professional relationship strong and growing. To resolve conflict successfully remember the following: Listen for what is felt as well as said; Make conflict resolution the priority rather than winning or being right; Focus on the present; Be willing to forgive.\n\nHow many tips are given here for conflict resolution?",
+   "options": [
+    "five",
+    "four",
+    "three",
+    "six"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-3",
+   "body": "Read the passage and answer: Conflict is a normal part of any healthy relationship. After all, two people cannot be expected to agree on everything all the time. Learning how to deal with conflict rather than avoiding it is crucial. When conflict is mismanaged, it can cause great harm to a relationship, but when handled in a respectful, positive way, conflict provides an opportunity to strengthen the bond between two people. By learning skills for conflict resolution, you can keep your personal and professional relationship strong and growing. To resolve conflict successfully remember the following: Listen for what is felt as well as said; Make conflict resolution the priority rather than winning or being right; Focus on the present; Be willing to forgive.\n\nWhat is not true according to the passage?",
+   "options": [
+    "Conflict is a curse in human relationship",
+    "Two persons may think differently",
+    "Conflict can be managed properly",
+    "Conflict can make our relationship stronger"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-3",
+   "body": "Read the passage and answer: Conflict is a normal part of any healthy relationship. After all, two people cannot be expected to agree on everything all the time. Learning how to deal with conflict rather than avoiding it is crucial. When conflict is mismanaged, it can cause great harm to a relationship, but when handled in a respectful, positive way, conflict provides an opportunity to strengthen the bond between two people. By learning skills for conflict resolution, you can keep your personal and professional relationship strong and growing. To resolve conflict successfully remember the following: Listen for what is felt as well as said; Make conflict resolution the priority rather than winning or being right; Focus on the present; Be willing to forgive.\n\nWhat happens when conflict is not handled properly?",
+   "options": [
+    "It provides an opportunity to build our relationship.",
+    "It strengthens the bond of relationship.",
+    "It damages the bond of relationship.",
+    "It keeps no influence on our relationship."
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Mita Ahmed, a Dhaka resident, when shopping. She is 30, and has lived at 23/2 College Road since 1992. Mita ____ to Rifat Ahmed for seven years.",
+   "options": [
+    "married",
+    "is married",
+    "has been married",
+    "was married"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "____ rainfall has raised water levels of rivers across many districts in the southern part of Bangladesh.",
+   "options": [
+    "Episodic",
+    "Sporadic",
+    "Incessant",
+    "Periodic"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "He thinks reading a newspaper is a ____ waste of money.",
+   "options": [
+    "mere",
+    "complete",
+    "only",
+    "plain"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "The synonym of the word Tyranny is –",
+   "options": [
+    "typical",
+    "thoughtful",
+    "democratic",
+    "dictatorship"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "A 79 year-old man ____ on Saturday while driving his brand new Toyata.",
+   "options": [
+    "had been slightly injured",
+    "was slightly injured",
+    "slightly injured",
+    "had slightly injured"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Choose the correct sentence.",
+   "options": [
+    "Every language has its own collection about wise saying.",
+    "Every language has his own collection of wise sayings.",
+    "Every language has its own collection of wise sayings.",
+    "Every language has its own collection of wise saying."
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "You can't predict everything. Often things don't ____ as you expect.",
+   "options": [
+    "work out",
+    "break out",
+    "make out",
+    "get out"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "The correct translation of 'আর কে কে ওখানে উপস্থিত ছিল?'",
+   "options": [
+    "Who have been present there?",
+    "Who were present there?",
+    "Who else were present there?",
+    "Whom else were present there?"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "Yesterday he had a ____ from a serious accident.",
+   "options": [
+    "danger",
+    "chance",
+    "narrow escape",
+    "possibility"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "The phrase 'stand out' means-",
+   "options": [
+    "to be noticable by being exceptional",
+    "to stand erect",
+    "to sit properly",
+    "to kick out"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Choose the indirect speech of the following: He said, \"Would that I were rich\".",
+   "options": [
+    "He wished he would be rich",
+    "He said that he were rich",
+    "He wished that he had been rich",
+    "He said would that he were rich"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Choose the simple form of the sentence: If you help me, I will help you.",
+   "options": [
+    "In case of your helping me, I will help you",
+    "In case you help me, I will help you",
+    "By your help, I will help you",
+    "Despite your help, I will help you"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "The idiom 'a hot potato' means-",
+   "options": [
+    "a current issue",
+    "a potato just banked",
+    "a burnt potato",
+    "an old issue"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  }
+ ]
+}
