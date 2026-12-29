@@ -229,16 +229,22 @@ const factsOf = u => h('div', { class: 'facts' }, u.session ? h('span', { class:
   h('span', { class: 'badge gray' }, `সঠিকে +${bnNum(fmtMarks(u.mark))}`), h('span', { class: 'badge gray' }, u.neg ? `ভুলে −${bnNum(fmtMarks(u.neg))}` : 'ভুলে কাটা নেই'));
 // A paper where the candidate answers only some subjects, as in the real exam: the fixed ones plus `choose` of `from` (at least one of `need`).
 const names = ks => ks.map(k => SUBJECTS[k]).join(', ');
-const ruleLine = p => `${names(p.must || [])} বাধ্যতামূলক; ${names(p.from)} থেকে ${bnNum(p.choose)}টি${p.need ? ` (${names(p.need)} থেকে অন্তত একটি)` : ''} · প্রতি প্রশ্নে ${bnNum(fmtMarks(p.mark))} · ${p.neg ? `ভুলে −${bnNum(fmtMarks(p.neg))}` : 'ভুলে কাটা নেই'} · ${bnNum(p.min)} মিনিট`;
+// `groups` (as in old JnU papers): one subject from each group, e.g. [['math','bio'], ['ban','eng']].
+const ruleLine = p => `${names(p.must || [])} বাধ্যতামূলক; ${p.groups ? p.groups.map(g => `${g.map(k => SUBJECTS[k]).join(' বা ')} থেকে ১টি`).join(', ') : `${names(p.from)} থেকে ${bnNum(p.choose)}টি${p.need ? ` (${names(p.need)} থেকে অন্তত একটি)` : ''}`} · প্রতি প্রশ্নে ${bnNum(fmtMarks(p.mark))} · ${p.neg ? `ভুলে −${bnNum(fmtMarks(p.neg))}` : 'ভুলে কাটা নেই'} · ${bnNum(p.min)} মিনিট`;
 function chooseSubjects(p) {
   return new Promise(ok => {
     const key = p.from.join(','), got = new Set((pref.pickSet?.[key] || []).filter(x => p.from.includes(x)).slice(0, p.choose));
     let answer = null;
-    const valid = () => got.size === p.choose && (!p.need || p.need.some(x => got.has(x)));
+    const groupOf = k => p.groups?.find(g => g.includes(k));
+    if (p.groups) [...got].forEach(k => { if (!groupOf(k) || [...got].filter(x => groupOf(x) === groupOf(k)).length > 1) got.delete(k); });
+    const valid = () => p.groups ? p.groups.every(g => g.filter(k => got.has(k)).length === 1)
+      : got.size === p.choose && (!p.need || p.need.some(x => got.has(x)));
     const go = h('button', { class: 'btn', onclick: () => { answer = [...(p.must || []), ...got]; pref.pickSet = { ...(pref.pickSet || {}), [key]: [...got] }; keep(); close(); } }, 'শুরু');
     const paint = () => { go.disabled = !valid(); box.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', got.has(c.dataset.k))); };
     const box = h('div', { class: 'chips' }, ...p.from.map(k => h('button', { class: 'chip', dataset: { k }, onclick: () => {
-      if (got.has(k)) got.delete(k); else { if (got.size >= p.choose) got.delete([...got][0]); got.add(k); }
+      if (got.has(k)) got.delete(k);
+      else if (p.groups) { groupOf(k)?.forEach(x => got.delete(x)); got.add(k); }
+      else { if (got.size >= p.choose) got.delete([...got][0]); got.add(k); }
       paint();
     } }, SUBJECTS[k])));
     const close = sheet(h('div', {}, h('h3', {}, 'বিষয় বেছে নিন'),

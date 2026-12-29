@@ -1,0 +1,1446 @@
+{
+ "set": {
+  "id": "jnu-a-1718-en",
+  "uni": "jnu",
+  "unit": "A",
+  "year": 2017,
+  "label": "JnU A Unit 2017-18",
+  "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key",
+  "origin": "past",
+  "live": true,
+  "pattern": {
+   "mark": 1,
+   "neg": 0,
+   "min": 60,
+   "of": 72,
+   "must": [
+    "phy",
+    "chem"
+   ],
+   "choose": 2,
+   "from": [
+    "math",
+    "bio",
+    "ban",
+    "eng"
+   ],
+   "groups": [
+    [
+     "math",
+     "bio"
+    ],
+    [
+     "ban",
+     "eng"
+    ]
+   ],
+   "lang": "en"
+  }
+ },
+ "questions": [
+  {
+   "subject": "phy",
+   "chapter": "p1-2",
+   "body": "For what value of m will A⃗ = 2î + mĵ − 5k̂ and B⃗ = 3î + 3ĵ − 3k̂ be perpendicular to each other?",
+   "options": [
+    "3",
+    "−7",
+    "5",
+    "None of these"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "A bullet of mass 5 g is fired at 300 ms⁻¹ from a gun of mass 6 kg. The recoil velocity of the gun is-",
+   "options": [
+    "0.25 ms⁻¹",
+    "0.5 ms⁻¹",
+    "1.0 ms⁻¹",
+    "2.0 ms⁻¹"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-6",
+   "body": "The critical angle between air and diamond is 25°. What is the refractive index of diamond?",
+   "options": [
+    "2",
+    "2.5",
+    "2.546",
+    "2.366"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "The radius of gyration of a solid cylinder of mass M and radius r about its own axis is-",
+   "options": [
+    "r/√12",
+    "r/√2",
+    "r²",
+    "None of these"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-4",
+   "body": "The Earth's magnetic field at a place is 50 μT. If the dip is 30°, what is the vertical component of the Earth's magnetic field there?",
+   "options": [
+    "43.3 μT",
+    "45 μT",
+    "25 μT",
+    "35 μT"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-9",
+   "body": "What is the spin of a neutrino?",
+   "options": [
+    "1/2",
+    "1",
+    "0",
+    "2"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-9",
+   "body": "The equation of a progressive wave is y = 0.1 sin(100πt − 20πx/17). What is its frequency?",
+   "options": [
+    "50 Hz",
+    "100 Hz",
+    "50π Hz",
+    "100π Hz"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-8",
+   "body": "The maximum kinetic energy of a body in simple harmonic motion is given by-",
+   "options": [
+    "E = ½kA²",
+    "E = ½mω²A²",
+    "Both A and B",
+    "None of these"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "body": "A rifle bullet can just pierce one plank. If the speed of the bullet is doubled, how many such planks can it pierce?",
+   "options": [
+    "2",
+    "20",
+    "16",
+    "4"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-4",
+   "body": "A charge moving with velocity v⃗ in a magnetic field B⃗ feels a magnetic force-",
+   "options": [
+    "F⃗ = qE⃗",
+    "F⃗ = q(v⃗ × B⃗)",
+    "F⃗ = q(E⃗ + v⃗ × B⃗)",
+    "F⃗ = E⃗/q"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-9",
+   "body": "On the bel scale, the lowest limit of sound intensity level is-",
+   "options": [
+    "−10 bel",
+    "−12 bel",
+    "0 bel",
+    "−15 bel"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-9",
+   "body": "If the symbol of the aluminium nucleus is ²⁷₁₃Al, how many neutrons does it have?",
+   "options": [
+    "14",
+    "13",
+    "27",
+    "7"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "Which is true for the change of entropy in a reversible process?",
+   "options": [
+    "ΔS > 0",
+    "ΔS < 0",
+    "ΔS = 0",
+    "ΔS ≥ 0"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-8",
+   "body": "If the mass of the bob of a simple pendulum of fixed length is made 3 times smaller, its time period will-",
+   "options": [
+    "decrease 3 times",
+    "increase 3 times",
+    "increase 9 times",
+    "stay the same"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-5",
+   "body": "The turns in the secondary coils of two transformers are in the ratio 1:4. What will be the ratio of the currents through them?",
+   "options": [
+    "1:2",
+    "4:1",
+    "1:4",
+    "2:1"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-7",
+   "body": "What is the dimension of Poisson's ratio?",
+   "options": [
+    "[ML⁻¹T⁻²]",
+    "[MLT⁻²]",
+    "[ML⁻¹T⁻¹]",
+    "None of these"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-9",
+   "body": "If the phase difference between two points of a wave is π/4, the path difference will be-",
+   "options": [
+    "λ/4",
+    "λ/2",
+    "λ/8",
+    "λ"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-11",
+   "body": "As a white dwarf slowly cools, it stops shining and turns into a ______.",
+   "options": [
+    "black dwarf",
+    "red giant",
+    "supernova",
+    "neutron star"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "The electronic configuration of copper is-",
+   "options": [
+    "[Ne]3s²",
+    "[Ne]3d¹⁰4s²",
+    "[Ar]3d¹⁰4s¹",
+    "[Ar]3d⁹4s²"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "If the concentration of an alkaline solution is 8.2 × 10⁻⁴ mol L⁻¹, what is the pH of the solution?",
+   "options": [
+    "10.9",
+    "10.5",
+    "11.5",
+    "11.9"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "What is the formula of Freon-12 gas?",
+   "options": [
+    "CF₃Cl",
+    "CCl₃F",
+    "CCl₂F₂",
+    "F₂ClC − CClF₂"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "How does the acidic character change as the value of pKₐ increases?",
+   "options": [
+    "Acidity decreases",
+    "Basicity decreases",
+    "Acidity increases",
+    "No change"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "What type of hybridisation does the central atom of H₂SO₄ have?",
+   "options": [
+    "sp²",
+    "sp³",
+    "sp³d",
+    "sp³d²"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "If a compound has 4 chiral centres, how many isomers are possible?",
+   "options": [
+    "4",
+    "8",
+    "32",
+    "16"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "Which method is used to separate and purify organic compounds?",
+   "options": [
+    "Chromatography",
+    "Sublimation",
+    "Chemical method",
+    "Extraction"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "What is the concentration of a 6.3% oxalic acid (COOH)₂ solution in molarity?",
+   "options": [
+    "0.20M",
+    "0.025M",
+    "0.50M",
+    "0.25M"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "For which of the following ions is the second ionisation energy the highest?",
+   "options": [
+    "Na⁺",
+    "Li⁺",
+    "K⁺",
+    "Rb⁺"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "What is the bond energy of the O-O bond?",
+   "options": [
+    "146 kJ mol⁻¹",
+    "345 kJ mol⁻¹",
+    "145 kJ mol⁻¹",
+    "None of these"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-5",
+   "body": "The preservative used to keep bread is-",
+   "options": [
+    "EDTA",
+    "Sodium benzoate",
+    "Potassium sorbate",
+    "Calcium propionate"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "Which of the following is not a stable fundamental particle of the atom?",
+   "options": [
+    "Electron",
+    "Meson",
+    "Deuteron",
+    "Proton"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which polymer is used to make non-stick coatings?",
+   "options": [
+    "Polytetrafluoroethene",
+    "Melamine",
+    "Polystyrene",
+    "Meladur"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "What kind of compound is hydrogen chloride?",
+   "options": [
+    "Gas",
+    "Liquid",
+    "Solid",
+    "Mixture"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "The oxidation numbers of vanadium in VO²⁺ and VO₂⁺ are respectively-",
+   "options": [
+    "+4, +5",
+    "+2, +1",
+    "+5, +5",
+    "None of these"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "What is the wavelength of red light?",
+   "options": [
+    "500-570 nm",
+    "590-620 nm",
+    "620-760 nm",
+    "None of these"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "Which of the following elements gives no colour in the flame test?",
+   "options": [
+    "Na",
+    "Ca",
+    "Cs",
+    "Mg"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which of the following is a nucleophile?",
+   "options": [
+    "NO₂⁺",
+    "NH₃",
+    "BF₃",
+    "H⁺"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-1",
+   "body": "Which is the solution of the inequality |3x − 2| ≤ 1?",
+   "options": [
+    "x > 1",
+    "x ≤ 2 or 1/2 ≤ x",
+    "1/3 ≤ x ≤ 1",
+    "x ≤ 3 or x > 1"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-5",
+   "body": "In how many ways can the letters of the word JAGANNATH be arranged so that the two N's always stay in their original places?",
+   "options": [
+    "7!",
+    "7!/3!",
+    "7!/2!",
+    "9!/(2!3!)"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-7",
+   "body": "If n is an integer, the general solution of cosθ = 0 is-",
+   "options": [
+    "θ = nπ",
+    "θ = (2n + 1)π/2",
+    "θ = nπ + (−1)ⁿα",
+    "θ = 2nπ"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-4",
+   "body": "What is the radius of the circle x² + y² + 2x + 2y − 7 = 0?",
+   "options": [
+    "3",
+    "±3",
+    "9",
+    "−7"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-6",
+   "body": "What is the eccentricity of the ellipse 3x² + 4y² = 12?",
+   "options": [
+    "1/4",
+    "3/4",
+    "√3/2",
+    "1/2"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-5",
+   "body": "Which term is free of x in the expansion of $\\left(2x^3+\\dfrac{1}{6x}\\right)^{12}$?",
+   "options": [
+    "7th",
+    "8th",
+    "10th",
+    "9th"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-9",
+   "body": "A body is thrown with initial velocity 32 ft/sec at 15° to the ground. What will be its horizontal range?",
+   "options": [
+    "16 ft",
+    "16√3 ft",
+    "32 ft",
+    "32√3 ft"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-1",
+   "body": "If $A=\\begin{bmatrix}9&4\\\\6&3\\end{bmatrix}$, then A.(Adj A) = ? where Adj A is the adjoint matrix of A.",
+   "options": [
+    "$\\begin{bmatrix}3&-4\\\\-6&9\\end{bmatrix}$",
+    "$\\begin{bmatrix}3&0\\\\0&3\\end{bmatrix}$",
+    "$\\dfrac{1}{3}\\begin{bmatrix}3&-4\\\\-6&9\\end{bmatrix}$",
+    "$\\begin{bmatrix}1&0\\\\0&1\\end{bmatrix}$"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-10",
+   "body": "What is the area of the region bounded by y = −|x|, the x-axis and the line y = −4?",
+   "options": [
+    "8 sq. unit",
+    "0 sq. unit",
+    "16 sq. unit",
+    "32 sq. unit"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-3",
+   "body": "The square root of −2i is-",
+   "options": [
+    "±(2 − i)",
+    "±(1 − 2i)",
+    "±(1 + i)",
+    "±(1 − i)"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "In what ratio does the x-axis divide the line segment joining the points (1, 5) and (3, 2)?",
+   "options": [
+    "Internally in 5:2",
+    "Externally in 5:2",
+    "Internally in 2:5",
+    "Externally in 2:5"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-9",
+   "body": "What is the value of $\\displaystyle\\lim_{x\\to -4}\\left(\\frac{x+4}{x^2+2x-8}\\right)$?",
+   "options": [
+    "0",
+    "−1/6",
+    "1/2",
+    "∞"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-8",
+   "body": "The angle between two equal velocities is α and the resultant makes an angle θ with either velocity. What is θ?",
+   "options": [
+    "α/3",
+    "α",
+    "α/2",
+    "2α"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-5",
+   "body": "ⁿCᵣ + ⁿCᵣ₋₁ = ?",
+   "options": [
+    "²ⁿCᵣ",
+    "ⁿC₂ᵣ",
+    "²ⁿCᵣ₋₁",
+    "ⁿ⁺¹Cᵣ"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-7",
+   "body": "The value of tan 17° + tan 28° + tan 17° tan 28° is-",
+   "options": [
+    "1",
+    "−1",
+    "√3",
+    "1/√3"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-8",
+   "body": "If f(x) = x² + 3x + 1 and g(x) = 2x − 3, then gof(x) equals-",
+   "options": [
+    "2x² + 4x − 1",
+    "2x² + 6x − 2",
+    "2x² + 6x − 1",
+    "2x² − 4x + 6"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "The equation of the line through (1, 2) parallel to the line 3x − 4y + 8 = 0 is-",
+   "options": [
+    "3x − 4y + 5 = 0",
+    "3x − 4y + 7 = 0",
+    "3x − 4y − 5 = 0",
+    "3x − 4y − 7 = 0"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-10",
+   "body": "If two dice are thrown together, what is the probability that they show different numbers?",
+   "options": [
+    "1/6",
+    "5/6",
+    "1/36",
+    "5/36"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-5",
+   "body": "Which of these contains chlorophyll?",
+   "options": [
+    "Penicillium",
+    "Virus",
+    "Lichen",
+    "Lactobacillus"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "The scientific name of sugarcane is-",
+   "options": [
+    "Zea mays",
+    "Triticum aestivum",
+    "Pisum sativum",
+    "Saccharum officinarum"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-8",
+   "body": "Which plant has no xylem vessels?",
+   "options": [
+    "Mango",
+    "Jackfruit",
+    "Teak",
+    "Pine"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-3",
+   "body": "What kind of substance is valine?",
+   "options": [
+    "Carbohydrate",
+    "Amino acid",
+    "Lipid",
+    "Enzyme"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-5",
+   "body": "What is the umbrella-like part of Agaricus called?",
+   "options": [
+    "Mycelium",
+    "Stipe",
+    "Rhizomorph",
+    "Pileus"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-11",
+   "body": "How many pairs of chromosomes are responsible for sex determination?",
+   "options": [
+    "22 pairs",
+    "23 pairs",
+    "1 pair",
+    "24 pairs"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-3",
+   "body": "Which is the start codon?",
+   "options": [
+    "AUG",
+    "UAG",
+    "UGA",
+    "UAA"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-11",
+   "body": "Which hormone can be made through biotechnology?",
+   "options": [
+    "somatotropin",
+    "gibberellin",
+    "cytokinine",
+    "auxin"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-8",
+   "body": "What kind of tissue is jute fibre?",
+   "options": [
+    "Apical meristem",
+    "Primary xylem tissue",
+    "Secondary xylem tissue",
+    "Secondary phloem tissue"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "Which part produces the sense of hearing?",
+   "options": [
+    "Sacculus",
+    "Utriculus",
+    "Malleus",
+    "Stapes"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-11",
+   "body": "Which of the following happens in reverse transcription?",
+   "options": [
+    "mRNA → cDNA",
+    "mRNA → DNA",
+    "DNA → mRNA",
+    "cDNA → mRNA"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-6",
+   "body": "Which hormone controls the level of sodium in blood plasma?",
+   "options": [
+    "Oestrogen",
+    "Aldosterone",
+    "Testosterone",
+    "Progesterone"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "body": "Which is not a place where red blood cells are formed?",
+   "options": [
+    "Bone marrow",
+    "Heart",
+    "Liver",
+    "Spleen"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-5",
+   "body": "What are the motile reproductive cells of fungi called?",
+   "options": [
+    "Coenocyte",
+    "Zoospore",
+    "Endospore",
+    "Conidiospore"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "body": "Which is harmful when present in large amounts in the blood?",
+   "options": [
+    "LDL",
+    "HDL",
+    "DBL",
+    "LDH"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-6",
+   "body": "Which ion is an important part of body fluids?",
+   "options": [
+    "K⁺",
+    "N⁺",
+    "Na⁺",
+    "Ca²⁺"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "body": "Which substance prevents blood from clotting inside blood vessels?",
+   "options": [
+    "Thromboplastin",
+    "Heparin",
+    "Thrombin",
+    "Fibrin"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-4",
+   "body": "Which causes dengue?",
+   "options": [
+    "Hepadnavirus",
+    "Flavivirus",
+    "Entero virus",
+    "Rubella virus"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-1",
+   "body": "'একটি পতিত আত্মাকে অন্ধকার হইতে আলোকে আনিয়াছি।'- 'বিড়াল' প্রবন্ধে এই 'পতিত আত্মা' বলতে কাকে বুঝানো হয়েছে?",
+   "options": [
+    "কমলাকান্ত",
+    "মার্জার",
+    "প্রসন্ন গোয়ালিনী",
+    "নেপোলিয়ন"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-1",
+   "body": "'রেইনকোট' গল্পের কথক কে?",
+   "options": [
+    "নুরুল হুদা",
+    "আব্দুস সাত্তার মৃধা",
+    "ড. আফাজ আহমদ",
+    "মিন্টু"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-1",
+   "body": "'চাষার দুক্ষু' প্রবন্ধে নারীদের অলংকার বলতে কোনটিকে বুঝানো হয়েছে?",
+   "options": [
+    "টেকো",
+    "পৈছা",
+    "এন্ডি",
+    "কৌপীন"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-1",
+   "body": "বঙ্গবন্ধুকে খুবই ভালোবাসত এবং শ্রদ্ধা করত কে?",
+   "options": [
+    "সুপারিনটেনডেন্ট",
+    "ডেপুটি কমিশনার",
+    "সুবেদার",
+    "জেল সুপার"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-2",
+   "body": "'উত্থাপন' শব্দটির সন্ধিবিচ্ছেদ করলে পাই-",
+   "options": [
+    "উৎ + থাপন",
+    "উঃ + স্থাপন",
+    "উ + স্থাপন",
+    "উৎ + স্থাপন"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-2",
+   "body": "'অধ্যক্ষ মহোদয় তার দরখাস্ত গ্রহণ করেননি'। এ বাক্যের 'দরখাস্ত' শব্দটি-",
+   "options": [
+    "উপসর্গযুক্ত",
+    "প্রত্যয়যুক্ত",
+    "বিভক্তিযুক্ত",
+    "অনুসর্গযুক্ত"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-1",
+   "body": "পাশ্চাত্যে জাদুঘরতত্ত্ব কী হিসেবে বিকশিত?",
+   "options": [
+    "সংরক্ষণের নৈপুণ্যের বিষয়",
+    "প্রদর্শনীয় বিষয়",
+    "স্বতন্ত্র বিদ্যায়তনিক বিষয়",
+    "সংগ্রহের বিষয়"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-1",
+   "body": "'মাসি-পিসি' গল্পে জোতদারদের মধ্যে কোন বৈশিষ্ট্যের প্রকাশ পেয়েছে?",
+   "options": [
+    "আত্মত্যাগ",
+    "উদারতা",
+    "লালসা",
+    "হিংস্রতা"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-1",
+   "body": "'বিভীষণের প্রতি মেঘনাদ' বাক্যাংশটুকু 'মেঘনাদবধ কাব্যের' কোন সর্গ থেকে নেয়া হয়েছে?",
+   "options": [
+    "প্রেতপুরী",
+    "অভিষেকো",
+    "বধো",
+    "সংস্ক্রিয়া"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-3",
+   "body": "'শিক্ষা বিরতি' শব্দটির ইংরেজি পরিভাষা কী?",
+   "options": [
+    "Break in education",
+    "Break of study",
+    "Break in service",
+    "Gap of study"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-2",
+   "body": "'শহুরে' শব্দের সঠিক প্রকৃতি প্রত্যয় কোনটি?",
+   "options": [
+    "শহর + উরে",
+    "শহুর + এ",
+    "শহর + উয়া",
+    "শহর + ইয়া"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-1",
+   "body": "'পা সবুজ, নখ তীব্র লাল' পঙ্‌ক্তির অন্তরালে কী আছে?",
+   "options": [
+    "নখ ও পায়ের চিত্র",
+    "প্রকৃতির চিত্র",
+    "বাংলার মানচিত্র",
+    "বাংলাদেশের পতাকার রং"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-1",
+   "body": "'অপরিচিতা' গল্পে নায়কের বয়স কত বলে উল্লেখ আছে?",
+   "options": [
+    "আটাশ বছর",
+    "ছাব্বিশ বছর",
+    "পঁচিশ বছর",
+    "সাতাশ বছর"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-3",
+   "body": "নিম্নের কোন বানানগুচ্ছ সঠিক?",
+   "options": [
+    "উত্যক্ত, চাপল্য",
+    "মুখচ্ছবি, নির্দোষ",
+    "সৌজন্যতা, উৎকর্ষ",
+    "পৌরুষত্ব, পরিত্যাজ্য"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-1",
+   "body": "'ঐকতান' কবিতার মূলসুর –",
+   "options": [
+    "অপূর্ণতার স্বতঃস্ফূর্ত স্বীকারোক্তি",
+    "অনাগত ভবিষ্যতের চিন্তা",
+    "মৃত্তিকার সংলগ্ন জীবন",
+    "সংসারের এগিয়ে চলা"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-2",
+   "body": "'প্রত্যহ' শব্দটি কোন সমাস?",
+   "options": [
+    "উপমান",
+    "নিত্য",
+    "প্রাদি",
+    "উপমিত"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-1",
+   "body": "'রক্তে আমার অনাদি অস্থি' কবিতায় কয়টি নদী উল্লেখ করা হয়েছে?",
+   "options": [
+    "তিনটি",
+    "চারটি",
+    "পাঁচটি",
+    "ছয়টি"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-3",
+   "body": "'কুলকাঠের আগুন' বাগধারার অর্থ–",
+   "options": [
+    "সংসারে অশান্তি",
+    "অকেজো",
+    "দীর্ঘস্থায়ী মনোকষ্ট",
+    "স্বল্পকালীন উত্তেজনা"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-3",
+   "body": "Read the passage and answer: Throughout the seventeenth and early eighteenth centuries there were frequent attempts made to develop a universal language. Such efforts, which were by no means limited to single country, had three major goals. There was a need for an auxiliary language, such as Latin had been, to expedite exchanges of various kinds: scientific, political, commercial. There was a need for a 'universal character', that would provide a simplified rigorous set of symbols capable of expressing all actual and possible knowledge and above all, it was felt, a truly universal language would itself be an instrument of discovery and verification.\n\nWhich of the following statement is not correct?",
+   "options": [
+    "Many countries were trying to develop universal language.",
+    "Latin helped to progress the exchanges of various kinds.",
+    "Universal language is helpful for discovery and verification.",
+    "There was not such reason for developing a universal language."
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-3",
+   "body": "Read the passage and answer: Throughout the seventeenth and early eighteenth centuries there were frequent attempts made to develop a universal language. Such efforts, which were by no means limited to single country, had three major goals. There was a need for an auxiliary language, such as Latin had been, to expedite exchanges of various kinds: scientific, political, commercial. There was a need for a 'universal character', that would provide a simplified rigorous set of symbols capable of expressing all actual and possible knowledge and above all, it was felt, a truly universal language would itself be an instrument of discovery and verification.\n\nLatin was a ______ language.",
+   "options": [
+    "primary",
+    "supplementary",
+    "advanced",
+    "basic"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-3",
+   "body": "Read the passage and answer: Throughout the seventeenth and early eighteenth centuries there were frequent attempts made to develop a universal language. Such efforts, which were by no means limited to single country, had three major goals. There was a need for an auxiliary language, such as Latin had been, to expedite exchanges of various kinds: scientific, political, commercial. There was a need for a 'universal character', that would provide a simplified rigorous set of symbols capable of expressing all actual and possible knowledge and above all, it was felt, a truly universal language would itself be an instrument of discovery and verification.\n\nA universal language has several ______.",
+   "options": [
+    "aspects",
+    "purposes",
+    "places",
+    "origins"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-3",
+   "body": "Read the passage and answer: Throughout the seventeenth and early eighteenth centuries there were frequent attempts made to develop a universal language. Such efforts, which were by no means limited to single country, had three major goals. There was a need for an auxiliary language, such as Latin had been, to expedite exchanges of various kinds: scientific, political, commercial. There was a need for a 'universal character', that would provide a simplified rigorous set of symbols capable of expressing all actual and possible knowledge and above all, it was felt, a truly universal language would itself be an instrument of discovery and verification.\n\nWhat does the word 'expedite' mean?",
+   "options": [
+    "to quicken",
+    "to cease",
+    "to hinder",
+    "to retard"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-3",
+   "body": "Read the passage and answer: Throughout the seventeenth and early eighteenth centuries there were frequent attempts made to develop a universal language. Such efforts, which were by no means limited to single country, had three major goals. There was a need for an auxiliary language, such as Latin had been, to expedite exchanges of various kinds: scientific, political, commercial. There was a need for a 'universal character', that would provide a simplified rigorous set of symbols capable of expressing all actual and possible knowledge and above all, it was felt, a truly universal language would itself be an instrument of discovery and verification.\n\nPolitical exchanges were ______ by Latin.",
+   "options": [
+    "accelerated",
+    "barred",
+    "hampered",
+    "procrastinated"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "If it rains, the match will be postponed. The type of this sentence is –",
+   "options": [
+    "complex",
+    "simple",
+    "negative",
+    "compound"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "In fear of ______, he escaped elsewhere.",
+   "options": [
+    "arresting",
+    "arrested",
+    "having arrested",
+    "being arrested"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "What he said is important. [Identify the clause: \"What he said\"]",
+   "options": [
+    "Adverb clause",
+    "Adjective clause",
+    "Noun clause",
+    "Main clause"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "The synonym of \"futile\" is —",
+   "options": [
+    "Fruitless",
+    "Vain",
+    "Trifling",
+    "Useless"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "The word 'savagery' is closest in meaning to –",
+   "options": [
+    "Cruel and violent",
+    "Obnoxious",
+    "Dangerous",
+    "Harmful"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Choose the correct sentence.",
+   "options": [
+    "I asked Javed had he passed.",
+    "I asked Javed if he had passed.",
+    "I asked Javed if you had passed.",
+    "I asked Javed that had he passed."
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Although he felt very ______ he smiled ______.",
+   "options": [
+    "anger, in a friendly manner.",
+    "angry, friendly.",
+    "angrily, in a friendly.",
+    "hungry, friendly."
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "Select the correct spelling —",
+   "options": [
+    "Benefficiary",
+    "Beneficery",
+    "Beneficiary",
+    "Beneficiarie"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "His legal ______ is Sheela.",
+   "options": [
+    "here",
+    "hare",
+    "hair",
+    "heir"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "Anathema means —",
+   "options": [
+    "Someone or something that people feel afraid of.",
+    "Someone or something that is strongly liked.",
+    "Someone or something that is completely prohibited.",
+    "Someone or something that is strongly disliked."
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-4",
+   "body": "Who wrote the Unfinished Memories?",
+   "options": [
+    "Bangabandhu Sheikh Mujibur Rahman",
+    "Abraham Lincoln",
+    "Khan Ataur Rahman",
+    "Mahatma Gandhi"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "I do not have much money to purchase a car. The word 'much' is —",
+   "options": [
+    "adverb",
+    "Noun",
+    "Adjective",
+    "Pronoun"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "We ought to obey our teachers. The correct form of voice is —",
+   "options": [
+    "Teachers ought to be obeyed by us.",
+    "Our teachers ought to be obeyed by us.",
+    "We obey our teachers.",
+    "Our teachers should be obeyed by us."
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  }
+ ]
+}

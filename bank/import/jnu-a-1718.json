@@ -1,0 +1,1446 @@
+{
+ "set": {
+  "id": "jnu-a-1718",
+  "uni": "jnu",
+  "unit": "A",
+  "year": 2017,
+  "label": "জবি ক ইউনিট ২০১৭-১৮",
+  "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key",
+  "origin": "past",
+  "live": true,
+  "pattern": {
+   "mark": 1,
+   "neg": 0,
+   "min": 60,
+   "of": 72,
+   "must": [
+    "phy",
+    "chem"
+   ],
+   "choose": 2,
+   "from": [
+    "math",
+    "bio",
+    "ban",
+    "eng"
+   ],
+   "groups": [
+    [
+     "math",
+     "bio"
+    ],
+    [
+     "ban",
+     "eng"
+    ]
+   ],
+   "lang": "bn"
+  }
+ },
+ "questions": [
+  {
+   "subject": "phy",
+   "chapter": "p1-2",
+   "body": "m এর মান কত হলে A⃗ = 2î + mĵ − 5k̂ এবং B⃗ = 3î + 3ĵ − 3k̂ পরস্পরের উপর লম্ব হবে?",
+   "options": [
+    "3",
+    "−7",
+    "5",
+    "কোনটিই নয়"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "5 g ভর এর একটি বুলেট 6 kg ভরের একটি বন্দুক থেকে 300 ms⁻¹ বেগে নিক্ষিপ্ত হলে বন্দুকের পশ্চাৎ বেগ-",
+   "options": [
+    "0.25 ms⁻¹",
+    "0.5 ms⁻¹",
+    "1.0 ms⁻¹",
+    "2.0 ms⁻¹"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-6",
+   "body": "বায়ু ও হীরকের মধ্যকার সংকট কোণ 25°। হীরকের প্রতিসরাঙ্ক কত?",
+   "options": [
+    "2",
+    "2.5",
+    "2.546",
+    "2.366"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "M ভরের ও r ব্যাসার্ধের একটি নিরেট সিলিন্ডারের নিজ অক্ষের সাপেক্ষে চক্রগতির ব্যাসার্ধ হচ্ছে-",
+   "options": [
+    "r/√12",
+    "r/√2",
+    "r²",
+    "কোনটিই নয়"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-4",
+   "body": "কোন স্থানের ভূ-চৌম্বকক্ষেত্রের মান 50 μT। বিনতি 30° হলে ঐ স্থানের ভূ-চৌম্বকক্ষেত্রের উলম্ব উপাংশের মান কত?",
+   "options": [
+    "43.3 μT",
+    "45 μT",
+    "25 μT",
+    "35 μT"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-9",
+   "body": "নিউট্রিনোর স্পিন কত?",
+   "options": [
+    "1/2",
+    "1",
+    "0",
+    "2"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-9",
+   "body": "একটি অগ্রগামী তরঙ্গের সমীকরণ y = 0.1 sin(100πt − 20πx/17) হলে এর কম্পাংক কত?",
+   "options": [
+    "50 Hz",
+    "100 Hz",
+    "50π Hz",
+    "100π Hz"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-8",
+   "body": "সরল দোলন গতিসম্পন্ন বস্তুর সর্বোচ্চ গতিশক্তি এর সমীকরণ –",
+   "options": [
+    "E = ½kA²",
+    "E = ½mω²A²",
+    "ক ও খ উভয়ই",
+    "কোনটিই নয়"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "body": "একটি রাইফেলের গুলি একটি তক্তাকে ঠিক ভেদ করতে পারে। যদি গুলির বেগ দ্বিগুণ করা হয় তবে অনুরূপ কয়টি তক্তা ভেদ করতে পারবে?",
+   "options": [
+    "2",
+    "20",
+    "16",
+    "4"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-4",
+   "body": "একটি চার্জ B⃗ চৌম্বকক্ষেত্রে v⃗ বেগে গতিশীল হলে এর উপর ক্রিয়াশীল চৌম্বক বল-",
+   "options": [
+    "F⃗ = qE⃗",
+    "F⃗ = q(v⃗ × B⃗)",
+    "F⃗ = q(E⃗ + v⃗ × B⃗)",
+    "F⃗ = E⃗/q"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-9",
+   "body": "বেল একক অনুসারে শব্দের তীব্রতা লেভেলের সর্বনিম্ন সীমা হলো –",
+   "options": [
+    "−10 বেল",
+    "−12 বেল",
+    "0 বেল",
+    "−15 বেল"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-9",
+   "body": "এলুমিনিয়াম নিউক্লিয়াসের সংকেত ²⁷₁₃Al হলে এর নিউট্রন সংখ্যা কত?",
+   "options": [
+    "14",
+    "13",
+    "27",
+    "7"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "প্রত্যাবর্তী প্রক্রিয়ায় এন্ট্রপির পরিবর্তনের জন্য কোনটি সত্য?",
+   "options": [
+    "ΔS > 0",
+    "ΔS < 0",
+    "ΔS = 0",
+    "ΔS ≥ 0"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-8",
+   "body": "নির্দিষ্ট দৈর্ঘ্যের একটি সরল দোলকের ববের ভর 3 গুণ কমালে পর্যায়কাল কেমন হবে?",
+   "options": [
+    "3 গুণ কমবে",
+    "3 গুণ বাড়বে",
+    "9 গুণ বাড়বে",
+    "অপরিবর্তিত থাকবে"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-5",
+   "body": "কোন দুইটি ট্রান্সফরমারের গৌণ কুন্ডলীর পাক সংখ্যার অনুপাত 1:4 সেগুলোর মধ্য দিয়ে তড়িৎ প্রবাহের অনুপাত কত হবে?",
+   "options": [
+    "1:2",
+    "4:1",
+    "1:4",
+    "2:1"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-7",
+   "body": "পয়সনের অনুপাত এর মাত্রা কোনটি?",
+   "options": [
+    "[ML⁻¹T⁻²]",
+    "[MLT⁻²]",
+    "[ML⁻¹T⁻¹]",
+    "কোনটিই নয়"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-9",
+   "body": "একটি তরঙ্গের দুটি বিন্দুর মধ্যে দশা পার্থক্য π/4 হলে পথ পার্থক্য কত হবে?",
+   "options": [
+    "λ/4",
+    "λ/2",
+    "λ/8",
+    "λ"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-11",
+   "body": "শ্বেত বামন ক্রমান্বয়ে ঠান্ডা হলে এর উজ্জ্বলতা থাকে না এবং ______ এ পরিণত হয়।",
+   "options": [
+    "কৃষ্ণ বামন",
+    "রক্তিম দৈত্য",
+    "সুপারনোভা",
+    "নিউট্রন তারকা"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "Copper এর ইলেকট্রনিক কনফিগারেশন হলো-",
+   "options": [
+    "[Ne]3s²",
+    "[Ne]3d¹⁰4s²",
+    "[Ar]3d¹⁰4s¹",
+    "[Ar]3d⁹4s²"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "কোন ক্ষারীয় দ্রবণের ঘনমাত্রা 8.2 × 10⁻⁴ mol L⁻¹ হলে উক্ত দ্রবণের pH কত?",
+   "options": [
+    "10.9",
+    "10.5",
+    "11.5",
+    "11.9"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "ফ্রিয়ন-12 গ্যাসের সংকেত কী?",
+   "options": [
+    "CF₃Cl",
+    "CCl₃F",
+    "CCl₂F₂",
+    "F₂ClC − CClF₂"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "pKₐ এর মান বৃদ্ধির সাথে সাথে অম্লধর্মের কিরূপ পরিবর্তন হবে?",
+   "options": [
+    "অম্লত্ব কমবে",
+    "ক্ষারত্ব কমবে",
+    "অম্লত্ব বাড়বে",
+    "কোন পরিবর্তন হবে না"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "H₂SO₄ এর কেন্দ্রীয় পরমাণুর কোন প্রকার সংকরণ ঘটে?",
+   "options": [
+    "sp²",
+    "sp³",
+    "sp³d",
+    "sp³d²"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "কোন যৌগের কাইরাল কেন্দ্র 4 টি হলে কতটি সমাণু সম্ভব?",
+   "options": [
+    "4 টি",
+    "8 টি",
+    "32 টি",
+    "16 টি"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "জৈব যৌগের পৃথকীকরণ ও বিশোধন পদ্ধতি কোনটি?",
+   "options": [
+    "ক্রোমাটোগ্রাফি",
+    "ঊর্ধ্বপাতন",
+    "রাসায়নিক প্রণালী",
+    "এক্সট্রাকশন"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "6.3% Oxalic Acid (COOH)₂ দ্রবণের ঘনমাত্রা মোলারিটিতে কত?",
+   "options": [
+    "0.20M",
+    "0.025M",
+    "0.50M",
+    "0.25M"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "নিম্নের কোন আয়নের ক্ষেত্রে দ্বিতীয় আয়নিকরণ শক্তি সর্বোচ্চ?",
+   "options": [
+    "Na⁺",
+    "Li⁺",
+    "K⁺",
+    "Rb⁺"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "O-O এর বন্ধন শক্তি কত?",
+   "options": [
+    "146 kJ mol⁻¹",
+    "345 kJ mol⁻¹",
+    "145 kJ mol⁻¹",
+    "কোনটিই নয়"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-5",
+   "body": "রুটি সংরক্ষণে ব্যবহৃত প্রিজারভেটিভ হলো-",
+   "options": [
+    "ইডিটিএ",
+    "সোডিয়াম বেনজোয়েট",
+    "পটাসিয়াম সরবেট",
+    "ক্যালসিয়াম প্রোপিওনেট"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "নিচের কোনটি পরমাণুর স্থায়ী মূল কণিকা নয়?",
+   "options": [
+    "ইলেকট্রন",
+    "মেসন",
+    "ডিউটেরন",
+    "প্রোটন"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "ননস্টিকি আবরণী তৈরিতে কোন পলিমার ব্যবহার করা হয়?",
+   "options": [
+    "পলিটেট্রাফ্লোরোইথিন",
+    "মেলামাইন",
+    "পলিস্টাইরিন",
+    "মেলাডুর"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "হাইড্রোজেন ক্লোরাইড কোন ধরনের যৌগ?",
+   "options": [
+    "গ্যাস",
+    "তরল",
+    "কঠিন",
+    "মিশ্রণ"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "VO²⁺ এবং VO₂⁺ এ ভ্যানাডিয়াম এর জারণ সংখ্যা যথাক্রমে-",
+   "options": [
+    "+4, +5",
+    "+2, +1",
+    "+5, +5",
+    "কোনটিই নয়"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "লোহিত রশ্মির তরঙ্গ দৈর্ঘ্য কত?",
+   "options": [
+    "500-570 nm",
+    "590-620 nm",
+    "620-760 nm",
+    "কোনটিই নয়"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "নিচের কোন মৌলটি শিখা পরীক্ষায় কোন বর্ণ সৃষ্টি করে না?",
+   "options": [
+    "Na",
+    "Ca",
+    "Cs",
+    "Mg"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "নিচের কোনটি কেন্দ্রাকর্ষী?",
+   "options": [
+    "NO₂⁺",
+    "NH₃",
+    "BF₃",
+    "H⁺"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-1",
+   "body": "|3x − 2| ≤ 1 অসমতাটির সমাধান কোনটি?",
+   "options": [
+    "x > 1",
+    "x ≤ 2 or 1/2 ≤ x",
+    "1/3 ≤ x ≤ 1",
+    "x ≤ 3 or x > 1"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-5",
+   "body": "JAGANNATH শব্দটির বর্ণগুলোকে 'দুটি N পূর্বের জায়গায় সর্বদা থাকবে'- এই শর্তে কতভাবে বিন্যাস্ত করা যায়?",
+   "options": [
+    "7!",
+    "7!/3!",
+    "7!/2!",
+    "9!/(2!3!)"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-7",
+   "body": "n একটি পূর্ণ সংখ্যা হলে cosθ = 0 সমীকরণের সাধারণ সমাধান –",
+   "options": [
+    "θ = nπ",
+    "θ = (2n + 1)π/2",
+    "θ = nπ + (−1)ⁿα",
+    "θ = 2nπ"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-4",
+   "body": "x² + y² + 2x + 2y − 7 = 0 বৃত্তের ব্যাসার্ধ কত?",
+   "options": [
+    "3",
+    "±3",
+    "9",
+    "−7"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-6",
+   "body": "3x² + 4y² = 12 উপবৃত্তের উৎকেন্দ্রিকতা কত?",
+   "options": [
+    "1/4",
+    "3/4",
+    "√3/2",
+    "1/2"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-5",
+   "body": "$\\left(2x^3+\\dfrac{1}{6x}\\right)^{12}$ এর বিস্তৃতিতে x বর্জিত পদ কোনটি?",
+   "options": [
+    "7 তম",
+    "8 তম",
+    "10 তম",
+    "9 তম"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-9",
+   "body": "32 ft/sec আদিবেগ এবং ভূমির সাথে 15° কোণে একটি বস্তু নিক্ষেপ করা হলো। ইহার আনুভূমিক পাল্লা কত হবে?",
+   "options": [
+    "16 ft",
+    "16√3 ft",
+    "32 ft",
+    "32√3 ft"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-1",
+   "body": "যদি $A=\\begin{bmatrix}9&4\\\\6&3\\end{bmatrix}$ হয় তবে A.(AdjA) = ? যেখানে Adj A হলো A এর সহগুণক ম্যাট্রিক্স।",
+   "options": [
+    "$\\begin{bmatrix}3&-4\\\\-6&9\\end{bmatrix}$",
+    "$\\begin{bmatrix}3&0\\\\0&3\\end{bmatrix}$",
+    "$\\dfrac{1}{3}\\begin{bmatrix}3&-4\\\\-6&9\\end{bmatrix}$",
+    "$\\begin{bmatrix}1&0\\\\0&1\\end{bmatrix}$"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-10",
+   "body": "y = −|x|, x অক্ষ রেখা ও y = −4 রেখার দ্বারা আবদ্ধ ক্ষেত্রের ক্ষেত্রফল কত?",
+   "options": [
+    "8 sq. unit",
+    "0 sq. unit",
+    "16 sq. unit",
+    "32 sq. unit"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-3",
+   "body": "−2i এর বর্গমূল-",
+   "options": [
+    "±(2 − i)",
+    "±(1 − 2i)",
+    "±(1 + i)",
+    "±(1 − i)"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "(1, 5) এবং (3, 2) বিন্দুদ্বয়ের সংযোগ রেখাংশকে x অক্ষরেখা কোন অনুপাতে বিভক্ত করে?",
+   "options": [
+    "5:2 অনুপাতে অন্তর্বিভক্ত",
+    "5:2 অনুপাতে বহির্বিভক্ত",
+    "2:5 অনুপাতে অন্তর্বিভক্ত",
+    "2:5 অনুপাতে বহির্বিভক্ত"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-9",
+   "body": "$\\displaystyle\\lim_{x\\to -4}\\left(\\frac{x+4}{x^2+2x-8}\\right)$ এর মান কত?",
+   "options": [
+    "0",
+    "−1/6",
+    "1/2",
+    "∞"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-8",
+   "body": "দুইটি সমান বেগের মধ্যবর্তী কোণ α এবং লব্ধি যেকোন বেগের সাথে θ কোণ উৎপন্ন করলে θ এর মান কোনটি?",
+   "options": [
+    "α/3",
+    "α",
+    "α/2",
+    "2α"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-5",
+   "body": "ⁿCᵣ + ⁿCᵣ₋₁ = ?",
+   "options": [
+    "²ⁿCᵣ",
+    "ⁿC₂ᵣ",
+    "²ⁿCᵣ₋₁",
+    "ⁿ⁺¹Cᵣ"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-7",
+   "body": "tan 17° + tan 28° + tan 17° tan 28° এর মান–",
+   "options": [
+    "1",
+    "−1",
+    "√3",
+    "1/√3"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-8",
+   "body": "f(x) = x² + 3x + 1 এবং g(x) = 2x − 3 হলে, gof(x) সমান –",
+   "options": [
+    "2x² + 4x − 1",
+    "2x² + 6x − 2",
+    "2x² + 6x − 1",
+    "2x² − 4x + 6"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "(1, 2) বিন্দুগামী এবং 3x − 4y + 8 = 0 রেখার সমান্তরাল রেখার সমীকরণ –",
+   "options": [
+    "3x − 4y + 5 = 0",
+    "3x − 4y + 7 = 0",
+    "3x − 4y − 5 = 0",
+    "3x − 4y − 7 = 0"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-10",
+   "body": "দুইটি ছক্কা একই সঙ্গে নিক্ষেপ করা হলে ছক্কা দুইটিতে ভিন্ন সংখ্যা হওয়ার সম্ভাবনা কত?",
+   "options": [
+    "1/6",
+    "5/6",
+    "1/36",
+    "5/36"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-5",
+   "body": "কোনটিতে ক্লোরোফিল বিদ্যমান?",
+   "options": [
+    "পেনিসিলিয়াম",
+    "ভাইরাস",
+    "লাইকেন",
+    "ল্যাকটোব্যাসিলাস"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "আখের বৈজ্ঞানিক নাম-",
+   "options": [
+    "Zea mays",
+    "Triticum aestivum",
+    "Pisum sativum",
+    "Saccharum officinarum"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-8",
+   "body": "কোন উদ্ভিদে জাইলেম ভেসেল নাই?",
+   "options": [
+    "আম",
+    "কাঁঠাল",
+    "সেগুন",
+    "পাইন"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-3",
+   "body": "ভ্যালিন কি জাতীয় পদার্থ?",
+   "options": [
+    "শর্করা",
+    "এমিনো এসিড",
+    "লিপিড",
+    "উৎসেচক"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-5",
+   "body": "Agaricus এর ছাতার মতো অংশের নাম কি?",
+   "options": [
+    "মাইসেলিয়াম",
+    "স্টাইপ",
+    "রাইজোমর্ফ",
+    "পাইলিয়াম"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-11",
+   "body": "লিঙ্গ নির্ধারণের জন্য কত জোড়া ক্রোমোজোম দায়ী?",
+   "options": [
+    "22 জোড়া",
+    "23 জোড়া",
+    "1 জোড়া",
+    "24 জোড়া"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-3",
+   "body": "কোনটি সূচনা কোডন?",
+   "options": [
+    "AUG",
+    "UAG",
+    "UGA",
+    "UAA"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-11",
+   "body": "কোন হরমোনটি জীবপ্রযুক্তির মাধ্যমে তৈরি করা যায়?",
+   "options": [
+    "somatotropin",
+    "gibberellin",
+    "cytokinine",
+    "auxin"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-8",
+   "body": "পাটের আঁশ কোন ধরনের কলা / টিস্যু?",
+   "options": [
+    "শীর্ষ ভাজক কলা",
+    "প্রাইমারি জাইলেম টিস্যু",
+    "সেকেন্ডারি জাইলেম টিস্যু",
+    "সেকেন্ডারি ফ্লোয়েম টিস্যু"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "শ্রবণ অনুভূতি জাগানো কোন অংশের কাজ?",
+   "options": [
+    "স্যাকুলাস",
+    "ইউট্রিকুলাম",
+    "ম্যালিয়াম",
+    "স্টেপিস"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-11",
+   "body": "রিভার্স ট্রান্সক্রিপশন এ নিম্নের কোনটি ঘটে?",
+   "options": [
+    "mRNA → cDNA",
+    "mRNA → DNA",
+    "DNA → mRNA",
+    "cDNA → mRNA"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-6",
+   "body": "রক্তের প্লাজমায় সোডিয়ামের মাত্রা নিয়ন্ত্রণ করে কোন হরমোন?",
+   "options": [
+    "এস্ট্রোজেন",
+    "অ্যালডোস্টেরন",
+    "টেস্টোস্টেরন",
+    "প্রোজেস্টেরন"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "body": "লোহিত রক্তকণিকার উৎপত্তিস্থল নয় –",
+   "options": [
+    "অস্থিমজ্জা",
+    "হৃৎপিণ্ড",
+    "যকৃত",
+    "প্লিহা"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-5",
+   "body": "ছত্রাকের চলনক্ষম জনন কোষকে কি বলে?",
+   "options": [
+    "Coenocyte",
+    "Zoospore",
+    "Endospore",
+    "Conidiospore"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "body": "রক্তে কোনটির বেশি পরিমাণ থাকা ক্ষতিকর?",
+   "options": [
+    "LDL",
+    "HDL",
+    "DBL",
+    "LDH"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-6",
+   "body": "কোন আয়নটি দেহ তরলের গুরুত্বপূর্ণ উপাদান?",
+   "options": [
+    "K⁺",
+    "N⁺",
+    "Na⁺",
+    "Ca²⁺"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "body": "রক্তনালির ভিতরে রক্ত জমাট রোধ করে কোন পদার্থ?",
+   "options": [
+    "থ্রম্বোপ্লাসটিন",
+    "হেপারিন",
+    "থ্রম্বিন",
+    "ফিব্রিন"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-4",
+   "body": "ডেঙ্গু রোগ এর জন্য দায়ী কোনটি?",
+   "options": [
+    "Hepadnavirus",
+    "Flavivirus",
+    "Entero virus",
+    "Rubella virus"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-1",
+   "body": "'একটি পতিত আত্মাকে অন্ধকার হইতে আলোকে আনিয়াছি।'- 'বিড়াল' প্রবন্ধে এই 'পতিত আত্মা' বলতে কাকে বুঝানো হয়েছে?",
+   "options": [
+    "কমলাকান্ত",
+    "মার্জার",
+    "প্রসন্ন গোয়ালিনী",
+    "নেপোলিয়ন"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-1",
+   "body": "'রেইনকোট' গল্পের কথক কে?",
+   "options": [
+    "নুরুল হুদা",
+    "আব্দুস সাত্তার মৃধা",
+    "ড. আফাজ আহমদ",
+    "মিন্টু"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-1",
+   "body": "'চাষার দুক্ষু' প্রবন্ধে নারীদের অলংকার বলতে কোনটিকে বুঝানো হয়েছে?",
+   "options": [
+    "টেকো",
+    "পৈছা",
+    "এন্ডি",
+    "কৌপীন"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-1",
+   "body": "বঙ্গবন্ধুকে খুবই ভালোবাসত এবং শ্রদ্ধা করত কে?",
+   "options": [
+    "সুপারিনটেনডেন্ট",
+    "ডেপুটি কমিশনার",
+    "সুবেদার",
+    "জেল সুপার"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-2",
+   "body": "'উত্থাপন' শব্দটির সন্ধিবিচ্ছেদ করলে পাই-",
+   "options": [
+    "উৎ + থাপন",
+    "উঃ + স্থাপন",
+    "উ + স্থাপন",
+    "উৎ + স্থাপন"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-2",
+   "body": "'অধ্যক্ষ মহোদয় তার দরখাস্ত গ্রহণ করেননি'। এ বাক্যের 'দরখাস্ত' শব্দটি-",
+   "options": [
+    "উপসর্গযুক্ত",
+    "প্রত্যয়যুক্ত",
+    "বিভক্তিযুক্ত",
+    "অনুসর্গযুক্ত"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-1",
+   "body": "পাশ্চাত্যে জাদুঘরতত্ত্ব কী হিসেবে বিকশিত?",
+   "options": [
+    "সংরক্ষণের নৈপুণ্যের বিষয়",
+    "প্রদর্শনীয় বিষয়",
+    "স্বতন্ত্র বিদ্যায়তনিক বিষয়",
+    "সংগ্রহের বিষয়"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-1",
+   "body": "'মাসি-পিসি' গল্পে জোতদারদের মধ্যে কোন বৈশিষ্ট্যের প্রকাশ পেয়েছে?",
+   "options": [
+    "আত্মত্যাগ",
+    "উদারতা",
+    "লালসা",
+    "হিংস্রতা"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-1",
+   "body": "'বিভীষণের প্রতি মেঘনাদ' বাক্যাংশটুকু 'মেঘনাদবধ কাব্যের' কোন সর্গ থেকে নেয়া হয়েছে?",
+   "options": [
+    "প্রেতপুরী",
+    "অভিষেকো",
+    "বধো",
+    "সংস্ক্রিয়া"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-3",
+   "body": "'শিক্ষা বিরতি' শব্দটির ইংরেজি পরিভাষা কী?",
+   "options": [
+    "Break in education",
+    "Break of study",
+    "Break in service",
+    "Gap of study"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-2",
+   "body": "'শহুরে' শব্দের সঠিক প্রকৃতি প্রত্যয় কোনটি?",
+   "options": [
+    "শহর + উরে",
+    "শহুর + এ",
+    "শহর + উয়া",
+    "শহর + ইয়া"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-1",
+   "body": "'পা সবুজ, নখ তীব্র লাল' পঙ্‌ক্তির অন্তরালে কী আছে?",
+   "options": [
+    "নখ ও পায়ের চিত্র",
+    "প্রকৃতির চিত্র",
+    "বাংলার মানচিত্র",
+    "বাংলাদেশের পতাকার রং"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-1",
+   "body": "'অপরিচিতা' গল্পে নায়কের বয়স কত বলে উল্লেখ আছে?",
+   "options": [
+    "আটাশ বছর",
+    "ছাব্বিশ বছর",
+    "পঁচিশ বছর",
+    "সাতাশ বছর"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-3",
+   "body": "নিম্নের কোন বানানগুচ্ছ সঠিক?",
+   "options": [
+    "উত্যক্ত, চাপল্য",
+    "মুখচ্ছবি, নির্দোষ",
+    "সৌজন্যতা, উৎকর্ষ",
+    "পৌরুষত্ব, পরিত্যাজ্য"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-1",
+   "body": "'ঐকতান' কবিতার মূলসুর –",
+   "options": [
+    "অপূর্ণতার স্বতঃস্ফূর্ত স্বীকারোক্তি",
+    "অনাগত ভবিষ্যতের চিন্তা",
+    "মৃত্তিকার সংলগ্ন জীবন",
+    "সংসারের এগিয়ে চলা"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-2",
+   "body": "'প্রত্যহ' শব্দটি কোন সমাস?",
+   "options": [
+    "উপমান",
+    "নিত্য",
+    "প্রাদি",
+    "উপমিত"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-1",
+   "body": "'রক্তে আমার অনাদি অস্থি' কবিতায় কয়টি নদী উল্লেখ করা হয়েছে?",
+   "options": [
+    "তিনটি",
+    "চারটি",
+    "পাঁচটি",
+    "ছয়টি"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-3",
+   "body": "'কুলকাঠের আগুন' বাগধারার অর্থ–",
+   "options": [
+    "সংসারে অশান্তি",
+    "অকেজো",
+    "দীর্ঘস্থায়ী মনোকষ্ট",
+    "স্বল্পকালীন উত্তেজনা"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-3",
+   "body": "Read the passage and answer: Throughout the seventeenth and early eighteenth centuries there were frequent attempts made to develop a universal language. Such efforts, which were by no means limited to single country, had three major goals. There was a need for an auxiliary language, such as Latin had been, to expedite exchanges of various kinds: scientific, political, commercial. There was a need for a 'universal character', that would provide a simplified rigorous set of symbols capable of expressing all actual and possible knowledge and above all, it was felt, a truly universal language would itself be an instrument of discovery and verification.\n\nWhich of the following statement is not correct?",
+   "options": [
+    "Many countries were trying to develop universal language.",
+    "Latin helped to progress the exchanges of various kinds.",
+    "Universal language is helpful for discovery and verification.",
+    "There was not such reason for developing a universal language."
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-3",
+   "body": "Read the passage and answer: Throughout the seventeenth and early eighteenth centuries there were frequent attempts made to develop a universal language. Such efforts, which were by no means limited to single country, had three major goals. There was a need for an auxiliary language, such as Latin had been, to expedite exchanges of various kinds: scientific, political, commercial. There was a need for a 'universal character', that would provide a simplified rigorous set of symbols capable of expressing all actual and possible knowledge and above all, it was felt, a truly universal language would itself be an instrument of discovery and verification.\n\nLatin was a ______ language.",
+   "options": [
+    "primary",
+    "supplementary",
+    "advanced",
+    "basic"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-3",
+   "body": "Read the passage and answer: Throughout the seventeenth and early eighteenth centuries there were frequent attempts made to develop a universal language. Such efforts, which were by no means limited to single country, had three major goals. There was a need for an auxiliary language, such as Latin had been, to expedite exchanges of various kinds: scientific, political, commercial. There was a need for a 'universal character', that would provide a simplified rigorous set of symbols capable of expressing all actual and possible knowledge and above all, it was felt, a truly universal language would itself be an instrument of discovery and verification.\n\nA universal language has several ______.",
+   "options": [
+    "aspects",
+    "purposes",
+    "places",
+    "origins"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-3",
+   "body": "Read the passage and answer: Throughout the seventeenth and early eighteenth centuries there were frequent attempts made to develop a universal language. Such efforts, which were by no means limited to single country, had three major goals. There was a need for an auxiliary language, such as Latin had been, to expedite exchanges of various kinds: scientific, political, commercial. There was a need for a 'universal character', that would provide a simplified rigorous set of symbols capable of expressing all actual and possible knowledge and above all, it was felt, a truly universal language would itself be an instrument of discovery and verification.\n\nWhat does the word 'expedite' mean?",
+   "options": [
+    "to quicken",
+    "to cease",
+    "to hinder",
+    "to retard"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-3",
+   "body": "Read the passage and answer: Throughout the seventeenth and early eighteenth centuries there were frequent attempts made to develop a universal language. Such efforts, which were by no means limited to single country, had three major goals. There was a need for an auxiliary language, such as Latin had been, to expedite exchanges of various kinds: scientific, political, commercial. There was a need for a 'universal character', that would provide a simplified rigorous set of symbols capable of expressing all actual and possible knowledge and above all, it was felt, a truly universal language would itself be an instrument of discovery and verification.\n\nPolitical exchanges were ______ by Latin.",
+   "options": [
+    "accelerated",
+    "barred",
+    "hampered",
+    "procrastinated"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "If it rains, the match will be postponed. The type of this sentence is –",
+   "options": [
+    "complex",
+    "simple",
+    "negative",
+    "compound"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "In fear of ______, he escaped elsewhere.",
+   "options": [
+    "arresting",
+    "arrested",
+    "having arrested",
+    "being arrested"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "What he said is important. [Identify the clause: \"What he said\"]",
+   "options": [
+    "Adverb clause",
+    "Adjective clause",
+    "Noun clause",
+    "Main clause"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "The synonym of \"futile\" is —",
+   "options": [
+    "Fruitless",
+    "Vain",
+    "Trifling",
+    "Useless"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "The word 'savagery' is closest in meaning to –",
+   "options": [
+    "Cruel and violent",
+    "Obnoxious",
+    "Dangerous",
+    "Harmful"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Choose the correct sentence.",
+   "options": [
+    "I asked Javed had he passed.",
+    "I asked Javed if he had passed.",
+    "I asked Javed if you had passed.",
+    "I asked Javed that had he passed."
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Although he felt very ______ he smiled ______.",
+   "options": [
+    "anger, in a friendly manner.",
+    "angry, friendly.",
+    "angrily, in a friendly.",
+    "hungry, friendly."
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "Select the correct spelling —",
+   "options": [
+    "Benefficiary",
+    "Beneficery",
+    "Beneficiary",
+    "Beneficiarie"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "His legal ______ is Sheela.",
+   "options": [
+    "here",
+    "hare",
+    "hair",
+    "heir"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "Anathema means —",
+   "options": [
+    "Someone or something that people feel afraid of.",
+    "Someone or something that is strongly liked.",
+    "Someone or something that is completely prohibited.",
+    "Someone or something that is strongly disliked."
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-4",
+   "body": "Who wrote the Unfinished Memories?",
+   "options": [
+    "Bangabandhu Sheikh Mujibur Rahman",
+    "Abraham Lincoln",
+    "Khan Ataur Rahman",
+    "Mahatma Gandhi"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "I do not have much money to purchase a car. The word 'much' is —",
+   "options": [
+    "adverb",
+    "Noun",
+    "Adjective",
+    "Pronoun"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "We ought to obey our teachers. The correct form of voice is —",
+   "options": [
+    "Teachers ought to be obeyed by us.",
+    "Our teachers ought to be obeyed by us.",
+    "We obey our teachers.",
+    "Our teachers should be obeyed by us."
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  }
+ ]
+}

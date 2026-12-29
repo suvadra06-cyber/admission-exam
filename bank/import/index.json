@@ -936,5 +936,75 @@
   "label": "JnU + Agri: Combined Prep 1 (English)",
   "file": "jnu-agri-prep-1-en.json",
   "count": 100
+ },
+ {
+  "id": "jnu-a-1718",
+  "uni": "jnu",
+  "label": "জবি ক ইউনিট ২০১৭-১৮",
+  "file": "jnu-a-1718.json",
+  "count": 108,
+  "pattern": {
+   "mark": 1,
+   "neg": 0,
+   "min": 60,
+   "of": 72,
+   "must": [
+    "phy",
+    "chem"
+   ],
+   "choose": 2,
+   "from": [
+    "math",
+    "bio",
+    "ban",
+    "eng"
+   ],
+   "groups": [
+    [
+     "math",
+     "bio"
+    ],
+    [
+     "ban",
+     "eng"
+    ]
+   ],
+   "lang": "bn"
+  }
+ },
+ {
+  "id": "jnu-a-1718-en",
+  "uni": "jnu",
+  "label": "JnU A Unit 2017-18 (English)",
+  "file": "jnu-a-1718-en.json",
+  "count": 108,
+  "pattern": {
+   "mark": 1,
+   "neg": 0,
+   "min": 60,
+   "of": 72,
+   "must": [
+    "phy",
+    "chem"
+   ],
+   "choose": 2,
+   "from": [
+    "math",
+    "bio",
+    "ban",
+    "eng"
+   ],
+   "groups": [
+    [
+     "math",
+     "bio"
+    ],
+    [
+     "ban",
+     "eng"
+    ]
+   ],
+   "lang": "en"
+  }
  }
 ]
