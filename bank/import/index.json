@@ -872,7 +872,7 @@
   "count": 128,
   "pattern": {
    "mark": 1,
-   "neg": 0,
+   "neg": 0.25,
    "min": 60,
    "of": 72,
    "per": 24,
@@ -895,7 +895,7 @@
   "count": 128,
   "pattern": {
    "mark": 1,
-   "neg": 0,
+   "neg": 0.25,
    "min": 60,
    "of": 72,
    "per": 24,
