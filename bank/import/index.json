@@ -46,14 +46,27 @@
   "uni": "med",
   "label": "মেডিকেল ২০২৪-২৫",
   "file": "med-2425.json",
-  "count": 100
+  "count": 100,
+  "pattern": {
+   "mark": 1,
+   "neg": 0.25,
+   "min": 60,
+   "of": 100
+  }
  },
  {
   "id": "med-2425-en",
   "uni": "med",
   "label": "Medical 2024-25 (English)",
   "file": "med-2425-en.json",
-  "count": 100
+  "count": 100,
+  "pattern": {
+   "mark": 1,
+   "neg": 0.25,
+   "min": 60,
+   "of": 100,
+   "lang": "en"
+  }
  },
  {
   "id": "med-2526",

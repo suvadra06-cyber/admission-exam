@@ -99,12 +99,20 @@ function sessions(list, qs, key) {
   return years.map(y => h('section', { class: 'session' }, h('h3', { class: 'session-h' }, y ? `${bnNum(y)}-${bnNum(String(y + 1).slice(2))} সেশন` : 'প্রস্তুতি সেট'),
     ...list.filter(s => (s.year || 0) === y).sort((a, b) => a.label.localeCompare(b.label)).map(s => setCard(s, qs.filter(q => q.set === s.id), key))));
 }
+// How many questions a student answers in this paper: with optional subjects, only the ones they pick, as in the real test.
+function answerCount(s, mcq) {
+  const p = s.pattern;
+  if (!p?.choose) return mcq.length;
+  const n = {}; mcq.forEach(q => { n[q.s] = (n[q.s] || 0) + 1; });
+  const opts = p.groups ? p.groups.map(g => Math.max(...g.map(k => n[k] || 0))) : p.from.map(k => n[k] || 0);
+  return (p.must || []).reduce((t, k) => t + (n[k] || 0), 0) + opts.sort((a, b) => b - a).slice(0, p.choose).reduce((t, x) => t + x, 0);
+}
 function setCard(s, own, key) {
   const mcq = own.filter(q => !q.w && q.a != null), wr = own.filter(q => q.w), done = mcq.filter(q => seen.has(q.id)).length;
   const en = twinOf(s), pick = () => (en && pref.lang === 'en' ? en : s);
   return h('div', { class: 'card pr-set' },
     h('div', { class: 'grow' }, h('b', {}, s.label), s.ai ? h('span', { class: 'badge ai' }, 'Disha AI') : null,
-      h('div', { class: 'small muted' }, [mcq.length ? `${bnNum(mcq.length)}টি MCQ` : '', wr.length ? `${bnNum(wr.length)}টি লিখিত` : '', done ? `দেখা হয়েছে ${bnNum(done)}টি` : ''].filter(Boolean).join(' · ')),
+      h('div', { class: 'small muted' }, [mcq.length ? `${bnNum(answerCount(s, mcq))}টি MCQ` : '', wr.length ? `${bnNum(wr.length)}টি লিখিত` : '', done ? `দেখা হয়েছে ${bnNum(done)}টি` : ''].filter(Boolean).join(' · ')),
       en ? chips([['bn', 'বাংলা'], ['en', 'English']], pref.lang, v => { pref.lang = v; keep(); }) : null),
     h('div', { class: 'set-acts' },
       mcq.length ? h('button', { class: 'btn small ghost', onclick: () => { location.href = `practice.html?view=${encodeURIComponent(pick().id)}`; } }, icon('eye'), h('span', {}, 'প্রশ্ন দেখুন')) : null,
@@ -282,7 +290,7 @@ async function renderShared(id) {
   put(head(s.label, `practice.html?uni=${key}`), h('div', { class: 'card center join-card' }, h('span', { class: 'badge' }, u.short), h('h2', {}, s.label),
     box));
   const qs = await setQuestions([s]).catch(() => []), mcq = qs.filter(q => !q.w && q.a != null);
-  box.replaceChildren(h('p', { class: 'muted' }, `${bnNum(mcq.length)}টি MCQ`), mcq.length ? h('div', { class: 'row', style: 'justify-content:center;gap:8px' }, h('button', { class: 'btn big', onclick: () => startSet(s, key) }, 'শুরু করুন'), shareBtn(s)) : null);
+  box.replaceChildren(h('p', { class: 'muted' }, `${bnNum(answerCount(s, mcq))}টি MCQ`), mcq.length ? h('div', { class: 'row', style: 'justify-content:center;gap:8px' }, h('button', { class: 'btn big', onclick: () => startSet(s, key) }, 'শুরু করুন'), shareBtn(s)) : null);
 }
 
 // Written past questions: read, solve on paper, then open the solution.
