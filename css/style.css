@@ -850,3 +850,5 @@ html[data-theme=dark] .auth-tile { background: var(--surface); }
 .heat-cell.h4, .heat-key .h4 { background: var(--fill); color: #fff; }
 @media (hover: hover) { .heat-cell:not(:disabled):hover { border-color: var(--brand); } }
 .card.ch-row { scroll-margin-top: calc(70px + var(--safe-t)); }
+.doubt-pics { display: flex; flex-wrap: wrap; gap: 8px; } .doubt-pic { display: flex; flex-direction: column; align-items: center; gap: 2px; } .doubt-pic img { max-height: 110px; width: auto; }
+.doubt-item + .doubt-item { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); } .doubt-n { font-size: 13px; color: var(--muted); margin-bottom: 4px; }

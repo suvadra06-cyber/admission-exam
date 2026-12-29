@@ -31,13 +31,21 @@ async function pull(build) {
   }
 }
 
+// A paper whose rule says how many questions of each subject the real test has (pattern.per) gives only that many,
+// the first ones by number. The rest stay in the bank, so changing the rule back brings them back.
+function firstPer(qs, per) {
+  const seen = {};
+  return qs.filter(q => q.w || (seen[q.s] = (seen[q.s] || 0) + 1) <= per);
+}
+
 // Everything in the given sets. Sets already fetched are not fetched again.
 export async function setQuestions(sets) {
   const need = sets.filter(s => !cache.has(s.id));
   if (need.length) {
     const ids = need.map(s => s.id), got = new Map(ids.map(id => [id, []]));
     const p = pull(() => sb.from('ex_bank_questions').select(COLS).in('set_id', ids).order('set_id').order('number'))
-      .then(rows => { const ai = new Set(need.filter(s => s.ai).map(s => s.id)); rows.forEach(q => got.get(q.set_id)?.push(shape(q, ai.has(q.set_id)))); return got; });
+      .then(rows => { const ai = new Set(need.filter(s => s.ai).map(s => s.id)); rows.forEach(q => got.get(q.set_id)?.push(shape(q, ai.has(q.set_id))));
+        for (const s of need) if (s.pattern?.per) got.set(s.id, firstPer(got.get(s.id), s.pattern.per)); return got; });
     ids.forEach(id => cache.set(id, p.then(g => g.get(id))));
     p.catch(() => ids.forEach(id => cache.delete(id)));
   }
