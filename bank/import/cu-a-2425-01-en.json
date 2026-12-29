@@ -22,7 +22,8 @@
     "math",
     "bio"
    ],
-   "lang": "en"
+   "lang": "en",
+   "hide": true
   },
   "origin": "past",
   "live": true

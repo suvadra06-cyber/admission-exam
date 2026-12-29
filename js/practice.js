@@ -25,6 +25,8 @@ const setOf = id => sets.find(s => s.id === id);
 const twinOf = s => sets.find(x => x.id === `${s.id}-en`);
 const isTwin = s => s.id.endsWith('-en') && sets.some(x => `${x.id}-en` === s.id);
 const setsOf = uni => sets.filter(s => !isTwin(s) && (s.uni === uni || s.pattern?.also?.includes(uni)));
+// Past papers a student sees in the list: complete ones only. An incomplete paper (pattern.hide) stays in the bank for practice and model tests.
+const papersOf = uni => setsOf(uni).filter(s => !s.pattern?.hide);
 // The language of the paper on screen: its questions, numbers, buttons and result.
 let lang = 'bn';
 const tr = (bn, en) => (lang === 'en' ? en : bn);
@@ -73,7 +75,7 @@ function renderHome() {
 // The question bank: a tab for each university, then its papers by session. Each paper: view the questions, sit it as an exam, or the ⋮ menu (PDFs, share).
 const rank = k => ({ jnu: 0, agri: 1 }[k] ?? 2);
 function bankSection() {
-  const keys = Object.keys(UNIS).filter(k => setsOf(k).length).sort((a, b) => rank(a) - rank(b));   // JnU and Krishi first: their exams are next
+  const keys = Object.keys(UNIS).filter(k => papersOf(k).length).sort((a, b) => rank(a) - rank(b));   // JnU and Krishi first: their exams are next
   if (!keys.length) return h('div', { class: 'empty' }, h('p', {}, 'প্রশ্নব্যাংকে এখনো কোনো প্রশ্নপত্র নেই।'));
   if (!keys.includes(pref.uni)) pref.uni = ['jnu', 'agri'].find(k => keys.includes(k)) || keys[0];
   const box = h('div', { class: 'bank-list', role: 'tabpanel' });
@@ -81,12 +83,12 @@ function bankSection() {
     tabs.querySelectorAll('.uni-tab').forEach(b => { const on = b === ev.currentTarget; b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on)); });
     ev.currentTarget.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
     pref.uni = k; keep(); fillSets(k, box);
-  } }, h('b', {}, UNIS[k].short), h('span', { class: 'n' }, bnNum(setsOf(k).length)))));
+  } }, h('b', {}, UNIS[k].short), h('span', { class: 'n' }, bnNum(papersOf(k).length)))));
   fillSets(pref.uni, box);
   return h('section', { id: 'bank', class: 'bank-sec' }, h('div', { class: 'sec-h' }, h('h2', {}, 'প্রশ্নব্যাংক'), h('a', { class: 'small', href: `practice.html?uni=${pref.uni}` }, 'বিস্তারিত')), tabs, box);
 }
 async function fillSets(key, box) {
-  const mine = ++turn, list = setsOf(key), u = UNIS[key];
+  const mine = ++turn, list = papersOf(key), u = UNIS[key];
   box.replaceChildren(h('div', { class: 'uni-line' }, h('b', {}, u.name), factsOf(u)), h('div', { class: 'center' }, h('span', { class: 'spin' })));
   const qs = await setQuestions(list).catch(e => { toast(errText(e), 'bad'); return []; });
   if (mine !== turn) return;
@@ -226,7 +228,7 @@ function startChapter(s, c, pool) {
 
 // ---------------------------------------------------------------- one university: its papers by session
 async function renderUni(key) {
-  const u = UNIS[key], list = setsOf(key), mine = ++turn;
+  const u = UNIS[key], list = papersOf(key), mine = ++turn;
   app.replaceChildren();
   put(head(u.name, 'practice.html#bank', 'প্রশ্নব্যাংক'), factsOf(u), h('div', { class: 'ways flat uni-ways' }, h('a', { class: 'way', href: `practice.html?mode=quick&uni=${key}` }, 'দ্রুত পরীক্ষা'),
     h('a', { class: 'way', href: `practice.html?mode=custom&uni=${key}` }, 'নিজের মতো পরীক্ষা'), h('a', { class: 'way', href: `practice.html?mode=ai&uni=${key}` }, 'Disha AI প্রশ্নপত্র'),

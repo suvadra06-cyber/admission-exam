@@ -161,7 +161,7 @@ async function suggestions(box, exams, byExam, progressP) {
   const top = Object.entries(uniW).sort((a, b) => b[1] - a[1]).map(([k]) => k);
   const pool = [];
   for (const s of sets) {
-    if (done.has(s.id) || (/-en$/.test(s.id) || s.pattern?.lang === 'en') !== wantEn) continue;
+    if (done.has(s.id) || s.pattern?.hide || (/-en$/.test(s.id) || s.pattern?.lang === 'en') !== wantEn) continue;
     const unis = [s.uni, ...(s.pattern?.also || [])].filter(k => UNIS[k]);
     if (!unis.length) continue;
     const share = Math.max(...unis.map(k => (uniW[k] || 0) / (total || 1)));

@@ -1,1 +1,1941 @@
-{"set":{"id":"agri-syl-1314","uni":"agri","unit":"SylaU","year":2013,"label":"সিলেট কৃষি বিশ্ববিদ্যালয় (SylAU) ২০১৩-১৪","source":"Agri, BAU, CVASU, SAU, SylaU Question Bank (students.bd)","origin":"past","live":true},"questions":[{"subject":"phy","chapter":"p1-3","body":"রকেট ছোঁড়ার 6 সেকেন্ড পরে বিস্ফোরিত হয়। রকেটটিকে আনুভূমিকের সাথে 45° কোণে ছুড়লে সর্বোচ্চ কত উচ্চতায় বিস্ফোরিত হবে?","options":["176.4 m","196.6 m","232.5 m","236.4 m"],"answer":0,"source":"পৃ. ৯"},{"subject":"phy","chapter":"p1-3","body":"একটি বস্তুকে $\\mathrm{60ms^{-1}}$ বেগে 30° কোণে নিক্ষেপ করা হলে বস্তুটি ভূমিতে আসতে কত সময় লাগবে-","options":["30s","25 s","20 s","6.12 s"],"answer":3,"source":"পৃ. ৯"},{"subject":"phy","chapter":"p1-4","body":"36 Kg ভরের একটি বস্তুর উপর কি পরিমাণ বল প্রয়োগ করলে এক মিনিটের এর বেগ ঘণ্টায় 15 কি.মি. বৃদ্ধি পাবে?","options":["1.5 N","2 N","2.5 N","3 N"],"answer":2,"source":"পৃ. ১৫"},{"subject":"phy","chapter":"p1-4","body":"কোনটি টর্কের একক?","options":["Nm","N/m","dyne/ cm","N/ms"],"answer":0,"source":"পৃ. ১৫"},{"subject":"phy","chapter":"p1-4","body":"একটি বস্তুর ভর 10 পাউন্ড এবং ঘূর্ণন অক্ষ হতে উহার দূরত্ব 5 ফুট। উহার জড়তার মোমেন্ট --","options":["50 পাউন্ড ফুট${}^{2}$","200 পাউন্ড ফুট${}^{2}$","250 পাউন্ড ফুট${}^{2}$","500 পাউন্ড ফুট${}^{2}$"],"answer":2,"source":"পৃ. ১৬"},{"subject":"phy","chapter":"p1-4","body":"ঘূর্ণায়মান কোন কণার ব্যাসার্ধ ভেক্টর এবং কণার উপর প্রযুক্ত বলের ভেক্টর গুণফলকে বলা হয় --","options":["জড়তার ভ্রামক","টর্ক","কৌণিক ভরবেগ","কৌণিক ত্বরণ"],"answer":1,"source":"পৃ. ১৬"},{"subject":"phy","chapter":"p1-5","body":"100 m উঁচু গাছের ডাল হতে 500 gm ওজনের একটি পাকা আম খাড়া নিচে পড়ে গেলে ভূমি স্পর্শ করার মুহূর্তে আমটির গতিশক্তি হবে -- [g = 9.8 $\\mathrm{ms^{-2}}$ ]","options":["490 J","49 × $10^{4}$ J","980 J","500 J"],"answer":0,"source":"পৃ. ২০"},{"subject":"phy","chapter":"p1-6","body":"মহাকর্ষীয় ধ্রুবক G এর মাত্রা ও মান যথাক্রমে-","options":["$[L^{2}M^{-1}T^{-2}]$; 6.673 x $10^{-10}$ $\\mathrm{Nm^{2}}$ $\\mathrm{kg^{-2}}$","$[L^{3}M^{-1}T^{-2}]$; 6.673 x $10^{-11}$ $\\mathrm{Nm^{2}}$ $\\mathrm{kg^{-2}}$","$[L^{3}M^{-1}T^{-1}]$; 6.673 x $10^{-11}$ $\\mathrm{Nm^{2}}$ $\\mathrm{kg^{-2}}$","$[L^{3}M^{-1}T^{-1}]$; 66.73 x $10^{-11}$ $\\mathrm{Nm^{2}}$ $\\mathrm{kg^{-2}}$"],"answer":1,"source":"পৃ. ২৩"},{"subject":"phy","chapter":"p1-7","body":"অশান্ত সমুদ্রকে শান্ত করা যায় তরলের যে ধর্ম ব্যবহার করে তা হলো -","options":["সান্দ্রতা","পৃষ্ঠটান","পরিবাহিতা","আপেক্ষিক গুরুত্ব"],"answer":1,"source":"পৃ. ২৭"},{"subject":"phy","chapter":"p1-7","body":"বেনজিনের সান্দ্রতার গুণাঙ্ক কত?","options":["1.1 x $10^{3}$","0.2 x $10^{3}$","1.5 x $10^{3}$","0.7 x $10^{-3}$"],"answer":3,"source":"পৃ. ২৭"},{"subject":"phy","chapter":"p1-8","body":"পৃথিবী পৃষ্ঠে একটি সেকেন্ড দোলকের দৈর্ঘ্য 100 cm। যে দোলক পৃথিবীতে প্রতি মিনিটে 20 বার দোল খায় তার দৈর্ঘ্য হবে --","options":["120 cm","180 cm","225 cm","240 cm"],"answer":2,"source":"পৃ. ৩০"},{"subject":"phy","chapter":"p1-9","body":"একটি রেডিও স্টেশন 300 m তরঙ্গদৈর্ঘ্যে অনুষ্ঠান প্রচার করে। এর কম্পাঙ্ক কত?","options":["1 Hz","300 kHz","1 kHz","1 MHz"],"answer":3,"source":"পৃ. ৩৩"},{"subject":"phy","chapter":"p1-9","body":"রুবি থেকে তৈরি লেজারের রঙ-","options":["সবুজ","লাল","কমলা","নীলচে সবুজ"],"answer":2,"source":"পৃ. ৩৩"},{"subject":"phy","chapter":"p1-9","body":"একটি পোল্টি ফার্মের মালিক তার ফার্মের মুরগীর সংখ্যা 500 থেকে বাড়িয়ে 2000 করায় ফার্মের শব্দের তীব্রতার লেভেল বৃদ্ধি পাবে-","options":["6 dB","8 dB","16 dB","20 dB"],"answer":0,"source":"পৃ. ৩৪"},{"subject":"phy","chapter":"p1-10","body":"একই তাপমাত্রায় সিলেট অপেক্ষা কুয়াকাটায় বেশি অস্বস্তিকর বোধ হয় কারণ --","options":["সমুদ্রপৃষ্ঠ হতে সিলেটের উচ্চতা কুয়াকাটার চেয়ে বেশি","সমুদ্রপৃষ্ঠ হতে সিলেট বহুদূরে","বিষুব রেখা হতে সিলেট বেশী দূরে","কোনোটিই নয়"],"answer":1,"source":"পৃ. ৩৬"},{"subject":"phy","chapter":"p2-1","body":"একটি দ্বিপরমাণু বিশিষ্ট গ্যাসের ক্ষেত্রে Cp হ ল ো − Cv","options":["1.67","1.4","1.33","1.11"],"answer":1,"source":"পৃ. ৪০"},{"subject":"phy","chapter":"p2-1","body":"10 গ্রাম পানি 4° সে. থেকে 14° সে. তাপমাত্রায় উন্নীত করতে কত ক্যালরি তাপ প্রয়োজন?","options":["10 Calories","14 Calories","100 Calories","140 Calories"],"answer":2,"source":"পৃ. ৪০"},{"subject":"phy","chapter":"p2-1","body":"একটি কার্নো ইঞ্জিন পানির হিমাঙ্ক ও স্ফুটনাংকের মধ্যে কার্যরত আছে। ইঞ্জিনটির দক্ষতা কত?","options":["100%","0%","26.8%","28.6%"],"answer":2,"source":"পৃ. ৪০"},{"subject":"phy","chapter":"p2-1","body":"27°C এবং 227°C তাপমাত্রাদ্বয়ের মধ্যে কার্যরত একটি ইন্জিনের কর্মদক্ষতা হবে --","options":["25%","50%","60%","40%"],"answer":3,"source":"পৃ. ৪১"},{"subject":"phy","chapter":"p2-1","body":"যে থার্মোমিটারের সাহায্যে -250°C পর্যন্ত তাপমাত্রা মাপা যায় তাকে বলে --","options":["থার্মিস্টার","থার্মোকাপল","তরল থার্মোমিটার","রোধ থার্মোমিটার"],"answer":1,"source":"পৃ. ৪২"},{"subject":"phy","chapter":"p2-2","body":"বাতাসের মধ্যে 100C চার্জ থেকে 100cm দূরে কোন বিন্দুতে বৈদ্যুতিক প্রাবাল্য হবে-","options":["9 x $10^{12}$ $NC^{-1}$","9 x $10^{11}$ $NC^{-1}$","9 x $10^{10}$ $NC^{-1}$","9 x $10^{-12}$ $NC^{-1}$"],"answer":1,"source":"পৃ. ৪৫"},{"subject":"phy","chapter":"p2-3","body":"কোন বৈদ্যুতিক সরবরাহ লাইন 230V 5 A সরবরাহ করে। এই সরবরাহ লাইনে কতগুলো 100 W এর বৈদ্যুতিক বাতির সমান্তরাল সংযোগে জ্বালানো যাবে?","options":["15 টি","14 টি","13 টি","11 টি"],"answer":3,"source":"পৃ. ৪৮"},{"subject":"phy","chapter":"p2-3","body":"একটি মিটার ব্রীজের বাম ফাঁকে 20Ω এর একটি প্রমাণ রোধ এবং ডান ফাঁকে একটি অজ্ঞাত রোধ স্থাপন করায় বাম প্রান্ত থেকে 0.2 m দূরে নিরপেক্ষ বিন্দু পাওয়া গেলে অজ্ঞাত রোধটি হবে --","options":["20 Ω","40 Ω","60 Ω","80 Ω"],"answer":3,"source":"পৃ. ৪৮"},{"subject":"phy","chapter":"p2-3","body":"কোনো বাড়িতে 18W এর 2টি ও 32W এর 2টি বাতি এবং 80W এর 1টি ফ্যান প্রতিদিন 5.5 ঘন্টা করে চললে 1 মাসে কত ইউনিট বিদ্যুৎ ব্যয় হবে?","options":["27 K-Wh","29.7K-Wh","297 K-Wh","30 K-Wh"],"answer":1,"source":"পৃ. ৪৮"},{"subject":"phy","chapter":"p2-6","body":"27 cm ফোকাস দূরত্বের একটি অবতল দর্পণ হতে কতদূরে একটি বস্তু রাখলে বস্তুর বিম্বের আকার বস্তুর আকারের তিনগুণ হবে?","options":["18 cm","27 cm","36 cm","181 cm"],"answer":2,"source":"পৃ. ৫৫"},{"subject":"phy","chapter":"p2-6","body":"শব্দের তীব্রতা উৎসের দূরত্বের -","options":["সমানুপাতিক","বর্গের ব্যস্তানুপাতিক","বর্গের সমানুপাতিক","কোনটিই নয়"],"answer":1,"source":"পৃ. ৫৬"},{"subject":"phy","chapter":"p2-6","body":"একটি লেন্স দ্বারা সৃষ্ট বাস্তব বিম্ব লক্ষ্যবস্তুর আকারের দ্বিগুন এবং লেন্স থেকে 120cm দূরে অবস্থিত। লেন্সের ক্ষমতা কত?","options":["2.00D","2.25 D","2.50 D","-2.50 D"],"answer":2,"source":"পৃ. ৫৬"},{"subject":"phy","chapter":"p2-6","body":"পানি ও কাঁচের প্রতিসরাঙ্ক যথাক্রমে 1.33 এবং 1.5 হলে কাঁচে আলোর বেগ কত?{ পানিতে আলোর বেগ 2.28 x $10^{8}$ $\\mathrm{ms^{-1}}$ }","options":["2.02 x $10^{6}$ $\\mathrm{ms^{-1}}$","2.02 x $10^{8}$ $\\mathrm{ms^{-1}}$","20.2 x $10^{8}$ $\\mathrm{ms^{-1}}$","20200 $\\mathrm{ms^{-1}}$"],"answer":1,"source":"পৃ. ৫৬"},{"subject":"phy","chapter":"p2-6","body":"ডাক্তার চোখ, নাক, ও গলা পর্যক্ষেণ করার সময় যে দর্পণ ব্যবহার করেন তা হলো-","options":["অবতল","উত্তল","উভোত্তল","অবতল-উত্তল"],"answer":0,"source":"পৃ. ৫৬"},{"subject":"phy","chapter":"p2-8","body":"একজন মহাশূন্যচারী 35 বছর বয়সে 1.8 x $10^{8}$ $\\mathrm{ms^{-1}}$ বেগে গতিশীল একটি মহাশূন্যযানে চড়ে মহাকাশ ভ্রমণে গেলেন। পৃথিবীর হিসাবে তিনি 30 বছর মহাকাশে কাটিয়ে এলে তার বয়স কত হবে?","options":["65 Year","62 Year","59 Year","55 Year"],"answer":2,"source":"পৃ. ৬২"},{"subject":"phy","chapter":"p2-9","body":"যদি কোনো আনবিক বোমার ফিশন প্রক্রিয়ায় 1 kg ভর লোপ পায়। তাহলে নির্গত শক্তি হবে-","options":["9 × $\\mathrm{10^{16}J}$","9 × $\\mathrm{10^{19}J}$","4.5 × $\\mathrm{10^{19}J}$","3 × $\\mathrm{10^{16}J}$"],"answer":0,"source":"পৃ. ৬৪"},{"subject":"phy","chapter":"p2-10","body":"$(0.875)_{10}$ কে বাইনারিতে রূপান্তরিত কর?","options":["(0. $101)_{2}$","$(0.111)_{2}$","$(0.100)_{2}$","কোনটিই নয়"],"answer":1,"source":"পৃ. ৬৭"},{"subject":"chem","chapter":"c1-1","body":"রাজঅম্ল স্বর্ণের সাথে বিক্রিয়া করে তৈরি করে-","options":["Cl","$\\mathrm{AuCl_{2}}$","$\\mathrm{AuCl_{3}}$","$\\mathrm{HAuCl_{4}}$"],"answer":3,"source":"পৃ. ৬৮"},{"subject":"chem","chapter":"c1-2","body":"কেলাসের প্রতিটি বিন্যাসের ক্ষেত্রে কিছু ফাঁকা জায়গা আছে যাকে বলা হয়-","options":["সরল ঘনকীয় ছিদ্র","অষ্টতলকীয় ছিদ্র","চতুস্তলকীয় ছিদ্র","সব কয়টি।"],"answer":2,"source":"পৃ. ৭৩"},{"subject":"chem","chapter":"c1-3","body":"6 সন্নিবেশ সংখ্যা বিশিষ্ট সন্নিবেশ যৌগ কোনটি?","options":["$\\mathrm{[Cu(NH_{3})_{4}]Cl_{2}}$","$\\mathrm{[Fe(H_{2}O)_{4}]Cl}$","$\\mathrm{[Ag(NH_{3})_{2}]Cl_{2}}$","$\\mathrm{[Co(NH_{3})_{6}]Cl_{3}}$"],"answer":3,"source":"পৃ. ৮০"},{"subject":"chem","chapter":"c1-3","body":"ক্ষার ধাতু সমূহের সঠিক ক্রম কোনটি?","options":["Cs >Rb>K>Na>Li","Na>K>Cs>Rb>Li","Cs>K> Rb> Na>Li","Rb>Cs>K> Li>Na"],"answer":0,"source":"পৃ. ৮১"},{"subject":"chem","chapter":"c1-3","body":"কাইজেল গুড় কোনটি?","options":["$\\mathrm{SiO_{2}}$","SiO","$\\mathrm{SiO_{3}}$","$\\mathrm{SiO_{2}.5H_{2}O}$"],"answer":0,"source":"পৃ. ৮১"},{"subject":"chem","chapter":"c1-3","body":"গ্রাফাইটে কোন ধরনের সংকরণ ঘটে?","options":["sp","$sp^{2}$","$sp^{3}$","$spd^{2}$"],"answer":1,"source":"পৃ. ৮১"},{"subject":"chem","chapter":"c1-3","body":"IUPAC দ্বারা অনুমোদিত 111 নং মৌল হচ্ছে-","options":["সিজিয়াম","রঞ্জনিয়ান","ফ্রানসিয়াম","রেডন"],"answer":1,"source":"পৃ. ৮২"},{"subject":"chem","chapter":"c1-3","body":"Cl, I, F, Br এর তড়িৎ ঋণাত্নকতার ক্রম হল-","options":["Cl>I>F>Br","F>Cl>I>Br","F>Cl>Br>I","CL>F>Br>I"],"answer":2,"source":"পৃ. ৮২"},{"subject":"chem","chapter":"c1-3","body":"রঙ বেরঙের আলোকসজ্জায় যে গ্যাস ব্যবহৃত হয় তা হল -","options":["He","Ne","Xe","Rn"],"answer":1,"source":"পৃ. ৮২"},{"subject":"chem","chapter":"c1-3","body":"রকসল্ট বলা হয়-","options":["NaCl","KCl","LiCl","$\\mathrm{CaCl_{2}}$"],"answer":0,"source":"পৃ. ৮২"},{"subject":"chem","chapter":"c1-4","body":"একটি ফলের রসে হাইড্রোজেন আয়নের ঘনত্ব 3.3 × $\\mathrm{10^{-2}M}$ হলে ঐ রসের pH.","options":["2.00","1.48","4.48","2.18"],"answer":1,"source":"পৃ. ৯০"},{"subject":"chem","chapter":"c1-4","body":"একটি প্রথম ক্রয় বিক্রিয়ার প্রারিম্ভক ঘনমাত্রা যদি 0.62 M থেকে 0.52M এ হ্রাস পেতে 15 min সময় লাগে তবে বিক্রিয়াটির অর্ধায়ুহবে-","options":["5.92 min","29.6 min","95.2 min","59.2 min"],"answer":3,"source":"পৃ. ৯০"},{"subject":"chem","chapter":"c1-4","body":"1 mol পানিতে $\\mathrm{H_{2}SO_{4}}$ এর দ্রবণের ইনট্রিগাল তাপ (Integral heat) কত?","options":["-35.5 kJ","-30.5 kJ","30.5 kJ","-37.5 kJ"],"answer":2,"source":"পৃ. ৯১"},{"subject":"chem","chapter":"c1-5","body":"ফরমালিন হলো-","options":["40% ফরমিক এসিড","40% ফরমালডিহাইড","10% ফরমিক এসিড","4% ফরমালডিহাইড"],"answer":1,"source":"পৃ. ৯৪"},{"subject":"chem","chapter":"c2-1","body":"একটি 5L বেলুনকে 25°C থেকে 50°C তাপমাত্রায় উত্তপ্ত করলে নতুন আয়তন কত হবে?","options":["5.4L","5.5L","6.5l","10L"],"answer":0,"source":"পৃ. ১০০"},{"subject":"chem","chapter":"c2-1","body":"নিন্মের কোন ইলেকট্রন বিন্যাসটি ভূমিস্থর পরমাণুর জন্য সঠিক নয়?","options":["Ca(20) - $\\mathrm{1s^{2}2s^{2}2p^{6}3s^{2}3p^{6}4s^{2}}$","P(15) - $\\mathrm{1s^{2}2s^{2}2p^{6}3s^{2}3p^{1}4s^{2}}$","Fe(26) - $\\mathrm{1s^{2}2s^{2}2p^{6}3s^{2}3p^{6}3d^{6}4s^{2}}$","Cu(29) - $\\mathrm{[Ar]3d^{10}4s^{1}}$"],"answer":1,"source":"পৃ. ১০০"},{"subject":"chem","chapter":"c2-1","body":"নিচের কোনটি প্রডিউসার গ্যাস?","options":["$\\mathrm{CO+3H_{2}}$","$\\mathrm{C_{4}H_{10}}$","$\\mathrm{CO+N_{2}}$","$\\mathrm{COCl_{2}}$"],"answer":2,"source":"পৃ. ১০০"},{"subject":"chem","chapter":"c2-1","body":"কোনটির বাষ্পঘনত্ব 17-","options":["$\\mathrm{H_{2}O}$","$\\mathrm{H_{2}S}$","$\\mathrm{O_{2}}$","$\\mathrm{SO_{2}}$"],"answer":1,"source":"পৃ. ১০০"},{"subject":"chem","chapter":"c2-1","body":"বায়ুতে নিচের কোনটির আধিক্য হিলে এসিড বৃষ্টি হয়-","options":["$\\mathrm{SO_{2}}$","$\\mathrm{NO_{2}}$","$\\mathrm{HNO_{3}}$","All"],"answer":3,"source":"পৃ. ১০০"},{"subject":"chem","chapter":"c2-2","body":"$\\mathrm{(CH_{3})_{2}CH-CH(OH)-CH_{3}}$ যৌগটির IUPAC পদ্ধতির নাম-","options":["1,3 ডাই মিথাইল 1 প্রোপানল","3 মিথাইল 2 বিউটানল","2, 2 ডাই মিথাইল 1 প্রোপানল","3 মিথাইল 2 প্রোপানল"],"answer":1,"source":"পৃ. ১০৯"},{"subject":"chem","chapter":"c2-2","body":"ইথাইল অ্যালকোহলের বাষ্পকে সক্রিয় অ্যালুমিনার উপর দিয়ে 250°C তাপে পরিচালনা করলে পাওয়া যায়-","options":["$\\mathrm{CH_{4}}$","$\\mathrm{CH_{3}-CH_{2}}$","$\\mathrm{CH_{2}=CH_{2}}$","CH-CH"],"answer":2,"source":"পৃ. ১১০"},{"subject":"chem","chapter":"c2-2","body":"গ্রিগনার্ড বিকারকের দ্বারা কোন এসিড তৈরি করা যায় না?","options":["বেনজয়িক এসিড","অ্যাসিটিক এসিড","টলুয়িক এসিড","ফরমিক এসিড"],"answer":3,"source":"পৃ. ১১১"},{"subject":"chem","chapter":"c2-2","body":"$\\mathrm{(CH_{3})_{2}CH-CH(OH)-CH_{3}}$ যৌগটির IUPAC পদ্ধতিতে নাম-","options":["1,3 ডাই মিথাইল-1 প্রোপানল","3-মিথাইল-2 বিউটানল","2,2-ডাই মিথাইল 1-প্রোপানল","3-মিথাইল-2 প্রোপানল"],"answer":1,"source":"পৃ. ১১১"},{"subject":"chem","chapter":"c2-2","body":"$\\mathrm{S_{N}1}$ প্রতিস্থাপন বিক্রিয়ায় সক্রিয়তার ক্রম হল -","options":["3°R>2°R>1°RX","$\\mathrm{CH_{2}x}$>1°RX>2°RX","$\\mathrm{CH_{3}X}$>2°RX>1°RX","None"],"answer":0,"source":"পৃ. ১১১"},{"subject":"chem","chapter":"c2-2","body":"গ্রিগনার্ড বিকারল দ্বারা কোন এসিড তৈরি করা যায় না?","options":["বেনজয়িক এসিড","এসিডিক এসিড","টলুয়িক এসিড","ফরমিক এসিড"],"answer":3,"source":"পৃ. ১১২"},{"subject":"chem","chapter":"c2-3","body":"0.5g প্রপানলকে দহন নলে জারিত করে 0.6g পানি ও 1.091g কার্বন ডাই অক্সাইড পাওয়া গেলে হাইড্রোজেনের শতকরা পরিমাণ কত?","options":["13.3","27.4","59.4","72.6"],"answer":0,"source":"পৃ. ১২২"},{"subject":"chem","chapter":"c2-3","body":"কোনো যৌগে কার্বন 40%, হাইড্রোজেন 6.67% অক্সিজেন 53.33% এবং আণবিক ওজন 180 হলে আণবিক সংকেত-","options":["$\\mathrm{C_{6}}$ $\\mathrm{H_{12}O_{6}}$","$\\mathrm{C_{2}H_{5}OH}$","$\\mathrm{CH_{3}-CH_{2}-CH_{2}-OH}$","$\\mathrm{CH_{3}-CH_{2}OH}$"],"answer":0,"source":"পৃ. ১২৩"},{"subject":"chem","chapter":"c2-3","body":"$\\mathrm{Na_{3}[CO(NO_{2})_{6}]}$ যৌগে কোবাল্টের জারন সংখ্যা-","options":["+6","+4","+3","+1"],"answer":2,"source":"পৃ. ১২৩"},{"subject":"chem","chapter":"c2-3","body":"একটি অম্লের 200ml 0.5M দ্রবণকে প্রশমিত করতে $\\mathrm{375cm^{3}}$ 0.4M $\\mathrm{Ca(OH)_{2}}$ দ্রবণ প্রয়োজন হলে অম্লটির ক্ষারত্ব হবে-","options":["3","4","6","200"],"answer":0,"source":"পৃ. ১২৪"},{"subject":"chem","chapter":"c2-4","body":"গলিত AICI, তড়িৎ বিশ্লেষ্যের মধ্যে দিয়ে 1.5A শক্তির বিদ্যুৎ কত সময় যাবৎ চালনা করলে ক্যাথোডে 1.6g Al ধাতু জমা হবে?","options":["2.0hrs","3.0 hrs","3.2 hrs","1.5 hrs"],"answer":2,"source":"পৃ. ১২৮"},{"subject":"chem","chapter":"c2-4","body":"ইলেট্রন ভোল্ট কিসের একক?","options":["বিভব","প্রতিসরণ","শক্তি","ক্ষমতা"],"answer":2,"source":"পৃ. ১২৮"},{"subject":"chem","chapter":"c2-4","body":"$\\mathrm{CuSO_{4}}$ দ্রবণে এক ঘন্টা ধরে 5.0A বিদ্যুৎ চালানা করলে তড়িৎ বিশ্লেষণের ফলে ক্যাথোডে কি পরিমাণ কপার জমা হবে?","options":["5.922g","6.01g","59.22g","95.22g"],"answer":0,"source":"পৃ. ১২৮"},{"subject":"chem","chapter":"c2-4","body":"1 mol সিলভার আয়নকে পরমাণুতে পরিণত করতে ইলেকট্রন প্রয়োজন হবে-","options":["60.22 x $10^{23}$","60.22 x $10^{22}$","60.22 x $10^{21}$","6.022 x $10^{23}$"],"answer":1,"source":"পৃ. ১২৮"},{"subject":"chem","chapter":"c2-5","body":"ইউরিয়া সার তৈরিতে কত তাপমাত্রা ও চাপে বিক্রিয়া সংঘটন করা হয়?","options":["120°–140°C এবং 30-50atm চাপে","120°-140°C এবং 100-300atm চাপে","170° - 220°C এবং 90-150atm চাপে","170°-200°C এবং 100-300atm চাপে"],"answer":2,"source":"পৃ. ১২৯"},{"subject":"chem","chapter":"c2-5","body":"মেলামাইন উৎপাদনের কাঁচামাল কোনটি?","options":["$\\mathrm{NH_{2}CH_{2}NH}$","$\\mathrm{NH_{2}CONH_{2}}$","$\\mathrm{NH_{2}}$ $\\mathrm{CH_{2}}$ $\\mathrm{NH_{2}}$","$\\mathrm{NH_{2}-CH(OH)-CH_{2}}$"],"answer":1,"source":"পৃ. ১২৯"},{"subject":"chem","chapter":"c2-5","body":"ম্যালামাইনের উৎপাদনের কাঁচামাল কোনটি?","options":["$\\mathrm{NH_{2}CH_{2}NH}$","$\\mathrm{NH_{2}CONH_{2}}$","$\\mathrm{NH_{2}CH_{2}NH_{2}}$","$\\mathrm{NH_{2}-CH(OH)-CH_{2}}$"],"answer":1,"source":"পৃ. ১৩০"},{"subject":"math","chapter":"m1-1","body":"ম্যাট্রিক্স A এর মাত্রা 3 × 2 এবং B এর মাত্রা 2 × 4 হলে AB এর মাত্রা কত?","options":["3 × 4","2 × 2","3 × 2","4 × 2"],"answer":0,"source":"পৃ. ১৩১"},{"subject":"math","chapter":"m1-3","body":"(3,4) এবং (7,8) বিন্দুগামী রেখা এবং মধ্যবিন্দুগামী লম্বরেখার ছেদবিন্দুর স্থানাংক কত?","options":["(5,6)","(-5,-6)","(-5,6)","(5,-6)"],"answer":0,"source":"পৃ. ১৩৯"},{"subject":"math","chapter":"m1-3","body":"$4x-3y+11=0$ রেখার উপর লম্ব এবং মুলবিন্দুগামী রেখার সমীকরণ কোনটি?","options":["$3x+4y=0$","$3x-4y=0$","$4x+3y=0$","$x+3y=0$"],"answer":0,"source":"পৃ. ১৩৯"},{"subject":"math","chapter":"m1-3","body":"(1,-5) বিন্দুটির অবস্থান কোন চতুর্ভাগে?","options":["প্রথম","দ্বিতীয়","তৃতীয়","চতুর্থ"],"answer":3,"source":"পৃ. ১৩৯"},{"subject":"math","chapter":"m1-3","body":"A (3, -5), B (-7, 4) এবং C (10, -2) দ্বারা গঠিত ত্রিভুজের ভরকেন্দ্র কোনটি?","options":["(2, 1)","(-2, 1)","(-2, -1)","(2, -1)"],"answer":3,"source":"পৃ. ১৪০"},{"subject":"math","chapter":"m1-3","body":"(1, -7) বিন্দুটির অবস্থান কোন চতুর্ভাগে?","options":["প্রথম","দ্বিতীয়","তৃতীয়","চতুর্থ"],"answer":3,"source":"পৃ. ১৪০"},{"subject":"math","chapter":"m1-4","body":"$x^{2}+y^{2}-4x+6y+c= 0$ বৃত্তটি y অক্ষকে স্পর্শ করলে c এর মান কত হবে?","options":["4","-4","6","9"],"answer":3,"source":"পৃ. ১৪৪"},{"subject":"math","chapter":"m1-5","body":"কোন এলাকায় তিনটি চিঠির বাক্স রয়েছে। এক ব্যক্তি কতভাবে চারটি চিঠি বাক্সে ফেলতে পারে?","options":["3","27","81","4"],"answer":2,"source":"পৃ. ১৪৭"},{"subject":"math","chapter":"m1-5","body":"রহিম ও রাফির যথাক্রমে 8 টি ও 10 টি বই আছে। কত প্রকারে তারা একটির পরিবর্তে একটি বই বিনিময় করতে পারবে?","options":["100","80","120","60"],"answer":1,"source":"পৃ. ১৪৭"},{"subject":"math","chapter":"m1-5","body":"12 টি বাহুবিশিষ্ট বহুভূজের কর্ণ আছে?","options":["66 টি","72 টি","54 টি","80 টি"],"answer":2,"source":"পৃ. ১৪৮"},{"subject":"math","chapter":"m1-8","body":"$f(x)= x^{2}+1$; $x>1,x^{2}-1$:x ≤1 হলে f(-3) এর মান কত?","options":["-8","8","-10","10"],"answer":1,"source":"পৃ. ১৫৭"},{"subject":"math","chapter":"m2-1","body":"A = { 3, 4, 5, 6 } হলে A সেটের প্রকৃত উপসেট কয়টি?","options":["12","14","16","কোনোটিই নয়"],"answer":3,"source":"পৃ. ১৭৩"},{"subject":"math","chapter":"m2-3","body":"3i + 2 এর অনুবন্ধী জটিল সংখ্যা কোনটি?","options":["$\\sqrt{13}$","- 3i + 2","3i - 2","13"],"answer":1,"source":"পৃ. ১৭৬"},{"subject":"math","chapter":"m2-5","body":"$(a - x)^{20}$ এর বিস্তৃতিতে কোন পদ মধ্যম পদ?","options":["10 তম","11 তম","12 তম","13 তম"],"answer":1,"source":"পৃ. ১৮৩"},{"subject":"bio","chapter":"b1-1","body":"DNA তে কোন রাসায়নিক পদার্থটি অনুপস্থিত?","options":["Phosphate","Nitrogenous base","Ribose","De-oxiribose"],"answer":2,"source":"পৃ. ২০০"},{"subject":"bio","chapter":"b1-1","body":"প্রোটোপ্লাজমের কত শতাংশ পানি?","options":["২০-৪০%","৩০-৬০%","৫০-৭০%","৭০-৯০%"],"answer":3,"source":"পৃ. ২০০"},{"subject":"bio","chapter":"b1-2","body":"মায়োসিস কোষ বিভাজনের কোন পর্যায়ে কায়াজমা দৃষ্টিগোচর হয়?","options":["জাইগোটিন","লেপ্টোটিন","ডিপ্লোটিন","ডায়াকাইনেসিস"],"answer":2,"source":"পৃ. ২০৫"},{"subject":"bio","chapter":"b1-3","body":"সাবস্ট্রেটের কনফিগারেশন পরিবর্তনকারী এনজাইমকে বলা হয় -","options":["ট্রান্সফারেজ","এপিমারেজ","আইসোমারেজ","কার্বোক্সিলেজ"],"answer":1,"source":"পৃ. ২০৭"},{"subject":"bio","chapter":"b1-4","body":"HIV আক্রমণ করে মানবদেহের -","options":["লোহিত রক্তকণিকা","শ্বেত রক্তকণিকা","অণুচক্রিকা","পাকস্থলী"],"answer":1,"source":"পৃ. ২১০"},{"subject":"bio","chapter":"b1-4","body":"মানুষের রক্তে Plasmodium এর গ্যামেট কতদিন বাঁচে?","options":["3","6","5","7"],"answer":3,"source":"পৃ. ২১০"},{"subject":"bio","chapter":"b1-4","body":"তামাকের মোজাইক ভাইরাসকে পৃথক এবং কেলাসিত করেন -","options":["Stanley","Dmitri Iwanowsky","Pirie","Bawden"],"answer":0,"source":"পৃ. ২১০"},{"subject":"bio","chapter":"b1-4","body":"Plasmodium malariae এর সুপ্তাবস্থা কত দিন?","options":["18-40","12-20","15-18","11-20"],"answer":0,"source":"পৃ. ২১০"},{"subject":"bio","chapter":"b1-5","body":"Green Mold বলা হয়-","options":["Saccharomyces","Saprolegnia","Agaricus","Penicillium"],"answer":3,"source":"পৃ. ২১৩"},{"subject":"bio","chapter":"b1-5","body":"Spirogyra এর কোষ প্রাচীর কত স্তরে গঠিত?","options":["তিন","দুই","এক","কোনটিই নয়"],"answer":0,"source":"পৃ. ২১৩"},{"subject":"bio","chapter":"b1-5","body":"কোষপ্রাচীরে সিলিকাযুক্ত এবং কপাটিকা উপস্থিত যে??ৈবালে তার নাম-","options":["Naviculla","Spirogyra","Sargassum","Polysiphonia"],"answer":0,"source":"পৃ. ২১৩"},{"subject":"bio","chapter":"b1-5","body":"সাইট্রিক এসিড, ফিউমারিক এসিড, অক্সালিক এসিড তৈরি করতে ব্যবহৃত হয় -","options":["Agaricus","Penicillium","Saprolegnia","None"],"answer":1,"source":"পৃ. ২১৩"},{"subject":"bio","chapter":"b1-6","body":"পলিনিয়াম কোথায় পাওয়া যায়?","options":["Orchidaceae","Graminae","Rubiaceae","Solanaceae"],"answer":0,"source":"পৃ. ২১৪"},{"subject":"bio","chapter":"b1-7","body":"উডি হার্ব হল -","options":["নরম লতা গাছ","তোষা পাট","কচু","কচুরিপানা"],"answer":1,"source":"পৃ. ২১৯"},{"subject":"bio","chapter":"b1-7","body":"Delonix regia কোনটির বৈজ্ঞানিক নাম?","options":["কৃষ্ঞচূড়া","অশোক","অড়হর","কালকাসুন্দা"],"answer":0,"source":"পৃ. ২১৯"},{"subject":"bio","chapter":"b1-7","body":"নিচের কোনটি অর্কিড নয়?","options":["Cymbidium aloifolium","Aerides odorata","Nerium oleander","Gloriosa superba"],"answer":2,"source":"পৃ. ২১৯"},{"subject":"bio","chapter":"b1-8","body":"শীতকালে যে বস্তু জমা হয়ে উদ্ভিদ কোষের টিস্যুর সিভপ্লেটের ছিদ্র বহুলাংশে বন্ধ হয়ে যায় ফলে খাদ্য চলাচলের পরিমাণ ও হ্রাস পায় তা হলো --","options":["Phloos","Callose","Bast fiber","Cellulose"],"answer":1,"source":"পৃ. ২২৪"},{"subject":"bio","chapter":"b1-9","body":"ফটোপিরিয়ডিক ইনডাকশনের প্রভাবে সৃষ্ট উত্তেজক পদার্থের নাম --","options":["অক্সিন","ইথিলিন","সাইটোকাইনিন","ফ্লোরিজেন"],"answer":3,"source":"পৃ. ২২৯"},{"subject":"bio","chapter":"b1-9","body":"NADP কি?","options":["এনজাইম","কো-এনজাইম","ভিটামিন","হরমোন"],"answer":1,"source":"পৃ. ২২৯"},{"subject":"bio","chapter":"b1-9","body":"উদ্ভিদের পত্ররন্ধ্র পূর্ণখোলা থাকে-","options":["সকাল ৬-৮ টা","সকাল ১০-১১ টা","বিকাল ৩-৫ টা","রাত্রিতে"],"answer":1,"source":"পৃ. ২৩০"},{"subject":"bio","chapter":"b1-10","body":"কোন বীজে এরিল পাওয়া যায়?","options":["আম","কলা","কাঁঠাল","জায়ফল"],"answer":3,"source":"পৃ. ২৩৪"},{"subject":"bio","chapter":"b1-10","body":"কোনটি নিরপেক্ষ দিনের উদ্ভিদ?","options":["গোল আলু","কলমি শাক","লেটুস","টমেটো"],"answer":3,"source":"পৃ. ২৩৪"},{"subject":"bio","chapter":"b1-10","body":"সুপার রাইসে কোন ধরণের ভিটামিন বিদ্যমান?","options":["Vit - A","Vit - B","Vit-C","Vit-D"],"answer":0,"source":"পৃ. ২৩৪"},{"subject":"bio","chapter":"b1-11","body":"টিস্যু কালচার পদ্ধতিতে মেরিস্টেম কালচার করে উৎপাদিত চারার বৈশিষ্ট্য হলো-","options":["রোগ প্রতিরোধ করা","রোগ মুক্ত থাকা","রোগাক্রান্ত হওয়া","রোগ দমন করা"],"answer":1,"source":"পৃ. ২৩৬"},{"subject":"bio","chapter":"b1-11","body":"ক্লোনিং পদ্ধতিতে ডলি নামক ভেড়ার জন্ম হয়-","options":["1990","1995","1996","1999"],"answer":2,"source":"পৃ. ২৩৬"},{"subject":"bio","chapter":"b1-11","body":"প্লাসমিড DNA কে ছেদন করতে ব্যবহৃত হয় -","options":["Amylase enzyme","Protease enzyme","Restriction enzyme","Cellulose enzyme"],"answer":2,"source":"পৃ. ২৩৭"},{"subject":"bio","chapter":"b1-11","body":"জৈব প্রযুক্তির মাধ্যমে E.coli ব্যবহার করে প্রস্তুত করা হয় -","options":["ভিটামিন","প্রোটিন","ইনসুলিন","চর্বি"],"answer":2,"source":"পৃ. ২৩৭"},{"subject":"bio","chapter":"b1-12","body":"পানির নিচের মাটির স্তরে বসবাসকারী জীবদেরকে বলে-","options":["Biomass","Benthos","Syston","Zooplankton"],"answer":1,"source":"পৃ. ২৪০"},{"subject":"bio","chapter":"b1-12","body":"প্লাটিপাস কোন ভৌগলিক অঞ্চলের প্রানী-","options":["ওরিয়েন্টাল","নিউট্রপিক্যাল","অস্ট্রেলিয়ান","ইথিওপিয়ান"],"answer":2,"source":"পৃ. ২৪০"},{"subject":"bio","chapter":"b1-12","body":"নিচের কোন উদ্ভিদের জরায়ুজ অঙ্কুরোদগম হয়?","options":["আম","গরান","নারিকেল","শতমূলী"],"answer":1,"source":"পৃ. ২৪০"},{"subject":"bio","chapter":"b1-12","body":"মুক্তা উৎপাদনকারী ঝিনুকের নাম -","options":["Pila","Pelium","Pinctada","Dentalium"],"answer":2,"source":"পৃ. ২৪০"},{"subject":"bio","chapter":"b1-12","body":"নিচের কোনটি নিমজ্জিত উদ্ভিদ?","options":["হাইড্রিলা","ইউট্রিকুলারিয়া","নাযাস","সবগুলো"],"answer":3,"source":"পৃ. ২৪০"},{"subject":"bio","chapter":"b2-1","body":"বাংলাদেশের জাতীয় পাখির বৈজ্ঞানিক নাম কি?","options":["passer domesticus","Copsychus saularis","Columba livia","Corvus splendens"],"answer":1,"source":"পৃ. ২৪৪"},{"subject":"bio","chapter":"b2-2","body":"শিকারকে জড়িয়ে ধরে রাখতে সাহায্য করে কোন ধরণের নেমাটোসিস্ট?","options":["স্টেরিওলিন গ্লুটিন্যান্ট","স্ট্রেপটোলিন গ্লুটিন্যান্ট","ভলভেন্ট","স্টিনোটিল"],"answer":2,"source":"পৃ. ২৪৮"},{"subject":"bio","chapter":"b2-2","body":"Hydra এর এপিডার্মিসে কোন কোষটি দেখা যায় না?","options":["Sensory cell","Flame cell","Gland cell","Germ cell"],"answer":1,"source":"পৃ. ২৪৮"},{"subject":"bio","chapter":"b2-2","body":"তেলাপোকার গিজার্ডে কয়টি দাত থাকে?","options":["2","6","4","8"],"answer":1,"source":"পৃ. ২৪৮"},{"subject":"bio","chapter":"b2-2","body":"তেলাপোকার ক্ষেত্রে কোন প্রক্রিয়ায় শুধুমাত্র উলম্বভাবে আগত রশ্মিই কর্নিয়ায় প্রতিবিম্ব গঠন করে?","options":["অ্যাপোজিশন","সুপার পজিশন","বাইনোকুলার","মনোকুলার"],"answer":0,"source":"পৃ. ২৪৮"},{"subject":"bio","chapter":"b2-3","body":"গ্লুকোজ গ্লাইকোজেন পরিণত হয়ে কোথায় সঞ্চিত থাকে?","options":["বৃক্ক","যকৃৎ","ফুসফুস","অগ্ন্যাশয়"],"answer":1,"source":"পৃ. ২৫৩"},{"subject":"bio","chapter":"b2-3","body":"ক্ষুদ্রান্ত্রের প্রাচীরে বাইরে থেকে ভিতরের দিকে সর্বশেষ স্তরটির নাম-","options":["বৃত্তাকার পেশিস্তর","অনুদৈর্ঘ্য পেশিস্তর","মিউকোসা","সাবমিউকোসা"],"answer":2,"source":"পৃ. ২৫৩"},{"subject":"bio","chapter":"b2-4","body":"মানুষের লোহিত কণীকায় Rh Antigen আবিষ্কার করেন কোন বিজ্ঞানী?","options":["ল্যান্ডস্টেইনার","ওয়াইনার","আয়েন উইল্মুট","A ও B উভয়ই"],"answer":3,"source":"পৃ. ২৫৮"},{"subject":"bio","chapter":"b2-6","body":"বৃক্কের অবতল অংশের ভাজকে বলে-","options":["সাইনাস","ক্যাপসুল","হাইলাস","মেডুলা"],"answer":2,"source":"পৃ. ২৬০"},{"subject":"bio","chapter":"b2-7","body":"মানুষের মেরুদন্ডের এটলাস ও এক্সিসের মধ্যবর্তী সচল অংশকে বলে-","options":["Pivot","Hige","Sinchondrosis","Syphysis"],"answer":0,"source":"পৃ. ২৬২"},{"subject":"bio","chapter":"b2-7","body":"গ্লেনয়েড গহবর থাকে-","options":["পশ্চাদপদে","অগ্রপদে","শ্রোণিচক্রে","আদর্শ কশেরুকায়"],"answer":1,"source":"পৃ. ২৬২"},{"subject":"bio","chapter":"b2-7","body":"যে কলার কোষে মায়োসিন থাকে তাকে বলে-","options":["Connective tissue","Muscle tissue","Epithelial tissue","Nervous tissue"],"answer":1,"source":"পৃ. ২৬২"},{"subject":"bio","chapter":"b2-7","body":"মানবদেহের কোনটি উপাঙ্গিক কঙ্কালের অংশ নয়?","options":["স্টার্নাম","স্ক্যাপুলা","পিউবিস","হিউমেরাস"],"answer":0,"source":"পৃ. ২৬৩"},{"subject":"bio","chapter":"b2-7","body":"টিবিয়া ও ফিবুলার অস্থিসন্ধি-","options":["সুচার","গমফোসিস","সিনকনড্রোসিস","সিনডেসমোসিস"],"answer":3,"source":"পৃ. ২৬৩"},{"subject":"bio","chapter":"b2-8","body":"মানবদেহের স্পাইনাল এক্সেসরি স্নায়ুর কাজ-","options":["জিহ্বা সঞ্চালন","পাকস্থলী সঞ্চালন","মুখবিবর সঞ্চালন","মাথা ও কাঁধের সঞ্চালন"],"answer":3,"source":"পৃ. ২৬৬"},{"subject":"bio","chapter":"b2-8","body":"চোখের নিউরোট্রান্সমিটার হিসেবে কার্যকরী রাসায়নিকের নাম-","options":["Rudhopsin","Dopamine","Rhodopsin","কোনটিই নয়"],"answer":2,"source":"পৃ. ২৬৬"},{"subject":"bio","chapter":"b2-8","body":"কোথায় ইস্ট্রোজেন তৈরী হয়?","options":["Testis","Ovary","Pancreas","Kidney"],"answer":1,"source":"পৃ. ২৬৬"},{"subject":"bio","chapter":"b2-9","body":"ম্যাক্রোলেসিথাল ডিম্বাণু পাওয়া যায় কোন প্রাণীতে?","options":["উভচর","পাখি","মানুষ","একাইনোডার্ম"],"answer":1,"source":"পৃ. ২৬৮"},{"subject":"bio","chapter":"b2-11","body":"অসম্পূর্ণ প্রকটতার কারণে ফিনোটাইপিক অনুপাত কী?","options":["2 : 1","9 : 7","1 : 2 : 1","2 : 1 : 1"],"answer":2,"source":"পৃ. ২৭২"},{"subject":"bio","chapter":"b2-11","body":"প্রাকৃতিক নির্বাচন মতবাদ ব্যাখ্যা করেন","options":["Thomas Henely Huxley","Gregor Johann Mendel","Charles Robert Darwin","Hara Gobinda Khorana"],"answer":2,"source":"পৃ. ২৭২"},{"subject":"bio","chapter":"b2-11","body":"জীবের প্রকাশিত লক্ষণকে বলা হয় -","options":["এক্সিবিশনিজম","অ্যালিল","ফিনোটাইপ","জিনোটাইপ"],"answer":2,"source":"পৃ. ২৭২"},{"subject":"bio","chapter":"b2-11","body":"হোমোজাইগাস অবস্থায় কোন জিন জীবের মৃত্যু ঘটাতে পারে?","options":["লিথাল জিন","সেক্স লিংকড জিন","হাইপোস্ট্যাটিক জিন","কোনোটিই নয়"],"answer":0,"source":"পৃ. ২৭২"},{"subject":"bio","chapter":"b2-11","body":"মানবদেহের একটি কোষে অটোসোমের সংখ্যা কত?","options":["44","46","48","23"],"answer":0,"source":"পৃ. ২৭২"},{"subject":"bio","chapter":"b2-11","body":"পৃথিবীকে ছয়টি Avifanual Region এ ভাগ করেন -","options":["Sclater","Wallace","Wayber","Russel"],"answer":1,"source":"পৃ. ২৭২"},{"subject":"eng","chapter":"e1-3","body":"To pay lip service to someone is to_____","options":["pay careful attention","remain faithful","attach on value","show only outward respect"],"answer":3,"source":"পৃ. ২৭৭"},{"subject":"eng","chapter":"e1-3","body":"Fill in the gaps of the sentence ' His honesty cannot be---","options":["taken into account","brought to light","called in question","ignored at all"],"answer":2,"source":"পৃ. ২৭৭"},{"subject":"eng","chapter":"e1-2","body":"A person who is always dissatisfied is called-","options":["felen","beretic","malcontent","dejected"],"answer":2,"source":"পৃ. ২৮১"},{"subject":"eng","chapter":"e1-2","body":"State in which the few govern the many is-","options":["Oligarchy","Monarchy","Plutocracy","Autocracy"],"answer":0,"source":"পৃ. ২৮১"},{"subject":"eng","chapter":"e1-1","body":"Fill in the blanks. Before the plane takes___, passengers must___ their seat bells.","options":["Of, tight","Off, tighten","Up, tightened","Off, fasten"],"answer":3,"source":"পৃ. ২৮৩"},{"subject":"eng","chapter":"e1-1","body":"Fill in the blanks.The examination starts at 10.30.You__go now or you will be late.","options":["should","had better","might","would"],"answer":1,"source":"পৃ. ২৮৫"},{"subject":"eng","chapter":"e1-1","body":"Fill in the blank. By the middle of the 21st century, the computer____ necessary in every home.","options":["become","becoming","hes become","will have become"],"answer":3,"source":"পৃ. ২৮৫"},{"subject":"eng","chapter":"e1-1","body":"Choose the correct sentence.","options":["The train is running in time","The train is running on time","The train is running to time","The train is running by time"],"answer":1,"source":"পৃ. ২৮৭"},{"subject":"eng","chapter":"e1-2","body":"The spelling is-","options":["descipline","lieutenant","resturant","committe"],"answer":1,"source":"পৃ. ২৮৭"},{"subject":"eng","chapter":"e1-2","body":"The correct spelling is-","options":["collateral","collaterol","colloteral","colateral"],"answer":0,"source":"পৃ. ২৮৭"}]}
+{
+ "set": {
+  "id": "agri-syl-1314",
+  "uni": "agri",
+  "unit": "SylaU",
+  "year": 2013,
+  "label": "সিলেট কৃষি বিশ্ববিদ্যালয় (SylAU) ২০১৩-১৪",
+  "source": "Agri, BAU, CVASU, SAU, SylaU Question Bank (students.bd)",
+  "origin": "past",
+  "live": true,
+  "pattern": {
+   "hide": true
+  }
+ },
+ "questions": [
+  {
+   "subject": "phy",
+   "chapter": "p1-3",
+   "body": "রকেট ছোঁড়ার 6 সেকেন্ড পরে বিস্ফোরিত হয়। রকেটটিকে আনুভূমিকের সাথে 45° কোণে ছুড়লে সর্বোচ্চ কত উচ্চতায় বিস্ফোরিত হবে?",
+   "options": [
+    "176.4 m",
+    "196.6 m",
+    "232.5 m",
+    "236.4 m"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৯"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-3",
+   "body": "একটি বস্তুকে $\\mathrm{60ms^{-1}}$ বেগে 30° কোণে নিক্ষেপ করা হলে বস্তুটি ভূমিতে আসতে কত সময় লাগবে-",
+   "options": [
+    "30s",
+    "25 s",
+    "20 s",
+    "6.12 s"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৯"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "36 Kg ভরের একটি বস্তুর উপর কি পরিমাণ বল প্রয়োগ করলে এক মিনিটের এর বেগ ঘণ্টায় 15 কি.মি. বৃদ্ধি পাবে?",
+   "options": [
+    "1.5 N",
+    "2 N",
+    "2.5 N",
+    "3 N"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৫"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "কোনটি টর্কের একক?",
+   "options": [
+    "Nm",
+    "N/m",
+    "dyne/ cm",
+    "N/ms"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৫"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "একটি বস্তুর ভর 10 পাউন্ড এবং ঘূর্ণন অক্ষ হতে উহার দূরত্ব 5 ফুট। উহার জড়তার মোমেন্ট --",
+   "options": [
+    "50 পাউন্ড ফুট${}^{2}$",
+    "200 পাউন্ড ফুট${}^{2}$",
+    "250 পাউন্ড ফুট${}^{2}$",
+    "500 পাউন্ড ফুট${}^{2}$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৬"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "ঘূর্ণায়মান কোন কণার ব্যাসার্ধ ভেক্টর এবং কণার উপর প্রযুক্ত বলের ভেক্টর গুণফলকে বলা হয় --",
+   "options": [
+    "জড়তার ভ্রামক",
+    "টর্ক",
+    "কৌণিক ভরবেগ",
+    "কৌণিক ত্বরণ"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৬"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "body": "100 m উঁচু গাছের ডাল হতে 500 gm ওজনের একটি পাকা আম খাড়া নিচে পড়ে গেলে ভূমি স্পর্শ করার মুহূর্তে আমটির গতিশক্তি হবে -- [g = 9.8 $\\mathrm{ms^{-2}}$ ]",
+   "options": [
+    "490 J",
+    "49 × $10^{4}$ J",
+    "980 J",
+    "500 J"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২০"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-6",
+   "body": "মহাকর্ষীয় ধ্রুবক G এর মাত্রা ও মান যথাক্রমে-",
+   "options": [
+    "$[L^{2}M^{-1}T^{-2}]$; 6.673 x $10^{-10}$ $\\mathrm{Nm^{2}}$ $\\mathrm{kg^{-2}}$",
+    "$[L^{3}M^{-1}T^{-2}]$; 6.673 x $10^{-11}$ $\\mathrm{Nm^{2}}$ $\\mathrm{kg^{-2}}$",
+    "$[L^{3}M^{-1}T^{-1}]$; 6.673 x $10^{-11}$ $\\mathrm{Nm^{2}}$ $\\mathrm{kg^{-2}}$",
+    "$[L^{3}M^{-1}T^{-1}]$; 66.73 x $10^{-11}$ $\\mathrm{Nm^{2}}$ $\\mathrm{kg^{-2}}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৩"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-7",
+   "body": "অশান্ত সমুদ্রকে শান্ত করা যায় তরলের যে ধর্ম ব্যবহার করে তা হলো -",
+   "options": [
+    "সান্দ্রতা",
+    "পৃষ্ঠটান",
+    "পরিবাহিতা",
+    "আপেক্ষিক গুরুত্ব"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৭"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-7",
+   "body": "বেনজিনের সান্দ্রতার গুণাঙ্ক কত?",
+   "options": [
+    "1.1 x $10^{3}$",
+    "0.2 x $10^{3}$",
+    "1.5 x $10^{3}$",
+    "0.7 x $10^{-3}$"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৭"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-8",
+   "body": "পৃথিবী পৃষ্ঠে একটি সেকেন্ড দোলকের দৈর্ঘ্য 100 cm। যে দোলক পৃথিবীতে প্রতি মিনিটে 20 বার দোল খায় তার দৈর্ঘ্য হবে --",
+   "options": [
+    "120 cm",
+    "180 cm",
+    "225 cm",
+    "240 cm"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৩০"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-9",
+   "body": "একটি রেডিও স্টেশন 300 m তরঙ্গদৈর্ঘ্যে অনুষ্ঠান প্রচার করে। এর কম্পাঙ্ক কত?",
+   "options": [
+    "1 Hz",
+    "300 kHz",
+    "1 kHz",
+    "1 MHz"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৩৩"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-9",
+   "body": "রুবি থেকে তৈরি লেজারের রঙ-",
+   "options": [
+    "সবুজ",
+    "লাল",
+    "কমলা",
+    "নীলচে সবুজ"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৩৩"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-9",
+   "body": "একটি পোল্টি ফার্মের মালিক তার ফার্মের মুরগীর সংখ্যা 500 থেকে বাড়িয়ে 2000 করায় ফার্মের শব্দের তীব্রতার লেভেল বৃদ্ধি পাবে-",
+   "options": [
+    "6 dB",
+    "8 dB",
+    "16 dB",
+    "20 dB"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৩৪"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-10",
+   "body": "একই তাপমাত্রায় সিলেট অপেক্ষা কুয়াকাটায় বেশি অস্বস্তিকর বোধ হয় কারণ --",
+   "options": [
+    "সমুদ্রপৃষ্ঠ হতে সিলেটের উচ্চতা কুয়াকাটার চেয়ে বেশি",
+    "সমুদ্রপৃষ্ঠ হতে সিলেট বহুদূরে",
+    "বিষুব রেখা হতে সিলেট বেশী দূরে",
+    "কোনোটিই নয়"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৩৬"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "একটি দ্বিপরমাণু বিশিষ্ট গ্যাসের ক্ষেত্রে Cp হ ল ো − Cv",
+   "options": [
+    "1.67",
+    "1.4",
+    "1.33",
+    "1.11"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৪০"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "10 গ্রাম পানি 4° সে. থেকে 14° সে. তাপমাত্রায় উন্নীত করতে কত ক্যালরি তাপ প্রয়োজন?",
+   "options": [
+    "10 Calories",
+    "14 Calories",
+    "100 Calories",
+    "140 Calories"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৪০"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "একটি কার্নো ইঞ্জিন পানির হিমাঙ্ক ও স্ফুটনাংকের মধ্যে কার্যরত আছে। ইঞ্জিনটির দক্ষতা কত?",
+   "options": [
+    "100%",
+    "0%",
+    "26.8%",
+    "28.6%"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৪০"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "27°C এবং 227°C তাপমাত্রাদ্বয়ের মধ্যে কার্যরত একটি ইন্জিনের কর্মদক্ষতা হবে --",
+   "options": [
+    "25%",
+    "50%",
+    "60%",
+    "40%"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৪১"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "যে থার্মোমিটারের সাহায্যে -250°C পর্যন্ত তাপমাত্রা মাপা যায় তাকে বলে --",
+   "options": [
+    "থার্মিস্টার",
+    "থার্মোকাপল",
+    "তরল থার্মোমিটার",
+    "রোধ থার্মোমিটার"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৪২"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-2",
+   "body": "বাতাসের মধ্যে 100C চার্জ থেকে 100cm দূরে কোন বিন্দুতে বৈদ্যুতিক প্রাবাল্য হবে-",
+   "options": [
+    "9 x $10^{12}$ $NC^{-1}$",
+    "9 x $10^{11}$ $NC^{-1}$",
+    "9 x $10^{10}$ $NC^{-1}$",
+    "9 x $10^{-12}$ $NC^{-1}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৪৫"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-3",
+   "body": "কোন বৈদ্যুতিক সরবরাহ লাইন 230V 5 A সরবরাহ করে। এই সরবরাহ লাইনে কতগুলো 100 W এর বৈদ্যুতিক বাতির সমান্তরাল সংযোগে জ্বালানো যাবে?",
+   "options": [
+    "15 টি",
+    "14 টি",
+    "13 টি",
+    "11 টি"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৪৮"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-3",
+   "body": "একটি মিটার ব্রীজের বাম ফাঁকে 20Ω এর একটি প্রমাণ রোধ এবং ডান ফাঁকে একটি অজ্ঞাত রোধ স্থাপন করায় বাম প্রান্ত থেকে 0.2 m দূরে নিরপেক্ষ বিন্দু পাওয়া গেলে অজ্ঞাত রোধটি হবে --",
+   "options": [
+    "20 Ω",
+    "40 Ω",
+    "60 Ω",
+    "80 Ω"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৪৮"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-3",
+   "body": "কোনো বাড়িতে 18W এর 2টি ও 32W এর 2টি বাতি এবং 80W এর 1টি ফ্যান প্রতিদিন 5.5 ঘন্টা করে চললে 1 মাসে কত ইউনিট বিদ্যুৎ ব্যয় হবে?",
+   "options": [
+    "27 K-Wh",
+    "29.7K-Wh",
+    "297 K-Wh",
+    "30 K-Wh"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৪৮"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-6",
+   "body": "27 cm ফোকাস দূরত্বের একটি অবতল দর্পণ হতে কতদূরে একটি বস্তু রাখলে বস্তুর বিম্বের আকার বস্তুর আকারের তিনগুণ হবে?",
+   "options": [
+    "18 cm",
+    "27 cm",
+    "36 cm",
+    "181 cm"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৫৫"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-6",
+   "body": "শব্দের তীব্রতা উৎসের দূরত্বের -",
+   "options": [
+    "সমানুপাতিক",
+    "বর্গের ব্যস্তানুপাতিক",
+    "বর্গের সমানুপাতিক",
+    "কোনটিই নয়"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৫৬"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-6",
+   "body": "একটি লেন্স দ্বারা সৃষ্ট বাস্তব বিম্ব লক্ষ্যবস্তুর আকারের দ্বিগুন এবং লেন্স থেকে 120cm দূরে অবস্থিত। লেন্সের ক্ষমতা কত?",
+   "options": [
+    "2.00D",
+    "2.25 D",
+    "2.50 D",
+    "-2.50 D"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৫৬"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-6",
+   "body": "পানি ও কাঁচের প্রতিসরাঙ্ক যথাক্রমে 1.33 এবং 1.5 হলে কাঁচে আলোর বেগ কত?{ পানিতে আলোর বেগ 2.28 x $10^{8}$ $\\mathrm{ms^{-1}}$ }",
+   "options": [
+    "2.02 x $10^{6}$ $\\mathrm{ms^{-1}}$",
+    "2.02 x $10^{8}$ $\\mathrm{ms^{-1}}$",
+    "20.2 x $10^{8}$ $\\mathrm{ms^{-1}}$",
+    "20200 $\\mathrm{ms^{-1}}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৫৬"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-6",
+   "body": "ডাক্তার চোখ, নাক, ও গলা পর্যক্ষেণ করার সময় যে দর্পণ ব্যবহার করেন তা হলো-",
+   "options": [
+    "অবতল",
+    "উত্তল",
+    "উভোত্তল",
+    "অবতল-উত্তল"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৫৬"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-8",
+   "body": "একজন মহাশূন্যচারী 35 বছর বয়সে 1.8 x $10^{8}$ $\\mathrm{ms^{-1}}$ বেগে গতিশীল একটি মহাশূন্যযানে চড়ে মহাকাশ ভ্রমণে গেলেন। পৃথিবীর হিসাবে তিনি 30 বছর মহাকাশে কাটিয়ে এলে তার বয়স কত হবে?",
+   "options": [
+    "65 Year",
+    "62 Year",
+    "59 Year",
+    "55 Year"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৬২"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-9",
+   "body": "যদি কোনো আনবিক বোমার ফিশন প্রক্রিয়ায় 1 kg ভর লোপ পায়। তাহলে নির্গত শক্তি হবে-",
+   "options": [
+    "9 × $\\mathrm{10^{16}J}$",
+    "9 × $\\mathrm{10^{19}J}$",
+    "4.5 × $\\mathrm{10^{19}J}$",
+    "3 × $\\mathrm{10^{16}J}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৬৪"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-10",
+   "body": "$(0.875)_{10}$ কে বাইনারিতে রূপান্তরিত কর?",
+   "options": [
+    "(0. $101)_{2}$",
+    "$(0.111)_{2}$",
+    "$(0.100)_{2}$",
+    "কোনটিই নয়"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৬৭"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-1",
+   "body": "রাজঅম্ল স্বর্ণের সাথে বিক্রিয়া করে তৈরি করে-",
+   "options": [
+    "Cl",
+    "$\\mathrm{AuCl_{2}}$",
+    "$\\mathrm{AuCl_{3}}$",
+    "$\\mathrm{HAuCl_{4}}$"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৬৮"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "কেলাসের প্রতিটি বিন্যাসের ক্ষেত্রে কিছু ফাঁকা জায়গা আছে যাকে বলা হয়-",
+   "options": [
+    "সরল ঘনকীয় ছিদ্র",
+    "অষ্টতলকীয় ছিদ্র",
+    "চতুস্তলকীয় ছিদ্র",
+    "সব কয়টি।"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৭৩"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "6 সন্নিবেশ সংখ্যা বিশিষ্ট সন্নিবেশ যৌগ কোনটি?",
+   "options": [
+    "$\\mathrm{[Cu(NH_{3})_{4}]Cl_{2}}$",
+    "$\\mathrm{[Fe(H_{2}O)_{4}]Cl}$",
+    "$\\mathrm{[Ag(NH_{3})_{2}]Cl_{2}}$",
+    "$\\mathrm{[Co(NH_{3})_{6}]Cl_{3}}$"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৮০"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "ক্ষার ধাতু সমূহের সঠিক ক্রম কোনটি?",
+   "options": [
+    "Cs >Rb>K>Na>Li",
+    "Na>K>Cs>Rb>Li",
+    "Cs>K> Rb> Na>Li",
+    "Rb>Cs>K> Li>Na"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৮১"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "কাইজেল গুড় কোনটি?",
+   "options": [
+    "$\\mathrm{SiO_{2}}$",
+    "SiO",
+    "$\\mathrm{SiO_{3}}$",
+    "$\\mathrm{SiO_{2}.5H_{2}O}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৮১"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "গ্রাফাইটে কোন ধরনের সংকরণ ঘটে?",
+   "options": [
+    "sp",
+    "$sp^{2}$",
+    "$sp^{3}$",
+    "$spd^{2}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৮১"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "IUPAC দ্বারা অনুমোদিত 111 নং মৌল হচ্ছে-",
+   "options": [
+    "সিজিয়াম",
+    "রঞ্জনিয়ান",
+    "ফ্রানসিয়াম",
+    "রেডন"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৮২"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Cl, I, F, Br এর তড়িৎ ঋণাত্নকতার ক্রম হল-",
+   "options": [
+    "Cl>I>F>Br",
+    "F>Cl>I>Br",
+    "F>Cl>Br>I",
+    "CL>F>Br>I"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৮২"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "রঙ বেরঙের আলোকসজ্জায় যে গ্যাস ব্যবহৃত হয় তা হল -",
+   "options": [
+    "He",
+    "Ne",
+    "Xe",
+    "Rn"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৮২"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "রকসল্ট বলা হয়-",
+   "options": [
+    "NaCl",
+    "KCl",
+    "LiCl",
+    "$\\mathrm{CaCl_{2}}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৮২"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "একটি ফলের রসে হাইড্রোজেন আয়নের ঘনত্ব 3.3 × $\\mathrm{10^{-2}M}$ হলে ঐ রসের pH.",
+   "options": [
+    "2.00",
+    "1.48",
+    "4.48",
+    "2.18"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৯০"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "একটি প্রথম ক্রয় বিক্রিয়ার প্রারিম্ভক ঘনমাত্রা যদি 0.62 M থেকে 0.52M এ হ্রাস পেতে 15 min সময় লাগে তবে বিক্রিয়াটির অর্ধায়ুহবে-",
+   "options": [
+    "5.92 min",
+    "29.6 min",
+    "95.2 min",
+    "59.2 min"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৯০"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "1 mol পানিতে $\\mathrm{H_{2}SO_{4}}$ এর দ্রবণের ইনট্রিগাল তাপ (Integral heat) কত?",
+   "options": [
+    "-35.5 kJ",
+    "-30.5 kJ",
+    "30.5 kJ",
+    "-37.5 kJ"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৯১"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-5",
+   "body": "ফরমালিন হলো-",
+   "options": [
+    "40% ফরমিক এসিড",
+    "40% ফরমালডিহাইড",
+    "10% ফরমিক এসিড",
+    "4% ফরমালডিহাইড"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৯৪"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "একটি 5L বেলুনকে 25°C থেকে 50°C তাপমাত্রায় উত্তপ্ত করলে নতুন আয়তন কত হবে?",
+   "options": [
+    "5.4L",
+    "5.5L",
+    "6.5l",
+    "10L"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১০০"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "নিন্মের কোন ইলেকট্রন বিন্যাসটি ভূমিস্থর পরমাণুর জন্য সঠিক নয়?",
+   "options": [
+    "Ca(20) - $\\mathrm{1s^{2}2s^{2}2p^{6}3s^{2}3p^{6}4s^{2}}$",
+    "P(15) - $\\mathrm{1s^{2}2s^{2}2p^{6}3s^{2}3p^{1}4s^{2}}$",
+    "Fe(26) - $\\mathrm{1s^{2}2s^{2}2p^{6}3s^{2}3p^{6}3d^{6}4s^{2}}$",
+    "Cu(29) - $\\mathrm{[Ar]3d^{10}4s^{1}}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১০০"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "নিচের কোনটি প্রডিউসার গ্যাস?",
+   "options": [
+    "$\\mathrm{CO+3H_{2}}$",
+    "$\\mathrm{C_{4}H_{10}}$",
+    "$\\mathrm{CO+N_{2}}$",
+    "$\\mathrm{COCl_{2}}$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১০০"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "কোনটির বাষ্পঘনত্ব 17-",
+   "options": [
+    "$\\mathrm{H_{2}O}$",
+    "$\\mathrm{H_{2}S}$",
+    "$\\mathrm{O_{2}}$",
+    "$\\mathrm{SO_{2}}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১০০"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "বায়ুতে নিচের কোনটির আধিক্য হিলে এসিড বৃষ্টি হয়-",
+   "options": [
+    "$\\mathrm{SO_{2}}$",
+    "$\\mathrm{NO_{2}}$",
+    "$\\mathrm{HNO_{3}}$",
+    "All"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১০০"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "$\\mathrm{(CH_{3})_{2}CH-CH(OH)-CH_{3}}$ যৌগটির IUPAC পদ্ধতির নাম-",
+   "options": [
+    "1,3 ডাই মিথাইল 1 প্রোপানল",
+    "3 মিথাইল 2 বিউটানল",
+    "2, 2 ডাই মিথাইল 1 প্রোপানল",
+    "3 মিথাইল 2 প্রোপানল"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১০৯"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "ইথাইল অ্যালকোহলের বাষ্পকে সক্রিয় অ্যালুমিনার উপর দিয়ে 250°C তাপে পরিচালনা করলে পাওয়া যায়-",
+   "options": [
+    "$\\mathrm{CH_{4}}$",
+    "$\\mathrm{CH_{3}-CH_{2}}$",
+    "$\\mathrm{CH_{2}=CH_{2}}$",
+    "CH-CH"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১১০"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "গ্রিগনার্ড বিকারকের দ্বারা কোন এসিড তৈরি করা যায় না?",
+   "options": [
+    "বেনজয়িক এসিড",
+    "অ্যাসিটিক এসিড",
+    "টলুয়িক এসিড",
+    "ফরমিক এসিড"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১১১"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "$\\mathrm{(CH_{3})_{2}CH-CH(OH)-CH_{3}}$ যৌগটির IUPAC পদ্ধতিতে নাম-",
+   "options": [
+    "1,3 ডাই মিথাইল-1 প্রোপানল",
+    "3-মিথাইল-2 বিউটানল",
+    "2,2-ডাই মিথাইল 1-প্রোপানল",
+    "3-মিথাইল-2 প্রোপানল"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১১১"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "$\\mathrm{S_{N}1}$ প্রতিস্থাপন বিক্রিয়ায় সক্রিয়তার ক্রম হল -",
+   "options": [
+    "3°R>2°R>1°RX",
+    "$\\mathrm{CH_{2}x}$>1°RX>2°RX",
+    "$\\mathrm{CH_{3}X}$>2°RX>1°RX",
+    "None"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১১১"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "গ্রিগনার্ড বিকারল দ্বারা কোন এসিড তৈরি করা যায় না?",
+   "options": [
+    "বেনজয়িক এসিড",
+    "এসিডিক এসিড",
+    "টলুয়িক এসিড",
+    "ফরমিক এসিড"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১১২"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "0.5g প্রপানলকে দহন নলে জারিত করে 0.6g পানি ও 1.091g কার্বন ডাই অক্সাইড পাওয়া গেলে হাইড্রোজেনের শতকরা পরিমাণ কত?",
+   "options": [
+    "13.3",
+    "27.4",
+    "59.4",
+    "72.6"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১২২"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "কোনো যৌগে কার্বন 40%, হাইড্রোজেন 6.67% অক্সিজেন 53.33% এবং আণবিক ওজন 180 হলে আণবিক সংকেত-",
+   "options": [
+    "$\\mathrm{C_{6}}$ $\\mathrm{H_{12}O_{6}}$",
+    "$\\mathrm{C_{2}H_{5}OH}$",
+    "$\\mathrm{CH_{3}-CH_{2}-CH_{2}-OH}$",
+    "$\\mathrm{CH_{3}-CH_{2}OH}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১২৩"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "$\\mathrm{Na_{3}[CO(NO_{2})_{6}]}$ যৌগে কোবাল্টের জারন সংখ্যা-",
+   "options": [
+    "+6",
+    "+4",
+    "+3",
+    "+1"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১২৩"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "একটি অম্লের 200ml 0.5M দ্রবণকে প্রশমিত করতে $\\mathrm{375cm^{3}}$ 0.4M $\\mathrm{Ca(OH)_{2}}$ দ্রবণ প্রয়োজন হলে অম্লটির ক্ষারত্ব হবে-",
+   "options": [
+    "3",
+    "4",
+    "6",
+    "200"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১২৪"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-4",
+   "body": "গলিত AICI, তড়িৎ বিশ্লেষ্যের মধ্যে দিয়ে 1.5A শক্তির বিদ্যুৎ কত সময় যাবৎ চালনা করলে ক্যাথোডে 1.6g Al ধাতু জমা হবে?",
+   "options": [
+    "2.0hrs",
+    "3.0 hrs",
+    "3.2 hrs",
+    "1.5 hrs"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১২৮"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-4",
+   "body": "ইলেট্রন ভোল্ট কিসের একক?",
+   "options": [
+    "বিভব",
+    "প্রতিসরণ",
+    "শক্তি",
+    "ক্ষমতা"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১২৮"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-4",
+   "body": "$\\mathrm{CuSO_{4}}$ দ্রবণে এক ঘন্টা ধরে 5.0A বিদ্যুৎ চালানা করলে তড়িৎ বিশ্লেষণের ফলে ক্যাথোডে কি পরিমাণ কপার জমা হবে?",
+   "options": [
+    "5.922g",
+    "6.01g",
+    "59.22g",
+    "95.22g"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১২৮"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-4",
+   "body": "1 mol সিলভার আয়নকে পরমাণুতে পরিণত করতে ইলেকট্রন প্রয়োজন হবে-",
+   "options": [
+    "60.22 x $10^{23}$",
+    "60.22 x $10^{22}$",
+    "60.22 x $10^{21}$",
+    "6.022 x $10^{23}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১২৮"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-5",
+   "body": "ইউরিয়া সার তৈরিতে কত তাপমাত্রা ও চাপে বিক্রিয়া সংঘটন করা হয়?",
+   "options": [
+    "120°–140°C এবং 30-50atm চাপে",
+    "120°-140°C এবং 100-300atm চাপে",
+    "170° - 220°C এবং 90-150atm চাপে",
+    "170°-200°C এবং 100-300atm চাপে"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১২৯"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-5",
+   "body": "মেলামাইন উৎপাদনের কাঁচামাল কোনটি?",
+   "options": [
+    "$\\mathrm{NH_{2}CH_{2}NH}$",
+    "$\\mathrm{NH_{2}CONH_{2}}$",
+    "$\\mathrm{NH_{2}}$ $\\mathrm{CH_{2}}$ $\\mathrm{NH_{2}}$",
+    "$\\mathrm{NH_{2}-CH(OH)-CH_{2}}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১২৯"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-5",
+   "body": "ম্যালামাইনের উৎপাদনের কাঁচামাল কোনটি?",
+   "options": [
+    "$\\mathrm{NH_{2}CH_{2}NH}$",
+    "$\\mathrm{NH_{2}CONH_{2}}$",
+    "$\\mathrm{NH_{2}CH_{2}NH_{2}}$",
+    "$\\mathrm{NH_{2}-CH(OH)-CH_{2}}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৩০"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-1",
+   "body": "ম্যাট্রিক্স A এর মাত্রা 3 × 2 এবং B এর মাত্রা 2 × 4 হলে AB এর মাত্রা কত?",
+   "options": [
+    "3 × 4",
+    "2 × 2",
+    "3 × 2",
+    "4 × 2"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৩১"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "(3,4) এবং (7,8) বিন্দুগামী রেখা এবং মধ্যবিন্দুগামী লম্বরেখার ছেদবিন্দুর স্থানাংক কত?",
+   "options": [
+    "(5,6)",
+    "(-5,-6)",
+    "(-5,6)",
+    "(5,-6)"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৩৯"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "$4x-3y+11=0$ রেখার উপর লম্ব এবং মুলবিন্দুগামী রেখার সমীকরণ কোনটি?",
+   "options": [
+    "$3x+4y=0$",
+    "$3x-4y=0$",
+    "$4x+3y=0$",
+    "$x+3y=0$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৩৯"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "(1,-5) বিন্দুটির অবস্থান কোন চতুর্ভাগে?",
+   "options": [
+    "প্রথম",
+    "দ্বিতীয়",
+    "তৃতীয়",
+    "চতুর্থ"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৩৯"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "A (3, -5), B (-7, 4) এবং C (10, -2) দ্বারা গঠিত ত্রিভুজের ভরকেন্দ্র কোনটি?",
+   "options": [
+    "(2, 1)",
+    "(-2, 1)",
+    "(-2, -1)",
+    "(2, -1)"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৪০"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "(1, -7) বিন্দুটির অবস্থান কোন চতুর্ভাগে?",
+   "options": [
+    "প্রথম",
+    "দ্বিতীয়",
+    "তৃতীয়",
+    "চতুর্থ"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৪০"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-4",
+   "body": "$x^{2}+y^{2}-4x+6y+c= 0$ বৃত্তটি y অক্ষকে স্পর্শ করলে c এর মান কত হবে?",
+   "options": [
+    "4",
+    "-4",
+    "6",
+    "9"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৪৪"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-5",
+   "body": "কোন এলাকায় তিনটি চিঠির বাক্স রয়েছে। এক ব্যক্তি কতভাবে চারটি চিঠি বাক্সে ফেলতে পারে?",
+   "options": [
+    "3",
+    "27",
+    "81",
+    "4"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৪৭"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-5",
+   "body": "রহিম ও রাফির যথাক্রমে 8 টি ও 10 টি বই আছে। কত প্রকারে তারা একটির পরিবর্তে একটি বই বিনিময় করতে পারবে?",
+   "options": [
+    "100",
+    "80",
+    "120",
+    "60"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৪৭"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-5",
+   "body": "12 টি বাহুবিশিষ্ট বহুভূজের কর্ণ আছে?",
+   "options": [
+    "66 টি",
+    "72 টি",
+    "54 টি",
+    "80 টি"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৪৮"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-8",
+   "body": "$f(x)= x^{2}+1$; $x>1,x^{2}-1$:x ≤1 হলে f(-3) এর মান কত?",
+   "options": [
+    "-8",
+    "8",
+    "-10",
+    "10"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৫৭"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-1",
+   "body": "A = { 3, 4, 5, 6 } হলে A সেটের প্রকৃত উপসেট কয়টি?",
+   "options": [
+    "12",
+    "14",
+    "16",
+    "কোনোটিই নয়"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৭৩"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-3",
+   "body": "3i + 2 এর অনুবন্ধী জটিল সংখ্যা কোনটি?",
+   "options": [
+    "$\\sqrt{13}$",
+    "- 3i + 2",
+    "3i - 2",
+    "13"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৭৬"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-5",
+   "body": "$(a - x)^{20}$ এর বিস্তৃতিতে কোন পদ মধ্যম পদ?",
+   "options": [
+    "10 তম",
+    "11 তম",
+    "12 তম",
+    "13 তম"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৮৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "DNA তে কোন রাসায়নিক পদার্থটি অনুপস্থিত?",
+   "options": [
+    "Phosphate",
+    "Nitrogenous base",
+    "Ribose",
+    "De-oxiribose"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২০০"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "প্রোটোপ্লাজমের কত শতাংশ পানি?",
+   "options": [
+    "২০-৪০%",
+    "৩০-৬০%",
+    "৫০-৭০%",
+    "৭০-৯০%"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২০০"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-2",
+   "body": "মায়োসিস কোষ বিভাজনের কোন পর্যায়ে কায়াজমা দৃষ্টিগোচর হয়?",
+   "options": [
+    "জাইগোটিন",
+    "লেপ্টোটিন",
+    "ডিপ্লোটিন",
+    "ডায়াকাইনেসিস"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২০৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-3",
+   "body": "সাবস্ট্রেটের কনফিগারেশন পরিবর্তনকারী এনজাইমকে বলা হয় -",
+   "options": [
+    "ট্রান্সফারেজ",
+    "এপিমারেজ",
+    "আইসোমারেজ",
+    "কার্বোক্সিলেজ"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২০৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-4",
+   "body": "HIV আক্রমণ করে মানবদেহের -",
+   "options": [
+    "লোহিত রক্তকণিকা",
+    "শ্বেত রক্তকণিকা",
+    "অণুচক্রিকা",
+    "পাকস্থলী"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২১০"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-4",
+   "body": "মানুষের রক্তে Plasmodium এর গ্যামেট কতদিন বাঁচে?",
+   "options": [
+    "3",
+    "6",
+    "5",
+    "7"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২১০"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-4",
+   "body": "তামাকের মোজাইক ভাইরাসকে পৃথক এবং কেলাসিত করেন -",
+   "options": [
+    "Stanley",
+    "Dmitri Iwanowsky",
+    "Pirie",
+    "Bawden"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২১০"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-4",
+   "body": "Plasmodium malariae এর সুপ্তাবস্থা কত দিন?",
+   "options": [
+    "18-40",
+    "12-20",
+    "15-18",
+    "11-20"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২১০"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-5",
+   "body": "Green Mold বলা হয়-",
+   "options": [
+    "Saccharomyces",
+    "Saprolegnia",
+    "Agaricus",
+    "Penicillium"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২১৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-5",
+   "body": "Spirogyra এর কোষ প্রাচীর কত স্তরে গঠিত?",
+   "options": [
+    "তিন",
+    "দুই",
+    "এক",
+    "কোনটিই নয়"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২১৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-5",
+   "body": "কোষপ্রাচীরে সিলিকাযুক্ত এবং কপাটিকা উপস্থিত যে??ৈবালে তার নাম-",
+   "options": [
+    "Naviculla",
+    "Spirogyra",
+    "Sargassum",
+    "Polysiphonia"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২১৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-5",
+   "body": "সাইট্রিক এসিড, ফিউমারিক এসিড, অক্সালিক এসিড তৈরি করতে ব্যবহৃত হয় -",
+   "options": [
+    "Agaricus",
+    "Penicillium",
+    "Saprolegnia",
+    "None"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২১৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-6",
+   "body": "পলিনিয়াম কোথায় পাওয়া যায়?",
+   "options": [
+    "Orchidaceae",
+    "Graminae",
+    "Rubiaceae",
+    "Solanaceae"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২১৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "উডি হার্ব হল -",
+   "options": [
+    "নরম লতা গাছ",
+    "তোষা পাট",
+    "কচু",
+    "কচুরিপানা"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২১৯"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "Delonix regia কোনটির বৈজ্ঞানিক নাম?",
+   "options": [
+    "কৃষ্ঞচূড়া",
+    "অশোক",
+    "অড়হর",
+    "কালকাসুন্দা"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২১৯"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "নিচের কোনটি অর্কিড নয়?",
+   "options": [
+    "Cymbidium aloifolium",
+    "Aerides odorata",
+    "Nerium oleander",
+    "Gloriosa superba"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২১৯"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-8",
+   "body": "শীতকালে যে বস্তু জমা হয়ে উদ্ভিদ কোষের টিস্যুর সিভপ্লেটের ছিদ্র বহুলাংশে বন্ধ হয়ে যায় ফলে খাদ্য চলাচলের পরিমাণ ও হ্রাস পায় তা হলো --",
+   "options": [
+    "Phloos",
+    "Callose",
+    "Bast fiber",
+    "Cellulose"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২২৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "ফটোপিরিয়ডিক ইনডাকশনের প্রভাবে সৃষ্ট উত্তেজক পদার্থের নাম --",
+   "options": [
+    "অক্সিন",
+    "ইথিলিন",
+    "সাইটোকাইনিন",
+    "ফ্লোরিজেন"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২২৯"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "NADP কি?",
+   "options": [
+    "এনজাইম",
+    "কো-এনজাইম",
+    "ভিটামিন",
+    "হরমোন"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২২৯"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "উদ্ভিদের পত্ররন্ধ্র পূর্ণখোলা থাকে-",
+   "options": [
+    "সকাল ৬-৮ টা",
+    "সকাল ১০-১১ টা",
+    "বিকাল ৩-৫ টা",
+    "রাত্রিতে"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৩০"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-10",
+   "body": "কোন বীজে এরিল পাওয়া যায়?",
+   "options": [
+    "আম",
+    "কলা",
+    "কাঁঠাল",
+    "জায়ফল"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৩৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-10",
+   "body": "কোনটি নিরপেক্ষ দিনের উদ্ভিদ?",
+   "options": [
+    "গোল আলু",
+    "কলমি শাক",
+    "লেটুস",
+    "টমেটো"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৩৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-10",
+   "body": "সুপার রাইসে কোন ধরণের ভিটামিন বিদ্যমান?",
+   "options": [
+    "Vit - A",
+    "Vit - B",
+    "Vit-C",
+    "Vit-D"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৩৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-11",
+   "body": "টিস্যু কালচার পদ্ধতিতে মেরিস্টেম কালচার করে উৎপাদিত চারার বৈশিষ্ট্য হলো-",
+   "options": [
+    "রোগ প্রতিরোধ করা",
+    "রোগ মুক্ত থাকা",
+    "রোগাক্রান্ত হওয়া",
+    "রোগ দমন করা"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৩৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-11",
+   "body": "ক্লোনিং পদ্ধতিতে ডলি নামক ভেড়ার জন্ম হয়-",
+   "options": [
+    "1990",
+    "1995",
+    "1996",
+    "1999"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৩৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-11",
+   "body": "প্লাসমিড DNA কে ছেদন করতে ব্যবহৃত হয় -",
+   "options": [
+    "Amylase enzyme",
+    "Protease enzyme",
+    "Restriction enzyme",
+    "Cellulose enzyme"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৩৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-11",
+   "body": "জৈব প্রযুক্তির মাধ্যমে E.coli ব্যবহার করে প্রস্তুত করা হয় -",
+   "options": [
+    "ভিটামিন",
+    "প্রোটিন",
+    "ইনসুলিন",
+    "চর্বি"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৩৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-12",
+   "body": "পানির নিচের মাটির স্তরে বসবাসকারী জীবদেরকে বলে-",
+   "options": [
+    "Biomass",
+    "Benthos",
+    "Syston",
+    "Zooplankton"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৪০"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-12",
+   "body": "প্লাটিপাস কোন ভৌগলিক অঞ্চলের প্রানী-",
+   "options": [
+    "ওরিয়েন্টাল",
+    "নিউট্রপিক্যাল",
+    "অস্ট্রেলিয়ান",
+    "ইথিওপিয়ান"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৪০"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-12",
+   "body": "নিচের কোন উদ্ভিদের জরায়ুজ অঙ্কুরোদগম হয়?",
+   "options": [
+    "আম",
+    "গরান",
+    "নারিকেল",
+    "শতমূলী"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৪০"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-12",
+   "body": "মুক্তা উৎপাদনকারী ঝিনুকের নাম -",
+   "options": [
+    "Pila",
+    "Pelium",
+    "Pinctada",
+    "Dentalium"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৪০"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-12",
+   "body": "নিচের কোনটি নিমজ্জিত উদ্ভিদ?",
+   "options": [
+    "হাইড্রিলা",
+    "ইউট্রিকুলারিয়া",
+    "নাযাস",
+    "সবগুলো"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৪০"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "বাংলাদেশের জাতীয় পাখির বৈজ্ঞানিক নাম কি?",
+   "options": [
+    "passer domesticus",
+    "Copsychus saularis",
+    "Columba livia",
+    "Corvus splendens"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৪৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-2",
+   "body": "শিকারকে জড়িয়ে ধরে রাখতে সাহায্য করে কোন ধরণের নেমাটোসিস্ট?",
+   "options": [
+    "স্টেরিওলিন গ্লুটিন্যান্ট",
+    "স্ট্রেপটোলিন গ্লুটিন্যান্ট",
+    "ভলভেন্ট",
+    "স্টিনোটিল"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৪৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-2",
+   "body": "Hydra এর এপিডার্মিসে কোন কোষটি দেখা যায় না?",
+   "options": [
+    "Sensory cell",
+    "Flame cell",
+    "Gland cell",
+    "Germ cell"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৪৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-2",
+   "body": "তেলাপোকার গিজার্ডে কয়টি দাত থাকে?",
+   "options": [
+    "2",
+    "6",
+    "4",
+    "8"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৪৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-2",
+   "body": "তেলাপোকার ক্ষেত্রে কোন প্রক্রিয়ায় শুধুমাত্র উলম্বভাবে আগত রশ্মিই কর্নিয়ায় প্রতিবিম্ব গঠন করে?",
+   "options": [
+    "অ্যাপোজিশন",
+    "সুপার পজিশন",
+    "বাইনোকুলার",
+    "মনোকুলার"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৪৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-3",
+   "body": "গ্লুকোজ গ্লাইকোজেন পরিণত হয়ে কোথায় সঞ্চিত থাকে?",
+   "options": [
+    "বৃক্ক",
+    "যকৃৎ",
+    "ফুসফুস",
+    "অগ্ন্যাশয়"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৫৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-3",
+   "body": "ক্ষুদ্রান্ত্রের প্রাচীরে বাইরে থেকে ভিতরের দিকে সর্বশেষ স্তরটির নাম-",
+   "options": [
+    "বৃত্তাকার পেশিস্তর",
+    "অনুদৈর্ঘ্য পেশিস্তর",
+    "মিউকোসা",
+    "সাবমিউকোসা"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৫৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "body": "মানুষের লোহিত কণীকায় Rh Antigen আবিষ্কার করেন কোন বিজ্ঞানী?",
+   "options": [
+    "ল্যান্ডস্টেইনার",
+    "ওয়াইনার",
+    "আয়েন উইল্মুট",
+    "A ও B উভয়ই"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৫৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-6",
+   "body": "বৃক্কের অবতল অংশের ভাজকে বলে-",
+   "options": [
+    "সাইনাস",
+    "ক্যাপসুল",
+    "হাইলাস",
+    "মেডুলা"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৬০"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-7",
+   "body": "মানুষের মেরুদন্ডের এটলাস ও এক্সিসের মধ্যবর্তী সচল অংশকে বলে-",
+   "options": [
+    "Pivot",
+    "Hige",
+    "Sinchondrosis",
+    "Syphysis"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৬২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-7",
+   "body": "গ্লেনয়েড গহবর থাকে-",
+   "options": [
+    "পশ্চাদপদে",
+    "অগ্রপদে",
+    "শ্রোণিচক্রে",
+    "আদর্শ কশেরুকায়"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৬২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-7",
+   "body": "যে কলার কোষে মায়োসিন থাকে তাকে বলে-",
+   "options": [
+    "Connective tissue",
+    "Muscle tissue",
+    "Epithelial tissue",
+    "Nervous tissue"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৬২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-7",
+   "body": "মানবদেহের কোনটি উপাঙ্গিক কঙ্কালের অংশ নয়?",
+   "options": [
+    "স্টার্নাম",
+    "স্ক্যাপুলা",
+    "পিউবিস",
+    "হিউমেরাস"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৬৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-7",
+   "body": "টিবিয়া ও ফিবুলার অস্থিসন্ধি-",
+   "options": [
+    "সুচার",
+    "গমফোসিস",
+    "সিনকনড্রোসিস",
+    "সিনডেসমোসিস"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৬৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "মানবদেহের স্পাইনাল এক্সেসরি স্নায়ুর কাজ-",
+   "options": [
+    "জিহ্বা সঞ্চালন",
+    "পাকস্থলী সঞ্চালন",
+    "মুখবিবর সঞ্চালন",
+    "মাথা ও কাঁধের সঞ্চালন"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৬৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "চোখের নিউরোট্রান্সমিটার হিসেবে কার্যকরী রাসায়নিকের নাম-",
+   "options": [
+    "Rudhopsin",
+    "Dopamine",
+    "Rhodopsin",
+    "কোনটিই নয়"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৬৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "কোথায় ইস্ট্রোজেন তৈরী হয়?",
+   "options": [
+    "Testis",
+    "Ovary",
+    "Pancreas",
+    "Kidney"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৬৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-9",
+   "body": "ম্যাক্রোলেসিথাল ডিম্বাণু পাওয়া যায় কোন প্রাণীতে?",
+   "options": [
+    "উভচর",
+    "পাখি",
+    "মানুষ",
+    "একাইনোডার্ম"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৬৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-11",
+   "body": "অসম্পূর্ণ প্রকটতার কারণে ফিনোটাইপিক অনুপাত কী?",
+   "options": [
+    "2 : 1",
+    "9 : 7",
+    "1 : 2 : 1",
+    "2 : 1 : 1"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৭২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-11",
+   "body": "প্রাকৃতিক নির্বাচন মতবাদ ব্যাখ্যা করেন",
+   "options": [
+    "Thomas Henely Huxley",
+    "Gregor Johann Mendel",
+    "Charles Robert Darwin",
+    "Hara Gobinda Khorana"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৭২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-11",
+   "body": "জীবের প্রকাশিত লক্ষণকে বলা হয় -",
+   "options": [
+    "এক্সিবিশনিজম",
+    "অ্যালিল",
+    "ফিনোটাইপ",
+    "জিনোটাইপ"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৭২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-11",
+   "body": "হোমোজাইগাস অবস্থায় কোন জিন জীবের মৃত্যু ঘটাতে পারে?",
+   "options": [
+    "লিথাল জিন",
+    "সেক্স লিংকড জিন",
+    "হাইপোস্ট্যাটিক জিন",
+    "কোনোটিই নয়"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৭২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-11",
+   "body": "মানবদেহের একটি কোষে অটোসোমের সংখ্যা কত?",
+   "options": [
+    "44",
+    "46",
+    "48",
+    "23"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৭২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-11",
+   "body": "পৃথিবীকে ছয়টি Avifanual Region এ ভাগ করেন -",
+   "options": [
+    "Sclater",
+    "Wallace",
+    "Wayber",
+    "Russel"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৭২"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-3",
+   "body": "To pay lip service to someone is to_____",
+   "options": [
+    "pay careful attention",
+    "remain faithful",
+    "attach on value",
+    "show only outward respect"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৭৭"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-3",
+   "body": "Fill in the gaps of the sentence ' His honesty cannot be---",
+   "options": [
+    "taken into account",
+    "brought to light",
+    "called in question",
+    "ignored at all"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৭৭"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "A person who is always dissatisfied is called-",
+   "options": [
+    "felen",
+    "beretic",
+    "malcontent",
+    "dejected"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৮১"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "State in which the few govern the many is-",
+   "options": [
+    "Oligarchy",
+    "Monarchy",
+    "Plutocracy",
+    "Autocracy"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৮১"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Fill in the blanks. Before the plane takes___, passengers must___ their seat bells.",
+   "options": [
+    "Of, tight",
+    "Off, tighten",
+    "Up, tightened",
+    "Off, fasten"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৮৩"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Fill in the blanks.The examination starts at 10.30.You__go now or you will be late.",
+   "options": [
+    "should",
+    "had better",
+    "might",
+    "would"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৮৫"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Fill in the blank. By the middle of the 21st century, the computer____ necessary in every home.",
+   "options": [
+    "become",
+    "becoming",
+    "hes become",
+    "will have become"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৮৫"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Choose the correct sentence.",
+   "options": [
+    "The train is running in time",
+    "The train is running on time",
+    "The train is running to time",
+    "The train is running by time"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৮৭"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "The spelling is-",
+   "options": [
+    "descipline",
+    "lieutenant",
+    "resturant",
+    "committe"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৮৭"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "The correct spelling is-",
+   "options": [
+    "collateral",
+    "collaterol",
+    "colloteral",
+    "colateral"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৮৭"
+  }
+ ]
+}

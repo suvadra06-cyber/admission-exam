@@ -21,7 +21,8 @@
    "from": [
     "math",
     "bio"
-   ]
+   ],
+   "hide": true
   },
   "origin": "past",
   "live": true

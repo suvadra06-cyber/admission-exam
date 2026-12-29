@@ -9,7 +9,8 @@
   "origin": "past",
   "live": true,
   "pattern": {
-   "lang": "en"
+   "lang": "en",
+   "hide": true
   }
  },
  "questions": [

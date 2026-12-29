@@ -7,7 +7,10 @@
   "label": "মেডিকেল অনুশীলন (সাল যাচাই হয়নি)",
   "source": "https://sattacademy.com/ques-bank/mat/mcq",
   "origin": "past",
-  "live": true
+  "live": true,
+  "pattern": {
+   "hide": true
+  }
  },
  "questions": [
   {

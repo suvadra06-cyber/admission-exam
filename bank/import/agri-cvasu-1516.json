@@ -1,1 +1,1031 @@
-{"set":{"id":"agri-cvasu-1516","uni":"agri","unit":"CVASU","year":2015,"label":"চট্টগ্রাম ভেটেরিনারি (CVASU) ২০১৫-১৬","source":"Agri, BAU, CVASU, SAU, SylaU Question Bank (students.bd)","origin":"past","live":true},"questions":[{"subject":"phy","chapter":"p1-1","body":"1 পিকোমিটার (1 picometer) সমান-","options":["$\\mathrm{10^{-12}m}$","$\\mathrm{10^{-14}m}$","$\\mathrm{10^{-15}m}$","$\\mathrm{10^{-9}m}$"],"answer":0,"source":"পৃ. ৩"},{"subject":"phy","chapter":"p1-2","body":"কোনটি ভেক্টর রাশি নয়?","options":["সরণ","বৈদ্যুতিক ক্ষেত্র","ত্বরণ","শক্তি"],"answer":3,"source":"পৃ. ৫"},{"subject":"phy","chapter":"p1-3","body":"60 মি উঁচু একটি দালানের ছাদ থেকে একটি বস্তুকে ফেলা হলো। কত বেগে ইহা ভুপৃষ্ঠে আঘাত করবে?","options":["$\\mathrm{34.29ms^{-1}}$","$\\mathrm{35ms^{-1}}$","$\\mathrm{32ms^{-1}}$","$\\mathrm{33.90ms^{-1}}$"],"answer":0,"source":"পৃ. ৮"},{"subject":"phy","chapter":"p1-4","body":"40kg এবং 60kg ভরের দুইটি বস্তু পরষ্পর বিপরীত দিকে যথাক্রমে $\\mathrm{10ms^{-1}}$ এবং $\\mathrm{5ms^{-1}}$ বেগে এসে ধাক্কা দিলো। ধাক্কার পর বস্তু দুইটি একত্রে যুক্ত হয়ে কত বেগে চলবে?","options":["$\\mathrm{5ms^{-1}}$","$\\mathrm{1ms^{-1}}$","$\\mathrm{3ms^{-1}}$","$\\mathrm{4ms^{-1}}$"],"answer":1,"source":"পৃ. ১৪"},{"subject":"phy","chapter":"p1-4","body":"কৌণিক বেগের একক-","options":["rad $\\mathrm{s^{-1}}$","rad $\\mathrm{s^{-2}}$","$\\mathrm{ms^{-1}}$","rad"],"answer":0,"source":"পৃ. ১৪"},{"subject":"phy","chapter":"p1-5","body":"100kg ভরের একটি বস্তুর ভরবেগ 200kg $\\mathrm{ms^{-1}}$ হলে এর গতিশক্তির মান-","options":["150J","200J","230J","180J"],"answer":1,"source":"পৃ. ১৯"},{"subject":"phy","chapter":"p1-6","body":"পৃথিবীর কেন্দ্রে অভিকর্ষজ ত্বরণের মান-","options":["$\\mathrm{10ms^{-2}}$","$\\mathrm{0ms^{-2}}$","$\\mathrm{9.8ms^{-2}}$","$\\mathrm{5ms^{-2}}$"],"answer":1,"source":"পৃ. ২২"},{"subject":"phy","chapter":"p2-1","body":"স্বাভাবিক তাপমাত্রা ও চাপে কিছু পরিমাণ গ্যাসকে হঠাৎ সংকুচিত করে তার আয়তন এক তৃতীয়াংশ করা হলো। চুড়ান্ত তাপমাত্রা হবে-","options":["$\\mathrm{150^{o}C}$","$\\mathrm{153.25^{o}C}$","$\\mathrm{155.33^{o}C}$","$\\mathrm{120^{o}C}$"],"answer":0,"source":"পৃ. ৩৯"},{"subject":"phy","chapter":"p2-1","body":"$\\mathrm{70^{o}C}$ তাপমাত্রায় 100g পানি $\\mathrm{10^{o}C}$ তাপমাত্রার 200g ঠান্ডা পানির সাথে ভালোভাবে মেশানো হলো। মিশ্রিত পানির সর্বশেষ তাপমাত্রা কত?","options":["$\\mathrm{30^{o}C}$","$\\mathrm{40^{o}C}$","$\\mathrm{50^{o}C}$","$\\mathrm{60^{o}C}$"],"answer":0,"source":"পৃ. ৩৯"},{"subject":"phy","chapter":"p2-3","body":"1 অ্যাম্পিয়ার কারেন্ট হলো-","options":["1 $Cs^{-2}$","1 $Cs^{-1}$","1 $C^{2}s^{-1}$","1 $C^{2}s^{-2}$"],"answer":1,"source":"পৃ. ৪৭"},{"subject":"phy","chapter":"p2-6","body":"বায়ু এবং হীরকের মধ্যকার সংকট কোন $25^{o}$। হীরকের প্রতিসরাঙ্ক কত?","options":["1.663","3.452","2.239","2.366"],"answer":3,"source":"পৃ. ৫৪"},{"subject":"phy","chapter":"p2-7","body":"আলো কোন ধরনের তরঙ্গ?","options":["স্থির তরঙ্গ","যান্ত্রিক তরঙ্গ","তড়িৎ চুম্বকীয় তরঙ্গ","লাম্বিক তরঙ্গ"],"answer":2,"source":"পৃ. ৫৯"},{"subject":"phy","chapter":"p2-9","body":"X-ray রশ্মিতে চার্জের পরিমাণ-","options":["1C","0.5C","0C","2C"],"answer":2,"source":"পৃ. ৬৪"},{"subject":"chem","chapter":"c1-2","body":"অতি বেগুনি রশ্মি অঞ্চলের তরঙ্গ দৈর্ঘ্য হচ্ছে-","options":["10nm- 380nm","0.1nm- 10nm","380nm- 780nm","0.005nm- 0.1nm"],"answer":0,"source":"পৃ. ৭১"},{"subject":"chem","chapter":"c1-2","body":"নিম্নের কোন আয়নটিকে অম্লীয় মাধ্যমে সালফাইড লবণ হিসেবে অধঃক্ষিপ্ত করা যায়?","options":["$\\mathrm{Cu^{2+}}$","$\\mathrm{Ni^{2+}}$","$\\mathrm{Fe^{2+}}$","$\\mathrm{Zn^{2+}}$"],"answer":0,"source":"পৃ. ৭১"},{"subject":"chem","chapter":"c1-2","body":"পাতলা স্তর ক্রোমোটোগ্রাফি এক প্রকার-","options":["অধিশোষণ ক্রোমোটোগ্রাফি","বিভাজন ক্রোমোটোগ্রাফি","পেপার ক্রোমোটোগ্রাফি","তরল ক্রোমোটোগ্রাফি"],"answer":0,"source":"পৃ. ৭১"},{"subject":"chem","chapter":"c1-2","body":"দুইটি পরমাণুতে সমান সংখ্যক নিউট্রন এবং বিভিন্ন সংখ্যক প্রোটন বিদ্যমান।তাদেরকে বলা হয়-","options":["আইসোটোপস","আইসোবার","আইসোমারস","কোনটিই নয়"],"answer":3,"source":"পৃ. ৭১"},{"subject":"chem","chapter":"c1-3","body":"নিম্নের কোন যৌগটির স্ফুটনাঙ্ক সবচেয়ে বেশি?","options":["$\\mathrm{H_{2}Se}$","$\\mathrm{H_{2}O}$","$\\mathrm{H_{2}S}$","$\\mathrm{H_{2}Te}$"],"answer":1,"source":"পৃ. ৭৯"},{"subject":"chem","chapter":"c1-4","body":"$\\mathrm{499cm^{3}}$ বিশুদ্ধ পানিতে 1.0 $\\mathrm{cm^{3}}$ 10.0M HCl যোগ করলে উৎপন্ন দ্রবণটির pH কত?","options":["4.0","7.0","1.69","5.6"],"answer":2,"source":"পৃ. ৮৯"},{"subject":"chem","chapter":"c1-4","body":"মাতৃদুগ্ধের pH সীমা হচ্ছে-","options":["4.8-7.5","6.4-6.7","6.6-6.9","7.1-7.8"],"answer":2,"source":"পৃ. ৮৯"},{"subject":"chem","chapter":"c1-4","body":"নিম্নের কোনটি সবচেয়ে শক্তিশালী অম্ল?","options":["HF","HCl","HI","HBr"],"answer":2,"source":"পৃ. ৮৯"},{"subject":"chem","chapter":"c1-4","body":"হেবার পদ্ধতিতে শিল্প-উৎপাদনে ব্যাবহৃত কাঁচামাল-","options":["$\\mathrm{N_{2}}$ এবং $\\mathrm{H_{2}}$","$\\mathrm{R-NH_{2}}$ এবং NaOH","বাতাস এবং $\\mathrm{R-NH_{2}}$","বাতাস এবং প্রাকৃতিক গ্যাস"],"answer":0,"source":"পৃ. ৮৯"},{"subject":"chem","chapter":"c1-4","body":"রক্তের বাফার সিস্টেম হচ্ছে-","options":["$\\mathrm{NaHCO_{3}/H_{2}CO_{3}}$","$\\mathrm{NH_{4}Cl/NH_{4}OH}$","$\\mathrm{NaHCO_{3}/Na_{2}CO_{3}}$","$\\mathrm{NH_{4}Cl/NH_{4}HCO_{3}}$"],"answer":0,"source":"পৃ. ৮৯"},{"subject":"chem","chapter":"c1-4","body":"একটি অ্যাসিটেট বাফার দ্রবণ (এসিটিক এসিড+ সোডিয়াম এসিটেট)- এর অ্যাসিটেট ঘনমাত্রা দ্বিগুন করা হলো। pH এর পরিবর্তন কত হবে?","options":["pH এর কোন পরিবর্তন হবে না","- log2","+2","log2"],"answer":0,"source":"পৃ. ৮৯"},{"subject":"chem","chapter":"c1-5","body":"নিম্নের কোন যৌগটি অনুমোদিত ফুড প্রিজারভেটিভ হিসাবে ব্যবহৃত হয়?","options":["ফরমালিন","সোডিয়াম কার্বনেট","সোডিয়াম বেনজয়েট","সোডিয়াম স্টিয়ারেট"],"answer":2,"source":"পৃ. ৯৩"},{"subject":"chem","chapter":"c2-1","body":"WHO এর মতে পানিতে আর্সেনিকের প্রমাণ মাত্রা হচ্ছে-","options":["0.05ppm","0.001ppm","0.01ppm","0.005ppm"],"answer":2,"source":"পৃ. ৯৮"},{"subject":"chem","chapter":"c2-1","body":"এক ফোঁটা পানিতে বিদ্যমান পরমাণুর সংখ্যা প্রায়- [দেওয়া আছে- কক্ষ তাপমাত্রায় এক ফোঁটা বিশুদ্ধ পানির আয়তন= 0.05 $\\mathrm{cm^{3}}$ এবং বিশুদ্ধ পানির ঘনত্ব $1g/cm^{3}$; পানির মোলার ভর 18g/mol; অ্যাভোগেড্রোর সংখ্যা= $6\\times 10^{23}]$","options":["$6\\times 10^{25}$","$5\\times 10^{21}$","2","কোনটিই নয়"],"answer":1,"source":"পৃ. ৯৮"},{"subject":"chem","chapter":"c2-2","body":"ঘন $\\mathrm{H_{2}SO_{4}}$ এর উপস্থিতিতে ইথানলকে $\\mathrm{180^{o}C}$ তাপমাত্রায় উত্তপ্ত করলে নিম্নের কোন যৌগটি উৎপন্ন হবে?","options":["$\\mathrm{CH_{3}-CHO}$","$\\mathrm{CH_{3}COOH}$","$\\mathrm{CH_{2}=CH_{2}}$","$\\mathrm{CH_{3}-CO-CH_{3}}$"],"answer":2,"source":"পৃ. ১০৭"},{"subject":"chem","chapter":"c2-2","body":"ডায়াজোনিয়াম লবণ তৈরী করতে নিম্নের কোন বিকারকটি ব্যাবহৃত হয়?","options":["$\\mathrm{NaNO_{2}}$ +পাতলা HCl","Sn+ঘন HCl","$\\mathrm{CH_{3}}$ COCl+অনাদ্র $\\mathrm{AlCl_{3}}$","$\\mathrm{NaNO_{2}}$ +ঘন HCl"],"answer":0,"source":"পৃ. ১০৭"},{"subject":"chem","chapter":"c2-3","body":"জারক এমন এক পদার্থ যাহা-","options":["প্রোটন দান করে","প্রোটন গ্রহন করে","ইলেকট্রন দান করে","ইলেকট্রন গ্রহন করে"],"answer":3,"source":"পৃ. ১২১"},{"subject":"math","chapter":"m1-3","body":"$x+y= 0$ সরলরেখাটি x-অক্ষের ধনাত্বক দিকে কোন কোণটি তৈরি করে?","options":["$45^{o}$","$0^{o}$","$90^{o}$","$135^{o}$"],"answer":3,"source":"পৃ. ১৩৭"},{"subject":"math","chapter":"m1-3","body":"m এর মান কত হলে সরলরেখাদ্বয় $3y-2x= 4$ এবং $4y-(m+1)x= 2$ পরস্পর লম্ব হবে?","options":["6","5","7","-7"],"answer":3,"source":"পৃ. ১৩৭"},{"subject":"math","chapter":"m1-4","body":"একটি বৃত্তের কেন্দ্রের স্থানাঙ্ক (-2,-3)। বৃত্তটি y-অক্ষকে স্পর্শ করে। বৃত্তের ব্যাসার্ধ কত একক?","options":["3","4","2","-2"],"answer":2,"source":"পৃ. ১৪৩"},{"subject":"math","chapter":"m1-7","body":"$\\sin 10^{o} \\sin 50^{o} \\sin 70^{o}$- এর মান কত?","options":["1/8","0","1/2","1/4"],"answer":0,"source":"পৃ. ১৫১"},{"subject":"math","chapter":"m1-8","body":"যদি $f(x)= x^{2}+4$ এবং g(x)= 3x+1 হয়, তবে g(f(0))= কত?","options":["4","6","7","13"],"answer":3,"source":"পৃ. ১৫৬"},{"subject":"math","chapter":"m2-1","body":"A= {1,5,6}, B= Φ, A∩B এর মান কোনটি?","options":["{0}","Φ","{1,5,6}","{1,4}"],"answer":1,"source":"পৃ. ১৭৩"},{"subject":"math","chapter":"m2-4","body":"$px^{2}+qx+r=0$ সমীকরণের মূলদ্বয় জটিল হলে কোনটি সত্য হবে?","options":["$q^{2}= 4pq$","$(q^{2}-4pr)< 0$","$q^{2}> 4pr$","কোনটিই নয়"],"answer":1,"source":"পৃ. ১৭৮"},{"subject":"math","chapter":"m2-4","body":"দ্বিঘাত সমীকরণের একটি মূল (3+2i) হলে সমীকরণটি হবে-","options":["$x^{2}+6x-13= 0$","$x^{2}-6x-13= 0$","$x^{2}-6x+13= 0$","$x^{2}-6x+15= 0$"],"answer":2,"source":"পৃ. ১৭৮"},{"subject":"math","chapter":"m2-7","body":"$\\sin^{2} (\\cos^{-1} 1/3)- \\cos^{2} (\\sin^{-1} 1/\\sqrt{3})$ এর মান কোনটি?","options":["1/9","2/9","0","কোনটিই নয়"],"answer":1,"source":"পৃ. ১৮৮"},{"subject":"bio","chapter":"b1-1","body":"DNA-র সাথে কোন প্রোটিনযুক্ত?","options":["প্রোলামিন","হিস্টোন","হিস্টিডিন","অ্যালবুমিন"],"answer":1,"source":"পৃ. ১৯৯"},{"subject":"bio","chapter":"b1-1","body":"কোনটি দিন নিরপেক্ষ উদ্ভিদ?","options":["আলু","পাট","গম","টমেটো"],"answer":3,"source":"পৃ. ১৯৯"},{"subject":"bio","chapter":"b1-1","body":"মাইটোকন্ড্রিয়ার ভিতরে ভাঁজকৃত অংশকে বলা হয়-","options":["গ্রানা","থাইলাকয়েড","ক্রিস্টি","স্ট্রোমা"],"answer":2,"source":"পৃ. ১৯৯"},{"subject":"bio","chapter":"b1-2","body":"পিঁয়াজের ক্রোমোজোম (2n) সংখ্যা হলো-","options":["10","25","40","16"],"answer":3,"source":"পৃ. ২০৪"},{"subject":"bio","chapter":"b1-4","body":"ডেঙ্গু রোগের জীবাণু বাহক কে?","options":["ইদূর","এডিস মশা","গোলকৃমি","হুক ওয়ার্ম"],"answer":1,"source":"পৃ. ২০৮"},{"subject":"bio","chapter":"b1-6","body":"গিমা কাপ পাওয়া যায়-","options":["Anthoceros","Marchantia","Riccia","Semibarbula"],"answer":1,"source":"পৃ. ২১৪"},{"subject":"bio","chapter":"b1-7","body":"⊕...... এটি কোন গোত্রের পুষ্প সংকেত?","options":["Malvaceae","Brassicaceae","Solanaceae","Liliaceae"],"answer":0,"source":"পৃ. ২১৮"},{"subject":"bio","chapter":"b1-7","body":"কোন উদ্ভিদ তেল প্রদানকারী নয়?","options":["সূর্যমুখী","সরিষা","তিল","মূলা"],"answer":3,"source":"পৃ. ২১৮"},{"subject":"bio","chapter":"b1-8","body":"ভাজক কলার সবচেয়ে বাইরের স্তরকে বলে-","options":["প্রোক্যাম্বিয়াম","প্রোটোডার্ম","ক্যাম্বিয়াম","পেরিসাইকেল"],"answer":1,"source":"পৃ. ২২৩"},{"subject":"bio","chapter":"b1-8","body":"একবীজপত্রী উদ্ভিদের কান্ডের ভাস্কুলার বান্ডল হলো-","options":["অরীয়","সমপার্শীয় মুক্ত","সমপার্শীয় বদ্ধ","সমপার্শীয়"],"answer":2,"source":"পৃ. ২২৩"},{"subject":"bio","chapter":"b1-9","body":"সালোকসংশ্লেষণ প্রক্রিয়ায় কোন রঙের আলো বেশী ব্যবহৃত হয়?","options":["লাল ও সবুজ","লাল ও কমলা","লাল ও নীল","লাল ও বেগুনী"],"answer":2,"source":"পৃ. ২২৮"},{"subject":"bio","chapter":"b1-9","body":"অভিস্রবণ প্রক্রিয়ায় কোন ধরণের ঝিল্লি প্রযোজ্য?","options":["ভেদ্য","বৈষম্যভেদ্য","অভেদ্য","কোনটি নয়"],"answer":1,"source":"পৃ. ২২৮"},{"subject":"bio","chapter":"b1-9","body":"কোন অম্লটি ক্রেবস চক্রের সাথে সম্পৃক্ত নয়?","options":["সাইট্রিক এসিড","ফিউমারিক এসিড","অক্সালো এসিটিক এসিড","নাইট্রিক এসিড"],"answer":3,"source":"পৃ. ২২৯"},{"subject":"bio","chapter":"b1-11","body":"রেস্ট্রিকশন এনজাইমের কাজ হলো-","options":["ডিএনএ কে কর্তন করা","ডিএনএ কে যুক্ত করা","ডিএনএ সংশ্লেষণ করা","ডিএনএ সংশ্লেষণ বন্ধ করা"],"answer":0,"source":"পৃ. ২৩৬"},{"subject":"bio","chapter":"b1-11","body":"রিকম্বিনেন্ট DNA প্রযুক্তিতে ভেক্টর কোনটি?","options":["প্লাজমিড","রাইবোজোম","ভিরয়েডস","প্রিয়ন"],"answer":0,"source":"পৃ. ২৩৬"},{"subject":"bio","chapter":"b2-1","body":"কোনটি ফিতাকৃমির প্রজাতি?","options":["Ascaris lumbricoides","Taenia solium","Fasciola hepatica","Wuchereria bancrofti"],"answer":1,"source":"পৃ. ২৪৩"},{"subject":"bio","chapter":"b2-1","body":"প্রাণির নামকরণের আন্তর্জাতিক সংস্থা কোনটি?","options":["FAO","IUCN","ICZN","ICBN"],"answer":2,"source":"পৃ. ২৪৩"},{"subject":"bio","chapter":"b2-1","body":"জীবজগতের শ্রেণিবিন্যাসে ফাইভ-কিংডমে পদ্ধতির প্রস্তাবক কে?","options":["Margulis","Whittaker","Linnaeus","Hoker"],"answer":1,"source":"পৃ. ২৪৩"},{"subject":"bio","chapter":"b2-2","body":"হাইড্রার খাদ্যাভ্যাস কোনটি?","options":["তৃণভোজী","সর্বভুক","মাংসাশী","শুধু পানি পান করে"],"answer":2,"source":"পৃ. ২৪৭"},{"subject":"bio","chapter":"b2-2","body":"বাংলাদেশের কোন নদীতে রুই মাছ প্রাকৃতিক ভাবে ডিম দেয়?","options":["হালদা নদী","বুড়িগঙ্গা নদী","সুরমা নদী","কর্ণফুলী নদী"],"answer":0,"source":"পৃ. ২৪৭"},{"subject":"bio","chapter":"b2-2","body":"লেটারাল লাইন সংবেদী অঙ্গ থাকে কোন প্রাণীতে?","options":["হাইড্রা","ঘাসফড়িং","রুইমাছ","মানুষ"],"answer":2,"source":"পৃ. ২৪৭"},{"subject":"bio","chapter":"b2-3","body":"লালাগ্রন্থি থেকে কোন এনজাইম নিঃসৃত হয়?","options":["পেপসিন","ট্রিপসিন","সুক্রোজ","টায়ালিন"],"answer":3,"source":"পৃ. ২৫১"},{"subject":"bio","chapter":"b2-3","body":"কোন ধরণের খাদ্য পরিপাক হয়ে এমিনো এসিড উৎপন্ন হয়?","options":["আমিষ","শর্করা","চর্বি","ভিটামিন"],"answer":0,"source":"পৃ. ২৫১"},{"subject":"bio","chapter":"b2-5","body":"ফুসফুস শরীরের যে গহ্বরে অবস্থান করে তার নাম?","options":["পেরিটোনিয়াল গহ্বর","পেরিটিনিয়াল গহ্বর","প্লিউরাল গহ্বর","পেরিকার্ডিয়াল গহ্বর"],"answer":2,"source":"পৃ. ২৫৯"},{"subject":"bio","chapter":"b2-7","body":"মানবদেহে অস্থির মোট সংখ্যা কত?","options":["303","250","206","500"],"answer":2,"source":"পৃ. ২৬২"},{"subject":"bio","chapter":"b2-8","body":"কোন হরমোনের অভাবে গলগন্ড রোগের সৃষ্টি হয়?","options":["থাইরক্সিন","ইনসুলিন","গ্লুকাগন","কার্টিসোল"],"answer":0,"source":"পৃ. ২৬৫"},{"subject":"bio","chapter":"b2-8","body":"শ্রবণ অঙ্গের অংশ নয় কোনটি?","options":["টিমপেনাম","রেটিনা","ম্যালিয়াস","ইনকাস"],"answer":1,"source":"পৃ. ২৬৫"},{"subject":"bio","chapter":"b2-9","body":"কোনটি শুক্রাণুর অংশ নয়?","options":["অ্যাক্রোসোম","কুসুম বা ইয়ক","মাইটোকন্ড্রিয়ন","অ্যাক্সিয়াল ফিলামেন্ট"],"answer":1,"source":"পৃ. ২৬৮"},{"subject":"bio","chapter":"b2-11","body":"মেন্ডেল কোন জীবের উপর গবেষণা করে বংশগতির সূত্র আবিষ্কার করেছিলেন?","options":["ড্রসফিলা মাছি","গিনিপিগ","মটরশুটি উদ্ভিদ","ভুট্টা"],"answer":2,"source":"পৃ. ২৭১"},{"subject":"eng","chapter":"e1-3","body":"Unfortunately, most of our students-","options":["are not taught English by Linguistic experts.","do not teach English by Linguistic experts.","are not teach English by Linguistic experts.","are taught English by Linguistic experts."],"answer":0,"source":"পৃ. ২৭৬"},{"subject":"eng","chapter":"e1-1","body":"If she ____ that he was coming, she would have prepared the guest room.","options":["knew","has know","had known","knows"],"answer":2,"source":"পৃ. ২৭৮"},{"subject":"eng","chapter":"e1-1","body":"The older you get, ____ difficult it becomes to find a job.","options":["more","the more","much","the most"],"answer":1,"source":"পৃ. ২৭৮"},{"subject":"eng","chapter":"e1-1","body":"Which of the following words is in singular form?","options":["foci","crises","radii","erratum"],"answer":3,"source":"পৃ. ২৮১"},{"subject":"eng","chapter":"e1-1","body":"I would like to be admitted ___ renowned university.","options":["in","for","at","to"],"answer":3,"source":"পৃ. ২৮৪"},{"subject":"eng","chapter":"e1-1","body":"Would you mind ___ me a ball-point pen?","options":["lend","lent","to lend","lending"],"answer":3,"source":"পৃ. ২৮৪"},{"subject":"eng","chapter":"e1-1","body":"We must save wild lives and care livestock with a view to ____ ecological balance.","options":["maintaining","maintain","maintenance","be maintained"],"answer":0,"source":"পৃ. ২৮৪"},{"subject":"eng","chapter":"e1-1","body":"We look forward to ____ a habitable world for all species.","options":["see","seeing","to have seen","to be seen"],"answer":1,"source":"পৃ. ২৮৫"},{"subject":"eng","chapter":"e1-1","body":"Which of the following sentences is correct?","options":["Little learning is the dangerous thing.","A little learning is the dangerous thing.","The little learning is a dangerous thing.","A little learning is a dangerous thing."],"answer":3,"source":"পৃ. ২৮৬"},{"subject":"eng","chapter":"e1-1","body":"I'm tired,___?","options":["am I","am not I","aren’t I","isn’t it"],"answer":2,"source":"পৃ. ২৮৮"}]}
+{
+ "set": {
+  "id": "agri-cvasu-1516",
+  "uni": "agri",
+  "unit": "CVASU",
+  "year": 2015,
+  "label": "চট্টগ্রাম ভেটেরিনারি (CVASU) ২০১৫-১৬",
+  "source": "Agri, BAU, CVASU, SAU, SylaU Question Bank (students.bd)",
+  "origin": "past",
+  "live": true,
+  "pattern": {
+   "hide": true
+  }
+ },
+ "questions": [
+  {
+   "subject": "phy",
+   "chapter": "p1-1",
+   "body": "1 পিকোমিটার (1 picometer) সমান-",
+   "options": [
+    "$\\mathrm{10^{-12}m}$",
+    "$\\mathrm{10^{-14}m}$",
+    "$\\mathrm{10^{-15}m}$",
+    "$\\mathrm{10^{-9}m}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৩"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-2",
+   "body": "কোনটি ভেক্টর রাশি নয়?",
+   "options": [
+    "সরণ",
+    "বৈদ্যুতিক ক্ষেত্র",
+    "ত্বরণ",
+    "শক্তি"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৫"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-3",
+   "body": "60 মি উঁচু একটি দালানের ছাদ থেকে একটি বস্তুকে ফেলা হলো। কত বেগে ইহা ভুপৃষ্ঠে আঘাত করবে?",
+   "options": [
+    "$\\mathrm{34.29ms^{-1}}$",
+    "$\\mathrm{35ms^{-1}}$",
+    "$\\mathrm{32ms^{-1}}$",
+    "$\\mathrm{33.90ms^{-1}}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৮"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "40kg এবং 60kg ভরের দুইটি বস্তু পরষ্পর বিপরীত দিকে যথাক্রমে $\\mathrm{10ms^{-1}}$ এবং $\\mathrm{5ms^{-1}}$ বেগে এসে ধাক্কা দিলো। ধাক্কার পর বস্তু দুইটি একত্রে যুক্ত হয়ে কত বেগে চলবে?",
+   "options": [
+    "$\\mathrm{5ms^{-1}}$",
+    "$\\mathrm{1ms^{-1}}$",
+    "$\\mathrm{3ms^{-1}}$",
+    "$\\mathrm{4ms^{-1}}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৪"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "কৌণিক বেগের একক-",
+   "options": [
+    "rad $\\mathrm{s^{-1}}$",
+    "rad $\\mathrm{s^{-2}}$",
+    "$\\mathrm{ms^{-1}}$",
+    "rad"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৪"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "body": "100kg ভরের একটি বস্তুর ভরবেগ 200kg $\\mathrm{ms^{-1}}$ হলে এর গতিশক্তির মান-",
+   "options": [
+    "150J",
+    "200J",
+    "230J",
+    "180J"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৯"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-6",
+   "body": "পৃথিবীর কেন্দ্রে অভিকর্ষজ ত্বরণের মান-",
+   "options": [
+    "$\\mathrm{10ms^{-2}}$",
+    "$\\mathrm{0ms^{-2}}$",
+    "$\\mathrm{9.8ms^{-2}}$",
+    "$\\mathrm{5ms^{-2}}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২২"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "স্বাভাবিক তাপমাত্রা ও চাপে কিছু পরিমাণ গ্যাসকে হঠাৎ সংকুচিত করে তার আয়তন এক তৃতীয়াংশ করা হলো। চুড়ান্ত তাপমাত্রা হবে-",
+   "options": [
+    "$\\mathrm{150^{o}C}$",
+    "$\\mathrm{153.25^{o}C}$",
+    "$\\mathrm{155.33^{o}C}$",
+    "$\\mathrm{120^{o}C}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৩৯"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "$\\mathrm{70^{o}C}$ তাপমাত্রায় 100g পানি $\\mathrm{10^{o}C}$ তাপমাত্রার 200g ঠান্ডা পানির সাথে ভালোভাবে মেশানো হলো। মিশ্রিত পানির সর্বশেষ তাপমাত্রা কত?",
+   "options": [
+    "$\\mathrm{30^{o}C}$",
+    "$\\mathrm{40^{o}C}$",
+    "$\\mathrm{50^{o}C}$",
+    "$\\mathrm{60^{o}C}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৩৯"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-3",
+   "body": "1 অ্যাম্পিয়ার কারেন্ট হলো-",
+   "options": [
+    "1 $Cs^{-2}$",
+    "1 $Cs^{-1}$",
+    "1 $C^{2}s^{-1}$",
+    "1 $C^{2}s^{-2}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৪৭"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-6",
+   "body": "বায়ু এবং হীরকের মধ্যকার সংকট কোন $25^{o}$। হীরকের প্রতিসরাঙ্ক কত?",
+   "options": [
+    "1.663",
+    "3.452",
+    "2.239",
+    "2.366"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৫৪"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-7",
+   "body": "আলো কোন ধরনের তরঙ্গ?",
+   "options": [
+    "স্থির তরঙ্গ",
+    "যান্ত্রিক তরঙ্গ",
+    "তড়িৎ চুম্বকীয় তরঙ্গ",
+    "লাম্বিক তরঙ্গ"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৫৯"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-9",
+   "body": "X-ray রশ্মিতে চার্জের পরিমাণ-",
+   "options": [
+    "1C",
+    "0.5C",
+    "0C",
+    "2C"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৬৪"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "অতি বেগুনি রশ্মি অঞ্চলের তরঙ্গ দৈর্ঘ্য হচ্ছে-",
+   "options": [
+    "10nm- 380nm",
+    "0.1nm- 10nm",
+    "380nm- 780nm",
+    "0.005nm- 0.1nm"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৭১"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "নিম্নের কোন আয়নটিকে অম্লীয় মাধ্যমে সালফাইড লবণ হিসেবে অধঃক্ষিপ্ত করা যায়?",
+   "options": [
+    "$\\mathrm{Cu^{2+}}$",
+    "$\\mathrm{Ni^{2+}}$",
+    "$\\mathrm{Fe^{2+}}$",
+    "$\\mathrm{Zn^{2+}}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৭১"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "পাতলা স্তর ক্রোমোটোগ্রাফি এক প্রকার-",
+   "options": [
+    "অধিশোষণ ক্রোমোটোগ্রাফি",
+    "বিভাজন ক্রোমোটোগ্রাফি",
+    "পেপার ক্রোমোটোগ্রাফি",
+    "তরল ক্রোমোটোগ্রাফি"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৭১"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "দুইটি পরমাণুতে সমান সংখ্যক নিউট্রন এবং বিভিন্ন সংখ্যক প্রোটন বিদ্যমান।তাদেরকে বলা হয়-",
+   "options": [
+    "আইসোটোপস",
+    "আইসোবার",
+    "আইসোমারস",
+    "কোনটিই নয়"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৭১"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "নিম্নের কোন যৌগটির স্ফুটনাঙ্ক সবচেয়ে বেশি?",
+   "options": [
+    "$\\mathrm{H_{2}Se}$",
+    "$\\mathrm{H_{2}O}$",
+    "$\\mathrm{H_{2}S}$",
+    "$\\mathrm{H_{2}Te}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৭৯"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "$\\mathrm{499cm^{3}}$ বিশুদ্ধ পানিতে 1.0 $\\mathrm{cm^{3}}$ 10.0M HCl যোগ করলে উৎপন্ন দ্রবণটির pH কত?",
+   "options": [
+    "4.0",
+    "7.0",
+    "1.69",
+    "5.6"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৮৯"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "মাতৃদুগ্ধের pH সীমা হচ্ছে-",
+   "options": [
+    "4.8-7.5",
+    "6.4-6.7",
+    "6.6-6.9",
+    "7.1-7.8"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৮৯"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "নিম্নের কোনটি সবচেয়ে শক্তিশালী অম্ল?",
+   "options": [
+    "HF",
+    "HCl",
+    "HI",
+    "HBr"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৮৯"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "হেবার পদ্ধতিতে শিল্প-উৎপাদনে ব্যাবহৃত কাঁচামাল-",
+   "options": [
+    "$\\mathrm{N_{2}}$ এবং $\\mathrm{H_{2}}$",
+    "$\\mathrm{R-NH_{2}}$ এবং NaOH",
+    "বাতাস এবং $\\mathrm{R-NH_{2}}$",
+    "বাতাস এবং প্রাকৃতিক গ্যাস"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৮৯"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "রক্তের বাফার সিস্টেম হচ্ছে-",
+   "options": [
+    "$\\mathrm{NaHCO_{3}/H_{2}CO_{3}}$",
+    "$\\mathrm{NH_{4}Cl/NH_{4}OH}$",
+    "$\\mathrm{NaHCO_{3}/Na_{2}CO_{3}}$",
+    "$\\mathrm{NH_{4}Cl/NH_{4}HCO_{3}}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৮৯"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "একটি অ্যাসিটেট বাফার দ্রবণ (এসিটিক এসিড+ সোডিয়াম এসিটেট)- এর অ্যাসিটেট ঘনমাত্রা দ্বিগুন করা হলো। pH এর পরিবর্তন কত হবে?",
+   "options": [
+    "pH এর কোন পরিবর্তন হবে না",
+    "- log2",
+    "+2",
+    "log2"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৮৯"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-5",
+   "body": "নিম্নের কোন যৌগটি অনুমোদিত ফুড প্রিজারভেটিভ হিসাবে ব্যবহৃত হয়?",
+   "options": [
+    "ফরমালিন",
+    "সোডিয়াম কার্বনেট",
+    "সোডিয়াম বেনজয়েট",
+    "সোডিয়াম স্টিয়ারেট"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৯৩"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "WHO এর মতে পানিতে আর্সেনিকের প্রমাণ মাত্রা হচ্ছে-",
+   "options": [
+    "0.05ppm",
+    "0.001ppm",
+    "0.01ppm",
+    "0.005ppm"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৯৮"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "এক ফোঁটা পানিতে বিদ্যমান পরমাণুর সংখ্যা প্রায়- [দেওয়া আছে- কক্ষ তাপমাত্রায় এক ফোঁটা বিশুদ্ধ পানির আয়তন= 0.05 $\\mathrm{cm^{3}}$ এবং বিশুদ্ধ পানির ঘনত্ব $1g/cm^{3}$; পানির মোলার ভর 18g/mol; অ্যাভোগেড্রোর সংখ্যা= $6\\times 10^{23}]$",
+   "options": [
+    "$6\\times 10^{25}$",
+    "$5\\times 10^{21}$",
+    "2",
+    "কোনটিই নয়"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৯৮"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "ঘন $\\mathrm{H_{2}SO_{4}}$ এর উপস্থিতিতে ইথানলকে $\\mathrm{180^{o}C}$ তাপমাত্রায় উত্তপ্ত করলে নিম্নের কোন যৌগটি উৎপন্ন হবে?",
+   "options": [
+    "$\\mathrm{CH_{3}-CHO}$",
+    "$\\mathrm{CH_{3}COOH}$",
+    "$\\mathrm{CH_{2}=CH_{2}}$",
+    "$\\mathrm{CH_{3}-CO-CH_{3}}$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১০৭"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "ডায়াজোনিয়াম লবণ তৈরী করতে নিম্নের কোন বিকারকটি ব্যাবহৃত হয়?",
+   "options": [
+    "$\\mathrm{NaNO_{2}}$ +পাতলা HCl",
+    "Sn+ঘন HCl",
+    "$\\mathrm{CH_{3}}$ COCl+অনাদ্র $\\mathrm{AlCl_{3}}$",
+    "$\\mathrm{NaNO_{2}}$ +ঘন HCl"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১০৭"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "জারক এমন এক পদার্থ যাহা-",
+   "options": [
+    "প্রোটন দান করে",
+    "প্রোটন গ্রহন করে",
+    "ইলেকট্রন দান করে",
+    "ইলেকট্রন গ্রহন করে"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১২১"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "$x+y= 0$ সরলরেখাটি x-অক্ষের ধনাত্বক দিকে কোন কোণটি তৈরি করে?",
+   "options": [
+    "$45^{o}$",
+    "$0^{o}$",
+    "$90^{o}$",
+    "$135^{o}$"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৩৭"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "m এর মান কত হলে সরলরেখাদ্বয় $3y-2x= 4$ এবং $4y-(m+1)x= 2$ পরস্পর লম্ব হবে?",
+   "options": [
+    "6",
+    "5",
+    "7",
+    "-7"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৩৭"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-4",
+   "body": "একটি বৃত্তের কেন্দ্রের স্থানাঙ্ক (-2,-3)। বৃত্তটি y-অক্ষকে স্পর্শ করে। বৃত্তের ব্যাসার্ধ কত একক?",
+   "options": [
+    "3",
+    "4",
+    "2",
+    "-2"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৪৩"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-7",
+   "body": "$\\sin 10^{o} \\sin 50^{o} \\sin 70^{o}$- এর মান কত?",
+   "options": [
+    "1/8",
+    "0",
+    "1/2",
+    "1/4"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৫১"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-8",
+   "body": "যদি $f(x)= x^{2}+4$ এবং g(x)= 3x+1 হয়, তবে g(f(0))= কত?",
+   "options": [
+    "4",
+    "6",
+    "7",
+    "13"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৫৬"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-1",
+   "body": "A= {1,5,6}, B= Φ, A∩B এর মান কোনটি?",
+   "options": [
+    "{0}",
+    "Φ",
+    "{1,5,6}",
+    "{1,4}"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৭৩"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-4",
+   "body": "$px^{2}+qx+r=0$ সমীকরণের মূলদ্বয় জটিল হলে কোনটি সত্য হবে?",
+   "options": [
+    "$q^{2}= 4pq$",
+    "$(q^{2}-4pr)< 0$",
+    "$q^{2}> 4pr$",
+    "কোনটিই নয়"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৭৮"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-4",
+   "body": "দ্বিঘাত সমীকরণের একটি মূল (3+2i) হলে সমীকরণটি হবে-",
+   "options": [
+    "$x^{2}+6x-13= 0$",
+    "$x^{2}-6x-13= 0$",
+    "$x^{2}-6x+13= 0$",
+    "$x^{2}-6x+15= 0$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৭৮"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-7",
+   "body": "$\\sin^{2} (\\cos^{-1} 1/3)- \\cos^{2} (\\sin^{-1} 1/\\sqrt{3})$ এর মান কোনটি?",
+   "options": [
+    "1/9",
+    "2/9",
+    "0",
+    "কোনটিই নয়"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৮৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "DNA-র সাথে কোন প্রোটিনযুক্ত?",
+   "options": [
+    "প্রোলামিন",
+    "হিস্টোন",
+    "হিস্টিডিন",
+    "অ্যালবুমিন"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৯৯"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "কোনটি দিন নিরপেক্ষ উদ্ভিদ?",
+   "options": [
+    "আলু",
+    "পাট",
+    "গম",
+    "টমেটো"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৯৯"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "মাইটোকন্ড্রিয়ার ভিতরে ভাঁজকৃত অংশকে বলা হয়-",
+   "options": [
+    "গ্রানা",
+    "থাইলাকয়েড",
+    "ক্রিস্টি",
+    "স্ট্রোমা"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৯৯"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-2",
+   "body": "পিঁয়াজের ক্রোমোজোম (2n) সংখ্যা হলো-",
+   "options": [
+    "10",
+    "25",
+    "40",
+    "16"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২০৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-4",
+   "body": "ডেঙ্গু রোগের জীবাণু বাহক কে?",
+   "options": [
+    "ইদূর",
+    "এডিস মশা",
+    "গোলকৃমি",
+    "হুক ওয়ার্ম"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২০৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-6",
+   "body": "গিমা কাপ পাওয়া যায়-",
+   "options": [
+    "Anthoceros",
+    "Marchantia",
+    "Riccia",
+    "Semibarbula"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২১৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "⊕...... এটি কোন গোত্রের পুষ্প সংকেত?",
+   "options": [
+    "Malvaceae",
+    "Brassicaceae",
+    "Solanaceae",
+    "Liliaceae"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২১৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "কোন উদ্ভিদ তেল প্রদানকারী নয়?",
+   "options": [
+    "সূর্যমুখী",
+    "সরিষা",
+    "তিল",
+    "মূলা"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২১৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-8",
+   "body": "ভাজক কলার সবচেয়ে বাইরের স্তরকে বলে-",
+   "options": [
+    "প্রোক্যাম্বিয়াম",
+    "প্রোটোডার্ম",
+    "ক্যাম্বিয়াম",
+    "পেরিসাইকেল"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২২৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-8",
+   "body": "একবীজপত্রী উদ্ভিদের কান্ডের ভাস্কুলার বান্ডল হলো-",
+   "options": [
+    "অরীয়",
+    "সমপার্শীয় মুক্ত",
+    "সমপার্শীয় বদ্ধ",
+    "সমপার্শীয়"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২২৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "সালোকসংশ্লেষণ প্রক্রিয়ায় কোন রঙের আলো বেশী ব্যবহৃত হয়?",
+   "options": [
+    "লাল ও সবুজ",
+    "লাল ও কমলা",
+    "লাল ও নীল",
+    "লাল ও বেগুনী"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২২৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "অভিস্রবণ প্রক্রিয়ায় কোন ধরণের ঝিল্লি প্রযোজ্য?",
+   "options": [
+    "ভেদ্য",
+    "বৈষম্যভেদ্য",
+    "অভেদ্য",
+    "কোনটি নয়"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২২৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "কোন অম্লটি ক্রেবস চক্রের সাথে সম্পৃক্ত নয়?",
+   "options": [
+    "সাইট্রিক এসিড",
+    "ফিউমারিক এসিড",
+    "অক্সালো এসিটিক এসিড",
+    "নাইট্রিক এসিড"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২২৯"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-11",
+   "body": "রেস্ট্রিকশন এনজাইমের কাজ হলো-",
+   "options": [
+    "ডিএনএ কে কর্তন করা",
+    "ডিএনএ কে যুক্ত করা",
+    "ডিএনএ সংশ্লেষণ করা",
+    "ডিএনএ সংশ্লেষণ বন্ধ করা"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৩৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-11",
+   "body": "রিকম্বিনেন্ট DNA প্রযুক্তিতে ভেক্টর কোনটি?",
+   "options": [
+    "প্লাজমিড",
+    "রাইবোজোম",
+    "ভিরয়েডস",
+    "প্রিয়ন"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৩৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "কোনটি ফিতাকৃমির প্রজাতি?",
+   "options": [
+    "Ascaris lumbricoides",
+    "Taenia solium",
+    "Fasciola hepatica",
+    "Wuchereria bancrofti"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৪৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "প্রাণির নামকরণের আন্তর্জাতিক সংস্থা কোনটি?",
+   "options": [
+    "FAO",
+    "IUCN",
+    "ICZN",
+    "ICBN"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৪৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "জীবজগতের শ্রেণিবিন্যাসে ফাইভ-কিংডমে পদ্ধতির প্রস্তাবক কে?",
+   "options": [
+    "Margulis",
+    "Whittaker",
+    "Linnaeus",
+    "Hoker"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৪৩"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-2",
+   "body": "হাইড্রার খাদ্যাভ্যাস কোনটি?",
+   "options": [
+    "তৃণভোজী",
+    "সর্বভুক",
+    "মাংসাশী",
+    "শুধু পানি পান করে"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৪৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-2",
+   "body": "বাংলাদেশের কোন নদীতে রুই মাছ প্রাকৃতিক ভাবে ডিম দেয়?",
+   "options": [
+    "হালদা নদী",
+    "বুড়িগঙ্গা নদী",
+    "সুরমা নদী",
+    "কর্ণফুলী নদী"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৪৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-2",
+   "body": "লেটারাল লাইন সংবেদী অঙ্গ থাকে কোন প্রাণীতে?",
+   "options": [
+    "হাইড্রা",
+    "ঘাসফড়িং",
+    "রুইমাছ",
+    "মানুষ"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৪৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-3",
+   "body": "লালাগ্রন্থি থেকে কোন এনজাইম নিঃসৃত হয়?",
+   "options": [
+    "পেপসিন",
+    "ট্রিপসিন",
+    "সুক্রোজ",
+    "টায়ালিন"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৫১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-3",
+   "body": "কোন ধরণের খাদ্য পরিপাক হয়ে এমিনো এসিড উৎপন্ন হয়?",
+   "options": [
+    "আমিষ",
+    "শর্করা",
+    "চর্বি",
+    "ভিটামিন"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৫১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-5",
+   "body": "ফুসফুস শরীরের যে গহ্বরে অবস্থান করে তার নাম?",
+   "options": [
+    "পেরিটোনিয়াল গহ্বর",
+    "পেরিটিনিয়াল গহ্বর",
+    "প্লিউরাল গহ্বর",
+    "পেরিকার্ডিয়াল গহ্বর"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৫৯"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-7",
+   "body": "মানবদেহে অস্থির মোট সংখ্যা কত?",
+   "options": [
+    "303",
+    "250",
+    "206",
+    "500"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৬২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "কোন হরমোনের অভাবে গলগন্ড রোগের সৃষ্টি হয়?",
+   "options": [
+    "থাইরক্সিন",
+    "ইনসুলিন",
+    "গ্লুকাগন",
+    "কার্টিসোল"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৬৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "শ্রবণ অঙ্গের অংশ নয় কোনটি?",
+   "options": [
+    "টিমপেনাম",
+    "রেটিনা",
+    "ম্যালিয়াস",
+    "ইনকাস"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৬৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-9",
+   "body": "কোনটি শুক্রাণুর অংশ নয়?",
+   "options": [
+    "অ্যাক্রোসোম",
+    "কুসুম বা ইয়ক",
+    "মাইটোকন্ড্রিয়ন",
+    "অ্যাক্সিয়াল ফিলামেন্ট"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৬৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-11",
+   "body": "মেন্ডেল কোন জীবের উপর গবেষণা করে বংশগতির সূত্র আবিষ্কার করেছিলেন?",
+   "options": [
+    "ড্রসফিলা মাছি",
+    "গিনিপিগ",
+    "মটরশুটি উদ্ভিদ",
+    "ভুট্টা"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৭১"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-3",
+   "body": "Unfortunately, most of our students-",
+   "options": [
+    "are not taught English by Linguistic experts.",
+    "do not teach English by Linguistic experts.",
+    "are not teach English by Linguistic experts.",
+    "are taught English by Linguistic experts."
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৭৬"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "If she ____ that he was coming, she would have prepared the guest room.",
+   "options": [
+    "knew",
+    "has know",
+    "had known",
+    "knows"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৭৮"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "The older you get, ____ difficult it becomes to find a job.",
+   "options": [
+    "more",
+    "the more",
+    "much",
+    "the most"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৭৮"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Which of the following words is in singular form?",
+   "options": [
+    "foci",
+    "crises",
+    "radii",
+    "erratum"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৮১"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "I would like to be admitted ___ renowned university.",
+   "options": [
+    "in",
+    "for",
+    "at",
+    "to"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৮৪"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Would you mind ___ me a ball-point pen?",
+   "options": [
+    "lend",
+    "lent",
+    "to lend",
+    "lending"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৮৪"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "We must save wild lives and care livestock with a view to ____ ecological balance.",
+   "options": [
+    "maintaining",
+    "maintain",
+    "maintenance",
+    "be maintained"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৮৪"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "We look forward to ____ a habitable world for all species.",
+   "options": [
+    "see",
+    "seeing",
+    "to have seen",
+    "to be seen"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৮৫"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Which of the following sentences is correct?",
+   "options": [
+    "Little learning is the dangerous thing.",
+    "A little learning is the dangerous thing.",
+    "The little learning is a dangerous thing.",
+    "A little learning is a dangerous thing."
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৮৬"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "I'm tired,___?",
+   "options": [
+    "am I",
+    "am not I",
+    "aren’t I",
+    "isn’t it"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৮৮"
+  }
+ ]
+}

@@ -100,28 +100,42 @@
   "uni": "med",
   "label": "মেডিকেল অনুশীলন (সাল যাচাই হয়নি)",
   "file": "med-mix.json",
-  "count": 22
+  "count": 22,
+  "pattern": {
+   "hide": true
+  }
  },
  {
   "id": "med-mix-en",
   "uni": "med",
   "label": "Medical practice set (year not verified) (English)",
   "file": "med-mix-en.json",
-  "count": 22
+  "count": 22,
+  "pattern": {
+   "lang": "en",
+   "hide": true
+  }
  },
  {
   "id": "gst-a-2425",
   "uni": "gst",
   "label": "GST A ইউনিট ২০২৪-২৫",
   "file": "gst-a-2425.json",
-  "count": 42
+  "count": 42,
+  "pattern": {
+   "hide": true
+  }
  },
  {
   "id": "gst-a-2425-en",
   "uni": "gst",
   "label": "GST A Unit 2024-25 (English)",
   "file": "gst-a-2425-en.json",
-  "count": 42
+  "count": 42,
+  "pattern": {
+   "lang": "en",
+   "hide": true
+  }
  },
  {
   "id": "gst-a-2526",
@@ -201,7 +215,8 @@
    "from": [
     "math",
     "bio"
-   ]
+   ],
+   "hide": true
   }
  },
  {
@@ -226,7 +241,8 @@
     "math",
     "bio"
    ],
-   "lang": "en"
+   "lang": "en",
+   "hide": true
   }
  },
  {
@@ -234,14 +250,21 @@
   "uni": "ju",
   "label": "জাবি A ইউনিট ২০১৯-২০",
   "file": "ju-a-1920.json",
-  "count": 37
+  "count": 37,
+  "pattern": {
+   "hide": true
+  }
  },
  {
   "id": "ju-a-1920-en",
   "uni": "ju",
   "label": "JU A Unit 2019-20 (English)",
   "file": "ju-a-1920-en.json",
-  "count": 37
+  "count": 37,
+  "pattern": {
+   "lang": "en",
+   "hide": true
+  }
  },
  {
   "id": "agri-2526",
@@ -275,504 +298,756 @@
   "uni": "agri",
   "label": "বাংলাদেশ কৃষি বিশ্ববিদ্যালয় (BAU) ২০১১-১৪",
   "file": "agri-bau-1114.json",
-  "count": 69
+  "count": 69,
+  "pattern": {
+   "hide": true
+  }
  },
  {
   "id": "agri-bau-1114-en",
   "uni": "agri",
   "label": "Bangladesh Agricultural University (BAU) 2011-14 (English)",
   "file": "agri-bau-1114-en.json",
-  "count": 69
+  "count": 69,
+  "pattern": {
+   "lang": "en",
+   "hide": true
+  }
  },
  {
   "id": "agri-bau-1213",
   "uni": "agri",
   "label": "বাংলাদেশ কৃষি বিশ্ববিদ্যালয় (BAU) ২০১২-১৩",
   "file": "agri-bau-1213.json",
-  "count": 69
+  "count": 69,
+  "pattern": {
+   "hide": true
+  }
  },
  {
   "id": "agri-bau-1213-en",
   "uni": "agri",
   "label": "Bangladesh Agricultural University (BAU) 2012-13 (English)",
   "file": "agri-bau-1213-en.json",
-  "count": 69
+  "count": 69,
+  "pattern": {
+   "lang": "en",
+   "hide": true
+  }
  },
  {
   "id": "agri-bau-1314",
   "uni": "agri",
   "label": "বাংলাদেশ কৃষি বিশ্ববিদ্যালয় (BAU) ২০১৩-১৪",
   "file": "agri-bau-1314.json",
-  "count": 151
+  "count": 151,
+  "pattern": {
+   "hide": true
+  }
  },
  {
   "id": "agri-bau-1314-en",
   "uni": "agri",
   "label": "Bangladesh Agricultural University (BAU) 2013-14 (English)",
   "file": "agri-bau-1314-en.json",
-  "count": 151
+  "count": 151,
+  "pattern": {
+   "lang": "en",
+   "hide": true
+  }
  },
  {
   "id": "agri-bau-1415",
   "uni": "agri",
   "label": "বাংলাদেশ কৃষি বিশ্ববিদ্যালয় (BAU) ২০১৪-১৫",
   "file": "agri-bau-1415.json",
-  "count": 80
+  "count": 80,
+  "pattern": {
+   "hide": true
+  }
  },
  {
   "id": "agri-bau-1415-en",
   "uni": "agri",
   "label": "Bangladesh Agricultural University (BAU) 2014-15 (English)",
   "file": "agri-bau-1415-en.json",
-  "count": 80
+  "count": 80,
+  "pattern": {
+   "lang": "en",
+   "hide": true
+  }
  },
  {
   "id": "agri-bau-1516",
   "uni": "agri",
   "label": "বাংলাদেশ কৃষি বিশ্ববিদ্যালয় (BAU) ২০১৫-১৬",
   "file": "agri-bau-1516.json",
-  "count": 79
+  "count": 79,
+  "pattern": {
+   "hide": true
+  }
  },
  {
   "id": "agri-bau-1516-en",
   "uni": "agri",
   "label": "Bangladesh Agricultural University (BAU) 2015-16 (English)",
   "file": "agri-bau-1516-en.json",
-  "count": 79
+  "count": 79,
+  "pattern": {
+   "lang": "en",
+   "hide": true
+  }
  },
  {
   "id": "agri-bau-1617",
   "uni": "agri",
   "label": "বাংলাদেশ কৃষি বিশ্ববিদ্যালয় (BAU) ২০১৬-১৭",
   "file": "agri-bau-1617.json",
-  "count": 78
+  "count": 78,
+  "pattern": {
+   "hide": true
+  }
  },
  {
   "id": "agri-bau-1617-en",
   "uni": "agri",
   "label": "Bangladesh Agricultural University (BAU) 2016-17 (English)",
   "file": "agri-bau-1617-en.json",
-  "count": 78
+  "count": 78,
+  "pattern": {
+   "lang": "en",
+   "hide": true
+  }
  },
  {
   "id": "agri-bau-1718",
   "uni": "agri",
   "label": "বাংলাদেশ কৃষি বিশ্ববিদ্যালয় (BAU) ২০১৭-১৮",
   "file": "agri-bau-1718.json",
-  "count": 87
+  "count": 87,
+  "pattern": {
+   "hide": true
+  }
  },
  {
   "id": "agri-bau-1718-en",
   "uni": "agri",
   "label": "Bangladesh Agricultural University (BAU) 2017-18 (English)",
   "file": "agri-bau-1718-en.json",
-  "count": 87
+  "count": 87,
+  "pattern": {
+   "lang": "en",
+   "hide": true
+  }
  },
  {
   "id": "agri-bau-1819",
   "uni": "agri",
   "label": "বাংলাদেশ কৃষি বিশ্ববিদ্যালয় (BAU) ২০১৮-১৯",
   "file": "agri-bau-1819.json",
-  "count": 75
+  "count": 75,
+  "pattern": {
+   "hide": true
+  }
  },
  {
   "id": "agri-bau-1819-en",
   "uni": "agri",
   "label": "Bangladesh Agricultural University (BAU) 2018-19 (English)",
   "file": "agri-bau-1819-en.json",
-  "count": 75
+  "count": 75,
+  "pattern": {
+   "lang": "en",
+   "hide": true
+  }
  },
  {
   "id": "agri-cvasu-1114",
   "uni": "agri",
   "label": "চট্টগ্রাম ভেটেরিনারি (CVASU) ২০১১-১৪",
   "file": "agri-cvasu-1114.json",
-  "count": 80
+  "count": 80,
+  "pattern": {
+   "hide": true
+  }
  },
  {
   "id": "agri-cvasu-1114-en",
   "uni": "agri",
   "label": "Chittagong Veterinary (CVASU) 2011-14 (English)",
   "file": "agri-cvasu-1114-en.json",
-  "count": 80
+  "count": 80,
+  "pattern": {
+   "lang": "en",
+   "hide": true
+  }
  },
  {
   "id": "agri-cvasu-1213",
   "uni": "agri",
   "label": "চট্টগ্রাম ভেটেরিনারি (CVASU) ২০১২-১৩",
   "file": "agri-cvasu-1213.json",
-  "count": 81
+  "count": 81,
+  "pattern": {
+   "hide": true
+  }
  },
  {
   "id": "agri-cvasu-1213-en",
   "uni": "agri",
   "label": "Chittagong Veterinary (CVASU) 2012-13 (English)",
   "file": "agri-cvasu-1213-en.json",
-  "count": 81
+  "count": 81,
+  "pattern": {
+   "lang": "en",
+   "hide": true
+  }
  },
  {
   "id": "agri-cvasu-1314",
   "uni": "agri",
   "label": "চট্টগ্রাম ভেটেরিনারি (CVASU) ২০১৩-১৪",
   "file": "agri-cvasu-1314.json",
-  "count": 166
+  "count": 166,
+  "pattern": {
+   "hide": true
+  }
  },
  {
   "id": "agri-cvasu-1314-en",
   "uni": "agri",
   "label": "Chittagong Veterinary (CVASU) 2013-14 (English)",
   "file": "agri-cvasu-1314-en.json",
-  "count": 166
+  "count": 166,
+  "pattern": {
+   "lang": "en",
+   "hide": true
+  }
  },
  {
   "id": "agri-cvasu-1415",
   "uni": "agri",
   "label": "চট্টগ্রাম ভেটেরিনারি (CVASU) ২০১৪-১৫",
   "file": "agri-cvasu-1415.json",
-  "count": 80
+  "count": 80,
+  "pattern": {
+   "hide": true
+  }
  },
  {
   "id": "agri-cvasu-1415-en",
   "uni": "agri",
   "label": "Chittagong Veterinary (CVASU) 2014-15 (English)",
   "file": "agri-cvasu-1415-en.json",
-  "count": 80
+  "count": 80,
+  "pattern": {
+   "lang": "en",
+   "hide": true
+  }
  },
  {
   "id": "agri-cvasu-1516",
   "uni": "agri",
   "label": "চট্টগ্রাম ভেটেরিনারি (CVASU) ২০১৫-১৬",
   "file": "agri-cvasu-1516.json",
-  "count": 78
+  "count": 78,
+  "pattern": {
+   "hide": true
+  }
  },
  {
   "id": "agri-cvasu-1516-en",
   "uni": "agri",
   "label": "Chittagong Veterinary (CVASU) 2015-16 (English)",
   "file": "agri-cvasu-1516-en.json",
-  "count": 78
+  "count": 78,
+  "pattern": {
+   "lang": "en",
+   "hide": true
+  }
  },
  {
   "id": "agri-cvasu-1617",
   "uni": "agri",
   "label": "চট্টগ্রাম ভেটেরিনারি (CVASU) ২০১৬-১৭",
   "file": "agri-cvasu-1617.json",
-  "count": 74
+  "count": 74,
+  "pattern": {
+   "hide": true
+  }
  },
  {
   "id": "agri-cvasu-1617-en",
   "uni": "agri",
   "label": "Chittagong Veterinary (CVASU) 2016-17 (English)",
   "file": "agri-cvasu-1617-en.json",
-  "count": 74
+  "count": 74,
+  "pattern": {
+   "lang": "en",
+   "hide": true
+  }
  },
  {
   "id": "agri-cvasu-1718",
   "uni": "agri",
   "label": "চট্টগ্রাম ভেটেরিনারি (CVASU) ২০১৭-১৮",
   "file": "agri-cvasu-1718.json",
-  "count": 82
+  "count": 82,
+  "pattern": {
+   "hide": true
+  }
  },
  {
   "id": "agri-cvasu-1718-en",
   "uni": "agri",
   "label": "Chittagong Veterinary (CVASU) 2017-18 (English)",
   "file": "agri-cvasu-1718-en.json",
-  "count": 82
+  "count": 82,
+  "pattern": {
+   "lang": "en",
+   "hide": true
+  }
  },
  {
   "id": "agri-cvasu-1819",
   "uni": "agri",
   "label": "চট্টগ্রাম ভেটেরিনারি (CVASU) ২০১৮-১৯",
   "file": "agri-cvasu-1819.json",
-  "count": 73
+  "count": 73,
+  "pattern": {
+   "hide": true
+  }
  },
  {
   "id": "agri-cvasu-1819-en",
   "uni": "agri",
   "label": "Chittagong Veterinary (CVASU) 2018-19 (English)",
   "file": "agri-cvasu-1819-en.json",
-  "count": 73
+  "count": 73,
+  "pattern": {
+   "lang": "en",
+   "hide": true
+  }
  },
  {
   "id": "agri-g-1920",
   "uni": "agri",
   "label": "কৃষি গুচ্ছ ২০১৯-২০",
   "file": "agri-g-1920.json",
-  "count": 89
+  "count": 89,
+  "pattern": {
+   "hide": true
+  }
  },
  {
   "id": "agri-g-1920-en",
   "uni": "agri",
   "label": "Agri Cluster 2019-20 (English)",
   "file": "agri-g-1920-en.json",
-  "count": 89
+  "count": 89,
+  "pattern": {
+   "lang": "en",
+   "hide": true
+  }
  },
  {
   "id": "agri-g-2021",
   "uni": "agri",
   "label": "কৃষি গুচ্ছ ২০২০-২১",
   "file": "agri-g-2021.json",
-  "count": 75
+  "count": 75,
+  "pattern": {
+   "hide": true
+  }
  },
  {
   "id": "agri-g-2021-en",
   "uni": "agri",
   "label": "Agri Cluster 2020-21 (English)",
   "file": "agri-g-2021-en.json",
-  "count": 75
+  "count": 75,
+  "pattern": {
+   "lang": "en",
+   "hide": true
+  }
  },
  {
   "id": "agri-g-2122",
   "uni": "agri",
   "label": "কৃষি গুচ্ছ ২০২১-২২",
   "file": "agri-g-2122.json",
-  "count": 77
+  "count": 77,
+  "pattern": {
+   "hide": true
+  }
  },
  {
   "id": "agri-g-2122-en",
   "uni": "agri",
   "label": "Agri Cluster 2021-22 (English)",
   "file": "agri-g-2122-en.json",
-  "count": 77
+  "count": 77,
+  "pattern": {
+   "lang": "en",
+   "hide": true
+  }
  },
  {
   "id": "agri-g-2223",
   "uni": "agri",
   "label": "কৃষি গুচ্ছ ২০২২-২৩",
   "file": "agri-g-2223.json",
-  "count": 71
+  "count": 71,
+  "pattern": {
+   "hide": true
+  }
  },
  {
   "id": "agri-g-2223-en",
   "uni": "agri",
   "label": "Agri Cluster 2022-23 (English)",
   "file": "agri-g-2223-en.json",
-  "count": 71
+  "count": 71,
+  "pattern": {
+   "lang": "en",
+   "hide": true
+  }
  },
  {
   "id": "agri-sau-1114",
   "uni": "agri",
   "label": "শেরেবাংলা কৃষি বিশ্ববিদ্যালয় (SAU) ২০১১-১৪",
   "file": "agri-sau-1114.json",
-  "count": 74
+  "count": 74,
+  "pattern": {
+   "hide": true
+  }
  },
  {
   "id": "agri-sau-1114-en",
   "uni": "agri",
   "label": "Sher-e-Bangla Agricultural University (SAU) 2011-14 (English)",
   "file": "agri-sau-1114-en.json",
-  "count": 74
+  "count": 74,
+  "pattern": {
+   "lang": "en",
+   "hide": true
+  }
  },
  {
   "id": "agri-sau-1213",
   "uni": "agri",
   "label": "শেরেবাংলা কৃষি বিশ্ববিদ্যালয় (SAU) ২০১২-১৩",
   "file": "agri-sau-1213.json",
-  "count": 65
+  "count": 65,
+  "pattern": {
+   "hide": true
+  }
  },
  {
   "id": "agri-sau-1213-en",
   "uni": "agri",
   "label": "Sher-e-Bangla Agricultural University (SAU) 2012-13 (English)",
   "file": "agri-sau-1213-en.json",
-  "count": 65
+  "count": 65,
+  "pattern": {
+   "lang": "en",
+   "hide": true
+  }
  },
  {
   "id": "agri-sau-1314",
   "uni": "agri",
   "label": "শেরেবাংলা কৃষি বিশ্ববিদ্যালয় (SAU) ২০১৩-১৪",
   "file": "agri-sau-1314.json",
-  "count": 136
+  "count": 136,
+  "pattern": {
+   "hide": true
+  }
  },
  {
   "id": "agri-sau-1314-en",
   "uni": "agri",
   "label": "Sher-e-Bangla Agricultural University (SAU) 2013-14 (English)",
   "file": "agri-sau-1314-en.json",
-  "count": 136
+  "count": 136,
+  "pattern": {
+   "lang": "en",
+   "hide": true
+  }
  },
  {
   "id": "agri-sau-1415",
   "uni": "agri",
   "label": "শেরেবাংলা কৃষি বিশ্ববিদ্যালয় (SAU) ২০১৪-১৫",
   "file": "agri-sau-1415.json",
-  "count": 61
+  "count": 61,
+  "pattern": {
+   "hide": true
+  }
  },
  {
   "id": "agri-sau-1415-en",
   "uni": "agri",
   "label": "Sher-e-Bangla Agricultural University (SAU) 2014-15 (English)",
   "file": "agri-sau-1415-en.json",
-  "count": 61
+  "count": 61,
+  "pattern": {
+   "lang": "en",
+   "hide": true
+  }
  },
  {
   "id": "agri-sau-1516",
   "uni": "agri",
   "label": "শেরেবাংলা কৃষি বিশ্ববিদ্যালয় (SAU) ২০১৫-১৬",
   "file": "agri-sau-1516.json",
-  "count": 65
+  "count": 65,
+  "pattern": {
+   "hide": true
+  }
  },
  {
   "id": "agri-sau-1516-en",
   "uni": "agri",
   "label": "Sher-e-Bangla Agricultural University (SAU) 2015-16 (English)",
   "file": "agri-sau-1516-en.json",
-  "count": 65
+  "count": 65,
+  "pattern": {
+   "lang": "en",
+   "hide": true
+  }
  },
  {
   "id": "agri-sau-1617",
   "uni": "agri",
   "label": "শেরেবাংলা কৃষি বিশ্ববিদ্যালয় (SAU) ২০১৬-১৭",
   "file": "agri-sau-1617.json",
-  "count": 61
+  "count": 61,
+  "pattern": {
+   "hide": true
+  }
  },
  {
   "id": "agri-sau-1617-en",
   "uni": "agri",
   "label": "Sher-e-Bangla Agricultural University (SAU) 2016-17 (English)",
   "file": "agri-sau-1617-en.json",
-  "count": 61
+  "count": 61,
+  "pattern": {
+   "lang": "en",
+   "hide": true
+  }
  },
  {
   "id": "agri-sau-1718",
   "uni": "agri",
   "label": "শেরেবাংলা কৃষি বিশ্ববিদ্যালয় (SAU) ২০১৭-১৮",
   "file": "agri-sau-1718.json",
-  "count": 71
+  "count": 71,
+  "pattern": {
+   "hide": true
+  }
  },
  {
   "id": "agri-sau-1718-en",
   "uni": "agri",
   "label": "Sher-e-Bangla Agricultural University (SAU) 2017-18 (English)",
   "file": "agri-sau-1718-en.json",
-  "count": 71
+  "count": 71,
+  "pattern": {
+   "lang": "en",
+   "hide": true
+  }
  },
  {
   "id": "agri-sau-1819",
   "uni": "agri",
   "label": "শেরেবাংলা কৃষি বিশ্ববিদ্যালয় (SAU) ২০১৮-১৯",
   "file": "agri-sau-1819.json",
-  "count": 69
+  "count": 69,
+  "pattern": {
+   "hide": true
+  }
  },
  {
   "id": "agri-sau-1819-en",
   "uni": "agri",
   "label": "Sher-e-Bangla Agricultural University (SAU) 2018-19 (English)",
   "file": "agri-sau-1819-en.json",
-  "count": 69
+  "count": 69,
+  "pattern": {
+   "lang": "en",
+   "hide": true
+  }
  },
  {
   "id": "agri-syl-1114",
   "uni": "agri",
   "label": "সিলেট কৃষি বিশ্ববিদ্যালয় (SylAU) ২০১১-১৪",
   "file": "agri-syl-1114.json",
-  "count": 85
+  "count": 85,
+  "pattern": {
+   "hide": true
+  }
  },
  {
   "id": "agri-syl-1114-en",
   "uni": "agri",
   "label": "Sylhet Agricultural University (SylAU) 2011-14 (English)",
   "file": "agri-syl-1114-en.json",
-  "count": 85
+  "count": 85,
+  "pattern": {
+   "lang": "en",
+   "hide": true
+  }
  },
  {
   "id": "agri-syl-1213",
   "uni": "agri",
   "label": "সিলেট কৃষি বিশ্ববিদ্যালয় (SylAU) ২০১২-১৩",
   "file": "agri-syl-1213.json",
-  "count": 78
+  "count": 78,
+  "pattern": {
+   "hide": true
+  }
  },
  {
   "id": "agri-syl-1213-en",
   "uni": "agri",
   "label": "Sylhet Agricultural University (SylAU) 2012-13 (English)",
   "file": "agri-syl-1213-en.json",
-  "count": 78
+  "count": 78,
+  "pattern": {
+   "lang": "en",
+   "hide": true
+  }
  },
  {
   "id": "agri-syl-1314",
   "uni": "agri",
   "label": "সিলেট কৃষি বিশ্ববিদ্যালয় (SylAU) ২০১৩-১৪",
   "file": "agri-syl-1314.json",
-  "count": 148
+  "count": 148,
+  "pattern": {
+   "hide": true
+  }
  },
  {
   "id": "agri-syl-1314-en",
   "uni": "agri",
   "label": "Sylhet Agricultural University (SylAU) 2013-14 (English)",
   "file": "agri-syl-1314-en.json",
-  "count": 148
+  "count": 148,
+  "pattern": {
+   "lang": "en",
+   "hide": true
+  }
  },
  {
   "id": "agri-syl-1415",
   "uni": "agri",
   "label": "সিলেট কৃষি বিশ্ববিদ্যালয় (SylAU) ২০১৪-১৫",
   "file": "agri-syl-1415.json",
-  "count": 78
+  "count": 78,
+  "pattern": {
+   "hide": true
+  }
  },
  {
   "id": "agri-syl-1415-en",
   "uni": "agri",
   "label": "Sylhet Agricultural University (SylAU) 2014-15 (English)",
   "file": "agri-syl-1415-en.json",
-  "count": 78
+  "count": 78,
+  "pattern": {
+   "lang": "en",
+   "hide": true
+  }
  },
  {
   "id": "agri-syl-1516",
   "uni": "agri",
   "label": "সিলেট কৃষি বিশ্ববিদ্যালয় (SylAU) ২০১৫-১৬",
   "file": "agri-syl-1516.json",
-  "count": 79
+  "count": 79,
+  "pattern": {
+   "hide": true
+  }
  },
  {
   "id": "agri-syl-1516-en",
   "uni": "agri",
   "label": "Sylhet Agricultural University (SylAU) 2015-16 (English)",
   "file": "agri-syl-1516-en.json",
-  "count": 79
+  "count": 79,
+  "pattern": {
+   "lang": "en",
+   "hide": true
+  }
  },
  {
   "id": "agri-syl-1617",
   "uni": "agri",
   "label": "সিলেট কৃষি বিশ্ববিদ্যালয় (SylAU) ২০১৬-১৭",
   "file": "agri-syl-1617.json",
-  "count": 78
+  "count": 78,
+  "pattern": {
+   "hide": true
+  }
  },
  {
   "id": "agri-syl-1617-en",
   "uni": "agri",
   "label": "Sylhet Agricultural University (SylAU) 2016-17 (English)",
   "file": "agri-syl-1617-en.json",
-  "count": 78
+  "count": 78,
+  "pattern": {
+   "lang": "en",
+   "hide": true
+  }
  },
  {
   "id": "agri-syl-1718",
   "uni": "agri",
   "label": "সিলেট কৃষি বিশ্ববিদ্যালয় (SylAU) ২০১৭-১৮",
   "file": "agri-syl-1718.json",
-  "count": 80
+  "count": 80,
+  "pattern": {
+   "hide": true
+  }
  },
  {
   "id": "agri-syl-1718-en",
   "uni": "agri",
   "label": "Sylhet Agricultural University (SylAU) 2017-18 (English)",
   "file": "agri-syl-1718-en.json",
-  "count": 80
+  "count": 80,
+  "pattern": {
+   "lang": "en",
+   "hide": true
+  }
  },
  {
   "id": "agri-syl-1819",
   "uni": "agri",
   "label": "সিলেট কৃষি বিশ্ববিদ্যালয় (SylAU) ২০১৮-১৯",
   "file": "agri-syl-1819.json",
-  "count": 74
+  "count": 74,
+  "pattern": {
+   "hide": true
+  }
  },
  {
   "id": "agri-syl-1819-en",
   "uni": "agri",
   "label": "Sylhet Agricultural University (SylAU) 2018-19 (English)",
   "file": "agri-syl-1819-en.json",
-  "count": 74
+  "count": 74,
+  "pattern": {
+   "lang": "en",
+   "hide": true
+  }
  },
  {
   "id": "jnu-a-2425-s1",
@@ -782,7 +1057,7 @@
   "count": 32,
   "pattern": {
    "mark": 1,
-   "neg": 0,
+   "neg": 0.25,
    "min": 20,
    "of": 24,
    "must": [
@@ -805,7 +1080,7 @@
   "count": 32,
   "pattern": {
    "mark": 1,
-   "neg": 0,
+   "neg": 0.25,
    "min": 20,
    "of": 24,
    "must": [
@@ -828,7 +1103,7 @@
   "count": 32,
   "pattern": {
    "mark": 1,
-   "neg": 0,
+   "neg": 0.25,
    "min": 20,
    "of": 24,
    "must": [
@@ -851,7 +1126,7 @@
   "count": 32,
   "pattern": {
    "mark": 1,
-   "neg": 0,
+   "neg": 0.25,
    "min": 20,
    "of": 24,
    "must": [
@@ -874,7 +1149,7 @@
   "count": 32,
   "pattern": {
    "mark": 1,
-   "neg": 0,
+   "neg": 0.25,
    "min": 20,
    "of": 24,
    "must": [
@@ -897,7 +1172,7 @@
   "count": 32,
   "pattern": {
    "mark": 1,
-   "neg": 0,
+   "neg": 0.25,
    "min": 20,
    "of": 24,
    "must": [

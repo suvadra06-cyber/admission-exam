@@ -53,7 +53,7 @@ async function listSets() {
   };
   const row = s => h('div', { class: 'card admin-exam' },
     h('a', { class: 't', href: `bank.html?set=${s.id}` }, h('b', {}, s.label), ' ',
-      s.origin === 'ai' ? h('span', { class: 'badge ai' }, 'Disha AI') : null, s.live ? null : h('span', { class: 'badge warn' }, 'লুকানো'),
+      s.origin === 'ai' ? h('span', { class: 'badge ai' }, 'Disha AI') : null, s.live ? null : h('span', { class: 'badge warn' }, 'লুকানো'), s.pattern?.hide ? h('span', { class: 'badge gray' }, 'অসম্পূর্ণ') : null,
       h('div', { class: 'small muted' }, `${UNIS[s.uni]?.short || s.uni} · ${bnNum(count(s))}টি প্রশ্ন`)),
     h('a', { class: 'btn small', href: `bank.html?set=${s.id}` }, 'খুলুন'),
     moreMenu([

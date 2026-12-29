@@ -10,7 +10,7 @@
   "live": true,
   "pattern": {
    "mark": 1,
-   "neg": 0,
+   "neg": 0.25,
    "min": 20,
    "of": 24,
    "must": [
