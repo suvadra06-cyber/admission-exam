@@ -185,14 +185,49 @@
   "uni": "cu",
   "label": "চবি A ইউনিট ২০২৪-২৫",
   "file": "cu-a-2425-01.json",
-  "count": 114
+  "count": 114,
+  "pattern": {
+   "mark": 1,
+   "neg": 0.25,
+   "min": 60,
+   "of": 100,
+   "must": [
+    "ban",
+    "eng",
+    "phy",
+    "chem"
+   ],
+   "choose": 1,
+   "from": [
+    "math",
+    "bio"
+   ]
+  }
  },
  {
   "id": "cu-a-2425-01-en",
   "uni": "cu",
   "label": "CU A Unit 2024-25 (English)",
   "file": "cu-a-2425-01-en.json",
-  "count": 114
+  "count": 114,
+  "pattern": {
+   "mark": 1,
+   "neg": 0.25,
+   "min": 60,
+   "of": 100,
+   "must": [
+    "ban",
+    "eng",
+    "phy",
+    "chem"
+   ],
+   "choose": 1,
+   "from": [
+    "math",
+    "bio"
+   ],
+   "lang": "en"
+  }
  },
  {
   "id": "ju-a-1920",
@@ -929,14 +964,45 @@
   "uni": "jnu",
   "label": "জবি + কৃষি: কঠিন প্রশ্নের সেট ১",
   "file": "jnu-agri-hard-1.json",
-  "count": 96
+  "count": 96,
+  "pattern": {
+   "mark": 1,
+   "neg": 0.25,
+   "min": 60,
+   "of": 72,
+   "must": [
+    "phy",
+    "chem"
+   ],
+   "choose": 1,
+   "from": [
+    "math",
+    "bio"
+   ]
+  }
  },
  {
   "id": "jnu-agri-hard-1-en",
   "uni": "jnu",
   "label": "JnU + Agri: Hard question set 1 (English)",
   "file": "jnu-agri-hard-1-en.json",
-  "count": 96
+  "count": 96,
+  "pattern": {
+   "mark": 1,
+   "neg": 0.25,
+   "min": 60,
+   "of": 72,
+   "must": [
+    "phy",
+    "chem"
+   ],
+   "choose": 1,
+   "from": [
+    "math",
+    "bio"
+   ],
+   "lang": "en"
+  }
  },
  {
   "id": "jnu-agri-prep-1",
