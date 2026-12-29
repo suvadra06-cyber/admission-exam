@@ -65,7 +65,7 @@ export async function inEnglish(qs) {
   const at = new Map((await setQuestions(twins)).map(q => [`${q.set}#${q.n}#${q.s}`, q]));
   return qs.map(q => {
     const e = at.get(`${q.set}-en#${q.n}#${q.s}`);
-    return e && e.a === q.a && e.o.length === q.o.length ? { ...q, q: e.q, o: e.o, x: e.x || q.x, img: e.img || q.img, svg: e.svg || q.svg } : q;
+    return e && e.a === q.a && e.o.length === q.o.length ? { ...q, q: e.q, o: e.o, x: e.x || q.x, img: e.img || q.img, svg: e.svg || q.svg, en: true } : q;
   });
 }
 

@@ -188,6 +188,8 @@ async function renderView(id) {
   scrollTo(0, 0);
 }
 
+// বাংলা / English: an English test shows each question's English version (questions with no English version are left out)
+const langChips = () => chips([['bn', 'বাংলা'], ['en', 'English']], pref.lang === 'en' ? 'en' : 'bn', v => { pref.lang = v; keep(); });
 // ---------------------------------------------------------------- chapter-wise exam: one chapter, its past questions, the most asked first
 async function renderChapter() {
   const mine = ++turn;
@@ -213,17 +215,20 @@ async function renderChapter() {
     if (!rows.length) list.replaceChildren(h('div', { class: 'empty' }, h('p', {}, 'এই বিষয়ে এখনো অধ্যায় অনুযায়ী প্রশ্ন নেই।')));
   };
   put(h('div', { class: 'card pr-panel' }, h('div', { class: 'small muted' }, 'বিষয়'), chips(subs.map(x => [x, SUBJECTS[x]]), pref.chS, v => { pref.chS = v; keep(); fill(); }),
-    h('div', { class: 'small muted' }, 'প্রশ্নসংখ্যা'), chips([10, 20, 30].map(n => [n, `${bnNum(n)}টি`]), pref.chN, v => { pref.chN = v; keep(); })), heat, list);
+    h('div', { class: 'small muted' }, 'প্রশ্নসংখ্যা'), chips([10, 20, 30].map(n => [n, `${bnNum(n)}টি`]), pref.chN, v => { pref.chN = v; keep(); }),
+    langChips()), heat, list);
   fill();
 }
 // the most asked questions first (one from each group of repeats), the rest at random
-function startChapter(s, c, pool) {
+async function startChapter(s, c, pool) {
+  const en = pref.lang === 'en';
+  if (en) pool = (await inEnglish(pool).catch(e => { toast(errText(e), 'bad'); return []; })).filter(q => q.en);
   const byKey = new Map();
   shuffle([...pool]).forEach(q => { const k = q.key ?? q.id; if (!byKey.has(k) || seen.has(byKey.get(k).id)) byKey.set(k, q); });
   const uniq = [...byKey.values()], often = uniq.filter(q => q.rep > 1).sort((a, b) => b.rep - a.rep), rest = shuffle(uniq.filter(q => q.rep <= 1));
   const picked = [...often, ...rest].slice(0, pref.chN);
   if (!picked.length) { toast('এই অধ্যায়ে প্রশ্ন নেই', 'bad'); return; }
-  startTest({ title: `${CHAPTER_NAME[c]}: অধ্যায়ভিত্তিক পরীক্ষা`, questions: shuffle(picked), kind: 'chapter', rule: { mark: 1, neg: 0.25, min: Math.max(5, Math.ceil(picked.length * 0.8)) } });
+  startTest({ title: `${CHAPTER_NAME[c]}: ${en ? 'Chapter test' : 'অধ্যায়ভিত্তিক পরীক্ষা'}`, questions: shuffle(picked), kind: 'chapter', lang: en ? 'en' : 'bn', rule: { mark: 1, neg: 0.25, min: Math.max(5, Math.ceil(picked.length * 0.8)) } });
 }
 
 // ---------------------------------------------------------------- one university: its papers by session
@@ -373,14 +378,22 @@ async function renderCustom(uni, chapters = []) {
     const boxes = list.map(([c, name]) => h('label', { class: 'pr-ch' }, h('input', { type: 'checkbox', value: c, checked: chosen.has(c), onchange: ev => { ev.target.checked ? chosen.add(c) : chosen.delete(c); spread(); check(); } }), h('span', {}, name), h('span', { class: 'n' }, bnNum(counts[c]))));
     return h('details', { class: 'pr-subj', open: list.some(([c]) => chosen.has(c)) }, h('summary', {}, h('span', { class: 'grow' }, SUBJECTS[s]), h('span', { class: 'cu-n', onclick: ev => ev.preventDefault() }, inputs[s], rooms[s])), ...boxes);
   });
-  start.onclick = () => {
+  start.onclick = async () => {
     if (!check()) { toast(info.lastChild.textContent, 'bad'); info.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
-    const picked = subs.flatMap(s => draw(poolOf(s), want[s] || 0));
-    startTest({ title: `নিজের মতো: ${bnNum(pref.size)} নম্বর${u.short ? ` (${u.short})` : ''}`, questions: picked, uni: uni || null, kind: 'custom', rule: { ...ruleOf(u, picked.length), mark: 1, neg: Math.round(u.neg / u.mark * 100) / 100 } });
+    const en = pref.lang === 'en';
+    let picked;
+    if (en) {
+      start.disabled = true;
+      const all = (await inEnglish(subs.flatMap(s => poolOf(s))).catch(e => { toast(errText(e), 'bad'); return null; })) || [];
+      start.disabled = false;
+      picked = subs.flatMap(s => draw(all.filter(q => q.s === s && q.en), want[s] || 0));
+      if (!picked.length) return;
+    } else picked = subs.flatMap(s => draw(poolOf(s), want[s] || 0));
+    startTest({ title: en ? `Custom test: ${pref.size} marks${u.short ? ` (${u.short})` : ''}` : `নিজের মতো: ${bnNum(pref.size)} নম্বর${u.short ? ` (${u.short})` : ''}`, questions: picked, uni: uni || null, kind: 'custom', lang: en ? 'en' : 'bn', rule: { ...ruleOf(u, picked.length), mark: 1, neg: Math.round(u.neg / u.mark * 100) / 100 } });
   };
   if (![50, 100, 30, 70].includes(pref.size)) pref.size = 50;
   put(h('div', { class: 'card pr-panel' }, uniPick(uni || '', v => renderCustom(v, [...chosen]), true),
-    chips([50, 100, 30, 70].map(n => [n, `${bnNum(n)} নম্বর`]), pref.size, v => { pref.size = v; keep(); spread(); check(); }), h('div', { class: 'pr-chapters' }, ...rows), info, start));
+    chips([50, 100, 30, 70].map(n => [n, `${bnNum(n)} নম্বর`]), pref.size, v => { pref.size = v; keep(); spread(); check(); }), langChips(), h('div', { class: 'pr-chapters' }, ...rows), info, start));
   spread(); check();
 }
 
