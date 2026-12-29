@@ -1,0 +1,1446 @@
+{
+ "set": {
+  "id": "jnu-a-1617",
+  "uni": "jnu",
+  "unit": "A",
+  "year": 2016,
+  "label": "জবি ক ইউনিট ২০১৬-১৭",
+  "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key",
+  "origin": "past",
+  "live": true,
+  "pattern": {
+   "mark": 1,
+   "neg": 0,
+   "min": 60,
+   "of": 72,
+   "must": [
+    "phy",
+    "chem"
+   ],
+   "choose": 2,
+   "from": [
+    "math",
+    "bio",
+    "ban",
+    "eng"
+   ],
+   "groups": [
+    [
+     "math",
+     "bio"
+    ],
+    [
+     "ban",
+     "eng"
+    ]
+   ],
+   "lang": "bn"
+  }
+ },
+ "questions": [
+  {
+   "subject": "phy",
+   "chapter": "p1-10",
+   "body": "গড় মুক্ত পথ গ্যাসের ঘনত্ব এর –",
+   "options": [
+    "সমানুপাতিক",
+    "বর্গের ব্যস্তানুপাতিক",
+    "বর্গের সমানুপাতিক",
+    "ব্যস্তানুপাতিক"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "হাতঘড়ির মিনিটের কাঁটার কৌণিক বেগ কত?",
+   "options": [
+    "π/1800 ms⁻¹",
+    "π/1800 rad s⁻¹",
+    "π/600 rad s⁻¹",
+    "π/1200 rad s⁻¹"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "body": "বল, সরণ ও কাজ এর মধ্যে সম্পর্ক হলো–",
+   "options": [
+    "W = F⃗·S⃗",
+    "W = FS cosθ",
+    "W⃗ = F⃗ × S⃗ cosθ",
+    "ক ও খ উভয়ই"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "নিউটনের গতির ২য় সূত্র F⃗ = ma⃗ অনুসারে F⃗ = 0 হলে –",
+   "options": [
+    "v⃗ ধ্রুবক",
+    "v⃗ = 0",
+    "v⃗ পরিবর্তনশীল",
+    "কোনটিই নয়"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-11",
+   "body": "তারকার ভর কত হলে তারকাটি শ্বেত বামনে পরিণত হবে?",
+   "options": [
+    "তারকার ভর = 1.4M",
+    "তারকার ভর > 1.4M",
+    "তারকার ভর < 1.4M",
+    "ক ও খ উভয়ই"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-8",
+   "body": "6630 Å তরঙ্গদৈর্ঘ্যের ফোটনের শক্তি কত?",
+   "options": [
+    "6 × 10⁻¹⁹ J",
+    "4 × 10⁻¹⁹ J",
+    "5 × 10⁻¹⁹ J",
+    "3 × 10⁻¹⁹ J"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-8",
+   "body": "আলোক তড়িৎক্রিয়ার সূত্রটি ব্যবহার করে নিচের কোনটি নির্ণয় করা যায়?",
+   "options": [
+    "বোল্টজম্যান ধ্রুবক",
+    "স্টিফেন-বোল্টজম্যান ধ্রুবক",
+    "রিডবার্গ ধ্রুবক",
+    "প্ল্যাংকের ধ্রুবক"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-6",
+   "body": "পানির প্রতিসরাঙ্ক 1.3 হলে পানিতে আলোর বেগ কত? [শূন্যস্থানে আলোর বেগ 3 × 10⁸ ms⁻¹]",
+   "options": [
+    "3.31 × 10⁸ ms⁻¹",
+    "2.31 × 10⁸ ms⁻¹",
+    "2 × 10⁸ ms⁻¹",
+    "4.31 × 10⁸ ms⁻¹"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-2",
+   "body": "|A⃗·B⃗| = |A⃗ × B⃗| হলে A⃗ ও B⃗ এর মধ্যকার কোণ কত?",
+   "options": [
+    "π",
+    "π/4",
+    "π/6",
+    "2π"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-3",
+   "body": "একটি 220 V − 44 W বাল্বের মধ্য দিয়ে প্রতি সেকেন্ডে কী পরিমাণ তড়িৎ প্রবাহিত হবে?",
+   "options": [
+    "0.002 A",
+    "2 A",
+    "0.2 A",
+    "5 A"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-9",
+   "body": "কোনটি তেজস্ক্রিয়তার ক্ষয়সূত্র?",
+   "options": [
+    "N = N₀e⁻ᵗ",
+    "N = N₀e^(−λ/t)",
+    "N = N₀e^(−λt)",
+    "N = N₀e^(−t/λ)"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-9",
+   "body": "একটি চলমান তরঙ্গের সমীকরণ y = 0.2 sin 4π(240t − x) হলে এর তরঙ্গদৈর্ঘ্য কত হবে?",
+   "options": [
+    "0.5",
+    "1",
+    "2",
+    "0"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-9",
+   "body": "ইলেকট্রনের এন্টিপার্টিকেল হলো –",
+   "options": [
+    "পজিট্রন",
+    "নিউট্রন",
+    "প্রোটন",
+    "এন্টিপ্রোটন"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-7",
+   "body": "একই পদার্থের বিভিন্ন অণুর মধ্যে পারস্পরিক আকর্ষণ বলকে কি বলে?",
+   "options": [
+    "আসঞ্জন বল",
+    "পৃষ্ঠশক্তি",
+    "সংসক্তি বল",
+    "পৃষ্ঠটান"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-5",
+   "body": "1 H সমান কত?",
+   "options": [
+    "1 VA⁻¹s⁻¹",
+    "1 As⁻¹V⁻¹",
+    "1 AsV⁻¹",
+    "1 VsA⁻¹"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-8",
+   "body": "সরল দোল গতিসম্পন্ন কোনো বস্তুর সর্বোচ্চ গতিশক্তির সমীকরণ–",
+   "options": [
+    "(Eₖ)max = ½mω²a²",
+    "(Eₖ)max = ½mω²k²",
+    "(Eₖ)max = ½mωa²",
+    "(Eₖ)max = ½mωk²"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-8",
+   "body": "মহাকাশে একটি সেকেন্ড দোলকের কম্পাংক কত হবে?",
+   "options": [
+    "1 Hz",
+    "0 Hz",
+    "2 Hz",
+    "Infinite"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-6",
+   "body": "একটি জলাশয়ের প্রকৃত গভীরতা 6 m। যদি পানির প্রতিসরাঙ্ক 4/3 হয়, তবে এর আপাত গভীরতা কত?",
+   "options": [
+    "4 m",
+    "5 m",
+    "4.5 m",
+    "5.5 m"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "নিচের কোন কার্যকরী মূলকের সক্রিয়তা সবচেয়ে বেশি?",
+   "options": [
+    "−S−H",
+    ">C=O",
+    "−C≡N",
+    "−C(=O)−"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "প্রস্তাবিত রামপাল বিদ্যুৎকেন্দ্রের প্রধান দূষণকারী উপাদান কোনটি?",
+   "options": [
+    "CO",
+    "SO₃",
+    "NH₃",
+    "CO₂"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "ট্যানারি শিল্পকারখানা থেকে নির্গত কোন বর্জ্যটি পানি দূষণের প্রধান উৎস?",
+   "options": [
+    "ক্রোমিয়াম",
+    "কপার",
+    "জিংক",
+    "লেড"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "IR বর্ণালিতে অ্যালকোহলের H বন্ধনযুক্ত OH এর শোষণ ব্যান্ড —",
+   "options": [
+    "3500–3700 cm⁻¹",
+    "1260–1410 cm⁻¹",
+    "3200–3600 cm⁻¹",
+    "1040–1150 cm⁻¹"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "গ্রিক শব্দ ENTHALPEIN এর অর্থ কী?",
+   "options": [
+    "warm",
+    "to warm in",
+    "heat",
+    "to warm"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "সালফিউরিক এসিড (H₂SO₄) কোনটির উপস্থিতিতে ক্ষারক হিসেবে কাজ করে?",
+   "options": [
+    "HNO₂",
+    "H₃PO₄",
+    "HNO₃",
+    "HClO₄"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "কোনটি সত্য?",
+   "options": [
+    "1 ppm = 1 mg dm⁻³",
+    "1 ppm = 1 mg L⁻¹",
+    "1 ppm = 1 μg mL⁻¹",
+    "সবগুলো সত্য"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "নিচের কোনটি লুইস এসিড?",
+   "options": [
+    "SO₃",
+    "BF₃",
+    "H⁺",
+    "সবগুলো"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "PV = K সমীকরণটি সাধারণভাবে কোন সূত্রের প্রকাশ?",
+   "options": [
+    "বয়েলের সূত্র",
+    "চাপের সূত্র",
+    "চার্লসের সূত্র",
+    "আদর্শ গ্যাস সমীকরণ"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "হাইড্রোজেন পার অক্সাইডের শতকরা সংযুক্তি —",
+   "options": [
+    "H = 5.93%, O = 94.07%",
+    "H = 59.0%, O = 41.0%",
+    "H = 53.0%, O = 94.07%",
+    "H = 5.5%, O = 94.5%"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "নিচের কোনটি শিখা পরীক্ষা প্রদান করে না?",
+   "options": [
+    "K⁺",
+    "Ca²⁺",
+    "Cu²⁺",
+    "Mg²⁺"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "ঘাম কোন ধরনের পদার্থ?",
+   "options": [
+    "ক্ষারক",
+    "এস্টার",
+    "লবণ",
+    "এসিড"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "রাসায়নিক বিক্রিয়ায় বিক্রিয়ক ও উৎপাদের মধ্যে মূল পরিবর্তন ঘটে কোনটির?",
+   "options": [
+    "অভ্যন্তরীণ শক্তি",
+    "স্থিতি শক্তি",
+    "গতি শক্তি",
+    "বন্ধন শক্তি"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "আদর্শ পানির DO পরিসীমা কত?",
+   "options": [
+    "8 − 12 mg L⁻¹",
+    "1 − 4 mg L⁻¹",
+    "4 − 8 mg L⁻¹",
+    "12 − 16 mg L⁻¹"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "নিচের অ্যামাইডগুলোর মধ্যে কোনটি হফম্যান ক্ষুদ্রাংশকরণ বিক্রিয়ায় অংশগ্রহণ করে না?",
+   "options": [
+    "CH₃−CONH₂",
+    "(CH₃)₂CH−CONH₂",
+    "CH₃−CONH−CH₃",
+    "CH₃−CH₂−CONH₂"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "পলি ভিনাইল ক্লোরাইড (PVC) কোনটি থেকে তৈরি করা যায়?",
+   "options": [
+    "CH₂ = CH₂",
+    "CH ≡ CH",
+    "CH₃ − CH = CH₂",
+    "CH₃ − CH₃"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "PCl₅ এর জ্যামিতিক আকৃতি কেমন?",
+   "options": [
+    "সরলরৈখিক",
+    "অষ্টতলকীয়",
+    "ত্রিকোণাকার দ্বি-পিরামিড",
+    "চতুস্তলকীয়"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-5",
+   "body": "ডেটলের মূল উপাদান কী?",
+   "options": [
+    "আইসোপ্রোপানল",
+    "পাইন অয়েল",
+    "ক্লোরোজাইলিনল",
+    "সবগুলো"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-4",
+   "body": "$x^2+y^2-6x=0$ এবং $x^2+y^2-8y=0$ বৃত্তদ্বয়ের কেন্দ্র দুটির মধ্যবর্তী দূরত্ব কত?",
+   "options": [
+    "1",
+    "5",
+    "7",
+    "10"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-10",
+   "body": "$\\int e^{2x}\\,dx$ এর মান কত?",
+   "options": [
+    "$\\frac{1}{2}e^{2x}+c$",
+    "$e^{2x}+c$",
+    "$\\frac{1}{2}e^{x}+c$",
+    "$2e^{2x}+c$"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-9",
+   "body": "$y=\\tan^{-1}\\frac{4x}{1-4x^2}$ হলে, $\\frac{dy}{dx}$ সমান কত?",
+   "options": [
+    "$\\frac{4}{1+4x^2}$",
+    "$\\frac{-4}{1-4x^2}$",
+    "$\\frac{4}{1-4x^2}$",
+    "$\\frac{1}{4x^2-1}$"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-10",
+   "body": "40 থেকে 50 পর্যন্ত সংখ্যাগুলোর মধ্য থেকে দৈবচয়নে একটি সংখ্যা নিলে সংখ্যাটি মৌলিক অথবা 7 এর গুণিতক হওয়ার সম্ভাবনা কত?",
+   "options": [
+    "$\\frac{5}{11}$",
+    "$\\frac{7}{11}$",
+    "$\\frac{6}{11}$",
+    "$\\frac{6}{121}$"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "$x-y+2=0$ রেখার উপর লম্ব এবং $(1,1)$ বিন্দুগামী সরলরেখার সমীকরণ-",
+   "options": [
+    "$x-y=0$",
+    "$x+y+2=0$",
+    "$x+y-2=0$",
+    "$x-y-2=0$"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-5",
+   "body": "'BANGLADESH' শব্দটিকে DESH এর অবস্থান পরিবর্তন না করে কতভাবে সাজানো যাবে?",
+   "options": [
+    "720",
+    "360",
+    "2520",
+    "60480"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "$x=0,\\ x=4,\\ y=1$ ও $y=5$ রেখাগুলো দ্বারা আবদ্ধ এলাকার ক্ষেত্রফল কত বর্গ একক হবে?",
+   "options": [
+    "20",
+    "24",
+    "15",
+    "16"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-1",
+   "body": "$M=\\begin{bmatrix}1&-2\\\\-3&5\\end{bmatrix}$ হলে $M^{-1}$ সমান কত?",
+   "options": [
+    "$\\begin{bmatrix}5&2\\\\3&1\\end{bmatrix}$",
+    "$\\begin{bmatrix}-5&-2\\\\-3&-1\\end{bmatrix}$",
+    "$\\begin{bmatrix}-5&2\\\\3&-1\\end{bmatrix}$",
+    "$\\begin{bmatrix}-1&3\\\\2&-5\\end{bmatrix}$"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-1",
+   "body": "$|x-8|<4$ কে অসমতা আকারে প্রকাশ করলে হবে–",
+   "options": [
+    "$4<x<10$",
+    "$4<x<12$",
+    "$x<12$",
+    "$x>4$"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-9",
+   "body": "$\\lim_{x\\to\\pi}\\frac{\\sin x}{\\pi-x}$ সমান কত?",
+   "options": [
+    "$\\pi$",
+    "$\\infty$",
+    "1",
+    "0"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-7",
+   "body": "$\\tan75^\\circ-\\tan30^\\circ-\\tan75^\\circ\\tan30^\\circ$ সমান কত?",
+   "options": [
+    "−1",
+    "1",
+    "$\\sqrt{3}$",
+    "0"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "মূলবিন্দু থেকে $x\\sqrt{3}+y=12$ সরলরেখাটির লম্বদূরত্ব কত?",
+   "options": [
+    "5",
+    "6",
+    "−5",
+    "12"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-9",
+   "body": "একটি বস্তু উপর থেকে মুক্তভাবে 4 সেকেন্ডে পড়ল। বস্তুটি শেষের 2 সেকেন্ডে কত ফুট পড়েছিল?",
+   "options": [
+    "128 ft",
+    "16 ft",
+    "96 ft",
+    "192 ft"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-2",
+   "body": "$2\\hat{i}-\\hat{j}+3\\hat{k}$ এবং $4\\hat{i}-2\\hat{j}+6\\hat{k}$ ভেক্টরদ্বয়ের মধ্যবর্তী কোণ কত?",
+   "options": [
+    "$45^\\circ$",
+    "$90^\\circ$",
+    "$180^\\circ$",
+    "$0^\\circ$"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "$2y=6x+3$ রেখাটির ঢাল কত?",
+   "options": [
+    "6",
+    "2",
+    "3",
+    "$\\frac{3}{2}$"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-7",
+   "body": "$\\cos\\theta=\\frac{12}{13}$ হলে $\\tan2\\theta$ সমান কত?",
+   "options": [
+    "$\\pm\\frac{120}{119}$",
+    "$\\pm\\frac{5}{12}$",
+    "$\\pm\\frac{144}{169}$",
+    "$\\pm\\frac{25}{144}$"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-1",
+   "body": "$0.3+0.003+0.00003+\\cdots$ ধারাটির যোগফল কত?",
+   "options": [
+    "$\\frac{10}{33}$",
+    "$\\frac{1}{3}$",
+    "$\\frac{1}{33}$",
+    "$\\frac{33}{100}$"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-5",
+   "body": "${}^nC_5={}^nC_7$ হলে, $n$ এর মান কত?",
+   "options": [
+    "2",
+    "7",
+    "12",
+    "35"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-11",
+   "body": "জিন প্রকৌশলে কোনটি উত্তম বাহক?",
+   "options": [
+    "Agrobacterium tumefaciens",
+    "Escherichia coli",
+    "Vibrio cholerae",
+    "Bacillus subtilis"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-6",
+   "body": "মানুষের প্রধান নাইট্রোজেনঘটিত রেচন বর্জ্য নয় কোনটি?",
+   "options": [
+    "অ্যামোনিয়া",
+    "হিপনোটক্সিন",
+    "ক্রিয়েটিনিন",
+    "ইউরিয়া"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-3",
+   "body": "ভুট্টার জেইন কোন ধরনের প্রোটিন?",
+   "options": [
+    "Histone",
+    "Metalo-Protein",
+    "Glutelin",
+    "Prolamin"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-3",
+   "body": "কোনগুলো লিপিডের বৈশিষ্ট্য?\n(i) পানির চেয়ে হালকা\n(ii) হাড়ের সন্ধিস্থানে লুব্রিকেন্ট হিসেবে কাজ করে\n(iii) ফ্যাটি এসিড ও গ্লিসারল দ্বারা গঠিত",
+   "options": [
+    "i, ii",
+    "i, iii",
+    "ii, iii",
+    "i, ii, iii"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-11",
+   "body": "DNA কে খণ্ডিত করে –",
+   "options": [
+    "লাইগেজ এনজাইম",
+    "রেস্ট্রিকশন এন্ডোনিউক্লিয়েজ এনজাইম",
+    "প্রোটিয়েজ এনজাইম",
+    "অ্যামাইলেজ এনজাইম"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "কোনটি C₄ উদ্ভিদ?",
+   "options": [
+    "ধান",
+    "ভুট্টা",
+    "গম",
+    "আলু"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-10",
+   "body": "ম্যালেরিয়া ঝুঁকিমুক্ত দেশ কোনটি?",
+   "options": [
+    "বাংলাদেশ",
+    "নিউজিল্যান্ড",
+    "অস্ট্রেলিয়া",
+    "ভারত"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-3",
+   "body": "কোনটি সঠিক?",
+   "options": [
+    "A = T, C = G",
+    "A = G, C ≡ A",
+    "A = T, C ≡ G",
+    "A ≡ T, C = G"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-4",
+   "body": "নিচের কোনটি ভাইরাসঘটিত রোগ?",
+   "options": [
+    "ডেঙ্গু",
+    "যক্ষ্মা",
+    "এনথ্রাক্স",
+    "ডিপথেরিয়া"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "নিচের কোনটি সবাত ও অবাত উভয় প্রকার শ্বসনের সাথে জড়িত?",
+   "options": [
+    "ক্রেবস চক্র",
+    "ল্যাকটিক এসিড সৃষ্টি",
+    "ইথানল সৃষ্টি",
+    "গ্লাইকোলাইসিস"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-10",
+   "body": "ব্যাকটেরিয়া ধ্বংসে অ্যান্টিবডিকে সহায়তা করে কে?",
+   "options": [
+    "কমপ্লিমেন্ট সিস্টেম",
+    "ম্যাক্রোফেজ",
+    "ভ্যাক্সিন",
+    "ইন্টারফেরন"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "কোনটি স্তন্যপায়ী প্রাণী নয়?",
+   "options": [
+    "সিল",
+    "হাঙ্গর",
+    "তিমি",
+    "ডলফিন"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-4",
+   "body": "কোন ভাইরাসের আক্রমণে দেহের কোষ ফেটে যায়?",
+   "options": [
+    "HIV ভাইরাস",
+    "Polio ভাইরাস",
+    "Ebola ভাইরাস",
+    "Dengue ভাইরাস"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-4",
+   "body": "যেসব ব্যাকটেরিয়া রঞ্জকে রঞ্জিত হয় এবং তা ধরে রাখতে পারে তাদেরকে বলে –",
+   "options": [
+    "হাইড্রোফিলিক",
+    "গ্রাম নেগেটিভ",
+    "ইন্টারফেরন",
+    "গ্রাম পজিটিভ"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-11",
+   "body": "বাংলাদেশের প্রথম GM উদ্ভিদ কোনটি?",
+   "options": [
+    "Bt-তুলা",
+    "Bt-কলা",
+    "Bt-ডাল",
+    "Bt-বেগুন"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-12",
+   "body": "নিচের কোনটি Biogeochemical cycle নয়?",
+   "options": [
+    "Carbon cycle",
+    "Nitrogen cycle",
+    "Calvin cycle",
+    "Water cycle"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-10",
+   "body": "স্মৃতিকোষ কোথা থেকে উৎপন্ন হয়?",
+   "options": [
+    "নিউরোসাইট",
+    "লিম্ফোসাইট",
+    "এরিথ্রোসাইট",
+    "নিডোসাইট"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-2",
+   "body": "কোনগুলি রুইমাছের বায়ুথলি এর কাজ?\n(i) শব্দ উৎপাদন করা\n(ii) প্রতিধ্বনি সৃষ্টি করা\n(iii) শ্বসনে সাহায্য করা",
+   "options": [
+    "i, ii",
+    "i, iii",
+    "ii, iii",
+    "i, ii, iii"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-1",
+   "body": "\"নূরুলদীনের কথা মনে পড়ে যায়\" এই নূরুলদীন কোন অঞ্চলের সংগ্রামী নেতা ছিলেন?",
+   "options": [
+    "ঢাকা",
+    "রাজশাহী",
+    "রংপুর",
+    "বরিশাল"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-1",
+   "body": "নিচের কোন ব্যক্তি চলিত ভাষার ক্ষেত্রে অনন্য অবদান রেখেছেন?",
+   "options": [
+    "রবীন্দ্রনাথ ঠাকুর",
+    "কাজী নজরুল ইসলাম",
+    "প্রমথ চৌধুরী",
+    "ঈশ্বরচন্দ্র বিদ্যাসাগর"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-3",
+   "body": "'গবেষণা' অর্থানুযায়ী কোন শ্রেণির শব্দ?",
+   "options": [
+    "যৌগিক শব্দ",
+    "রূঢ়ি শব্দ",
+    "যোগরূঢ় শব্দ",
+    "নবসৃষ্ট শব্দ"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-3",
+   "body": "'অর্থী' এর বিপরীত শব্দ –",
+   "options": [
+    "প্রত্যর্থী",
+    "যাচক",
+    "প্রার্থনাকারী",
+    "প্রার্থী"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-1",
+   "body": "বিপদের মুখে আঠারো বছর বয়সের প্রকৃতি কেমন?",
+   "options": [
+    "দুরন্ত",
+    "অগ্রণী",
+    "দুর্বিনীত",
+    "বিদ্রোহী"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-1",
+   "body": "'রেইনকোট' গল্পের পটভূমি কোন শহরের?",
+   "options": [
+    "রংপুর",
+    "সিলেট",
+    "রাজশাহী",
+    "ঢাকা"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-2",
+   "body": "নিচের কোন উদাহরণে 'এ' এর উচ্চারণ স্বাভাবিক?",
+   "options": [
+    "এমন",
+    "বেহায়া",
+    "একা",
+    "খেলা"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-2",
+   "body": "নিচের কোন শব্দে 'আম' উপসর্গটি সাধারণ অর্থে ব্যবহৃত হয়েছে?",
+   "options": [
+    "আমপাড়া",
+    "আমবাগান",
+    "কাঁচাআম",
+    "আমজনতা"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-3",
+   "body": "'আকাশ' শব্দটির সমার্থক শব্দজোড় —",
+   "options": [
+    "পাবক, সর্বভুক",
+    "বাজী, তুরগ",
+    "বিমান, ব্যোম",
+    "রশ্মি, কর"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-3",
+   "body": "নিচের কোন শব্দটির বানানে 'ণত্ব' বিধির নিয়ম ব্যবহৃত হয়নি?",
+   "options": [
+    "হরিণ",
+    "পূর্বাহ্ন",
+    "অণু",
+    "কর্ণ"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-2",
+   "body": "\"চিকচিক করে বালি কোথা নাই কাদা\" এখানে দ্বিরুক্ত শব্দটি কোন পদরূপে ব্যবহৃত হয়েছে?",
+   "options": [
+    "বিশেষ্যের বিশেষণ",
+    "বিশেষণের বিশেষণ",
+    "অব্যয়ের বিশেষণ",
+    "ক্রিয়া-বিশেষণ"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-2",
+   "body": "সম্বোধনের পর কোন চিহ্ন বসে?",
+   "options": [
+    "সেমিকোলন",
+    "বিস্ময়",
+    "দাঁড়ি",
+    "কমা"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-3",
+   "body": "কোন জাতীয় শব্দে 'ষ' ব্যবহার হয় না?",
+   "options": [
+    "অর্ধ তৎসম",
+    "বিদেশি",
+    "সংস্কৃত",
+    "তৎসম"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-2",
+   "body": "\"সত্য কথা না বলে বিপদে পড়েছি\" এটা কোন বাক্য?",
+   "options": [
+    "সরল",
+    "যৌগিক",
+    "জটিল",
+    "মিশ্র"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-1",
+   "body": "'তাহারেই পড়ে মনে' কবিতার মূলসুর কী?",
+   "options": [
+    "শীতের রুক্ষতা",
+    "বসন্তের সৌন্দর্য",
+    "প্রকৃতির শূন্যতা",
+    "কবির ব্যক্তিজীবনের রিক্ততা"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-3",
+   "body": "বর্তমানে পৃথিবীতে প্রচলিত ভাষার সংখ্যা কত?",
+   "options": [
+    "সাড়ে তিন হাজার",
+    "আড়াই হাজার",
+    "দুই হাজার",
+    "পাঁচ হাজার"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-2",
+   "body": "'পরিণতি' বোঝাতে কোন বাক্যটি প্রযোজ্য?",
+   "options": [
+    "তুমি গেলে আমিও যাব",
+    "ভাত খেয়ে রওনা দিব",
+    "বৃষ্টিতে ভিজলে জ্বর হবে",
+    "রোদ উঠলেও উঠতে পারে"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "ban",
+   "chapter": "n1-1",
+   "body": "কোনটি গদ্যছন্দের কবিতা?",
+   "options": [
+    "বিভীষণের প্রতি মেঘনাদ",
+    "আমি কিংবদন্তীর কথা বলছি",
+    "লোক-লোকান্তর",
+    "ঐকতান"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-3",
+   "body": "Read the passage and answer: Rainbows are often seen when the sun comes out after or during a rainstorm. Rainbows are caused when sunlight shines through drops of water in the sky at specific angles. When white sunlight enters a raindrop, it exits the raindrop a different color. When light exits lots of different raindrops at different angles, it produces the red, orange, yellow, green, blue, indigo and violet that you see in a rainbow. Together, these colors are known as the spectrum. These colors can sometimes be seen in waterfalls and fountains as well. Do you know that there are double rainbows? In a double rainbow, light reflects twice inside water droplets and forms two arcs. In most double rainbows, the colors of the top arc are opposite from those in the bottom arc. In other words, the order of colors with purple on top and ends with the red on bottom. In addition, rainbows sometimes appear as white arcs at night. These rainbows are called moonbows and are so rare that very few people will ever see them. Moonbows are caused by moonlight (rather than sunlight) shining through drops of water.\n\nRainbows are often seen-",
+   "options": [
+    "after a rainstorm",
+    "after the sun sets at night",
+    "when it snows",
+    "before a rainstorm"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-3",
+   "body": "Read the passage and answer: Rainbows are often seen when the sun comes out after or during a rainstorm. Rainbows are caused when sunlight shines through drops of water in the sky at specific angles. When white sunlight enters a raindrop, it exits the raindrop a different color. When light exits lots of different raindrops at different angles, it produces the red, orange, yellow, green, blue, indigo and violet that you see in a rainbow. Together, these colors are known as the spectrum. These colors can sometimes be seen in waterfalls and fountains as well. Do you know that there are double rainbows? In a double rainbow, light reflects twice inside water droplets and forms two arcs. In most double rainbows, the colors of the top arc are opposite from those in the bottom arc. In other words, the order of colors with purple on top and ends with the red on bottom. In addition, rainbows sometimes appear as white arcs at night. These rainbows are called moonbows and are so rare that very few people will ever see them. Moonbows are caused by moonlight (rather than sunlight) shining through drops of water.\n\nRainbows are produced when-",
+   "options": [
+    "the sun causes a rainstorm",
+    "the spectrum causes a rainstorm",
+    "the sun comes out after a storm",
+    "light exits many raindrops at different angles"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-3",
+   "body": "Read the passage and answer: Rainbows are often seen when the sun comes out after or during a rainstorm. Rainbows are caused when sunlight shines through drops of water in the sky at specific angles. When white sunlight enters a raindrop, it exits the raindrop a different color. When light exits lots of different raindrops at different angles, it produces the red, orange, yellow, green, blue, indigo and violet that you see in a rainbow. Together, these colors are known as the spectrum. These colors can sometimes be seen in waterfalls and fountains as well. Do you know that there are double rainbows? In a double rainbow, light reflects twice inside water droplets and forms two arcs. In most double rainbows, the colors of the top arc are opposite from those in the bottom arc. In other words, the order of colors with purple on top and ends with the red on bottom. In addition, rainbows sometimes appear as white arcs at night. These rainbows are called moonbows and are so rare that very few people will ever see them. Moonbows are caused by moonlight (rather than sunlight) shining through drops of water.\n\nWhich color is a moonbow?",
+   "options": [
+    "The passage does not say",
+    "Yellow",
+    "White",
+    "Green"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-3",
+   "body": "Read the passage and answer: Rainbows are often seen when the sun comes out after or during a rainstorm. Rainbows are caused when sunlight shines through drops of water in the sky at specific angles. When white sunlight enters a raindrop, it exits the raindrop a different color. When light exits lots of different raindrops at different angles, it produces the red, orange, yellow, green, blue, indigo and violet that you see in a rainbow. Together, these colors are known as the spectrum. These colors can sometimes be seen in waterfalls and fountains as well. Do you know that there are double rainbows? In a double rainbow, light reflects twice inside water droplets and forms two arcs. In most double rainbows, the colors of the top arc are opposite from those in the bottom arc. In other words, the order of colors with purple on top and ends with the red on bottom. In addition, rainbows sometimes appear as white arcs at night. These rainbows are called moonbows and are so rare that very few people will ever see them. Moonbows are caused by moonlight (rather than sunlight) shining through drops of water.\n\nWhat color is not in a raindrop?",
+   "options": [
+    "Pink",
+    "Yellow",
+    "Orange",
+    "Indigo"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-3",
+   "body": "Read the passage and answer: Rainbows are often seen when the sun comes out after or during a rainstorm. Rainbows are caused when sunlight shines through drops of water in the sky at specific angles. When white sunlight enters a raindrop, it exits the raindrop a different color. When light exits lots of different raindrops at different angles, it produces the red, orange, yellow, green, blue, indigo and violet that you see in a rainbow. Together, these colors are known as the spectrum. These colors can sometimes be seen in waterfalls and fountains as well. Do you know that there are double rainbows? In a double rainbow, light reflects twice inside water droplets and forms two arcs. In most double rainbows, the colors of the top arc are opposite from those in the bottom arc. In other words, the order of colors with purple on top and ends with the red on bottom. In addition, rainbows sometimes appear as white arcs at night. These rainbows are called moonbows and are so rare that very few people will ever see them. Moonbows are caused by moonlight (rather than sunlight) shining through drops of water.\n\nWhich of the following is not true?",
+   "options": [
+    "Spectrum colors sometimes appear in fountains and waterfalls.",
+    "Moonbows are caused by moonlight.",
+    "Double rainbows are two rainbows that are exactly the same.",
+    "Rainbows are usually seen after or during a storm."
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Which of the following is a singular noun?",
+   "options": [
+    "Premium",
+    "Phenomena",
+    "syllabi",
+    "Media"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "An antonym of the word 'filthy' is-",
+   "options": [
+    "clean",
+    "dirty",
+    "pretty",
+    "ugly"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Walking is good for health. The word \"walking\" is a-",
+   "options": [
+    "gerund",
+    "phrase",
+    "participle",
+    "clause"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "He actually wanted to have motherly affection from her. Here 'motherly' is-",
+   "options": [
+    "an adjective",
+    "a noun",
+    "an adverb",
+    "None of them"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "If you have a headache, stop ______ TV. Fill the gap.",
+   "options": [
+    "watched",
+    "watch",
+    "watching",
+    "to watch"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "She was then making tea. Which is the passive form of the previous sentence?",
+   "options": [
+    "Tea was being made by her then.",
+    "Tea was made by her then.",
+    "Tea were being made by her.",
+    "Tea was being made by her."
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Choose the simple form of the sentence:\nRifa told her mother to send Tk. 1,000 so that she could buy some books.",
+   "options": [
+    "Rifa told her mother to send Tk. 1,000 so that she should buy some books.",
+    "Since Rifa wanted to buy some books, she told her mother to send Tk. 1,000.",
+    "Rifa wanted to buy some books and she told her mother to send Tk. 1,000.",
+    "Rifa told her mother to send Tk. 1,000 to buy some books."
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "It needs ______ practice to become a successful cricketer. Fill the gap.",
+   "options": [
+    "effortless",
+    "rigorous",
+    "difficult",
+    "determined"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Choose the indirect speech of the following: The stranger said to me \"Could you help me?\"",
+   "options": [
+    "The stranger asked me if I could help him.",
+    "The stranger said to me if I could help him.",
+    "The stranger asked me if I might help him.",
+    "The stranger told me to help him."
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "In which of the following sentences 'like' has been used as a preposition?",
+   "options": [
+    "He climbed the tree like a cat.",
+    "He laughs like his father does.",
+    "He likes to eat fish.",
+    "Like-minded people are necessary for a cooperative."
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "I am sorry ______ you last night. Fill the gap.",
+   "options": [
+    "to disturb",
+    "by disturbing",
+    "disturbing",
+    "to have disturbed"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Which of the following is a compound sentence?",
+   "options": [
+    "After he came here, he talked to him.",
+    "He came here but I did not talk to him.",
+    "He stopped to talk to him.",
+    "He could not but talk to him."
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Choose the correct complex form of the sentence:\nWeather permitting, the match will be held tomorrow afternoon.",
+   "options": [
+    "As weather permits, the match will be held tomorrow afternoon.",
+    "Because weather permits, the match will be held tomorrow afternoon.",
+    "If weather permitted, the match would be held tomorrow afternoon.",
+    "If weather permits, the match will be held tomorrow afternoon."
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  }
+ ]
+}
