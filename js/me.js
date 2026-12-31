@@ -1,5 +1,5 @@
 // The student's own page: progress, streak and weak topics; remarks from examiners; the leaderboard.
-import { $, $$, h, sb, configured, getUser, getProfile, renderTopbar, signIn, googleIcon, toast, errText, bnNum, fmtMarks, icon, isExaminer, reportSheet, sheet, ROLE_NAME } from './common.js';
+import { $, $$, h, sb, configured, getUser, getProfile, renderTopbar, signIn, googleIcon, toast, errText, bnNum, fmtMarks, icon, isExaminer, reportSheet, sheet, ROLE_NAME, peerSheet } from './common.js';
 import { printSpec } from './pdf.js';
 import { bankSets, setQuestions } from './bank.js';
 import { SUBJECTS, SUBJECT_ORDER, CHAPTER_NAME, CHAPTERS, UNIS } from './syllabus.js';
@@ -86,16 +86,22 @@ async function remarks(box) {
 }
 
 async function board(box) {
-  const list = h('div', { class: 'card' });
+  const list = h('div', { class: 'card lb-list' });
+  const search = h('input', { type: 'search', class: 'lb-search', placeholder: 'নাম দিয়ে খুঁজুন', oninput: () => filter() });
+  let rows = [];
+  const filter = () => {
+    const q = search.value.trim().toLowerCase(), shown = q ? rows.filter(r => String(r.name).toLowerCase().includes(q)) : rows;
+    list.replaceChildren(...(shown.length ? shown.map(r => h('button', { class: `lb${r.me ? ' me' : ''}`, type: 'button', onclick: () => peerSheet(r.uid) }, h('b', { class: `lb-r r${r.rank}` }, bnNum(r.rank)), avatar(r.avatar, r.name), h('span', { class: 'grow name' }, r.name, r.me ? h('span', { class: 'small muted' }, ' (আপনি)') : null),
+      r.streak ? h('span', { class: 'lb-s' }, icon('flame'), bnNum(r.streak)) : null, h('b', { class: 'lb-p' }, bnNum(r.points)), icon('next'))) : [h('p', { class: 'muted center' }, q ? 'এই নামে কেউ নেই।' : 'এখনো কেউ নেই।')]));
+  };
   const show = async days => {
     list.replaceChildren(h('div', { class: 'center' }, h('span', { class: 'spin' })));
     const { data, error } = await sb.rpc('ex_leaderboard', { p_days: days });
     if (error) return toast(errText(error), 'bad');
-    list.replaceChildren(...(data.length ? data.map(r => h('div', { class: `lb${r.me ? ' me' : ''}` }, h('b', { class: `lb-r r${r.rank}` }, bnNum(r.rank)), avatar(r.avatar, r.name), h('span', { class: 'grow name' }, r.name, r.me ? h('span', { class: 'small muted' }, ' (আপনি)') : null),
-      r.streak ? h('span', { class: 'lb-s' }, icon('flame'), bnNum(r.streak)) : null, h('b', { class: 'lb-p' }, bnNum(r.points)))) : [h('p', { class: 'muted center' }, 'এখনো কেউ নেই।')]));
+    rows = data || []; filter();
   };
   const seg = h('div', { class: 'seg' }, ...[[7, 'এই সপ্তাহ'], [30, 'এই মাস'], [null, 'সব সময়']].map(([d, t], i) => h('button', { class: i ? '' : 'on', onclick: ev => { seg.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === ev.currentTarget)); show(d); } }, t)));
-  box.append(h('div', { class: 'page-head' }, seg), list);
+  box.append(h('div', { class: 'page-head lb-head' }, seg, search), h('p', { class: 'small muted' }, 'কারও নামে চাপ দিলে তার প্রোফাইল খুলবে।'), list);
   await show(7);
 }
 

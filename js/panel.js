@@ -1,6 +1,6 @@
 // Admin panel: owner and admins manage people, examiner requests, exams, notices and settings.
 import { sb, configured, $, h, getUser, getProfile, renderTopbar, signIn, googleIcon, notConfiguredBox,
-  toast, errText, ROLE_NAME, isAdmin, bnNum, ask, sheet, fmtMarks, saveCsv, ACT_WORD, ACT_ICON, icon, timeAgo, activityRow, BN } from './common.js';
+  toast, errText, ROLE_NAME, isAdmin, isExaminer, bnNum, ask, sheet, fmtMarks, saveCsv, ACT_WORD, ACT_ICON, icon, timeAgo, activityRow, BN } from './common.js';
 import { mathEl } from './math.js';
 import { T, reasonName, chapterName } from './qtools.js';
 import { SUBJECTS } from './syllabus.js';
@@ -26,12 +26,19 @@ async function main() {
     app.append(h('div', { class: 'card center' }, h('h2', {}, 'অ্যাডমিন'), h('button', { class: 'btn big gbtn', onclick: () => signIn() }, googleIcon(), 'Google দিয়ে চালিয়ে যান')));
     return;
   }
-  if (!isAdmin(profile)) {
+  if (!isExaminer(profile)) {
     app.append(h('div', { class: 'card warn' }, 'এই পাতা মালিক ও অ্যাডমিনের জন্য।'));
     return;
   }
   me.profile = profile;
   me.owner = profile.role === 'owner';
+  me.admin = isAdmin(profile);
+  // a teacher sees only live invigilation here
+  if (!me.admin) {
+    app.append(h('h1', {}, 'লাইভ পাহারা'));
+    try { app.append(await live()); } catch (e) { app.append(h('div', { class: 'card warn' }, errText(e))); }
+    return;
+  }
 
   const nav = h('div', { class: 'tabs' });
   const body = h('div', { id: 'panel-body' });
@@ -91,7 +98,7 @@ async function overview() {
 const LETTERS = ['A', 'B', 'C', 'D', 'E'];
 const keyCache = new Map();
 async function live() {
-  const box = h('div', {}), note = h('p', { class: 'small muted' }, 'প্রতি ৫ সেকেন্ডে নতুন করে আসে। সবুজ সঠিক, লাল ভুল, ধূসর এখনো দেয়নি।');
+  const box = h('div', {}), note = h('p', { class: 'small muted' }, 'প্রতি ৫ সেকেন্ডে নতুন করে আসে। সবুজ সঠিক, লাল ভুল, ধূসর এখনো দেয়নি। ট্যাব বদল মানে পরীক্ষার মাঝে অন্য ট্যাব বা অ্যাপে যাওয়া।');
   let timer = null, clock = null;
   // panel.html?live=<test id> opens the watch on one test; the chips switch between tests
   let pick = new URLSearchParams(location.search).get('live') || '';
@@ -117,14 +124,24 @@ async function live() {
         cells = Array.from({ length: Math.max(r.total || 0, ...[...by.keys()]) }, (_, i) => { const t = by.get(i + 1); return { n: i + 1, c: t?.c, ok: t ? t.ok : null }; });
       }
       const done = cells.filter(x => x.c != null), right = done.filter(x => x.ok === true).length, wrong = done.filter(x => x.ok === false).length;
-      return h('div', { class: 'card live-card' },
-        h('div', { class: 'row', style: 'align-items:center;gap:8px;margin:0' },
-          r.user_id && !String(r.name).startsWith('অতিথি') ? h('a', { class: 'grow', href: `student.html?id=${r.user_id}` }, h('b', {}, r.name || 'শিক্ষার্থী')) : h('b', { class: 'grow' }, r.name || 'অতিথি'),
-          h('span', { class: 'badge live-clock', dataset: { d: r.deadline } }, clockText(r.deadline))),
+      const sw = r.switches || 0;
+      return h('div', { class: `card live-card${r.stopped ? ' stopped' : ''}` },
+        h('div', { class: 'live-top' },
+          r.user_id && !String(r.name).startsWith('অতিথি') && me.admin ? h('a', { class: 'grow', href: `student.html?id=${r.user_id}` }, h('b', {}, r.name || 'শিক্ষার্থী')) : h('b', { class: 'grow' }, r.name || 'অতিথি'),
+          h('span', { class: `badge ${sw ? 'warn' : 'gray'} live-sw`, title: 'অন্য ট্যাব বা অ্যাপে কতবার গেছে' }, icon('alert'), h('span', {}, `ট্যাব বদল ${bnNum(sw)}`)),
+          h('span', { class: 'badge live-clock', dataset: { d: r.deadline } }, clockText(r.deadline)),
+          r.stopped ? h('span', { class: 'badge bad' }, 'বন্ধ করা হয়েছে') : h('button', { class: 'btn small danger', type: 'button', onclick: () => stopOne(r) }, 'স্থগিত করুন')),
         h('div', { class: 'small muted' }, `${r.title} · ${r.src === 'exam' ? 'পরীক্ষা' : 'অনুশীলন'} · শেষ টিক ${timeAgo(r.updated_at)}`),
         h('div', { class: 'small' }, `দিয়েছে ${bnNum(done.length)}/${bnNum(cells.length)} · সঠিক ${bnNum(right)} · ভুল ${bnNum(wrong)}`),
         h('div', { class: 'live-grid' }, ...cells.map(x => h('span', { class: `lv${x.c == null ? '' : x.ok === true ? ' ok' : x.ok === false ? ' no' : ' on'}`, title: `${x.n}` }, h('i', {}, bnNum(x.n)), x.c != null ? h('b', {}, LETTERS[x.c] || '?') : null))));
     }) : [h('div', { class: 'card muted' }, pick ? 'এই পরীক্ষা এখন কেউ দিচ্ছে না। কেউ শুরু করলে এখানে দেখাবে।' : 'এখন কেউ পরীক্ষা দিচ্ছে না।')]));
+  };
+  // stop one student's sitting: what they answered is submitted, and they see that the invigilator stopped it
+  const stopOne = async r => {
+    if (!await ask(`${r.name || 'এই শিক্ষার্থী'}-এর পরীক্ষা বন্ধ করবেন?`, 'এখন পর্যন্ত যা দিয়েছে তা জমা হয়ে যাবে, আর বাকি প্রশ্ন দিতে পারবে না। এটা ফেরানো যায় না।', 'স্থগিত করুন', { danger: true })) return;
+    const { error } = await sb.rpc('ex_live_stop', { p_src: r.src, p_user: r.user_id, p_attempt: r.attempt || null });
+    if (error) { toast(errText(error), 'bad'); return; }
+    toast('পরীক্ষা বন্ধ করা হয়েছে।', 'good'); load().catch(() => {});
   };
   await load();
   timer = setInterval(() => load().catch(() => {}), 5000);

@@ -1,7 +1,7 @@
 import { mathEl } from './math.js';
 import { pdfButton } from './pdf.js';
 import { sb, configured, $, $$, h, getUser, getProfile, renderTopbar, notConfiguredBox, fmtMarks, toast, errText,
-  labelsFor, bnNum, qparam, sectionName, icon, kindTabs } from './common.js';
+  labelsFor, bnNum, qparam, sectionName, icon, kindTabs, peerSheet } from './common.js';
 import { T, reportButton } from './qtools.js';
 
 const app = $('#app');
@@ -81,7 +81,7 @@ async function main() {
   if (e.again && t) app.append(h('div', { class: 'row after' }, h('a', { class: 'btn ghost', href: `join.html?c=${e.code}&again=1`, onclick: () => { try { sessionStorage.removeItem(`join_${e.code}`); } catch { /* private mode */ } } }, 'আবার পরীক্ষা দিন')));
   if (e.live) {
     const { data: lr } = await sb.rpc('ex_live_ranks', { p_attempt: a.id, p_token: t || null });
-    if (lr?.list) app.append(h('h3', {}, 'মেধাতালিকা'), h('div', { class: 'card' }, ...lr.list.map(x => h('div', { class: `lb${x.me ? ' me' : ''}` }, h('b', { class: `lb-r r${x.rank}` }, bnNum(x.rank)), h('span', { class: 'grow name' }, x.name), h('b', { class: 'lb-p' }, bnNum(fmtMarks(x.score)))))));
+    if (lr?.list) app.append(h('h3', {}, 'মেধাতালিকা'), h('div', { class: 'card' }, ...lr.list.map(x => h(x.uid ? 'button' : 'div', { class: `lb${x.me ? ' me' : ''}`, type: x.uid ? 'button' : null, onclick: x.uid ? () => peerSheet(x.uid) : null }, h('b', { class: `lb-r r${x.rank}` }, bnNum(x.rank)), h('span', { class: 'grow name' }, x.name), h('b', { class: 'lb-p' }, bnNum(fmtMarks(x.score))), x.uid ? icon('next') : null))));
   }
   // links to the written pages, marked ones first
   let pics = {};

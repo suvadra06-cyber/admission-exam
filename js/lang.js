@@ -332,13 +332,31 @@ const W2 = {
   "অ্যাডমিন": "Admin",
   "নতুন পরীক্ষা": "New exam",
   "কমিউনিটি": "Community",
-  "হোম": "Home"
+  "হোম": "Home",
+  "ড্রিল": "Drill",
+  "চ্যালেঞ্জ": "Challenge",
+  "এক চাপে ড্রিল": "One-tap drills",
+  "বন্ধুর সাথে চ্যালেঞ্জ": "Challenge a friend",
+  "বন্ধুকে চ্যালেঞ্জ করুন": "Challenge a friend",
+  "চ্যালেঞ্জ করুন": "Challenge",
+  "সব অধ্যায়ের ড্রিল": "Drills for every chapter",
+  "দুর্বল থেকে শক্ত, এক জায়গায়": "Weakest to strongest, in one place",
+  "এখনো কোনো চ্যালেঞ্জ নেই।": "No challenges yet.",
+  "প্রশ্নব্যাংক থেকে বেছে নিন": "Pick from the question bank",
+  "কয়েকটি পরীক্ষা দিলে এখানে অধ্যায় ধরে আপনার সঠিকের হার আর ড্রিল আসবে।": "After a few tests, your accuracy by chapter and drills show here.",
+  "যেকোনো প্রশ্নপত্রের পাতা বা ফলের পাতা থেকে “বন্ধুকে চ্যালেঞ্জ করুন” চাপুন, লিংকটি বন্ধুকে পাঠান। নিজে দেওয়ার পর বন্ধুর প্রতিটি টিক লাইভ দেখা যায়। একই সময়ে দিলে কেউ কারও উত্তর দেখে না।": "Tap “Challenge a friend” on any paper or result page and send the link. After you take it, you can watch each of your friend's ticks live. Nobody sees answers while sitting at the same time.",
+  "নাম দিয়ে খুঁজুন": "Search by name",
+  "কারও নামে চাপ দিলে তার প্রোফাইল খুলবে।": "Tap a name to open that profile.",
+  "এই সপ্তাহে": "This week",
+  "দিনের ধারা": "Day streak",
+  "গড় নম্বর": "Average score"
 };
 for (const k in W2) if (!(k in W)) W[k] = W2[k];
 
 // Lines with numbers or names in them. Bengali digits become 0-9 in English.
 const N = '([০-৯0-9][০-৯0-9.,/]*)';
 const PAT = [
+  [`^দুর্বল ${N}টি অধ্যায় একসাথে$`, 'Weakest $1 chapters together'], [`^${N}টি ভুল ও বাদ দেওয়া প্রশ্ন$`, '$1 wrong and skipped questions'], [`^(.+) · ${N}টি উত্তর$`, '$1 · $2 answers'],
   [`^${N} জন দিচ্ছে$`, '$1 sitting'], [`^${N} জন$`, '$1 people'],
   [`^${N}টি প্রশ্ন$`, '$1 questions'], [`^${N} প্রশ্ন$`, '$1 questions'], [`^${N}টি MCQ$`, '$1 MCQs'],
   [`^${N}টি MCQ · বাংলা ভার্সন$`, '$1 MCQs · Bangla Version'], [`^${N}টি MCQ · ইংরেজি ভার্সন$`, '$1 MCQs · English Version'],

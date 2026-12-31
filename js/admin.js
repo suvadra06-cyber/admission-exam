@@ -89,7 +89,7 @@ async function listView() {
     h('button', { class: 'btn', onclick: () => newExam(false) }, '+ নতুন'),
     moreMenu([h('a', { class: 'more-item', href: 'community.html' }, 'কমিউনিটি'), h('button', { class: 'more-item', onclick: brandSheet }, 'ব্র্যান্ড: নাম ও লোগো')])));
 
-  if (admin) app.append(liveNow());
+  app.append(liveNow());
   const list = h('div', {});
   app.append(list);
   if (!exams?.length) list.append(h('div', { class: 'empty' }, h('p', {}, 'এখনো কোনো পরীক্ষা নেই।'), h('button', { class: 'btn', onclick: () => newExam(false) }, 'প্রথম পরীক্ষা বানান')));

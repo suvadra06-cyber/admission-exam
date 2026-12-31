@@ -2,7 +2,7 @@ import { sb, configured, $, h, getUser, getProfile, renderTopbar, signIn, google
   isExaminer, isAdmin, logoMark, themeButton, icon, bnNum, codeFrom, qparam, APP_VERSION, activityRow, startChoice, liveNow } from './common.js';
 import { bankSets } from './bank.js';
 import { pushCard } from './push.js';
-import { UNIS, CHAPTER_NAME } from './syllabus.js';
+import { UNIS, CHAPTER_NAME, CHAPTERS, SUBJECTS } from './syllabus.js';
 
 const app = $('#app');
 
@@ -78,24 +78,32 @@ async function main() {
   const peek = profile?.role === 'owner' && qparam('view') === 'student';
   if (isExaminer(profile) && !peek) return teacherHome(user, profile, first);
   if (peek) app.append(h('div', { class: 'card notice' }, 'আপনি শিক্ষার্থীর চোখে হোম দেখছেন। ', h('a', { href: 'index.html' }, 'নিজের হোমে ফিরুন')));
+  // A plain home: a greeting line, six shortcuts, then four tabs (for you, exams, drills, challenges). No hero block.
+  document.body.classList.add('home-s');
   const streak = h('a', { class: 'streak hidden', href: 'me.html' }, icon('flame'), h('b', {}));
   const hour = new Date().getHours(), greet = hour < 12 ? 'সুপ্রভাত' : hour < 17 ? 'শুভ দুপুর' : hour < 20 ? 'শুভ সন্ধ্যা' : 'শুভ রাত্রি';
-  app.append(h('div', { class: 'hello hero' }, heroBubbles(), h('div', { class: 'hero-t' }, h('span', { class: 'hero-k' }, greet), h('h1', {}, first ? `হ্যালো, ${first}` : 'হ্যালো')), streak));
+  app.append(h('div', { class: 'home-hello' }, h('div', {}, h('div', { class: 'small muted' }, greet), h('h1', {}, first ? `হ্যালো, ${first}` : 'হ্যালো')), streak));
   const progressP = sb.rpc('ex_my_progress').then(({ data }) => data, () => null);
   progressP.then(data => { if (data?.streak) { streak.lastChild.textContent = `${bnNum(data.streak)} দিন`; streak.classList.remove('hidden'); } });
-  const LET = ['ক', 'খ', 'গ', 'ঘ', 'ঙ', 'চ']; let ti = 0;
-  const tile = (cls, href, ic, t) => h('a', { class: `tile ${cls}`, href }, h('span', { class: 'ti' }, icon(ic)), h('b', {}, t), h('i', { class: 'opt-l', 'aria-hidden': 'true' }, LET[ti++ % 6]));
+  const tile = (href, ic, t) => h('a', { class: 'tile', href }, h('span', { class: 'ti' }, icon(ic)), h('b', {}, t));
   app.append(h('div', { class: 'tiles' },
-    tile('v', 'practice.html?mode=quick', 'bolt', 'দ্রুত পরীক্ষা'), tile('m', 'practice.html?mode=chapter', 'list', 'অধ্যায়ভিত্তিক পরীক্ষা'),
-    tile('s', 'practice.html#bank', 'bank', 'প্রশ্নব্যাংক'), tile('p', 'practice.html?mode=custom', 'sliders', 'নিজের মতো পরীক্ষা'),
-    tile('m', 'practice.html?mode=mistakes', 'notebook', 'ভুলের খাতা'), tile('s', 'doubt.html', 'help', 'প্রশ্ন জিজ্ঞাসা')));
+    tile('practice.html?mode=quick', 'bolt', 'দ্রুত পরীক্ষা'), tile('practice.html?mode=chapter', 'list', 'অধ্যায়ভিত্তিক পরীক্ষা'),
+    tile('practice.html#bank', 'bank', 'প্রশ্নব্যাংক'), tile('practice.html?mode=custom', 'sliders', 'নিজের মতো পরীক্ষা'),
+    tile('practice.html?mode=mistakes', 'notebook', 'ভুলের খাতা'), tile('doubt.html', 'help', 'প্রশ্ন জিজ্ঞাসা')));
 
   const pushSlot = h('div', {});
   app.append(pushSlot);
   pushCard().then(c => { if (c) pushSlot.replaceWith(c); }, () => {});
-  const suggBox = h('div', {});
-  app.append(suggBox);
+  const suggBox = h('div', {}), examBox = h('div', {}), drillBox = h('div', {}), chalBox = h('div', {});
+  const panes = { sugg: suggBox, exams: examBox, drill: drillBox, chal: chalBox };
+  const TABS = [['sugg', 'আপনার জন্য'], ['exams', 'পরীক্ষা'], ['drill', 'ড্রিল'], ['chal', 'চ্যালেঞ্জ']];
+  let on = panes[location.hash.slice(1)] ? location.hash.slice(1) : sessionStorage.getItem('home_tab') || 'sugg';
+  const tabBar = h('div', { class: 'home-tabs', role: 'tablist' }, ...TABS.map(([k, t]) => h('button', { type: 'button', role: 'tab', dataset: { k }, onclick: () => show(k) }, t)));
+  const show = k => { on = panes[k] ? k : 'sugg'; sessionStorage.setItem('home_tab', on); tabBar.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.k === on))); Object.entries(panes).forEach(([kk, el]) => { el.hidden = kk !== on; }); };
+  addEventListener('hashchange', () => { if (panes[location.hash.slice(1)]) show(location.hash.slice(1)); });
   await notices();
+  app.append(tabBar, suggBox, examBox, drillBox, chalBox);
+  show(on);
   if (profile?.suspended) return;
   if (profile?.requested_role === 'examiner' && !isExaminer(profile)) {
     app.append(h('div', { class: 'card examiner-strip' },
@@ -118,10 +126,12 @@ async function main() {
 
   const setsP = bankSets().catch(() => []);
   suggestions(suggBox, exams, byExam, progressP, setsP).catch(() => {});
+  drills(drillBox, progressP).catch(() => {});
+  challenges(chalBox).catch(() => {});
 
   // Every exam a teacher has put up and every model test (Disha AI's and ours), newest first. New ones show on the next visit.
   const grid = h('div', { class: 'exam-grid' });
-  app.append(h('div', { class: 'sec-h' }, h('h2', {}, 'লাইভ পরীক্ষা ও মডেল টেস্ট')), grid);
+  examBox.append(h('div', { class: 'sec-h' }, h('h2', {}, 'লাইভ পরীক্ষা ও মডেল টেস্ট')), grid);
   const [sets, prog] = await Promise.all([setsP, progressP]);
   const practice = prog?.practice || [];
   const doneSet = {}; for (const p of practice) if (p.set_id) doneSet[p.set_id.replace(/-en$/, '')] = p;   // the latest try of each test
@@ -135,7 +145,7 @@ async function main() {
   grid.append(...cards.slice(0, SHOW).map(c => c.el));
   if (cards.length > SHOW) {
     const more = h('button', { class: 'btn ghost', onclick: () => { more.remove(); grid.append(...cards.slice(SHOW).map(c => c.el)); } }, `আরও ${bnNum(cards.length - SHOW)}টি দেখুন`);
-    app.append(h('div', { class: 'center', style: 'margin-top:10px' }, more));
+    examBox.append(h('div', { class: 'center', style: 'margin-top:10px' }, more));
   }
 }
 
@@ -190,6 +200,50 @@ function examCard(e, a, fmt) {
     h('div', { class: 'actions' }, action));
 }
 
+// Accuracy by chapter from the student's practice (right, wrong, skipped), used by the For You tab and the Drill tab.
+function chapterStats(practice) {
+  const sum = {};
+  for (const p of practice) for (const [c, v] of Object.entries(p.by_topic || {})) if (CHAPTER_NAME[c]) { const [r, w, sk = 0] = v; sum[c] ||= [0, 0, 0]; sum[c][0] += r; sum[c][1] += w; sum[c][2] += sk; }
+  return sum;
+}
+const accOf = ([r, w, sk]) => r / Math.max(1, r + w + sk);
+const SUBJ_OF = Object.fromEntries(Object.entries(CHAPTERS).flatMap(([s, list]) => list.map(([c]) => [c, s])));
+
+// The Drill tab: every chapter they have answered at least 4 questions from, weakest first, each one tap from a drill.
+async function drills(box, progressP) {
+  const prog = await progressP, practice = prog?.practice || [];
+  const sum = chapterStats(practice);
+  const rows = Object.entries(sum).filter(([, v]) => v[0] + v[1] + v[2] >= 4).sort((a, b) => accOf(a[1]) - accOf(b[1]));
+  const weak = rows.filter(([, v]) => accOf(v) < 0.6);
+  const head = h('div', { class: 'sec-h' }, h('h2', {}, 'এক চাপে ড্রিল'));
+  if (!rows.length) {
+    box.replaceChildren(head, h('div', { class: 'card empty' }, h('p', {}, 'কয়েকটি পরীক্ষা দিলে এখানে অধ্যায় ধরে আপনার সঠিকের হার আর ড্রিল আসবে।'), h('a', { class: 'btn', href: 'practice.html?mode=chapter' }, 'অধ্যায়ভিত্তিক পরীক্ষা')));
+    return;
+  }
+  const row = ([c, v]) => { const pct = Math.round(accOf(v) * 100);
+    return h('a', { class: 'drill-row', href: `practice.html?mode=custom&ch=${c}` },
+      h('span', { class: 'drill-t' }, h('b', {}, CHAPTER_NAME[c]), h('small', { class: 'muted' }, `${SUBJECTS[SUBJ_OF[c]] || ''} · ${bnNum(v[0] + v[1] + v[2])}টি উত্তর`)),
+      h('span', { class: 'meter' }, h('i', { class: pct < 40 ? 'bad' : pct < 60 ? 'warn' : 'ok', style: `width:${Math.max(3, pct)}%` })),
+      h('b', { class: 'drill-p' }, `${bnNum(pct)}%`), h('span', { class: 'btn small' }, 'ড্রিল')); };
+  box.replaceChildren(head,
+    weak.length > 1 ? h('a', { class: 'card drill-all', href: `practice.html?mode=custom&ch=${weak.slice(0, 3).map(([c]) => c).join(',')}` },
+      h('span', { class: 'grow' }, h('b', {}, `দুর্বল ${bnNum(Math.min(3, weak.length))}টি অধ্যায় একসাথে`), h('small', { class: 'muted' }, weak.slice(0, 3).map(([c]) => CHAPTER_NAME[c]).join(', '))), h('span', { class: 'btn small' }, 'শুরু')) : null,
+    h('div', { class: 'card drill-list' }, ...rows.map(row)),
+    (prog?.mistakes || 0) > 0 ? h('a', { class: 'card drill-all', href: 'practice.html?mode=mistakes' }, h('span', { class: 'grow' }, h('b', {}, 'ভুলের খাতা'), h('small', { class: 'muted' }, `${bnNum(prog.mistakes)}টি ভুল ও বাদ দেওয়া প্রশ্ন`)), h('span', { class: 'btn small ghost' }, 'খুলুন')) : null);
+}
+
+// The Challenge tab: challenges from the last 14 days, and how to start one.
+async function challenges(box) {
+  const { data } = await sb.rpc('ex_my_challenges');
+  const list = data || [];
+  box.replaceChildren(h('div', { class: 'sec-h' }, h('h2', {}, 'বন্ধুর সাথে চ্যালেঞ্জ')),
+    h('p', { class: 'small muted' }, 'যেকোনো প্রশ্নপত্রের পাতা বা ফলের পাতা থেকে “বন্ধুকে চ্যালেঞ্জ করুন” চাপুন, লিংকটি বন্ধুকে পাঠান। নিজে দেওয়ার পর বন্ধুর প্রতিটি টিক লাইভ দেখা যায়। একই সময়ে দিলে কেউ কারও উত্তর দেখে না।'),
+    list.length ? h('div', { class: 'card drill-list' }, ...list.map(c => h('a', { class: 'drill-row', href: `practice.html?challenge=${c.id}` },
+      h('span', { class: 'drill-t' }, h('b', {}, c.title || ''), h('small', { class: 'muted' }, `${c.mine ? 'আপনি দিয়েছেন' : `${c.host} দিয়েছে`} · ${bnNum(c.people)} জন · ${dayText(c.created_at)}`)),
+      h('span', { class: 'btn small ghost' }, 'দেখুন'))))
+      : h('div', { class: 'card empty' }, h('p', {}, 'এখনো কোনো চ্যালেঞ্জ নেই।'), h('a', { class: 'btn', href: 'practice.html#bank' }, 'প্রশ্নব্যাংক থেকে বেছে নিন')));
+}
+
 // ---------------------------------------------------------------- suggested for this student
 // Built from this student's own results, in a fixed order so it reads like advice:
 // a score forecast for the university they prepare for most, the newest model test they haven't sat,
@@ -222,11 +276,10 @@ async function suggestions(box, exams, byExam, progressP, setsP) {
     items.push({ href: `practice.html?set=${encodeURIComponent(s.id)}`, tag: m.ai ? 'Disha AI' : 'নতুন মডেল টেস্ট', title: `${uniShort(m.uni)}: ${s.label}`, why: `${dayText(m.at)} প্রকাশিত, এখনো দেননি` });
   }
   // 3. weakest chapters: at least 4 answers and under 60% right, each its own drill
-  const sum = {};
-  for (const p of practice) for (const [c, v] of Object.entries(p.by_topic || {})) if (CHAPTER_NAME[c]) { const [r, w, sk = 0] = v; sum[c] ||= [0, 0, 0]; sum[c][0] += r; sum[c][1] += w; sum[c][2] += sk; }
-  const acc = ([r, w, sk]) => r / Math.max(1, r + w + sk);
+  const sum = chapterStats(practice), acc = accOf;
   const weak = Object.entries(sum).filter(([, v]) => v[0] + v[1] + v[2] >= 4 && acc(v) < 0.6).sort((a, b) => acc(a[1]) - acc(b[1])).slice(0, 2);
   for (const [c, v] of weak) items.push({ href: `practice.html?mode=custom&ch=${c}`, tag: 'দুর্বল অধ্যায়', title: CHAPTER_NAME[c], why: `${bnNum(Math.round(acc(v) * 100))}% সঠিক · এক চাপে ড্রিল` });
+  if (weak.length) items.push({ href: 'index.html#drill', tag: 'ড্রিল', title: 'সব অধ্যায়ের ড্রিল', why: 'দুর্বল থেকে শক্ত, এক জায়গায়' });
   // 4. a question bank: the newest past paper of that university they haven't done
   const mtIds = new Set(modelTests(sets).flatMap(m => [m.bn?.id, m.en?.id]));
   const bank = sets.filter(s => !mtIds.has(s.id) && s.origin !== 'ai' && !s.pattern?.hide && !done.has(s.id.replace(/-en$/, ''))
@@ -259,7 +312,7 @@ async function teacherHome(user, profile, first) {
   app.append(h('div', { class: 'tiles' },
     tile('v', 'admin.html?new=1', 'pen', 'নতুন পরীক্ষা'), tile('m', 'admin.html', 'grid', admin ? 'সব পরীক্ষা' : 'আমার পরীক্ষা'),
     tile('s', 'community.html', 'people', 'কমিউনিটি'), admin ? tile('p', 'bank.html', 'bank', 'প্রশ্নব্যাংক') : tile('p', 'doubt.html', 'help', 'প্রশ্ন জিজ্ঞাসা')));
-  if (admin) app.append(liveNow());
+  app.append(liveNow());
   await notices();
   if (owner) { app.append(h('div', { class: 'row', style: 'margin:-2px 0 4px' }, h('a', { class: 'btn ghost small', href: 'index.html?view=student' }, icon('eye'), h('span', {}, 'শিক্ষার্থীরা হোমে কী দেখে, দেখুন')))); ownerFeed(); }
   let q = sb.from('ex_exams').select('id, title, status, live, starts_at, created_by').order('created_at', { ascending: false }).limit(admin ? 8 : 20);

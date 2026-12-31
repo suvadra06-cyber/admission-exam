@@ -202,6 +202,16 @@ async function startPaper() {
     send: async n => { const { error: err } = await sb.rpc('ex_tab_switch', { p_attempt: state.attemptId, p_token: tok(), p_count: n }); return !err; } });
   tick();
   state.timerId = setInterval(tick, 500);
+  watchStop();
+}
+
+// An invigilator can stop a sitting from live invigilation; the paper asks every 20 seconds and then goes to the result.
+function watchStop() {
+  const t = setInterval(async () => {
+    if (state.finishing || !document.body.classList.contains('in-exam')) { clearInterval(t); return; }
+    const { data } = await sb.rpc('ex_attempt_stopped', { p_attempt: state.attemptId, p_token: tok() });
+    if (data === true) { clearInterval(t); clearInterval(state.timerId); state.finishing = true; tracker?.stop(); toast('পরিদর্শক আপনার পরীক্ষা বন্ধ করেছেন। যা দিয়েছেন তা জমা হয়েছে।', 'bad'); setTimeout(goResult, 2500); }
+  }, 20000);
 }
 
 function showSwitches(n) {

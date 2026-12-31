@@ -4,7 +4,7 @@ import { pushRow, pushResync, pushForget, installNudge, installNow, standalone }
 import { lang, setLang, startEnglish } from './lang.js';
 export { lang };
 startEnglish();
-export const APP_VERSION = '8.9.9';   // shown beside the name, so anyone can see which version the phone runs
+export const APP_VERSION = '9.0.0';   // shown beside the name, so anyone can see which version the phone runs
 
 export const configured = !SUPABASE_URL.startsWith('YOUR_');
 export const sb = globalThis.__MOCK_SB__ || (configured
@@ -870,4 +870,34 @@ export function liveNow() {
   load().catch(() => {});
   t = setInterval(() => load().catch(() => {}), 15000);
   return box;
+}
+
+// A person's photo, or the first letter of their name when there is no photo.
+export const avatarEl = (url, name, cls = '') => (url ? h('img', { class: `avatar ${cls}`, src: url, alt: '', referrerpolicy: 'no-referrer' }) : h('span', { class: `avatar letter ${cls}` }, (name || '?').trim()[0] || '?'));
+
+// Another student's profile, opened from a leaderboard, a merit list or a challenge: what they wrote about
+// themselves and their practice numbers. No email and no answers.
+export async function peerSheet(uid) {
+  if (!uid) return;
+  const body = h('div', { class: 'peer' }, h('div', { class: 'center', style: 'padding:30px' }, h('span', { class: 'spin' })));
+  sheet(body);
+  const [{ data: p, error }, { UNIS }] = await Promise.all([sb.rpc('ex_peer_profile', { p_user: uid }), import('./syllabus.js')]);
+  if (error || !p) { body.replaceChildren(h('p', { class: 'muted center' }, error ? errText(error) : 'এই প্রোফাইল দেখা যাচ্ছে না।')); return; }
+  const facts = [
+    p.institution ? ['cap', p.institution] : null,
+    p.hsc_year ? ['calendar', `HSC ${bnNum(p.hsc_year)}`] : null,
+    p.target_uni && UNIS[p.target_uni] ? ['target', `লক্ষ্য: ${UNIS[p.target_uni].short}`] : null,
+    p.district ? ['pin', p.district] : null,
+  ].filter(Boolean);
+  const stat = (n, label) => h('div', { class: 'peer-stat' }, h('b', {}, n), h('span', {}, label));
+  body.replaceChildren(
+    h('div', { class: 'peer-top' }, avatarEl(p.avatar, p.name, 'big'),
+      h('div', { class: 'grow' }, h('h2', {}, p.name, p.me ? h('span', { class: 'small muted' }, ' (আপনি)') : null),
+        h('div', { class: 'prof-badges' }, p.role && p.role !== 'examinee' ? h('span', { class: `badge role-${p.role}` }, ROLE_NAME[p.role] || p.role) : null,
+          p.premium ? h('span', { class: 'badge prem' }, icon('crown'), h('span', {}, 'প্রিমিয়াম')) : null,
+          p.joined ? h('span', { class: 'small muted' }, `যোগ দিয়েছে ${new Date(p.joined).toLocaleDateString(EN_UI ? 'en-GB' : 'bn-BD', { month: 'short', year: 'numeric' })}`) : null))),
+    p.bio ? h('p', { class: 'prof-bio' }, p.bio) : null,
+    facts.length ? h('div', { class: 'prof-facts' }, ...facts.map(([ic, t]) => h('span', { class: 'prof-fact' }, icon(ic), t))) : null,
+    h('div', { class: 'peer-stats' }, stat(bnNum(p.points || 0), 'পয়েন্ট'), stat(bnNum(p.week || 0), 'এই সপ্তাহে'), stat(bnNum(p.streak || 0), 'দিনের ধারা'),
+      stat(bnNum(p.tests || 0), 'পরীক্ষা'), stat(p.avg == null ? '—' : `${bnNum(p.avg)}%`, 'গড় নম্বর')));
 }

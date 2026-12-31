@@ -1,12 +1,13 @@
 // Practice: past papers by university and session, quick tests, exams of the student's own mix, AI papers and retests of mistakes.
 // Needs a sign-in. A finished test is saved to the account (ex_practice_save), which feeds progress, mistakes and the leaderboard.
 import { mathEl } from './math.js';
-import { $, $$, h, sb, configured, getUser, getProfile, renderTopbar, signIn, googleIcon, toast, errText, labelsFor, bnNum, fmtMarks, enterExam, ask, sheet, etaClock, icon, qparam, isExaminer, startChoice, kindTabs } from './common.js';
+import { $, $$, h, sb, configured, getUser, getProfile, renderTopbar, signIn, googleIcon, toast, errText, labelsFor, bnNum, fmtMarks, enterExam, ask, sheet, etaClock, icon, qparam, isExaminer, startChoice, kindTabs, peerSheet, avatarEl } from './common.js';
 import { pdfButton, printSpec } from './pdf.js';
 import { callHelper } from './aihelper.js';
 import { bankSets, bankQuestions, setQuestions, questionsByIds, seenMap, inEnglish } from './bank.js';
 import { lang as siteLang } from './lang.js';
 import { SUBJECTS, SUBJECTS_EN, SUBJECT_ORDER, CHAPTERS, CHAPTER_NAME, UNIS, LEVELS, TRACKS } from './syllabus.js';
+import { trackSwitches } from './guard.js';
 import { makePalette, showCard, reportButton, chapterHeat, bankChapterCounts } from './qtools.js';
 
 const app = $('#app');
@@ -309,7 +310,8 @@ async function renderShared(id) {
   // from a card's English Version / Bangla Version button (go=1) the test starts straight away
   const run = () => startSet(s0, key);
   box.replaceChildren(h('p', { class: 'muted' }, `${bnNum(answerCount(s, mcq))}টি MCQ · ${s0 === s ? 'বাংলা ভার্সন' : 'ইংরেজি ভার্সন'}`), mcq.length ? h('div', { class: 'row', style: 'justify-content:center;gap:8px' },
-    h('button', { class: 'btn big', onclick: run }, icon('play'), h('span', {}, 'পরীক্ষা দিন')), shareBtn(s0)) : null);
+    h('button', { class: 'btn big', onclick: run }, icon('play'), h('span', {}, 'পরীক্ষা দিন')), shareBtn(s0)) : null,
+    mcq.length ? h('button', { class: 'btn ghost challenge-btn', onclick: () => challengeFriend(s0.id, s0.label) }, icon('people'), h('span', {}, 'বন্ধুকে চ্যালেঞ্জ করুন')) : null);
   if (mcq.length && qparam('go')) run();
 }
 
@@ -613,7 +615,7 @@ function startTest({ title, questions, uni = null, kind, set = null, ai = false,
   test = { v: 2, user: user.id, title, uni, kind, set, ai, lang: l, qs: questions.map((q, i) => ({ ...q, svg: undefined, n: i + 1 })), answers: {}, mark: rule.mark, neg: rule.neg, wt, deadline: Date.now() + rule.min * 60_000 };
   // the paper is stored once; each tap stores only the answers (CUR_A), so tapping stays quick on slow phones
   localStorage.removeItem(CUR_A);
-  liveSend(true);
+  liveWatch(); liveSend(true);
   if (!save(CUR, test)) toast(tr('ফোনের জায়গা কম, পরীক্ষা বন্ধ হলে আবার খোলা যাবে না।', 'Phone storage is full: this test cannot be resumed if closed.'), 'bad');
   renderTest();
 }
@@ -658,8 +660,18 @@ function choose(q, i) {
 let liveTimer = null;
 function liveSend(full) {
   if (!test) return;
-  const p = full ? { title: test.title, kind: test.kind, set: test.set, qids: test.qs.map(q => String(q.id)), answers: test.answers, deadline: new Date(test.deadline).toISOString() } : { answers: test.answers };
-  sb.rpc('ex_live_put', { p }).then(() => {}, () => {});
+  const sw = test.switches?.count || 0;
+  const p = full ? { title: test.title, kind: test.kind, set: test.set, qids: test.qs.map(q => String(q.id)), answers: test.answers, deadline: new Date(test.deadline).toISOString(), switches: sw } : { answers: test.answers, switches: sw };
+  sb.rpc('ex_live_put', { p }).then(({ data }) => { if (data?.stopped && test) stoppedBy(data.by); }, () => {});
+}
+// tab switches are counted and sent with the ticks; every 20 seconds the test also asks whether an invigilator stopped it
+function liveWatch() {
+  test.switches = trackSwitches({ start: test.switches?.count || 0, onCount: n => { toast(tr(`ট্যাব বদল গোনা হচ্ছে: ${bnNum(n)}`, `Tab switches counted: ${n}`), 'bad'); liveSoon(); } });
+  const me = test, t = setInterval(() => { if (test !== me) { clearInterval(t); return; } sb.rpc('ex_live_put', { p: { switches: me.switches?.count || 0 } }).then(({ data }) => { if (data?.stopped && test === me) stoppedBy(data.by); }, () => {}); }, 20000);
+}
+function stoppedBy(by) {
+  toast(tr(`${by || 'পরিদর্শক'} আপনার পরীক্ষা বন্ধ করেছেন। যা দিয়েছেন তা জমা হলো।`, `${by || 'The invigilator'} stopped your test. What you answered has been submitted.`), 'bad');
+  finishTest(false, true);
 }
 const liveSoon = () => { clearTimeout(liveTimer); liveTimer = setTimeout(() => liveSend(false), 1000); };
 function refreshQ(q) {
@@ -676,9 +688,9 @@ function tick() {
   if (ms <= 0) finishTest(true);
 }
 
-async function finishTest(auto) {
+async function finishTest(auto, stopped = false) {
   if (!test) return;
-  const r = test; test = null; stopTimer(); clearTimeout(liveTimer); sb.rpc('ex_live_done').then(() => {}, () => {});
+  const r = test; test = null; stopTimer(); r.switches?.stop(); r.stopped = stopped; clearTimeout(liveTimer); sb.rpc('ex_live_done').then(() => {}, () => {});
   localStorage.removeItem(CUR); localStorage.removeItem(CUR_A);
   document.body.classList.remove('in-exam'); renderTopbar(user, profile);
   if (auto) toast(tr('সময় শেষ।', 'Time is up.'));
@@ -745,6 +757,8 @@ function renderResult(r) {
     h('div', { class: 'score-hero' }, stat(fmtMarks(r.score), tr(`${bnNum(fmtMarks(r.full))} এর মধ্যে`, `out of ${fmtMarks(r.full)}`), 'main'), stat(r.right, tr('সঠিক', 'Correct'), 'ok'), stat(r.wrong, tr('ভুল', 'Wrong'), 'no'), stat(r.skipped, tr('উত্তর নেই', 'Not answered'))),
     r.more,
     subs.length > 1 ? h('div', { class: 'sec-list' }, ...subs.map(s => { const l = r.qs.filter(q => q.s === s), ok = l.filter(q => r.answers[q.n] === q.a).length; return h('div', { class: 'sec-item' }, h('span', { class: 'name' }, subj(s)), h('span', { class: 'meter' }, h('i', { style: `width:${Math.round(ok / l.length * 100)}%` })), h('span', { class: 'small muted' }, `${num(ok)}/${num(l.length)}`)); })) : null,
+    r.stopped ? h('div', { class: 'card warn' }, tr('পরিদর্শক এই পরীক্ষা মাঝপথে বন্ধ করেছেন। যা দিয়েছিলেন, তা দিয়েই ফল।', 'The invigilator stopped this test. The result counts what you had answered.')) : null,
+    r.set ? challengeRow(r) : null,
     h('div', { class: 'row after' }, h('a', { class: 'btn', href: 'practice.html' }, tr('নতুন পরীক্ষা', 'New test')), h('a', { class: 'btn ghost', href: 'me.html' }, tr('অগ্রগতি', 'Progress')),
       pdfButton(() => ({ title: r.title, lang, score: `${fmtMarks(r.score)} / ${fmtMarks(r.full)}`, right: r.right, wrong: r.wrong, skipped: r.skipped,
         groups: subs.length ? subs.map(s => ({ name: subj(s), qs: r.qs.filter(q => q.s === s) })) : [{ name: '', qs: r.qs }],
@@ -752,6 +766,77 @@ function renderResult(r) {
     kindTabs(app, [['all', tr('সব', 'All'), r.qs.length], ['right', tr('সঠিক', 'Correct'), r.right], ['wrong', tr('ভুল', 'Wrong'), r.wrong], ['skip', tr('বাদ', 'Skipped'), r.qs.length - r.right - r.wrong]]),
     r.qs.map(q => answerCard(q, r.answers[q.n] ?? null)));
   scrollTo(0, 0);
+}
+
+
+// ---------------------------------------------------------------- Challenge a friend
+// A student sends a friend a link for one paper. On the challenge page each person shows as waiting, sitting (the
+// clock and how many they have answered) or done (the score). Another person's ticks show only to someone who has
+// already finished that paper and is not sitting it now, so nobody can copy from a friend sitting at the same time.
+const challengeLink = id => `${location.origin}${location.pathname}?challenge=${id}`;
+async function challengeFriend(set, title) {
+  const { data: id, error } = await sb.rpc('ex_challenge_make', { p_set: set, p_title: title });
+  if (error) { toast(errText(error), 'bad'); return; }
+  const url = challengeLink(id);
+  try { if (navigator.share) { await navigator.share({ title, text: tr(`${title}: আমার সাথে পাল্লা দাও, নির্ণায়ক-এ`, `${title}: take me on at Nirnayok`), url }); location.href = url; return; } } catch (e) { if (e?.name === 'AbortError') { location.href = url; return; } }
+  try { await navigator.clipboard.writeText(url); toast(tr('চ্যালেঞ্জের লিংক কপি হয়েছে। বন্ধুকে পাঠান।', 'Challenge link copied. Send it to your friend.'), 'good'); } catch { prompt(tr('লিংকটি কপি করুন', 'Copy this link'), url); }
+  location.href = url;
+}
+function challengeRow(r) {
+  let mine = null; try { mine = JSON.parse(sessionStorage.getItem('challenge_for') || 'null'); } catch { /* none */ }
+  const from = mine && mine.set && r.set && mine.set.replace(/-en$/, '') === r.set.replace(/-en$/, '') ? mine.id : null;
+  return h('div', { class: 'card challenge-strip' }, icon('people'),
+    h('span', { class: 'grow' }, from ? tr('আপনার চ্যালেঞ্জের ফল দেখুন', 'See how your challenge stands') : tr('একই প্রশ্নে বন্ধুর সাথে পাল্লা দিন', 'Take on a friend with the same paper')),
+    from ? h('a', { class: 'btn small', href: `practice.html?challenge=${from}` }, tr('চ্যালেঞ্জ', 'Challenge'))
+      : h('button', { class: 'btn small', onclick: () => challengeFriend(r.set, r.title) }, tr('চ্যালেঞ্জ করুন', 'Challenge')));
+}
+async function renderChallenge(id) {
+  const box = h('div', {}, h('div', { class: 'center' }, h('span', { class: 'spin' })));
+  put(head(tr('চ্যালেঞ্জ', 'Challenge'), 'index.html', tr('হোম', 'Home')), box);
+  const j = await sb.rpc('ex_challenge_join', { p_id: id });
+  if (j.error) { box.replaceChildren(h('div', { class: 'card warn' }, errText(j.error))); return; }
+  const keys = new Map();
+  const clock = d => { const s = Math.max(0, Math.floor((new Date(d) - Date.now()) / 1000)); return `${bnNum(String(Math.floor(s / 60)).padStart(2, '0'))}:${bnNum(String(s % 60).padStart(2, '0'))}`; };
+  let t = null;
+  const load = async () => {
+    if (t && !box.isConnected) { clearInterval(t); return; }
+    const { data: c, error } = await sb.rpc('ex_challenge_view', { p_id: id });
+    if (error) { box.replaceChildren(h('div', { class: 'card warn' }, errText(error))); clearInterval(t); return; }
+    const set = setOf(c.set), base = set && isTwin(set) ? setOf(c.set.replace(/-en$/, '')) : set, en = base && twinOf(base);
+    const need = [...new Set(c.people.flatMap(p => p.live?.qids || []))].filter(q => !keys.has(q) && /^[0-9a-f-]{36}$/.test(q));
+    if (need.length) (await questionsByIds(need).catch(() => [])).forEach(q => keys.set(String(q.id), q.a));
+    const meP = c.people.find(p => p.me), started = !!(meP?.done || meP?.live);
+    const go = v => { sessionStorage.setItem('challenge_for', JSON.stringify({ id, set: v.id })); startSet(v, UNIS[v.uni] ? v.uni : 'jnu'); };
+    const sorted = [...c.people].sort((a, b) => (b.done ? b.done.score : -1e9) - (a.done ? a.done.score : -1e9));
+    box.replaceChildren(
+      h('div', { class: 'card chal-head' }, h('div', { class: 'small muted' }, tr(`${c.people.find(p => p.host)?.name || ''} চ্যালেঞ্জ দিয়েছে`, `Challenge from ${c.people.find(p => p.host)?.name || ''}`)),
+        h('h2', {}, c.title || set?.label || ''),
+        !set ? h('p', { class: 'muted' }, tr('এই প্রশ্নপত্র এখন পাওয়া যাচ্ছে না।', 'This paper is not available now.'))
+          : started ? h('p', { class: 'small muted' }, meP.live ? tr('আপনি এখন এই পরীক্ষা দিচ্ছেন।', 'You are sitting this paper now.') : tr('আপনি দিয়েছেন। বন্ধুরা দিলে এখানে ফল আসবে।', 'You have taken it. Friends\' scores appear here.'))
+          : h('div', { class: 'row', style: 'gap:8px;flex-wrap:wrap' }, en ? h('button', { class: 'btn', onclick: () => go(en) }, tr('ইংরেজি ভার্সন', 'English Version')) : null,
+              h('button', { class: en ? 'btn ghost' : 'btn', onclick: () => go(base || set) }, en ? tr('বাংলা ভার্সন', 'Bangla Version') : tr('পরীক্ষা দিন', 'Start'))),
+        h('div', { class: 'row', style: 'gap:8px;margin-top:10px' }, h('button', { class: 'btn ghost small', onclick: async () => {
+          const url = challengeLink(id);
+          try { if (navigator.share) { await navigator.share({ title: c.title, url }); return; } } catch (e) { if (e?.name === 'AbortError') return; }
+          try { await navigator.clipboard.writeText(url); toast(tr('লিংক কপি হয়েছে', 'Link copied'), 'good'); } catch { prompt('', url); }
+        } }, icon('share'), h('span', {}, tr('আরও বন্ধুকে পাঠান', 'Invite more friends'))))),
+      h('p', { class: 'small muted' }, c.sitting ? tr('আপনি এখন এই পরীক্ষা দিচ্ছেন, তাই অন্যদের উত্তর দেখা যাবে না।', 'You are sitting this paper, so others\' answers are hidden.')
+        : c.finished ? tr('আপনি দিয়েছেন, তাই কেউ এখন দিলে তার প্রতিটি টিক লাইভ দেখা যাবে।', 'You have taken it, so you can watch each tick of anyone sitting it now.')
+        : tr('নিজে দেওয়ার পর বন্ধুদের লাইভ টিক দেখা যাবে। একই সময়ে দিলে কেউ কারও উত্তর দেখে না।', 'After you take it you can watch friends\' ticks live. Nobody sees answers while sitting at the same time.')),
+      h('div', { class: 'card chal-list' }, ...sorted.map((p, i) => {
+        const L = p.live, cells = L?.qids ? L.qids.map((q, k) => { const a = L.answers?.[k + 1], key = keys.get(q); return { n: k + 1, c: a, ok: a == null || key == null ? null : a === key }; }) : null;
+        return h('div', { class: `chal-p${p.me ? ' me' : ''}` },
+          h('div', { class: 'chal-r' }, h('b', { class: 'lb-r' }, p.done ? bnNum(i + 1) : '–'), h('button', { class: 'chal-name', type: 'button', onclick: () => peerSheet(p.uid) }, avatarEl(p.avatar, p.name), h('span', {}, p.name, p.me ? h('span', { class: 'small muted' }, tr(' (আপনি)', ' (you)')) : null)),
+            h('span', { class: 'grow' }),
+            p.done ? h('b', { class: 'chal-score' }, `${bnNum(fmtMarks(p.done.score))}/${bnNum(fmtMarks(p.done.full))}`)
+              : L ? h('span', { class: 'badge live' }, h('span', { class: 'live-dot on' }), h('span', {}, tr(`দিচ্ছে · ${bnNum(L.answered)}/${bnNum(L.total)} · ${clock(L.deadline)}`, `Sitting · ${L.answered}/${L.total} · ${clock(L.deadline)}`)))
+              : h('span', { class: 'small muted' }, tr('এখনো দেয়নি', 'Not yet'))),
+          p.done ? h('div', { class: 'small muted' }, tr(`সঠিক ${bnNum(p.done.right)} · ভুল ${bnNum(p.done.wrong)} · বাদ ${bnNum(p.done.skip)}`, `Correct ${p.done.right} · Wrong ${p.done.wrong} · Skipped ${p.done.skip}`)) : null,
+          cells ? h('div', { class: 'live-grid' }, ...cells.map(x => h('span', { class: `lv${x.c == null ? '' : x.ok === true ? ' ok' : x.ok === false ? ' no' : ' on'}` }, h('i', {}, bnNum(x.n)), x.c != null ? h('b', {}, labelsFor(lang)[x.c] || '?') : null))) : null);
+      })));
+  };
+  await load();
+  t = setInterval(() => load().catch(() => {}), 5000);
 }
 
 // ---------------------------------------------------------------- start
@@ -768,7 +853,7 @@ async function main() {
   if (cur && curA?.at === cur.deadline) cur.answers = curA.a || cur.answers;
   if (unsent?.user === user.id) sendResult(unsent.p).catch(() => {});
   [sets, seen] = await Promise.all([bankSets().catch(e => { toast(errText(e), 'bad'); return []; }), seenMap().catch(() => new Map())]);
-  if (cur?.v === 2 && cur.user === user.id) { test = cur; if (Date.now() >= cur.deadline) return finishTest(true); liveSend(true); return renderTest(); }
+  if (cur?.v === 2 && cur.user === user.id) { test = cur; if (Date.now() >= cur.deadline) return finishTest(true); liveWatch(); liveSend(true); return renderTest(); }
   const mode = qparam('mode'), uni = qparam('uni');
   if (mode === 'quick') return renderQuick(uni);
   if (mode === 'chapter') return renderChapter();
@@ -777,6 +862,7 @@ async function main() {
   if (mode === 'model') return renderModel(uni);
   if (mode === 'mistakes') return renderMistakes();
   if (mode === 'track') return renderTracks(qparam('t'));
+  if (qparam('challenge')) return renderChallenge(qparam('challenge'));
   if (qparam('set')) return renderShared(qparam('set'));
   if (qparam('view')) return renderView(qparam('view'));
   if (UNIS[uni]) return renderUni(uni);
