@@ -878,8 +878,8 @@ html[data-theme=dark] .auth-tile { background: var(--surface); }
 
 /* 8.9.3 one start button; a tap shows English Version and Bangla Version in the same colour, the tapped one lights up */
 .start-choice { display: inline-flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-.btn.ver { background: var(--surface); color: var(--ink); border-color: var(--line); animation: ver-in .18s ease-out; }
-.btn.ver:hover { background: var(--surface-2); }
-.btn.ver.picked, .btn.ver:active { background: var(--fill); color: #fff; border-color: transparent; }
+.start-choice .btn.ver.ver { background: var(--surface); color: var(--ink); border-color: var(--line); animation: ver-in .18s ease-out; }
+.start-choice .btn.ver.ver:hover { background: var(--surface-2); color: var(--ink); }
+.start-choice .btn.ver.ver.picked, .start-choice .btn.ver.ver:active { background: var(--fill); color: #fff; border-color: transparent; }
 @keyframes ver-in { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
 @media (max-width: 559px) { .card.pr-set .set-acts .start-choice, .ch-row .set-acts .start-choice { flex: 1; } .start-choice .btn { flex: 1; justify-content: center; } }
