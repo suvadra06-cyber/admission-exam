@@ -158,14 +158,14 @@ function uniShort(k) { return UNIS[k]?.short || (k || '').toUpperCase(); }
 function dayText(t) { return t ? new Date(t).toLocaleDateString('bn-BD', { day: 'numeric', month: 'short' }) : ''; }
 function mtCard(m, wantEn, done) {
   // one start button; a tap shows English Version and Bangla Version, the same colour until one is tapped
-  const url = t => `practice.html?set=${encodeURIComponent(t.id)}`;
+  const url = t => `practice.html?set=${encodeURIComponent(t.id)}&go=1`;
   const main = m.en || m.bn;
   return h('div', { class: 'card exam-card' },
     h('div', {}, h('span', { class: 'badge' }, uniShort(m.uni)), h('span', { class: `badge ${m.ai ? 'live' : ''}` }, m.ai ? 'Disha AI' : 'মডেল টেস্ট')),
     h('h3', {}, /^Disha AI/.test(main.label) ? `${uniShort(m.uni)} ${main.label}` : (m.bn || main).label.replace(/\s*\(English\)$/, '')),
     h('div', { class: 'facts' }, m.at ? h('span', { class: 'badge' }, dayText(m.at)) : null,
       done ? h('a', { class: 'badge gray', href: 'me.html' }, `ফল: ${bnNum(fmtMarks(done.score))}/${bnNum(fmtMarks(done.full_marks))}`) : null),
-    h('div', { class: 'actions' }, startChoice(m.en && m.bn ? [{ label: 'English Version', href: url(m.en) }, { label: 'Bangla Version', href: url(m.bn) }] : [{ href: url(main) }], { label: done ? 'আবার দিন' : 'শুরু করুন' })));
+    h('div', { class: 'actions' }, startChoice(m.en && m.bn ? [{ label: 'ইংরেজি ভার্সন', href: url(m.en) }, { label: 'বাংলা ভার্সন', href: url(m.bn) }] : [{ href: url(main) }], { label: done ? 'আবার দিন' : 'শুরু করুন' })));
 }
 
 function examCard(e, a, fmt) {
@@ -235,7 +235,7 @@ async function suggestions(box, exams, byExam, progressP, setsP) {
   const bankEn = bank && wantEn && sets.find(s => s.id === bank.id + '-en');
   if (bank) items.push({ href: `practice.html?set=${encodeURIComponent((bankEn || bank).id)}`, tag: 'প্রশ্নব্যাংক', title: (bankEn || bank).label, why: `${uniShort(mu)}-এর বিগত প্রশ্ন, এখনো দেননি` });
   // 5. a full model test in the real pattern, made for them
-  if (mu) items.push({ href: `practice.html?mode=model&uni=${mu}`, tag: 'Disha AI Special Model Test', title: `${uniShort(mu)} পূর্ণ মডেল টেস্ট`, why: weak.length ? 'দুর্বল অধ্যায় আর নতুন প্রশ্ন মিলিয়ে' : 'আসল পরীক্ষার মতো' });
+  if (mu) items.push({ href: `practice.html?mode=model&uni=${mu}`, tag: 'Disha AI স্পেশাল মডেল টেস্ট', title: `${uniShort(mu)} পূর্ণ মডেল টেস্ট`, why: weak.length ? 'দুর্বল অধ্যায় আর নতুন প্রশ্ন মিলিয়ে' : 'আসল পরীক্ষার মতো' });
   // 6. the mistake notebook (wrong and skipped questions)
   if ((prog?.mistakes || 0) >= 5) items.push({ href: 'practice.html?mode=mistakes', tag: 'ভুলের খাতা', title: `${bnNum(prog.mistakes)}টি প্রশ্ন আবার`, why: 'ভুল ও বাদ দেওয়া প্রশ্ন' });
   // 7. teacher exams they haven't sat

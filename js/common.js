@@ -4,7 +4,7 @@ import { pushRow, pushResync, pushForget, installNudge, installNow, standalone }
 import { lang, setLang, startEnglish } from './lang.js';
 export { lang };
 startEnglish();
-export const APP_VERSION = '8.9.5';   // shown beside the name, so anyone can see which version the phone runs
+export const APP_VERSION = '8.9.6';   // shown beside the name, so anyone can see which version the phone runs
 
 export const configured = !SUPABASE_URL.startsWith('YOUR_');
 export const sb = globalThis.__MOCK_SB__ || (configured
@@ -250,7 +250,7 @@ export function logoMark(cls = 'logo') {
 
 // ---------------------------------------------------------------- light and dark
 // Kept in this browser only: light, dark, or auto (as the phone has it). Every page's head sets it before drawing.
-const THEMES = [['light', 'sun', 'লাইট'], ['dark', 'moon', 'ডার্ক'], ['auto', 'phone', 'ফোনের মতো']];
+const THEMES = [['light', 'sun', 'লাইট'], ['dark', 'moon', 'ডার্ক'], ['auto', 'phone', 'সিস্টেম']];
 const system = matchMedia('(prefers-color-scheme: dark)');
 export const theme = () => { try { return localStorage.getItem('othoi_theme') || 'auto'; } catch { return 'auto'; } };
 const isDark = () => document.documentElement.dataset.theme === 'dark';

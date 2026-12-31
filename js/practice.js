@@ -28,16 +28,17 @@ const twinOf = s => sets.find(x => x.id === `${s.id}-en`);
 const isTwin = s => s.id.endsWith('-en') && sets.some(x => `${x.id}-en` === s.id);
 // Two start buttons where a paper has an English twin: English Version first, Bangla Version beside it (no language switch).
 const bothStarts = (bn, en, go, cls = 'small') => [startChoice(en
-  ? [{ label: 'English Version', run: () => go(en) }, { label: 'Bangla Version', run: () => go(bn) }]
-  : [{ run: () => go(bn) }], { cls, label: en || !(bn.pattern?.lang === 'en' || bn.id.endsWith('-en')) ? 'পরীক্ষা দিন' : 'Start' })];
+  ? [{ label: 'ইংরেজি ভার্সন', run: () => go(en) }, { label: 'বাংলা ভার্সন', run: () => go(bn) }]
+  : [{ run: () => go(bn) }], { cls, label: 'পরীক্ষা দিন' })];
 const setsOf = uni => sets.filter(s => !isTwin(s) && (s.uni === uni || s.pattern?.also?.includes(uni)));
 // Past papers a student sees in the list: complete ones only. An incomplete paper (pattern.hide) stays in the bank for practice and model tests.
 const papersOf = uni => setsOf(uni).filter(s => !s.pattern?.hide);
 // The language of the paper on screen: its questions, numbers, buttons and result.
 let lang = 'bn';
-const tr = (bn, en) => (lang === 'en' ? en : bn);
-const num = n => (lang === 'en' ? String(n) : bnNum(n));
-const subj = s => (lang === 'en' ? SUBJECTS_EN : SUBJECTS)[s];
+// the app's own words follow the language picked in the menu, never the paper's version
+const tr = (bn, en) => (siteLang() === 'en' ? en : bn);
+const num = n => (siteLang() === 'en' ? String(n) : bnNum(n));
+const subj = s => (siteLang() === 'en' ? SUBJECTS_EN : SUBJECTS)[s];
 
 function shuffle(a) {
   a = a.slice();
@@ -70,7 +71,7 @@ function renderHome() {
   app.replaceChildren();
   const way = (cls, href, ic, t) => h('a', { class: `tile ${cls}`, href }, h('span', { class: 'ti' }, icon(ic)), h('b', {}, t));
   put(head('অনুশীলন'), h('a', { class: 'card mt-hero', href: 'practice.html?mode=model' }, h('span', { class: 'ti' }, icon('spark')),
-    h('span', { class: 'grow' }, h('b', {}, 'Disha AI Special Model Test')), icon('play')),
+    h('span', { class: 'grow' }, h('b', {}, 'Disha AI স্পেশাল মডেল টেস্ট')), icon('play')),
   h('div', { class: 'tiles' }, way('v', 'practice.html?mode=quick', 'bolt', 'দ্রুত পরীক্ষা'), way('m', 'practice.html?mode=chapter', 'list', 'অধ্যায়ভিত্তিক পরীক্ষা'),
     way('s', 'practice.html?mode=custom', 'sliders', 'নিজের মতো পরীক্ষা'), way('p', 'practice.html?mode=ai', 'spark', 'Disha AI প্রশ্নপত্র'),
     way('m', 'practice.html?mode=mistakes', 'notebook', 'ভুলের খাতা'), way('s', 'doubt.html', 'help', 'প্রশ্ন জিজ্ঞাসা')),
@@ -121,7 +122,7 @@ function setCard(s, own, key) {
   return h('div', { class: 'card pr-set' },
     h('div', { class: 'grow' }, h('b', {}, s.label), s.ai ? h('span', { class: 'badge ai' }, 'Disha AI') : null,
       h('div', { class: 'small muted' }, [mcq.length ? `${bnNum(answerCount(s, mcq))}টি MCQ` : '', wr.length ? `${bnNum(wr.length)}টি লিখিত` : '', done ? `দেখা হয়েছে ${bnNum(done)}টি` : ''].filter(Boolean).join(' · ')),
-      en ? h('span', { class: 'badge gray' }, 'English + বাংলা') : null),
+      en ? h('span', { class: 'badge gray' }, 'ইংরেজি + বাংলা') : null),
     h('div', { class: 'set-acts' },
       mcq.length ? h('button', { class: 'btn small ghost', onclick: () => { location.href = `practice.html?view=${encodeURIComponent(pick().id)}`; } }, icon('eye'), h('span', {}, 'প্রশ্ন দেখুন')) : null,
       ...(mcq.length ? bothStarts(s, en, t => startSet(t, key)) : []),
@@ -196,7 +197,7 @@ async function renderView(id) {
 
 // বাংলা / English: an English test shows each question's English version (questions with no English version are left out)
 // No language switch: every start offers the English Version first and the Bangla Version beside it.
-const langStarts = (run, cls = '', label = 'পরীক্ষা দিন') => [startChoice([['en', 'English Version'], ['bn', 'Bangla Version']]
+const langStarts = (run, cls = '', label = 'পরীক্ষা দিন') => [startChoice([['en', 'ইংরেজি ভার্সন'], ['bn', 'বাংলা ভার্সন']]
   .map(([l, t]) => ({ label: t, run: b => { pref.lang = l; keep(); run(b); } })), { cls, label })];
 // ---------------------------------------------------------------- chapter-wise exam: one chapter, its past questions, the most asked first
 async function renderChapter() {
@@ -244,7 +245,7 @@ async function renderUni(key) {
   app.replaceChildren();
   put(head(u.name, 'practice.html#bank', 'প্রশ্নব্যাংক'), factsOf(u), h('div', { class: 'ways flat uni-ways' }, h('a', { class: 'way', href: `practice.html?mode=quick&uni=${key}` }, 'দ্রুত পরীক্ষা'),
     h('a', { class: 'way', href: `practice.html?mode=custom&uni=${key}` }, 'নিজের মতো পরীক্ষা'), h('a', { class: 'way', href: `practice.html?mode=ai&uni=${key}` }, 'Disha AI প্রশ্নপত্র'),
-    h('a', { class: 'way', href: `practice.html?mode=model&uni=${key}` }, 'Disha AI Special Model Test')));
+    h('a', { class: 'way', href: `practice.html?mode=model&uni=${key}` }, 'Disha AI স্পেশাল মডেল টেস্ট')));
   if (!list.length) { put(h('div', { class: 'empty' }, h('p', {}, 'শীঘ্রই আসছে'))); return; }
   const box = h('div', { class: 'list' }, h('div', { class: 'center' }, h('span', { class: 'spin' }))); put(box);
   const qs = await setQuestions(list);
@@ -304,7 +305,12 @@ async function renderShared(id) {
   put(head(s.label, `practice.html?uni=${key}`), h('div', { class: 'card center join-card' }, h('span', { class: 'badge' }, u.short), h('h2', {}, s.label),
     box));
   const qs = await setQuestions([s]).catch(() => []), mcq = qs.filter(q => !q.w && q.a != null);
-  box.replaceChildren(h('p', { class: 'muted' }, `${bnNum(answerCount(s, mcq))}টি MCQ`), mcq.length ? h('div', { class: 'row', style: 'justify-content:center;gap:8px' }, ...bothStarts(s, en, t => startSet(t, key), 'big'), shareBtn(en || s)) : null);
+  // the link already names a version (…-en is English), so this page never asks for it again;
+  // from a card's English Version / Bangla Version button (go=1) the test starts straight away
+  const run = () => startSet(s0, key);
+  box.replaceChildren(h('p', { class: 'muted' }, `${bnNum(answerCount(s, mcq))}টি MCQ · ${s0 === s ? 'বাংলা ভার্সন' : 'ইংরেজি ভার্সন'}`), mcq.length ? h('div', { class: 'row', style: 'justify-content:center;gap:8px' },
+    h('button', { class: 'btn big', onclick: run }, icon('play'), h('span', {}, 'পরীক্ষা দিন')), shareBtn(s0)) : null);
+  if (mcq.length && qparam('go')) run();
 }
 
 // Written past questions: read, solve on paper, then open the solution.
@@ -419,8 +425,8 @@ async function renderCustom(uni, chapters = []) {
     subs.forEach(s => { rooms[s].textContent = `/ ${bnNum(poolOf(s).length)}`; });
     const bad = gap !== 0 || !!short || subs.some(s => !Number.isInteger(want[s] || 0) || want[s] < 0);
     info.className = `cu-sum${bad ? ' bad' : ''}`;
-    info.replaceChildren(h('b', {}, `${bnNum(sum)}/${bnNum(pref.size)}`), h('span', {}, gap > 0 ? `Invalid input: আরও ${bnNum(gap)}টি প্রশ্ন লাগবে` : gap < 0 ? `Invalid input: ${bnNum(-gap)}টি বেশি হয়েছে`
-      : short ? `Invalid input: ${SUBJECTS[short]} বিষয়ে আছে ${bnNum(poolOf(short).length)}টি` : 'ঠিক আছে'));
+    info.replaceChildren(h('b', {}, `${bnNum(sum)}/${bnNum(pref.size)}`), h('span', {}, gap > 0 ? `আরও ${bnNum(gap)}টি প্রশ্ন লাগবে` : gap < 0 ? `${bnNum(-gap)}টি বেশি হয়েছে`
+      : short ? `${SUBJECTS[short]} বিষয়ে আছে ${bnNum(poolOf(short).length)}টি` : 'ঠিক আছে'));
     return !bad;
   };
   const rows = subs.map(s => {
@@ -537,7 +543,7 @@ function buildModel(u, subs, own, all, weak) {
 }
 async function renderModel(uni) {
   const mine = ++turn;
-  app.replaceChildren(); put(head('Disha AI Special Model Test', 'practice.html'));
+  app.replaceChildren(); put(head('Disha AI স্পেশাল মডেল টেস্ট', 'practice.html'));
   const wait = h('div', { class: 'center' }, h('span', { class: 'spin' })); put(wait);
   const prog = await myProgress();
   if (mine !== turn) return;
@@ -563,7 +569,7 @@ async function renderModel(uni) {
     start.disabled = false;
     if (questions) startTest({ title: `${u.short}: Disha AI Special Model Test`, questions, uni, kind: 'model', lang: en ? 'en' : 'bn', rule: ruleOf(u, questions.length) });
   };
-  const starts = startChoice([{ label: 'English Version', run: b => go(true, b) }, { label: 'Bangla Version', run: b => go(false, b) }], { cls: 'big', label: 'পরীক্ষা দিন' });
+  const starts = startChoice([{ label: 'ইংরেজি ভার্সন', run: b => go(true, b) }, { label: 'বাংলা ভার্সন', run: b => go(false, b) }], { cls: 'big', label: 'পরীক্ষা দিন' });
   const again = h('button', { class: 'btn ghost', onclick: () => { built = buildModel(u, subs, own, all, weak); paint(); } }, 'বদলে নতুন');
   put(h('div', { class: 'card pr-panel' },
     uniPick(uni, renderModel), factsOf(u), optPick(u, () => renderModel(uni)), box, h('div', { class: 'actions' }, again, starts)));
@@ -684,7 +690,9 @@ async function finishTest(auto) {
   renderResult(r);
   const payload = { title: r.title, uni: r.uni, kind: r.kind, set: r.set, mark: r.mark, neg: r.neg, ...(r.wt ? { wt: r.wt } : {}),
     answers: r.qs.filter(q => !String(q.id).startsWith('ai')).map(q => ({ id: q.id, c: r.answers[q.n] ?? null })),
-    ai: r.qs.filter(q => String(q.id).startsWith('ai')).map(q => ({ s: q.s, ch: q.ch, ok: r.answers[q.n] == null ? null : r.answers[q.n] === q.a })) };
+    ai: r.qs.filter(q => String(q.id).startsWith('ai')).map(q => ({ s: q.s, ch: q.ch, ok: r.answers[q.n] == null ? null : r.answers[q.n] === q.a })),
+    // the Disha AI questions' own text, so the owner can open this answer sheet later
+    aiq: r.qs.filter(q => String(q.id).startsWith('ai')).map(q => ({ s: q.s, ch: q.ch, q: q.q, o: q.o, a: q.a, c: r.answers[q.n] ?? null, e: q.x || null })) };
   // kept on the phone until the account has it, so a failed save is not lost
   save(UNSENT, { user: user.id, p: payload });
   const saved = await sendResult(payload);

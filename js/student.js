@@ -2,7 +2,8 @@
 // remarks sent to them and what they reported. From here the owner can write to them, give premium,
 // let them sit an exam again, or save their marks as a spreadsheet.
 import { sb, configured, $, h, getUser, getProfile, renderTopbar, signIn, googleIcon, notConfiguredBox,
-  toast, errText, ROLE_NAME, isAdmin, bnNum, ask, sheet, fmtMarks, qparam, icon, saveCsv, ACT_WORD, timeAgo } from './common.js';
+  toast, errText, ROLE_NAME, isAdmin, bnNum, ask, sheet, fmtMarks, qparam, icon, saveCsv, ACT_WORD, timeAgo, labelsFor } from './common.js';
+import { mathEl } from './math.js';
 
 const app = $('#app');
 const when = t => t ? new Date(t).toLocaleString('bn-BD', { day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' }) : '';
@@ -78,9 +79,9 @@ async function draw() {
       } }, 'আবার দিতে দিন'))) : [h('p', { class: 'muted', style: 'margin:0' }, 'এখনো কোনো পরীক্ষা দেয়নি।')]));
 
   const practice = h('div', { class: 'card' }, h('h2', {}, 'অনুশীলনগুলো'),
-    ...(d.practice.length ? d.practice.slice(0, 60).map(x => h('div', { class: 'stu-row' },
+    ...(d.practice.length ? d.practice.slice(0, 60).map(x => h('div', { class: 'stu-row', style: x.id ? 'cursor:pointer' : null, role: x.id ? 'button' : null, onclick: x.id ? () => openSheet(x.id) : null },
       h('div', { class: 'grow' }, h('b', {}, x.title), h('div', { class: 'small muted' }, `${when(x.at)} · সঠিক ${bnNum(x.right ?? 0)} · ভুল ${bnNum(x.wrong ?? 0)} · বাকি ${bnNum(x.skip ?? 0)}`)),
-      h('span', { class: 'sc' }, marks(x.score, x.full_marks)))) : [h('p', { class: 'muted', style: 'margin:0' }, 'এখনো অনুশীলন করেনি।')]),
+      h('span', { class: 'sc' }, marks(x.score, x.full_marks)), x.id ? h('span', { class: 'btn small ghost' }, icon('eye'), h('span', {}, 'উত্তরপত্র')) : null)) : [h('p', { class: 'muted', style: 'margin:0' }, 'এখনো অনুশীলন করেনি।')]),
     d.practice.length > 60 ? h('p', { class: 'small muted' }, `আরও ${bnNum(d.practice.length - 60)}টি CSV ফাইলে আছে।`) : null);
 
   const remarks = h('div', { class: 'card' }, h('h2', {}, 'পাঠানো মন্তব্য'),
@@ -114,3 +115,25 @@ function remark(p) {
 }
 
 main().catch(e => app.replaceChildren(h('div', { class: 'card warn' }, errText(e))));
+
+// One practice test's answer sheet: every question, the student's bubble, the right answer.
+async function openSheet(id) {
+  const body = h('div', { class: 'center' }, h('span', { class: 'spin' }));
+  sheet(h('div', {}, body), { wide: true });
+  const { data: d, error } = await sb.rpc('ex_owner_practice_sheet', { p_id: id });
+  if (error) { body.replaceChildren(h('div', { class: 'card warn' }, errText(error))); return; }
+  const L = labelsFor('bn');
+  const kind = q => q.c == null ? 'skip' : q.c === q.a ? 'right' : 'wrong';
+  const n = { right: 0, wrong: 0, skip: 0 }; d.qs.forEach(q => n[kind(q)]++);
+  body.className = '';
+  body.replaceChildren(
+    h('h3', {}, d.title), h('p', { class: 'small muted' }, `${d.name || ''} · ${when(d.at)} · ${marks(d.score, d.full_marks)}`),
+    h('p', { class: 'small' }, `সঠিক ${bnNum(d.right)} · ভুল ${bnNum(d.wrong)} · বাকি ${bnNum(d.skip)}`),
+    d.rebuilt ? h('p', { class: 'card notice small' }, d.qs.length ? `এটি আগের অনুশীলন, তাই উত্তরপত্র পুরো রাখা ছিল না। যে ${bnNum(d.qs.length)}টি প্রশ্নের উত্তর খুঁজে পাওয়া গেছে, সেগুলো দেখানো হলো।` : 'এটি আগের অনুশীলন, এর উত্তরপত্র রাখা ছিল না। এখন থেকে নতুন অনুশীলনের পুরো উত্তরপত্র দেখা যাবে।') : null,
+    ...d.qs.map((q, i) => { const k = kind(q); return h('div', { class: 'qcard locked pr-ans', dataset: { kind: k } },
+      h('div', { class: 'qtop' }, h('span', { class: 'qnum' }, `${bnNum(i + 1)}.`), h('div', { class: 'qtext' }, mathEl('div', { class: 'qbody' }, q.body || ''), q.img ? h('img', { class: 'qimg', src: q.img, alt: '' }) : null),
+        h('span', { class: `badge ${k === 'right' ? 'good' : k === 'wrong' ? 'bad' : 'gray'}` }, k === 'right' ? 'সঠিক' : k === 'wrong' ? 'ভুল' : 'বাদ')),
+      h('div', { class: 'opts' }, ...(q.options || []).map((o, j) => h('div', { class: ['opt', j === q.a ? 'is-correct' : '', j === q.c && j !== q.a ? 'is-wrong' : ''].join(' ') },
+        h('span', { class: ['bubble', j === q.c ? 'filled' : '', j === q.a ? 'correct' : '', j === q.c && j !== q.a ? 'wrong' : ''].join(' ') }, L[j]), mathEl('span', {}, o || '')))),
+      q.ex ? mathEl('div', { class: 'small pr-sol' }, q.ex) : null); }));
+}
