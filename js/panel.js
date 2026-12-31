@@ -4,11 +4,12 @@ import { sb, configured, $, h, getUser, getProfile, renderTopbar, signIn, google
 import { mathEl } from './math.js';
 import { T, reasonName, chapterName } from './qtools.js';
 import { SUBJECTS } from './syllabus.js';
+import { questionsByIds } from './bank.js';
 
 const app = $('#app');
 const me = { profile: null, owner: false };
 const TABS = [
-  ['overview', 'সারাংশ'], ['activity', 'কার্যকলাপ'], ['users', 'মানুষ'], ['reports', 'রিপোর্ট'], ['qreports', T('প্রশ্নে ভুল', 'Question reports')], ['requests', 'অনুরোধ'],
+  ['overview', 'সারাংশ'], ['live', 'লাইভ'], ['activity', 'কার্যকলাপ'], ['users', 'মানুষ'], ['reports', 'রিপোর্ট'], ['qreports', T('প্রশ্নে ভুল', 'Question reports')], ['requests', 'অনুরোধ'],
   ['exams', 'পরীক্ষা'], ['marks', 'নম্বর'], ['notices', 'নোটিশ'], ['ai', 'AI'], ['settings', 'সেটিংস'], ['log', 'কার্যলিপি'],
 ];
 
@@ -84,6 +85,43 @@ async function overview() {
       tile(o.finished, 'জমা উত্তরপত্র', null),
       tile(o.today, 'গত ২৪ ঘণ্টায় শুরু', null)),
     h('p', { class: 'small muted' }, o.needs_approval ? 'নতুন পরীক্ষকের অনুমোদন লাগে।' : 'নতুন পরীক্ষক সাথে সাথে অনুমোদিত হয়।'));
+}
+
+// ---------------------------------------------------------------- live: who is sitting a test right now, every tick, with their clock
+const LETTERS = ['A', 'B', 'C', 'D', 'E'];
+const keyCache = new Map();
+async function live() {
+  const box = h('div', {}), note = h('p', { class: 'small muted' }, 'প্রতি ৫ সেকেন্ডে নতুন করে আসে। সবুজ সঠিক, লাল ভুল, ধূসর এখনো দেয়নি।');
+  let timer = null, clock = null;
+  const clockText = d => { const s = Math.max(0, Math.floor((new Date(d) - Date.now()) / 1000)); return `${bnNum(String(Math.floor(s / 60)).padStart(2, '0'))}:${bnNum(String(s % 60).padStart(2, '0'))}`; };
+  const load = async () => {
+    if (!box.isConnected && timer) { clearInterval(timer); clearInterval(clock); return; }
+    const rows = await rpc('ex_live_list') || [];
+    // answer keys for practice papers (bank questions), fetched once per question
+    const need = [...new Set(rows.flatMap(r => r.qids || []))].filter(id => !keyCache.has(id) && /^[0-9a-f-]{36}$/.test(id));
+    if (need.length) (await questionsByIds(need).catch(() => [])).forEach(q => keyCache.set(String(q.id), q.a));
+    box.replaceChildren(...(rows.length ? rows.map(r => {
+      let cells;
+      if (r.src === 'practice') {
+        cells = (r.qids || []).map((id, i) => { const c = r.answers?.[i + 1], a = keyCache.get(id); return { n: i + 1, c, ok: c == null || a == null ? null : c === a }; });
+      } else {
+        const by = new Map((r.ticks || []).map(t => [t.n, t]));
+        cells = Array.from({ length: Math.max(r.total || 0, ...[...by.keys()]) }, (_, i) => { const t = by.get(i + 1); return { n: i + 1, c: t?.c, ok: t ? t.ok : null }; });
+      }
+      const done = cells.filter(x => x.c != null), right = done.filter(x => x.ok === true).length, wrong = done.filter(x => x.ok === false).length;
+      return h('div', { class: 'card live-card' },
+        h('div', { class: 'row', style: 'align-items:center;gap:8px;margin:0' },
+          r.user_id && !String(r.name).startsWith('অতিথি') ? h('a', { class: 'grow', href: `student.html?id=${r.user_id}` }, h('b', {}, r.name || 'শিক্ষার্থী')) : h('b', { class: 'grow' }, r.name || 'অতিথি'),
+          h('span', { class: 'badge live-clock', dataset: { d: r.deadline } }, clockText(r.deadline))),
+        h('div', { class: 'small muted' }, `${r.title} · ${r.src === 'exam' ? 'পরীক্ষা' : 'অনুশীলন'} · শেষ টিক ${timeAgo(r.updated_at)}`),
+        h('div', { class: 'small' }, `দিয়েছে ${bnNum(done.length)}/${bnNum(cells.length)} · সঠিক ${bnNum(right)} · ভুল ${bnNum(wrong)}`),
+        h('div', { class: 'live-grid' }, ...cells.map(x => h('span', { class: `lv${x.c == null ? '' : x.ok === true ? ' ok' : x.ok === false ? ' no' : ' on'}`, title: `${x.n}` }, h('i', {}, bnNum(x.n)), x.c != null ? h('b', {}, LETTERS[x.c] || '?') : null))));
+    }) : [h('div', { class: 'card muted' }, 'এখন কেউ পরীক্ষা দিচ্ছে না।')]));
+  };
+  await load();
+  timer = setInterval(() => load().catch(() => {}), 5000);
+  clock = setInterval(() => { if (!box.isConnected) { clearInterval(clock); clearInterval(timer); return; } box.querySelectorAll('.live-clock').forEach(b => { b.textContent = clockText(b.dataset.d); }); }, 1000);
+  return h('div', {}, note, box);
 }
 
 // ---------------------------------------------------------------- people
@@ -452,7 +490,7 @@ async function marks() {
   const search = h('input', { type: 'search', placeholder: 'নাম বা ইমেইল' }), list = h('div', { class: 'card' });
   const load = async () => {
     const rows = await rpc('ex_admin_marks', { p_search: search.value.trim() || null });
-    list.replaceChildren(...(rows.length ? rows.map(r => h('div', { class: 'topic' }, h('span', { class: 'grow' }, h('b', {}, r.name || r.email), h('div', { class: 'small muted' }, `${r.title} · ${when(r.at)}`)), h('span', { class: `badge ${r.kind === 'exam' ? '' : 'gray'}` }, r.kind === 'exam' ? 'পরীক্ষা' : 'অনুশীলন'), h('b', {}, bnNum(Number(r.score)) + (r.full_marks ? `/${bnNum(Number(r.full_marks))}` : '')))) : [h('p', { class: 'muted' }, 'এখনো কিছু নেই।')]));
+    list.replaceChildren(...(rows.length ? rows.map(r => h('div', { class: 'topic' }, h('span', { class: 'grow' }, r.user_id ? h('a', { href: `student.html?id=${r.user_id}` }, h('b', {}, r.name || r.email)) : h('b', {}, r.name || r.email), h('div', { class: 'small muted' }, `${r.title} · ${when(r.at)}`)), h('span', { class: `badge ${r.kind === 'exam' ? '' : 'gray'}` }, r.kind === 'exam' ? 'পরীক্ষা' : 'অনুশীলন'), h('b', {}, bnNum(Number(r.score)) + (r.full_marks ? `/${bnNum(Number(r.full_marks))}` : '')))) : [h('p', { class: 'muted' }, 'এখনো কিছু নেই।')]));
   };
   let t; search.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => load().catch(e => toast(errText(e), 'bad')), 300); });
   await load();
@@ -542,6 +580,6 @@ async function qreports() {
   return h('div', {}, h('div', { class: 'row', style: 'margin-bottom:12px;align-items:center' }, seg), list);
 }
 
-const VIEWS = { overview, users, requests, reports, qreports, exams, marks, notices, ai, activity, settings, log };
+const VIEWS = { overview, live, users, requests, reports, qreports, exams, marks, notices, ai, activity, settings, log };
 
 main().catch(e => { app.innerHTML = ''; app.append(h('div', { class: 'card warn' }, errText(e))); });

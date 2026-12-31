@@ -603,6 +603,7 @@ function startTest({ title, questions, uni = null, kind, set = null, ai = false,
   test = { v: 2, user: user.id, title, uni, kind, set, ai, lang: l, qs: questions.map((q, i) => ({ ...q, svg: undefined, n: i + 1 })), answers: {}, mark: rule.mark, neg: rule.neg, wt, deadline: Date.now() + rule.min * 60_000 };
   // the paper is stored once; each tap stores only the answers (CUR_A), so tapping stays quick on slow phones
   localStorage.removeItem(CUR_A);
+  liveSend(true);
   if (!save(CUR, test)) toast(tr('ফোনের জায়গা কম, পরীক্ষা বন্ধ হলে আবার খোলা যাবে না।', 'Phone storage is full: this test cannot be resumed if closed.'), 'bad');
   renderTest();
 }
@@ -641,8 +642,16 @@ function choose(q, i) {
   if (!test) return;
   if (test.answers[q.n] != null) { toast(tr('এই উত্তর লক হয়ে গেছে।', 'This answer is locked.')); return; }
   if (Date.now() >= test.deadline) { finishTest(true); return; }
-  test.answers[q.n] = i; save(CUR_A, { at: test.deadline, a: test.answers }); refreshQ(q); refreshCount();
+  test.answers[q.n] = i; save(CUR_A, { at: test.deadline, a: test.answers }); refreshQ(q); refreshCount(); liveSoon();
 }
+// Owner/admin live view: the paper once at the start, then the ticks (a second after the last tap). Best effort: a failed send changes nothing for the student.
+let liveTimer = null;
+function liveSend(full) {
+  if (!test) return;
+  const p = full ? { title: test.title, kind: test.kind, set: test.set, qids: test.qs.map(q => String(q.id)), answers: test.answers, deadline: new Date(test.deadline).toISOString() } : { answers: test.answers };
+  sb.rpc('ex_live_put', { p }).then(() => {}, () => {});
+}
+const liveSoon = () => { clearTimeout(liveTimer); liveTimer = setTimeout(() => liveSend(false), 1000); };
 function refreshQ(q) {
   const c = test.answers[q.n], el = document.getElementById(`q-${q.n}`), on = c != null;
   el.classList.toggle('locked', on);
@@ -659,7 +668,7 @@ function tick() {
 
 async function finishTest(auto) {
   if (!test) return;
-  const r = test; test = null; stopTimer();
+  const r = test; test = null; stopTimer(); clearTimeout(liveTimer); sb.rpc('ex_live_done').then(() => {}, () => {});
   localStorage.removeItem(CUR); localStorage.removeItem(CUR_A);
   document.body.classList.remove('in-exam'); renderTopbar(user, profile);
   if (auto) toast(tr('সময় শেষ।', 'Time is up.'));
@@ -748,7 +757,7 @@ async function main() {
   if (cur && curA?.at === cur.deadline) cur.answers = curA.a || cur.answers;
   if (unsent?.user === user.id) sendResult(unsent.p).catch(() => {});
   [sets, seen] = await Promise.all([bankSets().catch(e => { toast(errText(e), 'bad'); return []; }), seenMap().catch(() => new Map())]);
-  if (cur?.v === 2 && cur.user === user.id) { test = cur; if (Date.now() >= cur.deadline) return finishTest(true); return renderTest(); }
+  if (cur?.v === 2 && cur.user === user.id) { test = cur; if (Date.now() >= cur.deadline) return finishTest(true); liveSend(true); return renderTest(); }
   const mode = qparam('mode'), uni = qparam('uni');
   if (mode === 'quick') return renderQuick(uni);
   if (mode === 'chapter') return renderChapter();

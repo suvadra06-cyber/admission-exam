@@ -853,3 +853,11 @@ html[data-theme=dark] .auth-tile { background: var(--surface); }
 .card.ch-row { scroll-margin-top: calc(70px + var(--safe-t)); }
 .doubt-pics { display: flex; flex-wrap: wrap; gap: 8px; } .doubt-pic { display: flex; flex-direction: column; align-items: center; gap: 2px; } .doubt-pic img { max-height: 110px; width: auto; }
 .doubt-item + .doubt-item { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); } .doubt-n { font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+/* admin live view: one cell per question, the chosen letter under its number */
+.live-card { display: grid; gap: 6px; }
+.live-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(34px, 1fr)); gap: 4px; margin-top: 4px; }
+.live-grid .lv { display: grid; place-items: center; min-height: 38px; border-radius: 8px; background: var(--surface-2); color: var(--muted); font-size: 11px; line-height: 1.1; }
+.live-grid .lv b { font-size: 13px; color: var(--ink); }
+.live-grid .lv.on { background: var(--brand); color: #fff; } .live-grid .lv.on b { color: #fff; }
+.live-grid .lv.ok { background: #1f9d55; color: #fff; } .live-grid .lv.ok b { color: #fff; }
+.live-grid .lv.no { background: #d64545; color: #fff; } .live-grid .lv.no b { color: #fff; }
