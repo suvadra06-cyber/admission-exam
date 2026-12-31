@@ -159,18 +159,19 @@ async function main() {
   app.replaceChildren();
   if (!user) { app.append(h('div', { class: 'card center join-card gate' }, icon('chart'), h('h1', {}, 'অগ্রগতি'), h('button', { class: 'btn big gbtn', onclick: () => signIn() }, googleIcon(), 'Google দিয়ে চালিয়ে যান'))); return; }
   app.append(profileCard(user, profile));
-  if (isExaminer(profile)) return;   // teachers see their profile here; progress, remarks and the leaderboard are for students
+  // teachers see their profile and the leaderboard here; progress and remarks are a student's own
+  const TABS_HERE = isExaminer(profile) ? TABS.filter(x => x[0] === 'board') : TABS;
   const tabs = h('div', { class: 'tabs' }), box = h('div', {});
   app.append(tabs, box);
   let turn = 0;
   const open = async k => {
-    const t = ++turn, tab = TABS.find(x => x[0] === k) || TABS[0], into = h('div', {});
+    const t = ++turn, tab = TABS_HERE.find(x => x[0] === k) || TABS_HERE[0], into = h('div', {});
     $$('.tab', tabs).forEach(b => b.classList.toggle('on', b.dataset.k === tab[0]));
     box.replaceChildren(h('div', { class: 'center', style: 'padding:40px' }, h('span', { class: 'spin' })));
     try { await tab[2](into); } catch (e) { into.append(h('div', { class: 'card warn' }, errText(e))); }
     if (t === turn) box.replaceChildren(into);
   };
-  tabs.append(...TABS.map(([k, t]) => h('button', { class: 'tab', dataset: { k }, onclick: () => { history.replaceState(null, '', `#${k}`); open(k); } }, t)));
+  tabs.append(...TABS_HERE.map(([k, t]) => h('button', { class: 'tab', dataset: { k }, onclick: () => { history.replaceState(null, '', `#${k}`); open(k); } }, t)));
   window.addEventListener('hashchange', () => open(location.hash.slice(1)));
   open(location.hash.slice(1));
 }
