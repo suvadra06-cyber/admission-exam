@@ -1,0 +1,1709 @@
+{
+ "set": {
+  "id": "jnu-final-2627-en",
+  "uni": "jnu",
+  "unit": "A",
+  "year": 2027,
+  "label": "JnU A Unit Final Model Test 2026-27 (English)",
+  "source": "Nirnayok",
+  "origin": "past",
+  "live": true,
+  "pattern": {
+   "mark": 0.75,
+   "neg": 0.25,
+   "min": 60,
+   "of": 96,
+   "must": [
+    "phy",
+    "chem"
+   ],
+   "choose": 1,
+   "from": [
+    "math",
+    "bio"
+   ],
+   "lang": "en"
+  }
+ },
+ "questions": [
+  {
+   "subject": "phy",
+   "chapter": "p1-9",
+   "body": "If the intensity of sound is doubled, by how much will the intensity level increase?",
+   "options": [
+    "2 db",
+    "3 db",
+    "4 db",
+    "8 db"
+   ],
+   "answer": 1,
+   "source": "agri-syl-1415"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-5",
+   "body": "By which of the following rules can the direction of an induced current be found?",
+   "options": [
+    "Fleming's left-hand rule",
+    "Fleming's right-hand rule",
+    "Lenz's law",
+    "Faraday's law"
+   ],
+   "answer": 3,
+   "source": "agri-syl-1617"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-10",
+   "body": "Which is a basic logic gate?",
+   "options": [
+    "NAND",
+    "NOR",
+    "AND",
+    "XOR"
+   ],
+   "answer": 2,
+   "source": "agri-sau-1718"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-6",
+   "body": "If the mean distance of the Earth from the Sun increases, what happens to the length of the solar year?",
+   "options": [
+    "It stays the same",
+    "become infinite",
+    "Increase",
+    "It decreases"
+   ],
+   "answer": 2,
+   "source": "med-mix"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "body": "If the momentum of a body of mass 100kg is 200kg $\\mathrm{ms^{-1}}$, its kinetic energy is-",
+   "options": [
+    "150J",
+    "200J",
+    "230J",
+    "180J"
+   ],
+   "answer": 1,
+   "source": "agri-cvasu-1516"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-3",
+   "body": "A coconut weighing 3Ibs falls straight down from a tree. If it takes 1sec, what is the height of the tree?",
+   "options": [
+    "15ft",
+    "45 ft",
+    "16 ft",
+    "29.4 ft"
+   ],
+   "answer": 2,
+   "source": "agri-bau-1213"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-7",
+   "body": "Which wave cannot be polarized?",
+   "options": [
+    "X-rays",
+    "Sound waves",
+    "Radio waves",
+    "Ordinary light"
+   ],
+   "answer": 1,
+   "source": "gst-a-2526"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-6",
+   "body": "If the refractive index of an equilateral prism is $\\sqrt{2}$, what is the angle of minimum deviation?",
+   "options": [
+    "30°",
+    "45°",
+    "60°",
+    "75°"
+   ],
+   "answer": 0,
+   "source": "agri-bau-1415"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-1",
+   "body": "One nanometre equals how many metres?",
+   "options": [
+    "$\\mathrm{10^{-8}m}$",
+    "$\\mathrm{10^{-7}m}$",
+    "$\\mathrm{10^{-14}m}$",
+    "$\\mathrm{10^{-9}m}$"
+   ],
+   "answer": 3,
+   "source": "agri-cvasu-1617"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-9",
+   "body": "The frequency of a seconds pendulum will be -",
+   "options": [
+    "0.5Hz",
+    "1Hz",
+    "15Hz",
+    "2Hz"
+   ],
+   "answer": 0,
+   "source": "agri-sau-1718"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-2",
+   "body": "What is the magnitude of the vector $3\\hat i-4\\hat j+12\\hat k$?",
+   "options": [
+    "$8$",
+    "$11$",
+    "$13$",
+    "$18$"
+   ],
+   "answer": 2,
+   "source": "ju-a-1920"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-2",
+   "body": "If two vectors of 10 N and 6 N act at a point at the same time at an angle of 60°, what is the magnitude of their resultant?",
+   "options": [
+    "13N",
+    "14N",
+    "24N",
+    "34N"
+   ],
+   "answer": 1,
+   "source": "agri-bau-1516"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-8",
+   "body": "A and B are two simple pendulums. The length of pendulum A is four times the length of pendulum B. If the time period of pendulum B is 1.5 seconds, what is the time period of pendulum A?",
+   "options": [
+    "1 sec",
+    "2 sec",
+    "3 sec",
+    "4 sec"
+   ],
+   "answer": 2,
+   "source": "agri-syl-1617"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-6",
+   "body": "The range of a rifle is 100 metres. If the moon's gravity is 1/6 of the earth's, the range of the rifle on the moon's surface under the same conditions will be-",
+   "options": [
+    "600 m",
+    "900 m",
+    "400 m",
+    "300 m"
+   ],
+   "answer": 0,
+   "source": "agri-cvasu-1314"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "A faulty thermometer reads 5°C at the ice point and 99°C at the steam point. When it reads 52°C, what is the temperature on the Fahrenheit scale?",
+   "options": [
+    "132°F",
+    "122°F",
+    "302°F",
+    "322°F"
+   ],
+   "answer": 1,
+   "source": "agri-g-2021"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-3",
+   "body": "The resistance of a conductor is 25 Ω. How much heat is produced if a current of 1 A flows through it for 5 minutes?",
+   "options": [
+    "450 cal",
+    "900 cal",
+    "1800 cal",
+    "2700 cal"
+   ],
+   "answer": 2,
+   "source": "agri-g-1920"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "Two forces are able to hold a heavy body at rest in the air. If one of the forces is horizontal and the other makes an angle of $30^\\circ$ with the vertical, what will the ratio of the two forces be?",
+   "options": [
+    "$1:2$",
+    "$\\sqrt3:2$",
+    "$4:3$",
+    "$2:\\sqrt3$"
+   ],
+   "answer": 0,
+   "explanation": "In the horizontal direction $F_1=F_2\\sin30^\\circ$\n$F_1:F_2=1:2$",
+   "source": "buet-pre-2425"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-9",
+   "body": "The distance between a node and the next antinode-",
+   "options": [
+    "λ",
+    "λ/2",
+    "λ/4",
+    "2λ"
+   ],
+   "answer": 2,
+   "source": "agri-cvasu-1718"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-6",
+   "body": "If the angle of a prism is 60° and its minimum deviation is 30°, what is its refractive index?",
+   "options": [
+    "2.26",
+    "3.21",
+    "1.41",
+    "5.25"
+   ],
+   "answer": 2,
+   "source": "agri-sau-1114"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-7",
+   "body": "If the lateral strain of a wire is 0.0024 for a longitudinal strain of 0.01, what is the Poisson's ratio of its material?",
+   "options": [
+    "0.34",
+    "0.69",
+    "0.43",
+    "0.24"
+   ],
+   "answer": 3,
+   "source": "agri-sau-1213"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-8",
+   "body": "The total energy of a particle is three times its rest energy. Find its speed.",
+   "options": [
+    "2.78 X $10^{8}$ cm/sec",
+    "8.4 X $10^{8}$ cm/sec",
+    "3.0 X $10^{8}$ cm/sec",
+    "2.83 X $10^{8}$ cm/sec"
+   ],
+   "answer": 3,
+   "source": "agri-sau-1314"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-9",
+   "body": "What is the alpha particle emitted by a radioactive element?",
+   "options": [
+    "Helium nucleus",
+    "Hydrogen nucleus",
+    "Lithium nucleus",
+    "Boron nucleus"
+   ],
+   "answer": 0,
+   "source": "med-mix"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-10",
+   "body": "When the emitter/base junction of a transistor is reverse-biased, the current in the collector -",
+   "options": [
+    "Reverses",
+    "Increases",
+    "Decreases",
+    "Stops"
+   ],
+   "answer": 1,
+   "source": "agri-cvasu-1415"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-10",
+   "body": "Some dry air at normal temperature and pressure is compressed at constant temperature to half its volume. What will the final pressure be?",
+   "options": [
+    "$2.02\\times 10^{2}$ $\\mathrm{Nm^{-2}}$",
+    "$2.02\\times 10^{3}$ $\\mathrm{Nm^{-2}}$",
+    "$2.02\\times 10^{4}$ $\\mathrm{Nm^{-2}}$",
+    "$2.02\\times 10^{5}$ $\\mathrm{Nm^{-2}}$"
+   ],
+   "answer": 3,
+   "source": "agri-bau-1314"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-2",
+   "body": "In a p-n junction the current is 600 mA at a potential difference of 2V and 900 mA at 2.3 V. What is the dynamic resistance?",
+   "options": [
+    "1.0 Ω",
+    "2.0 Ω",
+    "3.0 Ω",
+    "5.0 Ω"
+   ],
+   "answer": 0,
+   "source": "agri-syl-1617"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "body": "If a crane lifts a load of mass 220 kg at a constant velocity of 0.1 m s$^{-1}$, the power applied is ($g=9.8$ m s$^{-2}$)-",
+   "options": [
+    "200.8 W",
+    "215.6 W",
+    "245 W",
+    "196 W"
+   ],
+   "answer": 1,
+   "explanation": "$P=mgv=220\\times9.8\\times0.1=215.6$ W",
+   "source": "med-2526"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "An electron moves around the nucleus in a circular path of radius 0.53 x $10^{-10}$ m. What is the angular velocity of the electron?",
+   "options": [
+    "3.0 × $10^{15}$ $\\mathrm{rads^{-1}}$",
+    "4.13 × $10^{16}$ $\\mathrm{rads^{-1}}$",
+    "4.25 × $10^{16}$ $\\mathrm{rads^{-1}}$",
+    "5.25 × $10^{16}$ $\\mathrm{rads^{-1}}$"
+   ],
+   "answer": 1,
+   "source": "agri-bau-1718"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-11",
+   "body": "Who discovered the black hole?",
+   "options": [
+    "Scientist Wheeler",
+    "Scientist Stephen Hawking",
+    "Scientist Daimler",
+    "Scientist Newton"
+   ],
+   "answer": 0,
+   "source": "agri-bau-1114"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "If a force of $2$ newton acts for $6$ seconds on a body of mass $6\\,\\text{kg}$ at rest, how much will its velocity change?",
+   "options": [
+    "$4.0\\,\\text{ms}^{-1}$",
+    "$2.0\\,\\text{ms}^{-1}$",
+    "$0.5\\,\\text{ms}^{-1}$",
+    "$8.0\\,\\text{ms}^{-1}$"
+   ],
+   "answer": 1,
+   "explanation": "$Ft=m\\Delta v$\n$\\Delta v=\\frac{2\\times6}6=2\\,\\text{ms}^{-1}$",
+   "source": "cu-a-2425-01"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-3",
+   "body": "A standard resistance of 20Ω is placed in the left gap of a metre bridge and an unknown resistance in the right gap. If the null point is found 0.2 m from the left end, the unknown resistance will be --",
+   "options": [
+    "20 Ω",
+    "40 Ω",
+    "60 Ω",
+    "80 Ω"
+   ],
+   "answer": 3,
+   "source": "agri-syl-1314"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-4",
+   "body": "The elements of terrestrial magnetism are -",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "answer": 2,
+   "source": "agri-syl-1114"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-8",
+   "body": "When a body of mass 10kg is hung from one end of a spring, it stretches by 8cm. If the body is then pulled a little and let go, what will its time period be?",
+   "options": [
+    "0.75s",
+    "0.89s",
+    "0.57s",
+    "0.43s"
+   ],
+   "answer": 2,
+   "source": "agri-syl-1819"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which is not an acidic oxide?",
+   "options": [
+    "CO",
+    "$\\mathrm{CO_2}$",
+    "$\\mathrm{NO_2}$",
+    "$\\mathrm{SO_2}$"
+   ],
+   "answer": 0,
+   "source": "ju-a-1920"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "What bond exists between $\\mathrm{Cu^{2+}}$ and $\\mathrm{NH_3}$ in the $\\mathrm{[Cu(NH_3)_4]^{2+}}$ ion?",
+   "options": [
+    "Covalent bond",
+    "Ionic bond",
+    "Coordinate bond",
+    "Hydrogen bond"
+   ],
+   "answer": 2,
+   "source": "gst-a-2526"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-5",
+   "body": "Which works as a natural food preservative?",
+   "options": [
+    "Formalin",
+    "Sulphur dioxide",
+    "Sodium chloride",
+    "Sodium nitrate"
+   ],
+   "answer": 2,
+   "source": "agri-bau-1617"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "The boiling point of water in a pressure cooker is:",
+   "options": [
+    "$100^\\circ$C",
+    "Less than $100^\\circ$C",
+    "More than $100^\\circ$C",
+    "None of these"
+   ],
+   "answer": 2,
+   "explanation": "The pressure in a pressure cooker is higher, so the boiling point is above 100°C.",
+   "source": "agri-2526"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "Which of the following acts as a Lewis acid?",
+   "options": [
+    "NH$_3$",
+    "H$_2$O",
+    "Cl$^-$",
+    "Fe$^{3+}$"
+   ],
+   "answer": 3,
+   "source": "agri-2526"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "If a caustic soda solution contains 5g NaOH per litre, what is its molarity?",
+   "options": [
+    "1.25 M",
+    "12.5 M",
+    "0.125 M",
+    "1.52 M"
+   ],
+   "answer": 2,
+   "source": "agri-g-1920"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which element has the highest electron affinity?",
+   "options": [
+    "N",
+    "Cl",
+    "O",
+    "F"
+   ],
+   "answer": 1,
+   "source": "agri-bau-1819"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "How many mL of water are needed to make 100 mL of 0.1M $\\mathrm{HNO_{3}}$ solution from a 0.5M $\\mathrm{HNO_{3}}$ sample solution?",
+   "options": [
+    "20",
+    "50",
+    "80",
+    "90"
+   ],
+   "answer": 2,
+   "source": "agri-bau-1617"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-1",
+   "body": "Which is used to clean laboratory apparatus?",
+   "options": [
+    "HCl + $\\mathrm{K_{2}Cr_{2}O_{7}}$",
+    "$\\mathrm{H_{2}SO_{4}}$ + $\\mathrm{K_{2}Cr_{2}O_{7}}$",
+    "$\\mathrm{H_{2}CO_{3}}$ + $\\mathrm{K_{2}Cr_{2}O7}$",
+    "$\\mathrm{HNO_{3}}$ + $\\mathrm{K_{2}Cr_{2}O_{7}}$"
+   ],
+   "answer": 1,
+   "source": "agri-bau-1617"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "In the Carius method, 0.475g of silver chloride is obtained from 0.186g of an organic compound. What is the percentage of Cl in the compound?",
+   "options": [
+    "63.17%",
+    "64.17%",
+    "36.17%",
+    "61.13%"
+   ],
+   "answer": 0,
+   "source": "agri-syl-1213"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "What is the oxidation number of C in the compound $\\mathrm{C_{2}H_{2}}$?",
+   "options": [
+    "+2",
+    "+1",
+    "-2",
+    "-1"
+   ],
+   "answer": 3,
+   "source": "agri-cvasu-1819"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "The hardest plastic is -",
+   "options": [
+    "Polythene",
+    "PVC",
+    "Polystyrene",
+    "Teflon"
+   ],
+   "answer": 3,
+   "source": "agri-syl-1213"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-4",
+   "body": "The electron volt is the unit of what?",
+   "options": [
+    "Potential",
+    "Refraction",
+    "Energy",
+    "Power"
+   ],
+   "answer": 2,
+   "source": "agri-syl-1314"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-4",
+   "body": "Which will be reduced first?",
+   "options": [
+    "$\\text{Zn}^{2+}$",
+    "$\\text{Mg}^{2+}$",
+    "$\\text{Cu}^{2+}$",
+    "$\\text{Fe}^{2+}$"
+   ],
+   "answer": 2,
+   "explanation": "Cu is lowest in the activity series, so $\\text{Cu}^{2+}$ is reduced first",
+   "source": "cu-a-2425-01"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "If 1.0 $\\mathrm{cm^{3}}$ of 10.0M HCl is added to $\\mathrm{499cm^{3}}$ of pure water, what is the pH of the resulting solution?",
+   "options": [
+    "4.0",
+    "7.0",
+    "1.69",
+    "5.6"
+   ],
+   "answer": 2,
+   "source": "agri-cvasu-1516"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "Which is a greenhouse gas?",
+   "options": [
+    "CO",
+    "$\\mathrm{CH_{4}}$",
+    "$\\mathrm{SO_{2}}$",
+    "$\\mathrm{N_{2}}$"
+   ],
+   "answer": 1,
+   "source": "agri-bau-1415"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "How many isomeric ions does the $\\mathrm{C_4H_9^+}$ ion give?",
+   "options": [
+    "$2$",
+    "$3$",
+    "$4$",
+    "$5$"
+   ],
+   "answer": 2,
+   "explanation": "C₄H₉⁺ has four structures: n-butyl, sec-butyl, isobutyl and tert-butyl cations.",
+   "source": "gst-a-2526"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "How many electrons are there in the π molecular orbitals of furan?",
+   "options": [
+    "2",
+    "4",
+    "6",
+    "8"
+   ],
+   "answer": 1,
+   "source": "agri-sau-1516"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "In which region of the hydrogen spectrum does the Lyman series arise?",
+   "options": [
+    "Ultraviolet",
+    "Visible",
+    "Infrared",
+    "Visible and infrared"
+   ],
+   "answer": 0,
+   "source": "agri-sau-1516"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which has an ionic bond but is also considerably covalent?",
+   "options": [
+    "NaCl",
+    "$\\mathrm{AlCl_{3}}$",
+    "$\\mathrm{NH_{3}}$",
+    "$\\mathrm{CuSO_{4}}$"
+   ],
+   "answer": 1,
+   "source": "agri-bau-1415"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which of the following compounds is obtained as a by-product in the soap industry?",
+   "options": [
+    "Oil",
+    "Fat",
+    "Oxalic acid",
+    "Glycerine"
+   ],
+   "answer": 3,
+   "source": "agri-cvasu-1718"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-5",
+   "body": "Which is 'water gas'?",
+   "options": [
+    "CO + $\\mathrm{3H_{2}}$",
+    "2CO + $\\mathrm{H_{2}}$",
+    "CO + $\\mathrm{H_{2}}$",
+    "$\\mathrm{CH_{4}}$ + $\\mathrm{H_{2}}$"
+   ],
+   "answer": 2,
+   "source": "agri-g-2021"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which is an isomer of urea?",
+   "options": [
+    "KCNO",
+    "$\\mathrm{C_{6}H_{6}}$",
+    "$\\mathrm{NH_{4}MP_{3}}$",
+    "$\\mathrm{NH_{4}CNO}$"
+   ],
+   "answer": 3,
+   "source": "agri-sau-1314"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "In a first order reaction the concentration falls from 1.0 mol/L to 0.5 mol/L in 60 seconds. How many seconds will it take for the concentration to fall from 2.0 mol/L to 0.5 mol/L?",
+   "options": [
+    "25",
+    "30",
+    "120",
+    "180"
+   ],
+   "answer": 2,
+   "source": "agri-g-2223"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "What is the IUPAC name of $\\text{H}_3\\text{C}-\\text{C}\\equiv\\text{C}-\\text{C}(\\text{CH}_3)_2-\\text{CH}_3$?",
+   "options": [
+    "2, 2-Dimethylhex-3-yne",
+    "4, 4-Dimethylhex-2-yne",
+    "2, 2-Dimethylpent-3-yne",
+    "4, 4-Dimethylpent-2-yne"
+   ],
+   "answer": 3,
+   "explanation": "The longest chain has $5$ C\nNumbering from the triple bond's end, triple bond at $2$, methyls at $4,4$",
+   "source": "buet-pre-2425"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "If $\\mathrm{H_{2}S}$ is passed through an acidic solution of a mixture of $\\mathrm{Cu^{++}}$ and $\\mathrm{Zn^{++}}$, what will precipitate?",
+   "options": [
+    "ZnS",
+    "CuS",
+    "CuS and ZnS",
+    "No precipitate will form"
+   ],
+   "answer": 1,
+   "source": "agri-cvasu-1718"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which of the following compounds will not release $\\mathrm{CO_{2}}$ gas on reacting with $\\mathrm{NaHCO_{3}}$ solution?",
+   "options": [
+    "Carbolic acid",
+    "Salicylic acid",
+    "Benzoic acid",
+    "4-nitrobenzoic acid"
+   ],
+   "answer": 0,
+   "source": "agri-syl-1617"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "If the pH of an aqueous solution is 10, what is the highest concentration in mol/L of $\\mathrm{Mg^{2+}}$ that it can hold? $\\mathrm{[Mg(OH)_{2}}$: $\\mathrm{K_{sp}}$= 2 x $10^{-11}]$",
+   "options": [
+    "2 x $10^{-3}$",
+    "2 x $10^{-1}$",
+    "2 x $10^{-19}$",
+    "2 x $10^{-7}$"
+   ],
+   "answer": 0,
+   "source": "agri-g-2223"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "If the pH of a solution rises from 5 to 7, by how many times does the H concentration decrease?",
+   "options": [
+    "2 times",
+    "100 times",
+    "200 times",
+    "300 times"
+   ],
+   "answer": 1,
+   "source": "agri-bau-1415"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "What is the pH of a 0.005 M $\\mathrm{H_{2}SO_{4}}$ solution?",
+   "options": [
+    "2.3",
+    "2",
+    "5",
+    "3.2"
+   ],
+   "answer": 1,
+   "source": "agri-sau-1819"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Because of which bond is $\\mathrm{H_{2}O}$ a liquid?",
+   "options": [
+    "Hydrogen bond",
+    "Metallic bond",
+    "Covalent bond",
+    "Ionic bond"
+   ],
+   "answer": 0,
+   "source": "agri-sau-1314"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "How many litres of $\\mathrm{CO_{2}}$ gas are produced at STP when 10g of pure $\\mathrm{CaCO_{3}}$ is heated?",
+   "options": [
+    "0.224",
+    "2.24",
+    "22.4",
+    "224.0"
+   ],
+   "answer": 1,
+   "source": "agri-g-2122"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-6",
+   "body": "If the line $y=2x+ b$ is a tangent to the parabola $y^{2}= 16x$, what is the value of b?",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "answer": 1,
+   "source": "agri-bau-1819"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-7",
+   "body": "What is the value of $\\cos  \\tan^{-1} \\cot  \\sin^{-1} a$?",
+   "options": [
+    "- a",
+    "a",
+    "cos a",
+    "cot a"
+   ],
+   "answer": 1,
+   "source": "agri-sau-1314"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-9",
+   "body": "What is the slope of the tangent to the curve $x^{3}+xy^{2}-3x^{2}+4x+5y+2=0$ at the point (1,-1)?",
+   "options": [
+    "0",
+    "-⅔",
+    "⅓",
+    "-1"
+   ],
+   "answer": 1,
+   "source": "agri-syl-1114"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "Which is the slope of a line perpendicular to the line $x+y+1=0$?",
+   "options": [
+    "1",
+    "–1",
+    "0",
+    "±1"
+   ],
+   "answer": 0,
+   "source": "agri-cvasu-1314"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-9",
+   "body": "What is the minimum value of $f(x)=x^2-4x+5$?",
+   "options": [
+    "$1$",
+    "$5$",
+    "$0$",
+    "$2$"
+   ],
+   "answer": 0,
+   "explanation": "f(x) = (x − 2)² + 1, so the minimum value is 1.",
+   "source": "agri-2526"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-7",
+   "body": "If $x = \\tan^{-1} (1/7)$, which is the value of sin x?",
+   "options": [
+    "1/7",
+    "$1/\\sqrt{50}$",
+    "$\\sqrt{50}$",
+    "$-1/\\sqrt{50}$"
+   ],
+   "answer": 1,
+   "source": "agri-cvasu-1213"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-6",
+   "body": "What angle in radians will an arc 4 cm long of a circle of radius 16 cm make at the centre of the circle?",
+   "options": [
+    "0.25",
+    "0.5",
+    "4",
+    "45"
+   ],
+   "answer": 0,
+   "source": "agri-cvasu-1718"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-4",
+   "body": "The centre of a circle is at (-2,-3). The circle touches the y-axis. What is the radius of the circle in units?",
+   "options": [
+    "3",
+    "4",
+    "2",
+    "-2"
+   ],
+   "answer": 2,
+   "source": "agri-cvasu-1516"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-9",
+   "body": "If a body is projected at 240 ft/s at an angle of 30°, what will its height be after 3s?",
+   "options": [
+    "180",
+    "240",
+    "216",
+    "300"
+   ],
+   "answer": 2,
+   "source": "agri-sau-1718"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-9",
+   "body": "If $y=\\cos^2x\\tan x$, the value of $\\frac{dy}{dx}$ at $x=\\pi$ is–",
+   "options": [
+    "$1$",
+    "$-1$",
+    "$2$",
+    "$-2$"
+   ],
+   "answer": 0,
+   "explanation": "y = cos²x·tan x = sin x·cos x = ½ sin 2x, so dy/dx = cos 2x. At x = π, cos 2π = 1. The source PDF printed x = 1 (which matches no option) and marked no answer; so it was changed to x = π.",
+   "source": "gst-a-2526"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-3",
+   "body": "If ω is a complex cube root of unity, the value of $(1+\\omega^{4}-\\omega^{2})^{3} - (1+\\omega^{4}+\\omega^{2})^{3}$ will be -",
+   "options": [
+    "1",
+    "0",
+    "8",
+    "3"
+   ],
+   "answer": 2,
+   "source": "agri-sau-1718"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-8",
+   "body": "If $f(x)=x^{3}, g(x)=x^{2}+1,h(x)=x+2$, then hogof(2)=?",
+   "options": [
+    "54",
+    "92",
+    "113",
+    "67"
+   ],
+   "answer": 3,
+   "source": "agri-syl-1819"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-5",
+   "body": "What is the coefficient of $x^{4}y^{6}$ in $(2x-3y)^{10}$?",
+   "options": [
+    "233 n",
+    "11660",
+    "2255",
+    "2449440"
+   ],
+   "answer": 3,
+   "source": "agri-bau-1314"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-7",
+   "body": "What is the value of sin240°?",
+   "options": [
+    "$1/\\sqrt{2}$",
+    "1",
+    "0",
+    "$-\\sqrt{3}/2$"
+   ],
+   "answer": 3,
+   "source": "agri-sau-1718"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-1",
+   "body": "As a decimal number, what is the sum of all the digits of the product $2^{2024}\\times5^{2026}$?",
+   "options": [
+    "$9$",
+    "$8$",
+    "$7$",
+    "None of these"
+   ],
+   "answer": 2,
+   "explanation": "$=25\\times10^{2024}$\nSum of digits $=2+5=7$",
+   "source": "cu-a-2425-01"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-5",
+   "body": "The number of even numbers greater than 2000 formed with 1, 2, 3, 4 will be-",
+   "options": [
+    "24",
+    "8",
+    "6",
+    "2"
+   ],
+   "answer": 1,
+   "source": "agri-cvasu-1314"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-10",
+   "body": "The area bounded by the line $y=2x$ and the parabola $x^2=4y$ is–",
+   "options": [
+    "$\\frac{32}{3}$",
+    "$\\frac{64}{3}$",
+    "$\\frac{128}{3}$",
+    "$64$"
+   ],
+   "answer": 1,
+   "explanation": "They meet at x = 0 and 8. Area = ∫₀⁸ (2x − x²/4) dx = 64 − 128/3 = 64/3.",
+   "source": "gst-a-2526"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-1",
+   "body": "If A is a non-singular square matrix, which is the inverse matrix of $A^{-1}$?",
+   "options": [
+    "A",
+    "-A",
+    "±A",
+    "(0)"
+   ],
+   "answer": 0,
+   "source": "agri-syl-1617"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-4",
+   "body": "If the circle $x^2+y^2-4x-6y+c=0$ touches the $x$-axis, then $c$ = ?",
+   "options": [
+    "$3$",
+    "$4$",
+    "$5$",
+    "None of these"
+   ],
+   "answer": 1,
+   "source": "gst-a-2425"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-6",
+   "body": "If $U(x,y)$ is a point on the ellipse $16x^2+25y^2=400$ and its foci are $V$ and $V'$, $UV+UV'=?$",
+   "options": [
+    "$10$",
+    "$8$",
+    "$16$",
+    "$25$"
+   ],
+   "answer": 0,
+   "explanation": "$\\frac{x^2}{25}+\\frac{y^2}{16}=1$, $a=5$\n$UV+UV'=2a=10$",
+   "source": "buet-pre-2425"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-9",
+   "body": "A piece of stone falls from a balloon rising at 9m/s. If the stone reaches the ground in 10 s, how high was the balloon when the stone fell?",
+   "options": [
+    "300m",
+    "400m",
+    "500m",
+    "80m"
+   ],
+   "answer": 1,
+   "source": "agri-syl-1213"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-8",
+   "body": "Forces of 4, 2 and 1 units act along the sides AB, AC and BC of equilateral triangle ABC respectively. What is the magnitude of their resultant?",
+   "options": [
+    "$3\\sqrt{3}$",
+    "$2\\sqrt{3}$",
+    "$\\sqrt{3}$",
+    "$3\\sqrt{2}$"
+   ],
+   "answer": 0,
+   "source": "agri-sau-1617"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-10",
+   "body": "In a class of 100 students, 50 like mathematics and 45 like physics. If 20 students like both mathematics and physics, how many students like neither subject?",
+   "options": [
+    "15 students",
+    "20 students",
+    "25 students",
+    "30 students"
+   ],
+   "answer": 2,
+   "explanation": "At least one = 50 + 45 − 20 = 75, so neither = 100 − 75 = 25.",
+   "source": "agri-2526"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-7",
+   "body": "$2 \\cos^{-1} x =$?",
+   "options": [
+    "$\\cos^{-1}(1-2x^{2})$",
+    "$\\cos^{-1}(3x-4x^{2})$",
+    "$\\cos^{-1}(2x^{2}-1)$",
+    "$\\cos^{-1}(4x^{2}-3x)$"
+   ],
+   "answer": 2,
+   "source": "agri-sau-1415"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-2",
+   "body": "If two vectors are perpendicular to each other, what is the angle between them?",
+   "options": [
+    "30°",
+    "45°",
+    "60°",
+    "90°"
+   ],
+   "answer": 3,
+   "source": "agri-sau-1516"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "What does the polar equation $r = 4a \\operatorname{cosec}$θ cotθ become when changed into a Cartesian equation?",
+   "options": [
+    "$y^{2} = 4ax$",
+    "$y^{2} + 4ax =0$",
+    "$y^{2} = 2ax$",
+    "$x^{2} + y^{2} = a^{2}$"
+   ],
+   "answer": 0,
+   "source": "agri-bau-1415"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-6",
+   "body": "What is the eccentricity of the ellipse $2x^{2}+y^{2}-8y-2x+1=0$?",
+   "options": [
+    "2",
+    "1/2",
+    "$\\sqrt{2}$",
+    "$1/\\sqrt{2}$"
+   ],
+   "answer": 3,
+   "source": "agri-cvasu-1718"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-10",
+   "body": "If $\\int_0^a(a-x)\\,x\\,dx=36$, then $a=?$",
+   "options": [
+    "$4$",
+    "$5$",
+    "$6$",
+    "$3$"
+   ],
+   "answer": 2,
+   "explanation": "∫₀ᵃ(ax − x²)dx = a³/2 − a³/3 = a³/6 = 36, so a = 6.",
+   "source": "agri-2526"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "What are the Cartesian coordinates of the point $(\\sqrt{3},π/3)$?",
+   "options": [
+    "$(3,\\sqrt{3})$",
+    "$(2,\\sqrt{2})$",
+    "$(2/3,2/\\sqrt{3})$",
+    "$(\\sqrt{3}/2,3/2)$"
+   ],
+   "answer": 3,
+   "source": "agri-g-2122"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-5",
+   "body": "In how many ways can the letters of the word MATHEMATICS be arranged so that the vowels stay together?",
+   "options": [
+    "120960",
+    "129060",
+    "15000",
+    "120060"
+   ],
+   "answer": 0,
+   "source": "agri-cvasu-1819"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-4",
+   "body": "If one root of the equation $ax^{2}+bx+ c = 0$ is i, what is the other root?",
+   "options": [
+    "0",
+    "1",
+    "1+i",
+    "-i"
+   ],
+   "answer": 3,
+   "source": "agri-syl-1114"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-10",
+   "body": "If $\\int_0^4 f(x)\\,dx=6$, the value of $\\int_{-1}^{3} f(x+1)\\,dx$ is–",
+   "options": [
+    "$5$",
+    "$7$",
+    "$0$",
+    "$6$"
+   ],
+   "answer": 3,
+   "explanation": "Putting x + 1 = t, the limits become 0 to 4, so the value is 6.",
+   "source": "gst-a-2526"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "In which of the following plants are compound leaves seen?",
+   "options": [
+    "Mango",
+    "Jackfruit",
+    "Brinjal",
+    "Drumstick tree"
+   ],
+   "answer": 3,
+   "source": "agri-bau-1314"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "body": "Which has no nucleus?",
+   "options": [
+    "A cell in interphase",
+    "Red blood cells of mammals",
+    "Nerve cell",
+    "Muscle cell"
+   ],
+   "answer": 1,
+   "source": "agri-g-1920"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-2",
+   "body": "At which stage of cell division do chromosomes take the shapes V, L, J and I?",
+   "options": [
+    "Metaphase",
+    "Telophase",
+    "Prophase",
+    "Anaphase"
+   ],
+   "answer": 3,
+   "source": "agri-g-2223"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-2",
+   "body": "Malpighian tubules are seen in -",
+   "options": [
+    "Earthworm",
+    "Snail",
+    "Insect",
+    "Sponge"
+   ],
+   "answer": 2,
+   "source": "agri-syl-1617"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-5",
+   "body": "Which fungus causes late blight disease of the potato?",
+   "options": [
+    "phytophthora infestans",
+    "Mucor Gigantia",
+    "Penicilium notatum",
+    "Rhizopus astinate"
+   ],
+   "answer": 0,
+   "source": "agri-syl-1819"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "A cell that secretes honey is called -",
+   "options": [
+    "Digestive gland",
+    "Nectar gland",
+    "Latex gland",
+    "None of these"
+   ],
+   "answer": 1,
+   "source": "agri-syl-1114"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-6",
+   "body": "What is the unit that makes urine inside the kidney called?",
+   "options": [
+    "Ureter",
+    "Pelvis",
+    "Nephron",
+    "Glomerulus"
+   ],
+   "answer": 2,
+   "source": "agri-bau-1718"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-11",
+   "body": "What is blue biotechnology?",
+   "options": [
+    "Aquatic and marine applications of biotechnology",
+    "Applications of biotechnology in agriculture",
+    "Applications of biotechnology in livestock",
+    "Applications of biotechnology in medicine"
+   ],
+   "answer": 0,
+   "source": "agri-bau-1819"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "Where are the photosynthetic units in a chloroplast?",
+   "options": [
+    "Chloroplast envelope",
+    "Thylakoid membrane",
+    "Stroma lamellae",
+    "Stroma"
+   ],
+   "answer": 1,
+   "source": "agri-sau-1617"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "body": "The name of the ion that helps blood to clot is-",
+   "options": [
+    "Na$^+$",
+    "K$^+$",
+    "Ca$^{2+}$",
+    "Fe$^{2+}$"
+   ],
+   "answer": 2,
+   "source": "med-2526"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-4",
+   "body": "Which disease does the smallest virus cause?",
+   "options": [
+    "Hepatitis B",
+    "Hepatitis C",
+    "Tobacco mosaic disease",
+    "Foot and mouth disease"
+   ],
+   "answer": 3,
+   "source": "agri-cvasu-1819"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-10",
+   "body": "Which is the chemical substance of the exine layer of the pollen grain?",
+   "options": [
+    "Chitin",
+    "Cutin",
+    "Lipid",
+    "Cellulose"
+   ],
+   "answer": 1,
+   "source": "agri-syl-1617"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-10",
+   "body": "Which antibody is mainly associated with allergy?",
+   "options": [
+    "IgA",
+    "IgM",
+    "IgG",
+    "IgE"
+   ],
+   "answer": 3,
+   "source": "med-2425"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-8",
+   "body": "What is the ground tissue of a leaf called?",
+   "options": [
+    "Pith",
+    "Cortex",
+    "Mesophyll",
+    "Pericycle"
+   ],
+   "answer": 2,
+   "source": "agri-g-2122"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-8",
+   "body": "Where is intercalary meristem usually found?",
+   "options": [
+    "At the root tip",
+    "At the shoot tip",
+    "At the base of internodes",
+    "In vascular bundles"
+   ],
+   "answer": 2,
+   "source": "agri-2526"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "body": "Which scientist discovered the Rh antigen in human red blood cells?",
+   "options": [
+    "Landsteiner",
+    "Wiener",
+    "Ian Wilmut",
+    "Both A and B"
+   ],
+   "answer": 3,
+   "source": "agri-syl-1314"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "Which reptile has a four-chambered heart?",
+   "options": [
+    "Gharial",
+    "Lizard",
+    "Sea turtle",
+    "Crocodile"
+   ],
+   "answer": 3,
+   "source": "agri-g-2223"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "The main components of the ribosome are -",
+   "options": [
+    "Lipid and protein",
+    "Lipid and mRNA",
+    "Protein and RNA",
+    "Protein and tRNA"
+   ],
+   "answer": 2,
+   "source": "agri-syl-1114"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "The number of cranial nerves in mammals -",
+   "options": [
+    "10 pairs",
+    "12 pairs",
+    "14 pairs",
+    "16 pairs"
+   ],
+   "answer": 1,
+   "source": "agri-cvasu-1415"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-11",
+   "body": "Which blood group is called the universal donor?",
+   "options": [
+    "O group",
+    "A group",
+    "B group",
+    "AB group"
+   ],
+   "answer": 0,
+   "source": "agri-cvasu-1114"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "Secretin, secreted in the human digestive tract, is-",
+   "options": [
+    "Hormone",
+    "An enzyme",
+    "An acid",
+    "A bile pigment"
+   ],
+   "answer": 0,
+   "source": "agri-cvasu-1819"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-2",
+   "body": "What is an animal cell with many nuclei called?",
+   "options": [
+    "Syncytial cell",
+    "Coenocytes",
+    "Ipnocytes",
+    "Conocytes"
+   ],
+   "answer": 0,
+   "source": "agri-bau-1114"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "What is a unit of classification called?",
+   "options": [
+    "Species",
+    "Genus",
+    "Family",
+    "Taxon"
+   ],
+   "answer": 3,
+   "source": "agri-cvasu-1314"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "What is the other name of the coelenteron?",
+   "options": [
+    "Excretory-circulatory cavity",
+    "Water-circulatory cavity",
+    "Digestive-circulatory cavity",
+    "Respiratory-circulatory cavity"
+   ],
+   "answer": 2,
+   "source": "agri-syl-1114"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-6",
+   "body": "Where is the pollinium found?",
+   "options": [
+    "Orchidaceae",
+    "Graminae",
+    "Rubiaceae",
+    "Solanaceae"
+   ],
+   "answer": 0,
+   "source": "agri-syl-1314"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-12",
+   "body": "In which animal is sex determined by the XX-XO method?",
+   "options": [
+    "Grasshopper",
+    "Drosophila",
+    "Guinea pig",
+    "Human"
+   ],
+   "answer": 0,
+   "source": "gst-a-2526"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-5",
+   "body": "At which place in the respiratory system does gas exchange take place?",
+   "options": [
+    "Alveolus",
+    "Bronchi",
+    "Bronchiole",
+    "Trachea"
+   ],
+   "answer": 0,
+   "source": "agri-g-2223"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-3",
+   "body": "Insulin is a -",
+   "options": [
+    "Nucleic acid",
+    "Protein",
+    "Amino acid",
+    "Glucose"
+   ],
+   "answer": 1,
+   "source": "agri-sau-1213"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-4",
+   "body": "Which is the last step of the sexual reproduction process of bacteria?",
+   "options": [
+    "Gametocyte",
+    "Merozygote",
+    "Gonidia",
+    "Trophozoite"
+   ],
+   "answer": 1,
+   "source": "agri-syl-1819"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-5",
+   "body": "In which alga is the coenobium found",
+   "options": [
+    "chara",
+    "Volvox",
+    "Chladophora",
+    "Ulothroix"
+   ],
+   "answer": 1,
+   "source": "agri-cvasu-1819"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-11",
+   "body": "The sheep named Dolly was born by the cloning method -",
+   "options": [
+    "1990",
+    "1995",
+    "1996",
+    "1999"
+   ],
+   "answer": 2,
+   "source": "agri-syl-1314"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-11",
+   "body": "Which is the phenotypic ratio of Mendel's dihybrid cross?",
+   "options": [
+    "9:7",
+    "9:3:3:1",
+    "12:3:1",
+    "13:3"
+   ],
+   "answer": 1,
+   "source": "agri-bau-1617"
+  }
+ ]
+}
