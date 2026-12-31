@@ -900,3 +900,4 @@ html[data-theme=dark] .auth-tile { background: var(--surface); }
 .live-now-r { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; background: var(--surface-2); color: inherit; text-decoration: none; }
 .live-now-r .grow { min-width: 0; overflow-wrap: anywhere; font-weight: 600; } .live-now-r .ico { width: 18px; height: 18px; color: var(--brand); }
 .live-filter { margin: 0 0 12px; }
+.live-card .badge.live-clock { flex: none; font-size: 14px; font-variant-numeric: tabular-nums; }
