@@ -4,7 +4,7 @@ import { pushRow, pushResync, pushForget, installNudge, installNow, standalone }
 import { lang, setLang, startEnglish } from './lang.js';
 export { lang };
 startEnglish();
-export const APP_VERSION = '8.9.6';   // shown beside the name, so anyone can see which version the phone runs
+export const APP_VERSION = '8.9.7';   // shown beside the name, so anyone can see which version the phone runs
 
 export const configured = !SUPABASE_URL.startsWith('YOUR_');
 export const sb = globalThis.__MOCK_SB__ || (configured
@@ -326,7 +326,7 @@ export function startChoice(opts, { label = 'শুরু করুন', cls = '
   };
   const box = h('span', { class: 'start-choice' });
   if (opts.length === 1) { box.append(mk(opts[0], h('span', {}, label), '', icon('play'))); return box; }
-  const start = h('button', { class: `btn ${cls}`, onclick: () => box.replaceChildren(...opts.map(o => mk(o, o.label, 'vpick'))) }, icon('play'), h('span', {}, label));
+  const start = h('button', { class: `btn ${cls}`, onclick: () => box.replaceChildren(...opts.map(o => mk(o, o.label, 'ghost vpick'))) }, icon('play'), h('span', {}, label));
   box.append(start);
   return box;
 }
