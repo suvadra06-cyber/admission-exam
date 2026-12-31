@@ -4,7 +4,7 @@ import { pushRow, pushResync, pushForget, installNudge, installNow, standalone }
 import { lang, setLang, startEnglish } from './lang.js';
 export { lang };
 startEnglish();
-export const APP_VERSION = '9.0.2';   // shown beside the name, so anyone can see which version the phone runs
+export const APP_VERSION = '9.0.3';   // shown beside the name, so anyone can see which version the phone runs
 
 export const configured = !SUPABASE_URL.startsWith('YOUR_');
 export const sb = globalThis.__MOCK_SB__ || (configured

@@ -981,3 +981,9 @@ button.lb > .ico { width: 16px; height: 16px; color: var(--muted); flex: none; }
 .live-card.stopped { opacity: .7; }
 .home-tabs + div > .sugg-grid:first-child { margin-top: 14px; }
 .drill-list .btn.small { min-height: 34px; }
+
+/* 9.0.3: For You cards go down the page, one under another, on phones too */
+@media (max-width: 759px) {
+  .sugg-grid { grid-auto-flow: row; grid-template-columns: minmax(0, 1fr); grid-auto-columns: auto; overflow: visible; scroll-snap-type: none; padding: 0; margin: 0; }
+  .home-tabs + div > .sugg-grid:first-child { margin-top: 14px; }
+}
