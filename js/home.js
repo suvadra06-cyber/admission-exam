@@ -307,7 +307,7 @@ async function suggestions(box, exams, byExam, progressP, setsP) {
 // Teachers set, run and mark exams, so their home is about their exams, not about taking any.
 async function teacherHome(user, profile, first) {
   const admin = isAdmin(profile), owner = profile.role === 'owner';
-  app.append(h('div', { class: 'hello hero t' }, heroBubbles(), h('div', { class: 'hero-t' }, h('span', { class: 'hero-k' }, { owner: 'মালিক', admin: 'অ্যাডমিন' }[profile.role] || 'পরীক্ষক'), h('h1', {}, first ? `হ্যালো, ${first}` : 'হ্যালো'))));
+  app.append(h('div', { class: 'hello hero t' }, heroBubbles(), h('div', { class: 'hero-t' }, h('span', { class: 'hero-k' }, { owner: 'প্রতিষ্ঠাতা', admin: 'অ্যাডমিন' }[profile.role] || 'পরীক্ষক'), h('h1', {}, first ? `হ্যালো, ${first}` : 'হ্যালো'))));
   const LET = ['ক', 'খ', 'গ', 'ঘ', 'ঙ', 'চ']; let ti = 0;
   const tile = (cls, href, ic, t) => h('a', { class: `tile ${cls}`, href }, h('span', { class: 'ti' }, icon(ic)), h('b', {}, t), h('i', { class: 'opt-l', 'aria-hidden': 'true' }, LET[ti++ % 6]));
   app.append(h('div', { class: 'tiles' },

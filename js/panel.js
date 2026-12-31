@@ -27,7 +27,7 @@ async function main() {
     return;
   }
   if (!isExaminer(profile)) {
-    app.append(h('div', { class: 'card warn' }, 'এই পাতা মালিক ও অ্যাডমিনের জন্য।'));
+    app.append(h('div', { class: 'card warn' }, 'এই পাতা প্রতিষ্ঠাতা ও অ্যাডমিনের জন্য।'));
     return;
   }
   me.profile = profile;
@@ -163,7 +163,7 @@ async function live() {
 async function users() {
   const search = h('input', { type: 'search', placeholder: 'নাম বা ইমেইল' });
   const filter = h('select', {},
-    h('option', { value: '' }, 'সবাই'), h('option', { value: 'owner' }, 'মালিক'), h('option', { value: 'admin' }, 'অ্যাডমিন'),
+    h('option', { value: '' }, 'সবাই'), h('option', { value: 'owner' }, 'প্রতিষ্ঠাতা'), h('option', { value: 'admin' }, 'অ্যাডমিন'),
     h('option', { value: 'examiner' }, 'পরীক্ষক'), h('option', { value: 'examinee' }, 'শিক্ষার্থী'), h('option', { value: 'suspended' }, 'স্থগিত'));
   const list = h('div', {});
   const load = async () => {
@@ -354,7 +354,7 @@ async function settings() {
     if (error) { box.checked = !box.checked; return toast(errText(error), 'bad'); }
     toast('সেভ হয়েছে', 'good');
   });
-  return h('div', { class: 'card' }, h('h2', {}, 'মালিকের সেটিংস'),
+  return h('div', { class: 'card' }, h('h2', {}, 'প্রতিষ্ঠাতার সেটিংস'),
     h('label', { style: 'display:flex;gap:8px;align-items:center' }, box, 'নতুন পরীক্ষকের অনুমোদন লাগবে'),
     null);
 }
@@ -379,7 +379,7 @@ async function activity() {
   };
   await load();
   sb.rpc('ex_owner_seen').then(() => document.querySelectorAll('.bell-open .dot-n').forEach(d => d.remove()), () => {});
-  return h('div', {}, chips, h('p', { class: 'small muted', style: 'margin:0 0 10px' }, 'শুধু আপনি (মালিক) এটা দেখতে পান।'), list);
+  return h('div', {}, chips, h('p', { class: 'small muted', style: 'margin:0 0 10px' }, 'শুধু আপনি (প্রতিষ্ঠাতা) এটা দেখতে পান।'), list);
 }
 
 // The owner writes a remark to any student; it shows under Remarks on their progress page.
@@ -443,7 +443,7 @@ async function ai() {
     h('div', { class: 'row' },
       h('label', { class: 'field' }, h('span', {}, 'প্রতি পরীক্ষক, দিনে'), daily),
       h('label', { class: 'field' }, h('span', {}, 'পুরো সাইট, দিনে'), site)),
-    me.owner ? null : h('p', { class: 'small muted' }, 'সীমা শুধু মালিক বদলাতে পারে।'),
+    me.owner ? null : h('p', { class: 'small muted' }, 'সীমা শুধু প্রতিষ্ঠাতা বদলাতে পারে।'),
     h('button', { class: 'btn', onclick: async () => {
       try {
         await rpc('ex_ai_settings_set', { p_rules: rules.value, p_daily: me.owner ? Number(daily.value) : null, p_site: me.owner ? Number(site.value) : null });

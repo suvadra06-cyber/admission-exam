@@ -126,7 +126,7 @@ const statusBadge = e => h('span', { class: `badge ${STATUS[e.status]?.[0] || ''
 // Premium: the examiner's own name and logo on printed papers, beside Nirnayok's.
 function brandSheet() {
   const p = me.profile;
-  if (!p.premium && p.role !== 'owner') { sheet(h('div', { class: 'stack' }, h('h3', {}, 'প্রিমিয়াম সুবিধা'), h('p', { class: 'muted' }, 'প্রিন্ট করা প্রশ্নপত্রে নিজের নাম ও লোগো দেওয়া যায়। চালু করতে সাইটের মালিককে জানান।'), h('div', { class: 'actions' }, h('button', { class: 'btn', 'data-close': '1' }, 'ঠিক আছে')))); return; }
+  if (!p.premium && p.role !== 'owner') { sheet(h('div', { class: 'stack' }, h('h3', {}, 'প্রিমিয়াম সুবিধা'), h('p', { class: 'muted' }, 'প্রিন্ট করা প্রশ্নপত্রে নিজের নাম ও লোগো দেওয়া যায়। চালু করতে সাইটের প্রতিষ্ঠাতাকে জানান।'), h('div', { class: 'actions' }, h('button', { class: 'btn', 'data-close': '1' }, 'ঠিক আছে')))); return; }
   let logo = p.brand_logo || null;
   const name = h('input', { type: 'text', maxlength: 80, placeholder: 'কোচিং বা ব্যাচের নাম', value: p.brand_name || '' }), prev = h('div', { class: 'lab-fig' });
   const show = () => prev.replaceChildren(...(logo ? [h('img', { src: logo, alt: '' }), h('button', { class: 'linkbtn', onclick: () => { logo = null; show(); } }, 'সরান')] : []));

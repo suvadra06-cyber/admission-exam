@@ -27,7 +27,7 @@ async function main() {
     app.append(h('div', { class: 'card center' }, h('h2', {}, 'প্রশ্নব্যাংক'), h('button', { class: 'btn big gbtn', onclick: () => signIn() }, googleIcon(), 'Google দিয়ে চালিয়ে যান')));
     return;
   }
-  if (!isAdmin(profile)) { app.append(h('div', { class: 'card warn' }, 'এই পাতা মালিক ও অ্যাডমিনের জন্য।')); return; }
+  if (!isAdmin(profile)) { app.append(h('div', { class: 'card warn' }, 'এই পাতা প্রতিষ্ঠাতা ও অ্যাডমিনের জন্য।')); return; }
   const id = qparam('set');
   if (id) await openSet(id); else await listSets();
 }

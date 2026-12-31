@@ -16,7 +16,7 @@ async function main() {
   const me = user ? await getProfile(user) : null;
   renderTopbar(user, me);
   if (!user) { app.replaceChildren(h('div', { class: 'card center' }, h('button', { class: 'btn big gbtn', onclick: () => signIn() }, googleIcon(), 'Google দিয়ে চালিয়ে যান'))); return; }
-  if (!isAdmin(me)) { app.replaceChildren(h('div', { class: 'card warn' }, 'এই পাতা মালিক ও অ্যাডমিনের জন্য।')); return; }
+  if (!isAdmin(me)) { app.replaceChildren(h('div', { class: 'card warn' }, 'এই পাতা প্রতিষ্ঠাতা ও অ্যাডমিনের জন্য।')); return; }
   const id = qparam('id');
   if (!id) { location.replace('panel.html#users'); return; }
   ctx.me = me; ctx.id = id;

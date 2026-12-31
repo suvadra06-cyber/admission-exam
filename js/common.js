@@ -4,7 +4,7 @@ import { pushRow, pushResync, pushForget, installNudge, installNow, standalone }
 import { lang, setLang, startEnglish } from './lang.js';
 export { lang };
 startEnglish();
-export const APP_VERSION = '9.0.4';   // shown beside the name, so anyone can see which version the phone runs
+export const APP_VERSION = '9.0.5';   // shown beside the name, so anyone can see which version the phone runs
 
 export const configured = !SUPABASE_URL.startsWith('YOUR_');
 export const sb = globalThis.__MOCK_SB__ || (configured
@@ -122,7 +122,7 @@ addEventListener('unhandledrejection', ev => {
 });
 
 // Roles: owner > admin > examiner > examinee
-export const ROLE_NAME = { owner: 'মালিক', admin: 'অ্যাডমিন', examiner: 'পরীক্ষক', examinee: 'শিক্ষার্থী' };
+export const ROLE_NAME = { owner: 'প্রতিষ্ঠাতা', admin: 'অ্যাডমিন', examiner: 'পরীক্ষক', examinee: 'শিক্ষার্থী' };
 export const isAdmin = p => !!p && !p.suspended && (p.role === 'owner' || p.role === 'admin' || (!p.role && p.is_admin));
 export const isExaminer = p => !!p && !p.suspended && (isAdmin(p) || p.role === 'examiner');
 
@@ -435,7 +435,7 @@ export function renderTopbar(user, profile) {
 
   if (profile?.suspended && !$('#suspended-note')) {
     bar.after(h('div', { class: 'card warn', id: 'suspended-note' }, h('b', {}, 'অ্যাকাউন্টটি স্থগিত। '),
-      profile.suspended_reason ? `কারণ: ${profile.suspended_reason}` : 'ভুল হলে সাইটের মালিককে জানান।'));
+      profile.suspended_reason ? `কারণ: ${profile.suspended_reason}` : 'ভুল হলে সাইটের প্রতিষ্ঠাতাকে জানান।'));
   }
 }
 
