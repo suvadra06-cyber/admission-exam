@@ -4,7 +4,7 @@ import { pushRow, pushResync, pushForget, installNudge, installNow, standalone }
 import { lang, setLang, startEnglish } from './lang.js';
 export { lang };
 startEnglish();
-export const APP_VERSION = '9.0.3';   // shown beside the name, so anyone can see which version the phone runs
+export const APP_VERSION = '9.0.4';   // shown beside the name, so anyone can see which version the phone runs
 
 export const configured = !SUPABASE_URL.startsWith('YOUR_');
 export const sb = globalThis.__MOCK_SB__ || (configured
@@ -890,7 +890,7 @@ export async function peerSheet(uid) {
     p.district ? ['pin', p.district] : null,
   ].filter(Boolean);
   const stat = (n, label) => h('div', { class: 'peer-stat' }, h('b', {}, n), h('span', {}, label));
-  body.replaceChildren(
+  body.replaceChildren(...[
     h('div', { class: 'peer-top' }, avatarEl(p.avatar, p.name, 'big'),
       h('div', { class: 'grow' }, h('h2', {}, p.name, p.me ? h('span', { class: 'small muted' }, ' (আপনি)') : null),
         h('div', { class: 'prof-badges' }, p.role && p.role !== 'examinee' ? h('span', { class: `badge role-${p.role}` }, ROLE_NAME[p.role] || p.role) : null,
@@ -899,5 +899,5 @@ export async function peerSheet(uid) {
     p.bio ? h('p', { class: 'prof-bio' }, p.bio) : null,
     facts.length ? h('div', { class: 'prof-facts' }, ...facts.map(([ic, t]) => h('span', { class: 'prof-fact' }, icon(ic), t))) : null,
     h('div', { class: 'peer-stats' }, stat(bnNum(p.points || 0), 'পয়েন্ট'), stat(bnNum(p.week || 0), 'এই সপ্তাহে'), stat(bnNum(p.streak || 0), 'দিনের ধারা'),
-      stat(bnNum(p.tests || 0), 'পরীক্ষা'), stat(p.avg == null ? '—' : `${bnNum(p.avg)}%`, 'গড় নম্বর')));
+      stat(bnNum(p.tests || 0), 'পরীক্ষা'), stat(p.avg == null ? '—' : `${bnNum(p.avg)}%`, 'গড় নম্বর'))].filter(Boolean));
 }

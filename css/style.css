@@ -970,7 +970,7 @@ button.lb > .ico { width: 16px; height: 16px; color: var(--muted); flex: none; }
 .peer-top { display: flex; align-items: center; gap: 14px; }
 .peer-top h2 { margin: 0 0 4px; font-size: 20px; }
 .avatar.big { width: 64px; height: 64px; font-size: 26px; }
-.peer-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); gap: 8px; }
+.peer-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(72px, 1fr)); gap: 6px; }
 .peer-stat { display: grid; gap: 2px; padding: 10px; border: 1px solid var(--line); border-radius: 10px; text-align: center; }
 .peer-stat b { font-size: 18px; } .peer-stat span { font-size: 12px; color: var(--muted); }
 
