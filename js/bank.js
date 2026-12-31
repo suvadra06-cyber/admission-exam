@@ -12,7 +12,7 @@ export const svgUrl = svg => `data:image/svg+xml;charset=utf-8,${encodeURICompon
 
 export function bankSets() {
   return (setsP ||= (async () => {
-    const { data, error } = await sb.from('ex_bank_sets').select('id, uni, unit, year, label, source, origin, pattern').eq('live', true).order('year', { ascending: false });
+    const { data, error } = await sb.from('ex_bank_sets').select('id, uni, unit, year, label, source, origin, pattern, created_at').eq('live', true).order('year', { ascending: false });
     if (error) throw error;
     return data.map(s => ({ ...s, src: s.source, ai: s.origin === 'ai' }));
   })().catch(e => { setsP = null; throw e; }));

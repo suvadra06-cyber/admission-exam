@@ -4,7 +4,7 @@ import { pushRow, pushResync, pushForget, installNudge, installNow, standalone }
 import { lang, setLang, startEnglish } from './lang.js';
 export { lang };
 startEnglish();
-export const APP_VERSION = '8.8.3';   // shown beside the name, so anyone can see which version the phone runs
+export const APP_VERSION = '8.9.0';   // shown beside the name, so anyone can see which version the phone runs
 
 export const configured = !SUPABASE_URL.startsWith('YOUR_');
 export const sb = globalThis.__MOCK_SB__ || (configured
@@ -379,7 +379,7 @@ export function renderTopbar(user, profile) {
   $('#tabbar')?.remove(); $('#sidenav')?.remove();
   document.body.classList.add('has-nav');
   const owner = profile?.role === 'owner' && !profile.suspended;
-  const bell = cls => h('button', { class: `${cls} bell-open`, onclick: bellSheet, 'aria-label': 'নোটিফিকেশন' }, icon('bell'), cls === 'side-i' ? h('span', {}, 'নোটিফিকেশন') : null);
+  const bell = cls => h('button', { class: `${cls} bell-open`, onclick: owner ? bellSheet : inboxSheet, 'aria-label': 'নোটিফিকেশন' }, icon('bell'), cls === 'side-i' ? h('span', {}, 'নোটিফিকেশন') : null);
   // a back button on every page that is not a main tab (and on a tab page opened deeper, with ?... or #...)
   const roots = ['index.html', 'practice.html', 'join.html', 'me.html', 'admin.html', 'community.html', 'panel.html'];
   if (!document.body.classList.contains('in-exam') && (!roots.includes(file) || location.search)) {
@@ -392,14 +392,14 @@ export function renderTopbar(user, profile) {
     } }, icon('back')));
   }
   bar.append(brand('top-brand'));
-  if (owner) bar.append(bell('bell-btn'));
+  if (user && !profile?.suspended) bar.append(bell('bell-btn'));   // the owner's bell shows site activity; everyone else's, their own news
   bar.append(themeButton());
   footer();
   if (document.body.classList.contains('in-exam')) return;
   const last = cls => (user ? h('button', { class: `${cls} menu-open`, onclick: menu, 'aria-label': 'মেনু' }, icon('menu'), h('span', {}, 'মেনু'))
     : h('button', { class: cls, onclick: () => signIn() }, icon('user'), h('span', {}, 'সাইন ইন')));
   const comms = h('div', { class: 'side-sub' });
-  const side = h('nav', { id: 'sidenav', 'aria-label': 'Main' }, brand('side-brand'), ...main.map(link('side-i')), ...more.map(link('side-i')), owner ? bell('side-i') : null, comms, h('div', { class: 'spacer' }), h('button', { class: 'side-i side-theme', onclick: flip, 'aria-label': 'লাইট বা ডার্ক মোড' }), last('side-i'));
+  const side = h('nav', { id: 'sidenav', 'aria-label': 'Main' }, brand('side-brand'), ...main.map(link('side-i')), ...more.map(link('side-i')), user && !profile?.suspended ? bell('side-i') : null, comms, h('div', { class: 'spacer' }), h('button', { class: 'side-i side-theme', onclick: flip, 'aria-label': 'লাইট বা ডার্ক মোড' }), last('side-i'));
   comms.remove(); side.querySelector('[data-nav="community.html"]')?.after(comms);
   document.body.append(h('nav', { id: 'tabbar', 'aria-label': 'Main' }, ...main.map(link('tab-i')), last('tab-i')), side);
   showTheme(theme());
@@ -417,7 +417,7 @@ export function renderTopbar(user, profile) {
     if (!n) return;
     $$('[data-nav="panel.html"]').forEach(a => { a.querySelector('.dot-n')?.remove(); a.append(h('i', { class: 'dot-n' }, n > 9 ? '৯+' : bnNum(n))); });
   }, () => {});
-  if (owner) watchBell();
+  if (owner) watchBell(); else if (user && !profile?.suspended) watchInbox();
 
   if (profile?.suspended && !$('#suspended-note')) {
     bar.after(h('div', { class: 'card warn', id: 'suspended-note' }, h('b', {}, 'অ্যাকাউন্টটি স্থগিত। '),
@@ -487,6 +487,40 @@ async function bellSheet() {
   if (error) { list.replaceChildren(h('p', { class: 'muted' }, errText(error))); return; }
   list.replaceChildren(...(data.length ? data.map(r => activityRow(r)) : [h('p', { class: 'muted' }, 'এখনো কিছু নেই।')]));
   if (data.some(r => !r.seen)) sb.rpc('ex_owner_seen').then(() => { bellLast = 0; setBell(0); }, () => {});
+}
+
+// ---------------------------------------------------------------- a student's own bell
+// New exams, Disha AI model tests, new question papers, notices, community posts and remarks, newest first.
+const INBOX_ICON = { notice: 'bell', exam: 'grid', live: 'clock', mt: 'spark', bank: 'book', post: 'hash', remark: 'chat' };
+const INBOX_WORD = { notice: 'নোটিশ', exam: 'নতুন পরীক্ষা', live: 'লাইভ পরীক্ষা', mt: 'মডেল টেস্ট', bank: 'প্রশ্নপত্র', post: 'কমিউনিটি', remark: 'মন্তব্য' };
+let inboxLast = null;
+async function checkInbox() {
+  const { data, error } = await sb.rpc('ex_inbox', { p_limit: 30 });
+  if (error || !data) return;
+  const n = data.unread || 0;
+  if (inboxLast != null && n > inboxLast && !document.hidden) toast(data.items?.[0]?.t || `${bnNum(n)}টি নতুন খবর`);
+  inboxLast = n; setBell(n);
+}
+function watchInbox() {
+  checkInbox();
+  setInterval(() => { if (!document.hidden) checkInbox(); }, 90000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) checkInbox(); });
+}
+async function inboxSheet() {
+  const list = h('div', { class: 'bell-list' }, h('div', { class: 'center', style: 'padding:24px' }, h('span', { class: 'spin' })));
+  const pushBox = h('div');
+  sheet(h('div', { class: 'stack' }, h('div', { class: 'page-head slim' }, h('h3', { class: 'grow', style: 'margin:0' }, 'নোটিফিকেশন')), pushBox, list), { wide: true });
+  import('./push.js').then(m => pushBox.replaceChildren(m.pushRow()), () => {});
+  const { data, error } = await sb.rpc('ex_inbox', { p_limit: 40 });
+  if (error) { list.replaceChildren(h('p', { class: 'muted' }, errText(error))); return; }
+  const items = data?.items || [];
+  list.replaceChildren(...(items.length ? items.map(r => h('a', { class: `act-row inbox-row${r.new ? ' new' : ''}`, href: r.u },
+    h('span', { class: 'act-main' },
+      h('span', { class: `inbox-ic k-${r.k}` }, icon(INBOX_ICON[r.k] || 'bell')),
+      h('span', { class: 'act-t' }, h('span', {}, h('small', { class: 'inbox-k' }, INBOX_WORD[r.k] || ''), h('b', {}, r.t)), r.b ? h('span', { class: 'act-sub' }, r.b) : null),
+      h('span', { class: 'act-r' }, h('span', { class: 'act-at' }, ago(r.at))))))
+    : [h('p', { class: 'muted center', style: 'padding:16px' }, 'এখনো কোনো নোটিফিকেশন নেই।')]));
+  if (data?.unread) sb.rpc('ex_inbox_read').then(() => { inboxLast = 0; setBell(0); }, () => {});
 }
 
 // ---------------------------------------------------------------- a report or a question request to the admins

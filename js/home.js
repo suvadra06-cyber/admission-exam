@@ -116,88 +116,141 @@ async function main() {
   const byExam = Object.fromEntries((attempts || []).map(a => [a.exam_id, a]));
   const fmt = Object.fromEntries((formats || []).map(f => [f.id, f]));
 
-  suggestions(suggBox, exams, byExam, progressP).catch(() => {});
+  const setsP = bankSets().catch(() => []);
+  suggestions(suggBox, exams, byExam, progressP, setsP).catch(() => {});
 
+  // Every exam a teacher has put up and every model test (Disha AI's and ours), newest first. New ones show on the next visit.
   const grid = h('div', { class: 'exam-grid' });
-  app.append(h('div', { class: 'sec-h' }, h('h2', {}, 'লাইভ পরীক্ষা')), grid);
-  if (!exams.length) grid.append(h('div', { class: 'empty' }, h('p', {}, 'এখন কোনো পরীক্ষা খোলা নেই।')));
-
-  for (const e of exams) {
-    const a = byExam[e.id];
-    const total = (e.sections || []).filter(s => !s.group).reduce((n, s) => n + s.count, 0)
-      + Object.entries(e.pick_groups || {}).reduce((n, [g, k]) => n + (e.sections.filter(s => s.group === g).slice(0, k).reduce((m, s) => m + s.count, 0)), 0);
-    const href = e.visibility !== 'public' ? `join.html?c=${e.share_code}` : `exam.html?id=${e.id}`;
-    let action;
-    if (a && a.finished_at) action = h('a', { class: 'btn ghost', href: `result.html?attempt=${a.id}` }, `ফল: ${bnNum(fmtMarks(a.score))}`);
-    else if (a) action = h('a', { class: 'btn', href }, 'চালিয়ে যান');
-    else if (e.status === 'published') action = h('a', { class: 'btn', href }, 'শুরু করুন');
-    else action = h('span', { class: 'badge gray' }, 'বন্ধ');
-    grid.append(h('div', { class: 'card exam-card' },
-      h('div', {}, e.format_id && fmt[e.format_id] ? h('span', { class: 'badge' }, fmt[e.format_id].name_bn || fmt[e.format_id].name) : null,
-        e.live ? h('span', { class: 'badge live' }, 'লাইভ') : null, e.visibility === 'community' ? h('span', { class: 'badge gray' }, 'কমিউনিটি') : null,
-        e.visibility === 'private' ? h('span', { class: 'badge gray' }, 'প্রাইভেট') : null),
-      h('h3', {}, e.title),
-      h('div', { class: 'facts' },
-        h('span', { class: 'badge' }, `${bnNum(total)} প্রশ্ন`),
-        h('span', { class: 'badge' }, `${bnNum(e.duration_min)} মিনিট`),
-        h('span', { class: 'badge' }, `+${bnNum(fmtMarks(e.marks_correct))} / −${bnNum(fmtMarks(e.marks_wrong))}`)),
-      e.live && e.starts_at ? h('div', { class: 'live-at' }, icon('clock'), new Date(e.starts_at).toLocaleString('bn-BD', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })) : null,
-      h('div', { class: 'actions' }, action)));
+  app.append(h('div', { class: 'sec-h' }, h('h2', {}, 'লাইভ পরীক্ষা ও মডেল টেস্ট')), grid);
+  const [sets, prog] = await Promise.all([setsP, progressP]);
+  const practice = prog?.practice || [];
+  const doneSet = {}; for (const p of practice) if (p.set_id) doneSet[p.set_id.replace(/-en$/, '')] = p;   // the latest try of each test
+  const wantEn = preferEn(practice);
+  const cards = [];
+  for (const e of exams) cards.push({ at: e.published_at || e.created_at, open: e.status === 'published', el: examCard(e, byExam[e.id], fmt) });
+  for (const m of modelTests(sets)) cards.push({ at: m.at, open: true, el: mtCard(m, wantEn, doneSet[m.id]) });
+  cards.sort((a, b) => (b.open - a.open) || (new Date(b.at) - new Date(a.at)));
+  if (!cards.length) grid.append(h('div', { class: 'empty' }, h('p', {}, 'এখন কোনো পরীক্ষা খোলা নেই।')));
+  const SHOW = 8;
+  grid.append(...cards.slice(0, SHOW).map(c => c.el));
+  if (cards.length > SHOW) {
+    const more = h('button', { class: 'btn ghost', onclick: () => { more.remove(); grid.append(...cards.slice(SHOW).map(c => c.el)); } }, `আরও ${bnNum(cards.length - SHOW)}টি দেখুন`);
+    app.append(h('div', { class: 'center', style: 'margin-top:10px' }, more));
   }
 }
 
-// ---------------------------------------------------------------- suggested for this student
-// A few papers picked for this student: past papers of the universities they practise for most (recent tests count
-// more), new exams from teachers they haven't sat, and a test on their weakest chapters. Weighted, then drawn at
-// random, so the list changes from visit to visit but leans toward what they focus on.
-async function suggestions(box, exams, byExam, progressP) {
-  const [sets, prog] = await Promise.all([bankSets().catch(() => []), progressP]);
-  const practice = prog?.practice || [];
-  const done = new Set(practice.map(p => p.set_id).filter(Boolean));
-  const uniW = {}; let total = 0;
-  practice.slice(-40).forEach((p, i, a) => { if (!p.uni) return; const w = 1 + i / a.length; uniW[p.uni] = (uniW[p.uni] || 0) + w; total += w; });
-  // English Version first: suggest English papers unless this student mostly practises the Bangla ones.
-  const withSet = practice.filter(p => p.set_id), bnShare = withSet.filter(p => !/-en$/.test(p.set_id)).length / Math.max(1, withSet.length);
-  const wantEn = !(withSet.length && bnShare > 0.5);
-  const top = Object.entries(uniW).sort((a, b) => b[1] - a[1]).map(([k]) => k);
-  const pool = [];
+function preferEn(practice) {
+  // English Version first, unless this student mostly sits the Bangla papers
+  const withSet = practice.filter(p => p.set_id);
+  return !(withSet.length >= 3 && withSet.filter(p => !/-en$/.test(p.set_id)).length / withSet.length > 0.5);
+}
+// Model tests: Disha AI's (othoi-mt-…) and the ones we post (final / model test papers). A Bangla paper and its English twin are one test.
+function modelTests(sets) {
+  const isMt = s => /^othoi-mt-/.test(s.id) || /(^|-)(final|model|mt)(-|$)/.test(s.id) || /মডেল টেস্ট|model test/i.test(s.label || '');
+  const by = {};
   for (const s of sets) {
-    if (done.has(s.id) || s.pattern?.hide || (/-en$/.test(s.id) || s.pattern?.lang === 'en') !== wantEn) continue;
-    const unis = [s.uni, ...(s.pattern?.also || [])].filter(k => UNIS[k]);
-    if (!unis.length) continue;
-    const share = Math.max(...unis.map(k => (uniW[k] || 0) / (total || 1)));
-    const k = unis.find(x => uniW[x]) || unis[0];
-    pool.push({ w: 1 + 8 * share + (s.year >= 2024 ? 0.5 : 0), href: `practice.html?set=${encodeURIComponent(s.id)}`, title: s.label, tag: UNIS[k].short,
-      why: uniW[k] && top[0] === k ? 'আপনি সবচেয়ে বেশি এটার প্রস্তুতি নিচ্ছ' : uniW[k] ? 'আপনার প্রস্তুতির বিশ্ববিদ্যালয়' : 'বিগত বছরের প্রশ্ন' });
+    if (!isMt(s) || s.pattern?.hide) continue;
+    const base = s.id.replace(/-en$/, ''), en = /-en$/.test(s.id) || s.pattern?.lang === 'en';
+    const m = by[base] ||= { id: base, uni: s.uni, ai: s.origin === 'ai', at: s.created_at };
+    m[en ? 'en' : 'bn'] = s;
+    if (s.created_at && (!m.at || s.created_at < m.at)) m.at = s.created_at;
   }
-  for (const e of exams || []) {
-    if (byExam[e.id] || e.status !== 'published') continue;
-    pool.push({ w: 6, href: e.visibility !== 'public' ? `join.html?c=${e.share_code}` : `exam.html?id=${e.id}`, title: e.title, tag: e.live ? 'লাইভ' : 'মডেল টেস্ট', why: 'নতুন পরীক্ষা, এখনো দেননি' });
-  }
-  // weakest chapters: at least 4 answers and under half right
-  const sum = {};
-  for (const p of practice) for (const [c, [r, w]] of Object.entries(p.by_topic || {})) if (CHAPTER_NAME[c]) { sum[c] ||= [0, 0]; sum[c][0] += r; sum[c][1] += w; }
-  const weak = Object.entries(sum).filter(([, [r, w]]) => r + w >= 4 && r / (r + w) < 0.5).sort((a, b) => a[1][0] / (a[1][0] + a[1][1]) - b[1][0] / (b[1][0] + b[1][1])).slice(0, 3).map(([c]) => c);
-  const fixed = [];
-  // a full model test in the real pattern of the university they prepare for most, made from the bank for them
-  const mu = top.find(k => sets.some(s => s.uni === k || s.pattern?.also?.includes(k))) || Object.keys(UNIS).find(k => sets.some(s => s.uni === k));
-  if (mu) fixed.push({ href: `practice.html?mode=model&uni=${mu}`, title: `${UNIS[mu].short} পূর্ণ মডেল টেস্ট`, tag: 'Disha AI Special Model Test', why: weak.length ? 'আপনার দুর্বল অধ্যায় আর নতুন প্রশ্ন মিলিয়ে' : 'আসল পরীক্ষার মতো, নতুন প্রশ্ন আগে' });
-  // the newest Disha AI model test (MT-1, MT-2, ...) of that university that they haven't taken yet
-  const mtNum = s => Number(s.id.split('-').pop()) || 0;
-  const mt = mu && sets.filter(s => /^othoi-mt-/.test(s.id) && s.uni === mu && !done.has(s.id)).sort((a, b) => mtNum(b) - mtNum(a))[0];
-  if (mt) { fixed.push({ href: `practice.html?set=${encodeURIComponent(mt.id)}`, title: `${UNIS[mu].short}: ${mt.label}`, tag: 'Disha AI', why: 'Disha AI-এর নতুন মডেল টেস্ট, এখনো দেননি' }); for (let i = pool.length - 1; i >= 0; i--) if (pool[i].href === fixed.at(-1).href) pool.splice(i, 1); }
-  if (weak.length) fixed.push({ href: `practice.html?mode=custom&ch=${weak.join(',')}`, title: weak.map(c => CHAPTER_NAME[c]).join(', '), tag: 'দুর্বল অধ্যায়', why: 'এখানে অর্ধেকের কম সঠিক হয়েছে' });
-  else if ((prog?.mistakes || 0) >= 5) fixed.push({ href: 'practice.html?mode=mistakes', title: 'ভুলের খাতা', tag: `${bnNum(prog.mistakes)}টি প্রশ্ন`, why: 'আগে ভুল হওয়া প্রশ্ন আবার' });
+  return Object.values(by).filter(m => m.bn || m.en);
+}
+function uniShort(k) { return UNIS[k]?.short || (k || '').toUpperCase(); }
+function dayText(t) { return t ? new Date(t).toLocaleDateString('bn-BD', { day: 'numeric', month: 'short' }) : ''; }
+function mtCard(m, wantEn, done) {
+  const main = (wantEn ? m.en : m.bn) || m.en || m.bn, alt = main === m.en ? m.bn : m.en;
+  const q = main.pattern?.n || null;
+  const action = done
+    ? [h('a', { class: 'btn ghost', href: 'me.html' }, `ফল: ${bnNum(fmtMarks(done.score))}/${bnNum(fmtMarks(done.full_marks))}`), h('a', { class: 'btn', href: `practice.html?set=${encodeURIComponent(main.id)}` }, 'আবার দিন')]
+    : [h('a', { class: 'btn', href: `practice.html?set=${encodeURIComponent(main.id)}` }, 'শুরু করুন')];
+  return h('div', { class: 'card exam-card' },
+    h('div', {}, h('span', { class: 'badge' }, uniShort(m.uni)), h('span', { class: `badge ${m.ai ? 'live' : ''}` }, m.ai ? 'Disha AI' : 'মডেল টেস্ট'),
+      main === m.en ? h('span', { class: 'badge gray' }, 'English') : null),
+    h('h3', {}, main === m.en && m.bn && /^Disha AI/.test(main.label) ? `${uniShort(m.uni)} ${main.label}` : main.label),
+    h('div', { class: 'facts' }, q ? h('span', { class: 'badge' }, `${bnNum(q)} প্রশ্ন`) : null, m.at ? h('span', { class: 'badge' }, dayText(m.at)) : null,
+      alt ? h('a', { class: 'badge gray', href: `practice.html?set=${encodeURIComponent(alt.id)}` }, alt === m.bn ? 'বাংলায়' : 'English') : null),
+    h('div', { class: 'actions' }, ...action));
+}
+function examCard(e, a, fmt) {
+  const total = (e.sections || []).filter(s => !s.group).reduce((n, s) => n + s.count, 0)
+    + Object.entries(e.pick_groups || {}).reduce((n, [g, k]) => n + (e.sections.filter(s => s.group === g).slice(0, k).reduce((m, s) => m + s.count, 0)), 0);
+  const href = e.visibility !== 'public' ? `join.html?c=${e.share_code}` : `exam.html?id=${e.id}`;
+  let action;
+  if (a && a.finished_at) action = h('a', { class: 'btn ghost', href: `result.html?attempt=${a.id}` }, `ফল: ${bnNum(fmtMarks(a.score))}`);
+  else if (a) action = h('a', { class: 'btn', href }, 'চালিয়ে যান');
+  else if (e.status === 'published') action = h('a', { class: 'btn', href }, 'শুরু করুন');
+  else action = h('span', { class: 'badge gray' }, 'বন্ধ');
+  return h('div', { class: 'card exam-card' },
+    h('div', {}, e.format_id && fmt[e.format_id] ? h('span', { class: 'badge' }, fmt[e.format_id].name_bn || fmt[e.format_id].name) : null,
+      e.live ? h('span', { class: 'badge live' }, 'লাইভ') : null, e.visibility === 'community' ? h('span', { class: 'badge gray' }, 'কমিউনিটি') : null,
+      e.visibility === 'private' ? h('span', { class: 'badge gray' }, 'প্রাইভেট') : null),
+    h('h3', {}, e.title),
+    h('div', { class: 'facts' },
+      h('span', { class: 'badge' }, `${bnNum(total)} প্রশ্ন`),
+      h('span', { class: 'badge' }, `${bnNum(e.duration_min)} মিনিট`),
+      h('span', { class: 'badge' }, `+${bnNum(fmtMarks(e.marks_correct))} / −${bnNum(fmtMarks(e.marks_wrong))}`)),
+    e.live && e.starts_at ? h('div', { class: 'live-at' }, icon('clock'), new Date(e.starts_at).toLocaleString('bn-BD', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })) : null,
+    h('div', { class: 'actions' }, action));
+}
 
-  const draw = () => {
-    const picked = pool.map(x => ({ x, k: Math.random() ** (1 / x.w) })).sort((a, b) => b.k - a.k).slice(0, 4 - fixed.length).map(o => o.x);
-    const items = [...fixed, ...picked];
-    if (!items.length) { box.replaceChildren(); return; }
-    box.replaceChildren(h('div', { class: 'sec-h' }, h('h2', {}, 'আপনার জন্য'), h('button', { class: 'btn ghost small', onclick: draw, 'aria-label': 'আরও দেখান' }, icon('rotate'))),
-      h('div', { class: 'sugg-grid' }, ...items.map(it => h('a', { class: 'card sugg', href: it.href },
-        h('span', { class: 'badge' }, it.tag), h('b', {}, it.title)))));
-  };
-  draw();
+// ---------------------------------------------------------------- suggested for this student
+// Built from this student's own results, in a fixed order so it reads like advice:
+// a score forecast for the university they prepare for most, the newest model test they haven't sat,
+// their weakest chapters as one-tap drills, the newest question bank of that university they haven't done,
+// a full model test in the real pattern, the mistake notebook, and teacher exams they haven't sat.
+async function suggestions(box, exams, byExam, progressP, setsP) {
+  const [sets, prog] = await Promise.all([setsP, progressP]);
+  const practice = prog?.practice || [];
+  const done = new Set(practice.map(p => p.set_id).filter(Boolean).map(id => id.replace(/-en$/, '')));
+  const wantEn = preferEn(practice);
+  const uniW = {};
+  practice.slice(-40).forEach((p, i, a) => { if (p.uni && UNIS[p.uni]) uniW[p.uni] = (uniW[p.uni] || 0) + 1 + i / a.length; });
+  const top = Object.entries(uniW).sort((a, b) => b[1] - a[1]).map(([k]) => k);
+  const mu = top[0] || (sets.some(s => s.uni === 'jnu') ? 'jnu' : Object.keys(UNIS).find(k => sets.some(s => s.uni === k)));
+  const items = [];
+
+  // 1. forecast: the average of the last five tests of that university, scaled to the real paper
+  const mine = practice.filter(p => p.uni === mu && p.full_marks > 0);
+  if (mine.length >= 3) {
+    const pct = l => l.reduce((t, p) => t + p.score / p.full_marks, 0) / l.length;
+    const last = mine.slice(-5), prev = mine.slice(-10, -5), now = pct(last), of = UNIS[mu]?.of || 100;
+    const trend = prev.length >= 2 ? now - pct(prev) : 0;
+    items.push({ href: 'me.html', tag: 'পূর্বাভাস', title: `${uniShort(mu)}-এ সম্ভাব্য নম্বর ≈ ${bnNum(Math.max(0, Math.round(now * of)))}/${bnNum(of)}`,
+      why: `শেষ ${bnNum(last.length)}টি পরীক্ষার গড় থেকে${trend > 0.03 ? ', বাড়ছে' : trend < -0.03 ? ', কমছে' : ''}` });
+  }
+  // 2. the newest model tests they haven't sat (their university first)
+  const mts = modelTests(sets).filter(m => !done.has(m.id)).sort((a, b) => ((b.uni === mu) - (a.uni === mu)) || (new Date(b.at) - new Date(a.at)));
+  for (const m of mts.slice(0, practice.length ? 1 : 2)) {
+    const s = (wantEn ? m.en : m.bn) || m.en || m.bn;
+    items.push({ href: `practice.html?set=${encodeURIComponent(s.id)}`, tag: m.ai ? 'Disha AI' : 'নতুন মডেল টেস্ট', title: `${uniShort(m.uni)}: ${s.label}`, why: `${dayText(m.at)} প্রকাশিত, এখনো দেননি` });
+  }
+  // 3. weakest chapters: at least 4 answers and under 60% right, each its own drill
+  const sum = {};
+  for (const p of practice) for (const [c, v] of Object.entries(p.by_topic || {})) if (CHAPTER_NAME[c]) { const [r, w, sk = 0] = v; sum[c] ||= [0, 0, 0]; sum[c][0] += r; sum[c][1] += w; sum[c][2] += sk; }
+  const acc = ([r, w, sk]) => r / Math.max(1, r + w + sk);
+  const weak = Object.entries(sum).filter(([, v]) => v[0] + v[1] + v[2] >= 4 && acc(v) < 0.6).sort((a, b) => acc(a[1]) - acc(b[1])).slice(0, 2);
+  for (const [c, v] of weak) items.push({ href: `practice.html?mode=custom&ch=${c}`, tag: 'দুর্বল অধ্যায়', title: CHAPTER_NAME[c], why: `${bnNum(Math.round(acc(v) * 100))}% সঠিক · ১ চাপে ড্রিল` });
+  // 4. a question bank: the newest past paper of that university they haven't done
+  const mtIds = new Set(modelTests(sets).flatMap(m => [m.bn?.id, m.en?.id]));
+  const bank = sets.filter(s => !mtIds.has(s.id) && s.origin !== 'ai' && !s.pattern?.hide && !done.has(s.id.replace(/-en$/, ''))
+    && (s.uni === mu || s.pattern?.also?.includes(mu)) && (/-en$/.test(s.id) || s.pattern?.lang === 'en') === wantEn)
+    .sort((a, b) => (b.year || 0) - (a.year || 0))[0];
+  if (bank) items.push({ href: `practice.html?set=${encodeURIComponent(bank.id)}`, tag: 'প্রশ্নব্যাংক', title: bank.label, why: `${uniShort(mu)}-এর বিগত প্রশ্ন, এখনো দেননি` });
+  // 5. a full model test in the real pattern, made for them
+  if (mu) items.push({ href: `practice.html?mode=model&uni=${mu}`, tag: 'Disha AI Special Model Test', title: `${uniShort(mu)} পূর্ণ মডেল টেস্ট`, why: weak.length ? 'দুর্বল অধ্যায় আর নতুন প্রশ্ন মিলিয়ে' : 'আসল পরীক্ষার মতো' });
+  // 6. the mistake notebook (wrong and skipped questions)
+  if ((prog?.mistakes || 0) >= 5) items.push({ href: 'practice.html?mode=mistakes', tag: 'ভুলের খাতা', title: `${bnNum(prog.mistakes)}টি প্রশ্ন আবার`, why: 'ভুল ও বাদ দেওয়া প্রশ্ন' });
+  // 7. teacher exams they haven't sat
+  for (const e of (exams || []).filter(e => !byExam[e.id] && e.status === 'published').slice(0, 2))
+    items.push({ href: e.visibility !== 'public' ? `join.html?c=${e.share_code}` : `exam.html?id=${e.id}`, tag: e.live ? 'লাইভ' : 'পরীক্ষা', title: e.title, why: 'নতুন পরীক্ষা, এখনো দেননি' });
+  if (!practice.length) items.push({ href: 'practice.html?mode=chapter', tag: 'অধ্যায়ভিত্তিক', title: 'একটি অধ্যায় দিয়ে শুরু করুন', why: 'ফল দেখে পরের পরামর্শ আসবে' });
+
+  if (!items.length) { box.replaceChildren(); return; }
+  box.replaceChildren(h('div', { class: 'sec-h' }, h('h2', {}, 'আপনার জন্য')),
+    h('div', { class: 'sugg-grid' }, ...items.slice(0, 7).map(it => h('a', { class: 'card sugg', href: it.href },
+      h('span', { class: 'badge' }, it.tag), h('b', {}, it.title), it.why ? h('small', { class: 'muted' }, it.why) : null))));
 }
 
 // ---------------------------------------------------------------- teacher's home

@@ -861,3 +861,12 @@ html[data-theme=dark] .auth-tile { background: var(--surface); }
 .live-grid .lv.on { background: var(--brand); color: #fff; } .live-grid .lv.on b { color: #fff; }
 .live-grid .lv.ok { background: #1f9d55; color: #fff; } .live-grid .lv.ok b { color: #fff; }
 .live-grid .lv.no { background: #d64545; color: #fff; } .live-grid .lv.no b { color: #fff; }
+
+/* 8.9.0 a student's own bell */
+.inbox-row { text-decoration: none; color: inherit; }
+.inbox-ic { width: 36px; height: 36px; flex: none; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, var(--brand) 12%, transparent); color: var(--brand); }
+.inbox-ic svg { width: 18px; height: 18px; }
+.inbox-ic.k-live, .inbox-ic.k-exam { background: color-mix(in srgb, #d97706 14%, transparent); color: #d97706; }
+.inbox-ic.k-remark, .inbox-ic.k-post { background: color-mix(in srgb, #2563eb 12%, transparent); color: #2563eb; }
+.inbox-k { display: block; font-size: 11px; color: var(--muted); }
+.bell-list .push-row { margin-bottom: 4px; }
