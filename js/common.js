@@ -4,7 +4,7 @@ import { pushRow, pushResync, pushForget, installNudge, installNow, standalone }
 import { lang, setLang, startEnglish } from './lang.js';
 export { lang };
 startEnglish();
-export const APP_VERSION = '8.9.4';   // shown beside the name, so anyone can see which version the phone runs
+export const APP_VERSION = '8.9.5';   // shown beside the name, so anyone can see which version the phone runs
 
 export const configured = !SUPABASE_URL.startsWith('YOUR_');
 export const sb = globalThis.__MOCK_SB__ || (configured
@@ -321,12 +321,12 @@ const ICONS = {
 export function startChoice(opts, { label = 'শুরু করুন', cls = '' } = {}) {
   opts = opts.filter(Boolean);
   const mk = (o, text, extra = '', ...pre) => {
-    const pick = ev => { box.querySelectorAll('.ver').forEach(x => x.classList.remove('picked')); if (ev) ev.currentTarget.classList.add('picked'); o.run?.(ev?.currentTarget); };
+    const pick = ev => { box.querySelectorAll('.vpick').forEach(x => x.classList.remove('picked')); if (ev) ev.currentTarget.classList.add('picked'); o.run?.(ev?.currentTarget); };
     return o.href ? h('a', { class: `btn ${cls} ${extra}`, href: o.href, onclick: pick }, ...pre, text) : h('button', { class: `btn ${cls} ${extra}`, onclick: pick }, ...pre, text);
   };
   const box = h('span', { class: 'start-choice' });
   if (opts.length === 1) { box.append(mk(opts[0], h('span', {}, label), '', icon('play'))); return box; }
-  const start = h('button', { class: `btn ${cls}`, onclick: () => box.replaceChildren(...opts.map(o => mk(o, o.label, 'ver'))) }, icon('play'), h('span', {}, label));
+  const start = h('button', { class: `btn ${cls}`, onclick: () => box.replaceChildren(...opts.map(o => mk(o, o.label, 'vpick'))) }, icon('play'), h('span', {}, label));
   box.append(start);
   return box;
 }
