@@ -870,3 +870,8 @@ html[data-theme=dark] .auth-tile { background: var(--surface); }
 .inbox-ic.k-remark, .inbox-ic.k-post { background: color-mix(in srgb, #2563eb 12%, transparent); color: #2563eb; }
 .inbox-k { display: block; font-size: 11px; color: var(--muted); }
 .bell-list .push-row { margin-bottom: 4px; }
+
+/* 8.9.2 English Version and Bangla Version side by side on every start */
+.actions.two-starts { display: flex; gap: 8px; flex-wrap: wrap; }
+.card.pr-set .set-acts, .ch-row .set-acts { flex-wrap: wrap; justify-content: flex-end; }
+@media (max-width: 559px) { .ch-row { flex-wrap: wrap; } .ch-row .set-acts { width: 100%; } .ch-row .set-acts .btn { flex: 1; justify-content: center; } }

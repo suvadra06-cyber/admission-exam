@@ -26,6 +26,10 @@ const setOf = id => sets.find(s => s.id === id);
 // A paper can have an English twin: the same set id with "-en" at the end. The two show as one card with a language switch.
 const twinOf = s => sets.find(x => x.id === `${s.id}-en`);
 const isTwin = s => s.id.endsWith('-en') && sets.some(x => `${x.id}-en` === s.id);
+// Two start buttons where a paper has an English twin: English Version first, Bangla Version beside it (no language switch).
+const bothStarts = (bn, en, go, cls = 'small') => en
+  ? [h('button', { class: `btn ${cls}`, onclick: () => go(en) }, icon('play'), h('span', {}, 'English Version')), h('button', { class: `btn ${cls} ghost`, onclick: () => go(bn) }, icon('play'), h('span', {}, 'Bangla Version'))]
+  : [h('button', { class: `btn ${cls}`, onclick: () => go(bn) }, icon('play'), h('span', {}, bn.pattern?.lang === 'en' || bn.id.endsWith('-en') ? 'Start' : 'পরীক্ষা দিন'))];
 const setsOf = uni => sets.filter(s => !isTwin(s) && (s.uni === uni || s.pattern?.also?.includes(uni)));
 // Past papers a student sees in the list: complete ones only. An incomplete paper (pattern.hide) stays in the bank for practice and model tests.
 const papersOf = uni => setsOf(uni).filter(s => !s.pattern?.hide);
@@ -113,14 +117,14 @@ function answerCount(s, mcq) {
 }
 function setCard(s, own, key) {
   const mcq = own.filter(q => !q.w && q.a != null), wr = own.filter(q => q.w), done = mcq.filter(q => seen.has(q.id)).length;
-  const en = twinOf(s), pick = () => (en && pref.lang === 'en' ? en : s);
+  const en = twinOf(s), pick = () => en || s;   // view, PDFs and share open the English Version when there is one
   return h('div', { class: 'card pr-set' },
     h('div', { class: 'grow' }, h('b', {}, s.label), s.ai ? h('span', { class: 'badge ai' }, 'Disha AI') : null,
       h('div', { class: 'small muted' }, [mcq.length ? `${bnNum(answerCount(s, mcq))}টি MCQ` : '', wr.length ? `${bnNum(wr.length)}টি লিখিত` : '', done ? `দেখা হয়েছে ${bnNum(done)}টি` : ''].filter(Boolean).join(' · ')),
-      en ? chips([['en', 'English'], ['bn', 'বাংলা']], pref.lang, v => { pref.lang = v; keep(); }) : null),
+      en ? h('span', { class: 'badge gray' }, 'English + বাংলা') : null),
     h('div', { class: 'set-acts' },
       mcq.length ? h('button', { class: 'btn small ghost', onclick: () => { location.href = `practice.html?view=${encodeURIComponent(pick().id)}`; } }, icon('eye'), h('span', {}, 'প্রশ্ন দেখুন')) : null,
-      mcq.length ? h('button', { class: 'btn small', onclick: () => startSet(pick(), key) }, icon('play'), h('span', {}, 'পরীক্ষা দিন')) : null,
+      ...(mcq.length ? bothStarts(s, en, t => startSet(t, key)) : []),
       !mcq.length && wr.length ? h('button', { class: 'btn small', onclick: () => openWritten(s, pick(), wr) }, icon('pen'), h('span', {}, 'লিখিত প্রশ্ন')) : null,
       h('button', { class: 'btn small ghost icon-only', 'aria-label': 'আরও বিকল্প', title: 'আরও বিকল্প', onclick: () => setMenu(pick(), key, mcq.length > 0, wr.length ? () => openWritten(s, pick(), wr) : null) }, icon('dots'))));
 }
@@ -191,7 +195,11 @@ async function renderView(id) {
 }
 
 // বাংলা / English: an English test shows each question's English version (questions with no English version are left out)
-const langChips = () => chips([['en', 'English'], ['bn', 'বাংলা']], pref.lang === 'en' ? 'en' : 'bn', v => { pref.lang = v; keep(); });
+// No language switch: every start offers the English Version first and the Bangla Version beside it.
+const langStarts = (run, cls = '') => {
+  const mk = (l, t, ghost) => { const b = h('button', { class: `btn ${cls}${ghost ? ' ghost' : ''}`, onclick: () => { pref.lang = l; keep(); run(b); } }, icon('play'), h('span', {}, t)); return b; };
+  return [mk('en', 'English Version'), mk('bn', 'Bangla Version', true)];
+};
 // ---------------------------------------------------------------- chapter-wise exam: one chapter, its past questions, the most asked first
 async function renderChapter() {
   const mine = ++turn;
@@ -213,12 +221,11 @@ async function renderChapter() {
     heat.replaceChildren(chapterHeat(s, past?.[s] || counts, { onPick: c => showCard(document.getElementById(`ch-${c}`)) }));
     list.replaceChildren(...rows.map(([c, name]) => h('div', { class: 'card ch-row', id: `ch-${c}` }, h('div', { class: 'grow' }, h('b', {}, name),
       h('div', { class: 'small muted' }, `${bnNum(counts[c])}টি প্রশ্ন`)),
-      h('button', { class: 'btn small', onclick: () => startChapter(s, c, mine2.filter(q => q.ch === c)) }, icon('play'), h('span', {}, 'পরীক্ষা দিন')))));
+      h('div', { class: 'set-acts' }, ...langStarts(() => startChapter(s, c, mine2.filter(q => q.ch === c)), 'small')))));
     if (!rows.length) list.replaceChildren(h('div', { class: 'empty' }, h('p', {}, 'এই বিষয়ে এখনো অধ্যায় অনুযায়ী প্রশ্ন নেই।')));
   };
   put(h('div', { class: 'card pr-panel' }, h('div', { class: 'small muted' }, 'বিষয়'), chips(subs.map(x => [x, SUBJECTS[x]]), pref.chS, v => { pref.chS = v; keep(); fill(); }),
-    h('div', { class: 'small muted' }, 'প্রশ্নসংখ্যা'), chips([10, 20, 30].map(n => [n, `${bnNum(n)}টি`]), pref.chN, v => { pref.chN = v; keep(); }),
-    langChips()), heat, list);
+    h('div', { class: 'small muted' }, 'প্রশ্নসংখ্যা'), chips([10, 20, 30].map(n => [n, `${bnNum(n)}টি`]), pref.chN, v => { pref.chN = v; keep(); })), heat, list);
   fill();
 }
 // the most asked questions first (one from each group of repeats), the rest at random
@@ -292,14 +299,14 @@ const shareBtn = s => h('button', { class: 'btn small ghost', 'aria-label': 'ল
 
 // A shared paper: what it is, and a start button.
 async function renderShared(id) {
-  const s = setOf(id);
+  const s0 = setOf(id), s = s0 && isTwin(s0) ? setOf(id.replace(/-en$/, '')) : s0, en = s && twinOf(s);
   if (!s) { put(h('div', { class: 'card warn' }, 'প্রশ্নপত্রটি পাওয়া যায়নি।'), h('a', { class: 'btn ghost', href: 'practice.html' }, 'অনুশীলনে যান')); return; }
   const key = UNIS[s.uni] ? s.uni : (s.pattern?.also || []).find(k => UNIS[k]) || 'jnu', u = UNIS[key];
   const box = h('div', { class: 'center' }, h('span', { class: 'spin' }));
   put(head(s.label, `practice.html?uni=${key}`), h('div', { class: 'card center join-card' }, h('span', { class: 'badge' }, u.short), h('h2', {}, s.label),
     box));
   const qs = await setQuestions([s]).catch(() => []), mcq = qs.filter(q => !q.w && q.a != null);
-  box.replaceChildren(h('p', { class: 'muted' }, `${bnNum(answerCount(s, mcq))}টি MCQ`), mcq.length ? h('div', { class: 'row', style: 'justify-content:center;gap:8px' }, h('button', { class: 'btn big', onclick: () => startSet(s, key) }, 'শুরু করুন'), shareBtn(s)) : null);
+  box.replaceChildren(h('p', { class: 'muted' }, `${bnNum(answerCount(s, mcq))}টি MCQ`), mcq.length ? h('div', { class: 'row', style: 'justify-content:center;gap:8px' }, ...bothStarts(s, en, t => startSet(t, key), 'big'), shareBtn(en || s)) : null);
 }
 
 // Written past questions: read, solve on paper, then open the solution.
@@ -343,9 +350,9 @@ function renderTracks(k) {
 function trackPanel(t) {
   const subs = subjectsOf(t), full = subs.reduce((n, s) => n + t.subj[s], 0), half = Math.round(full / 2);
   if (![full, half].includes(pref['tr_' + t.k])) pref['tr_' + t.k] = full;
-  const info = h('p', { class: 'small muted' }), start = h('button', { class: 'btn', onclick: () => startTrack(t, info, start) }, icon('play'), h('span', {}, 'মক দিন'));
+  const info = h('p', { class: 'small muted' }), start = h('div', { class: 'actions' }, ...langStarts(b => startTrack(t, info, b)));
   return h('div', { class: 'pr-panel' }, optPick(t, () => renderTracks(t.k)),
-    chips([[full, `পূর্ণ (${bnNum(full)})`], [half, `অর্ধেক (${bnNum(half)})`]], pref['tr_' + t.k], v => { pref['tr_' + t.k] = v; keep(); }), langChips(), info, start);
+    chips([[full, `পূর্ণ (${bnNum(full)})`], [half, `অর্ধেক (${bnNum(half)})`]], pref['tr_' + t.k], v => { pref['tr_' + t.k] = v; keep(); }), info, start);
 }
 async function startTrack(t, info, btn) {
   btn.disabled = true; info.replaceChildren(h('span', { class: 'spin' }));
@@ -440,7 +447,7 @@ async function renderCustom(uni, chapters = []) {
   };
   if (![50, 100, 30, 70].includes(pref.size)) pref.size = 50;
   put(h('div', { class: 'card pr-panel' }, uniPick(uni || '', v => renderCustom(v, [...chosen]), true),
-    chips([50, 100, 30, 70].map(n => [n, `${bnNum(n)} নম্বর`]), pref.size, v => { pref.size = v; keep(); spread(); check(); }), langChips(), h('div', { class: 'pr-chapters' }, ...rows), info, start));
+    chips([50, 100, 30, 70].map(n => [n, `${bnNum(n)} নম্বর`]), pref.size, v => { pref.size = v; keep(); spread(); check(); }), h('div', { class: 'pr-chapters' }, ...rows), info, h('div', { class: 'actions' }, ...langStarts(() => start.onclick(), 'big'))));
   spread(); check();
 }
 
@@ -552,17 +559,17 @@ async function renderModel(uni) {
       h('p', { class: 'small muted', style: 'margin:0' }, `${bnNum(n)}টি প্রশ্ন, নতুন ${bnNum(fresh)}টি${wk ? `, আপনার দুর্বল অধ্যায় থেকে ${bnNum(wk)}টি` : ''}`),
       ...built.plan.map(x => h('div', { class: 'mt-row' }, h('b', {}, `${SUBJECTS[x.s]} ${bnNum(x.n)}`), h('span', { class: 'small muted' }, x.top.join(', ') || 'সব অধ্যায়'))));
   };
-  const start = h('button', { class: 'btn big', onclick: async () => {
-    const en = pref.lang === 'en';
+  const go = async (en, start) => {
     start.disabled = true;
     const questions = en ? await inEnglish(built.questions).catch(e => { toast(errText(e), 'bad'); return null; }) : built.questions;
     start.disabled = false;
     if (questions) startTest({ title: `${u.short}: Disha AI Special Model Test`, questions, uni, kind: 'model', lang: en ? 'en' : 'bn', rule: ruleOf(u, questions.length) });
-  } }, 'শুরু');
-  const langPick = chips([['en', 'English'], ['bn', 'বাংলা']], pref.lang === 'en' ? 'en' : 'bn', v => { pref.lang = v; keep(); });
+  };
+  const startEn = h('button', { class: 'btn big', onclick: () => go(true, startEn) }, icon('play'), h('span', {}, 'English Version'));
+  const startBn = h('button', { class: 'btn big ghost', onclick: () => go(false, startBn) }, icon('play'), h('span', {}, 'Bangla Version'));
   const again = h('button', { class: 'btn ghost', onclick: () => { built = buildModel(u, subs, own, all, weak); paint(); } }, 'বদলে নতুন');
   put(h('div', { class: 'card pr-panel' },
-    uniPick(uni, renderModel), factsOf(u), optPick(u, () => renderModel(uni)), langPick, box, h('div', { class: 'actions' }, again, start)));
+    uniPick(uni, renderModel), factsOf(u), optPick(u, () => renderModel(uni)), box, h('div', { class: 'actions' }, again, startEn, startBn)));
   paint();
 }
 

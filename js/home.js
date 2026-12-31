@@ -157,19 +157,17 @@ function modelTests(sets) {
 function uniShort(k) { return UNIS[k]?.short || (k || '').toUpperCase(); }
 function dayText(t) { return t ? new Date(t).toLocaleDateString('bn-BD', { day: 'numeric', month: 'short' }) : ''; }
 function mtCard(m, wantEn, done) {
-  const main = (wantEn ? m.en : m.bn) || m.en || m.bn, alt = main === m.en ? m.bn : m.en;
-  const q = main.pattern?.n || null;
-  const action = done
-    ? [h('a', { class: 'btn ghost', href: 'me.html' }, `ফল: ${bnNum(fmtMarks(done.score))}/${bnNum(fmtMarks(done.full_marks))}`), h('a', { class: 'btn', href: `practice.html?set=${encodeURIComponent(main.id)}` }, 'আবার দিন')]
-    : [h('a', { class: 'btn', href: `practice.html?set=${encodeURIComponent(main.id)}` }, 'শুরু করুন')];
+  // two start buttons, English Version first, Bangla Version beside it
+  const go = (t, label, ghost) => t ? h('a', { class: `btn${ghost ? ' ghost' : ''}`, href: `practice.html?set=${encodeURIComponent(t.id)}` }, label) : null;
+  const main = m.en || m.bn;
   return h('div', { class: 'card exam-card' },
-    h('div', {}, h('span', { class: 'badge' }, uniShort(m.uni)), h('span', { class: `badge ${m.ai ? 'live' : ''}` }, m.ai ? 'Disha AI' : 'মডেল টেস্ট'),
-      main === m.en ? h('span', { class: 'badge gray' }, 'English') : null),
-    h('h3', {}, main === m.en && m.bn && /^Disha AI/.test(main.label) ? `${uniShort(m.uni)} ${main.label}` : main.label),
-    h('div', { class: 'facts' }, q ? h('span', { class: 'badge' }, `${bnNum(q)} প্রশ্ন`) : null, m.at ? h('span', { class: 'badge' }, dayText(m.at)) : null,
-      alt ? h('a', { class: 'badge gray', href: `practice.html?set=${encodeURIComponent(alt.id)}` }, alt === m.bn ? 'বাংলায়' : 'English') : null),
-    h('div', { class: 'actions' }, ...action));
+    h('div', {}, h('span', { class: 'badge' }, uniShort(m.uni)), h('span', { class: `badge ${m.ai ? 'live' : ''}` }, m.ai ? 'Disha AI' : 'মডেল টেস্ট')),
+    h('h3', {}, /^Disha AI/.test(main.label) ? `${uniShort(m.uni)} ${main.label}` : (m.bn || main).label.replace(/\s*\(English\)$/, '')),
+    h('div', { class: 'facts' }, m.at ? h('span', { class: 'badge' }, dayText(m.at)) : null,
+      done ? h('a', { class: 'badge gray', href: 'me.html' }, `ফল: ${bnNum(fmtMarks(done.score))}/${bnNum(fmtMarks(done.full_marks))}`) : null),
+    h('div', { class: 'actions two-starts' }, m.en && m.bn ? [go(m.en, 'English Version'), go(m.bn, 'Bangla Version', true)] : go(main, done ? 'আবার দিন' : 'শুরু করুন')));
 }
+
 function examCard(e, a, fmt) {
   const total = (e.sections || []).filter(s => !s.group).reduce((n, s) => n + s.count, 0)
     + Object.entries(e.pick_groups || {}).reduce((n, [g, k]) => n + (e.sections.filter(s => s.group === g).slice(0, k).reduce((m, s) => m + s.count, 0)), 0);
