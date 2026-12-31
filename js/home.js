@@ -224,11 +224,13 @@ async function drills(box, progressP) {
     return h('a', { class: 'drill-row', href: `practice.html?mode=custom&ch=${c}` },
       h('span', { class: 'drill-t' }, h('b', {}, CHAPTER_NAME[c]), h('small', { class: 'muted' }, `${SUBJECTS[SUBJ_OF[c]] || ''} · ${bnNum(v[0] + v[1] + v[2])}টি উত্তর`)),
       h('span', { class: 'meter' }, h('i', { class: pct < 40 ? 'bad' : pct < 60 ? 'warn' : 'ok', style: `width:${Math.max(3, pct)}%` })),
-      h('b', { class: 'drill-p' }, `${bnNum(pct)}%`), h('span', { class: 'btn small' }, 'ড্রিল')); };
+      h('b', { class: 'drill-p' }, `${bnNum(pct)}%`), h('span', { class: 'btn small ghost' }, 'ড্রিল')); };
+  const SHOW = 10, listEl = h('div', { class: 'card drill-list' }, ...rows.slice(0, SHOW).map(row));
+  const more = rows.length > SHOW ? h('button', { class: 'btn ghost small', type: 'button', onclick: () => { more.remove(); listEl.append(...rows.slice(SHOW).map(row)); } }, `আরও ${bnNum(rows.length - SHOW)}টি দেখুন`) : null;
   box.replaceChildren(head,
     weak.length > 1 ? h('a', { class: 'card drill-all', href: `practice.html?mode=custom&ch=${weak.slice(0, 3).map(([c]) => c).join(',')}` },
       h('span', { class: 'grow' }, h('b', {}, `দুর্বল ${bnNum(Math.min(3, weak.length))}টি অধ্যায় একসাথে`), h('small', { class: 'muted' }, weak.slice(0, 3).map(([c]) => CHAPTER_NAME[c]).join(', '))), h('span', { class: 'btn small' }, 'শুরু')) : null,
-    h('div', { class: 'card drill-list' }, ...rows.map(row)),
+    listEl, more ? h('div', { class: 'center', style: 'margin:-2px 0 12px' }, more) : null,
     (prog?.mistakes || 0) > 0 ? h('a', { class: 'card drill-all', href: 'practice.html?mode=mistakes' }, h('span', { class: 'grow' }, h('b', {}, 'ভুলের খাতা'), h('small', { class: 'muted' }, `${bnNum(prog.mistakes)}টি ভুল ও বাদ দেওয়া প্রশ্ন`)), h('span', { class: 'btn small ghost' }, 'খুলুন')) : null);
 }
 
@@ -297,8 +299,7 @@ async function suggestions(box, exams, byExam, progressP, setsP) {
   if (!practice.length) items.push({ href: 'practice.html?mode=chapter', tag: 'অধ্যায়ভিত্তিক', title: 'একটি অধ্যায় দিয়ে শুরু করুন', why: 'ফল দেখে পরের পরামর্শ আসবে' });
 
   if (!items.length) { box.replaceChildren(); return; }
-  box.replaceChildren(h('div', { class: 'sec-h' }, h('h2', {}, 'আপনার জন্য')),
-    h('div', { class: 'sugg-grid' }, ...items.slice(0, 7).map(it => h('a', { class: 'card sugg', href: it.href },
+  box.replaceChildren(h('div', { class: 'sugg-grid' }, ...items.slice(0, 7).map(it => h('a', { class: 'card sugg', href: it.href },
       h('span', { class: 'badge' }, it.tag), h('b', {}, it.title), it.why ? h('small', { class: 'muted' }, it.why) : null))));
 }
 

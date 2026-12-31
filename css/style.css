@@ -979,3 +979,5 @@ button.lb > .ico { width: 16px; height: 16px; color: var(--muted); flex: none; }
 .live-top .grow { flex: 1 1 140px; min-width: 0; }
 .live-sw { flex: none; }
 .live-card.stopped { opacity: .7; }
+.home-tabs + div > .sugg-grid:first-child { margin-top: 14px; }
+.drill-list .btn.small { min-height: 34px; }

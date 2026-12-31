@@ -100,6 +100,7 @@ const keyCache = new Map();
 async function live() {
   const box = h('div', {}), note = h('p', { class: 'small muted' }, 'প্রতি ৫ সেকেন্ডে নতুন করে আসে। সবুজ সঠিক, লাল ভুল, ধূসর এখনো দেয়নি। ট্যাব বদল মানে পরীক্ষার মাঝে অন্য ট্যাব বা অ্যাপে যাওয়া।');
   let timer = null, clock = null;
+  const cardCache = new Map();
   // panel.html?live=<test id> opens the watch on one test; the chips switch between tests
   let pick = new URLSearchParams(location.search).get('live') || '';
   const chips = h('div', { class: 'filters kind-tabs live-filter' });
@@ -115,7 +116,13 @@ async function live() {
     // answer keys for practice papers (bank questions), fetched once per question
     const need = [...new Set(rows.flatMap(r => r.qids || []))].filter(id => !keyCache.has(id) && /^[0-9a-f-]{36}$/.test(id));
     if (need.length) (await questionsByIds(need).catch(() => [])).forEach(q => keyCache.set(String(q.id), q.a));
+    // keep a card that has not changed, so the page does not flicker and a button stays put while a teacher reaches for it
+    const seen = new Map();
     box.replaceChildren(...(rows.length ? rows.map(r => {
+      const id = `${r.src}|${r.user_id || r.name}|${r.attempt || keyOf(r)}`;
+      const sig = JSON.stringify([r.answers, r.ticks, r.switches, r.stopped, r.deadline, Math.floor((Date.now() - new Date(r.updated_at)) / 60000), (r.qids || []).every(q => keyCache.has(q))]);
+      const old = cardCache.get(id);
+      if (old && old.sig === sig) { seen.set(id, old); return old.el; }
       let cells;
       if (r.src === 'practice') {
         cells = (r.qids || []).map((id, i) => { const c = r.answers?.[i + 1], a = keyCache.get(id); return { n: i + 1, c, ok: c == null || a == null ? null : c === a }; });
@@ -125,7 +132,7 @@ async function live() {
       }
       const done = cells.filter(x => x.c != null), right = done.filter(x => x.ok === true).length, wrong = done.filter(x => x.ok === false).length;
       const sw = r.switches || 0;
-      return h('div', { class: `card live-card${r.stopped ? ' stopped' : ''}` },
+      const el = h('div', { class: `card live-card${r.stopped ? ' stopped' : ''}` },
         h('div', { class: 'live-top' },
           r.user_id && !String(r.name).startsWith('অতিথি') && me.admin ? h('a', { class: 'grow', href: `student.html?id=${r.user_id}` }, h('b', {}, r.name || 'শিক্ষার্থী')) : h('b', { class: 'grow' }, r.name || 'অতিথি'),
           h('span', { class: `badge ${sw ? 'warn' : 'gray'} live-sw`, title: 'অন্য ট্যাব বা অ্যাপে কতবার গেছে' }, icon('alert'), h('span', {}, `ট্যাব বদল ${bnNum(sw)}`)),
@@ -134,7 +141,10 @@ async function live() {
         h('div', { class: 'small muted' }, `${r.title} · ${r.src === 'exam' ? 'পরীক্ষা' : 'অনুশীলন'} · শেষ টিক ${timeAgo(r.updated_at)}`),
         h('div', { class: 'small' }, `দিয়েছে ${bnNum(done.length)}/${bnNum(cells.length)} · সঠিক ${bnNum(right)} · ভুল ${bnNum(wrong)}`),
         h('div', { class: 'live-grid' }, ...cells.map(x => h('span', { class: `lv${x.c == null ? '' : x.ok === true ? ' ok' : x.ok === false ? ' no' : ' on'}`, title: `${x.n}` }, h('i', {}, bnNum(x.n)), x.c != null ? h('b', {}, LETTERS[x.c] || '?') : null))));
+      seen.set(id, { sig, el });
+      return el;
     }) : [h('div', { class: 'card muted' }, pick ? 'এই পরীক্ষা এখন কেউ দিচ্ছে না। কেউ শুরু করলে এখানে দেখাবে।' : 'এখন কেউ পরীক্ষা দিচ্ছে না।')]));
+    cardCache.clear(); seen.forEach((v, k) => cardCache.set(k, v));
   };
   // stop one student's sitting: what they answered is submitted, and they see that the invigilator stopped it
   const stopOne = async r => {
