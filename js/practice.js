@@ -741,7 +741,9 @@ async function main() {
   renderTopbar(user, profile);
   app.replaceChildren();
   if (!user) { put(h('div', { class: 'card center join-card gate' }, icon('lock'), h('h1', {}, 'অনুশীলন'), h('p', { class: 'muted' }, 'বিগত বছরের প্রশ্ন আর অনুশীলনের জন্য সাইন ইন করুন।'), h('button', { class: 'btn big gbtn', onclick: () => signIn() }, googleIcon(), 'Google দিয়ে চালিয়ে যান'))); return; }
-  if (isExaminer(profile)) { put(h('div', { class: 'card center join-card gate' }, icon('lock'), h('h1', {}, 'অনুশীলন শিক্ষার্থীদের জন্য'), h('p', { class: 'muted' }, 'পরীক্ষক হিসেবে আপনি পরীক্ষা নিন, দিন না। প্রশ্নপত্র বানাতে বা দেখতে পরীক্ষা পাতায় যান।'), h('a', { class: 'btn', href: 'admin.html' }, 'পরীক্ষা পাতা'))); return; }
+  // an examiner can open the student view for this tab (to check what students see); their tests save to their own account
+  if (qparam('as') === 'student') sessionStorage.setItem('as_student', '1');
+  if (isExaminer(profile) && sessionStorage.getItem('as_student') !== '1') { put(h('div', { class: 'card center join-card gate' }, icon('lock'), h('h1', {}, 'অনুশীলন শিক্ষার্থীদের জন্য'), h('p', { class: 'muted' }, 'পরীক্ষক হিসেবে আপনি পরীক্ষা নিন, দিন না। প্রশ্নপত্র বানাতে বা দেখতে পরীক্ষা পাতায় যান।'), h('a', { class: 'btn', href: 'admin.html' }, 'পরীক্ষা পাতা'), h('a', { class: 'small', href: `${location.pathname}${location.search ? `${location.search}&` : '?'}as=student` }, 'শিক্ষার্থীর চোখে দেখুন'))); return; }
   const cur = load(CUR, null), curA = load(CUR_A, null), unsent = load(UNSENT, null);
   if (cur && curA?.at === cur.deadline) cur.answers = curA.a || cur.answers;
   if (unsent?.user === user.id) sendResult(unsent.p).catch(() => {});
