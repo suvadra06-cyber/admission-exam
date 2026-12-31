@@ -6,7 +6,7 @@ import { pdfButton, printSpec } from './pdf.js';
 import { callHelper } from './aihelper.js';
 import { bankSets, bankQuestions, setQuestions, questionsByIds, seenMap, inEnglish } from './bank.js';
 import { lang as siteLang } from './lang.js';
-import { SUBJECTS, SUBJECTS_EN, SUBJECT_ORDER, CHAPTERS, CHAPTER_NAME, UNIS, LEVELS } from './syllabus.js';
+import { SUBJECTS, SUBJECTS_EN, SUBJECT_ORDER, CHAPTERS, CHAPTER_NAME, UNIS, LEVELS, TRACKS } from './syllabus.js';
 import { makePalette, showCard, reportButton, chapterHeat, bankChapterCounts } from './qtools.js';
 
 const app = $('#app');
@@ -70,7 +70,7 @@ function renderHome() {
   h('div', { class: 'tiles' }, way('v', 'practice.html?mode=quick', 'bolt', 'দ্রুত পরীক্ষা'), way('m', 'practice.html?mode=chapter', 'list', 'অধ্যায়ভিত্তিক পরীক্ষা'),
     way('s', 'practice.html?mode=custom', 'sliders', 'নিজের মতো পরীক্ষা'), way('p', 'practice.html?mode=ai', 'spark', 'Disha AI প্রশ্নপত্র'),
     way('m', 'practice.html?mode=mistakes', 'notebook', 'ভুলের খাতা'), way('s', 'doubt.html', 'help', 'প্রশ্ন জিজ্ঞাসা')),
-  bankSection());
+  trackStrip(), bankSection());
   if (location.hash === '#bank') requestAnimationFrame(() => $('#bank')?.scrollIntoView({ block: 'start' }));
 }
 
@@ -317,6 +317,51 @@ function renderWritten(s, qs, en = false) {
   scrollTo(0, 0);
 }
 
+// ---------------------------------------------------------------- exam tracks
+// One card per target exam in its 2026-27 format (TRACKS in syllabus.js). A mock draws from the whole bank, English
+// first: in English, every subject but English uses only questions that have an English version.
+const trackFacts = t => h('div', { class: 'facts' }, t.session ? h('span', { class: 'badge' }, t.session) : null, h('span', { class: 'badge gray' }, `${bnNum(t.of)} প্রশ্ন`),
+  h('span', { class: 'badge gray' }, `${bnNum(t.min)} মিনিট`), h('span', { class: 'badge gray' }, t.wt ? `সঠিকে +${bnNum(fmtMarks(t.mark))}, ইংরেজিতে +${bnNum(fmtMarks(t.mark * (t.wt.eng ?? 1)))}` : `সঠিকে +${bnNum(fmtMarks(t.mark))}`),
+  h('span', { class: 'badge gray' }, t.neg ? `ভুলে −${bnNum(fmtMarks(t.neg))}${t.wt ? ' (২৫%)' : ''}` : 'ভুলে কাটা নেই'),
+  t.calc != null ? h('span', { class: `badge ${t.calc ? '' : 'warn'}` }, t.calc ? 'ক্যালকুলেটর চলবে' : 'ক্যালকুলেটর নেই') : null);
+function trackStrip() {
+  return h('section', { class: 'bank-sec' }, h('div', { class: 'sec-h' }, h('h2', {}, 'পরীক্ষার ট্র্যাক'), h('a', { class: 'small', href: 'practice.html?mode=track' }, 'সব')),
+    h('div', { class: 'uni-tabs' }, ...TRACKS.map(t => h('a', { class: `uni-tab${t.soon ? ' muted' : ''}`, href: `practice.html?mode=track&t=${t.k}` }, h('b', {}, t.short), t.soon ? h('span', { class: 'n' }, 'শীঘ্রই') : null))));
+}
+function renderTracks(k) {
+  turn++;
+  app.replaceChildren(); put(head('পরীক্ষার ট্র্যাক', 'practice.html'));
+  put(h('p', { class: 'small muted' }, 'প্রতিটি পরীক্ষার ২০২৬-২৭ সার্কুলারের প্যাটার্নে পূর্ণ মক টেস্ট। প্রশ্ন আসে পুরো প্রশ্নব্যাংক থেকে।'));
+  for (const t of TRACKS) {
+    const card = h('div', { class: 'card', id: `tr-${t.k}` }, h('div', { class: 'row' }, h('b', { class: 'grow' }, `${t.short} · ${t.name}`), t.soon ? h('span', { class: 'badge gray' }, 'শীঘ্রই আসছে') : null),
+      t.soon ? h('p', { class: 'small muted' }, t.soon) : trackFacts(t));
+    if (!t.soon) card.append(trackPanel(t));
+    put(card);
+  }
+  if (k) requestAnimationFrame(() => document.getElementById(`tr-${k}`)?.scrollIntoView({ block: 'start' }));
+}
+function trackPanel(t) {
+  const subs = subjectsOf(t), full = subs.reduce((n, s) => n + t.subj[s], 0), half = Math.round(full / 2);
+  if (![full, half].includes(pref['tr_' + t.k])) pref['tr_' + t.k] = full;
+  const info = h('p', { class: 'small muted' }), start = h('button', { class: 'btn', onclick: () => startTrack(t, info, start) }, icon('play'), h('span', {}, 'মক দিন'));
+  return h('div', { class: 'pr-panel' }, optPick(t, () => renderTracks(t.k)),
+    chips([[full, `পূর্ণ (${bnNum(full)})`], [half, `অর্ধেক (${bnNum(half)})`]], pref['tr_' + t.k], v => { pref['tr_' + t.k] = v; keep(); }), langChips(), info, start);
+}
+async function startTrack(t, info, btn) {
+  btn.disabled = true; info.replaceChildren(h('span', { class: 'spin' }));
+  try {
+    const subs = subjectsOf(t), en = pref.lang === 'en', n = pref['tr_' + t.k];
+    let qs = (await bankQuestions('')).filter(q => subs.includes(q.s));
+    if (en) qs = (await inEnglish(qs)).filter(q => q.en || q.s === 'eng');
+    // one question from each group of repeats, so the same question can't come twice
+    const byKey = new Map(); shuffle([...qs]).forEach(q => { const key = q.key ?? q.id; if (!byKey.has(key) || seen.has(byKey.get(key).id)) byKey.set(key, q); }); qs = [...byKey.values()];
+    const share = allocate(Object.fromEntries(subs.map(s => [s, t.subj[s]])), Object.fromEntries(subs.map(s => [s, qs.filter(q => q.s === s).length])), n);
+    const picked = subs.flatMap(s => draw(qs.filter(q => q.s === s), share[s] || 0));
+    if (picked.length < n) toast(`প্রশ্নব্যাংকে এখন ${bnNum(picked.length)}টি প্রশ্ন পাওয়া গেছে`, 'bad');
+    startTest({ title: `${t.short}: ${en ? 'Track mock' : 'ট্র্যাক মক'}`, questions: picked, uni: t.k, kind: 'track', lang: en ? 'en' : 'bn', rule: { ...ruleOf(t, picked.length), wt: t.wt } });
+  } catch (e) { toast(errText(e), 'bad'); btn.disabled = false; info.replaceChildren(); }
+}
+
 // ---------------------------------------------------------------- quick test
 const uniPick = (value, pick, any) => h('select', { 'aria-label': 'বিশ্ববিদ্যালয়', onchange: ev => pick(ev.target.value) }, any ? h('option', { value: '', selected: !value }, 'সব বিশ্ববিদ্যালয়') : null,
   ...Object.entries(UNIS).filter(([k]) => setsOf(k).length).map(([k, u]) => h('option', { value: k, selected: k === value }, u.short)));
@@ -548,13 +593,14 @@ async function renderMistakes() {
 const qText = q => h('div', { class: 'qtext' }, mathEl('div', { class: 'qbody' }, q.q), q.img ? h('img', { class: 'qimg', src: q.img, alt: '', loading: 'lazy' }) : null);
 
 function startTest({ title, questions, uni = null, kind, set = null, ai = false, lang: l = 'bn', rule }) {
+  const wt = rule.wt || null;
   if (!questions.length) { toast('কোনো প্রশ্ন পাওয়া যায়নি।', 'bad'); return; }
   // made-up tests (not a real past paper) come subject by subject, and inside a subject chapter by chapter in syllabus order
   if (kind !== 'set') {
     const at = Object.fromEntries(Object.values(CHAPTERS).flatMap(list => list.map(([c], i) => [c, i])));
     questions = questions.map((q, i) => ({ q, i })).sort((a, b) => (SUBJECT_ORDER.indexOf(a.q.s) - SUBJECT_ORDER.indexOf(b.q.s)) || ((at[a.q.ch] ?? 99) - (at[b.q.ch] ?? 99)) || (a.i - b.i)).map(x => x.q);
   }
-  test = { v: 2, user: user.id, title, uni, kind, set, ai, lang: l, qs: questions.map((q, i) => ({ ...q, svg: undefined, n: i + 1 })), answers: {}, mark: rule.mark, neg: rule.neg, deadline: Date.now() + rule.min * 60_000 };
+  test = { v: 2, user: user.id, title, uni, kind, set, ai, lang: l, qs: questions.map((q, i) => ({ ...q, svg: undefined, n: i + 1 })), answers: {}, mark: rule.mark, neg: rule.neg, wt, deadline: Date.now() + rule.min * 60_000 };
   // the paper is stored once; each tap stores only the answers (CUR_A), so tapping stays quick on slow phones
   localStorage.removeItem(CUR_A);
   if (!save(CUR, test)) toast(tr('ফোনের জায়গা কম, পরীক্ষা বন্ধ হলে আবার খোলা যাবে না।', 'Phone storage is full: this test cannot be resumed if closed.'), 'bad');
@@ -618,9 +664,12 @@ async function finishTest(auto) {
   document.body.classList.remove('in-exam'); renderTopbar(user, profile);
   if (auto) toast(tr('সময় শেষ।', 'Time is up.'));
   r.right = r.qs.filter(q => r.answers[q.n] === q.a).length; r.wrong = Object.keys(r.answers).length - r.right; r.skipped = r.qs.length - r.right - r.wrong;
-  r.score = Math.round((r.right * r.mark - r.wrong * r.neg) * 100) / 100; r.full = Math.round(r.qs.length * r.mark * 100) / 100;
+  // a track can weigh subjects differently (wt: RUET and KUET English is 2 marks, the rest 6)
+  const f = q => r.wt?.[q.s] ?? 1;
+  r.score = Math.round(r.qs.reduce((t, q) => t + (r.answers[q.n] == null ? 0 : r.answers[q.n] === q.a ? r.mark : -r.neg) * f(q), 0) * 100) / 100;
+  r.full = Math.round(r.qs.reduce((t, q) => t + r.mark * f(q), 0) * 100) / 100;
   renderResult(r);
-  const payload = { title: r.title, uni: r.uni, kind: r.kind, set: r.set, mark: r.mark, neg: r.neg,
+  const payload = { title: r.title, uni: r.uni, kind: r.kind, set: r.set, mark: r.mark, neg: r.neg, ...(r.wt ? { wt: r.wt } : {}),
     answers: r.qs.filter(q => !String(q.id).startsWith('ai')).map(q => ({ id: q.id, c: r.answers[q.n] ?? null })),
     ai: r.qs.filter(q => String(q.id).startsWith('ai')).map(q => ({ s: q.s, ch: q.ch, ok: r.answers[q.n] == null ? null : r.answers[q.n] === q.a })) };
   // kept on the phone until the account has it, so a failed save is not lost
@@ -668,7 +717,7 @@ function renderResult(r) {
   const subs = SUBJECT_ORDER.filter(s => r.qs.some(q => q.s === s));
   const stat = (v, k, cls = '') => h('div', { class: `stat ${cls}` }, h('div', { class: 'v' }, num(v)), h('div', { class: 'k' }, k));
   // marks cut for wrong answers (none shown when the paper has no negative marking); the percentile joins once the result is saved
-  const lost = Math.round(r.wrong * r.neg * 100) / 100;
+  const lost = Math.round(r.qs.reduce((t, q) => t + (r.answers[q.n] != null && r.answers[q.n] !== q.a ? r.neg * (r.wt?.[q.s] ?? 1) : 0), 0) * 100) / 100;
   r.more = h('div', { class: 'res-more', hidden: !(r.neg > 0) }, r.neg > 0 ? morePill(`−${num(fmtMarks(lost))}`, tr('ভুলে কাটা', 'Lost to wrong answers')) : null);
   app.replaceChildren();
   put(h('h1', { class: 'pr-title' }, r.title, r.ai ? h('span', { class: 'badge ai' }, 'Disha AI') : null),
@@ -705,6 +754,7 @@ async function main() {
   if (mode === 'ai') return renderAi(uni);
   if (mode === 'model') return renderModel(uni);
   if (mode === 'mistakes') return renderMistakes();
+  if (mode === 'track') return renderTracks(qparam('t'));
   if (qparam('set')) return renderShared(qparam('set'));
   if (qparam('view')) return renderView(qparam('view'));
   if (UNIS[uni]) return renderUni(uni);

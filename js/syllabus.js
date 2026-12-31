@@ -59,5 +59,30 @@ export const UNIS = {
   agri: { name: 'কৃষি বিশ্ববিদ্যালয় (গুচ্ছ)', short: 'কৃষি', session: '২০২৫-২৬', subj: { eng: 10, bio: 30, phy: 20, chem: 20, math: 20 }, mark: 1, neg: 0.25, min: 60, of: 100 },
   jnu: { name: 'জগন্নাথ বিশ্ববিদ্যালয়', short: 'JnU', session: 'A ইউনিট ২০২৬-২৭', subj: { phy: 32, chem: 32, math: 32, bio: 32 }, pick: ['math', 'bio'], mark: 0.75, neg: 0.25, min: 60, of: 96 },
 };
+// Exam tracks: each target exam's pattern from its 2026-27 circular, so a student can sit a full mock in that exact
+// format, drawn from the whole question bank (English papers first). uses: copy the pattern from UNIS.
+// wt: a subject's marks as a multiple of `mark` (RUET and KUET give English 2 marks against 6). calc: the circular
+// allows (true) or bans (false) a calculator. A track whose question count or marking isn't published shows `soon`.
+export const TRACKS = [
+  { k: 'buet', short: 'BUET', name: 'বাংলাদেশ প্রকৌশল বিশ্ববিদ্যালয়', calc: true,
+    soon: 'শুধু লিখিত পরীক্ষা: গণিত, পদার্থ, রসায়ন, প্রতিটিতে ২০টি প্রশ্ন, প্রতিটি ১০ নম্বর, ৩ ঘণ্টা। লিখিত মক আসছে।' },
+  { k: 'ruet', short: 'RUET', name: 'রাজশাহী প্রকৌশল ও প্রযুক্তি বিশ্ববিদ্যালয়', session: '২০২৬-২৭',
+    subj: { math: 20, phy: 20, chem: 20, eng: 20 }, mark: 6, wt: { eng: 1 / 3 }, neg: 1.5, min: 150, of: 80 },
+  { k: 'kuet', short: 'KUET', name: 'খুলনা প্রকৌশল ও প্রযুক্তি বিশ্ববিদ্যালয়', session: '২০২৬-২৭',
+    subj: { math: 25, phy: 25, chem: 25, eng: 25 }, mark: 6, wt: { eng: 1 / 3 }, neg: 1.5, min: 180, of: 100 },
+  { k: 'iut', short: 'IUT', name: 'ইসলামিক ইউনিভার্সিটি অব টেকনোলজি', session: 'প্রকৌশল',
+    subj: { math: 35, phy: 35, chem: 15, eng: 15 }, mark: 1, neg: 0.25, min: 120, of: 100 },
+  { k: 'mist', short: 'MIST', name: 'মিলিটারি ইনস্টিটিউট অব সায়েন্স অ্যান্ড টেকনোলজি',
+    soon: 'লিখিত পরীক্ষা: গণিত ৮০, পদার্থ ৬০, রসায়ন ৪০, ইংরেজি ২০, মোট ২০০, ৩ ঘণ্টা। প্রশ্নসংখ্যা সার্কুলারে নেই।' },
+  { k: 'med', uses: 'med', short: 'Medical/Dental', name: 'মেডিকেল ও ডেন্টাল (MBBS/BDS)', session: '২০২৬-২৭' },
+  { k: 'du', uses: 'du', short: 'DU A', name: 'ঢাকা বিশ্ববিদ্যালয় বিজ্ঞান ইউনিট', session: 'MCQ অংশ', calc: false },
+  { k: 'gst', uses: 'gst', short: 'GST', name: 'GST গুচ্ছ', session: 'A ইউনিট' },
+  { k: 'bup', short: 'BUP', name: 'বাংলাদেশ ইউনিভার্সিটি অব প্রফেশনালস (FST)', calc: true,
+    soon: '১ ঘণ্টা, মোট ৬০ নম্বর, প্রতিটি অংশ ২০, ভুলে −০.৫০। প্রশ্নসংখ্যা সার্কুলারে নেই।' },
+  { k: 'iba', short: 'IBA', name: 'IBA, ঢাকা বিশ্ববিদ্যালয় (BBA)', soon: 'ইংরেজি, গণিত ও অ্যানালিটিক্যাল। প্রশ্নসংখ্যা ও নম্বর প্রকাশ করেনি।' },
+  { k: 'pvt', short: 'NSU/BRACU/AUST', name: 'প্রাইভেট বিশ্ববিদ্যালয়',
+    soon: 'প্রত্যেকের নিজের প্যাটার্ন। AUST: ৩২০ নম্বর, ১ ঘণ্টা ৪৫ মিনিট, প্রশ্নসংখ্যা প্রকাশ করেনি।' },
+].map(t => (t.uses ? { ...UNIS[t.uses], ...t, of: UNIS[t.uses].of } : t));
+
 export const LEVELS = [['easy', 'সহজ'], ['moderate', 'মাঝারি'], ['difficult', 'কঠিন']];
 export const QTYPES = [['', 'সব ধরন'], ['math', 'গাণিতিক'], ['concept', 'ধারণা'], ['formula', 'সূত্র'], ['fact', 'তথ্য'], ['multi', 'বহুপদী']];

@@ -657,6 +657,7 @@ a.act-main:hover { background: var(--surface-2); } a.act-main:active { transform
 .uni-tab { flex: none; display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); font: 600 14px var(--font); cursor: pointer; scroll-snap-align: center; transition: background .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease); }
 .uni-tab .n { min-width: 22px; padding: 1px 7px; border-radius: 999px; background: var(--surface-2); color: var(--muted); font-size: 12px; text-align: center; }
 .uni-tab.on { background: var(--brand); border-color: var(--brand); color: #fff; } .uni-tab.on .n { background: rgba(255,255,255,.22); color: #fff; }
+a.uni-tab { text-decoration: none; } .uni-tab.muted { color: var(--muted); }
 .uni-line { display: grid; gap: 8px; margin: 2px 0 6px; } .uni-line .facts { margin: 0; }
 .session-h { font-size: 15px; margin: 16px 0 8px; color: var(--muted); font-weight: 700; }
 .set-acts { display: flex; align-items: center; gap: 6px; flex: none; }
