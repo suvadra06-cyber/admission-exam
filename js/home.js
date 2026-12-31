@@ -139,11 +139,8 @@ async function main() {
   }
 }
 
-function preferEn(practice) {
-  // English Version first, unless this student mostly sits the Bangla papers
-  const withSet = practice.filter(p => p.set_id);
-  return !(withSet.length >= 3 && withSet.filter(p => !/-en$/.test(p.set_id)).length / withSet.length > 0.5);
-}
+// English Version first for everyone (the owner's choice, Dec 31); the Bangla paper stays one tap away on each card.
+function preferEn() { return true; }
 // Model tests: Disha AI's (othoi-mt-…) and the ones we post (final / model test papers). A Bangla paper and its English twin are one test.
 function modelTests(sets) {
   const isMt = s => /^othoi-mt-/.test(s.id) || /(^|-)(final|model|mt)(-|$)/.test(s.id) || /মডেল টেস্ট|model test/i.test(s.label || '');
@@ -213,7 +210,7 @@ async function suggestions(box, exams, byExam, progressP, setsP) {
 
   // 1. forecast: the average of the last five tests of that university, scaled to the real paper
   const mine = practice.filter(p => p.uni === mu && p.full_marks > 0);
-  if (mine.length >= 3) {
+  if (mine.length >= 3 && mine.slice(-5).some(p => p.right_n > 0)) {
     const pct = l => l.reduce((t, p) => t + p.score / p.full_marks, 0) / l.length;
     const last = mine.slice(-5), prev = mine.slice(-10, -5), now = pct(last), of = UNIS[mu]?.of || 100;
     const trend = prev.length >= 2 ? now - pct(prev) : 0;
@@ -231,13 +228,14 @@ async function suggestions(box, exams, byExam, progressP, setsP) {
   for (const p of practice) for (const [c, v] of Object.entries(p.by_topic || {})) if (CHAPTER_NAME[c]) { const [r, w, sk = 0] = v; sum[c] ||= [0, 0, 0]; sum[c][0] += r; sum[c][1] += w; sum[c][2] += sk; }
   const acc = ([r, w, sk]) => r / Math.max(1, r + w + sk);
   const weak = Object.entries(sum).filter(([, v]) => v[0] + v[1] + v[2] >= 4 && acc(v) < 0.6).sort((a, b) => acc(a[1]) - acc(b[1])).slice(0, 2);
-  for (const [c, v] of weak) items.push({ href: `practice.html?mode=custom&ch=${c}`, tag: 'দুর্বল অধ্যায়', title: CHAPTER_NAME[c], why: `${bnNum(Math.round(acc(v) * 100))}% সঠিক · ১ চাপে ড্রিল` });
+  for (const [c, v] of weak) items.push({ href: `practice.html?mode=custom&ch=${c}`, tag: 'দুর্বল অধ্যায়', title: CHAPTER_NAME[c], why: `${bnNum(Math.round(acc(v) * 100))}% সঠিক · এক চাপে ড্রিল` });
   // 4. a question bank: the newest past paper of that university they haven't done
   const mtIds = new Set(modelTests(sets).flatMap(m => [m.bn?.id, m.en?.id]));
   const bank = sets.filter(s => !mtIds.has(s.id) && s.origin !== 'ai' && !s.pattern?.hide && !done.has(s.id.replace(/-en$/, ''))
-    && (s.uni === mu || s.pattern?.also?.includes(mu)) && (/-en$/.test(s.id) || s.pattern?.lang === 'en') === wantEn)
+    && (s.uni === mu || s.pattern?.also?.includes(mu)) && !/-en$/.test(s.id))
     .sort((a, b) => (b.year || 0) - (a.year || 0))[0];
-  if (bank) items.push({ href: `practice.html?set=${encodeURIComponent(bank.id)}`, tag: 'প্রশ্নব্যাংক', title: bank.label, why: `${uniShort(mu)}-এর বিগত প্রশ্ন, এখনো দেননি` });
+  const bankEn = bank && wantEn && sets.find(s => s.id === bank.id + '-en');
+  if (bank) items.push({ href: `practice.html?set=${encodeURIComponent((bankEn || bank).id)}`, tag: 'প্রশ্নব্যাংক', title: (bankEn || bank).label, why: `${uniShort(mu)}-এর বিগত প্রশ্ন, এখনো দেননি` });
   // 5. a full model test in the real pattern, made for them
   if (mu) items.push({ href: `practice.html?mode=model&uni=${mu}`, tag: 'Disha AI Special Model Test', title: `${uniShort(mu)} পূর্ণ মডেল টেস্ট`, why: weak.length ? 'দুর্বল অধ্যায় আর নতুন প্রশ্ন মিলিয়ে' : 'আসল পরীক্ষার মতো' });
   // 6. the mistake notebook (wrong and skipped questions)
