@@ -1,0 +1,1703 @@
+{
+ "set": {
+  "id": "jnu-final-2627-2-en",
+  "uni": "jnu",
+  "unit": "A",
+  "year": 2026,
+  "label": "JnU A Unit Final Model Test-2 2026-27 (English)",
+  "source": "Nirnayok",
+  "origin": "past",
+  "live": true,
+  "pattern": {
+   "mark": 0.75,
+   "neg": 0.25,
+   "min": 60,
+   "of": 96,
+   "must": [
+    "phy",
+    "chem"
+   ],
+   "choose": 1,
+   "from": [
+    "math",
+    "bio"
+   ],
+   "lang": "en"
+  }
+ },
+ "questions": [
+  {
+   "subject": "phy",
+   "chapter": "p1-1",
+   "body": "There are errors of 2% and 3% in measuring the mass and speed of a body. What will the error be in the kinetic energy found from these measurements?",
+   "options": [
+    "4%",
+    "6%",
+    "8%",
+    "12%"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৩"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-10",
+   "body": "What is the pressure of saturated water vapour at 20°C?",
+   "options": [
+    "13.21mm Hg p",
+    "15.58mm Hg p",
+    "17.54mm Hg P",
+    "19.83mm Hg P"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৩৬"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-2",
+   "body": "If $\\vec F=(2x+y)\\hat i+(x-3y)\\hat j+(4z)\\hat k$, what is its divergence?",
+   "options": [
+    "$3$",
+    "$6$",
+    "$-5$",
+    "$-1$"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "∇·F⃗ = ∂(2x+y)/∂x + ∂(x−3y)/∂y + ∂(4z)/∂z = 2 − 3 + 4 = 3।"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-2",
+   "body": "In the list of physical quantities below, which set is made up of vector quantities?",
+   "options": [
+    "Liquid, force, volume",
+    "Mass, velocity, acceleration",
+    "Time, mass, velocity",
+    "Velocity, acceleration, force"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৫"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-3",
+   "body": "If the total energy of a particle is 3 times its rest energy, find the speed of the particle.",
+   "options": [
+    "2.82 × $10^{8}$ $\\mathrm{ms^{-1}}$",
+    "2.75 × $10^{8}$ $\\mathrm{ms^{-1}}$",
+    "2.59 × $10^{8}$ $\\mathrm{ms^{-1}}$",
+    "2.69 × $10^{8}$ $\\mathrm{ms^{-1}}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৮"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "If the second hand of a wall clock is 30cm long, what is the linear velocity of its tip?",
+   "options": [
+    "3.14 $x10^{3}ms^{-1}$",
+    "3.14 $x10^{2}ms^{-1}$",
+    "3.14 $x10^{-2}ms^{-1}$",
+    "3.14 $\\mathrm{ms^{-1}}$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৫"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "A body of mass 10 kg is pulled across a surface by a horizontal force of 50N. The coefficient of kinetic friction is 0.50. What is the acceleration of the body?",
+   "options": [
+    "$\\mathrm{.5ms^{-2}}$",
+    "0.24 $\\mathrm{ms^{-2}}$",
+    "0.1 $\\mathrm{ms^{-2}}$",
+    "$\\mathrm{1.0ms^{-2}}$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৪"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "A car takes a bend of radius 25 m at 20 $\\mathrm{ms^{-1}}$. What is the centripetal acceleration of the car?",
+   "options": [
+    "$\\mathrm{12ms^{-2}}$",
+    "$\\mathrm{16ms^{-2}}$",
+    "$\\mathrm{20ms^{-2}}$",
+    "$\\mathrm{24ms^{-2}}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৪"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "body": "A person of mass 60kg climbs a peak 180m high in 20 minutes. What is their potential energy?",
+   "options": [
+    "$\\mathrm{10.58\\times 10^{4}J}$",
+    "$\\mathrm{5.63\\times 10^{-3}J}$",
+    "$\\mathrm{6.84\\times 10^{16}J}$",
+    "$\\mathrm{9.82\\times 10^{3}J}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৯"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "body": "The electrical energy supplied by a power station can do 100 x $\\mathrm{10^{6}J}$ of work per second. What is the power of the station?",
+   "options": [
+    "50MW",
+    "1000MW",
+    "100MW",
+    "500MW"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২১"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-6",
+   "body": "The escape velocity of the earth is-",
+   "options": [
+    "12.1 km s$^{-1}$",
+    "11.6 km s$^{-1}$",
+    "11.2 km s$^{-1}$",
+    "11.8 km s$^{-1}$"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-6",
+   "body": "Which shows the unit of gravitational potential?",
+   "options": [
+    "$NmKg^{-1}$",
+    "Jkg",
+    "$KgJ^{-1}$",
+    "$Nm^{-1}kg^{-1}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৩"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-7",
+   "body": "A steel wire of unit cross-sectional area and Young's modulus $2\\times 10^{11}$ $\\mathrm{Nm^{-2}}$ is 1m long. How many joules of work are done when the wire is stretched by 1mm?",
+   "options": [
+    "10j",
+    "$10^{3}j$",
+    "$10^{5}j$",
+    "$10^{7}j$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৬"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-8",
+   "body": "With the help of a simple pendulum one can determine-",
+   "options": [
+    "Gravitational potential",
+    "Gravitational constant",
+    "Escape velocity",
+    "Acceleration due to gravity"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com",
+   "explanation": "$g$ can be found from $T=2\\pi\\sqrt{L/g}$."
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-8",
+   "body": "The maximum velocity and maximum acceleration of a particle in simple harmonic motion are 16 m s$^{-1}$ and 24 m s$^{-2}$ respectively. What is the angular frequency?",
+   "options": [
+    "$\\frac23$ rad s$^{-1}$",
+    "$\\frac32$ rad s$^{-1}$",
+    "$\\frac{4\\pi}{3}$ rad s$^{-1}$",
+    "$\\frac{3\\pi}{4}$ rad s$^{-1}$"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "v_max = Aω, a_max = Aω², so ω = 24/16 = 3/2 rad/s."
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-9",
+   "body": "In a gas, two waves of wavelengths 50cm and 50.5 cm produce 6 beats per second. What is the speed of sound in that gas?",
+   "options": [
+    "320 $\\mathrm{ms^{-1}}$",
+    "315 $\\mathrm{ms^{-1}}$",
+    "310 $\\mathrm{ms^{-1}}$",
+    "303 $\\mathrm{ms^{-1}}$"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৩৩"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-9",
+   "body": "If a poultry farm owner increases the number of chickens on the farm from 500 to 2000, the sound intensity level of the farm will increase by -",
+   "options": [
+    "6 dB",
+    "8 dB",
+    "16 dB",
+    "20 dB"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৩৪"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-9",
+   "body": "At what temperature will the speed of sound be twice its speed at 0°C?",
+   "options": [
+    "720°C",
+    "819°C",
+    "840°C",
+    "9190°C"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৩৪"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "What is the change in entropy when the temperature of 3 kg of water is raised from $0^\\circ$C to $10^\\circ$C? ($c=4200$ J kg$^{-1}$K$^{-1}$)",
+   "options": [
+    "$453$ J K$^{-1}$",
+    "$101$ J K$^{-1}$",
+    "$151$ J K$^{-1}$",
+    "$602$ J K$^{-1}$"
+   ],
+   "answer": 0,
+   "source": "gst-a-2425"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-10",
+   "body": "For a transistor ɑ=0.98 and $I_{E}=1.5mA$; what is the value of $I_{B}$?",
+   "options": [
+    "30µA",
+    "40µA",
+    "50µA",
+    "60µA"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৬৬"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-10",
+   "body": "In a transistor, reverse bias is applied at which junction?",
+   "options": [
+    "Emitter-Collector",
+    "Base-Emitter",
+    "Base-Collector",
+    "All of these"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-11",
+   "body": "One light year equals?",
+   "options": [
+    "$\\mathrm{9.4\\times 10^{21}km}$",
+    "$\\mathrm{9.4\\times 10^{12}km}$",
+    "$\\mathrm{9.4\\times 10^{15}km}$",
+    "$\\mathrm{9.4\\times 10^{18}km}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৬৭"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-2",
+   "body": "If the potential difference between two points 50 cm apart in a uniform electric field is 200 V, what is the intensity of the electric field?",
+   "options": [
+    "200 $\\mathrm{Vm^{-1}}$",
+    "400 $\\mathrm{Vm^{-1}}$",
+    "600 $\\mathrm{Vm^{-1}}$",
+    "800 $\\mathrm{Vm^{-1}}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৪৪"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-3",
+   "body": "A wire of resistance 20Ω is stretched so that its length is doubled and its cross-section is halved. What will its resistance be in ohms?",
+   "options": [
+    "60Ω",
+    "70Ω",
+    "80Ω",
+    "75Ω"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৪৮"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-3",
+   "body": "A resistor has brown, black, red and gold bands. What is the highest value of the resistance?",
+   "options": [
+    "980",
+    "1050",
+    "1120",
+    "1150"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৪৮"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-4",
+   "body": "Which is the unit of magnetic permeability?",
+   "options": [
+    "T",
+    "$\\mathrm{Am^{2}}$",
+    "$TmA^{-1}$",
+    "$Wbm^{-2}$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৫১"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-5",
+   "body": "A coil of 400 turns has a self-inductance of 8mH. If the current is $5\\times 10^{-3}A$, what is the magnetic flux in the coil?",
+   "options": [
+    "$10^{-5}$ wb",
+    "$10^{-7}$ wb",
+    "$10^{-9}$ wb",
+    "$10^{-11}$ wb"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৫২"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-6",
+   "body": "If an object is placed at the focus of a concave mirror, the image will be -",
+   "options": [
+    "Real, inverted and small",
+    "Virtual, erect and small",
+    "Real, inverted and magnified",
+    "Real, inverted and the same size"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৫৭"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-6",
+   "body": "An object is placed 25 cm from a convex lens of focal length 25 cm. Where is the image formed?",
+   "options": [
+    "$626$ cm away",
+    "At infinity",
+    "$1$ cm away",
+    "$25$ cm away"
+   ],
+   "answer": 1,
+   "source": "med-mix"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-7",
+   "body": "Which property of light cannot be explained by Huygens' wave theory?",
+   "options": [
+    "Refraction",
+    "Interference",
+    "Diffraction",
+    "Polarization"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-8",
+   "body": "The slowing of a clock in a moving frame compared with a stationary frame is called-",
+   "options": [
+    "Length contraction",
+    "Time dilation",
+    "Time contraction",
+    "Relativity of mass"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-9",
+   "body": "The charge of alpha rays is-",
+   "options": [
+    "Neutral",
+    "negative",
+    "positive",
+    "Zero"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৬৫"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-1",
+   "body": "Which is a corrosive substance?",
+   "options": [
+    "$\\mathrm{Na_{2}CO_{3}}$",
+    "$\\mathrm{C_{6}H_{6}}$",
+    "$\\mathrm{H_{2}SO_{4}}$",
+    "$\\mathrm{CHCl_{3}}$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৬৮"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "In which series of the hydrogen atomic spectrum are lines seen in the visible region?",
+   "options": [
+    "Paschen",
+    "Lyman",
+    "Balmar",
+    "Brackett"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৬৯"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "Nessler's reagent is used to detect which ion?",
+   "options": [
+    "NH$_4^+$",
+    "Na$^+$",
+    "Ca$^{2+}$",
+    "Hg$^+$"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "An organic compound that is insoluble in water, does not decompose in boiling water and is volatile in steam is purified by which method?",
+   "options": [
+    "Steam distillation",
+    "Fractional distillation",
+    "Simple distillation",
+    "Vacuum distillation"
+   ],
+   "answer": 0,
+   "source": "ju-a-1920"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "In which of the following does H bonding have no effect?",
+   "options": [
+    "Water",
+    "Water vapour",
+    "Ice",
+    "Ammonia"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৭৮"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which is a coordination compound with coordination number 6?",
+   "options": [
+    "$\\mathrm{[Cu(NH_{3})_{4}]Cl_{2}}$",
+    "$\\mathrm{[Fe(H_{2}O)_{4}]Cl}$",
+    "$\\mathrm{[Ag(NH_{3})_{2}]Cl_{2}}$",
+    "$\\mathrm{[Co(NH_{3})_{6}]Cl_{3}}$"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৮০"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which compound has ionic, covalent and coordinate bonds?",
+   "options": [
+    "$\\mathrm{CH_4}$",
+    "$\\mathrm{CS_2}$",
+    "$\\mathrm{KBF_4}$",
+    "KCN"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "In KBF₄ the bond between K⁺ and BF₄⁻ is ionic, B–F is covalent, and F⁻ → BF₃ is a coordinate bond."
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "What is the boiling point of water at the peak of Mount Everest?",
+   "options": [
+    "70°C",
+    "71°C",
+    "79°C",
+    "80°C"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৮৪"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "What type of hybridisation takes place in graphite?",
+   "options": [
+    "sp",
+    "$sp^{2}$",
+    "$sp^{3}$",
+    "$spd^{2}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৮১"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "The pH of a 1% NaOH solution will be -",
+   "options": [
+    "12.5",
+    "13.4",
+    "12.4",
+    "11.6"
+   ],
+   "answer": 1,
+   "source": "পৃ. ৯০"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "How many kJ of heat are produced when 12 g of graphite carbon is burnt?",
+   "options": [
+    "390.4",
+    "-391",
+    "393.4",
+    "-370.5"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৯২"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "Which is the heat of neutralisation of a strong acid and a strong base?",
+   "options": [
+    "-55.22 kJ/mol",
+    "-55.37 kJ/mol",
+    "-57.37 kJ/mol",
+    "-68.60 kJ/mol"
+   ],
+   "answer": 2,
+   "source": "পৃ. ৮৮"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "What is the $\\mathrm{P^{H}}$ of a 0.005 M $\\mathrm{H_{2}SO_{4}}$ solution?",
+   "options": [
+    "0.5",
+    "0.1",
+    "3",
+    "2"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৯১"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "What is the pH of a $10^{-2}$ M aqueous solution of sodium hydroxide?",
+   "options": [
+    "2",
+    "5",
+    "7",
+    "12"
+   ],
+   "answer": 3,
+   "source": "পৃ. ৮৮"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "Which of the following shows a straight line through the origin for a first-order reaction?",
+   "options": [
+    "$\\ln[A]$ vs $t$",
+    "$[A]$ vs $t$",
+    "$[A]$ vs $t^{-1}$",
+    "None"
+   ],
+   "answer": 0,
+   "explanation": "Book's answer (a).\n$\\ln[A]=\\ln[A]_0-kt$, the graph is a straight line",
+   "source": "buet-pre-2425"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-5",
+   "body": "Which is used as a safe food preservative?",
+   "options": [
+    "Sodium benzoate",
+    "Sodium nitrite",
+    "Calcium propanoate",
+    "Calcium carbide"
+   ],
+   "answer": 0,
+   "source": "পৃ. ৯৩"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "If the total pressure of a mixture of 16 g of oxygen and 3g of hydrogen gas is 16kPa, what is the partial pressure of oxygen in the mixture?",
+   "options": [
+    "14 KPa",
+    "4 KPa",
+    "16 KPa",
+    "8 KPa"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১০০"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "Which of the following is a greenhouse gas?",
+   "options": [
+    "CO",
+    "$\\mathrm{CH_{4}}$",
+    "$\\mathrm{SO_{2}}$",
+    "$\\mathrm{N_{2}}$"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১০১"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which is a heterocyclic compound?",
+   "options": [
+    "Nitrobenzene",
+    "Naphthalene",
+    "Pyridine",
+    "Benzene diazonium salt"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১০২"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which of the following is used in the saponification reaction?",
+   "options": [
+    "Strong acid",
+    "Strong base",
+    "Salt",
+    "Hydrogen"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১০৫"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which is the polymer of polythene?",
+   "options": [
+    "Vinyl",
+    "Chloride",
+    "Teflon",
+    "Ethylene"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১০৪"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "What is the length of the carbon-carbon double bond in an alkene?",
+   "options": [
+    "0.139nm",
+    "0.134nm",
+    "0.154 nm",
+    "0.121 nm"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১০৯"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "What will be the IUPAC name of the organic compound $\\mathrm{(CH_{3})_{3}C-CH_{2}-CH(CH_{3})_{2}}$?",
+   "options": [
+    "2,4,4-trimethylpentane",
+    "Isopentane",
+    "Neopentane",
+    "2,2,4-trimethylpentane"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১০৮"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "By which reaction does toluene produce TNT?",
+   "options": [
+    "Nitration",
+    "Sulphonation",
+    "Halogenation",
+    "Alkylation"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১০৪"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "The name of the test for identifying N in an organic compound -",
+   "options": [
+    "Liebermann test",
+    "Mirror test",
+    "Lassaigne's test",
+    "Fehling's solution test"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১০৪"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "At the same temperature and pressure, how many grams of $\\mathrm{H_2S}$ have the same volume as 56.0 g of $\\mathrm{N_2}$?",
+   "options": [
+    "$56.0$ g",
+    "$68.0$ g",
+    "$28.0$ g",
+    "$34.0$ g"
+   ],
+   "answer": 1,
+   "source": "gst-a-2425"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "What volume of decimolar $\\mathrm{H_{2}SO_{4}}$ is needed to neutralise 10 ml of decimolar NaOH solution?",
+   "options": [
+    "10 ml",
+    "5 ml",
+    "15 ml",
+    "20 ml"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১২৩"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "What is the mass of 500 ml of $\\mathrm{H_{2}SO_{4}}$ of specific gravity 1.8?",
+   "options": [
+    "900 gm",
+    "450 gm",
+    "360 gm",
+    "180 gm"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১২৪"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "How many molecules of water are there in 1.0 L of pure water?",
+   "options": [
+    "3.345 × $10^{25}$",
+    "6.456 × $10^{25}$",
+    "3.016 × $10^{23}$",
+    "6.023 × $10^{23}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১২৪"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-4",
+   "body": "If one faraday (1F) of electricity is passed through molten NaCI, the amount of Na deposited at the cathode is-",
+   "options": [
+    "$6.023\\times 10^{23}$",
+    "$7.013\\times 10^{23}$",
+    "$8.013\\times 10^{23}$",
+    "$9.013\\times 10^{23}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১২৮"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-4",
+   "body": "The reason molten NaCl conducts electricity is -",
+   "options": [
+    "Free ions",
+    "Free electrons",
+    "Free molecules",
+    "Na and Cl atoms"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১২৭"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-5",
+   "body": "The size of nanoparticles is -",
+   "options": [
+    "0.074 nm -0.53 nm",
+    "0.037nm-0.026nm",
+    "1-100 nm",
+    "1-1000nm"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১২৯"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-1",
+   "body": "If matrix A is of order 5×7 and matrix B is of order 7×5, which is the order of the matrix AB?",
+   "options": [
+    "7×7",
+    "5×7",
+    "7×5",
+    "5×5"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৩১"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-10",
+   "body": "$\\int_{-3}^{-2}(x+|x|)\\,dx$ = ?",
+   "options": [
+    "$3$",
+    "$-3$",
+    "$1$",
+    "$0$"
+   ],
+   "answer": 3,
+   "source": "gst-a-2425"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-10",
+   "body": "$\\int\\dfrac{dx}{1+\\cos x}$ = ?",
+   "options": [
+    "$\\sec\\frac x2+c$",
+    "$\\tan\\frac x2+c$",
+    "$\\sec x+c$",
+    "$\\tan x+c$"
+   ],
+   "answer": 1,
+   "source": "ju-a-1920"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-10",
+   "body": "$\\int\\frac{2x^2}{\\sqrt{1-x^2}}\\,dx=?$",
+   "options": [
+    "$\\sin^{-1}x-x\\sqrt{1-x^2}+c$",
+    "$-\\sqrt{1-x^2}+c$",
+    "$\\tan^{-1}x+c$",
+    "$\\sqrt{1-x^2}+c$"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked with sattacademy",
+   "explanation": "Putting x = sinθ, ∫2sin²θ dθ = θ − sinθ cosθ = sin⁻¹x − x√(1 − x²) + c."
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-2",
+   "body": "If $a= 2i + j + k, b= i - j + k$ and $c= i + j - k$, then a.b+ b.c+ c.a=?",
+   "options": [
+    "0",
+    "1",
+    "2",
+    "3"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৩৩"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "What does the polar equation r=4acosecθ cotθ become when changed into a Cartesian equation?",
+   "options": [
+    "$y^{2}=4ax$",
+    "$y^{2}+4ax=0$",
+    "$y^{2}=2ax$",
+    "$z^{2}+y^{2}=z^{2}$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৪০"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "The area in square units bounded by $2x + 3y = 6$ and the axes will be-",
+   "options": [
+    "36",
+    "18",
+    "6",
+    "3"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৩৯"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "Which is the equation of the line through the origin perpendicular to the line $4x-3y+11=0$?",
+   "options": [
+    "$3x+4y=0$",
+    "$3x-4y=0$",
+    "$4x+3y=0$",
+    "$x+3y=0$"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৩৯"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-4",
+   "body": "If the circle $x^{2}+y^{2}-4x+6y+c= 0$ touches the y-axis, what will the value of c be?",
+   "options": [
+    "4",
+    "-4",
+    "6",
+    "9"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৪৪"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-4",
+   "body": "What is the intercept made on the x-axis by the circle $2x^{2}+2y^{2}-4x+6y+1=0$?",
+   "options": [
+    "$4\\sqrt{2}$",
+    "$2\\sqrt{2}$",
+    "$\\sqrt{2}$",
+    "$1/\\sqrt{2}$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৪৩"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-5",
+   "body": "How many times $\\mathrm{{}^{n}C_{r}}$ is ${}^{n}P_{r}$?",
+   "options": [
+    "r",
+    "$\\mathrm{{}^{n}C_{0}}$",
+    "r!",
+    "${}^{n}P_{0}$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৪৮"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-5",
+   "body": "If $\\mathrm{{}^{n}C_{5}} = \\mathrm{{}^{n}C_{7}}$, what is the value of $\\mathrm{{}^{n}C_{9}}$?",
+   "options": [
+    "200",
+    "220",
+    "240",
+    "260"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৪৬"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-6",
+   "body": "For a real number $x$, if $\\sec x-\\tan x=2$, then $\\sec x+\\tan x=?$",
+   "options": [
+    "$0.3$",
+    "$0.4$",
+    "$0.5$",
+    "$0.1$"
+   ],
+   "answer": 2,
+   "explanation": "$\\sec^2x-\\tan^2x=1$\n$\\sec x+\\tan x=\\frac12=0.5$",
+   "source": "cu-a-2425-01"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-7",
+   "body": "If $\\sin(3x+10)^\\circ=\\cos(2x-5)^\\circ$ and the angles are acute, the value of $x$ is–",
+   "options": [
+    "$7$",
+    "$27$",
+    "$17$",
+    "$9$"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "If sin A = cos B and the angles are acute, A + B = 90°: 5x + 5 = 90, x = 17."
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-7",
+   "body": "In triangle ABC, if (a+b+c)(b+c-a) = 3bc, what is the value of ∠A?",
+   "options": [
+    "30°",
+    "450°",
+    "60°",
+    "90°"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৫২"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-8",
+   "body": "If $f(x)= x^{2}+4$ and g(x)= 3x+1, then g(f(0))= ?",
+   "options": [
+    "4",
+    "6",
+    "7",
+    "13"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৫৬"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-9",
+   "body": "If x=a(θ-sinθ$), y=a(1-cos$θ), then dy/dx = ?",
+   "options": [
+    "tan θ/2",
+    "cot θ/2",
+    "tan θ",
+    "cot θ"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৬২"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-9",
+   "body": "The rate of increase of the volume of a spherical bubble is how many times the rate of increase of its radius?",
+   "options": [
+    "$2\\pi r^{2x}$",
+    "4πr",
+    "$4\\pi r^{2}$",
+    "$4\\pi r^{3}$"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৬২"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-9",
+   "body": "If $y=x^{3}\\ln x$, what is the value of $d^{4}y/dx^{4}$?",
+   "options": [
+    "$x^{2} (1+3ln x)$",
+    "x (5+6ln x)",
+    "11+6ln x",
+    "6/x"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৬০"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-1",
+   "body": "For the set s { x∈R: -1≤x≤3}, what is the least upper bound of s?",
+   "options": [
+    "0",
+    "3",
+    "5",
+    "-5"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৭২"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-10",
+   "body": "If any one number is chosen at random from the numbers from 20 to 40, leaving out the two end numbers, what is the probability that it is prime?",
+   "options": [
+    "4/20",
+    "4/19",
+    "3/20",
+    "3/19"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৯৬"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-3",
+   "body": "If $z=x+iy$ and $\\lvert z-i\\rvert=2$, what locus does it represent?",
+   "options": [
+    "Circle",
+    "Straight line",
+    "Parabola",
+    "Ellipse"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-4",
+   "body": "If one root of the equation $x^{2}+10x+a=0$ is the reciprocal of the other, what is the value of a?",
+   "options": [
+    "1",
+    "-1",
+    "10",
+    "-5"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৭৯"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-5",
+   "body": "Which is the nth term of the series 1+5+9+13 + .........?",
+   "options": [
+    "4n-1",
+    "4n-2",
+    "4n-3",
+    "4n-4"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৮১"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-6",
+   "body": "Which is the vertex of the parabola $x^{2} + 4x + 2y = 0$?",
+   "options": [
+    "(-1,1)",
+    "(-2,2)",
+    "(1,1)",
+    "(2,2)"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৮৫"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-6",
+   "body": "$P(6,3)$ is a point on the hyperbola $\\frac{x^2}{a^2}-\\frac{y^2}{b^2}=1$. If the normal drawn at $P$ cuts the $x$-axis at $(9,0)$, the eccentricity of the hyperbola $=?$",
+   "options": [
+    "$\\sqrt3$",
+    "$\\sqrt2$",
+    "$\\sqrt{\\frac32}$",
+    "None"
+   ],
+   "answer": 2,
+   "explanation": "Normal: $\\frac{a^2x}{6}+\\frac{b^2y}{3}=a^2+b^2$\nPutting in $(9,0)$, $\\frac32a^2=a^2e^2$\n$e=\\sqrt{\\frac32}$",
+   "source": "buet-pre-2425"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-6",
+   "body": "If the parabola $y^2=4px$ passes through the point $(3,-2)$, where is its focus?",
+   "options": [
+    "$(4,0)$",
+    "$(\\frac14,0)$",
+    "$(3,0)$",
+    "$(\\frac13,0)$"
+   ],
+   "answer": 3,
+   "source": "gst-a-2425"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-7",
+   "body": "For triangle ABC, which is the value of $\\sin^{-1} \\tan ( A+B+C)$?",
+   "options": [
+    "0°",
+    "30°",
+    "45°",
+    "90°"
+   ],
+   "answer": 0,
+   "source": "পৃ. ১৮৯"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-7",
+   "body": "cosec θ+ cot θ=$\\sqrt{3}$, then what's the value of θ?",
+   "options": [
+    "π/6",
+    "π/3",
+    "π/4",
+    "2π/3"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৮৭"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-8",
+   "body": "If the resultant of two equal forces is the square root of their product, what is the angle between them?",
+   "options": [
+    "0°",
+    "30°",
+    "60°",
+    "120°"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৯১"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-9",
+   "body": "If the total surface area of a cube is 486 sq cm, what is its volume in cubic cm?",
+   "options": [
+    "81",
+    "871",
+    "729",
+    "9"
+   ],
+   "answer": 2,
+   "source": "পৃ. ১৯৩"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-9",
+   "body": "If the horizontal range of a projectile is four times its maximum height, find the angle of projection.",
+   "options": [
+    "30°",
+    "45°",
+    "60°",
+    "80°"
+   ],
+   "answer": 1,
+   "source": "পৃ. ১৯২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "What is the diameter of the DNA helix?",
+   "options": [
+    "3.4 A°",
+    "34 A°",
+    "35 A°",
+    "20 A°"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৯৯"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "What is the chromosome number in the pollen grain of a rice flower?",
+   "options": [
+    "2n",
+    "3n",
+    "4n",
+    "n"
+   ],
+   "answer": 3,
+   "source": "পৃ. ১৯৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-10",
+   "body": "Which is a day-neutral plant?",
+   "options": [
+    "Potato",
+    "Water spinach (kolmi shak)",
+    "Lettuce",
+    "Tomato"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৩৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-11",
+   "body": "The work of a restriction enzyme is-",
+   "options": [
+    "Cutting DNA",
+    "Joining DNA",
+    "Synthesising DNA",
+    "Stopping DNA synthesis"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৩৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-11",
+   "body": "What is the main component of a pearl?",
+   "options": [
+    "$SO_{2}$",
+    "$CaSO_{4}$",
+    "$CaCO_{3}$",
+    "NaCl"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৩৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-2",
+   "body": "In which of the following does cell division take place by amitosis?",
+   "options": [
+    "Fern",
+    "Moss",
+    "Yeast",
+    "Virus"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২০৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-2",
+   "body": "Which cell has no power to divide?",
+   "options": [
+    "Follicular cell",
+    "Nerve cell",
+    "Epithelial cell",
+    "Reproductive mother cell"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২০৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-3",
+   "body": "Which protein does not coagulate with heat?",
+   "options": [
+    "Albumin",
+    "Globulin",
+    "Glutenin",
+    "Chitin"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২০৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-4",
+   "body": "During virus multiplication, in which organelle of the host is protein made?",
+   "options": [
+    "Nucleus",
+    "Cell membrane",
+    "Ribosome",
+    "Mitochondria"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-4",
+   "body": "The 'bunchy top virus' causes disease in which plant?",
+   "options": [
+    "Banana",
+    "Tomato",
+    "Rice",
+    "Brinjal"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২০৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-5",
+   "body": "Which is not part of Agaricus?",
+   "options": [
+    "Pileus",
+    "Annulus",
+    "Lamelae",
+    "Medula"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২১২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-5",
+   "body": "What is a spore with flagella called?",
+   "options": [
+    "Hypnospore",
+    "Chlamydospore",
+    "Basidiospore",
+    "Zoospore"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২১২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-6",
+   "body": "What is the leaf of a fern called?",
+   "options": [
+    "Scale leaf",
+    "Frond",
+    "Pinna",
+    "Sorus"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২১৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "In which family is the capitulum type of inflorescence seen?",
+   "options": [
+    "Solanaceae",
+    "Leguminosae",
+    "Rubiaceae",
+    "Asterceae"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২১৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-8",
+   "body": "What is parenchyma with chloroplasts called?",
+   "options": [
+    "Chlorophyll",
+    "Collenchyma",
+    "Aerenchyma",
+    "Chlorenchyma"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২২২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-8",
+   "body": "Collateral open vascular bundles are seen -",
+   "options": [
+    "In the stem of dicot plants",
+    "In the root of monocot plants",
+    "In the stem of monocot plants",
+    "In the root of dicot plants"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২২৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "Glycolysis takes place-",
+   "options": [
+    "Cytoplasm",
+    "Nucleus",
+    "Mitochondria",
+    "In the grana"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২২৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "In which feature do reptiles differ from amphibians?",
+   "options": [
+    "Smaller eggs",
+    "Smoother skin",
+    "More developed lungs",
+    "Simpler nervous system"
+   ],
+   "answer": 2,
+   "source": "med-mix"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "The main excretory organs of the animals of which phylum of the animal kingdom are known as nephridia?",
+   "options": [
+    "Mollusca",
+    "Annelida",
+    "Platyhelminthes",
+    "Porifera"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৪১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "The octopus belongs to which phylum?",
+   "options": [
+    "Arthropoda",
+    "Mollusca",
+    "Chordata",
+    "Protozoa"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৪৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-10",
+   "body": "Which makes antibodies in the human body?",
+   "options": [
+    "T-lymphocyte",
+    "Monocyte",
+    "Plasma cell",
+    "Neutrophil"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৬৯"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-11",
+   "body": "Which is the sex-determination system of the grasshopper?",
+   "options": [
+    "XX-XY",
+    "XX-XO",
+    "ZZ-ZO",
+    "ZZ-ZW"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৭০"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-11",
+   "body": "The reason for getting the 12:3:1 ratio in the F2 generation-",
+   "options": [
+    "Epistasis",
+    "Complementary gene",
+    "Incomplete dominance",
+    "None of these"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৭১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-12",
+   "body": "Which animal goes into summer sleep (aestivation)?",
+   "options": [
+    "Frog",
+    "Snake",
+    "Chameleon",
+    "Rui fish"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৭৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-2",
+   "body": "Which animal has no natural death?",
+   "options": [
+    "Snail",
+    "Hydra",
+    "Leech",
+    "Jellyfish"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৪৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "body": "The pacemaker of the heart is",
+   "options": [
+    "Bundle of His",
+    "S.A. node",
+    "Purkinje fibre",
+    "A.V. node"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৫৫"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "body": "What kind of tissue is blood?",
+   "options": [
+    "Connective tissue",
+    "Fluid connective tissue",
+    "Protective tissue",
+    "Muscle tissue"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৫৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "body": "The process of making which of the following is called erythropoiesis?",
+   "options": [
+    "Red blood cells",
+    "Plasma",
+    "White blood cells",
+    "Platelets"
+   ],
+   "answer": 0,
+   "source": "পৃ. ২৫৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-5",
+   "body": "The exchange of O2 and CO2 between blood and air takes place in the human body's -",
+   "options": [
+    "Trachea",
+    "Bronchiole",
+    "Bronchus",
+    "Alveoli"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৫৯"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-6",
+   "body": "The organ where urea is made is called-",
+   "options": [
+    "Skin",
+    "Liver",
+    "Kidney",
+    "Urinary bladder"
+   ],
+   "answer": 1,
+   "source": "পৃ. ২৬০"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "Which cranial nerve is involved in smell?",
+   "options": [
+    "Optic",
+    "Oculomotor",
+    "Olfactory",
+    "Trigeminal"
+   ],
+   "answer": 2,
+   "source": "পৃ. ২৬৭"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "Where is the axon found?",
+   "options": [
+    "Red blood cells",
+    "Ovum",
+    "Sperm",
+    "Nerve cell"
+   ],
+   "answer": 3,
+   "source": "পৃ. ২৬৫"
+  }
+ ]
+}
