@@ -81,6 +81,7 @@ export async function questionsByIds(ids) {
 
 // What this student has already met: id -> { wrong, at }
 export async function seenMap() {
-  const rows = await pull(() => sb.from('ex_seen').select('question_id, wrong, last_at').order('question_id'));
-  return new Map(rows.map(r => [r.question_id, { wrong: r.wrong, at: r.last_at }]));
+  const rows = await pull(() => sb.from('ex_seen').select('question_id, wrong, last_choice, last_at').order('question_id'));
+  // skip: met in a test but never answered yet (it goes in the mistake notebook too)
+  return new Map(rows.map(r => [r.question_id, { wrong: r.wrong, skip: !r.wrong && r.last_choice == null, at: r.last_at }]));
 }

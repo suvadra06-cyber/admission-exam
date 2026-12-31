@@ -523,21 +523,22 @@ async function renderModel(uni) {
 async function renderMistakes() {
   const mine = ++turn; lang = 'bn';
   app.replaceChildren(); put(head('ভুলের খাতা', 'practice.html'));
-  const ids = [...seen].filter(([, v]) => v.wrong).sort((a, b) => (a[1].at < b[1].at ? 1 : -1)).map(([id]) => id);
-  if (!ids.length) { put(h('div', { class: 'empty' }, h('p', {}, 'এখানে আপনার ভুল হওয়া প্রশ্ন জমা হবে।'))); return; }
+  const ids = [...seen].filter(([, v]) => v.wrong || v.skip).sort((a, b) => (a[1].at < b[1].at ? 1 : -1)).map(([id]) => id);
+  if (!ids.length) { put(h('div', { class: 'empty' }, h('p', {}, 'এখানে আপনার ভুল ও বাদ দেওয়া প্রশ্ন জমা হবে।'))); return; }
   const wait = h('div', { class: 'center' }, h('span', { class: 'spin' })); put(wait);
   const qs = await questionsByIds(ids);
   if (mine !== turn) return;
   wait.remove();
   const by = new Map(ids.map((id, i) => [id, i])); qs.sort((a, b) => by.get(a.id) - by.get(b.id));
-  let sub = '';
+  let sub = '', kindOf = '';
+  const isSkip = q => !!seen.get(q.id)?.skip, nSkip = qs.filter(isSkip).length;
   const list = h('div', {}), subs = SUBJECT_ORDER.filter(s => qs.some(q => q.s === s));
-  const show = () => qs.filter(q => !sub || q.s === sub);
-  const paint = () => list.replaceChildren(...show().slice(0, 60).map((q, i) => answerCard({ ...q, n: i + 1 }, null, false)));
-  put(h('div', { class: 'page-head' }, h('span', { class: 'grow muted' }, `${bnNum(qs.length)}টি প্রশ্ন`), h('button', { class: 'btn', onclick: () => {
+  const show = () => qs.filter(q => (!sub || q.s === sub) && (!kindOf || (kindOf === 'skip') === isSkip(q)));
+  const paint = () => list.replaceChildren(...show().slice(0, 60).map((q, i) => { const c = answerCard({ ...q, n: i + 1 }, null, false); c.querySelector('.qtop')?.append(h('span', { class: `badge ${isSkip(q) ? 'gray' : 'bad'}` }, isSkip(q) ? 'বাদ দেওয়া' : 'ভুল')); return c; }));
+  put(h('div', { class: 'page-head' }, h('span', { class: 'grow muted' }, `ভুল ${bnNum(qs.length - nSkip)}টি, বাদ দেওয়া ${bnNum(nSkip)}টি`), h('button', { class: 'btn', onclick: () => {
     const picked = shuffle(show()).slice(0, 50).sort((a, b) => SUBJECT_ORDER.indexOf(a.s) - SUBJECT_ORDER.indexOf(b.s));
     startTest({ title: 'ভুলগুলোর পরীক্ষা', questions: picked, kind: 'mistakes', rule: { mark: 1, neg: 0.25, min: Math.max(5, Math.ceil(picked.length * 0.8)) } });
-  } }, 'ভুলগুলো আবার দিন')), chips([['', 'সব'], ...subs.map(s => [s, SUBJECTS[s]])], '', v => { sub = v; paint(); }), list);
+  } }, 'আবার দিন')), nSkip && nSkip < qs.length ? chips([['', 'সব'], ['wrong', 'ভুল'], ['skip', 'বাদ দেওয়া']], '', v => { kindOf = v; paint(); }) : null, chips([['', 'সব বিষয়'], ...subs.map(s => [s, SUBJECTS[s]])], '', v => { sub = v; paint(); }), list);
   paint();
 }
 
@@ -625,7 +626,7 @@ async function finishTest(auto) {
   const saved = await sendResult(payload);
   if (saved) {
     const now = new Date().toISOString();
-    r.qs.forEach(q => { const c = r.answers[q.n]; seen.set(q.id, { at: now, wrong: c == null ? !!seen.get(q.id)?.wrong : c !== q.a }); });
+    r.qs.forEach(q => { const c = r.answers[q.n]; const o = seen.get(q.id); seen.set(q.id, { at: now, wrong: c == null ? !!o?.wrong : c !== q.a, skip: c == null ? (o ? !!o.skip : true) : false }); });
     // a past paper: where this score stands among everyone who sat the same paper (only this number comes back)
     if (r.kind === 'set' && saved.id && r.more) {
       const { data: pc } = await sb.rpc('ex_practice_percentile', { p_id: saved.id });
