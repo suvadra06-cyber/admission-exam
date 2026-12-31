@@ -16,9 +16,11 @@ let test = null, timerId = null, turn = 0, pal = null;
 
 const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } };
-// the paper language starts as the site's language; a switch on a paper changes it from there
+// the paper language starts in English (English Version first); a switch on a paper changes it from there
 const pref = { lang: siteLang(), opt: 'math', n: 25, size: 50, level: 'moderate', aiN: 15, uni: '', chS: '', chN: 20, ...load('practice_pref2', {}) };
 const keep = () => save('practice_pref2', pref);
+// English Version first: everyone starts on the English paper once; after that their own pick stays.
+if (!load('practice_en_first', false)) { pref.lang = 'en'; save('practice_pref2', pref); save('practice_en_first', true); }
 const put = (...xs) => app.append(...xs.flat().filter(Boolean));
 const setOf = id => sets.find(s => s.id === id);
 // A paper can have an English twin: the same set id with "-en" at the end. The two show as one card with a language switch.
@@ -115,7 +117,7 @@ function setCard(s, own, key) {
   return h('div', { class: 'card pr-set' },
     h('div', { class: 'grow' }, h('b', {}, s.label), s.ai ? h('span', { class: 'badge ai' }, 'Disha AI') : null,
       h('div', { class: 'small muted' }, [mcq.length ? `${bnNum(answerCount(s, mcq))}টি MCQ` : '', wr.length ? `${bnNum(wr.length)}টি লিখিত` : '', done ? `দেখা হয়েছে ${bnNum(done)}টি` : ''].filter(Boolean).join(' · ')),
-      en ? chips([['bn', 'বাংলা'], ['en', 'English']], pref.lang, v => { pref.lang = v; keep(); }) : null),
+      en ? chips([['en', 'English'], ['bn', 'বাংলা']], pref.lang, v => { pref.lang = v; keep(); }) : null),
     h('div', { class: 'set-acts' },
       mcq.length ? h('button', { class: 'btn small ghost', onclick: () => { location.href = `practice.html?view=${encodeURIComponent(pick().id)}`; } }, icon('eye'), h('span', {}, 'প্রশ্ন দেখুন')) : null,
       mcq.length ? h('button', { class: 'btn small', onclick: () => startSet(pick(), key) }, icon('play'), h('span', {}, 'পরীক্ষা দিন')) : null,
@@ -189,7 +191,7 @@ async function renderView(id) {
 }
 
 // বাংলা / English: an English test shows each question's English version (questions with no English version are left out)
-const langChips = () => chips([['bn', 'বাংলা'], ['en', 'English']], pref.lang === 'en' ? 'en' : 'bn', v => { pref.lang = v; keep(); });
+const langChips = () => chips([['en', 'English'], ['bn', 'বাংলা']], pref.lang === 'en' ? 'en' : 'bn', v => { pref.lang = v; keep(); });
 // ---------------------------------------------------------------- chapter-wise exam: one chapter, its past questions, the most asked first
 async function renderChapter() {
   const mine = ++turn;
@@ -512,7 +514,7 @@ async function renderModel(uni) {
     start.disabled = false;
     if (questions) startTest({ title: `${u.short}: Disha AI Special Model Test`, questions, uni, kind: 'model', lang: en ? 'en' : 'bn', rule: ruleOf(u, questions.length) });
   } }, 'শুরু');
-  const langPick = chips([['bn', 'বাংলা'], ['en', 'English']], pref.lang === 'en' ? 'en' : 'bn', v => { pref.lang = v; keep(); });
+  const langPick = chips([['en', 'English'], ['bn', 'বাংলা']], pref.lang === 'en' ? 'en' : 'bn', v => { pref.lang = v; keep(); });
   const again = h('button', { class: 'btn ghost', onclick: () => { built = buildModel(u, subs, own, all, weak); paint(); } }, 'বদলে নতুন');
   put(h('div', { class: 'card pr-panel' },
     uniPick(uni, renderModel), factsOf(u), optPick(u, () => renderModel(uni)), langPick, box, h('div', { class: 'actions' }, again, start)));

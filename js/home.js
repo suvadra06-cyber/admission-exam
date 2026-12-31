@@ -156,8 +156,9 @@ async function suggestions(box, exams, byExam, progressP) {
   const done = new Set(practice.map(p => p.set_id).filter(Boolean));
   const uniW = {}; let total = 0;
   practice.slice(-40).forEach((p, i, a) => { if (!p.uni) return; const w = 1 + i / a.length; uniW[p.uni] = (uniW[p.uni] || 0) + w; total += w; });
-  const enShare = practice.filter(p => /-en$/.test(p.set_id || '')).length / Math.max(1, practice.filter(p => p.set_id).length);
-  const wantEn = enShare > 0.5;
+  // English Version first: suggest English papers unless this student mostly practises the Bangla ones.
+  const withSet = practice.filter(p => p.set_id), bnShare = withSet.filter(p => !/-en$/.test(p.set_id)).length / Math.max(1, withSet.length);
+  const wantEn = !(withSet.length && bnShare > 0.5);
   const top = Object.entries(uniW).sort((a, b) => b[1] - a[1]).map(([k]) => k);
   const pool = [];
   for (const s of sets) {
