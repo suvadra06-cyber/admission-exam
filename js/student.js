@@ -2,8 +2,9 @@
 // remarks sent to them and what they reported. From here the owner can write to them, give premium,
 // let them sit an exam again, or save their marks as a spreadsheet.
 import { sb, configured, $, h, getUser, getProfile, renderTopbar, signIn, googleIcon, notConfiguredBox,
-  toast, errText, ROLE_NAME, isAdmin, bnNum, ask, sheet, fmtMarks, qparam, icon, saveCsv, ACT_WORD, timeAgo, labelsFor } from './common.js';
+  toast, errText, ROLE_NAME, isAdmin, bnNum, ask, sheet, fmtMarks, qparam, icon, saveCsv, ACT_WORD, timeAgo, labelsFor, kindTabs } from './common.js';
 import { mathEl } from './math.js';
+import { UNIS } from './syllabus.js';
 
 const app = $('#app');
 const when = t => t ? new Date(t).toLocaleString('bn-BD', { day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' }) : '';
@@ -37,15 +38,24 @@ async function draw() {
     p.premium = !p.premium; toast(p.premium ? 'প্রিমিয়াম চালু হয়েছে' : 'প্রিমিয়াম বন্ধ হয়েছে', 'good'); draw();
   } }, p.premium ? 'প্রিমিয়াম আছে' : 'প্রিমিয়াম দিন') : null;
   const head = h('div', { class: 'card' },
-    h('a', { class: 'small', href: 'panel.html#users' }, '← মানুষ'),
-    h('div', { class: 'stu-head', style: 'margin-top:10px' },
+    h('a', { class: 'btn ghost small stu-back', href: 'panel.html#users' }, icon('back'), h('span', {}, 'সব শিক্ষার্থী')),
+    h('div', { class: 'stu-head', style: 'margin-top:12px' },
       p.avatar_url ? h('img', { class: 'avatar', src: p.avatar_url, alt: '', referrerpolicy: 'no-referrer' }) : h('span', { class: 'avatar letter' }, (name.trim()[0] || '?').toUpperCase()),
       h('div', { class: 'grow' },
         h('h1', { style: 'margin:0;font-size:22px' }, name),
         h('div', { class: 'small muted' }, p.email || ''),
-        h('div', { style: 'margin-top:6px;display:flex;gap:6px;flex-wrap:wrap' },
+        h('div', { class: 'prof-badges', style: 'margin-top:8px' },
           h('span', { class: `badge role-${p.suspended ? 'suspended' : p.role}` }, p.suspended ? 'স্থগিত' : ROLE_NAME[p.role] || p.role),
-          p.premium ? h('span', { class: 'badge' }, icon('crown'), ' প্রিমিয়াম') : null))),
+          p.premium ? h('span', { class: 'badge prem' }, icon('crown'), h('span', {}, 'প্রিমিয়াম')) : null))),
+    // what the student filled in on their own profile
+    p.bio ? h('p', { class: 'prof-bio', style: 'margin-top:12px' }, p.bio) : null,
+    (() => { const facts = [
+      p.institution ? ['cap', p.institution] : null,
+      p.hsc_year ? ['calendar', `HSC ${bnNum(p.hsc_year)}`] : null,
+      p.target_uni ? ['target', `লক্ষ্য: ${UNIS[p.target_uni]?.short || p.target_uni}`] : null,
+      p.district ? ['pin', p.district] : null].filter(Boolean);
+      return facts.length ? h('div', { class: 'prof-facts', style: 'margin-top:12px' }, ...facts.map(([ic, t]) => h('span', { class: 'prof-fact' }, icon(ic), h('span', {}, t))))
+        : h('div', { class: 'small muted', style: 'margin-top:12px' }, 'প্রোফাইলে কলেজ, HSC সাল বা লক্ষ্য এখনো দেয়নি।'); })(),
     h('div', { class: 'small muted', style: 'margin-top:10px' },
       `যোগ দিয়েছে ${when(p.created_at)}`, p.last_seen ? ` · শেষ দেখা ${timeAgo(p.last_seen)}` : p.last_sign_in_at ? ` · শেষ সাইন ইন ${timeAgo(p.last_sign_in_at)}` : ''),
     p.suspended && p.suspended_reason ? h('div', { class: 'small', style: 'color:var(--bad)' }, `কারণ: ${p.suspended_reason}`) : null,
@@ -58,7 +68,7 @@ async function draw() {
   // ---- numbers at a glance
   const done = d.exams.filter(x => x.finished_at);
   const pct = [...done.filter(x => x.full_marks).map(x => x.score / x.full_marks), ...d.practice.filter(x => x.full_marks).map(x => x.score / x.full_marks)];
-  const stats = h('div', { class: 'dash-stats' },
+  const stats = h('div', { class: 'dash-stats four' },
     h('div', { class: 'stat' }, h('b', {}, bnNum(done.length)), h('span', {}, 'পরীক্ষা')),
     h('div', { class: 'stat' }, h('b', {}, bnNum(d.practice.length)), h('span', {}, 'অনুশীলন')),
     h('div', { class: 'stat' }, h('b', {}, pct.length ? `${bnNum(Math.round(pct.reduce((a, b) => a + b, 0) / pct.length * 100))}%` : '—'), h('span', {}, 'গড়')),
@@ -130,6 +140,7 @@ async function openSheet(id) {
     h('h3', {}, d.title), h('p', { class: 'small muted' }, `${d.name || ''} · ${when(d.at)} · ${marks(d.score, d.full_marks)}`),
     h('p', { class: 'small' }, `সঠিক ${bnNum(d.right)} · ভুল ${bnNum(d.wrong)} · বাকি ${bnNum(d.skip)}`),
     d.rebuilt ? h('p', { class: 'card notice small' }, d.qs.length ? `এটি আগের অনুশীলন, তাই উত্তরপত্র পুরো রাখা ছিল না। যে ${bnNum(d.qs.length)}টি প্রশ্নের উত্তর খুঁজে পাওয়া গেছে, সেগুলো দেখানো হলো।` : 'এটি আগের অনুশীলন, এর উত্তরপত্র রাখা ছিল না। এখন থেকে নতুন অনুশীলনের পুরো উত্তরপত্র দেখা যাবে।') : null,
+    d.qs.length ? kindTabs(body, [['all', 'সব', d.qs.length], ['right', 'সঠিক', n.right], ['wrong', 'ভুল', n.wrong], ['skip', 'বাদ', n.skip]]) : null,
     ...d.qs.map((q, i) => { const k = kind(q); return h('div', { class: 'qcard locked pr-ans', dataset: { kind: k } },
       h('div', { class: 'qtop' }, h('span', { class: 'qnum' }, `${bnNum(i + 1)}.`), h('div', { class: 'qtext' }, mathEl('div', { class: 'qbody' }, q.body || ''), q.img ? h('img', { class: 'qimg', src: q.img, alt: '' }) : null),
         h('span', { class: `badge ${k === 'right' ? 'good' : k === 'wrong' ? 'bad' : 'gray'}` }, k === 'right' ? 'সঠিক' : k === 'wrong' ? 'ভুল' : 'বাদ')),

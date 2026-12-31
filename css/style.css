@@ -883,3 +883,20 @@ html[data-theme=dark] .auth-tile { background: var(--surface); }
 .start-choice .btn.vpick.picked, .start-choice .btn.vpick:active { background: var(--fill); color: #fff; border-color: transparent; }
 @keyframes ver-in { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
 @media (max-width: 559px) { .card.pr-set .set-acts .start-choice, .ch-row .set-acts .start-choice { flex: 1; } .start-choice .btn { flex: 1; justify-content: center; } }
+
+/* 8.9.8: badges keep their icon and word on one line; the student page's back button */
+.badge { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.badge > .ico { width: 14px; height: 14px; }
+.stu-back { gap: 6px; }
+.stu-back .ico { width: 16px; height: 16px; }
+.stu-row .btn.small { white-space: nowrap; }
+.kind-tabs { gap: 14px; } .kind-tabs .tab { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.kind-tabs .tab-n { min-width: 22px; padding: 1px 7px; border-radius: 99px; background: var(--surface-2); color: var(--muted); font-size: 12px; font-weight: 600; text-align: center; }
+.kind-tabs .tab.on .tab-n { background: var(--brand-soft); color: var(--brand); }
+.live-now-c { display: grid; gap: 8px; margin-bottom: 14px; } .live-now-c.on { border-color: color-mix(in srgb, var(--bad) 45%, var(--line)); }
+.live-now-h { display: flex; align-items: center; gap: 10px; }
+.live-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--muted); flex: none; }
+.live-now-c.on .live-dot { background: var(--bad); box-shadow: 0 0 0 0 var(--bad); animation: v8-live 1.6s ease-in-out infinite; }
+.live-now-r { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; background: var(--surface-2); color: inherit; text-decoration: none; }
+.live-now-r .grow { min-width: 0; overflow-wrap: anywhere; font-weight: 600; } .live-now-r .ico { width: 18px; height: 18px; color: var(--brand); }
+.live-filter { margin: 0 0 12px; }

@@ -57,6 +57,10 @@ const W = {
 };
 // 8.9.6: every screen a student sees, so English means English everywhere
 const W2 = {
+  "সব শিক্ষার্থী": "All students", "লাইভ পাহারা": "Live invigilation", "এই পরীক্ষা": "This test",
+  "এখন কেউ পরীক্ষা দিচ্ছে না। কেউ শুরু করলে এখানে দেখাবে।": "Nobody is sitting a test right now. Students will show here when they start.",
+  "এই পরীক্ষা এখন কেউ দিচ্ছে না। কেউ শুরু করলে এখানে দেখাবে।": "Nobody is sitting this test right now. Students will show here when they start.",
+  "প্রোফাইলে কলেজ, HSC সাল বা লক্ষ্য এখনো দেয়নি।": "Hasn't added college, HSC year or target to their profile yet.",
   "এই লিংকের পরীক্ষা খোলা নেই।": "This link's exam isn't open.",
   "এই পরীক্ষা এখন বন্ধ।": "This exam is closed now.",
   "এই ব্রাউজার থেকে পরীক্ষাটি একবার দেওয়া হয়েছে।": "This exam was already taken from this browser.",
@@ -335,6 +339,7 @@ for (const k in W2) if (!(k in W)) W[k] = W2[k];
 // Lines with numbers or names in them. Bengali digits become 0-9 in English.
 const N = '([০-৯0-9][০-৯0-9.,/]*)';
 const PAT = [
+  [`^${N} জন দিচ্ছে$`, '$1 sitting'], [`^${N} জন$`, '$1 people'],
   [`^${N}টি প্রশ্ন$`, '$1 questions'], [`^${N} প্রশ্ন$`, '$1 questions'], [`^${N}টি MCQ$`, '$1 MCQs'],
   [`^${N}টি MCQ · বাংলা ভার্সন$`, '$1 MCQs · Bangla Version'], [`^${N}টি MCQ · ইংরেজি ভার্সন$`, '$1 MCQs · English Version'],
   [`^${N} মিনিট$`, '$1 min'], [`^${N} মিনিট আগে$`, '$1 min ago'], [`^${N} ঘণ্টা আগে$`, '$1 h ago'], [`^${N} দিন$`, '$1 days'],

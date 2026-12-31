@@ -93,10 +93,18 @@ const keyCache = new Map();
 async function live() {
   const box = h('div', {}), note = h('p', { class: 'small muted' }, 'প্রতি ৫ সেকেন্ডে নতুন করে আসে। সবুজ সঠিক, লাল ভুল, ধূসর এখনো দেয়নি।');
   let timer = null, clock = null;
+  // panel.html?live=<test id> opens the watch on one test; the chips switch between tests
+  let pick = new URLSearchParams(location.search).get('live') || '';
+  const chips = h('div', { class: 'filters kind-tabs live-filter' });
+  const keyOf = r => String(r.src === 'exam' ? r.exam_id : r.set || '');
   const clockText = d => { const s = Math.max(0, Math.floor((new Date(d) - Date.now()) / 1000)); return `${bnNum(String(Math.floor(s / 60)).padStart(2, '0'))}:${bnNum(String(s % 60).padStart(2, '0'))}`; };
   const load = async () => {
     if (!box.isConnected && timer) { clearInterval(timer); clearInterval(clock); return; }
-    const rows = await rpc('ex_live_list') || [];
+    const all = await rpc('ex_live_list') || [];
+    const groups = new Map(); all.forEach(r => { const k = keyOf(r), g = groups.get(k) || { k, title: r.title, n: 0 }; g.n++; groups.set(k, g); });
+    chips.replaceChildren(...[{ k: '', title: 'সব', n: all.length }, ...groups.values(), ...(pick && !groups.has(pick) ? [{ k: pick, title: 'এই পরীক্ষা', n: 0 }] : [])].map(g =>
+      h('button', { class: `tab${g.k === pick ? ' on' : ''}`, type: 'button', onclick: () => { pick = g.k; load().catch(() => {}); } }, h('span', {}, g.title), h('span', { class: 'tab-n' }, bnNum(g.n)))));
+    const rows = pick ? all.filter(r => keyOf(r) === pick) : all;
     // answer keys for practice papers (bank questions), fetched once per question
     const need = [...new Set(rows.flatMap(r => r.qids || []))].filter(id => !keyCache.has(id) && /^[0-9a-f-]{36}$/.test(id));
     if (need.length) (await questionsByIds(need).catch(() => [])).forEach(q => keyCache.set(String(q.id), q.a));
@@ -116,12 +124,12 @@ async function live() {
         h('div', { class: 'small muted' }, `${r.title} · ${r.src === 'exam' ? 'পরীক্ষা' : 'অনুশীলন'} · শেষ টিক ${timeAgo(r.updated_at)}`),
         h('div', { class: 'small' }, `দিয়েছে ${bnNum(done.length)}/${bnNum(cells.length)} · সঠিক ${bnNum(right)} · ভুল ${bnNum(wrong)}`),
         h('div', { class: 'live-grid' }, ...cells.map(x => h('span', { class: `lv${x.c == null ? '' : x.ok === true ? ' ok' : x.ok === false ? ' no' : ' on'}`, title: `${x.n}` }, h('i', {}, bnNum(x.n)), x.c != null ? h('b', {}, LETTERS[x.c] || '?') : null))));
-    }) : [h('div', { class: 'card muted' }, 'এখন কেউ পরীক্ষা দিচ্ছে না।')]));
+    }) : [h('div', { class: 'card muted' }, pick ? 'এই পরীক্ষা এখন কেউ দিচ্ছে না। কেউ শুরু করলে এখানে দেখাবে।' : 'এখন কেউ পরীক্ষা দিচ্ছে না।')]));
   };
   await load();
   timer = setInterval(() => load().catch(() => {}), 5000);
   clock = setInterval(() => { if (!box.isConnected) { clearInterval(clock); clearInterval(timer); return; } box.querySelectorAll('.live-clock').forEach(b => { b.textContent = clockText(b.dataset.d); }); }, 1000);
-  return h('div', {}, note, box);
+  return h('div', {}, note, chips, box);
 }
 
 // ---------------------------------------------------------------- people

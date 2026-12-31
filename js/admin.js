@@ -1,5 +1,5 @@
 import { sb, configured, $, $$, h, getUser, getProfile, renderTopbar, etaClock, signIn, googleIcon, notConfiguredBox,
-  fmtMarks, toast, errText, labelsFor, qparam, isAdmin, isExaminer, moreMenu, bnNum, ask, sheet, rawError, fit, setLabel } from './common.js';
+  fmtMarks, toast, errText, labelsFor, qparam, isAdmin, isExaminer, moreMenu, bnNum, ask, sheet, rawError, fit, setLabel, liveNow } from './common.js';
 import { parseQuestions, assignByCount, toAsciiDigits } from './parser.js';
 import { aiCard, callHelper, canvasToJpeg, svgToPng, drawFigure, boxToPx, questionCanvas } from './aihelper.js';
 import { setMath, hasMath } from './math.js';
@@ -89,6 +89,7 @@ async function listView() {
     h('button', { class: 'btn', onclick: () => newExam(false) }, '+ নতুন'),
     moreMenu([h('a', { class: 'more-item', href: 'community.html' }, 'কমিউনিটি'), h('button', { class: 'more-item', onclick: brandSheet }, 'ব্র্যান্ড: নাম ও লোগো')])));
 
+  if (admin) app.append(liveNow());
   const list = h('div', {});
   app.append(list);
   if (!exams?.length) list.append(h('div', { class: 'empty' }, h('p', {}, 'এখনো কোনো পরীক্ষা নেই।'), h('button', { class: 'btn', onclick: () => newExam(false) }, 'প্রথম পরীক্ষা বানান')));

@@ -4,7 +4,7 @@ import { pushRow, pushResync, pushForget, installNudge, installNow, standalone }
 import { lang, setLang, startEnglish } from './lang.js';
 export { lang };
 startEnglish();
-export const APP_VERSION = '8.9.7';   // shown beside the name, so anyone can see which version the phone runs
+export const APP_VERSION = '8.9.8';   // shown beside the name, so anyone can see which version the phone runs
 
 export const configured = !SUPABASE_URL.startsWith('YOUR_');
 export const sb = globalThis.__MOCK_SB__ || (configured
@@ -831,4 +831,43 @@ export function codeFrom(text) {
   const t = String(text || '').trim();
   const m = t.match(/[?&]c=([A-Za-z0-9]+)/);
   return (m ? m[1] : t).replace(/[^A-Za-z0-9]/g, '').toLowerCase().slice(0, 16);
+}
+
+// Tabs over an answer sheet: All, Correct, Wrong, Skipped, each with its count. A tap hides the
+// question cards (anything with data-kind inside root) that don't match. tabs: [[kind, label, count], ...]
+export function kindTabs(root, tabs) {
+  const el = h('div', { class: 'filters kind-tabs', role: 'tablist' }, ...tabs.map(([k, label, c], i) => h('button', { class: `tab${i ? '' : ' on'}`, type: 'button', dataset: { k }, onclick: ev => {
+    el.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b === ev.currentTarget));
+    root.querySelectorAll('[data-kind]').forEach(x => x.classList.toggle('hidden', k !== 'all' && x.dataset.kind !== k));
+  } }, h('span', {}, label), c != null ? h('span', { class: 'tab-n' }, bnNum(c)) : null)));
+  return el;
+}
+
+// For the owner and admins: which tests students are sitting right now, how many on each, and a
+// button that opens live invigilation for that test (panel.html#live). Refreshes every 15 seconds.
+export function liveNow() {
+  const box = h('div', { class: 'live-now' });
+  let t = null;
+  const load = async () => {
+    if (t && !box.isConnected) { clearInterval(t); return; }
+    const { data, error } = await sb.rpc('ex_live_list');
+    if (error) { box.replaceChildren(); return; }
+    const now = Date.now(), by = new Map();
+    for (const r of data || []) {
+      if (r.deadline && new Date(r.deadline) < now - 60000) continue;
+      const id = String(r.src === 'exam' ? r.exam_id : r.set || ''), g = by.get(id) || { id, title: r.title, n: 0 };
+      g.n++; by.set(id, g);
+    }
+    const groups = [...by.values()].sort((a, b) => b.n - a.n), total = groups.reduce((s, g) => s + g.n, 0);
+    box.replaceChildren(h('div', { class: `card live-now-c${total ? ' on' : ''}` },
+      h('div', { class: 'live-now-h' }, h('span', { class: 'live-dot' }), h('b', { class: 'grow' }, 'লাইভ পাহারা'),
+        total ? h('span', { class: 'badge live' }, `${bnNum(total)} জন দিচ্ছে`) : null,
+        h('a', { class: 'btn ghost small', href: 'panel.html#live' }, total ? 'সবাই' : 'খুলুন')),
+      ...(groups.length ? groups.map(g => h('a', { class: 'live-now-r', href: `panel.html?live=${encodeURIComponent(g.id)}#live` },
+        h('span', { class: 'grow' }, g.title || 'পরীক্ষা'), h('span', { class: 'small muted' }, `${bnNum(g.n)} জন`), icon('eye')))
+        : [h('div', { class: 'small muted' }, 'এখন কেউ পরীক্ষা দিচ্ছে না। কেউ শুরু করলে এখানে দেখাবে।')])));
+  };
+  load().catch(() => {});
+  t = setInterval(() => load().catch(() => {}), 15000);
+  return box;
 }

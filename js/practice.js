@@ -1,7 +1,7 @@
 // Practice: past papers by university and session, quick tests, exams of the student's own mix, AI papers and retests of mistakes.
 // Needs a sign-in. A finished test is saved to the account (ex_practice_save), which feeds progress, mistakes and the leaderboard.
 import { mathEl } from './math.js';
-import { $, $$, h, sb, configured, getUser, getProfile, renderTopbar, signIn, googleIcon, toast, errText, labelsFor, bnNum, fmtMarks, enterExam, ask, sheet, etaClock, icon, qparam, isExaminer, startChoice } from './common.js';
+import { $, $$, h, sb, configured, getUser, getProfile, renderTopbar, signIn, googleIcon, toast, errText, labelsFor, bnNum, fmtMarks, enterExam, ask, sheet, etaClock, icon, qparam, isExaminer, startChoice, kindTabs } from './common.js';
 import { pdfButton, printSpec } from './pdf.js';
 import { callHelper } from './aihelper.js';
 import { bankSets, bankQuestions, setQuestions, questionsByIds, seenMap, inEnglish } from './bank.js';
@@ -722,7 +722,7 @@ async function sendResult(p) {
 function answerCard(q, c, judged = true) {
   const kind = !judged ? '' : c == null ? 'skip' : c === q.a ? 'right' : 'wrong', set = q.set ? setOf(q.set) : null;
   return h('div', { class: 'qcard locked pr-ans', dataset: { kind } }, h('div', { class: 'qtop' }, h('span', { class: 'qnum' }, `${num(q.n)}.`), qText(q),
-    judged ? h('span', { class: `badge ${kind === 'right' ? 'good' : kind === 'wrong' ? 'bad' : 'gray'}` }, kind === 'right' ? tr('সঠিক', 'Correct') : kind === 'wrong' ? tr('ভুল', 'Wrong') : tr('উত্তর নেই', 'Not answered')) : null),
+    judged ? h('span', { class: `badge ${kind === 'right' ? 'good' : kind === 'wrong' ? 'bad' : 'gray'}` }, kind === 'right' ? tr('সঠিক', 'Correct') : kind === 'wrong' ? tr('ভুল', 'Wrong') : tr('বাদ', 'Skipped')) : null),
   h('div', { class: 'opts' }, ...labelsFor(lang).slice(0, optCount(q)).map((l, i) => h('div', { class: ['opt', i === q.a ? 'is-correct' : '', i === c && i !== q.a ? 'is-wrong' : ''].join(' ') },
     h('span', { class: ['bubble', i === c ? 'filled' : '', i === q.a ? 'correct' : '', i === c && i !== q.a ? 'wrong' : ''].join(' ') }, l), mathEl('span', {}, q.o[i] || '')))),
   q.x ? mathEl('div', { class: 'small pr-sol' }, q.x) : null,
@@ -749,8 +749,7 @@ function renderResult(r) {
       pdfButton(() => ({ title: r.title, lang, score: `${fmtMarks(r.score)} / ${fmtMarks(r.full)}`, right: r.right, wrong: r.wrong, skipped: r.skipped,
         groups: subs.length ? subs.map(s => ({ name: subj(s), qs: r.qs.filter(q => q.s === s) })) : [{ name: '', qs: r.qs }],
         item: q => ({ n: q.n, body: q.q, img: q.img, opts: q.o.slice(0, optCount(q)), choice: r.answers[q.n] ?? null, correct: q.a, x: q.x, src: '' }) }), tr('PDF ডাউনলোড', 'Download PDF'))),
-    h('div', { class: 'filters' }, ...[['all', tr('সব', 'All')], ['wrong', tr('ভুল', 'Wrong')], ['skip', tr('উত্তর নেই', 'Not answered')]].map(([k, t], i) => h('button', { class: `tab${i ? '' : ' on'}`, onclick: ev => {
-      $$('.filters .tab').forEach(b => b.classList.toggle('on', b === ev.currentTarget)); $$('.pr-ans').forEach(c => c.classList.toggle('hidden', k !== 'all' && c.dataset.kind !== k)); } }, t))),
+    kindTabs(app, [['all', tr('সব', 'All'), r.qs.length], ['right', tr('সঠিক', 'Correct'), r.right], ['wrong', tr('ভুল', 'Wrong'), r.wrong], ['skip', tr('বাদ', 'Skipped'), r.qs.length - r.right - r.wrong]]),
     r.qs.map(q => answerCard(q, r.answers[q.n] ?? null)));
   scrollTo(0, 0);
 }

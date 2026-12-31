@@ -1,7 +1,7 @@
 import { mathEl } from './math.js';
 import { pdfButton } from './pdf.js';
 import { sb, configured, $, $$, h, getUser, getProfile, renderTopbar, notConfiguredBox, fmtMarks, toast, errText,
-  labelsFor, bnNum, qparam, sectionName, icon } from './common.js';
+  labelsFor, bnNum, qparam, sectionName, icon, kindTabs } from './common.js';
 import { T, reportButton } from './qtools.js';
 
 const app = $('#app');
@@ -96,12 +96,9 @@ async function main() {
 
   // answer sheet review
   const list = h('div', { id: 'review' });
-  const filters = h('div', { class: 'filters' },
-    ...[['all', 'সব'], ['wrong', 'ভুল'], ['skipped', 'উত্তর নেই'], ['right', 'সঠিক']].map(([k, label], idx) =>
-      h('button', { class: `tab${idx === 0 ? ' on' : ''}`, onclick: ev => {
-        $$('.filters .tab').forEach(t => t.classList.toggle('on', t === ev.target));
-        $$('#review .qcard').forEach(c => c.classList.toggle('hidden', k !== 'all' && c.dataset.kind !== k));
-      } }, label)));
+  const kindOf = it => it.qtype === 'written' ? null : it.choice == null ? 'skipped' : (it.correct != null && it.choice === it.correct ? 'right' : 'wrong');
+  const cnt = k => items.filter(it => kindOf(it) === k).length;
+  const filters = kindTabs(list, [['all', 'সব', items.length], ['right', 'সঠিক', cnt('right')], ['wrong', 'ভুল', cnt('wrong')], ['skipped', 'বাদ', cnt('skipped')]]);
   app.append(h('h3', {}, 'আপনার উত্তরপত্র'), showKey ? filters : h('p', { class: 'muted' }, 'সঠিক উত্তর পরে দেখানো হবে।'), list);
 
   for (const it of items) {
