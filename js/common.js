@@ -4,7 +4,7 @@ import { pushRow, pushResync, pushForget, installNudge, installNow, standalone }
 import { lang, setLang, startEnglish } from './lang.js';
 export { lang };
 startEnglish();
-export const APP_VERSION = '8.9.2';   // shown beside the name, so anyone can see which version the phone runs
+export const APP_VERSION = '8.9.3';   // shown beside the name, so anyone can see which version the phone runs
 
 export const configured = !SUPABASE_URL.startsWith('YOUR_');
 export const sb = globalThis.__MOCK_SB__ || (configured
@@ -316,6 +316,20 @@ const ICONS = {
   download: '<path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/>',
   dots: '<circle cx="12" cy="5.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="18.5" r="1.3" fill="currentColor"/>',
 };
+// One start button; a tap on it shows the two versions, both the same colour. The one the student taps lights up and starts.
+// opts: [{ label, run(btn) } or { label, href }]. With one option the start button runs it straight away.
+export function startChoice(opts, { label = 'শুরু করুন', cls = '' } = {}) {
+  opts = opts.filter(Boolean);
+  const mk = (o, text, extra = '', ...pre) => {
+    const pick = ev => { box.querySelectorAll('.ver').forEach(x => x.classList.remove('picked')); if (ev) ev.currentTarget.classList.add('picked'); o.run?.(ev?.currentTarget); };
+    return o.href ? h('a', { class: `btn ${cls} ${extra}`, href: o.href, onclick: pick }, ...pre, text) : h('button', { class: `btn ${cls} ${extra}`, onclick: pick }, ...pre, text);
+  };
+  const box = h('span', { class: 'start-choice' });
+  if (opts.length === 1) { box.append(mk(opts[0], h('span', {}, label), '', icon('play'))); return box; }
+  const start = h('button', { class: `btn ${cls}`, onclick: () => box.replaceChildren(...opts.map(o => mk(o, o.label, 'ver'))) }, icon('play'), h('span', {}, label));
+  box.append(start);
+  return box;
+}
 export function icon(name) {
   const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   s.setAttribute('viewBox', '0 0 24 24');

@@ -1,5 +1,5 @@
 import { sb, configured, $, h, getUser, getProfile, renderTopbar, signIn, googleIcon, notConfiguredBox, fmtMarks, toast, errText,
-  isExaminer, isAdmin, logoMark, themeButton, icon, bnNum, codeFrom, qparam, APP_VERSION, activityRow } from './common.js';
+  isExaminer, isAdmin, logoMark, themeButton, icon, bnNum, codeFrom, qparam, APP_VERSION, activityRow, startChoice } from './common.js';
 import { bankSets } from './bank.js';
 import { pushCard } from './push.js';
 import { UNIS, CHAPTER_NAME } from './syllabus.js';
@@ -157,15 +157,15 @@ function modelTests(sets) {
 function uniShort(k) { return UNIS[k]?.short || (k || '').toUpperCase(); }
 function dayText(t) { return t ? new Date(t).toLocaleDateString('bn-BD', { day: 'numeric', month: 'short' }) : ''; }
 function mtCard(m, wantEn, done) {
-  // two start buttons, English Version first, Bangla Version beside it
-  const go = (t, label, ghost) => t ? h('a', { class: `btn${ghost ? ' ghost' : ''}`, href: `practice.html?set=${encodeURIComponent(t.id)}` }, label) : null;
+  // one start button; a tap shows English Version and Bangla Version, the same colour until one is tapped
+  const url = t => `practice.html?set=${encodeURIComponent(t.id)}`;
   const main = m.en || m.bn;
   return h('div', { class: 'card exam-card' },
     h('div', {}, h('span', { class: 'badge' }, uniShort(m.uni)), h('span', { class: `badge ${m.ai ? 'live' : ''}` }, m.ai ? 'Disha AI' : 'মডেল টেস্ট')),
     h('h3', {}, /^Disha AI/.test(main.label) ? `${uniShort(m.uni)} ${main.label}` : (m.bn || main).label.replace(/\s*\(English\)$/, '')),
     h('div', { class: 'facts' }, m.at ? h('span', { class: 'badge' }, dayText(m.at)) : null,
       done ? h('a', { class: 'badge gray', href: 'me.html' }, `ফল: ${bnNum(fmtMarks(done.score))}/${bnNum(fmtMarks(done.full_marks))}`) : null),
-    h('div', { class: 'actions two-starts' }, m.en && m.bn ? [go(m.en, 'English Version'), go(m.bn, 'Bangla Version', true)] : go(main, done ? 'আবার দিন' : 'শুরু করুন')));
+    h('div', { class: 'actions' }, startChoice(m.en && m.bn ? [{ label: 'English Version', href: url(m.en) }, { label: 'Bangla Version', href: url(m.bn) }] : [{ href: url(main) }], { label: done ? 'আবার দিন' : 'শুরু করুন' })));
 }
 
 function examCard(e, a, fmt) {

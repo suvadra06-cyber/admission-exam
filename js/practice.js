@@ -1,7 +1,7 @@
 // Practice: past papers by university and session, quick tests, exams of the student's own mix, AI papers and retests of mistakes.
 // Needs a sign-in. A finished test is saved to the account (ex_practice_save), which feeds progress, mistakes and the leaderboard.
 import { mathEl } from './math.js';
-import { $, $$, h, sb, configured, getUser, getProfile, renderTopbar, signIn, googleIcon, toast, errText, labelsFor, bnNum, fmtMarks, enterExam, ask, sheet, etaClock, icon, qparam, isExaminer } from './common.js';
+import { $, $$, h, sb, configured, getUser, getProfile, renderTopbar, signIn, googleIcon, toast, errText, labelsFor, bnNum, fmtMarks, enterExam, ask, sheet, etaClock, icon, qparam, isExaminer, startChoice } from './common.js';
 import { pdfButton, printSpec } from './pdf.js';
 import { callHelper } from './aihelper.js';
 import { bankSets, bankQuestions, setQuestions, questionsByIds, seenMap, inEnglish } from './bank.js';
@@ -27,9 +27,9 @@ const setOf = id => sets.find(s => s.id === id);
 const twinOf = s => sets.find(x => x.id === `${s.id}-en`);
 const isTwin = s => s.id.endsWith('-en') && sets.some(x => `${x.id}-en` === s.id);
 // Two start buttons where a paper has an English twin: English Version first, Bangla Version beside it (no language switch).
-const bothStarts = (bn, en, go, cls = 'small') => en
-  ? [h('button', { class: `btn ${cls}`, onclick: () => go(en) }, icon('play'), h('span', {}, 'English Version')), h('button', { class: `btn ${cls} ghost`, onclick: () => go(bn) }, icon('play'), h('span', {}, 'Bangla Version'))]
-  : [h('button', { class: `btn ${cls}`, onclick: () => go(bn) }, icon('play'), h('span', {}, bn.pattern?.lang === 'en' || bn.id.endsWith('-en') ? 'Start' : 'পরীক্ষা দিন'))];
+const bothStarts = (bn, en, go, cls = 'small') => [startChoice(en
+  ? [{ label: 'English Version', run: () => go(en) }, { label: 'Bangla Version', run: () => go(bn) }]
+  : [{ run: () => go(bn) }], { cls, label: en || !(bn.pattern?.lang === 'en' || bn.id.endsWith('-en')) ? 'পরীক্ষা দিন' : 'Start' })];
 const setsOf = uni => sets.filter(s => !isTwin(s) && (s.uni === uni || s.pattern?.also?.includes(uni)));
 // Past papers a student sees in the list: complete ones only. An incomplete paper (pattern.hide) stays in the bank for practice and model tests.
 const papersOf = uni => setsOf(uni).filter(s => !s.pattern?.hide);
@@ -196,10 +196,8 @@ async function renderView(id) {
 
 // বাংলা / English: an English test shows each question's English version (questions with no English version are left out)
 // No language switch: every start offers the English Version first and the Bangla Version beside it.
-const langStarts = (run, cls = '') => {
-  const mk = (l, t, ghost) => { const b = h('button', { class: `btn ${cls}${ghost ? ' ghost' : ''}`, onclick: () => { pref.lang = l; keep(); run(b); } }, icon('play'), h('span', {}, t)); return b; };
-  return [mk('en', 'English Version'), mk('bn', 'Bangla Version', true)];
-};
+const langStarts = (run, cls = '', label = 'পরীক্ষা দিন') => [startChoice([['en', 'English Version'], ['bn', 'Bangla Version']]
+  .map(([l, t]) => ({ label: t, run: b => { pref.lang = l; keep(); run(b); } })), { cls, label })];
 // ---------------------------------------------------------------- chapter-wise exam: one chapter, its past questions, the most asked first
 async function renderChapter() {
   const mine = ++turn;
@@ -350,7 +348,7 @@ function renderTracks(k) {
 function trackPanel(t) {
   const subs = subjectsOf(t), full = subs.reduce((n, s) => n + t.subj[s], 0), half = Math.round(full / 2);
   if (![full, half].includes(pref['tr_' + t.k])) pref['tr_' + t.k] = full;
-  const info = h('p', { class: 'small muted' }), start = h('div', { class: 'actions' }, ...langStarts(b => startTrack(t, info, b)));
+  const info = h('p', { class: 'small muted' }), start = h('div', { class: 'actions' }, ...langStarts(b => startTrack(t, info, b), '', 'মক দিন'));
   return h('div', { class: 'pr-panel' }, optPick(t, () => renderTracks(t.k)),
     chips([[full, `পূর্ণ (${bnNum(full)})`], [half, `অর্ধেক (${bnNum(half)})`]], pref['tr_' + t.k], v => { pref['tr_' + t.k] = v; keep(); }), info, start);
 }
@@ -565,11 +563,10 @@ async function renderModel(uni) {
     start.disabled = false;
     if (questions) startTest({ title: `${u.short}: Disha AI Special Model Test`, questions, uni, kind: 'model', lang: en ? 'en' : 'bn', rule: ruleOf(u, questions.length) });
   };
-  const startEn = h('button', { class: 'btn big', onclick: () => go(true, startEn) }, icon('play'), h('span', {}, 'English Version'));
-  const startBn = h('button', { class: 'btn big ghost', onclick: () => go(false, startBn) }, icon('play'), h('span', {}, 'Bangla Version'));
+  const starts = startChoice([{ label: 'English Version', run: b => go(true, b) }, { label: 'Bangla Version', run: b => go(false, b) }], { cls: 'big', label: 'পরীক্ষা দিন' });
   const again = h('button', { class: 'btn ghost', onclick: () => { built = buildModel(u, subs, own, all, weak); paint(); } }, 'বদলে নতুন');
   put(h('div', { class: 'card pr-panel' },
-    uniPick(uni, renderModel), factsOf(u), optPick(u, () => renderModel(uni)), box, h('div', { class: 'actions' }, again, startEn, startBn)));
+    uniPick(uni, renderModel), factsOf(u), optPick(u, () => renderModel(uni)), box, h('div', { class: 'actions' }, again, starts)));
   paint();
 }
 
