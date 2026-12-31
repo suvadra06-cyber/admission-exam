@@ -1194,11 +1194,10 @@
   "file": "jnu-a-2526.json",
   "count": 128,
   "pattern": {
-   "mark": 1,
+   "mark": 0.75,
    "neg": 0.25,
    "min": 60,
-   "of": 72,
-   "per": 24,
+   "of": 96,
    "must": [
     "phy",
     "chem"
@@ -1217,11 +1216,10 @@
   "file": "jnu-a-2526-en.json",
   "count": 128,
   "pattern": {
-   "mark": 1,
+   "mark": 0.75,
    "neg": 0.25,
    "min": 60,
-   "of": 72,
-   "per": 24,
+   "of": 96,
    "must": [
     "phy",
     "chem"
@@ -1241,19 +1239,10 @@
   "file": "jnu-agri-hard-1.json",
   "count": 96,
   "pattern": {
-   "mark": 1,
+   "mark": 0.75,
    "neg": 0.25,
    "min": 60,
-   "of": 72,
-   "must": [
-    "phy",
-    "chem"
-   ],
-   "choose": 1,
-   "from": [
-    "math",
-    "bio"
-   ]
+   "of": 96
   }
  },
  {
@@ -1263,19 +1252,10 @@
   "file": "jnu-agri-hard-1-en.json",
   "count": 96,
   "pattern": {
-   "mark": 1,
+   "mark": 0.75,
    "neg": 0.25,
    "min": 60,
-   "of": 72,
-   "must": [
-    "phy",
-    "chem"
-   ],
-   "choose": 1,
-   "from": [
-    "math",
-    "bio"
-   ],
+   "of": 96,
    "lang": "en"
   }
  },

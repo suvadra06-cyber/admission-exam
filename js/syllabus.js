@@ -57,7 +57,7 @@ export const UNIS = {
   ju: { name: 'জাহাঙ্গীরনগর বিশ্ববিদ্যালয়', short: 'JU', session: 'A ইউনিট', subj: { phy: 22, chem: 22, math: 22, ban: 3, eng: 3, ict: 8 }, mark: 1, neg: 0.2, min: 55, of: 80 },
   sust: { name: 'শাহজালাল বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়', short: 'SUST', subj: { phy: 25, chem: 25, math: 25, eng: 10 }, mark: 1, neg: 0.25, min: 90, of: 85 },
   agri: { name: 'কৃষি বিশ্ববিদ্যালয় (গুচ্ছ)', short: 'কৃষি', session: '২০২৫-২৬', subj: { eng: 10, bio: 30, phy: 20, chem: 20, math: 20 }, mark: 1, neg: 0.25, min: 60, of: 100 },
-  jnu: { name: 'জগন্নাথ বিশ্ববিদ্যালয়', short: 'JnU', session: 'A ইউনিট ২০২৬-২৭', subj: { phy: 24, chem: 24, math: 24, bio: 24 }, pick: ['math', 'bio'], mark: 1, neg: 0.25, min: 60, of: 72 },
+  jnu: { name: 'জগন্নাথ বিশ্ববিদ্যালয়', short: 'JnU', session: 'A ইউনিট ২০২৬-২৭', subj: { phy: 32, chem: 32, math: 32, bio: 32 }, pick: ['math', 'bio'], mark: 0.75, neg: 0.25, min: 60, of: 96 },
 };
 export const LEVELS = [['easy', 'সহজ'], ['moderate', 'মাঝারি'], ['difficult', 'কঠিন']];
 export const QTYPES = [['', 'সব ধরন'], ['math', 'গাণিতিক'], ['concept', 'ধারণা'], ['formula', 'সূত্র'], ['fact', 'তথ্য'], ['multi', 'বহুপদী']];

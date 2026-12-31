@@ -9,19 +9,10 @@
   "origin": "past",
   "live": true,
   "pattern": {
-   "mark": 1,
+   "mark": 0.75,
    "neg": 0.25,
    "min": 60,
-   "of": 72,
-   "must": [
-    "phy",
-    "chem"
-   ],
-   "choose": 1,
-   "from": [
-    "math",
-    "bio"
-   ],
+   "of": 96,
    "lang": "en"
   }
  },

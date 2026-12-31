@@ -9,11 +9,10 @@
   "origin": "past",
   "live": true,
   "pattern": {
-   "mark": 1,
+   "mark": 0.75,
    "neg": 0.25,
    "min": 60,
-   "of": 72,
-   "per": 24,
+   "of": 96,
    "must": [
     "phy",
     "chem"
