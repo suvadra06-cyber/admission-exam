@@ -1,32 +1,5 @@
 [
  {
-  "id": "agri-final-2627-2-en",
-  "uni": "agri",
-  "label": "Agri Cluster Final Model Test-2 2026-27 (English)",
-  "file": "agri-final-2627-2-en.json",
-  "count": 100,
-  "pattern": {
-   "mark": 1,
-   "neg": 0.25,
-   "min": 60,
-   "of": 100,
-   "lang": "en"
-  }
- },
- {
-  "id": "agri-final-2627-2",
-  "uni": "agri",
-  "label": "কৃষি গুচ্ছ ফাইনাল মডেল টেস্ট-২ ২০২৬-২৭",
-  "file": "agri-final-2627-2.json",
-  "count": 100,
-  "pattern": {
-   "mark": 1,
-   "neg": 0.25,
-   "min": 60,
-   "of": 100
-  }
- },
- {
   "id": "agri-final-2627-en",
   "uni": "agri",
   "label": "Agri Cluster Final Model Test 2026-27 (English)",
@@ -45,6 +18,33 @@
   "uni": "agri",
   "label": "কৃষি গুচ্ছ ফাইনাল মডেল টেস্ট ২০২৬-২৭",
   "file": "agri-final-2627.json",
+  "count": 100,
+  "pattern": {
+   "mark": 1,
+   "neg": 0.25,
+   "min": 60,
+   "of": 100
+  }
+ },
+ {
+  "id": "agri-final-2627-2-en",
+  "uni": "agri",
+  "label": "Agri Cluster Final Model Test-2 2026-27 (English)",
+  "file": "agri-final-2627-2-en.json",
+  "count": 100,
+  "pattern": {
+   "mark": 1,
+   "neg": 0.25,
+   "min": 60,
+   "of": 100,
+   "lang": "en"
+  }
+ },
+ {
+  "id": "agri-final-2627-2",
+  "uni": "agri",
+  "label": "কৃষি গুচ্ছ ফাইনাল মডেল টেস্ট-২ ২০২৬-২৭",
+  "file": "agri-final-2627-2.json",
   "count": 100,
   "pattern": {
    "mark": 1,
