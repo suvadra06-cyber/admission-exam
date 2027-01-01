@@ -1,0 +1,1426 @@
+{
+ "set": {
+  "id": "agri-final-2627-2-en",
+  "uni": "agri",
+  "unit": "A",
+  "year": 2026,
+  "label": "Agri Cluster Final Model Test-2 2026-27 (English)",
+  "source": "Nirnayok",
+  "origin": "past",
+  "live": true,
+  "pattern": {
+   "mark": 1,
+   "neg": 0.25,
+   "min": 60,
+   "of": 100,
+   "lang": "en"
+  }
+ },
+ "questions": [
+  {
+   "subject": "phy",
+   "chapter": "p1-1",
+   "body": "The circular scale of a screw gauge has 50 divisions and the pitch is 1 mm. What is its least count?",
+   "options": [
+    "0.1 mm",
+    "0.01 mm",
+    "0.2 mm",
+    "0.02 mm"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "Least count = pitch ÷ number of divisions = 1 mm ÷ 50 = 0.02 mm."
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-3",
+   "body": "What is the angular velocity of the second hand of a clock?",
+   "options": [
+    "$60\\pi$",
+    "$\\frac\\pi{30}$",
+    "$30\\pi$",
+    "$\\frac\\pi{60}$"
+   ],
+   "answer": 1,
+   "explanation": "$\\omega=\\frac{2\\pi}T=\\frac{2\\pi}{60}=\\frac\\pi{30}\\,\\text{rad\\,s}^{-1}$",
+   "source": "cu-a-2425-01"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-3",
+   "body": "A person goes to a place at $4$ miles per hour and comes back at $5$ miles per hour. What is their average speed?",
+   "options": [
+    "$5$",
+    "$4.50$",
+    "$4.54$",
+    "$4.44$"
+   ],
+   "answer": 3,
+   "explanation": "$\\bar v=\\frac{2v_1v_2}{v_1+v_2}$\n$=\\frac{2\\times4\\times5}{9}=4.44$",
+   "source": "cu-a-2425-01"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-3",
+   "body": "The displacement of a moving body is $x=(4t^2+3t)$ m. What is its velocity after 2 s?",
+   "options": [
+    "$3$ m s$^{-1}$",
+    "$8$ m s$^{-1}$",
+    "$19$ m s$^{-1}$",
+    "$22$ m s$^{-1}$"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "v = dx/dt = 8t + 3; at t = 2 s, v = 19 m/s."
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "level": "difficult",
+   "body": "The radius of gyration of a solid cylinder of mass $M$ and radius $r$ about its own axis is:",
+   "options": [
+    "$\\frac{r}{\\sqrt{12}}$",
+    "$\\frac{r}{\\sqrt2}$",
+    "$r^2$",
+    "None"
+   ],
+   "answer": 1,
+   "explanation": "$I=MK^2$\nFor a solid cylinder about its own axis $I=\\frac12Mr^2$\n$MK^2=\\frac12Mr^2$\n$K=\\frac{r}{\\sqrt2}$",
+   "source": "জগন্নাথ বিশ্ববিদ্যালয় (ক ইউনিট) ২০১৭-১৮, প্রশ্নব্যাংক পৃষ্ঠা ১৭, প্রশ্ন ৪",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "level": "difficult",
+   "body": "A cart weighing 100 pounds is pulled across a floor by a horizontal force of 45 pounds weight. Starting from rest, the cart goes $80\\,\\mathrm{ft}$ in $10\\,\\mathrm{s}$. What is the coefficient of friction of the floor?",
+   "options": [
+    "$0.35$",
+    "$0.40$",
+    "$0.45$",
+    "$0.50$"
+   ],
+   "answer": 1,
+   "explanation": "$F-\\mu W=\\frac Wg a$\n$s=\\frac12at^2$, so $a=\\frac{2\\times80}{10^2}=1.6\\,\\mathrm{ft/s}^2$\n$45-100\\mu=\\frac{100}{32}\\times1.6=5$\n$\\mu=\\frac{40}{100}=0.40$",
+   "source": "কৃষি: সিকৃবি (SylAU) ২০১২-১৩",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "body": "Which of the following is a non-conservative force?",
+   "options": [
+    "Gravitational force",
+    "Spring force",
+    "Electric force",
+    "Viscous force"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "body": "Work done is maximum when the angle between the applied force and displacement is-",
+   "options": [
+    "0°",
+    "45°",
+    "90°",
+    "30°"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "body": "If the kinetic energy of a body increases by $300\\%$, by what percentage does its momentum increase?",
+   "options": [
+    "$75\\%$",
+    "$89\\%$",
+    "$95\\%$",
+    "$100\\%$"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "p = √(2mK). If K becomes four times (a 300% increase), p doubles, i.e. a 100% increase."
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-6",
+   "level": "difficult",
+   "body": "What is the escape velocity on Mars? (Radius $R=3.4\\times10^{6}\\,\\mathrm{m}$, mass $M=6.6\\times10^{23}\\,\\mathrm{kg}$)",
+   "options": [
+    "$5.1\\,\\mathrm{km\\,s}^{-1}$",
+    "$6.1\\,\\mathrm{km\\,s}^{-1}$",
+    "$7.1\\,\\mathrm{km\\,s}^{-1}$",
+    "$510\\,\\mathrm{m\\,s}^{-1}$"
+   ],
+   "answer": 0,
+   "explanation": "$v_e=\\sqrt{\\frac{2GM}{R}}$\n$v_e=\\sqrt{\\frac{2\\times6.67\\times10^{-11}\\times6.6\\times10^{23}}{3.4\\times10^{6}}}$\n$v_e=\\sqrt{2.59\\times10^{7}}\\approx5.1\\times10^{3}\\,\\mathrm{m\\,s}^{-1}$\n$v_e=5.1\\,\\mathrm{km\\,s}^{-1}$",
+   "source": "জগন্নাথ বিশ্ববিদ্যালয় (ক ইউনিট) ২০২৪-২৫ (শিফট ১), প্রশ্নব্যাংক পৃষ্ঠা ১, প্রশ্ন ৫",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-6",
+   "body": "Kepler's third law is",
+   "options": [
+    "$T^2\\propto R^3$",
+    "$T^3=R^2$",
+    "$T^3\\propto R$",
+    "$T^3\\propto R^3$"
+   ],
+   "answer": 0,
+   "explanation": "The square of the period is proportional to the cube of the semi-major axis. The printed paper had no correct option (the first read $T^2=R^3$), so the first option is written as $T^2\\propto R^3$.",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 3, page 12, Physics question 7"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-7",
+   "body": "If the length and radius of a wire are halved, what will its Young's modulus be?",
+   "options": [
+    "Half the previous value",
+    "No change",
+    "Four times the previous value",
+    "Twice the previous value"
+   ],
+   "answer": 1,
+   "explanation": "Young's modulus depends only on the material",
+   "source": "cu-a-2425-01"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-7",
+   "body": "The dimensional formula of Young's modulus is-",
+   "options": [
+    "[MLT⁻²]",
+    "[ML⁻¹T⁻²]",
+    "[ML⁻¹T⁻¹]",
+    "[MLT⁻³]"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-7",
+   "body": "A wire $100\\,\\text{cm}$ long and $1\\,\\text{mm}$ in diameter is hung and a force is applied at the other end, so that it becomes $100.2\\,\\text{cm}$ long. If the Young's modulus of the wire's material is $2\\times10^{11}\\,\\text{Nm}^{-2}$, how much work was done?",
+   "options": [
+    "$0.1516\\,\\text{J}$",
+    "$0.3141\\,\\text{J}$",
+    "$0.643\\,\\text{J}$",
+    "$0.325\\,\\text{J}$"
+   ],
+   "answer": 1,
+   "explanation": "$W=\\frac12\\frac{YAl^2}{L}$\n$=\\frac12\\times\\frac{2\\times10^{11}\\times\\pi(0.5\\times10^{-3})^2\\times(2\\times10^{-3})^2}{1}$\n$=0.3141\\,\\text J$",
+   "source": "buet-pre-2425"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-8",
+   "body": "If the effective length of a seconds pendulum is made 1.96 times, its period will be–",
+   "options": [
+    "$2.8$ s",
+    "$3.4$ s",
+    "$3.92$ s",
+    "$1.44$ s"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "T ∝ √L. A seconds pendulum has T = 2 s, so T' = 2 × √1.96 = 2.8 s."
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-4",
+   "body": "How many basic elements of terrestrial magnetism are there?",
+   "options": [
+    "4",
+    "3",
+    "2",
+    "5"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com",
+   "explanation": "Declination, dip (inclination) and horizontal component."
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-6",
+   "body": "The real depth of a pond is 6 m. If the refractive index of water is 4/3, what is its apparent depth?",
+   "options": [
+    "4 m",
+    "5 m",
+    "4.5 m",
+    "5.5 m"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-6",
+   "level": "difficult",
+   "body": "How far from a lens of power $+4\\,\\mathrm{D}$ must an object be placed to form a real image half the size of the object?",
+   "options": [
+    "$0.10\\,\\mathrm{m}$",
+    "$0.25\\,\\mathrm{m}$",
+    "$0.50\\,\\mathrm{m}$",
+    "$0.75\\,\\mathrm{m}$"
+   ],
+   "answer": 3,
+   "explanation": "$P=\\frac1u+\\frac1v$ and $m=\\frac vu$\n$\\frac vu=\\frac12$, so $v=\\frac u2$\n$4=\\frac1u+\\frac2u=\\frac3u$\n$u=0.75\\,\\mathrm{m}$",
+   "source": "Agriculture cluster 2025-26",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-9",
+   "body": "Which is the law of radioactive decay?",
+   "options": [
+    "N = N₀e⁻ᵗ",
+    "N = N₀e^(−λ/t)",
+    "N = N₀e^(−λt)",
+    "N = N₀e^(−t/λ)"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-9",
+   "level": "moderate",
+   "body": "The half-life of a radioactive substance is 5 days. How many days will it take for $7/8$ of it to decay?",
+   "options": [
+    "5 days",
+    "10 days",
+    "15 days",
+    "20 days"
+   ],
+   "answer": 2,
+   "explanation": "$\\frac{N}{N_0}=\\left(\\frac12\\right)^n$\nRemaining $=1-\\frac78=\\frac18=\\left(\\frac12\\right)^3$, so $n=3$\n$t=3\\times5=15$ days",
+   "source": "Jagannath University (A unit) 2010-11, question bank page 66, question 19",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "Which electromagnetic radiation has the highest frequency?",
+   "options": [
+    "X-ray",
+    "UV-ray",
+    "IR",
+    "Radio waves"
+   ],
+   "answer": 0,
+   "explanation": "Frequency order: radio < IR < UV < X-ray.",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 1, page 1, Chemistry question 5"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "What is produced in the reaction of $\\text{Fe}^{2+}$ with potassium ferrocyanide?",
+   "options": [
+    "$\\text{K}_2[\\text{Fe(CN)}_6]\\text{Fe}$",
+    "$\\text{Fe}_2[\\text{Fe(CN)}_6]_3$",
+    "$\\text{Fe}[\\text{Fe(CN)}_6]_3$",
+    "None"
+   ],
+   "answer": 0,
+   "source": "buet-pre-2425"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "The electronic configuration of copper is-",
+   "options": [
+    "[Ne]3s²",
+    "[Ne]3d¹⁰4s²",
+    "[Ar]3d¹⁰4s¹",
+    "[Ar]3d⁹4s²"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "Which of the following elements gives no colour in the flame test?",
+   "options": [
+    "Na",
+    "Ca",
+    "Cs",
+    "Mg"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which is isoelectronic with $\\text{N}_2$?",
+   "options": [
+    "$\\text{O}_2^+$",
+    "$\\text{CO}$",
+    "$\\text{O}_2^-$",
+    "$\\text{O}_2$"
+   ],
+   "answer": 1,
+   "explanation": "$\\text N_2$: $7+7=14$\n$\\text{CO}$: $6+8=14$",
+   "source": "buet-pre-2425"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which is a polar molecule?",
+   "options": [
+    "$\\mathrm{CO_2}$",
+    "$\\mathrm{BF_3}$",
+    "$\\mathrm{NH_3}$",
+    "$\\mathrm{CCl_4}$"
+   ],
+   "answer": 2,
+   "source": "gst-a-2425"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "What type of hybridisation does the central atom of H₂SO₄ have?",
+   "options": [
+    "sp²",
+    "sp³",
+    "sp³d",
+    "sp³d²"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "Which of the following is a Lewis acid?",
+   "options": [
+    "SO₃",
+    "BF₃",
+    "H⁺",
+    "All of these"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "What does the Greek word ENTHALPEIN mean?",
+   "options": [
+    "warm",
+    "to warm in",
+    "heat",
+    "to warm"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "How does the acidic character change as the value of pKₐ increases?",
+   "options": [
+    "Acidity decreases",
+    "Basicity decreases",
+    "Acidity increases",
+    "No change"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "In a chemical reaction, when is ΔH = ΔE?",
+   "options": [
+    "When temperature is constant",
+    "When volume is constant",
+    "When pressure is constant",
+    "When the number of moles is equal"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "ΔH = ΔE + ΔnRT, so if the number of gaseous moles is unchanged (Δn = 0), ΔH = ΔE. The source PDF gave \"When volume is constant\"; by another source (sattacademy) and the formula, this is the correct answer."
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-5",
+   "body": "The preservative used to keep bread is-",
+   "options": [
+    "EDTA",
+    "Sodium benzoate",
+    "Potassium sorbate",
+    "Calcium propionate"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "The volume of a fixed amount of gas at $1.0\\,\\text{atm}$ is $100\\,\\text{cm}^3$. At the same temperature, by how much must the pressure be increased to make its volume $50\\,\\text{cm}^3$?",
+   "options": [
+    "$4.0\\,\\text{atm}$",
+    "$2.0\\,\\text{atm}$",
+    "$1.0\\,\\text{atm}$",
+    "$0.5\\,\\text{atm}$"
+   ],
+   "answer": 2,
+   "explanation": "$P_2=\\frac{1\\times100}{50}=2\\,\\text{atm}$\nIncrease $=2-1=1\\,\\text{atm}$",
+   "source": "cu-a-2425-01"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "Which air pollutant causes acid rain?",
+   "options": [
+    "SO$_2$",
+    "CO$_2$",
+    "N$_2$O",
+    "CO"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "Under what conditions does a real gas behave ideally?",
+   "options": [
+    "High pressure, high temperature",
+    "Low pressure, high temperature",
+    "Low pressure, low temperature",
+    "High pressure, low temperature"
+   ],
+   "answer": 1,
+   "source": "buet-pre-2425"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "level": "difficult",
+   "body": "How many stereoisomers are possible for the compound $\\mathrm{CH_3-CH=CH-CH(OH)-CH_3}$?",
+   "options": [
+    "$2$",
+    "$4$",
+    "$8$",
+    "$16$"
+   ],
+   "answer": 1,
+   "explanation": "Stereoisomers $=2^n$\nGeometric centre ($\\mathrm{C=C}$): 1\nChiral centre ($\\mathrm{CHOH}$): 1\n$2^2=4$",
+   "source": "কৃষি গুচ্ছ ২০২২-২৩",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "The elements present in a hydrocarbon are",
+   "options": [
+    "C + O",
+    "C + H + O",
+    "C + H + O + N",
+    "C + H"
+   ],
+   "answer": 3,
+   "explanation": "A hydrocarbon contains only carbon and hydrogen.",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 2, page 7, Chemistry question 5"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which test can distinguish between methanol and ethanol?",
+   "options": [
+    "Iodoform",
+    "Carbylamine",
+    "Baeyer",
+    "Lucas reagent"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which of the following shows the Aldol condensation reaction?",
+   "options": [
+    "(CH₃)₂ − C − CHO",
+    "CH₃ − CHO",
+    "H − CHO",
+    "Ph − CHO"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-4",
+   "body": "Which is not produced in the electrolysis of aqueous NaCl?",
+   "options": [
+    "Na",
+    "Cl₂",
+    "H₂",
+    "NaOH"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-1",
+   "body": "$A$ is a matrix of order $2\\times2$ and $B$ is a matrix of order $2\\times1$. If $AX=B$, which of the following is the order of $X$?",
+   "options": [
+    "$1\\times2$",
+    "$2\\times1$",
+    "$2\\times4$",
+    "$4\\times2$"
+   ],
+   "answer": 1,
+   "explanation": "$X=A^{-1}B$\n$(2\\times2)(2\\times1)\\Rightarrow 2\\times1$",
+   "source": "buet-pre-2425"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-10",
+   "body": "$\\int_0^{\\pi/2}\\dfrac{dx}{1+\\cos x}$ = ?",
+   "options": [
+    "$\\frac\\pi2$",
+    "$1$",
+    "$\\frac\\pi4$",
+    "$-1$"
+   ],
+   "answer": 1,
+   "source": "ju-a-1920"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-10",
+   "level": "moderate",
+   "body": "$\\displaystyle\\int e^x\\cos x\\,(1+\\tan x)\\,dx=?$",
+   "options": [
+    "$e^x\\sin x+c$",
+    "$e^x\\cos x+c$",
+    "$e^x\\tan x+c$",
+    "$e^x\\sec x+c$"
+   ],
+   "answer": 0,
+   "explanation": "$\\int e^x\\{f(x)+f'(x)\\}dx=e^xf(x)+c$\n$\\cos x(1+\\tan x)=\\cos x+\\sin x$\n$f(x)=\\sin x$, $f'(x)=\\cos x$\n$=e^x\\sin x+c$",
+   "source": "Jagannath University (A unit) 2024-25 shift 3, question bank page 12, question 5",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-10",
+   "body": "What is the value of $\\displaystyle\\int_0^3\\sqrt{9-x^2}\\,dx$?",
+   "options": [
+    "$\\frac73$",
+    "$\\frac{11}{4}$",
+    "$\\ln2$",
+    "$\\frac{9\\pi}{4}$"
+   ],
+   "answer": 3,
+   "explanation": "It is a quarter of a circle of radius 3: $\\frac14\\pi(3)^2=\\frac{9\\pi}{4}$",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 1, page 1, Math question 6"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "What is the length of the part of the line $4x+3y=12$ intercepted between the axes?",
+   "options": [
+    "$2$",
+    "$3$",
+    "$4$",
+    "$5$"
+   ],
+   "answer": 3,
+   "source": "gst-a-2425"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "level": "difficult",
+   "body": "If the three points $(k,2)$, $(0,5)$ and $(2-k,3)$ are collinear, what is the value of $k$?",
+   "options": [
+    "$-13$",
+    "$\\frac65$",
+    "$-9$",
+    "$-19$"
+   ],
+   "answer": 1,
+   "explanation": "If collinear, the slopes are equal\n$\\frac{5-2}{0-k}=\\frac{3-5}{(2-k)-0}$\n$3(2-k)=2k$\n$k=\\frac65$",
+   "source": "কৃষি: সিকৃবি (SylAU) ২০১৮-১৯",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-5",
+   "body": "If ${}^nC_5={}^nC_7$, what is the value of $n$?",
+   "options": [
+    "2",
+    "7",
+    "12",
+    "35"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-7",
+   "body": "$x$ lies in the second quadrant. If $\\sin x=\\frac{5}{13}$ and $\\tan y=\\frac{15}{8}$, $\\tan(x-y)=?$",
+   "options": [
+    "$-\\frac{140}{171}$",
+    "$\\frac{21}{221}$",
+    "$-\\frac{220}{21}$",
+    "None"
+   ],
+   "answer": 2,
+   "explanation": "$\\tan x=-\\frac{5}{12}$\n$\\tan(x-y)=\\frac{-\\frac5{12}-\\frac{15}8}{1+\\left(-\\frac5{12}\\right)\\frac{15}8}$\n$=-\\frac{220}{21}$",
+   "source": "buet-pre-2425"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-9",
+   "body": "What is the slope of the tangent to the curve y = ln(1 + x²) at x = 1?",
+   "options": [
+    "1",
+    "2/3",
+    "1/2",
+    "2"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-9",
+   "body": "On which interval is the function $f(x)=\\frac{x}{x^2+1}$ increasing?",
+   "options": [
+    "$(-\\infty,0)$",
+    "$(-1,1)$",
+    "$(0,\\infty)$",
+    "$(-1,\\infty)$"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "f'(x) = (1 − x²)/(x² + 1)² > 0 when −1 < x < 1."
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-9",
+   "body": "Differentiate $e^{5x}$ with respect to $e^x$.",
+   "options": [
+    "$e^{5x}$",
+    "$5e^{5x}$",
+    "$e^x$",
+    "$5e^{4x}$"
+   ],
+   "answer": 3,
+   "explanation": "$\\frac{5e^{5x}}{e^x}=5e^{4x}$",
+   "source": "cu-a-2425-01"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-1",
+   "body": "$x\\le\\frac{1}{2}$ or $x\\ge\\frac{9}{2}$ expressed in absolute value form is –",
+   "options": [
+    "$|2x-5|\\le4$",
+    "$|5-2x|\\ge4$",
+    "$|5-2x|\\le4$",
+    "$|5-2x|\\le\\frac{1}{4}$"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-10",
+   "body": "What is the coefficient of variation of the two numbers 25 and 29?",
+   "options": [
+    "$6\\%$",
+    "$6.9\\%$",
+    "$7\\%$",
+    "$7.4\\%$"
+   ],
+   "answer": 3,
+   "source": "ju-a-1920"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-10",
+   "level": "difficult",
+   "body": "A bag has 7 red and 5 white balls. If 4 balls are drawn at random, what is the probability of 2 red and 2 white?",
+   "options": [
+    "$\\frac{14}{33}$",
+    "$\\frac{15}{33}$",
+    "$\\frac{16}{33}$",
+    "$\\frac{17}{33}$"
+   ],
+   "answer": 0,
+   "explanation": "$P=\\frac{{}^7C_2\\times{}^5C_2}{{}^{12}C_4}$\n$P=\\frac{21\\times10}{495}$\n$P=\\frac{14}{33}$",
+   "source": "কৃষি: বাকৃবি (BAU) ২০১৭-১৮",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-10",
+   "body": "If two dice are thrown together, what is the probability that they show different numbers?",
+   "options": [
+    "1/6",
+    "5/6",
+    "1/36",
+    "5/36"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-4",
+   "body": "If $(x+p)(x+q)(x+r)+4(x+pqr)=0$ and $p=q=r=0$, what are its roots?",
+   "options": [
+    "One real, two complex conjugates",
+    "All real",
+    "All complex",
+    "None"
+   ],
+   "answer": 0,
+   "explanation": "$x^3+4x=0$\n$x(x^2+4)=0$\n$x=0,\\;\\pm2i$",
+   "source": "buet-pre-2425"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-4",
+   "body": "For which value of $p$ are the roots of $px^2+3x+4=0$ real and unequal?",
+   "options": [
+    "$p=\\frac{9}{16}$",
+    "$p<\\frac{16}{9}$",
+    "$p<\\frac{9}{16}$",
+    "$p>\\frac{9}{16}$"
+   ],
+   "answer": 2,
+   "explanation": "Discriminant $9-16p>0\\Rightarrow p<\\frac{9}{16}$",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 2, page 7, Math question 6"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-6",
+   "body": "What does $\\frac{x^2}{1+r}-\\frac{y^2}{1-r}=1$, $|r|<1$ represent?",
+   "options": [
+    "Circle",
+    "Parabola",
+    "Hyperbola",
+    "Ellipse"
+   ],
+   "answer": 2,
+   "explanation": "If $|r|<1$, $1+r>0$ and $1-r>0$\nSo it has the form $\\frac{x^2}{a^2}-\\frac{y^2}{b^2}=1$, a hyperbola",
+   "source": "buet-pre-2425"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-7",
+   "body": "What is the derivative of $\\cos^{-1}\\frac{1-x^2}{1+x^2}$ with respect to $\\sin^{-1}\\frac{2x}{1+x^2}$?",
+   "options": [
+    "$0$",
+    "$1$",
+    "$\\frac{2}{1+x^2}$",
+    "None"
+   ],
+   "answer": 1,
+   "explanation": "$\\sin^{-1}\\frac{2x}{1+x^2}=\\cos^{-1}\\frac{1-x^2}{1+x^2}=2\\tan^{-1}x$\nThe two functions are the same, so the derivative $=1$",
+   "source": "buet-pre-2425"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-7",
+   "level": "difficult",
+   "body": "What is the value of $\\sin\\cot^{-1}\\tan\\cos^{-1}x$?",
+   "options": [
+    "$0$",
+    "$x$",
+    "$\\frac1x$",
+    "$1$"
+   ],
+   "answer": 1,
+   "explanation": "$\\cos^{-1}x=\\tan^{-1}\\frac{\\sqrt{1-x^2}}{x}$\n$\\tan\\cos^{-1}x=\\frac{\\sqrt{1-x^2}}{x}$\n$\\cot^{-1}\\frac{\\sqrt{1-x^2}}{x}=\\sin^{-1}x$\n$\\sin\\sin^{-1}x=x$",
+   "source": "জগন্নাথ বিশ্ববিদ্যালয় (ক ইউনিট) ২০১৪-১৫, প্রশ্নব্যাংক পৃষ্ঠা ৪০, প্রশ্ন ১১",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "Which is a unique feature of animal cells compared with plant cells?",
+   "options": [
+    "Use lysosomes for intracellular digestion",
+    "Rigid cell wall",
+    "Large central vacuole",
+    "Carry out photosynthesis through chloroplasts"
+   ],
+   "answer": 0,
+   "source": "cu-a-2425-01"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "level": "difficult",
+   "body": "The smallest structural unit of the cell wall is-",
+   "options": [
+    "Micelle",
+    "Micro fibril",
+    "Fibril",
+    "Fibre"
+   ],
+   "answer": 0,
+   "explanation": "Cellulose molecules join to form a micelle.\nSmallest to largest: micelle, micro fibril, fibril, fibre.",
+   "source": "Agriculture cluster 2022-23",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "Examples of prokaryotic organisms are-",
+   "options": [
+    "Moss and fern",
+    "Virus and bacteria",
+    "Bacteria and algae",
+    "Bacteria and cyanobacteria"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-10",
+   "body": "Which plant is not in the family Poaceae?",
+   "options": [
+    "$Triticum\\ aestivum$",
+    "$Oryza\\ sativa$",
+    "$Cynodon\\ dactylon$",
+    "$Gossypium\\ herbaceum$"
+   ],
+   "answer": 3,
+   "explanation": "$Gossypium$ (cotton) belongs to Malvaceae.",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 3, page 12, Biology question 6"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-10",
+   "body": "The process of forming an embryo from an egg cell without fertilization in plants is called-",
+   "options": [
+    "Agamospermy",
+    "Androgenesis",
+    "Apospory",
+    "Parthenogenesis"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-2",
+   "body": "Which of the following can inactivate viruses?",
+   "options": [
+    "Ribosome",
+    "Interferon",
+    "Hormone",
+    "Bacteria"
+   ],
+   "answer": 1,
+   "explanation": "Infected cells release interferon, which stops viruses from multiplying.",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 1, page 1, Biology question 4"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-4",
+   "body": "Which of the following is called a complete infectious virus particle?",
+   "options": [
+    "Prion",
+    "Virion",
+    "Viroid",
+    "Nucleocapsid"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-4",
+   "body": "The organ affected by viral hepatitis is-",
+   "options": [
+    "Liver",
+    "Brain",
+    "Heart",
+    "Kidney"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "In which plant is the spikelet inflorescence seen?",
+   "options": [
+    "Jackfruit",
+    "Mango",
+    "Paddy",
+    "Banana"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-8",
+   "level": "difficult",
+   "body": "In winter, the substance that builds up and largely closes the pores of the sieve plate in plant tissue, so that the amount of food movement also falls, is:",
+   "options": [
+    "Phloos",
+    "Callose",
+    "Bast fiber",
+    "Cellulose"
+   ],
+   "answer": 1,
+   "explanation": "In winter callose builds up in the pores of the sieve plate.\nIn spring, when the callose dissolves, food movement starts again.",
+   "source": "কৃষি: সিকৃবি (SylAU) ২০১৩-১৪",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-8",
+   "body": "The name of the ground tissue of the leaf is-",
+   "options": [
+    "Palisade",
+    "Endodermis",
+    "Cortex",
+    "Mesophyll"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-8",
+   "level": "moderate",
+   "body": "The Casparian strip is found in the-",
+   "options": [
+    "Root",
+    "Stem",
+    "Leaf",
+    "Fruit"
+   ],
+   "answer": 0,
+   "explanation": "The Casparian strip lies in the walls of the root endodermis.\nIt is made of suberin and controls the movement of water.",
+   "source": "Agriculture: CVASU 2016-17",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "Which of the following is involved in both aerobic and anaerobic respiration?",
+   "options": [
+    "Krebs cycle",
+    "Formation of lactic acid",
+    "Formation of ethanol",
+    "Glycolysis"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "Where does the Krebs cycle take place?",
+   "options": [
+    "Mitochondria",
+    "Cytoplasm",
+    "Ribosome",
+    "Chloroplast"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "Which is a bacterial disease of rice?",
+   "options": [
+    "Blight",
+    "Brown spot",
+    "Canker",
+    "Gumosis"
+   ],
+   "answer": 0,
+   "explanation": "Bacterial blight of rice is caused by Xanthomonas.",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 3, page 12, Biology question 1"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "Which is a complex tissue?",
+   "options": [
+    "Parenchyma",
+    "Collenchyma",
+    "Xylem",
+    "Sclerenchyma"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-10",
+   "body": "Who helps antibodies destroy bacteria?",
+   "options": [
+    "Complement system",
+    "Macrophage",
+    "Vaccine",
+    "Interferon"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-11",
+   "level": "difficult",
+   "body": "The ratio of duplicate recessive epistasis is:",
+   "options": [
+    "13:3",
+    "9:7",
+    "1:2:1",
+    "1:4:6:4:1"
+   ],
+   "answer": 1,
+   "explanation": "Duplicate recessive epistasis: 9:7\nDominant epistasis: 13:3\nIncomplete dominance: 1:2:1\nPolygenic: 1:4:6:4:1",
+   "source": "কৃষি গুচ্ছ ২০২২-২৩",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-11",
+   "level": "moderate",
+   "body": "Which is not a sex-linked disease?",
+   "options": [
+    "Red-green colour blindness",
+    "Thalassaemia",
+    "Haemophilia",
+    "Duchenne muscular dystrophy"
+   ],
+   "answer": 1,
+   "explanation": "Thalassaemia is caused by genes on autosomes.\nThe genes for the other three are on the X chromosome.",
+   "source": "Agriculture cluster 2025-26",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-11",
+   "level": "easy",
+   "body": "How many pairs of chromosomes are responsible for sex determination?",
+   "options": [
+    "22 pairs",
+    "23 pairs",
+    "1 pair",
+    "24 pairs"
+   ],
+   "answer": 2,
+   "explanation": "Humans have 23 pairs of chromosomes: 22 pairs of autosomes and 1 pair of sex chromosomes.",
+   "source": "Jagannath University (A unit) 2017-18, question bank page 19, question 6",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-2",
+   "body": "Which kind of animal has air-filled (pneumatic) bones?",
+   "options": [
+    "Fish",
+    "Frog",
+    "Bird",
+    "Snake"
+   ],
+   "answer": 2,
+   "explanation": "Birds have light, air-filled bones that help them fly.",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 2, page 7, Biology question 8"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-2",
+   "body": "What is the function of Kupffer cells?",
+   "options": [
+    "Insulin secretion",
+    "Phagocytosis",
+    "Bile production",
+    "Urea synthesis"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-3",
+   "body": "Which vitamin is water-soluble?",
+   "options": [
+    "Vitamin D",
+    "Vitamin K",
+    "Vitamin A",
+    "Vitamin B complex"
+   ],
+   "answer": 3,
+   "explanation": "Water-soluble: B complex and C\nFat-soluble: A, D, E, K",
+   "source": "cu-a-2425-01"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-3",
+   "body": "The part of the tooth that contains blood vessels is-",
+   "options": [
+    "Pulp",
+    "Enamel",
+    "Cementum",
+    "Dentine"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "level": "moderate",
+   "body": "Which blood cell engulfs disease germs inside the body?",
+   "options": [
+    "Monocyte",
+    "Basophil",
+    "Eosinophil",
+    "Lymphocyte"
+   ],
+   "answer": 0,
+   "explanation": "Monocytes and neutrophils engulf germs by phagocytosis.\nLymphocytes make antibodies.",
+   "source": "Jagannath University (A unit) 2014-15, question bank page 40, question 14",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "level": "moderate",
+   "body": "Which substance prevents blood from clotting inside the blood vessels?",
+   "options": [
+    "Thromboplastin",
+    "Heparin",
+    "Thrombin",
+    "Fibrin"
+   ],
+   "answer": 1,
+   "explanation": "Heparin is a natural anticoagulant that stops clotting in the vessels.\nThe other three take part in clotting.",
+   "source": "Jagannath University (A unit) 2017-18, question bank page 19, question 17",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "body": "The plasma of which of the following blood groups has no antibodies against A or B antigens?",
+   "options": [
+    "O",
+    "A",
+    "AB",
+    "B"
+   ],
+   "answer": 2,
+   "explanation": "Group AB has both antigens, so it has no antibodies",
+   "source": "cu-a-2425-01"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-6",
+   "body": "Which is not a main nitrogenous excretory waste of humans?",
+   "options": [
+    "Ammonia",
+    "Hypnotoxin",
+    "Creatinine",
+    "Urea"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-7",
+   "body": "The type of muscle that forms the diaphragm is-",
+   "options": [
+    "Smooth",
+    "Involuntary",
+    "Voluntary",
+    "Mixed"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-9",
+   "body": "The development of the heart in the human embryo begins in the-",
+   "options": [
+    "Tenth week",
+    "Eighth week",
+    "Fourth week",
+    "Fifth week"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Choose the word or phrase that must be changed for the sentence to be correct:\nAlthough we are concerned (a) about the problem of energy sources, we must not (b) fail recognizing (c) the need for (d) environmental protection.",
+   "options": [
+    "concerned",
+    "must not",
+    "recognizing",
+    "for"
+   ],
+   "answer": 2,
+   "explanation": "fail + to-infinitive: fail to recognize",
+   "source": "cu-a-2425-01"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Which of the following is a singular noun?",
+   "options": [
+    "Premium",
+    "Phenomena",
+    "syllabi",
+    "Media"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Choose the word or phrase that must be changed for the sentence to be correct:\nIt is (a) imperative that a graduate student maintains (b) a grade point average of (c) ‘B’ in his (d) major field.",
+   "options": [
+    "It is",
+    "maintains",
+    "of",
+    "his"
+   ],
+   "answer": 1,
+   "explanation": "Subjunctive: It is imperative that + subject + base verb (maintain)",
+   "source": "cu-a-2425-01"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Would you mind ______ simply a cup of tea?",
+   "options": [
+    "for having taken",
+    "to take",
+    "for taking",
+    "taking"
+   ],
+   "answer": 3,
+   "explanation": "mind + verb-ing",
+   "source": "cu-a-2425-01"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "The antonym of ‘feeble’ is–",
+   "options": [
+    "frail",
+    "scanty",
+    "fain",
+    "vigorous"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "What does the idiom ‘Bite the bullet’ mean?",
+   "options": [
+    "To face a difficult situation bravely",
+    "To avoid a challenging task",
+    "To physically bite a bullet",
+    "To complain excessively"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "The idiom 'a hot potato' means-",
+   "options": [
+    "a current issue",
+    "a potato just banked",
+    "a burnt potato",
+    "an old issue"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "The synonym of the word Tyranny is –",
+   "options": [
+    "typical",
+    "thoughtful",
+    "democratic",
+    "dictatorship"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "Identify the word that remains the same in its singular and plural forms.",
+   "options": [
+    "Aircraft",
+    "Intension",
+    "Mouse",
+    "Thesis"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-4",
+   "body": "Who wrote the Unfinished Memories?",
+   "options": [
+    "Bangabandhu Sheikh Mujibur Rahman",
+    "Abraham Lincoln",
+    "Khan Ataur Rahman",
+    "Mahatma Gandhi"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  }
+ ]
+}

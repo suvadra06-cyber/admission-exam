@@ -1,0 +1,1422 @@
+{
+ "set": {
+  "id": "agri-final-2627",
+  "uni": "agri",
+  "unit": "A",
+  "year": 2026,
+  "label": "কৃষি গুচ্ছ ফাইনাল মডেল টেস্ট ২০২৬-২৭",
+  "source": "Nirnayok",
+  "origin": "past",
+  "live": true,
+  "pattern": {
+   "mark": 1,
+   "neg": 0.25,
+   "min": 60,
+   "of": 100
+  }
+ },
+ "questions": [
+  {
+   "subject": "phy",
+   "chapter": "p1-1",
+   "body": "একটি গোলকের ব্যাসার্ধ $r=10\\pm0.1$ cm হলে এর আয়তনের শতকরা ত্রুটি কত?",
+   "options": [
+    "3%",
+    "2%",
+    "1%",
+    "4%"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com",
+   "explanation": "$V\\propto r^3$, তাই ত্রুটি $3\\times1\\%=3\\%$"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-3",
+   "level": "difficult",
+   "body": "একটি স্থির বস্তুর উপর $10\\,\\mathrm{N}$ বল $10\\,\\mathrm{s}$ ধরে ক্রিয়া করে বন্ধ হয়ে যায়। শুরু থেকে বস্তুটি $60\\,\\mathrm{s}$ এ $1100\\,\\mathrm{m}$ দূরত্ব অতিক্রম করলে, বস্তুটির ভর কত kg?",
+   "options": [
+    "$0.5$",
+    "$0.6$",
+    "$1$",
+    "$5$"
+   ],
+   "answer": 3,
+   "explanation": "$s=\\frac12at_1^2+(at_1)t_2$\n$1100=\\frac12a(10)^2+(10a)(50)$\n$1100=550a$, তাই $a=2\\,\\mathrm{m/s}^2$\n$m=\\frac Fa=\\frac{10}{2}=5\\,\\mathrm{kg}$",
+   "source": "কৃষি গুচ্ছ ২০২২-২৩",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-3",
+   "body": "একজন ব্যাটসম্যান একটি ক্রিকেট বলকে ব্যাট দ্বারা আঘাত করলে এটি উল্লম্বের সাথে $30^\\circ$ কোণে 30 m s$^{-1}$ বেগে শূন্যে বিচরণ শুরু করে। বলটি কতক্ষণ শূন্যে থাকবে?",
+   "options": [
+    "$5.302$ s",
+    "$3.061$ s",
+    "$6.122$ s",
+    "$10.00$ s"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "উল্লম্ব উপাংশ = 30 cos30° = 25.98 m/s। উড্ডয়নকাল T = 2u_y/g = 2 × 25.98 ÷ 9.8 ≈ 5.302 s। উৎসের PDF-এ খ (3.061 s, যা আনুভূমিকের সাথে 30° ধরে পাওয়া) দাগানো ছিল; প্রশ্নে কোণ উল্লম্বের সাথে, তাই সঠিক উত্তর ক (sattacademy-ও একই)।"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-3",
+   "body": "স্থির অবস্থান থেকে পতনশীল একটি বস্তু $7$ সেকেন্ডে $49\\,\\text{m}$ দূরত্ব অতিক্রম করলে $9\\,\\text{s}$ এ এটি কত দূরত্ব অতিক্রম করবে?",
+   "options": [
+    "$63\\,\\text{m}$",
+    "$81\\,\\text{m}$",
+    "$396.9\\,\\text{m}$",
+    "$112\\,\\text{m}$"
+   ],
+   "answer": 1,
+   "explanation": "$s\\propto t^2$\n$s=49\\times\\frac{81}{49}=81\\,\\text m$",
+   "source": "buet-pre-2425"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "চাকার জড়তার ভ্রামক 10 kg m$^2$। 10 rad s$^{-2}$ কৌণিক ত্বরণ সৃষ্টিতে কত টর্ক লাগবে?",
+   "options": [
+    "$10$ N m",
+    "$100$ N m",
+    "$150$ N m",
+    "$200$ N m"
+   ],
+   "answer": 1,
+   "source": "gst-a-2425"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "level": "difficult",
+   "body": "16 কেজির একটি বোমা বিস্ফোরিত হয়ে 4 কেজি ও 12 কেজির দুটি খণ্ড হলো। 12 কেজি ভরের বেগ $4\\,\\mathrm{m/s}$ হলে অন্য টুকরাটির গতিশক্তি কত?",
+   "options": [
+    "$96\\,\\mathrm{J}$",
+    "$144\\,\\mathrm{J}$",
+    "$288\\,\\mathrm{J}$",
+    "$192\\,\\mathrm{J}$"
+   ],
+   "answer": 2,
+   "explanation": "$m_1v_1=m_2v_2$\n$4v=12\\times4$, তাই $v=12\\,\\mathrm{m/s}$\n$E_k=\\frac12mv^2=\\frac12\\times4\\times12^2$\n$E_k=288\\,\\mathrm{J}$",
+   "source": "জগন্নাথ বিশ্ববিদ্যালয় (ক ইউনিট) ২০১০-১১, প্রশ্নব্যাংক পৃষ্ঠা ৬৫, প্রশ্ন ২",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "body": "যন্ত্রের (machine) ক্ষমতা প্রকাশ করা যায় নিচের কোনটি দিয়ে?",
+   "options": [
+    "$mv$",
+    "$pv$",
+    "$Fv$",
+    "$Fs$"
+   ],
+   "answer": 2,
+   "explanation": "$P=\\dfrac{W}{t}=\\dfrac{Fs}{t}=Fv$",
+   "source": "জবি প্রশ্নব্যাংক ২০২৫-২৬ (Talukdar Academy), ২০২৪-২৫ ক ইউনিট শিফট ১, পৃষ্ঠা ১, পদার্থবিজ্ঞান প্রশ্ন ৪"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "level": "moderate",
+   "body": "প্রতি সেকেন্ডে 10 লিটার পানি 10 মি উপরে তোলার জন্য কত ক্ষমতার পাম্প প্রয়োজন?",
+   "options": [
+    "$100\\,\\mathrm{W}$",
+    "$980\\,\\mathrm{kW}$",
+    "$980\\,\\mathrm{W}$",
+    "$980\\,\\mathrm{J}$"
+   ],
+   "answer": 2,
+   "explanation": "$P=\\frac{mgh}{t}$\n10 লিটার পানির ভর $10\\,\\mathrm{kg}$\n$P=\\frac{10\\times9.8\\times10}{1}=980\\,\\mathrm{W}$",
+   "source": "জগন্নাথ বিশ্ববিদ্যালয় (ক ইউনিট) ২০১০-১১, প্রশ্নব্যাংক পৃষ্ঠা ৬৬, প্রশ্ন ২৪",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "body": "একটি লোহার তৈরি স্প্রিংয়ের স্প্রিং ধ্রুবক $k$। এটিকে $T$ পরিমাণ বল প্রয়োগ করে যদি $x$ পরিমাণ সরণ ঘটানো হয়, তাহলে এ সরণ ঘটাতে কৃতকাজ কত?",
+   "options": [
+    "$\\frac{T}{2k^2}$",
+    "$\\frac{2T}{k^2}$",
+    "$\\frac{T^2}{2k}$",
+    "$2kT^2$"
+   ],
+   "answer": 2,
+   "explanation": "$x=\\frac Tk$\n$W=\\frac12kx^2=\\frac{T^2}{2k}$",
+   "source": "buet-pre-2425"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-6",
+   "level": "difficult",
+   "body": "একটি গ্রহে মুক্তিবেগ পৃথিবীতে মুক্তিবেগের অর্ধেক, এবং উহার ব্যাসার্ধও পৃথিবীর অর্ধেক। ঐ গ্রহে $g$ এর মান কত m/s$^2$?",
+   "options": [
+    "$4.9$",
+    "$9.8$",
+    "$14.7$",
+    "$19.6$"
+   ],
+   "answer": 0,
+   "explanation": "$v_e=\\sqrt{2gR}$, তাই $g=\\frac{v_e^2}{2R}$\n$\\frac{g'}{g}=\\frac{(1/2)^2}{1/2}=\\frac12$\n$g'=\\frac{9.8}{2}=4.9\\,\\mathrm{m/s}^2$",
+   "source": "কৃষি গুচ্ছ ২০২২-২৩",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-6",
+   "body": "কোনটি মহাকর্ষীয় ধ্রুবকের একক নির্দেশ করে?",
+   "options": [
+    "Nm²kg⁻²",
+    "m³kg⁻¹s⁻¹",
+    "m²kg⁻²s⁻¹",
+    "Nm⁻¹kg⁻¹"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-7",
+   "body": "কোনটির সান্দ্রতা সবচেয়ে বেশি?",
+   "options": [
+    "দুধ",
+    "পানি",
+    "তেল",
+    "মধু"
+   ],
+   "answer": 3,
+   "source": "ju-a-1920"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-7",
+   "body": "সবচেয়ে কম সান্দ্রতাসম্পন্ন গ্যাস হলো-",
+   "options": [
+    "জেনন",
+    "হাইড্রোজেন",
+    "ইথেন",
+    "মিথেন"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-7",
+   "body": "পানি কচুপাতাকে ভেজায় না, কারণ এদের স্পর্শকোণ কত?",
+   "options": [
+    "$60^\\circ$",
+    "$90^\\circ$ এর বেশি",
+    "$0^\\circ$",
+    "$45^\\circ$"
+   ],
+   "answer": 1,
+   "source": "med-mix"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-8",
+   "body": "মহাকাশে একটি সেকেন্ড দোলকের কম্পাংক কত হবে?",
+   "options": [
+    "1 Hz",
+    "0 Hz",
+    "2 Hz",
+    "Infinite"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-4",
+   "body": "গ্যালভানোমিটারের তড়িৎ বর্তনীতে শান্ট ব্যবহারের উদ্দেশ্য-",
+   "options": [
+    "বিদ্যুৎ প্রবাহ কমানো",
+    "বিদ্যুৎ প্রবাহ বাড়ানো",
+    "বিভব পার্থক্য কমানো",
+    "বিভব পার্থক্য বাড়ানো"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com",
+   "explanation": "শান্ট গ্যালভানোমিটারের মধ্য দিয়ে প্রবাহ কমিয়ে একে রক্ষা করে।"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-6",
+   "body": "ফোকাস দূরত্ব 1000 cm হলে উত্তল লেন্সের ক্ষমতা কত?",
+   "options": [
+    "+10 D",
+    "+100 D",
+    "+0.1 D",
+    "−0.1 D"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com",
+   "explanation": "$f=10$ m, $P=1/f=+0.1$ D"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-6",
+   "body": "বায়ু সাপেক্ষে পানি ও কাচের প্রতিসরাঙ্ক যথাক্রমে $\\frac43$ ও $\\frac32$ হলে কাচ সাপেক্ষে পানির প্রতিসরাঙ্ক কত?",
+   "options": [
+    "$\\frac32$",
+    "$2$",
+    "$\\frac89$",
+    "$\\frac98$"
+   ],
+   "answer": 2,
+   "source": "gst-a-2425"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-9",
+   "body": "এলুমিনিয়াম নিউক্লিয়াসের সংকেত ²⁷₁₃Al হলে এর নিউট্রন সংখ্যা কত?",
+   "options": [
+    "14",
+    "13",
+    "27",
+    "7"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-9",
+   "body": "দুটি হালকা নিউক্লিয়াস মিলে একটি ভারী নিউক্লিয়াস গঠনের প্রক্রিয়াকে কী বলে?",
+   "options": [
+    "নিউক্লীয় ফিউশন",
+    "শৃঙ্খল বিক্রিয়া",
+    "নিউক্লীয় ফিশন",
+    "কোনোটিই নয়"
+   ],
+   "answer": 0,
+   "source": "gst-a-2425"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "$K_{IP}$ এবং $K_{SP}$ যথাক্রমে আয়নিক গুণফল এবং দ্রাব্যতা গুণফল হলে অধঃক্ষেপণের জন্য কোন সম্পর্কটি সঠিক?",
+   "options": [
+    "$K_{IP}<K_{SP}$",
+    "$K_{IP}>K_{SP}$",
+    "$K_{IP}=K_{SP}$",
+    "কোনোটিই নয়"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "$580\\,\\text{nm}$ তরঙ্গদৈর্ঘ্যের রং ও কম্পাঙ্ক কত?",
+   "options": [
+    "$5.1724\\times10^{14}\\,\\text{Hz}$; হলুদ",
+    "$5.1724\\times10^{14}\\,\\text{Hz}$; সবুজ",
+    "$1.724\\times10^{14}\\,\\text{Hz}$; হলুদ",
+    "$1.724\\times10^{16}\\,\\text{Hz}$; সবুজ"
+   ],
+   "answer": 0,
+   "explanation": "$\\nu=\\frac c\\lambda=\\frac{3\\times10^8}{580\\times10^{-9}}$\n$=5.1724\\times10^{14}\\,\\text{Hz}$",
+   "source": "buet-pre-2425"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "যে সকল পরমাণুর ভরসংখ্যা একই কিন্তু পারমাণবিক সংখ্যা ভিন্ন, তাদেরকে বলে-",
+   "options": [
+    "আইসোটোপ",
+    "আইসোটোন",
+    "আইসোমার",
+    "আইসোবার"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "IR বর্ণালিতে অ্যালকোহলের H বন্ধনযুক্ত OH এর শোষণ ব্যান্ড —",
+   "options": [
+    "3500–3700 cm⁻¹",
+    "1260–1410 cm⁻¹",
+    "3200–3600 cm⁻¹",
+    "1040–1150 cm⁻¹"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "$\\mathrm{NH_4Cl}$ যৌগের মধ্যে কত ধরনের বন্ধন (Bonds) উপস্থিত আছে?",
+   "options": [
+    "$2$",
+    "$3$",
+    "$4$",
+    "$5$"
+   ],
+   "answer": 1,
+   "explanation": "সমযোজী (N-H), সন্নিবেশ (N→H$^+$) এবং আয়নিক ($\\mathrm{NH_4^+}$ ও $\\mathrm{Cl^-}$), মোট 3 ধরন।",
+   "source": "জবি প্রশ্নব্যাংক ২০২৫-২৬ (Talukdar Academy), ২০২৪-২৫ ক ইউনিট শিফট ১, পৃষ্ঠা ১, রসায়ন প্রশ্ন ৩"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "level": "difficult",
+   "body": "$\\mathrm{CH_3CN}$ যৌগের কার্বনসমূহে কী ধরনের সংকরণ (Hybridization) বিদ্যমান?",
+   "options": [
+    "$sp^2,\\ sp^2$",
+    "$sp^3,\\ sp$",
+    "$sp^2,\\ sp$",
+    "$sp^3,\\ sp^2$"
+   ],
+   "answer": 1,
+   "explanation": "$\\mathrm{H_3C-C\\equiv N}$\n$\\mathrm{CH_3}$ এর কার্বনে 4টি $\\sigma$ বন্ধন: $sp^3$\n$\\mathrm{C\\equiv N}$ এর কার্বনে 2টি $\\sigma$ বন্ধন: $sp$",
+   "source": "জগন্নাথ বিশ্ববিদ্যালয় (ক ইউনিট) ২০১৫-১৬, প্রশ্নব্যাংক পৃষ্ঠা ৩২, প্রশ্ন ১৪",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "নিচের কোনটি লুইস ক্ষার?",
+   "options": [
+    "$\\text{NH}_2-\\text{NH}_2$",
+    "$\\text{BF}_3$",
+    "$\\text{XeF}_6$",
+    "$\\text{AlCl}_3$"
+   ],
+   "answer": 0,
+   "explanation": "N এর মুক্তজোড় ইলেকট্রন দান করতে পারে",
+   "source": "cu-a-2425-01"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "level": "difficult",
+   "body": "একটি প্রথম ক্রম (First order) বিক্রিয়ার $50\\%$ সম্পন্ন হয় 23 মিনিটে। ঐ বিক্রিয়াটি $90\\%$ সম্পন্ন হতে কত সময় লাগবে?",
+   "options": [
+    "$76.4\\,\\mathrm{min}$",
+    "$50\\,\\mathrm{min}$",
+    "$105.1\\,\\mathrm{min}$",
+    "$50.6\\,\\mathrm{min}$"
+   ],
+   "answer": 0,
+   "explanation": "$k=\\frac{0.693}{t_{1/2}}$ এবং $t=\\frac{2.303}{k}\\log\\frac{a}{a-x}$\n$k=\\frac{0.693}{23}=0.03013\\,\\mathrm{min}^{-1}$\n$t=\\frac{2.303}{0.03013}\\log\\frac{100}{10}$\n$t=76.4\\,\\mathrm{min}$",
+   "source": "জগন্নাথ বিশ্ববিদ্যালয় (ক ইউনিট) ২০১৩-১৪, প্রশ্নব্যাংক পৃষ্ঠা ৪৬, প্রশ্ন ৬",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "নিচের কোনটি প্রাইমারি স্ট্যান্ডার্ড পদার্থ?",
+   "options": [
+    "$\\mathrm{NaOH}$",
+    "$\\mathrm{HCl}$",
+    "$\\mathrm{KMnO_4}$",
+    "$\\mathrm{K_2Cr_2O_7}$"
+   ],
+   "answer": 3,
+   "explanation": "$\\mathrm{K_2Cr_2O_7}$ বিশুদ্ধ, স্থিতিশীল ও আর্দ্রতা শোষে না, তাই প্রাইমারি স্ট্যান্ডার্ড।",
+   "source": "জবি প্রশ্নব্যাংক ২০২৫-২৬ (Talukdar Academy), ২০২৪-২৫ ক ইউনিট শিফট ২, পৃষ্ঠা ৭, রসায়ন প্রশ্ন ৭"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "আরহেনিয়াসের সূত্র কোন ক্ষেত্রে কার্যকর হয়?",
+   "options": [
+    "গ্যাসীয় অবস্থায় প্রশমন বিক্রিয়া ব্যাখ্যা করার ক্ষেত্রে",
+    "অ্যানিলিনের ক্ষারধর্মীতা ব্যাখ্যায়",
+    "লবণের অম্লধর্মতা ব্যাখ্যা করার জন্য",
+    "$K_a,K_b$ ব্যাখ্যা করার জন্য"
+   ],
+   "answer": 3,
+   "source": "buet-pre-2425"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "$0.01$ M HCl দ্রবণের pH কত?",
+   "options": [
+    "$1$",
+    "$2$",
+    "$3$",
+    "$4$"
+   ],
+   "answer": 1,
+   "explanation": "$[\\mathrm{H^+}]=0.01$ M, $\\text{pH}=-\\log(0.01)=2$",
+   "source": "জবি প্রশ্নব্যাংক ২০২৫-২৬ (Talukdar Academy), ২০২৪-২৫ ক ইউনিট শিফট ৩, পৃষ্ঠা ১২, রসায়ন প্রশ্ন ৪"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-5",
+   "body": "কোন গ্যাসটি দাহ্য নয়?",
+   "options": [
+    "প্রোপেন",
+    "হাইড্রোজেন",
+    "বিউটেন",
+    "অক্সিজেন"
+   ],
+   "answer": 3,
+   "explanation": "অক্সিজেন দহনে সাহায্য করে, নিজে জ্বলে না",
+   "source": "cu-a-2425-01"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "WHO-এর মতে খাবার পানিতে আর্সেনিকের সহনীয় মাত্রা কত ppm?",
+   "options": [
+    "0.05",
+    "0.01",
+    "0.005",
+    "0.001"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "অন্ত্রের ইমেজিং কাজে ব্যবহৃত বেরিয়াম সালফেট মিশ্রণ কোন শ্রেণিভুক্ত?",
+   "options": [
+    "কলয়েড",
+    "সাসপেনশন",
+    "অধঃক্ষেপ",
+    "কোয়াগুলেন্ট"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "level": "moderate",
+   "body": "কোন গ্যাস জোড়ায় ব্যাপন হার সমান?",
+   "options": [
+    "$\\mathrm{CO_2}$ ও $\\mathrm{NO_2}$",
+    "$\\mathrm{CO_2}$ ও $\\mathrm{N_2O}$",
+    "$\\mathrm{CO}$ ও $\\mathrm{N_2O}$",
+    "$\\mathrm{N_2O}$ ও $\\mathrm{NO_2}$"
+   ],
+   "answer": 1,
+   "explanation": "$r\\propto\\frac{1}{\\sqrt M}$, তাই আণবিক ভর সমান হলে হার সমান\n$\\mathrm{CO_2}$: $12+32=44$\n$\\mathrm{N_2O}$: $28+16=44$",
+   "source": "কৃষি গুচ্ছ ২০২১-২২",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "বেনজিনের ক্ষেত্রে নিচের কোনটি প্রযোজ্য নয়?",
+   "options": [
+    "প্রতিস্থাপন বিক্রিয়ায় অংশগ্রহণ করে",
+    "অ্যারোম্যাটিক হাইড্রোকার্বন",
+    "দুটি সমাণুরূপে বিদ্যমান",
+    "বিক্রিয়া করে $\\text{C}_6\\text{H}_4\\text{Cl}_2$ সংকেতের তিনটি ভিন্ন যৌগ গঠন করে"
+   ],
+   "answer": 2,
+   "explanation": "রেজোন্যান্সের কারণে বেনজিনের সব C–C বন্ধন সমান",
+   "source": "cu-a-2425-01"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "কোন যৌগ কার্বিল অ্যামিন বিক্রিয়া দেয়?",
+   "options": [
+    "$\\mathrm{C_2H_5NH_2}$",
+    "$\\mathrm{(CH_3)_2NH}$",
+    "$\\mathrm{(CH_3)_3N}$",
+    "$\\mathrm{C_6H_5NHCH_3}$"
+   ],
+   "answer": 0,
+   "source": "gst-a-2425"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "$\\mathrm{CH_3Br+C_6H_5Br+Na}$ (শুষ্ক ইথার, তাপ) → R; R কোনটি?",
+   "options": [
+    "$\\mathrm{C_6H_5CH_2Na}$",
+    "$\\mathrm{C_6H_5CH_3}$",
+    "$\\mathrm{C_6H_5CH{=}CH_2}$",
+    "$\\mathrm{C_6H_{12}}$"
+   ],
+   "answer": 1,
+   "source": "gst-a-2425"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "level": "difficult",
+   "body": "ক্যারিয়াস পদ্ধতিতে $0.186\\,\\mathrm{g}$ জৈব যৌগ থেকে $0.475\\,\\mathrm{g}$ সিলভার ক্লোরাইড পাওয়া যায়। উক্ত যৌগে Cl এর শতকরা হার কত?",
+   "options": [
+    "$63.17\\%$",
+    "$64.17\\%$",
+    "$36.17\\%$",
+    "$61.13\\%$"
+   ],
+   "answer": 0,
+   "explanation": "$\\%\\mathrm{Cl}=\\frac{35.5}{143.5}\\times\\frac{W_{\\mathrm{AgCl}}}{W}\\times100$\n$\\%\\mathrm{Cl}=\\frac{35.5}{143.5}\\times\\frac{0.475}{0.186}\\times100$\n$\\%\\mathrm{Cl}\\approx63.17$",
+   "source": "কৃষি: সিকৃবি (SylAU) ২০১২-১৩",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-4",
+   "body": "রাসায়নিক বিক্রিয়ায় পরমাণুতে যে পরিবর্তন ঘটে তা হলো-",
+   "options": [
+    "প্রোটনের সংখ্যায়",
+    "ইলেকট্রনের সংখ্যায়",
+    "নিউক্লিয়নের সংখ্যায়",
+    "নিউট্রনের সংখ্যায়"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-1",
+   "body": "যদি $A=\\begin{bmatrix}2x&0\\\\x&x\\end{bmatrix}$ এবং $A^{-1}=\\begin{bmatrix}1&0\\\\-1&2\\end{bmatrix}$ হয়, তবে x এর মান কত?",
+   "options": [
+    "1/2",
+    "1",
+    "3/2",
+    "0"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "A⁻¹ = [[1/(2x), 0], [−1/(2x), 1/x]]; এটি দেওয়া ম্যাট্রিক্সের সমান হলে x = 1/2।"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-10",
+   "body": "∫₀¹⁰ ∣x − 5∣ dx এর মান কত?",
+   "options": [
+    "5",
+    "25/2",
+    "25",
+    "50"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "দুইটি ত্রিভুজের ক্ষেত্রফল: 2 × (½ × 5 × 5) = 25।"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-10",
+   "body": "$\\int_0^5|x-2|\\,dx=?$",
+   "options": [
+    "$6$",
+    "$6.5$",
+    "$\\frac52$",
+    "$5$"
+   ],
+   "answer": 1,
+   "explanation": "$=\\int_0^2(2-x)\\,dx+\\int_2^5(x-2)\\,dx$\n$=2+4.5=6.5$",
+   "source": "buet-pre-2425"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-10",
+   "body": "$y=2x-x^2$ ও $x$-অক্ষ দ্বারা আবদ্ধ ক্ষেত্রের ক্ষেত্রফল কত?",
+   "options": [
+    "$\\frac{1}{3}$",
+    "$\\frac{4}{3}$",
+    "$4$",
+    "None"
+   ],
+   "answer": 1,
+   "explanation": "$y=0$ হলে $x=0,\\,2$\n$A=\\int_0^2(2x-x^2)\\,dx$\n$=4-\\frac{8}{3}=\\frac{4}{3}$",
+   "source": "buet-pre-2425"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "(1, 5) এবং (3, 2) বিন্দুদ্বয়ের সংযোগ রেখাংশকে x অক্ষরেখা কোন অনুপাতে বিভক্ত করে?",
+   "options": [
+    "5:2 অনুপাতে অন্তর্বিভক্ত",
+    "5:2 অনুপাতে বহির্বিভক্ত",
+    "2:5 অনুপাতে অন্তর্বিভক্ত",
+    "2:5 অনুপাতে বহির্বিভক্ত"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "যদি $(x,y),(2,3)$ এবং $(5,-1)$ একই সরলরেখায় অবস্থিত হয়, তবে নিচের কোনটি সঠিক?",
+   "options": [
+    "$3x+4y+17=0$",
+    "$4x+3y-17=0$",
+    "$4x-3y-17=0$",
+    "$3x+4y-17=0$"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-5",
+   "level": "difficult",
+   "body": "ALGEBRA শব্দটির বর্ণগুলো থেকে প্রতিবার তিনটি করে বর্ণ নিয়ে কতগুলো ভিন্ন ভিন্ন শব্দ গঠন করা যায়?",
+   "options": [
+    "$135$",
+    "$125$",
+    "$140$",
+    "$130$"
+   ],
+   "answer": 0,
+   "explanation": "বর্ণ: A 2টি, L, G, E, B, R একটি করে (6 রকম)\nতিনটিই ভিন্ন: ${}^6P_3=120$\n2টি A ও 1টি ভিন্ন: ${}^5C_1\\times\\frac{3!}{2!}=15$\nমোট $=120+15=135$",
+   "source": "কৃষি: শেকৃবি (SAU) ২০১৩-১৪",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-7",
+   "body": "$\\cos\\theta=\\frac{12}{13}$ হলে $\\tan2\\theta$ সমান কত?",
+   "options": [
+    "$\\pm\\frac{120}{119}$",
+    "$\\pm\\frac{5}{12}$",
+    "$\\pm\\frac{144}{169}$",
+    "$\\pm\\frac{25}{144}$"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-9",
+   "body": "x + 1/x এর গুরুমান (maximum value) কোনটি?",
+   "options": [
+    "−2",
+    "−1",
+    "1",
+    "2"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-9",
+   "body": "$\\ln(e^x+e^{-x})$ এর অন্তরজ কত?",
+   "options": [
+    "$\\frac{1}{e^x+e^{-x}}$",
+    "$\\frac{e^{2x}}{e^x+e^{-x}}$",
+    "$\\frac{e^{-x}-e^x}{e^x+e^{-x}}$",
+    "$\\frac{e^x-e^{-x}}{e^x+e^{-x}}$"
+   ],
+   "answer": 3,
+   "source": "ju-a-1920"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-9",
+   "body": "$\\lim_{x\\to\\infty}\\left(\\frac2x-1\\right)$ = কত?",
+   "options": [
+    "$1$",
+    "$-1$",
+    "$0$",
+    "$3$"
+   ],
+   "answer": 1,
+   "source": "ju-a-1920"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-1",
+   "body": "$|x-8|<4$ কে অসমতা আকারে প্রকাশ করলে হবে–",
+   "options": [
+    "$4<x<10$",
+    "$4<x<12$",
+    "$x<12$",
+    "$x>4$"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-10",
+   "level": "moderate",
+   "body": "52 কার্ডের প্যাকেট থেকে দৈবভাবে একটি কার্ড নিলে তা হরতন বা রাজা না হওয়ার সম্ভাবনা কত?",
+   "options": [
+    "$\\frac{11}{26}$",
+    "$\\frac{10}{13}$",
+    "$\\frac{9}{13}$",
+    "$\\frac{12}{13}$"
+   ],
+   "answer": 2,
+   "explanation": "$P(A\\cup B)=P(A)+P(B)-P(A\\cap B)$\nহরতন 13টি, রাজা 4টি, হরতনের রাজা 1টি\n$P=\\frac{13+4-1}{52}=\\frac{16}{52}=\\frac{4}{13}$\nনা হওয়ার সম্ভাবনা $=1-\\frac4{13}=\\frac9{13}$",
+   "source": "কৃষি গুচ্ছ ২০২৫-২৬",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-10",
+   "body": "40 থেকে 50 পর্যন্ত সংখ্যাগুলোর মধ্য থেকে দৈবচয়নে একটি সংখ্যা নিলে সংখ্যাটি মৌলিক অথবা 7 এর গুণিতক হওয়ার সম্ভাবনা কত?",
+   "options": [
+    "$\\frac{5}{11}$",
+    "$\\frac{7}{11}$",
+    "$\\frac{6}{11}$",
+    "$\\frac{6}{121}$"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-10",
+   "body": "তিনটি ছক্কা একবার নিক্ষেপ করলে তিনটিতেই একই সংখ্যা আসার সম্ভাবনা কত?",
+   "options": [
+    "$\\frac1{18}$",
+    "$\\frac16$",
+    "$\\frac1{216}$",
+    "$\\frac1{36}$"
+   ],
+   "answer": 3,
+   "source": "ju-a-1920"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-4",
+   "body": "6x² − 5x + 1 = 0 সমীকরণের মূলদ্বয় α ও β হলে, 1/α ও 1/β মূল বিশিষ্ট সমীকরণ কোনটি?",
+   "options": [
+    "x² − 5x − 1 = 0",
+    "x² − 5x + 6 = 0",
+    "x² − x + 5 = 0",
+    "x² − x − 5 = 0"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "মূলগুলোর বিপরীত নিলে সহগ উল্টে যায়: x² − 5x + 6 = 0। উৎসের PDF-এ কোনো অপশনই সঠিক ছিল না এবং উত্তর চিহ্নিত ছিল না; খ অপশনটি ঠিক করে দেওয়া হয়েছে।"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-4",
+   "level": "difficult",
+   "body": "$p$ ও $q$ এর মান যথাক্রমে কত হলে $15x^2+px-2=0$ এবং $qx^2+3x-6=0$ সমীকরণের মূলদ্বয় অভিন্ন হবে?",
+   "options": [
+    "$15,\\ 3$",
+    "$9,\\ 5$",
+    "$1,\\ 45$",
+    "$45,\\ 1$"
+   ],
+   "answer": 2,
+   "explanation": "মূলদ্বয় অভিন্ন হলে সহগগুলো সমানুপাতিক\n$\\frac{15}{q}=\\frac p3=\\frac{-2}{-6}=\\frac13$\n$p=1$\n$q=45$",
+   "source": "কৃষি গুচ্ছ ২০২২-২৩",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-6",
+   "body": "উপকেন্দ্র $(2,0)$ ও নিয়ামক $x+2=0$ বিশিষ্ট পরাবৃত্তের সমীকরণ কোনটি?",
+   "options": [
+    "$y^2=4x$",
+    "$y^2=8x$",
+    "$x^2=4y$",
+    "$x^2=8y$"
+   ],
+   "answer": 1,
+   "source": "ju-a-1920"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-7",
+   "body": "sin(3sin⁻¹x) এর মান কত?",
+   "options": [
+    "3x − x²",
+    "3x − 4x³",
+    "4x³ − 3x",
+    "3x − 4x²"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-7",
+   "body": "যদি 2cosθ − 1 = 0 হয়, তবে θ এর মান কত?",
+   "options": [
+    "2nπ ± π/6; n ∈ Z",
+    "nπ ± π/6; n ∈ Z",
+    "nπ ± π/3; n ∈ Z",
+    "2nπ ± π/3; n ∈ Z"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "শ্বেতসার সঞ্চয়কারী প্লাস্টিডকে কী বলে?",
+   "options": [
+    "অ্যালিউরোপ্লাস্ট",
+    "রোডোপ্লাস্ট",
+    "অ্যামাইলোপ্লাস্ট",
+    "ইলাইওপ্লাস্ট"
+   ],
+   "answer": 2,
+   "source": "cu-a-2425-01"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "নিচের কোনটিকে আদিকোষ (prokaryotic cell) বিবেচনা করা হয়?",
+   "options": [
+    "প্রাণী",
+    "ছত্রাক",
+    "ব্যাকটেরিয়া",
+    "উদ্ভিদ"
+   ],
+   "answer": 2,
+   "source": "cu-a-2425-01"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "নিচের কোনটি মাইটোকন্ড্রিয়া সম্পর্কে সঠিক নয়?",
+   "options": [
+    "এগুলো সালোকসংশ্লেষণের স্থান",
+    "এগুলো কোষের পূর্বনির্ধারিত মৃত্যু (apoptosis) নিয়ন্ত্রণ করে",
+    "এগুলো কোষের শ্বসন ক্রিয়ার স্থান",
+    "এগুলোর নিজস্ব ডিএনএ আছে"
+   ],
+   "answer": 0,
+   "explanation": "সালোকসংশ্লেষণ হয় ক্লোরোপ্লাস্টে",
+   "source": "cu-a-2425-01"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-10",
+   "body": "হরমোন প্রয়োগ করে বীজহীন ফল উৎপাদন করার প্রক্রিয়ার নাম-",
+   "options": [
+    "অ্যাপোগ্যামি",
+    "সংকরায়ন",
+    "ইমাস্কুলেশন",
+    "পার্থেনোকার্পি"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-10",
+   "level": "difficult",
+   "body": "নিষেক ক্রিয়া ছাড়া পুং গ্যামেট থেকে ভ্রূণ সৃষ্টির প্রক্রিয়াকে কী বলে?",
+   "options": [
+    "অ্যাগ্যামোস্পার্মি",
+    "অ্যাপোগ্যামি",
+    "অ্যাপোস্পোরি",
+    "অ্যান্ড্রোজেনেসিস"
+   ],
+   "answer": 3,
+   "explanation": "অ্যান্ড্রোজেনেসিস: নিষেক ছাড়া শুধু পুং গ্যামেট থেকে ভ্রূণ।\nপার্থেনোজেনেসিস: নিষেক ছাড়া ডিম্বাণু থেকে ভ্রূণ।",
+   "source": "কৃষি গুচ্ছ ২০২১-২২",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-2",
+   "level": "difficult",
+   "body": "কোষ বিভাজনের কোন পর্যায়ে ক্রোমোসোম V, L, J, I আকৃতি ধারণ করে?",
+   "options": [
+    "মেটাফেজ",
+    "টেলোফেজ",
+    "প্রোফেজ",
+    "অ্যানাফেজ"
+   ],
+   "answer": 3,
+   "explanation": "অ্যানাফেজে অপত্য ক্রোমোসোম মেরুর দিকে যায়, সেন্ট্রোমিয়ার আগে থাকে।\nV: মেটাসেন্ট্রিক\nL: সাব-মেটাসেন্ট্রিক\nJ: অ্যাক্রোসেন্ট্রিক\nI: টেলোসেন্ট্রিক",
+   "source": "কৃষি গুচ্ছ ২০২২-২৩",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-4",
+   "body": "গনোরিয়া রোগ সৃষ্টিকারী ব্যাকটেরিয়ার নাম কী?",
+   "options": [
+    "Neisseria gonorrhoeae",
+    "Treponema pallidum",
+    "Treponema gonorrhoeae",
+    "Neisseria palidum"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-4",
+   "body": "কোন ব্যাকটেরিয়া সমুদ্রে পেট্রোলিয়াম বিয়োজনে সাহায্য করে?",
+   "options": [
+    "Clostridium butyricum",
+    "Agrobacterium tumefaciens",
+    "Pseudomonas aeruginosa",
+    "Bacillus subtilis"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "উৎসের PDF-এ \"Agrobacterium trillium\" ছাপা ছিল, সঠিক নাম Agrobacterium tumefaciens।"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "নিচের কোনটি non-sense কোডন নয়?",
+   "options": [
+    "AUG",
+    "UAA",
+    "UAG",
+    "UGA"
+   ],
+   "answer": 0,
+   "explanation": "UAA, UAG, UGA তিনটিই স্টপ কোডন; AUG হলো সূচনা কোডন (মেথিওনিন)। মূল প্রশ্নে \"কোনটি non-sense কোডন?\" ছিল, যার উত্তর তিনটি; একটি উত্তর রাখতে প্রশ্নটি উল্টো করে লেখা হয়েছে।",
+   "source": "জবি প্রশ্নব্যাংক ২০২৫-২৬ (Talukdar Academy), ২০২৪-২৫ ক ইউনিট শিফট ২, পৃষ্ঠা ৭, জীববিজ্ঞান প্রশ্ন ২"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-8",
+   "level": "difficult",
+   "body": "পাটের আঁশ কোন ধরনের কলা/টিস্যু?",
+   "options": [
+    "শীর্ষ ভাজক কলা",
+    "প্রাইমারি জাইলেম টিস্যু",
+    "সেকেন্ডারি জাইলেম টিস্যু",
+    "সেকেন্ডারি ফ্লোয়েম টিস্যু"
+   ],
+   "answer": 3,
+   "explanation": "পাটের আঁশ হলো বাস্ট ফাইবার।\nএটি সেকেন্ডারি ফ্লোয়েমের তন্তু।",
+   "source": "জগন্নাথ বিশ্ববিদ্যালয় (ক ইউনিট) ২০১৭-১৮, প্রশ্নব্যাংক পৃষ্ঠা ১৯, প্রশ্ন ৯",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-8",
+   "level": "moderate",
+   "body": "বাণিজ্যিক কাঠের মূল উৎস হল-",
+   "options": [
+    "ফেলোডার্ম",
+    "সেকেন্ডারি ফ্লোয়েম",
+    "কর্ক ক্যাম্বিয়াম",
+    "সেকেন্ডারি জাইলেম"
+   ],
+   "answer": 3,
+   "explanation": "গৌণ বৃদ্ধিতে ক্যাম্বিয়াম ভেতরের দিকে সেকেন্ডারি জাইলেম তৈরি করে।\nএটিই জমে কাঠ হয়।",
+   "source": "জগন্নাথ বিশ্ববিদ্যালয় (ক ইউনিট) ২০১২-১৩, প্রশ্নব্যাংক পৃষ্ঠা ৫৫, প্রশ্ন ১৪",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-8",
+   "body": "একবীজপত্রী মূলের গঠনে অনুপস্থিত থাকে-",
+   "options": [
+    "পেরিসাইকল",
+    "হাইপোডার্মিস",
+    "এন্ডোডার্মিস",
+    "কর্টেক্স"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "level": "easy",
+   "body": "সালোকসংশ্লেষণের সময় মুক্ত অক্সিজেন কোথা থেকে আসে?",
+   "options": [
+    "$\\mathrm{CO_2}$",
+    "Water",
+    "Phosphoglyceric acid",
+    "Chlorophyll"
+   ],
+   "answer": 1,
+   "explanation": "আলোক পর্যায়ে পানির ফটোলাইসিস হয়।\n$\\mathrm{2H_2O\\to4H^++4e^-+O_2}$",
+   "source": "কৃষি গুচ্ছ ২০২০-২১",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "গ্লাইকোলাইসিস ও ক্রেবস চক্রকে সংযোগ করে-",
+   "options": [
+    "সাইট্রিক এসিড",
+    "সাকসিনিক এসিড",
+    "এসিটাইল কো-এ",
+    "ম্যালিক এসিড"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com",
+   "explanation": "পাইরুভিক এসিড থেকে তৈরি এসিটাইল কো-এ ক্রেবস চক্রে প্রবেশ করে।"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "পত্ররন্ধ্র খোলায় সক্রিয় ভূমিকা রাখে কোনটি?",
+   "options": [
+    "পটাসিয়াম আয়ন",
+    "শ্বেতসার",
+    "অক্সালোঅ্যাসিটিক এসিড",
+    "ম্যালেট আয়ন"
+   ],
+   "answer": 0,
+   "source": "med-mix"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "কোনটি C₄ উদ্ভিদ?",
+   "options": [
+    "ধান",
+    "ভুট্টা",
+    "গম",
+    "আলু"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-10",
+   "body": "HIV ভাইরাস মূলত কোন কোষকে আক্রমণ করে?",
+   "options": [
+    "CD8+",
+    "B cells",
+    "Macrophage",
+    "T cell"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-11",
+   "body": "কোন হরমোন রক্তের ক্যালসিয়ামের মাত্রা নিয়ন্ত্রণ করে?",
+   "options": [
+    "গ্লুকাগন",
+    "ইনসুলিন",
+    "থাইরক্সিন",
+    "থাইরোক্যালসিটোনিন"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-11",
+   "level": "moderate",
+   "body": "কোনটি হোমোজাইগাস জেনোটাইপ?",
+   "options": [
+    "RrYy",
+    "RRYY",
+    "rrYy",
+    "RRYy"
+   ],
+   "answer": 1,
+   "explanation": "হোমোজাইগাস: প্রতিটি জোড়ার দুটি অ্যালিল একই।\nRRYY তে R জোড়া ও Y জোড়া দুটোই একই।",
+   "source": "জগন্নাথ বিশ্ববিদ্যালয় (ক ইউনিট) ২০১১-১২, প্রশ্নব্যাংক পৃষ্ঠা ৬০, প্রশ্ন ৩",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-11",
+   "level": "difficult",
+   "body": "নিচের কোন জেনোটাইপ সর্বাধিক সংখ্যক গ্যামেট তৈরি করবে?",
+   "options": [
+    "aaRr",
+    "AaRr",
+    "AaRR",
+    "Aarr"
+   ],
+   "answer": 1,
+   "explanation": "গ্যামেটের প্রকার $=2^n$, এখানে $n$ = হেটেরোজাইগাস জোড়ার সংখ্যা।\nAaRr এ $n=2$, তাই $2^2=4$ প্রকার।\nবাকিগুলোতে $n=1$, তাই 2 প্রকার।",
+   "source": "কৃষি গুচ্ছ ২০২১-২২",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-2",
+   "body": "কোন কোষ হাইড্রার বহিঃত্বকের সম্পূর্ণ অংশজুড়ে থাকে?",
+   "options": [
+    "ফ্লাজেলীয় কোষ",
+    "পেশী আবরণী কোষ",
+    "ক্ষণপদীয় কোষ",
+    "অ্যামিবয়েড কোষ"
+   ],
+   "answer": 1,
+   "source": "cu-a-2425-01"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-2",
+   "body": "রুই মাছের আঁইশ (scale) কে কী বলে?",
+   "options": [
+    "টিনয়েড আঁইশ",
+    "প্লাকয়েড আঁইশ",
+    "সাইক্লয়েড আঁইশ",
+    "গ্যানয়েড আঁইশ"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-3",
+   "body": "শর্করাজাতীয় খাদ্য থেকে লিভারে সঞ্চিত উপাদান কোনটি?",
+   "options": [
+    "ফ্রুক্টোজ",
+    "গ্লাইকোজেন",
+    "সুক্রোজ",
+    "গ্লুকোজ"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-3",
+   "body": "BMI ২৫ এর বেশি থাকলে এটি কোন শ্রেণীতে পড়ে?",
+   "options": [
+    "কৃশকায়",
+    "স্বাভাবিক ওজন",
+    "অতিরিক্ত ওজন",
+    "অল্প ওজন"
+   ],
+   "answer": 2,
+   "explanation": "স্বাভাবিক BMI: $18.5-24.9$",
+   "source": "cu-a-2425-01"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "level": "difficult",
+   "body": "লোহিত রক্তকণিকার উৎপত্তিস্থল নয়-",
+   "options": [
+    "অস্থিমজ্জা",
+    "হৃৎপিণ্ড",
+    "যকৃত",
+    "প্লীহা"
+   ],
+   "answer": 1,
+   "explanation": "ভ্রূণ অবস্থায় যকৃত ও প্লীহায় এবং জন্মের পর অস্থিমজ্জায় লোহিত রক্তকণিকা তৈরি হয়।\nহৃৎপিণ্ড শুধু রক্ত পাম্প করে।",
+   "source": "জগন্নাথ বিশ্ববিদ্যালয় (ক ইউনিট) ২০১৭-১৮, প্রশ্নব্যাংক পৃষ্ঠা ১৯, প্রশ্ন ১৩",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "body": "রক্তজমাটে (Blood clotting) কোন ধাতব আয়ন অংশগ্রহণ করে?",
+   "options": [
+    "Ca⁺⁺",
+    "Mg⁺⁺",
+    "Cu⁺⁺",
+    "Fe⁺⁺"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "body": "কোন কোষ হেপারিন তৈরি ও নিঃসরণ করে?",
+   "options": [
+    "নিউট্রোফিল",
+    "লিম্ফোসাইট",
+    "মনোসাইট",
+    "বেসোফিল"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-6",
+   "body": "কোন চক্রের মাধ্যমে যকৃতে ইউরিয়া তৈরি হয়?",
+   "options": [
+    "কার্বন চক্র",
+    "অরনিথিন চক্র",
+    "ক্রেবস চক্র",
+    "নাইট্রোজেন চক্র"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-7",
+   "body": "জিফয়েড প্রসেস কোনটির অংশ?",
+   "options": [
+    "বক্ষাস্থি চক্র",
+    "শ্রোণীচক্র",
+    "উরঃফলক",
+    "মেরুদণ্ড"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-9",
+   "body": "ভ্রূণ থেকে মায়ের শরীরে পরিবাহিত পদার্থের অন্তর্গত হলো-",
+   "options": [
+    "গ্লুকোজ",
+    "অক্সিজেন",
+    "কার্বন-ডাই-অক্সাইড",
+    "লিপিড"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com",
+   "explanation": "ভ্রূণের বর্জ্য (CO$_2$, ইউরিয়া) অমরার মাধ্যমে মায়ের রক্তে যায়।"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Which of the following sentences is correct?",
+   "options": [
+    "Can you run as fast as he could?",
+    "Can you run as fast as he runs?",
+    "Can you run as fast as he?",
+    "Can you run as fast as he can?"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "\"I know you.\" The complex form of the sentence is-",
+   "options": [
+    "I know who you were.",
+    "I know who you be.",
+    "I know who you are.",
+    "I know who are you."
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "The term 'Bravo' is-",
+   "options": [
+    "a conjunction",
+    "an interjection",
+    "an adverb",
+    "a preposition"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "\"I have a cow which is red.\" The principal clause in the sentence is-",
+   "options": [
+    "which is red",
+    "cow which is red",
+    "I have a cow",
+    "a cow which is red"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "A prefix containing word is-",
+   "options": [
+    "immoral",
+    "immediate",
+    "immense",
+    "important"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com",
+   "explanation": "im + moral; the others are not prefix + root."
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "____ rainfall has raised water levels of rivers across many districts in the southern part of Bangladesh.",
+   "options": [
+    "Episodic",
+    "Sporadic",
+    "Incessant",
+    "Periodic"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "The verb of the word 'habit' is-",
+   "options": [
+    "habitual",
+    "habituate",
+    "habitable",
+    "habitat"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "Select the correct spelling —",
+   "options": [
+    "Benefficiary",
+    "Beneficery",
+    "Beneficiary",
+    "Beneficiarie"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "Choose the correct verb form of ‘Sad’.",
+   "options": [
+    "Sad",
+    "Sadden",
+    "Sadness",
+    "Sadding"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-4",
+   "body": "‘If Winter comes, can Spring be far behind?’ Who wrote this?",
+   "options": [
+    "William Blake",
+    "S. T. Coleridge",
+    "Lord Byron",
+    "P. B. Shelley"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  }
+ ]
+}

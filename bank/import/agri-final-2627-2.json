@@ -1,0 +1,1425 @@
+{
+ "set": {
+  "id": "agri-final-2627-2",
+  "uni": "agri",
+  "unit": "A",
+  "year": 2026,
+  "label": "কৃষি গুচ্ছ ফাইনাল মডেল টেস্ট-২ ২০২৬-২৭",
+  "source": "Nirnayok",
+  "origin": "past",
+  "live": true,
+  "pattern": {
+   "mark": 1,
+   "neg": 0.25,
+   "min": 60,
+   "of": 100
+  }
+ },
+ "questions": [
+  {
+   "subject": "phy",
+   "chapter": "p1-1",
+   "body": "একটি স্ক্রু গজের বৃত্তাকার স্কেলের ভাগ সংখ্যা 50 এবং পিচ এর মান 1 mm হলে এর লঘিষ্ঠ ধ্রুবকের মান কত?",
+   "options": [
+    "0.1 mm",
+    "0.01 mm",
+    "0.2 mm",
+    "0.02 mm"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "লঘিষ্ঠ গণন = পিচ ÷ ভাগ সংখ্যা = 1 mm ÷ 50 = 0.02 mm।"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-3",
+   "body": "একটি ঘড়ির সেকেন্ডের কাঁটার কৌণিক গতিবেগ কত?",
+   "options": [
+    "$60\\pi$",
+    "$\\frac\\pi{30}$",
+    "$30\\pi$",
+    "$\\frac\\pi{60}$"
+   ],
+   "answer": 1,
+   "explanation": "$\\omega=\\frac{2\\pi}T=\\frac{2\\pi}{60}=\\frac\\pi{30}\\,\\text{rad\\,s}^{-1}$",
+   "source": "cu-a-2425-01"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-3",
+   "body": "একজন ব্যক্তি কোনো স্থানে যাওয়ার সময় ঘণ্টায় $4$ মাইল বেগে যায় এবং আসার সময় ঘণ্টায় $5$ মাইল বেগে ফেরত আসে। তার গড় গতিবেগ কত?",
+   "options": [
+    "$5$",
+    "$4.50$",
+    "$4.54$",
+    "$4.44$"
+   ],
+   "answer": 3,
+   "explanation": "$\\bar v=\\frac{2v_1v_2}{v_1+v_2}$\n$=\\frac{2\\times4\\times5}{9}=4.44$",
+   "source": "cu-a-2425-01"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-3",
+   "body": "একটি গতিশীল বস্তুর সরণের সমীকরণ $x=(4t^2+3t)$ m, 2 s পর বস্তুটির বেগ কত?",
+   "options": [
+    "$3$ m s$^{-1}$",
+    "$8$ m s$^{-1}$",
+    "$19$ m s$^{-1}$",
+    "$22$ m s$^{-1}$"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "v = dx/dt = 8t + 3; t = 2 s এ v = 19 m/s।"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "level": "difficult",
+   "body": "$M$ ভরের ও $r$ ব্যাসার্ধের একটি নিরেট সিলিন্ডারের নিজ অক্ষের সাপেক্ষে চক্রগতির ব্যাসার্ধ হচ্ছে-",
+   "options": [
+    "$\\frac{r}{\\sqrt{12}}$",
+    "$\\frac{r}{\\sqrt2}$",
+    "$r^2$",
+    "কোনটিই নয়"
+   ],
+   "answer": 1,
+   "explanation": "$I=MK^2$\nনিরেট সিলিন্ডারের নিজ অক্ষে $I=\\frac12Mr^2$\n$MK^2=\\frac12Mr^2$\n$K=\\frac{r}{\\sqrt2}$",
+   "source": "জগন্নাথ বিশ্ববিদ্যালয় (ক ইউনিট) ২০১৭-১৮, প্রশ্নব্যাংক পৃষ্ঠা ১৭, প্রশ্ন ৪",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "level": "difficult",
+   "body": "100 পাউন্ড ওজনের একটি গাড়িকে 45 পাউন্ড ওজনের একটি অনুভূমিক বলে মেঝের উপর দিয়ে টেনে নেওয়া হচ্ছে। স্থিরাবস্থা থেকে যাত্রা শুরু করে $10\\,\\mathrm{s}$ এ গাড়িটি $80\\,\\mathrm{ft}$ গেলে মেঝের ঘর্ষণাঙ্ক কত?",
+   "options": [
+    "$0.35$",
+    "$0.40$",
+    "$0.45$",
+    "$0.50$"
+   ],
+   "answer": 1,
+   "explanation": "$F-\\mu W=\\frac Wg a$\n$s=\\frac12at^2$, তাই $a=\\frac{2\\times80}{10^2}=1.6\\,\\mathrm{ft/s}^2$\n$45-100\\mu=\\frac{100}{32}\\times1.6=5$\n$\\mu=\\frac{40}{100}=0.40$",
+   "source": "কৃষি: সিকৃবি (SylAU) ২০১২-১৩",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "body": "নিচের কোনটি অসংরক্ষণশীল বল?",
+   "options": [
+    "অভিকর্ষ বল",
+    "স্প্রিং বল",
+    "তড়িৎ বল",
+    "সান্দ্র বল"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "body": "কাজের পরিমাণ সবচেয়ে বেশি, হয় যখন প্রযুক্ত বল ও সরণের মধ্যে কোণের মান হয়-",
+   "options": [
+    "0°",
+    "45°",
+    "90°",
+    "30°"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "body": "কোনো বস্তুর গতিশক্তি $300\\%$ বাড়ালে ভরবেগ কত শতাংশ বাড়বে?",
+   "options": [
+    "$75\\%$",
+    "$89\\%$",
+    "$95\\%$",
+    "$100\\%$"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "p = √(2mK)। K চারগুণ (৩০০% বৃদ্ধি) হলে p দ্বিগুণ, অর্থাৎ ১০০% বৃদ্ধি।"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-6",
+   "level": "difficult",
+   "body": "মঙ্গলগ্রহে মুক্তি বেগের মান কত? (ব্যাসার্ধ $R=3.4\\times10^{6}\\,\\mathrm{m}$, ভর $M=6.6\\times10^{23}\\,\\mathrm{kg}$)",
+   "options": [
+    "$5.1\\,\\mathrm{km\\,s}^{-1}$",
+    "$6.1\\,\\mathrm{km\\,s}^{-1}$",
+    "$7.1\\,\\mathrm{km\\,s}^{-1}$",
+    "$510\\,\\mathrm{m\\,s}^{-1}$"
+   ],
+   "answer": 0,
+   "explanation": "$v_e=\\sqrt{\\frac{2GM}{R}}$\n$v_e=\\sqrt{\\frac{2\\times6.67\\times10^{-11}\\times6.6\\times10^{23}}{3.4\\times10^{6}}}$\n$v_e=\\sqrt{2.59\\times10^{7}}\\approx5.1\\times10^{3}\\,\\mathrm{m\\,s}^{-1}$\n$v_e=5.1\\,\\mathrm{km\\,s}^{-1}$",
+   "source": "জগন্নাথ বিশ্ববিদ্যালয় (ক ইউনিট) ২০২৪-২৫ (শিফট ১), প্রশ্নব্যাংক পৃষ্ঠা ১, প্রশ্ন ৫",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-6",
+   "body": "কেপলারের (Kepler's) তৃতীয় সূত্রটি হলো-",
+   "options": [
+    "$T^2\\propto R^3$",
+    "$T^3=R^2$",
+    "$T^3\\propto R$",
+    "$T^3\\propto R^3$"
+   ],
+   "answer": 0,
+   "explanation": "পর্যায়কালের বর্গ কক্ষপথের অর্ধ-পরাক্ষের ঘনের সমানুপাতিক। মূল প্রশ্নে সঠিক বিকল্প ছিল না (প্রথমটি $T^2=R^3$ ছাপা ছিল), তাই প্রথম বিকল্পটি $T^2\\propto R^3$ লেখা হয়েছে।",
+   "source": "জবি প্রশ্নব্যাংক ২০২৫-২৬ (Talukdar Academy), ২০২৪-২৫ ক ইউনিট শিফট ৩, পৃষ্ঠা ১২, পদার্থবিজ্ঞান প্রশ্ন ৭"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-7",
+   "body": "একটি তারের দৈর্ঘ্য এবং ব্যাসার্ধ অর্ধেক করা হলে তার ইয়ং এর গুণাঙ্ক কী রকম হবে?",
+   "options": [
+    "পূর্বের মানের অর্ধেক হবে",
+    "কোনো পরিবর্তন হবে না",
+    "পূর্বের মানের চারগুণ হবে",
+    "পূর্বের মানের দ্বিগুণ হবে"
+   ],
+   "answer": 1,
+   "explanation": "ইয়ং এর গুণাঙ্ক শুধু উপাদানের উপর নির্ভর করে",
+   "source": "cu-a-2425-01"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-7",
+   "body": "ইয়ং এর গুণাঙ্কের মাত্রা সমীকরণ-",
+   "options": [
+    "[MLT⁻²]",
+    "[ML⁻¹T⁻²]",
+    "[ML⁻¹T⁻¹]",
+    "[MLT⁻³]"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-7",
+   "body": "$100\\,\\text{cm}$ লম্বা এবং $1\\,\\text{mm}$ ব্যাসের একটি তারকে ঝুলিয়ে অপর প্রান্তে বল প্রয়োগ করায় এটি $100.2\\,\\text{cm}$ লম্বা তারে পরিণত হয়। তারের উপাদানের ইয়ং এর গুণাঙ্ক $2\\times10^{11}\\,\\text{Nm}^{-2}$ হলে কী পরিমাণ কাজ সম্পন্ন হয়েছিল?",
+   "options": [
+    "$0.1516\\,\\text{J}$",
+    "$0.3141\\,\\text{J}$",
+    "$0.643\\,\\text{J}$",
+    "$0.325\\,\\text{J}$"
+   ],
+   "answer": 1,
+   "explanation": "$W=\\frac12\\frac{YAl^2}{L}$\n$=\\frac12\\times\\frac{2\\times10^{11}\\times\\pi(0.5\\times10^{-3})^2\\times(2\\times10^{-3})^2}{1}$\n$=0.3141\\,\\text J$",
+   "source": "buet-pre-2425"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-8",
+   "body": "কোনো সেকেন্ড দোলকের কার্যকরী দৈর্ঘ্য 1.96 গুণ করলে এর দোলনকাল হবে–",
+   "options": [
+    "$2.8$ s",
+    "$3.4$ s",
+    "$3.92$ s",
+    "$1.44$ s"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "T ∝ √L। সেকেন্ড দোলকের T = 2 s, তাই T' = 2 × √1.96 = 2.8 s।"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-4",
+   "body": "ভূচৌম্বকত্বের মৌলিক উপাদান কয়টি?",
+   "options": [
+    "4",
+    "3",
+    "2",
+    "5"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com",
+   "explanation": "বিচ্যুতি, বিনতি ও অনুভূমিক উপাংশ।"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-6",
+   "body": "একটি জলাশয়ের প্রকৃত গভীরতা 6 m। যদি পানির প্রতিসরাঙ্ক 4/3 হয়, তবে এর আপাত গভীরতা কত?",
+   "options": [
+    "4 m",
+    "5 m",
+    "4.5 m",
+    "5.5 m"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-6",
+   "level": "difficult",
+   "body": "$+4\\,\\mathrm{D}$ ক্ষমতার লেন্স থেকে কত দূরে বস্তু রাখলে বস্তুর অর্ধেক আকারের বাস্তব প্রতিবিম্ব হবে?",
+   "options": [
+    "$0.10\\,\\mathrm{m}$",
+    "$0.25\\,\\mathrm{m}$",
+    "$0.50\\,\\mathrm{m}$",
+    "$0.75\\,\\mathrm{m}$"
+   ],
+   "answer": 3,
+   "explanation": "$P=\\frac1u+\\frac1v$ এবং $m=\\frac vu$\n$\\frac vu=\\frac12$, তাই $v=\\frac u2$\n$4=\\frac1u+\\frac2u=\\frac3u$\n$u=0.75\\,\\mathrm{m}$",
+   "source": "কৃষি গুচ্ছ ২০২৫-২৬",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-9",
+   "body": "কোনটি তেজস্ক্রিয়তার ক্ষয়সূত্র?",
+   "options": [
+    "N = N₀e⁻ᵗ",
+    "N = N₀e^(−λ/t)",
+    "N = N₀e^(−λt)",
+    "N = N₀e^(−t/λ)"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-9",
+   "level": "moderate",
+   "body": "কোন তেজস্ক্রিয় পদার্থের অর্ধায়ু 5 দিন। অণুটির $7/8$ অংশ ক্ষয় হতে কতদিন লাগবে?",
+   "options": [
+    "5 days",
+    "10 days",
+    "15 days",
+    "20 days"
+   ],
+   "answer": 2,
+   "explanation": "$\\frac{N}{N_0}=\\left(\\frac12\\right)^n$\nঅবশিষ্ট $=1-\\frac78=\\frac18=\\left(\\frac12\\right)^3$, তাই $n=3$\n$t=3\\times5=15$ দিন",
+   "source": "জগন্নাথ বিশ্ববিদ্যালয় (ক ইউনিট) ২০১০-১১, প্রশ্নব্যাংক পৃষ্ঠা ৬৬, প্রশ্ন ১৯",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "নিচের কোন তড়িৎ চুম্বকীয় রশ্মির ফ্রিকোয়েন্সি বেশি?",
+   "options": [
+    "X-ray",
+    "UV-ray",
+    "IR",
+    "Radio waves"
+   ],
+   "answer": 0,
+   "explanation": "কম্পাঙ্কের ক্রম: রেডিও < IR < UV < X-ray।",
+   "source": "জবি প্রশ্নব্যাংক ২০২৫-২৬ (Talukdar Academy), ২০২৪-২৫ ক ইউনিট শিফট ১, পৃষ্ঠা ১, রসায়ন প্রশ্ন ৫"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "$\\text{Fe}^{2+}$ এর সাথে পটাশিয়াম ফেরোসায়ানাইডের বিক্রিয়ায় কোনটি উৎপন্ন হয়?",
+   "options": [
+    "$\\text{K}_2[\\text{Fe(CN)}_6]\\text{Fe}$",
+    "$\\text{Fe}_2[\\text{Fe(CN)}_6]_3$",
+    "$\\text{Fe}[\\text{Fe(CN)}_6]_3$",
+    "None"
+   ],
+   "answer": 0,
+   "source": "buet-pre-2425"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "Copper এর ইলেকট্রনিক কনফিগারেশন হলো-",
+   "options": [
+    "[Ne]3s²",
+    "[Ne]3d¹⁰4s²",
+    "[Ar]3d¹⁰4s¹",
+    "[Ar]3d⁹4s²"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "নিচের কোন মৌলটি শিখা পরীক্ষায় কোন বর্ণ সৃষ্টি করে না?",
+   "options": [
+    "Na",
+    "Ca",
+    "Cs",
+    "Mg"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "$\\text{N}_2$ এর আইসোইলেকট্রনিক কোনটি?",
+   "options": [
+    "$\\text{O}_2^+$",
+    "$\\text{CO}$",
+    "$\\text{O}_2^-$",
+    "$\\text{O}_2$"
+   ],
+   "answer": 1,
+   "explanation": "$\\text N_2$: $7+7=14$\n$\\text{CO}$: $6+8=14$",
+   "source": "buet-pre-2425"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "কোনটি পোলার অণু?",
+   "options": [
+    "$\\mathrm{CO_2}$",
+    "$\\mathrm{BF_3}$",
+    "$\\mathrm{NH_3}$",
+    "$\\mathrm{CCl_4}$"
+   ],
+   "answer": 2,
+   "source": "gst-a-2425"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "H₂SO₄ এর কেন্দ্রীয় পরমাণুর কোন প্রকার সংকরণ ঘটে?",
+   "options": [
+    "sp²",
+    "sp³",
+    "sp³d",
+    "sp³d²"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "নিচের কোনটি লুইস এসিড?",
+   "options": [
+    "SO₃",
+    "BF₃",
+    "H⁺",
+    "সবগুলো"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "গ্রিক শব্দ ENTHALPEIN এর অর্থ কী?",
+   "options": [
+    "warm",
+    "to warm in",
+    "heat",
+    "to warm"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "pKₐ এর মান বৃদ্ধির সাথে সাথে অম্লধর্মের কিরূপ পরিবর্তন হবে?",
+   "options": [
+    "অম্লত্ব কমবে",
+    "ক্ষারত্ব কমবে",
+    "অম্লত্ব বাড়বে",
+    "কোন পরিবর্তন হবে না"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "রাসায়নিক বিক্রিয়ায় কখন ΔH = ΔE হয়?",
+   "options": [
+    "তাপমাত্রা স্থির হলে",
+    "আয়তন স্থির হলে",
+    "চাপ স্থির হলে",
+    "মোলসংখ্যা সমান হলে"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "ΔH = ΔE + ΔnRT, তাই গ্যাসীয় মোলসংখ্যা অপরিবর্তিত (Δn = 0) হলে ΔH = ΔE। উৎসের PDF উত্তর দিয়েছিল \"আয়তন স্থির হলে\"; অন্য উৎস (sattacademy) ও সূত্র অনুযায়ী সঠিক উত্তর এটি।"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-5",
+   "body": "রুটি সংরক্ষণে ব্যবহৃত প্রিজারভেটিভ হলো-",
+   "options": [
+    "ইডিটিএ",
+    "সোডিয়াম বেনজোয়েট",
+    "পটাসিয়াম সরবেট",
+    "ক্যালসিয়াম প্রোপিওনেট"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "$1.0\\,\\text{atm}$ চাপে একটি নির্দিষ্ট পরিমাণ গ্যাসের আয়তন $100\\,\\text{cm}^3$। একই তাপমাত্রায় সেটার আয়তন $50\\,\\text{cm}^3$ করতে কতটুকু চাপ বাড়াতে হবে?",
+   "options": [
+    "$4.0\\,\\text{atm}$",
+    "$2.0\\,\\text{atm}$",
+    "$1.0\\,\\text{atm}$",
+    "$0.5\\,\\text{atm}$"
+   ],
+   "answer": 2,
+   "explanation": "$P_2=\\frac{1\\times100}{50}=2\\,\\text{atm}$\nবৃদ্ধি $=2-1=1\\,\\text{atm}$",
+   "source": "cu-a-2425-01"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "কোন বায়ুদূষক এসিড বৃষ্টি ঘটায়?",
+   "options": [
+    "SO$_2$",
+    "CO$_2$",
+    "N$_2$O",
+    "CO"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "কী শর্তে বাস্তব গ্যাস আদর্শ আচরণ করে?",
+   "options": [
+    "উচ্চ চাপ, উচ্চ তাপমাত্রা",
+    "নিম্ন চাপ, উচ্চ তাপমাত্রা",
+    "নিম্ন চাপ, নিম্ন তাপমাত্রা",
+    "উচ্চ চাপ, নিম্ন তাপমাত্রা"
+   ],
+   "answer": 1,
+   "source": "buet-pre-2425"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "level": "difficult",
+   "body": "$\\mathrm{CH_3-CH=CH-CH(OH)-CH_3}$ যৌগে কতটি স্টেরিও আইসোমার সম্ভব?",
+   "options": [
+    "$2$",
+    "$4$",
+    "$8$",
+    "$16$"
+   ],
+   "answer": 1,
+   "explanation": "স্টেরিও আইসোমার $=2^n$\nজ্যামিতিক কেন্দ্র ($\\mathrm{C=C}$): 1টি\nকাইরাল কেন্দ্র ($\\mathrm{CHOH}$): 1টি\n$2^2=4$",
+   "source": "কৃষি গুচ্ছ ২০২২-২৩",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "হাইড্রোকার্বনে বিদ্যমান মৌলগুলো হলো-",
+   "options": [
+    "C + O",
+    "C + H + O",
+    "C + H + O + N",
+    "C + H"
+   ],
+   "answer": 3,
+   "explanation": "হাইড্রোকার্বন শুধু কার্বন ও হাইড্রোজেন দিয়ে গঠিত।",
+   "source": "জবি প্রশ্নব্যাংক ২০২৫-২৬ (Talukdar Academy), ২০২৪-২৫ ক ইউনিট শিফট ২, পৃষ্ঠা ৭, রসায়ন প্রশ্ন ৫"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "কোন পরীক্ষা মিথানল ও ইথানলের মধ্যে পার্থক্য করতে পারে?",
+   "options": [
+    "আয়োডোফর্ম",
+    "কার্বিল-অ্যামিন",
+    "বেয়ার",
+    "লুকাস বিকারক"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "নিম্নের কোনটি অ্যালডল ঘনীভবন (Aldol condensation) বিক্রিয়া প্রদর্শন করে?",
+   "options": [
+    "(CH₃)₂ − C − CHO",
+    "CH₃ − CHO",
+    "H − CHO",
+    "Ph − CHO"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-4",
+   "body": "NaCl-এর জলীয় দ্রবণের তড়িৎ-বিশ্লেষণে কোনটি উৎপন্ন হয় না?",
+   "options": [
+    "Na",
+    "Cl₂",
+    "H₂",
+    "NaOH"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-1",
+   "body": "$A$, $2\\times2$ ক্রমের ম্যাট্রিক্স এবং $B$, $2\\times1$ ক্রমের ম্যাট্রিক্স। $AX=B$ হলে $X$ এর মাত্রা নিচের কোনটি?",
+   "options": [
+    "$1\\times2$",
+    "$2\\times1$",
+    "$2\\times4$",
+    "$4\\times2$"
+   ],
+   "answer": 1,
+   "explanation": "$X=A^{-1}B$\n$(2\\times2)(2\\times1)\\Rightarrow 2\\times1$",
+   "source": "buet-pre-2425"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-10",
+   "body": "$\\int_0^{\\pi/2}\\dfrac{dx}{1+\\cos x}$ = কত?",
+   "options": [
+    "$\\frac\\pi2$",
+    "$1$",
+    "$\\frac\\pi4$",
+    "$-1$"
+   ],
+   "answer": 1,
+   "source": "ju-a-1920"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-10",
+   "level": "moderate",
+   "body": "$\\displaystyle\\int e^x\\cos x\\,(1+\\tan x)\\,dx=?$",
+   "options": [
+    "$e^x\\sin x+c$",
+    "$e^x\\cos x+c$",
+    "$e^x\\tan x+c$",
+    "$e^x\\sec x+c$"
+   ],
+   "answer": 0,
+   "explanation": "$\\int e^x\\{f(x)+f'(x)\\}dx=e^xf(x)+c$\n$\\cos x(1+\\tan x)=\\cos x+\\sin x$\n$f(x)=\\sin x$, $f'(x)=\\cos x$\n$=e^x\\sin x+c$",
+   "source": "জগন্নাথ বিশ্ববিদ্যালয় (ক ইউনিট) ২০২৪-২৫ শিফট ৩, প্রশ্নব্যাংক পৃষ্ঠা ১২, প্রশ্ন ৫",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-10",
+   "body": "$\\displaystyle\\int_0^3\\sqrt{9-x^2}\\,dx$ এর মান কোনটি?",
+   "options": [
+    "$\\frac73$",
+    "$\\frac{11}{4}$",
+    "$\\ln2$",
+    "$\\frac{9\\pi}{4}$"
+   ],
+   "answer": 3,
+   "explanation": "এটি ব্যাসার্ধ 3 এর বৃত্তের এক-চতুর্থাংশের ক্ষেত্রফল: $\\frac14\\pi(3)^2=\\frac{9\\pi}{4}$",
+   "source": "জবি প্রশ্নব্যাংক ২০২৫-২৬ (Talukdar Academy), ২০২৪-২৫ ক ইউনিট শিফট ১, পৃষ্ঠা ১, গণিত প্রশ্ন ৬"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "$4x+3y=12$ রেখার অক্ষদ্বয়ের মধ্যবর্তী খণ্ডিত অংশের দৈর্ঘ্য কত?",
+   "options": [
+    "$2$",
+    "$3$",
+    "$4$",
+    "$5$"
+   ],
+   "answer": 3,
+   "source": "gst-a-2425"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "level": "difficult",
+   "body": "$(k,2)$, $(0,5)$ এবং $(2-k,3)$ বিন্দুত্রয় সমরেখ হলে $k$ এর মান কত?",
+   "options": [
+    "$-13$",
+    "$\\frac65$",
+    "$-9$",
+    "$-19$"
+   ],
+   "answer": 1,
+   "explanation": "সমরেখ হলে ঢাল সমান\n$\\frac{5-2}{0-k}=\\frac{3-5}{(2-k)-0}$\n$3(2-k)=2k$\n$k=\\frac65$",
+   "source": "কৃষি: সিকৃবি (SylAU) ২০১৮-১৯",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-5",
+   "body": "${}^nC_5={}^nC_7$ হলে, $n$ এর মান কত?",
+   "options": [
+    "2",
+    "7",
+    "12",
+    "35"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-7",
+   "body": "$x$ দ্বিতীয় চতুর্ভাগে অবস্থিত। $\\sin x=\\frac{5}{13}$ এবং $\\tan y=\\frac{15}{8}$ হলে, $\\tan(x-y)=?$",
+   "options": [
+    "$-\\frac{140}{171}$",
+    "$\\frac{21}{221}$",
+    "$-\\frac{220}{21}$",
+    "None"
+   ],
+   "answer": 2,
+   "explanation": "$\\tan x=-\\frac{5}{12}$\n$\\tan(x-y)=\\frac{-\\frac5{12}-\\frac{15}8}{1+\\left(-\\frac5{12}\\right)\\frac{15}8}$\n$=-\\frac{220}{21}$",
+   "source": "buet-pre-2425"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-9",
+   "body": "বক্ররেখা y = ln(1 + x²) এর x = 1 বিন্দুতে স্পর্শকের ঢাল কত?",
+   "options": [
+    "1",
+    "2/3",
+    "1/2",
+    "2"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-9",
+   "body": "কোন ব্যবধিতে ফাংশন $f(x)=\\frac{x}{x^2+1}$ ক্রমবর্ধমান?",
+   "options": [
+    "$(-\\infty,0)$",
+    "$(-1,1)$",
+    "$(0,\\infty)$",
+    "$(-1,\\infty)$"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "f'(x) = (1 − x²)/(x² + 1)² > 0 যখন −1 < x < 1।"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-9",
+   "body": "$e^x$ এর সাপেক্ষে $e^{5x}$ এর অন্তরীকরণ কর?",
+   "options": [
+    "$e^{5x}$",
+    "$5e^{5x}$",
+    "$e^x$",
+    "$5e^{4x}$"
+   ],
+   "answer": 3,
+   "explanation": "$\\frac{5e^{5x}}{e^x}=5e^{4x}$",
+   "source": "cu-a-2425-01"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-1",
+   "body": "$x\\le\\frac{1}{2}$ বা $x\\ge\\frac{9}{2}$ কে পরমমান (absolute value) আকারে প্রকাশ করলে হবে –",
+   "options": [
+    "$|2x-5|\\le4$",
+    "$|5-2x|\\ge4$",
+    "$|5-2x|\\le4$",
+    "$|5-2x|\\le\\frac{1}{4}$"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-10",
+   "body": "25 ও 29 সংখ্যা দুটির বিভেদাঙ্ক কত?",
+   "options": [
+    "$6\\%$",
+    "$6.9\\%$",
+    "$7\\%$",
+    "$7.4\\%$"
+   ],
+   "answer": 3,
+   "source": "ju-a-1920"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-10",
+   "level": "difficult",
+   "body": "একটি ব্যাগে 7টি লাল এবং 5টি সাদা বল আছে। নিরপেক্ষভাবে 4টি বল তোলা হলে 2টি লাল ও 2টি সাদা হওয়ার সম্ভাব্যতা কত?",
+   "options": [
+    "$\\frac{14}{33}$",
+    "$\\frac{15}{33}$",
+    "$\\frac{16}{33}$",
+    "$\\frac{17}{33}$"
+   ],
+   "answer": 0,
+   "explanation": "$P=\\frac{{}^7C_2\\times{}^5C_2}{{}^{12}C_4}$\n$P=\\frac{21\\times10}{495}$\n$P=\\frac{14}{33}$",
+   "source": "কৃষি: বাকৃবি (BAU) ২০১৭-১৮",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-10",
+   "body": "দুইটি ছক্কা একই সঙ্গে নিক্ষেপ করা হলে ছক্কা দুইটিতে ভিন্ন সংখ্যা হওয়ার সম্ভাবনা কত?",
+   "options": [
+    "1/6",
+    "5/6",
+    "1/36",
+    "5/36"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-4",
+   "body": "$(x+p)(x+q)(x+r)+4(x+pqr)=0$ হলে এবং $p=q=r=0$ হলে এর মূলগুলো কী?",
+   "options": [
+    "একটি বাস্তব, দুইটি অনুবন্ধী জটিল",
+    "সব বাস্তব",
+    "সব জটিল",
+    "None"
+   ],
+   "answer": 0,
+   "explanation": "$x^3+4x=0$\n$x(x^2+4)=0$\n$x=0,\\;\\pm2i$",
+   "source": "buet-pre-2425"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-4",
+   "body": "$p$ এর কোন মানের জন্য $px^2+3x+4=0$ সমীকরণের মূলদ্বয় বাস্তব ও অসমান হবে?",
+   "options": [
+    "$p=\\frac{9}{16}$",
+    "$p<\\frac{16}{9}$",
+    "$p<\\frac{9}{16}$",
+    "$p>\\frac{9}{16}$"
+   ],
+   "answer": 2,
+   "explanation": "নিশ্চায়ক $9-16p>0\\Rightarrow p<\\frac{9}{16}$",
+   "source": "জবি প্রশ্নব্যাংক ২০২৫-২৬ (Talukdar Academy), ২০২৪-২৫ ক ইউনিট শিফট ২, পৃষ্ঠা ৭, গণিত প্রশ্ন ৬"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-6",
+   "body": "$\\frac{x^2}{1+r}-\\frac{y^2}{1-r}=1$, $|r|<1$ হলে এটি কী নির্দেশ করে?",
+   "options": [
+    "বৃত্ত",
+    "পরাবৃত্ত",
+    "অধিবৃত্ত",
+    "উপবৃত্ত"
+   ],
+   "answer": 2,
+   "explanation": "$|r|<1$ হলে $1+r>0$ এবং $1-r>0$\nতাই $\\frac{x^2}{a^2}-\\frac{y^2}{b^2}=1$ আকার, অধিবৃত্ত",
+   "source": "buet-pre-2425"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-7",
+   "body": "$\\sin^{-1}\\frac{2x}{1+x^2}$ এর সাপেক্ষে $\\cos^{-1}\\frac{1-x^2}{1+x^2}$ এর অন্তরীকরণ কত?",
+   "options": [
+    "$0$",
+    "$1$",
+    "$\\frac{2}{1+x^2}$",
+    "None"
+   ],
+   "answer": 1,
+   "explanation": "$\\sin^{-1}\\frac{2x}{1+x^2}=\\cos^{-1}\\frac{1-x^2}{1+x^2}=2\\tan^{-1}x$\nদুটি ফাংশন একই, তাই অন্তরজ $=1$",
+   "source": "buet-pre-2425"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-7",
+   "level": "difficult",
+   "body": "$\\sin\\cot^{-1}\\tan\\cos^{-1}x$ এর মান কত?",
+   "options": [
+    "$0$",
+    "$x$",
+    "$\\frac1x$",
+    "$1$"
+   ],
+   "answer": 1,
+   "explanation": "$\\cos^{-1}x=\\tan^{-1}\\frac{\\sqrt{1-x^2}}{x}$\n$\\tan\\cos^{-1}x=\\frac{\\sqrt{1-x^2}}{x}$\n$\\cot^{-1}\\frac{\\sqrt{1-x^2}}{x}=\\sin^{-1}x$\n$\\sin\\sin^{-1}x=x$",
+   "source": "জগন্নাথ বিশ্ববিদ্যালয় (ক ইউনিট) ২০১৪-১৫, প্রশ্নব্যাংক পৃষ্ঠা ৪০, প্রশ্ন ১১",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "কোনটি উদ্ভিদ কোষের তুলনায় প্রাণিকোষের অনন্য বৈশিষ্ট্য?",
+   "options": [
+    "অন্তঃকোষীয় হজমের জন্য লাইসোজোম ব্যবহার করে",
+    "কঠিন কোষ প্রাচীর",
+    "বড় কেন্দ্রীয় কোষ গহ্বর",
+    "ক্লোরোপ্লাস্টের মাধ্যমে সালোকসংশ্লেষণ করে"
+   ],
+   "answer": 0,
+   "source": "cu-a-2425-01"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "level": "difficult",
+   "body": "কোষ প্রাচীরের ক্ষুদ্রতম গাঠনিক একক হলো-",
+   "options": [
+    "Micelle",
+    "Micro fibril",
+    "Fibril",
+    "Fibre"
+   ],
+   "answer": 0,
+   "explanation": "সেলুলোজ অণু মিলে মাইসেলি (Micelle) গঠন করে।\nছোট থেকে বড়: Micelle, Micro fibril, Fibril, Fibre।",
+   "source": "কৃষি গুচ্ছ ২০২২-২৩",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "প্রোক্যারিওটিক (Prokaryotic) জীবের উদাহরণ হল-",
+   "options": [
+    "মস ও ফার্ন",
+    "ভাইরাস ও ব্যাকটেরিয়া",
+    "ব্যাকটেরিয়া ও শৈবাল",
+    "ব্যাকটেরিয়া ও সায়ানোব্যাকটেরিয়া"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-10",
+   "body": "নিচের কোনটি Poaceae গোত্রের উদ্ভিদ নয়?",
+   "options": [
+    "$Triticum\\ aestivum$",
+    "$Oryza\\ sativa$",
+    "$Cynodon\\ dactylon$",
+    "$Gossypium\\ herbaceum$"
+   ],
+   "answer": 3,
+   "explanation": "$Gossypium$ (তুলা) Malvaceae গোত্রের।",
+   "source": "জবি প্রশ্নব্যাংক ২০২৫-২৬ (Talukdar Academy), ২০২৪-২৫ ক ইউনিট শিফট ৩, পৃষ্ঠা ১২, জীববিজ্ঞান প্রশ্ন ৬"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-10",
+   "body": "উদ্ভিদে নিষিক্ত হওয়া ব্যতীত ডিম্বাণু থেকে ভ্রূণ সৃষ্টির পদ্ধতির নাম-",
+   "options": [
+    "Agamospermy",
+    "Androgenesis",
+    "Apospory",
+    "Parthenogenesis"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-2",
+   "body": "নিচের কোনটি ভাইরাসকে নিষ্ক্রিয় করতে পারে?",
+   "options": [
+    "রাইবোসোম",
+    "ইন্টারফেরন",
+    "হরমোন",
+    "ব্যাকটেরিয়া"
+   ],
+   "answer": 1,
+   "explanation": "ভাইরাস সংক্রমিত কোষ ইন্টারফেরন তৈরি করে যা ভাইরাসের বংশবৃদ্ধি থামায়।",
+   "source": "জবি প্রশ্নব্যাংক ২০২৫-২৬ (Talukdar Academy), ২০২৪-২৫ ক ইউনিট শিফট ১, পৃষ্ঠা ১, জীববিজ্ঞান প্রশ্ন ৪"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-4",
+   "body": "নিচের কোনটিকে সংক্রমণক্ষম পূর্ণাঙ্গ ভাইরাস কণা বলে?",
+   "options": [
+    "প্রিয়ন",
+    "ভিরিয়ন",
+    "ভিরয়েড",
+    "নিউক্লিওক্যাপসিড"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-4",
+   "body": "ভাইরাসজনিত হেপাটাইটিস যে অঙ্গকে আক্রান্ত করে তার নাম-",
+   "options": [
+    "যকৃত",
+    "মস্তিষ্ক",
+    "হৃদপিণ্ড",
+    "বৃক্ক"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "স্পাইকলেট (Spikelet) পুষ্পবিন্যাস দেখা যায় কোন উদ্ভিদে?",
+   "options": [
+    "কাঁঠাল",
+    "আম",
+    "ধান",
+    "কলা"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-8",
+   "level": "difficult",
+   "body": "শীতকালে যে বস্তু জমা হয়ে উদ্ভিদ কোষের টিস্যুর সিভপ্লেটের ছিদ্র বহুলাংশে বন্ধ হয়ে যায় ফলে খাদ্য চলাচলের পরিমাণও হ্রাস পায় তা হলো-",
+   "options": [
+    "Phloos",
+    "Callose",
+    "Bast fiber",
+    "Cellulose"
+   ],
+   "answer": 1,
+   "explanation": "শীতে সিভপ্লেটের ছিদ্রে ক্যালোজ জমে।\nবসন্তে ক্যালোজ গলে গেলে খাদ্য চলাচল আবার শুরু হয়।",
+   "source": "কৃষি: সিকৃবি (SylAU) ২০১৩-১৪",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-8",
+   "body": "পাতার গ্রাউন্ড টিস্যুর নাম-",
+   "options": [
+    "প্যালিসেড",
+    "এন্ডোডার্মিস",
+    "কর্টেক্স",
+    "মেসোফিল"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-8",
+   "level": "moderate",
+   "body": "Casperian strip দেখা যায়-",
+   "options": [
+    "মূলে",
+    "কাণ্ডে",
+    "পাতায়",
+    "ফলে"
+   ],
+   "answer": 0,
+   "explanation": "ক্যাসপেরিয়ান স্ট্রিপ থাকে মূলের অন্তঃত্বকের কোষ প্রাচীরে।\nএটি সুবেরিন দিয়ে তৈরি এবং পানির চলাচল নিয়ন্ত্রণ করে।",
+   "source": "কৃষি: সিভাসু (CVASU) ২০১৬-১৭",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "নিচের কোনটি সবাত ও অবাত উভয় প্রকার শ্বসনের সাথে জড়িত?",
+   "options": [
+    "ক্রেবস চক্র",
+    "ল্যাকটিক এসিড সৃষ্টি",
+    "ইথানল সৃষ্টি",
+    "গ্লাইকোলাইসিস"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "ক্রেবস চক্র কোথায় সংঘটিত হয়?",
+   "options": [
+    "মাইটোকন্ড্রিয়া",
+    "সাইটোপ্লাজম",
+    "রাইবোসোম",
+    "ক্লোরোপ্লাস্ট"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "ধানের ব্যাকটেরিয়াজনিত রোগ কোনটি?",
+   "options": [
+    "Blight",
+    "Brown spot",
+    "Canker",
+    "Gumosis"
+   ],
+   "answer": 0,
+   "explanation": "ধানের ব্লাইট রোগ হয় Xanthomonas ব্যাকটেরিয়া দিয়ে।",
+   "source": "জবি প্রশ্নব্যাংক ২০২৫-২৬ (Talukdar Academy), ২০২৪-২৫ ক ইউনিট শিফট ৩, পৃষ্ঠা ১২, জীববিজ্ঞান প্রশ্ন ১"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "কোনটি জটিল টিস্যু?",
+   "options": [
+    "প্যারেনকাইমা",
+    "কোলেনকাইমা",
+    "জাইলেম",
+    "স্ক্লেরেনকাইমা"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-10",
+   "body": "ব্যাকটেরিয়া ধ্বংসে অ্যান্টিবডিকে সহায়তা করে কে?",
+   "options": [
+    "কমপ্লিমেন্ট সিস্টেম",
+    "ম্যাক্রোফেজ",
+    "ভ্যাক্সিন",
+    "ইন্টারফেরন"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-11",
+   "level": "difficult",
+   "body": "দ্বৈত প্রচ্ছন্ন এপিস্ট্যাসিস এর অনুপাত হলো-",
+   "options": [
+    "১৩ঃ৩",
+    "৯ঃ৭",
+    "১ঃ২ঃ১",
+    "১ঃ৪ঃ৬ঃ৪ঃ১"
+   ],
+   "answer": 1,
+   "explanation": "দ্বৈত প্রচ্ছন্ন এপিস্ট্যাসিস: ৯ঃ৭\nপ্রকট এপিস্ট্যাসিস: ১৩ঃ৩\nঅসম্পূর্ণ প্রকটতা: ১ঃ২ঃ১\nপলিজেনিক: ১ঃ৪ঃ৬ঃ৪ঃ১",
+   "source": "কৃষি গুচ্ছ ২০২২-২৩",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-11",
+   "level": "moderate",
+   "body": "কোনটি লিঙ্গ-সংযুক্ত রোগ নয়?",
+   "options": [
+    "লাল-সবুজ বর্ণান্ধতা",
+    "থ্যালাসেমিয়া",
+    "হিমোফিলিয়া",
+    "ডুশেন মাসকুলার ডিসট্রফি"
+   ],
+   "answer": 1,
+   "explanation": "থ্যালাসেমিয়া অটোসোমের জিনঘটিত রোগ।\nবাকি তিনটির জিন X ক্রোমোজোমে থাকে।",
+   "source": "কৃষি গুচ্ছ ২০২৫-২৬",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-11",
+   "level": "easy",
+   "body": "লিঙ্গ নির্ধারণের জন্য কত জোড়া ক্রোমোজোম দায়ী?",
+   "options": [
+    "22 জোড়া",
+    "23 জোড়া",
+    "1 জোড়া",
+    "24 জোড়া"
+   ],
+   "answer": 2,
+   "explanation": "মানুষের 23 জোড়া ক্রোমোজোম: 22 জোড়া অটোসোম ও 1 জোড়া সেক্স ক্রোমোজোম।",
+   "source": "জগন্নাথ বিশ্ববিদ্যালয় (ক ইউনিট) ২০১৭-১৮, প্রশ্নব্যাংক পৃষ্ঠা ১৯, প্রশ্ন ৬",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-2",
+   "body": "নিচের কোন ধরনের প্রাণীতে বায়ুপূর্ণ অস্থি থাকে?",
+   "options": [
+    "মাছ",
+    "ব্যাঙ",
+    "পাখি",
+    "সাপ"
+   ],
+   "answer": 2,
+   "explanation": "পাখির হালকা, বায়ুপূর্ণ অস্থি উড়তে সাহায্য করে।",
+   "source": "জবি প্রশ্নব্যাংক ২০২৫-২৬ (Talukdar Academy), ২০২৪-২৫ ক ইউনিট শিফট ২, পৃষ্ঠা ৭, জীববিজ্ঞান প্রশ্ন ৮"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-2",
+   "body": "Kupffer কোষের কাজ কী?",
+   "options": [
+    "ইনসুলিন নিঃসরণ",
+    "ফ্যাগোসাইটোসিস",
+    "পিত্ত উৎপাদন",
+    "ইউরিয়া সংশ্লেষণ"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-3",
+   "body": "কোন ভিটামিন পানিতে দ্রবণীয়?",
+   "options": [
+    "ভিটামিন D",
+    "ভিটামিন K",
+    "ভিটামিন A",
+    "ভিটামিন B কমপ্লেক্স"
+   ],
+   "answer": 3,
+   "explanation": "পানিতে দ্রবণীয়: B কমপ্লেক্স ও C\nচর্বিতে দ্রবণীয়: A, D, E, K",
+   "source": "cu-a-2425-01"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-3",
+   "body": "দাঁতের যে অংশে রক্তনালী থাকে তার নাম-",
+   "options": [
+    "পাল্প",
+    "এনামেল",
+    "সিমেন্টাম",
+    "ডেন্টিন"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "level": "moderate",
+   "body": "কোন রক্তকণিকা দেহাভ্যন্তরে রোগ জীবাণু ভক্ষণ করে?",
+   "options": [
+    "মনোসাইট",
+    "বেসোফিল",
+    "ইওসিনোফিল",
+    "লিম্ফোসাইট"
+   ],
+   "answer": 0,
+   "explanation": "মনোসাইট ও নিউট্রোফিল ফ্যাগোসাইটোসিস প্রক্রিয়ায় জীবাণু ভক্ষণ করে।\nলিম্ফোসাইট অ্যান্টিবডি তৈরি করে।",
+   "source": "জগন্নাথ বিশ্ববিদ্যালয় (ক ইউনিট) ২০১৪-১৫, প্রশ্নব্যাংক পৃষ্ঠা ৪০, প্রশ্ন ১৪",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "level": "moderate",
+   "body": "রক্তনালির ভিতরে রক্ত জমাট রোধ করে কোন পদার্থ?",
+   "options": [
+    "থ্রম্বোপ্লাস্টিন",
+    "হেপারিন",
+    "থ্রম্বিন",
+    "ফিব্রিন"
+   ],
+   "answer": 1,
+   "explanation": "হেপারিন প্রাকৃতিক প্রতিতঞ্চক, রক্তনালিতে রক্ত জমাট বাঁধতে দেয় না।\nবাকি তিনটি রক্ত জমাট বাঁধায় অংশ নেয়।",
+   "source": "জগন্নাথ বিশ্ববিদ্যালয় (ক ইউনিট) ২০১৭-১৮, প্রশ্নব্যাংক পৃষ্ঠা ১৯, প্রশ্ন ১৭",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "body": "নিম্নলিখিত কোন রক্তের গ্রুপের প্লাজমায় A বা B অ্যান্টিজেনের বিরুদ্ধে এন্টিবডি থাকে না?",
+   "options": [
+    "O",
+    "A",
+    "AB",
+    "B"
+   ],
+   "answer": 2,
+   "explanation": "AB গ্রুপে দুই অ্যান্টিজেনই থাকে, তাই কোনো অ্যান্টিবডি থাকে না",
+   "source": "cu-a-2425-01"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-6",
+   "body": "মানুষের প্রধান নাইট্রোজেনঘটিত রেচন বর্জ্য নয় কোনটি?",
+   "options": [
+    "অ্যামোনিয়া",
+    "হিপনোটক্সিন",
+    "ক্রিয়েটিনিন",
+    "ইউরিয়া"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-7",
+   "body": "ডায়াফ্রাম যে মাংসপেশি দ্বারা গঠিত তার ধরন হলো-",
+   "options": [
+    "মসৃণ",
+    "অনৈচ্ছিক",
+    "ঐচ্ছিক",
+    "মিশ্র"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-9",
+   "body": "মানব ভ্রূণে হৃদপিণ্ডের ক্রমবিকাশ শুরু হয়-",
+   "options": [
+    "দশম সপ্তাহে",
+    "অষ্টম সপ্তাহে",
+    "চতুর্থ সপ্তাহে",
+    "পঞ্চম সপ্তাহে"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Choose the word or phrase that must be changed for the sentence to be correct:\nAlthough we are concerned (a) about the problem of energy sources, we must not (b) fail recognizing (c) the need for (d) environmental protection.",
+   "options": [
+    "concerned",
+    "must not",
+    "recognizing",
+    "for"
+   ],
+   "answer": 2,
+   "explanation": "fail + to-infinitive: fail to recognize",
+   "source": "cu-a-2425-01"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Which of the following is a singular noun?",
+   "options": [
+    "Premium",
+    "Phenomena",
+    "syllabi",
+    "Media"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Choose the word or phrase that must be changed for the sentence to be correct:\nIt is (a) imperative that a graduate student maintains (b) a grade point average of (c) ‘B’ in his (d) major field.",
+   "options": [
+    "It is",
+    "maintains",
+    "of",
+    "his"
+   ],
+   "answer": 1,
+   "explanation": "Subjunctive: It is imperative that + subject + base verb (maintain)",
+   "source": "cu-a-2425-01"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Would you mind ______ simply a cup of tea?",
+   "options": [
+    "for having taken",
+    "to take",
+    "for taking",
+    "taking"
+   ],
+   "answer": 3,
+   "explanation": "mind + verb-ing",
+   "source": "cu-a-2425-01"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "The antonym of ‘feeble’ is–",
+   "options": [
+    "frail",
+    "scanty",
+    "fain",
+    "vigorous"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "What does the idiom ‘Bite the bullet’ mean?",
+   "options": [
+    "To face a difficult situation bravely",
+    "To avoid a challenging task",
+    "To physically bite a bullet",
+    "To complain excessively"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "The idiom 'a hot potato' means-",
+   "options": [
+    "a current issue",
+    "a potato just banked",
+    "a burnt potato",
+    "an old issue"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "The synonym of the word Tyranny is –",
+   "options": [
+    "typical",
+    "thoughtful",
+    "democratic",
+    "dictatorship"
+   ],
+   "answer": 3,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "Identify the word that remains the same in its singular and plural forms.",
+   "options": [
+    "Aircraft",
+    "Intension",
+    "Mouse",
+    "Thesis"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-4",
+   "body": "Who wrote the Unfinished Memories?",
+   "options": [
+    "Bangabandhu Sheikh Mujibur Rahman",
+    "Abraham Lincoln",
+    "Khan Ataur Rahman",
+    "Mahatma Gandhi"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  }
+ ]
+}

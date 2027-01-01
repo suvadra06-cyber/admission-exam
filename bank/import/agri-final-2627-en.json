@@ -1,0 +1,1423 @@
+{
+ "set": {
+  "id": "agri-final-2627-en",
+  "uni": "agri",
+  "unit": "A",
+  "year": 2026,
+  "label": "Agri Cluster Final Model Test 2026-27 (English)",
+  "source": "Nirnayok",
+  "origin": "past",
+  "live": true,
+  "pattern": {
+   "mark": 1,
+   "neg": 0.25,
+   "min": 60,
+   "of": 100,
+   "lang": "en"
+  }
+ },
+ "questions": [
+  {
+   "subject": "phy",
+   "chapter": "p1-1",
+   "body": "If the radius of a sphere is $r=10\\pm0.1$ cm, what is the percentage error in its volume?",
+   "options": [
+    "3%",
+    "2%",
+    "1%",
+    "4%"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com",
+   "explanation": "$V\\propto r^3$, so the error is $3\\times1\\%=3\\%$"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-3",
+   "level": "difficult",
+   "body": "A force of $10\\,\\mathrm{N}$ acts on a body at rest for $10\\,\\mathrm{s}$ and then stops. If the body covers $1100\\,\\mathrm{m}$ in $60\\,\\mathrm{s}$ from the start, what is the mass of the body in kg?",
+   "options": [
+    "$0.5$",
+    "$0.6$",
+    "$1$",
+    "$5$"
+   ],
+   "answer": 3,
+   "explanation": "$s=\\frac12at_1^2+(at_1)t_2$\n$1100=\\frac12a(10)^2+(10a)(50)$\n$1100=550a$, so $a=2\\,\\mathrm{m/s}^2$\n$m=\\frac Fa=\\frac{10}{2}=5\\,\\mathrm{kg}$",
+   "source": "কৃষি গুচ্ছ ২০২২-২৩",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-3",
+   "body": "A batsman hits a cricket ball, and it starts flying at 30 m s$^{-1}$ at an angle of $30^\\circ$ with the vertical. How long will the ball stay in the air?",
+   "options": [
+    "$5.302$ s",
+    "$3.061$ s",
+    "$6.122$ s",
+    "$10.00$ s"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked",
+   "explanation": "Vertical component = 30 cos30° = 25.98 m/s. Time of flight T = 2u_y/g = 2 × 25.98 ÷ 9.8 ≈ 5.302 s. The source PDF marked (b) (3.061 s, which is found by taking 30° with the horizontal); the question says the angle is with the vertical, so the correct answer is (a) (sattacademy agrees)."
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-3",
+   "body": "If a body falling from rest covers a distance of $49\\,\\text{m}$ in $7$ seconds, what distance will it cover in $9\\,\\text{s}$?",
+   "options": [
+    "$63\\,\\text{m}$",
+    "$81\\,\\text{m}$",
+    "$396.9\\,\\text{m}$",
+    "$112\\,\\text{m}$"
+   ],
+   "answer": 1,
+   "explanation": "$s\\propto t^2$\n$s=49\\times\\frac{81}{49}=81\\,\\text m$",
+   "source": "buet-pre-2425"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "The moment of inertia of a wheel is 10 kg m$^2$. What torque is needed to produce an angular acceleration of 10 rad s$^{-2}$?",
+   "options": [
+    "$10$ N m",
+    "$100$ N m",
+    "$150$ N m",
+    "$200$ N m"
+   ],
+   "answer": 1,
+   "source": "gst-a-2425"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "level": "difficult",
+   "body": "A 16 kg bomb explodes into two pieces of 4 kg and 12 kg. If the velocity of the 12 kg piece is $4\\,\\mathrm{m/s}$, what is the kinetic energy of the other piece?",
+   "options": [
+    "$96\\,\\mathrm{J}$",
+    "$144\\,\\mathrm{J}$",
+    "$288\\,\\mathrm{J}$",
+    "$192\\,\\mathrm{J}$"
+   ],
+   "answer": 2,
+   "explanation": "$m_1v_1=m_2v_2$\n$4v=12\\times4$, so $v=12\\,\\mathrm{m/s}$\n$E_k=\\frac12mv^2=\\frac12\\times4\\times12^2$\n$E_k=288\\,\\mathrm{J}$",
+   "source": "জগন্নাথ বিশ্ববিদ্যালয় (ক ইউনিট) ২০১০-১১, প্রশ্নব্যাংক পৃষ্ঠা ৬৫, প্রশ্ন ২",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "body": "The power of a machine can be expressed by which of the following?",
+   "options": [
+    "$mv$",
+    "$pv$",
+    "$Fv$",
+    "$Fs$"
+   ],
+   "answer": 2,
+   "explanation": "$P=\\dfrac{W}{t}=\\dfrac{Fs}{t}=Fv$",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 1, page 1, Physics question 4"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "level": "moderate",
+   "body": "What power of pump is needed to lift 10 litres of water per second through a height of $10\\,\\mathrm{m}$?",
+   "options": [
+    "$100\\,\\mathrm{W}$",
+    "$980\\,\\mathrm{kW}$",
+    "$980\\,\\mathrm{W}$",
+    "$980\\,\\mathrm{J}$"
+   ],
+   "answer": 2,
+   "explanation": "$P=\\frac{mgh}{t}$\n10 litres of water has a mass of $10\\,\\mathrm{kg}$\n$P=\\frac{10\\times9.8\\times10}{1}=980\\,\\mathrm{W}$",
+   "source": "Jagannath University (A unit) 2010-11, question bank page 66, question 24",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "body": "The spring constant of a spring made of iron is $k$. If a force $T$ is applied to it to produce a displacement $x$, what is the work done to produce this displacement?",
+   "options": [
+    "$\\frac{T}{2k^2}$",
+    "$\\frac{2T}{k^2}$",
+    "$\\frac{T^2}{2k}$",
+    "$2kT^2$"
+   ],
+   "answer": 2,
+   "explanation": "$x=\\frac Tk$\n$W=\\frac12kx^2=\\frac{T^2}{2k}$",
+   "source": "buet-pre-2425"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-6",
+   "level": "difficult",
+   "body": "The escape velocity on a planet is half that on earth, and its radius is also half the earth's. What is the value of $g$ on that planet in m/s$^2$?",
+   "options": [
+    "$4.9$",
+    "$9.8$",
+    "$14.7$",
+    "$19.6$"
+   ],
+   "answer": 0,
+   "explanation": "$v_e=\\sqrt{2gR}$, so $g=\\frac{v_e^2}{2R}$\n$\\frac{g'}{g}=\\frac{(1/2)^2}{1/2}=\\frac12$\n$g'=\\frac{9.8}{2}=4.9\\,\\mathrm{m/s}^2$",
+   "source": "কৃষি গুচ্ছ ২০২২-২৩",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-6",
+   "body": "Which gives the unit of the gravitational constant?",
+   "options": [
+    "Nm²kg⁻²",
+    "m³kg⁻¹s⁻¹",
+    "m²kg⁻²s⁻¹",
+    "Nm⁻¹kg⁻¹"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-7",
+   "body": "Which has the highest viscosity?",
+   "options": [
+    "Milk",
+    "Water",
+    "Oil",
+    "Honey"
+   ],
+   "answer": 3,
+   "source": "ju-a-1920"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-7",
+   "body": "The gas with the lowest viscosity is-",
+   "options": [
+    "Xenon",
+    "Hydrogen",
+    "Ethane",
+    "Methane"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-7",
+   "body": "Water does not wet a taro leaf because their angle of contact is:",
+   "options": [
+    "$60^\\circ$",
+    "more than $90^\\circ$",
+    "$0^\\circ$",
+    "$45^\\circ$"
+   ],
+   "answer": 1,
+   "source": "med-mix"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-8",
+   "body": "What will be the frequency of a seconds pendulum in space?",
+   "options": [
+    "1 Hz",
+    "0 Hz",
+    "2 Hz",
+    "Infinite"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-4",
+   "body": "The purpose of using a shunt in a galvanometer circuit is-",
+   "options": [
+    "To reduce the current",
+    "To increase the current",
+    "To reduce the potential difference",
+    "To increase the potential difference"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com",
+   "explanation": "The shunt protects the galvanometer by reducing the current through it."
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-6",
+   "body": "What is the power of a convex lens of focal length 1000 cm?",
+   "options": [
+    "+10 D",
+    "+100 D",
+    "+0.1 D",
+    "−0.1 D"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com",
+   "explanation": "$f=10$ m, $P=1/f=+0.1$ D"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-6",
+   "body": "The refractive indices of water and glass with respect to air are $\\frac43$ and $\\frac32$ respectively. What is the refractive index of water with respect to glass?",
+   "options": [
+    "$\\frac32$",
+    "$2$",
+    "$\\frac89$",
+    "$\\frac98$"
+   ],
+   "answer": 2,
+   "source": "gst-a-2425"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-9",
+   "body": "If the symbol of the aluminium nucleus is ²⁷₁₃Al, how many neutrons does it have?",
+   "options": [
+    "14",
+    "13",
+    "27",
+    "7"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-9",
+   "body": "What is the process called in which two light nuclei combine to form a heavier nucleus?",
+   "options": [
+    "Nuclear fusion",
+    "Chain reaction",
+    "Nuclear fission",
+    "None of these"
+   ],
+   "answer": 0,
+   "source": "gst-a-2425"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "If $K_{IP}$ and $K_{SP}$ are the ionic product and solubility product respectively, which relation is correct for precipitation?",
+   "options": [
+    "$K_{IP}<K_{SP}$",
+    "$K_{IP}>K_{SP}$",
+    "$K_{IP}=K_{SP}$",
+    "None of these"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "What are the colour and frequency of light of wavelength $580\\,\\text{nm}$?",
+   "options": [
+    "$5.1724\\times10^{14}\\,\\text{Hz}$; yellow",
+    "$5.1724\\times10^{14}\\,\\text{Hz}$; green",
+    "$1.724\\times10^{14}\\,\\text{Hz}$; yellow",
+    "$1.724\\times10^{16}\\,\\text{Hz}$; green"
+   ],
+   "answer": 0,
+   "explanation": "$\\nu=\\frac c\\lambda=\\frac{3\\times10^8}{580\\times10^{-9}}$\n$=5.1724\\times10^{14}\\,\\text{Hz}$",
+   "source": "buet-pre-2425"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "Atoms with the same mass number but different atomic numbers are called-",
+   "options": [
+    "Isotopes",
+    "Isotones",
+    "Isomers",
+    "Isobars"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "In the IR spectrum, the absorption band of the H-bonded OH of alcohols is-",
+   "options": [
+    "3500–3700 cm⁻¹",
+    "1260–1410 cm⁻¹",
+    "3200–3600 cm⁻¹",
+    "1040–1150 cm⁻¹"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "How many types of bonds are present in $\\mathrm{NH_4Cl}$?",
+   "options": [
+    "$2$",
+    "$3$",
+    "$4$",
+    "$5$"
+   ],
+   "answer": 1,
+   "explanation": "Covalent (N-H), coordinate (N→H$^+$) and ionic ($\\mathrm{NH_4^+}$ with $\\mathrm{Cl^-}$): 3 types.",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 1, page 1, Chemistry question 3"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "level": "difficult",
+   "body": "What kind of hybridization is present in the carbons of the compound $\\mathrm{CH_3CN}$?",
+   "options": [
+    "$sp^2,\\ sp^2$",
+    "$sp^3,\\ sp$",
+    "$sp^2,\\ sp$",
+    "$sp^3,\\ sp^2$"
+   ],
+   "answer": 1,
+   "explanation": "$\\mathrm{H_3C-C\\equiv N}$\nThe $\\mathrm{CH_3}$ carbon has 4 $\\sigma$ bonds: $sp^3$\nThe $\\mathrm{C\\equiv N}$ carbon has 2 $\\sigma$ bonds: $sp$",
+   "source": "জগন্নাথ বিশ্ববিদ্যালয় (ক ইউনিট) ২০১৫-১৬, প্রশ্নব্যাংক পৃষ্ঠা ৩২, প্রশ্ন ১৪",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which of the following is a Lewis base?",
+   "options": [
+    "$\\text{NH}_2-\\text{NH}_2$",
+    "$\\text{BF}_3$",
+    "$\\text{XeF}_6$",
+    "$\\text{AlCl}_3$"
+   ],
+   "answer": 0,
+   "explanation": "The lone pair of N can be donated",
+   "source": "cu-a-2425-01"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "level": "difficult",
+   "body": "A first-order reaction is $50\\%$ complete in 23 minutes. How long will the reaction take to be $90\\%$ complete?",
+   "options": [
+    "$76.4\\,\\mathrm{min}$",
+    "$50\\,\\mathrm{min}$",
+    "$105.1\\,\\mathrm{min}$",
+    "$50.6\\,\\mathrm{min}$"
+   ],
+   "answer": 0,
+   "explanation": "$k=\\frac{0.693}{t_{1/2}}$ and $t=\\frac{2.303}{k}\\log\\frac{a}{a-x}$\n$k=\\frac{0.693}{23}=0.03013\\,\\mathrm{min}^{-1}$\n$t=\\frac{2.303}{0.03013}\\log\\frac{100}{10}$\n$t=76.4\\,\\mathrm{min}$",
+   "source": "জগন্নাথ বিশ্ববিদ্যালয় (ক ইউনিট) ২০১৩-১৪, প্রশ্নব্যাংক পৃষ্ঠা ৪৬, প্রশ্ন ৬",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "Which of the following is a primary standard substance?",
+   "options": [
+    "$\\mathrm{NaOH}$",
+    "$\\mathrm{HCl}$",
+    "$\\mathrm{KMnO_4}$",
+    "$\\mathrm{K_2Cr_2O_7}$"
+   ],
+   "answer": 3,
+   "explanation": "$\\mathrm{K_2Cr_2O_7}$ is pure, stable and does not absorb moisture, so it is a primary standard.",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 2, page 7, Chemistry question 7"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "In which case is Arrhenius's theory effective?",
+   "options": [
+    "In explaining neutralisation reactions in the gaseous state",
+    "In explaining the basicity of aniline",
+    "For explaining the acidity of salts",
+    "For explaining $K_a,K_b$"
+   ],
+   "answer": 3,
+   "source": "buet-pre-2425"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "What is the pH of $0.01$ M HCl?",
+   "options": [
+    "$1$",
+    "$2$",
+    "$3$",
+    "$4$"
+   ],
+   "answer": 1,
+   "explanation": "$[\\mathrm{H^+}]=0.01$ M, $\\text{pH}=-\\log(0.01)=2$",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 3, page 12, Chemistry question 4"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-5",
+   "body": "Which gas is not flammable?",
+   "options": [
+    "Propane",
+    "Hydrogen",
+    "Butane",
+    "Oxygen"
+   ],
+   "answer": 3,
+   "explanation": "Oxygen supports combustion but does not burn itself",
+   "source": "cu-a-2425-01"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "According to WHO, what is the permissible level of arsenic in drinking water in ppm?",
+   "options": [
+    "0.05",
+    "0.01",
+    "0.005",
+    "0.001"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "The barium sulphate mixture used for intestinal imaging belongs to which class?",
+   "options": [
+    "Colloid",
+    "Suspension",
+    "Precipitate",
+    "Coagulant"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "level": "moderate",
+   "body": "Which pair of gases has the same rate of diffusion?",
+   "options": [
+    "$\\mathrm{CO_2}$ and $\\mathrm{NO_2}$",
+    "$\\mathrm{CO_2}$ and $\\mathrm{N_2O}$",
+    "$\\mathrm{CO}$ and $\\mathrm{N_2O}$",
+    "$\\mathrm{N_2O}$ and $\\mathrm{NO_2}$"
+   ],
+   "answer": 1,
+   "explanation": "$r\\propto\\frac{1}{\\sqrt M}$, so equal molecular mass means an equal rate\n$\\mathrm{CO_2}$: $12+32=44$\n$\\mathrm{N_2O}$: $28+16=44$",
+   "source": "Agriculture cluster 2021-22",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which of the following does not apply to benzene?",
+   "options": [
+    "Takes part in substitution reactions",
+    "Aromatic hydrocarbon",
+    "Exists as two isomers",
+    "Reacts to form three different compounds of formula $\\text{C}_6\\text{H}_4\\text{Cl}_2$"
+   ],
+   "answer": 2,
+   "explanation": "Because of resonance all C–C bonds of benzene are equal",
+   "source": "cu-a-2425-01"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which compound gives the carbylamine reaction?",
+   "options": [
+    "$\\mathrm{C_2H_5NH_2}$",
+    "$\\mathrm{(CH_3)_2NH}$",
+    "$\\mathrm{(CH_3)_3N}$",
+    "$\\mathrm{C_6H_5NHCH_3}$"
+   ],
+   "answer": 0,
+   "source": "gst-a-2425"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "$\\mathrm{CH_3Br+C_6H_5Br+Na}$ (dry ether, heat) → R; what is R?",
+   "options": [
+    "$\\mathrm{C_6H_5CH_2Na}$",
+    "$\\mathrm{C_6H_5CH_3}$",
+    "$\\mathrm{C_6H_5CH{=}CH_2}$",
+    "$\\mathrm{C_6H_{12}}$"
+   ],
+   "answer": 1,
+   "source": "gst-a-2425"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "level": "difficult",
+   "body": "By the Carius method, $0.475\\,\\mathrm{g}$ of silver chloride is obtained from $0.186\\,\\mathrm{g}$ of an organic compound. What is the percentage of Cl in the compound?",
+   "options": [
+    "$63.17\\%$",
+    "$64.17\\%$",
+    "$36.17\\%$",
+    "$61.13\\%$"
+   ],
+   "answer": 0,
+   "explanation": "$\\%\\mathrm{Cl}=\\frac{35.5}{143.5}\\times\\frac{W_{\\mathrm{AgCl}}}{W}\\times100$\n$\\%\\mathrm{Cl}=\\frac{35.5}{143.5}\\times\\frac{0.475}{0.186}\\times100$\n$\\%\\mathrm{Cl}\\approx63.17$",
+   "source": "কৃষি: সিকৃবি (SylAU) ২০১২-১৩",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-4",
+   "body": "In a chemical reaction, the change that occurs in an atom is in the-",
+   "options": [
+    "Number of protons",
+    "Number of electrons",
+    "Number of nucleons",
+    "Number of neutrons"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-1",
+   "body": "If $A=\\begin{bmatrix}2x&0\\\\x&x\\end{bmatrix}$ and $A^{-1}=\\begin{bmatrix}1&0\\\\-1&2\\end{bmatrix}$, what is the value of x?",
+   "options": [
+    "1/2",
+    "1",
+    "3/2",
+    "0"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "A⁻¹ = [[1/(2x), 0], [−1/(2x), 1/x]]; setting it equal to the given matrix gives x = 1/2."
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-10",
+   "body": "What is the value of ∫₀¹⁰ ∣x − 5∣ dx?",
+   "options": [
+    "5",
+    "25/2",
+    "25",
+    "50"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "The area of two triangles: 2 × (½ × 5 × 5) = 25."
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-10",
+   "body": "$\\int_0^5|x-2|\\,dx=?$",
+   "options": [
+    "$6$",
+    "$6.5$",
+    "$\\frac52$",
+    "$5$"
+   ],
+   "answer": 1,
+   "explanation": "$=\\int_0^2(2-x)\\,dx+\\int_2^5(x-2)\\,dx$\n$=2+4.5=6.5$",
+   "source": "buet-pre-2425"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-10",
+   "body": "What is the area of the region bounded by $y=2x-x^2$ and the $x$-axis?",
+   "options": [
+    "$\\frac{1}{3}$",
+    "$\\frac{4}{3}$",
+    "$4$",
+    "None"
+   ],
+   "answer": 1,
+   "explanation": "When $y=0$, $x=0,\\,2$\n$A=\\int_0^2(2x-x^2)\\,dx$\n$=4-\\frac{8}{3}=\\frac{4}{3}$",
+   "source": "buet-pre-2425"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "In what ratio does the x-axis divide the line segment joining the points (1, 5) and (3, 2)?",
+   "options": [
+    "Internally in 5:2",
+    "Externally in 5:2",
+    "Internally in 2:5",
+    "Externally in 2:5"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "If $(x,y),(2,3)$ and $(5,-1)$ lie on the same straight line, which of the following is correct?",
+   "options": [
+    "$3x+4y+17=0$",
+    "$4x+3y-17=0$",
+    "$4x-3y-17=0$",
+    "$3x+4y-17=0$"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-5",
+   "level": "difficult",
+   "body": "How many different words can be formed by taking three letters at a time from the letters of the word ALGEBRA?",
+   "options": [
+    "$135$",
+    "$125$",
+    "$140$",
+    "$130$"
+   ],
+   "answer": 0,
+   "explanation": "Letters: 2 A, one each of L, G, E, B, R (6 kinds)\nAll three different: ${}^6P_3=120$\n2 A and 1 different: ${}^5C_1\\times\\frac{3!}{2!}=15$\nTotal $=120+15=135$",
+   "source": "কৃষি: শেকৃবি (SAU) ২০১৩-১৪",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-7",
+   "body": "If $\\cos\\theta=\\frac{12}{13}$, then $\\tan2\\theta$ equals-",
+   "options": [
+    "$\\pm\\frac{120}{119}$",
+    "$\\pm\\frac{5}{12}$",
+    "$\\pm\\frac{144}{169}$",
+    "$\\pm\\frac{25}{144}$"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-9",
+   "body": "Which is the maximum value of x + 1/x?",
+   "options": [
+    "−2",
+    "−1",
+    "1",
+    "2"
+   ],
+   "answer": 0,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-9",
+   "body": "What is the derivative of $\\ln(e^x+e^{-x})$?",
+   "options": [
+    "$\\frac{1}{e^x+e^{-x}}$",
+    "$\\frac{e^{2x}}{e^x+e^{-x}}$",
+    "$\\frac{e^{-x}-e^x}{e^x+e^{-x}}$",
+    "$\\frac{e^x-e^{-x}}{e^x+e^{-x}}$"
+   ],
+   "answer": 3,
+   "source": "ju-a-1920"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-9",
+   "body": "$\\lim_{x\\to\\infty}\\left(\\frac2x-1\\right)$ = ?",
+   "options": [
+    "$1$",
+    "$-1$",
+    "$0$",
+    "$3$"
+   ],
+   "answer": 1,
+   "source": "ju-a-1920"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-1",
+   "body": "Expressed as an inequality, $|x-8|<4$ is-",
+   "options": [
+    "$4<x<10$",
+    "$4<x<12$",
+    "$x<12$",
+    "$x>4$"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-10",
+   "level": "moderate",
+   "body": "One card is drawn at random from a pack of 52 cards. What is the probability that it is neither a heart nor a king?",
+   "options": [
+    "$\\frac{11}{26}$",
+    "$\\frac{10}{13}$",
+    "$\\frac{9}{13}$",
+    "$\\frac{12}{13}$"
+   ],
+   "answer": 2,
+   "explanation": "$P(A\\cup B)=P(A)+P(B)-P(A\\cap B)$\nHearts 13, kings 4, king of hearts 1\n$P=\\frac{13+4-1}{52}=\\frac{16}{52}=\\frac{4}{13}$\nProbability of neither $=1-\\frac4{13}=\\frac9{13}$",
+   "source": "Agriculture cluster 2025-26",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-10",
+   "body": "If a number is chosen at random from the numbers 40 to 50, what is the probability that it is prime or a multiple of 7?",
+   "options": [
+    "$\\frac{5}{11}$",
+    "$\\frac{7}{11}$",
+    "$\\frac{6}{11}$",
+    "$\\frac{6}{121}$"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-10",
+   "body": "If three dice are thrown once, what is the probability of getting the same number on all three?",
+   "options": [
+    "$\\frac1{18}$",
+    "$\\frac16$",
+    "$\\frac1{216}$",
+    "$\\frac1{36}$"
+   ],
+   "answer": 3,
+   "source": "ju-a-1920"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-4",
+   "body": "If α and β are the roots of 6x² − 5x + 1 = 0, which equation has roots 1/α and 1/β?",
+   "options": [
+    "x² − 5x − 1 = 0",
+    "x² − 5x + 6 = 0",
+    "x² − x + 5 = 0",
+    "x² − x − 5 = 0"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "Taking reciprocals of the roots reverses the coefficients: x² − 5x + 6 = 0. In the source PDF no option was correct and no answer was marked; option (b) was corrected."
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-4",
+   "level": "difficult",
+   "body": "For what values of $p$ and $q$ respectively do the equations $15x^2+px-2=0$ and $qx^2+3x-6=0$ have the same roots?",
+   "options": [
+    "$15,\\ 3$",
+    "$9,\\ 5$",
+    "$1,\\ 45$",
+    "$45,\\ 1$"
+   ],
+   "answer": 2,
+   "explanation": "If both roots are the same, the coefficients are proportional\n$\\frac{15}{q}=\\frac p3=\\frac{-2}{-6}=\\frac13$\n$p=1$\n$q=45$",
+   "source": "Agriculture cluster 2022-23",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-6",
+   "body": "Which is the equation of the parabola with focus $(2,0)$ and directrix $x+2=0$?",
+   "options": [
+    "$y^2=4x$",
+    "$y^2=8x$",
+    "$x^2=4y$",
+    "$x^2=8y$"
+   ],
+   "answer": 1,
+   "source": "ju-a-1920"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-7",
+   "body": "What is the value of sin(3sin⁻¹x)?",
+   "options": [
+    "3x − x²",
+    "3x − 4x³",
+    "4x³ − 3x",
+    "3x − 4x²"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-7",
+   "body": "If 2cosθ − 1 = 0, what is the value of θ?",
+   "options": [
+    "2nπ ± π/6; n ∈ Z",
+    "nπ ± π/6; n ∈ Z",
+    "nπ ± π/3; n ∈ Z",
+    "2nπ ± π/3; n ∈ Z"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "What is a starch-storing plastid called?",
+   "options": [
+    "Aleuroplast",
+    "Rhodoplast",
+    "Amyloplast",
+    "Elaioplast"
+   ],
+   "answer": 2,
+   "source": "cu-a-2425-01"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "Which of the following is considered a prokaryotic cell?",
+   "options": [
+    "Animal",
+    "Fungus",
+    "Bacterium",
+    "Plant"
+   ],
+   "answer": 2,
+   "source": "cu-a-2425-01"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "Which of the following is not correct about mitochondria?",
+   "options": [
+    "They are the site of photosynthesis",
+    "They control programmed cell death (apoptosis)",
+    "They are the site of cellular respiration",
+    "They have their own DNA"
+   ],
+   "answer": 0,
+   "explanation": "Photosynthesis takes place in chloroplasts",
+   "source": "cu-a-2425-01"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-10",
+   "body": "The process of producing seedless fruit by applying hormones is called-",
+   "options": [
+    "Apogamy",
+    "Hybridization",
+    "Emasculation",
+    "Parthenocarpy"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-10",
+   "level": "difficult",
+   "body": "What is the formation of an embryo from a male gamete without fertilisation called?",
+   "options": [
+    "Agamospermy",
+    "Apogamy",
+    "Apospory",
+    "Androgenesis"
+   ],
+   "answer": 3,
+   "explanation": "Androgenesis: an embryo from the male gamete alone, without fertilisation.\nParthenogenesis: an embryo from the egg without fertilisation.",
+   "source": "Agriculture cluster 2021-22",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-2",
+   "level": "difficult",
+   "body": "At which stage of cell division do chromosomes take the shapes V, L, J, I?",
+   "options": [
+    "Metaphase",
+    "Telophase",
+    "Prophase",
+    "Anaphase"
+   ],
+   "answer": 3,
+   "explanation": "In anaphase the daughter chromosomes move towards the poles, with the centromere in front.\nV: metacentric\nL: sub-metacentric\nJ: acrocentric\nI: telocentric",
+   "source": "কৃষি গুচ্ছ ২০২২-২৩",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-4",
+   "body": "What is the name of the bacterium that causes gonorrhoea?",
+   "options": [
+    "Neisseria gonorrhoeae",
+    "Treponema pallidum",
+    "Treponema gonorrhoeae",
+    "Neisseria palidum"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-4",
+   "body": "Which bacterium helps break down petroleum in the sea?",
+   "options": [
+    "Clostridium butyricum",
+    "Agrobacterium tumefaciens",
+    "Pseudomonas aeruginosa",
+    "Bacillus subtilis"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked",
+   "explanation": "The source PDF printed \"Agrobacterium trillium\"; the correct name is Agrobacterium tumefaciens."
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "Which of the following is not a non-sense (stop) codon?",
+   "options": [
+    "AUG",
+    "UAA",
+    "UAG",
+    "UGA"
+   ],
+   "answer": 0,
+   "explanation": "UAA, UAG and UGA are all stop codons; AUG is the start codon (methionine). The original asked \"which is a non-sense codon?\", which has three answers, so it is asked the other way round here.",
+   "source": "JnU Question Bank 2025-26 (Talukdar Academy), 2024-25 A unit shift 2, page 7, Biology question 2"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-8",
+   "level": "difficult",
+   "body": "What type of tissue is jute fibre?",
+   "options": [
+    "Apical meristem",
+    "Primary xylem tissue",
+    "Secondary xylem tissue",
+    "Secondary phloem tissue"
+   ],
+   "answer": 3,
+   "explanation": "Jute fibre is a bast fibre.\nIt is a fibre of the secondary phloem.",
+   "source": "জগন্নাথ বিশ্ববিদ্যালয় (ক ইউনিট) ২০১৭-১৮, প্রশ্নব্যাংক পৃষ্ঠা ১৯, প্রশ্ন ৯",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-8",
+   "level": "moderate",
+   "body": "The main source of commercial wood is-",
+   "options": [
+    "Phelloderm",
+    "Secondary phloem",
+    "Cork cambium",
+    "Secondary xylem"
+   ],
+   "answer": 3,
+   "explanation": "In secondary growth the cambium forms secondary xylem on its inner side.\nThis builds up as wood.",
+   "source": "Jagannath University (A unit) 2012-13, question bank page 55, question 14",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-8",
+   "body": "What is absent in the structure of a monocot root?",
+   "options": [
+    "Pericycle",
+    "Hypodermis",
+    "Endodermis",
+    "Cortex"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "level": "easy",
+   "body": "Where does the oxygen released during photosynthesis come from?",
+   "options": [
+    "$\\mathrm{CO_2}$",
+    "Water",
+    "Phosphoglyceric acid",
+    "Chlorophyll"
+   ],
+   "answer": 1,
+   "explanation": "Water undergoes photolysis in the light phase.\n$\\mathrm{2H_2O\\to4H^++4e^-+O_2}$",
+   "source": "Agriculture cluster 2020-21",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "What connects glycolysis and the Krebs cycle?",
+   "options": [
+    "Citric acid",
+    "Succinic acid",
+    "Acetyl CoA",
+    "Malic acid"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com",
+   "explanation": "Acetyl CoA made from pyruvic acid enters the Krebs cycle."
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "Which plays an active role in opening the stomata?",
+   "options": [
+    "Potassium ion",
+    "Starch",
+    "Oxaloacetic acid",
+    "Malate ion"
+   ],
+   "answer": 0,
+   "source": "med-mix"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "Which is a C₄ plant?",
+   "options": [
+    "Rice",
+    "Maize",
+    "Wheat",
+    "Potato"
+   ],
+   "answer": 1,
+   "source": "JnU Question Bank (Talukdar Academy), 2016-17 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-10",
+   "body": "The HIV virus mainly attacks which cell?",
+   "options": [
+    "CD8+",
+    "B cells",
+    "Macrophage",
+    "T cell"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-11",
+   "body": "Which hormone controls the calcium level of the blood?",
+   "options": [
+    "Glucagon",
+    "Insulin",
+    "Thyroxine",
+    "Thyrocalcitonin"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-11",
+   "level": "moderate",
+   "body": "Which is a homozygous genotype?",
+   "options": [
+    "RrYy",
+    "RRYY",
+    "rrYy",
+    "RRYy"
+   ],
+   "answer": 1,
+   "explanation": "Homozygous: the two alleles of each pair are the same.\nIn RRYY, both the R pair and the Y pair are the same.",
+   "source": "জগন্নাথ বিশ্ববিদ্যালয় (ক ইউনিট) ২০১১-১২, প্রশ্নব্যাংক পৃষ্ঠা ৬০, প্রশ্ন ৩",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-11",
+   "level": "difficult",
+   "body": "Which of the following genotypes will produce the largest number of types of gametes?",
+   "options": [
+    "aaRr",
+    "AaRr",
+    "AaRR",
+    "Aarr"
+   ],
+   "answer": 1,
+   "explanation": "Types of gametes $=2^n$, where $n$ = number of heterozygous pairs.\nIn AaRr $n=2$, so $2^2=4$ types.\nIn the others $n=1$, so 2 types.",
+   "source": "Agriculture cluster 2021-22",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-2",
+   "body": "Which cells cover the whole of the epidermis of Hydra?",
+   "options": [
+    "Flagellated cells",
+    "Musculo-epithelial cells",
+    "Pseudopodial cells",
+    "Amoeboid cells"
+   ],
+   "answer": 1,
+   "source": "cu-a-2425-01"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-2",
+   "body": "What is the scale of the Rohu fish called?",
+   "options": [
+    "Ctenoid scale",
+    "Placoid scale",
+    "Cycloid scale",
+    "Ganoid scale"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-3",
+   "body": "Which substance from carbohydrate food is stored in the liver?",
+   "options": [
+    "Fructose",
+    "Glycogen",
+    "Sucrose",
+    "Glucose"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-3",
+   "body": "If BMI is more than 25, which category does it fall in?",
+   "options": [
+    "Thin",
+    "Normal weight",
+    "Overweight",
+    "Underweight"
+   ],
+   "answer": 2,
+   "explanation": "Normal BMI: $18.5-24.9$",
+   "source": "cu-a-2425-01"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "level": "difficult",
+   "body": "Not a place where red blood cells are made:",
+   "options": [
+    "Bone marrow",
+    "Heart",
+    "Liver",
+    "Spleen"
+   ],
+   "answer": 1,
+   "explanation": "Red blood cells are made in the liver and spleen in the embryo, and in the bone marrow after birth.\nThe heart only pumps blood.",
+   "source": "জগন্নাথ বিশ্ববিদ্যালয় (ক ইউনিট) ২০১৭-১৮, প্রশ্নব্যাংক পৃষ্ঠা ১৯, প্রশ্ন ১৩",
+   "figure_svg": null,
+   "figure_tikz": null
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "body": "Which metal ion takes part in blood clotting?",
+   "options": [
+    "Ca⁺⁺",
+    "Mg⁺⁺",
+    "Cu⁺⁺",
+    "Fe⁺⁺"
+   ],
+   "answer": 0,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-4",
+   "body": "Which cell makes and secretes heparin?",
+   "options": [
+    "Neutrophil",
+    "Lymphocyte",
+    "Monocyte",
+    "Basophil"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-6",
+   "body": "Through which cycle is urea made in the liver?",
+   "options": [
+    "Carbon cycle",
+    "Ornithine cycle",
+    "Krebs cycle",
+    "Nitrogen cycle"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-7",
+   "body": "The xiphoid process is part of which?",
+   "options": [
+    "Pectoral girdle",
+    "Pelvic girdle",
+    "Sternum",
+    "Vertebral column"
+   ],
+   "answer": 2,
+   "source": "JOYKOLY Publications solution PDF (via exambd.net), cross-checked"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-9",
+   "body": "Which of these is transported from the foetus to the mother's body?",
+   "options": [
+    "Glucose",
+    "Oxygen",
+    "Carbon dioxide",
+    "Lipid"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com",
+   "explanation": "The waste of the foetus (CO$_2$, urea) passes through the placenta into the mother's blood."
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "Which of the following sentences is correct?",
+   "options": [
+    "Can you run as fast as he could?",
+    "Can you run as fast as he runs?",
+    "Can you run as fast as he?",
+    "Can you run as fast as he can?"
+   ],
+   "answer": 3,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "\"I know you.\" The complex form of the sentence is-",
+   "options": [
+    "I know who you were.",
+    "I know who you be.",
+    "I know who you are.",
+    "I know who are you."
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "The term 'Bravo' is-",
+   "options": [
+    "a conjunction",
+    "an interjection",
+    "an adverb",
+    "a preposition"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-1",
+   "body": "\"I have a cow which is red.\" The principal clause in the sentence is-",
+   "options": [
+    "which is red",
+    "cow which is red",
+    "I have a cow",
+    "a cow which is red"
+   ],
+   "answer": 2,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "A prefix containing word is-",
+   "options": [
+    "immoral",
+    "immediate",
+    "immense",
+    "important"
+   ],
+   "answer": 0,
+   "source": "admissiontestbd.com",
+   "explanation": "im + moral; the others are not prefix + root."
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "____ rainfall has raised water levels of rivers across many districts in the southern part of Bangladesh.",
+   "options": [
+    "Episodic",
+    "Sporadic",
+    "Incessant",
+    "Periodic"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2015-16 paper, checked against its answer key"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "The verb of the word 'habit' is-",
+   "options": [
+    "habitual",
+    "habituate",
+    "habitable",
+    "habitat"
+   ],
+   "answer": 1,
+   "source": "admissiontestbd.com"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "Select the correct spelling —",
+   "options": [
+    "Benefficiary",
+    "Beneficery",
+    "Beneficiary",
+    "Beneficiarie"
+   ],
+   "answer": 2,
+   "source": "JnU Question Bank (Talukdar Academy), 2017-18 paper, checked against its answer key"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-2",
+   "body": "Choose the correct verb form of ‘Sad’.",
+   "options": [
+    "Sad",
+    "Sadden",
+    "Sadness",
+    "Sadding"
+   ],
+   "answer": 1,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  },
+  {
+   "subject": "eng",
+   "chapter": "e1-4",
+   "body": "‘If Winter comes, can Spring be far behind?’ Who wrote this?",
+   "options": [
+    "William Blake",
+    "S. T. Coleridge",
+    "Lord Byron",
+    "P. B. Shelley"
+   ],
+   "answer": 3,
+   "source": "JOYKOLY Publications solution PDF (via admissionnotice.com), cross-checked"
+  }
+ ]
+}
