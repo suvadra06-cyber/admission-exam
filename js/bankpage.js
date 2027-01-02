@@ -47,6 +47,7 @@ async function listSets() {
   } });
   let uni = '';
   const list = h('div', { class: 'list' });
+  const fillNote = h('div', { class: 'card notice fill-note hidden' });
   const paint = () => {
     const show = sets.filter(s => !uni || s.uni === uni);
     list.replaceChildren(...(show.length ? show.map(row) : [h('div', { class: 'empty' }, h('p', {}, 'এখনো কোনো প্রশ্নপত্র নেই।'))]));
@@ -95,8 +96,19 @@ async function listSets() {
       for (const s of ruled) { const { error: e } = await sb.from('ex_bank_sets').update({ pattern: s.pattern }).eq('id', s.id); if (e) { toast(errText(e), 'bad'); return; } }
       toast('নিয়ম ঠিক হয়েছে'); location.reload();
     } }, 'নিয়ম ঠিক করুন')) : '',
-  file, tabs, list);
+  fillNote, file, tabs, list);
   paint();
+  // explanations and twins that Disha AI is still writing, and answers it could not match with the key
+  sb.rpc('ex_fill_status').then(({ data: f }) => {
+    if (!f) return;
+    const flags = f.flags || [];
+    if (!f.left && !f.twins && !flags.length) return;
+    fillNote.replaceChildren(
+      f.left || f.twins ? h('div', { class: 'small' }, `Disha AI ব্যাখ্যা লিখছে: ${bnNum(f.left)}টি প্রশ্ন বাকি` + (f.twins ? ` · ${bnNum(f.twins)}টি প্রশ্নপত্রের অন্য ভাষার ভার্সন তৈরি হচ্ছে` : '')) : null,
+      flags.length ? h('details', {}, h('summary', { class: 'small' }, `${bnNum(flags.length)}টি প্রশ্নে উত্তর মেলেনি বা চিত্র লাগবে, দেখে নিন`),
+        ...flags.map(x => h('a', { class: 'small block', href: `bank.html?set=${x.set}` }, `${x.set} · ${bnNum(x.n)} · ${x.note || ''}`))) : null);
+    fillNote.classList.remove('hidden');
+  });
 }
 
 async function bringOld(missing, btn) {

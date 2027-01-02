@@ -1187,3 +1187,4 @@ body.home-v .tiles > .tile:nth-child(6) { animation-delay: .15s; }
 .bank-list .list.fade-in > .session { animation: v8-rise .3s var(--ease) both; }
 .bank-list .list.fade-in > .session:nth-child(2) { animation-delay: .05s; } .bank-list .list.fade-in > .session:nth-child(3) { animation-delay: .1s; }
 @media (prefers-reduced-motion: reduce) { body.home-v .tiles > .tile, .bank-list .list.fade-in > .session { animation: none; } .tile:active, a.card:active, .btn:active { transform: none; } .sheet { transition: none; } }
+.fill-note { display: grid; gap: 6px; } .fill-note .block { display: block; padding: 2px 0; }

@@ -100,7 +100,7 @@ async function rpc(name: string, args: unknown) {
 }
 
 // One AI call, trying the models in order until one answers.
-async function write(key: string, prompt: string, deadline: number) {
+async function write(key: string, prompt: string, deadline: number, schema: unknown = PAPER_SCHEMA, temperature = 0.7) {
   const models = (Deno.env.get('GEMINI_MODEL') || DEFAULT_MODELS).split(',').map((m) => m.trim()).filter(Boolean);
   let last = 'No model answered';
   for (const model of models) {
@@ -117,7 +117,7 @@ async function write(key: string, prompt: string, deadline: number) {
           body: JSON.stringify({
             systemInstruction: { parts: [{ text: BASE_RULES }] },
             contents: [{ role: 'user', parts: [{ text: prompt }] }],
-            generationConfig: { responseMimeType: 'application/json', responseSchema: PAPER_SCHEMA, temperature: 0.7, maxOutputTokens: 16000,
+            generationConfig: { responseMimeType: 'application/json', responseSchema: schema, temperature, maxOutputTokens: 16000,
               ...(think ? { thinkingConfig: { thinkingLevel: think } } : {}) },
           }),
         });
@@ -173,12 +173,95 @@ async function translate(key: string, w: any, deadline: number) {
   return { ok: true, set: w.set, english: true, n, left: saved?.left };
 }
 
+
+// ---- Explanations and twins for the question bank (called with {"job":"fill"}) ----
+const FILL_SCHEMA = {
+  type: 'OBJECT',
+  properties: { items: { type: 'ARRAY', items: { type: 'OBJECT', properties: {
+    k: { type: 'INTEGER' }, agree: { type: 'BOOLEAN' }, figure_needed: { type: 'BOOLEAN' }, note: { type: 'STRING' },
+    bn: { type: 'STRING' }, en: { type: 'STRING' } }, required: ['k', 'agree', 'bn', 'en'] } } },
+  required: ['items'],
+};
+const TWIN_SCHEMA = {
+  type: 'OBJECT',
+  properties: { label: { type: 'STRING' }, items: { type: 'ARRAY', items: { type: 'OBJECT', properties: {
+    k: { type: 'INTEGER' }, q: { type: 'STRING' }, o: { type: 'ARRAY', items: { type: 'STRING' } }, x: { type: 'STRING' } },
+    required: ['k', 'q', 'o', 'x'] } } },
+  required: ['items'],
+};
+const BN = ['ক', 'খ', 'গ', 'ঘ', 'ঙ'], EN = ['A', 'B', 'C', 'D', 'E'];
+const EN_STYLE = 'English solutions use the same note style: "Here," for "এখানে,", "We know," for "আমরা জানি," one step per line, last line "Answer: (B)" with A B C D.';
+
+async function fillExplanations(key: string, w: any, deadline: number) {
+  const items: any[] = w.items || [];
+  if (!items.length) return { idle: true };
+  const list = items.map((q, k) => JSON.stringify({
+    k: k + 1, subject: SUBJ[q.s] || q.s, question: q.q, options: q.o,
+    correct: `${BN[q.a]} / ${EN[q.a]} (index ${q.a}): ${q.o?.[q.a] ?? ''}`,
+    ...(q.tikz ? { figure_tikz: q.tikz } : {}), ...(q.img ? { figure: 'a picture that you cannot see' } : {}),
+    ...(q.x ? { bangla_solution_already_written: q.x } : {}), ...(q.ex ? { english_solution_already_written: q.ex } : {}),
+    ...(q.eq ? { english_question: q.eq, english_options: q.eo } : {}),
+  })).join('\n');
+  const prompt =
+    `Write the solutions of these ${items.length} MCQ questions from Bangladeshi university admission papers. The correct option of each is given from the official key.\n` +
+    'For each question: solve it yourself first. agree = true when your own answer is the given correct option. ' +
+    'If you get another option, set agree = false, put one line in note saying which option you got and why, and leave bn and en empty.\n' +
+    'When agree is true: bn is the solution in Bangla and en is the same solution in English. ' +
+    'If a Bangla solution is already written, return it unchanged as bn and translate it for en; if an English one is already written, return it unchanged as en and translate it for bn. ' +
+    'English-subject questions: both bn and en are in English. Bangla-subject questions: both are in Bangla. ' +
+    'If the question depends on a figure you cannot see and cannot be solved from its words, set figure_needed = true, agree = true, and leave bn and en empty.\n' +
+    `${EN_STYLE}\nKeep each solution short: math in 3 to 8 lines, theory in 1 or 2 lines with the reason.\n\nQuestions (one JSON per line):\n${list}`;
+  const out = await write(key, prompt, deadline, FILL_SCHEMA, 0.2);
+  const got = new Map<number, any>((out?.items || []).map((r: any) => [Number(r.k), r]));
+  const save = items.map((q, k) => {
+    const r = got.get(k + 1);
+    if (!r) return null;
+    if (r.figure_needed && !r.bn) return { id: q.id, agree: false, flag: 'figure', note: 'needs the figure' };
+    if (r.agree === false) return { id: q.id, agree: false, flag: 'answer', note: firm(String(r.note || '')).slice(0, 400) };
+    return { id: q.id, en_id: q.en_id, agree: true, bn: firm(String(r.bn || '')), en: firm(String(r.en || '')) };
+  }).filter(Boolean);
+  const saved = await rpc('ex_fill_save', { p: { mode: 'x', items: save } });
+  return { ok: true, set: w.set, asked: items.length, ...saved };
+}
+
+async function makeTwin(key: string, w: any, deadline: number) {
+  const items: any[] = w.items || [];
+  const toEn = w.lang === 'en';
+  const list = items.map((q, k) => JSON.stringify({ k: k + 1, subject: q.s, question: q.q, options: q.o, solution: q.x || '' })).join('\n');
+  const prompt =
+    (toEn
+      ? 'Translate these Bangla MCQ questions of a Bangladeshi university admission paper into English, for students who studied HSC in the English version. Use the standard terms of the HSC English-version textbooks.\n'
+      : 'Translate these English MCQ questions of a Bangladeshi university admission paper into Bangla, for students who studied HSC in the Bangla version. Use the standard terms of the HSC Bangla textbooks, and Bangla digits in words.\n') +
+    'Rules: translate the question, every option and the solution; keep the order of options; keep every number, unit and LaTeX formula exactly as written; never solve again or change which option is right; options carry no labels. ' +
+    (toEn ? EN_STYLE : 'Bangla solutions: "এখানে,", "আমরা জানি," one step per line, last line "উত্তর: (খ)" with ক খ গ ঘ.') + ' ' +
+    'English-subject and Bangla-subject questions stay in their own language: copy them as they are.' +
+    (w.need_label ? ` Also translate the paper's name into label: "${w.label}".` : '') +
+    `\n\nQuestions (one JSON per line):\n${list}`;
+  const out = await write(key, prompt, deadline, TWIN_SCHEMA, 0.2);
+  const got = new Map<number, any>((out?.items || []).map((r: any) => [Number(r.k), r]));
+  const save = items.map((q, k) => {
+    if (q.s === 'eng' || q.s === 'ban') return { n: q.n, q: q.q, o: q.o, x: q.x || '' };
+    const r = got.get(k + 1);
+    const o = (Array.isArray(r?.o) ? r.o : []).map((x: any) => String(x).replace(/^\s*[A-Eকখগঘঙ][).]\s*/, '').trim());
+    if (!r?.q || o.length !== (q.o || []).length || !o.every(Boolean)) return null;
+    return { n: q.n, q: String(r.q).slice(0, 4000), o, x: String(r.x || '').slice(0, 2500) };
+  }).filter(Boolean);
+  const saved = await rpc('ex_fill_save', { p: { mode: 'twin', src: w.src, dst: w.dst, label: w.need_label ? String(out?.label || '').trim() : '', items: save } });
+  return { ok: true, twin: w.dst, asked: items.length, ...saved };
+}
+
 Deno.serve(async (req) => {
   if (req.method !== 'POST') return json({ error: 'Use POST' }, 405);
   const deadline = Date.now() + BUDGET_MS;
   try {
     const key = Deno.env.get('GEMINI_API_KEY');
     if (!key) return json({ error: 'No AI key' }, 503);
+    const body = await req.json().catch(() => ({}));
+    if (body?.job === 'fill') {
+      const f = await rpc('ex_fill_claim', {});
+      if (!f) return json({ idle: true });
+      return json(f.mode === 'twin' ? await makeTwin(key, f, deadline) : await fillExplanations(key, f, deadline));
+    }
     const w = await rpc('ex_mt_claim', {});
     if (!w) return json({ idle: true });
     if (w.mode === 'tr') return json(await translate(key, w, deadline));
