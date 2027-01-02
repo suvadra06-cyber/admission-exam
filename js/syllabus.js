@@ -57,8 +57,9 @@ export const UNIS = {
   ju: { name: 'জাহাঙ্গীরনগর বিশ্ববিদ্যালয়', short: 'JU', session: 'A ইউনিট', subj: { phy: 22, chem: 22, math: 22, ban: 3, eng: 3, ict: 8 }, mark: 1, neg: 0.2, min: 55, of: 80 },
   sust: { name: 'শাহজালাল বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়', short: 'SUST', subj: { phy: 25, chem: 25, math: 25, eng: 10 }, mark: 1, neg: 0.25, min: 90, of: 85 },
   agri: { name: 'কৃষি বিশ্ববিদ্যালয় (গুচ্ছ)', short: 'কৃষি', session: '২০২৫-২৬', subj: { eng: 10, bio: 30, phy: 20, chem: 20, math: 20 }, mark: 1, neg: 0.25, min: 60, of: 100 },
-  // held: this session's real exam is over, so its model tests leave For you and the Exams tab (the papers stay in the bank)
-  jnu: { name: 'জগন্নাথ বিশ্ববিদ্যালয়', short: 'JnU', session: 'A ইউনিট ২০২৬-২৭', held: true, subj: { phy: 32, chem: 32, math: 32, bio: 32 }, pick: ['math', 'bio'], mark: 0.75, neg: 0.25, min: 60, of: 96 },
+  // held: this session's real exam is over, so exams and model tests put up before this day leave For you and the Exams tab
+  // (papers stay in the bank; anything new put up after the day still shows)
+  jnu: { name: 'জগন্নাথ বিশ্ববিদ্যালয়', short: 'JnU', session: 'A ইউনিট ২০২৬-২৭', held: '2027-01-02', subj: { phy: 32, chem: 32, math: 32, bio: 32 }, pick: ['math', 'bio'], mark: 0.75, neg: 0.25, min: 60, of: 96 },
 };
 // Exam tracks: each target exam's pattern from its 2026-27 circular, so a student can sit a full mock in that exact
 // format, drawn from the whole question bank (English papers first). uses: copy the pattern from UNIS.

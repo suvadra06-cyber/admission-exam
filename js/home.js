@@ -137,8 +137,8 @@ async function main() {
   const doneSet = {}; for (const p of practice) if (p.set_id) doneSet[p.set_id.replace(/-en$/, '')] = p;   // the latest try of each test
   const wantEn = preferEn(practice);
   const cards = [];
-  for (const e of exams) cards.push({ at: e.published_at || e.created_at, open: e.status === 'published', el: examCard(e, byExam[e.id], fmt) });
-  for (const m of modelTests(sets).filter(m => !UNIS[m.uni]?.held)) cards.push({ at: m.at, open: true, el: mtCard(m, wantEn, doneSet[m.id]) });
+  for (const e of exams.filter(e => !over(examUni(e), e.published_at || e.created_at))) cards.push({ at: e.published_at || e.created_at, open: e.status === 'published', el: examCard(e, byExam[e.id], fmt) });
+  for (const m of modelTests(sets).filter(m => !over(m.uni, m.at))) cards.push({ at: m.at, open: true, el: mtCard(m, wantEn, doneSet[m.id]) });
   cards.sort((a, b) => (b.open - a.open) || (new Date(b.at) - new Date(a.at)));
   if (!cards.length) grid.append(h('div', { class: 'empty' }, h('p', {}, 'এখন কোনো পরীক্ষা খোলা নেই।')));
   const SHOW = 8;
@@ -164,6 +164,9 @@ function modelTests(sets) {
   }
   return Object.values(by).filter(m => m.bn || m.en);
 }
+// the real exam of this university is over and this test was put up before that (UNIS.held)
+const over = (uni, at) => !!UNIS[uni]?.held && (!at || new Date(at) < new Date(UNIS[uni].held));
+const examUni = e => (e.format_id || '').split('_')[0];
 function uniShort(k) { return UNIS[k]?.short || (k || '').toUpperCase(); }
 function dayText(t) { return t ? new Date(t).toLocaleDateString('bn-BD', { day: 'numeric', month: 'short' }) : ''; }
 function mtCard(m, wantEn, done) {
@@ -273,7 +276,7 @@ async function suggestions(box, exams, byExam, progressP, setsP) {
       why: `শেষ ${bnNum(last.length)}টি পরীক্ষার গড় থেকে${trend > 0.03 ? ', বাড়ছে' : trend < -0.03 ? ', কমছে' : ''}` });
   }
   // 2. the newest model tests they haven't sat (their university first)
-  const mts = modelTests(sets).filter(m => !done.has(m.id) && !UNIS[m.uni]?.held).sort((a, b) => ((b.uni === mu) - (a.uni === mu)) || (new Date(b.at) - new Date(a.at)));
+  const mts = modelTests(sets).filter(m => !done.has(m.id) && !over(m.uni, m.at)).sort((a, b) => ((b.uni === mu) - (a.uni === mu)) || (new Date(b.at) - new Date(a.at)));
   for (const m of mts.slice(0, practice.length ? 1 : 2)) {
     const s = (wantEn ? m.en : m.bn) || m.en || m.bn;
     items.push({ href: `practice.html?set=${encodeURIComponent(s.id)}`, tag: m.ai ? 'Disha AI' : 'নতুন মডেল টেস্ট', title: `${uniShort(m.uni)}: ${s.label}`, why: `${dayText(m.at)} প্রকাশিত, এখনো দেননি` });
@@ -295,7 +298,7 @@ async function suggestions(box, exams, byExam, progressP, setsP) {
   // 6. the mistake notebook (wrong and skipped questions)
   if ((prog?.mistakes || 0) >= 5) items.push({ href: 'practice.html?mode=mistakes', tag: 'ভুলের খাতা', title: `${bnNum(prog.mistakes)}টি প্রশ্ন আবার`, why: 'ভুল ও বাদ দেওয়া প্রশ্ন' });
   // 7. teacher exams they haven't sat
-  for (const e of (exams || []).filter(e => !byExam[e.id] && e.status === 'published').slice(0, 2))
+  for (const e of (exams || []).filter(e => !byExam[e.id] && e.status === 'published' && !over(examUni(e), e.published_at || e.created_at)).slice(0, 2))
     items.push({ href: e.visibility !== 'public' ? `join.html?c=${e.share_code}` : `exam.html?id=${e.id}`, tag: e.live ? 'লাইভ' : 'পরীক্ষা', title: e.title, why: 'নতুন পরীক্ষা, এখনো দেননি' });
   if (!practice.length) items.push({ href: 'practice.html?mode=chapter', tag: 'অধ্যায়ভিত্তিক', title: 'একটি অধ্যায় দিয়ে শুরু করুন', why: 'ফল দেখে পরের পরামর্শ আসবে' });
 
