@@ -1,9 +1,10 @@
 import { sb, configured, $, $$, h, getUser, getProfile, renderTopbar, etaClock, signIn, googleIcon, notConfiguredBox,
-  fmtMarks, toast, errText, labelsFor, qparam, isAdmin, isExaminer, moreMenu, bnNum, ask, sheet, rawError, fit, setLabel, liveNow, pageFailed } from './common.js';
+  fmtMarks, toast, errText, labelsFor, qparam, isAdmin, isExaminer, moreMenu, bnNum, ask, sheet, rawError, fit, setLabel, liveNow, pageFailed, PREVIEW, track, icon } from './common.js';
 import { parseQuestions, assignByCount, toAsciiDigits } from './parser.js';
 import { aiCard, callHelper, canvasToJpeg, svgToPng, drawFigure, boxToPx, questionCanvas } from './aihelper.js';
 import { setMath, hasMath } from './math.js';
-import { shareCard, resultsDash, questionLab, joinLink, linkSheet } from './examiner.js';
+import { shareCard, resultsDash, questionLab, joinLink, linkSheet, subjOf } from './examiner.js';
+import { bankQuestions, inEnglish } from './bank.js';
 
 const app = $('#app');
 const me = { profile: null };
@@ -57,7 +58,8 @@ async function listView() {
 
   const communities = (await sb.from('ex_communities').select('id, name').order('name')).data || [];
   const newExam = (lab, community = '') => {
-    let picked = formats?.[0];
+    const fmts = (formats || []).filter(f => PREVIEW || !String(f.id).endsWith('_nk'));   // the 11 new templates show in the new look first
+    let picked = fmts[0];
     const title = h('input', { type: 'text', placeholder: 'পরীক্ষার নাম' });
     let vis = community ? 'community' : 'private';
     const comm = h('select', { class: community ? '' : 'hidden', 'aria-label': 'কমিউনিটি' }, ...communities.map(c => h('option', { value: c.id, selected: c.id === community }, c.name)));
@@ -76,7 +78,7 @@ async function listView() {
       location.href = `admin.html?exam=${data.id}${lab ? '&add=lab' : ''}`;
     } }, 'তৈরি করুন');
     sheet(h('div', { class: 'stack' }, h('h3', {}, 'নতুন পরীক্ষা'),
-      h('div', { class: 'fmt-grid' }, ...(formats || []).map((f, i) => h('label', { class: 'fmt-card' },
+      h('div', { class: 'fmt-grid' }, ...fmts.map((f, i) => h('label', { class: 'fmt-card' },
         h('input', { type: 'radio', name: 'fmt', checked: i === 0, onchange: () => { picked = f; neg.set(Number(f.marks_wrong)); } }),
         h('span', {}, h('b', {}, f.name_bn || f.name),
           h('span', { class: 'small muted' }, `${bnNum((f.sections || []).filter(x => !x.group).reduce((n, x) => n + x.count, 0) + Object.entries(f.pick_groups || {}).reduce((n, [g, k]) => n + k * ((f.sections || []).find(x => x.group === g)?.count || 0), 0))} MCQ · ${bnNum(f.duration_min)} মিনিট`))))),
@@ -667,7 +669,10 @@ function renderCounts() {
   box.innerHTML = '';
   const chips = ed.exam.sections.map(s => {
     const n = ed.qs.filter(q => q.section_key === s.key && q._keep !== false).length;
-    return h('span', { class: `badge ${n === s.count ? '' : 'warn'}` }, `${s.name_bn || s.name} ${bnNum(n)}/${bnNum(s.count)}`);
+    const text = `${s.name_bn || s.name} ${bnNum(n)}/${bnNum(s.count)}`;
+    if (!PREVIEW) return h('span', { class: `badge ${n === s.count ? '' : 'warn'}` }, text);
+    return h('button', { class: `badge chipbtn ${n === s.count ? '' : 'warn'}${ed.sec === s.key ? ' on' : ''}`, 'aria-pressed': String(ed.sec === s.key), title: 'শুধু এই বিভাগ দেখান',
+      onclick: () => { ed.sec = ed.sec === s.key ? null : s.key; renderCounts(); renderQuestionsNow(); } }, text);
   });
   settleFaults();
   const kept = ed.qs.filter(q => q._keep !== false);
@@ -932,9 +937,12 @@ function renderQuestionsNow() {
   for (const q of ed.qs) {
     if (ed.show === 'faulty' && !q._faults?.length) continue;
     if (ed.show === 'fixed' && !q._justFixed) continue;
+    if (PREVIEW && ed.sec && q.section_key !== ed.sec) continue;
     const dirty = () => { q.saved = false; $('#saveall')?.classList.add('pulse'); };
     const img = q._preview || q.image_url;
     const warn = (q.warnings || []).filter(w => !(w === 'no answer' && q.correct != null));
+    // new look: a short row per question; tap it to edit. Questions that need a look stay open.
+    if (PREVIEW && !q._open && !q._busy && !q._faults?.length && !q._flash && !warn.length) { box.append(compactRow(q, L, img)); continue; }
     const radioName = `c_${q.id}`;
     const badge = CHECK_BADGE[q._check];
     const card = h('div', { class: `edq${warn.length ? ' has-warn' : ''}${q._keep === false ? ' dropped' : ''}${q._flash ? ' flash' : ''}${q._busy ? ' busy' : ''}${q._faults?.length ? ' faulty' : ''}`, id: `edq-${q.id}` },
@@ -948,7 +956,8 @@ function renderQuestionsNow() {
         ORIGIN[q.origin] ? h('span', { class: `badge ${q.origin === 'ai' ? 'ai' : 'gray'}` }, q.origin === 'bank' && q.source ? q.source : ORIGIN[q.origin]) : null,
         badge ? h('span', { class: `badge ${badge[0]}` }, badge[1]) : null,
         warn.length ? h('span', { class: 'warnline' }, warn.map(w => WARN_BN[w] || w).join(', ')) : null,
-        h('div', { class: 'spacer' })),
+        h('div', { class: 'spacer' }),
+        PREVIEW && q._open ? h('button', { class: 'btn ghost small', onclick: () => { q._open = false; renderQuestionsNow(); } }, 'ছোট করুন') : null),
       q._busy ? h('div', { class: 'busyline' }, h('span', { class: 'spin' }), 'কাজ চলছে…') : null,
       q._faults?.length ? h('div', { class: 'faultnote' }, h('b', {}, 'ত্রুটি: '), q._faults.join(' · '),
         q._aiAnswer != null && q._aiAnswer !== q.correct ? h('button', { class: 'btn small', onclick: () => { q.correct = q._aiAnswer; q._faults = q._faults.filter(f => !/উত্তর/.test(f)); if (!q._faults.length) q._faults = null; dirty(); renderCounts(); renderQuestions(); } }, `${L[q._aiAnswer]} বসান`) : null) : null,
@@ -998,6 +1007,47 @@ function renderQuestionsNow() {
     el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
     setTimeout(() => el?.classList.remove('flash'), 2500);
   }
+}
+
+// One short row for a question in the editor (new look). Tap to open the full editor; Swap puts in another bank
+// question of the same subject that the paper doesn't have yet.
+function compactRow(q, L, img) {
+  const sec = ed.exam.sections.find(s => s.key === q.section_key);
+  const body = h('div', { class: 'edr-body' });
+  setMath(body, (q.body || '').replace(/\s+/g, ' ').slice(0, 260) || '(প্রশ্ন নেই)');
+  const open = () => { q._open = true; renderQuestionsNow(); setTimeout(() => $(`#edq-${q.id}`)?.scrollIntoView({ block: 'nearest' }), 0); };
+  const swap = h('button', { class: 'btn ghost small', title: 'ব্যাংক থেকে আরেকটি প্রশ্ন', onclick: async ev => {
+    ev.stopPropagation(); swap.disabled = true;
+    try { await swapQuestion(q); } catch (e) { toast(errText(e), 'bad'); }
+    swap.disabled = false;
+  } }, icon('rotate'), h('span', {}, 'বদলান'));
+  return h('div', { class: `edr${q._keep === false ? ' dropped' : ''}`, id: `edq-${q.id}`, role: 'button', tabindex: 0, onclick: open,
+    onkeydown: ev => { if (ev.key === 'Enter') open(); } },
+    h('span', { class: 'edr-n' }, bnNum(q.number)),
+    h('div', { class: 'edr-main' },
+      h('div', { class: 'edr-meta small muted' }, sec?.name_bn || sec?.name || '', q.saved ? '' : ' · সেভ হয়নি', img ? ' · ছবি' : '',
+        q.origin === 'ai' ? ' · AI' : q.origin === 'bank' ? ' · ব্যাংক' : ''),
+      body),
+    h('span', { class: `edr-key${q.correct == null && q.qtype !== 'written' ? ' none' : ''}` }, q.qtype === 'written' ? 'লিখিত' : q.correct == null ? '?' : L[q.correct]),
+    q.qtype === 'written' ? null : swap);
+}
+
+async function swapQuestion(q) {
+  const sec = ed.exam.sections.find(s => s.key === q.section_key) || {};
+  const subj = subjOf(sec);
+  if (!subj) { toast('এই বিভাগের জন্য ব্যাংকে প্রশ্ন নেই।', 'bad'); return; }
+  const used = new Set(ed.qs.map(x => (x.body || '').trim()));
+  const pool = (await bankQuestions()).filter(b => b.s === subj && !used.has(b.q.trim()));
+  for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+  let pick = pool[0];
+  if (ed.exam.option_labels === 'en' && subj !== 'eng') pick = (await inEnglish(pool.slice(0, 12))).find(b => b.en);
+  if (!pick) { toast('ব্যাংকে এই বিষয়ের আর নতুন প্রশ্ন নেই।', 'bad'); return; }
+  Object.assign(q, { body: pick.q, options: fit(pick.o), correct: Number.isInteger(pick.a) ? pick.a : null, explanation: pick.x || '', origin: 'bank', source: null,
+    image_url: pick.img || null, body_as_image: false, _blob: pick.svg ? await svgToPng(pick.svg) : null, warnings: [], _faults: null, saved: false });
+  q._preview = q._blob ? URL.createObjectURL(q._blob) : null;
+  track('lab:swap');
+  $('#saveall')?.classList.add('pulse');
+  renderCounts(); renderQuestionsNow();
 }
 
 // Go back to the drawing after another picture was put in its place. A cut of the page is never offered.

@@ -1,5 +1,7 @@
 import { sb, configured, $, h, getUser, getProfile, renderTopbar, signIn, googleIcon, notConfiguredBox, fmtMarks, toast, errText,
-  isExaminer, isAdmin, logoMark, themeButton, icon, bnNum, codeFrom, qparam, APP_VERSION, activityRow, startChoice, liveNow, pageFailed } from './common.js';
+  isExaminer, isAdmin, logoMark, themeButton, icon, bnNum, codeFrom, qparam, APP_VERSION, activityRow, startChoice, liveNow, pageFailed, PREVIEW, track } from './common.js';
+import { preferEn, modelTests, over, examUni, uniShort, dayText, mtCard, examCard } from './examcards.js';
+import { feedbackCard } from './feedback.js';
 import { bankSets } from './bank.js';
 import { pushCard } from './push.js';
 import { UNIS, CHAPTER_NAME, CHAPTERS, SUBJECTS } from './syllabus.js';
@@ -78,6 +80,7 @@ async function main() {
   const peek = profile?.role === 'owner' && qparam('view') === 'student';
   if (isExaminer(profile) && !peek) return teacherHome(user, profile, first);
   if (peek) app.append(h('div', { class: 'card notice' }, 'আপনি শিক্ষার্থীর চোখে হোম দেখছেন। ', h('a', { href: 'index.html' }, 'নিজের হোমে ফিরুন')));
+  if (PREVIEW) return homePreview(user, profile, first);
   // A plain home: a greeting line, six shortcuts, then four tabs (for you, exams, drills, challenges). No hero block.
   document.body.classList.add('home-s');
   const streak = h('a', { class: 'streak hidden', href: 'me.html' }, icon('flame'), h('b', {}));
@@ -149,60 +152,6 @@ async function main() {
   }
 }
 
-// English Version first for everyone (the owner's choice, Dec 31); the Bangla paper stays one tap away on each card.
-function preferEn() { return true; }
-// Model tests: Disha AI's (othoi-mt-…) and the ones we post (final / model test papers). A Bangla paper and its English twin are one test.
-function modelTests(sets) {
-  const isMt = s => /^othoi-mt-/.test(s.id) || /(^|-)(final|model|mt)(-|$)/.test(s.id) || /মডেল টেস্ট|model test/i.test(s.label || '');
-  const by = {};
-  for (const s of sets) {
-    if (!isMt(s) || s.pattern?.hide) continue;
-    const base = s.id.replace(/-en$/, ''), en = /-en$/.test(s.id) || s.pattern?.lang === 'en';
-    const m = by[base] ||= { id: base, uni: s.uni, ai: s.origin === 'ai', at: s.created_at };
-    m[en ? 'en' : 'bn'] = s;
-    if (s.created_at && (!m.at || s.created_at < m.at)) m.at = s.created_at;
-  }
-  return Object.values(by).filter(m => m.bn || m.en);
-}
-// the real exam of this university is over and this test was put up before that (UNIS.held)
-const over = (uni, at) => !!UNIS[uni]?.held && (!at || new Date(at) < new Date(UNIS[uni].held));
-const examUni = e => (e.format_id || '').split('_')[0];
-function uniShort(k) { return UNIS[k]?.short || (k || '').toUpperCase(); }
-function dayText(t) { return t ? new Date(t).toLocaleDateString('bn-BD', { day: 'numeric', month: 'short' }) : ''; }
-function mtCard(m, wantEn, done) {
-  // one start button; a tap shows English Version and Bangla Version, the same colour until one is tapped
-  const url = t => `practice.html?set=${encodeURIComponent(t.id)}&go=1`;
-  const main = m.en || m.bn;
-  return h('div', { class: 'card exam-card' },
-    h('div', {}, h('span', { class: 'badge' }, uniShort(m.uni)), h('span', { class: `badge ${m.ai ? 'live' : ''}` }, m.ai ? 'Disha AI' : 'মডেল টেস্ট')),
-    h('h3', {}, /^Disha AI/.test(main.label) ? `${uniShort(m.uni)} ${main.label}` : (m.bn || main).label.replace(/\s*\(English\)$/, '')),
-    h('div', { class: 'facts' }, m.at ? h('span', { class: 'badge' }, dayText(m.at)) : null,
-      done ? h('a', { class: 'badge gray', href: 'me.html' }, `ফল: ${bnNum(fmtMarks(done.score))}/${bnNum(fmtMarks(done.full_marks))}`) : null),
-    h('div', { class: 'actions' }, startChoice(m.en && m.bn ? [{ label: 'ইংরেজি ভার্সন', href: url(m.en) }, { label: 'বাংলা ভার্সন', href: url(m.bn) }] : [{ href: url(main) }], { label: done ? 'আবার দিন' : 'শুরু করুন' })));
-}
-
-function examCard(e, a, fmt) {
-  const total = (e.sections || []).filter(s => !s.group).reduce((n, s) => n + s.count, 0)
-    + Object.entries(e.pick_groups || {}).reduce((n, [g, k]) => n + (e.sections.filter(s => s.group === g).slice(0, k).reduce((m, s) => m + s.count, 0)), 0);
-  const href = e.visibility !== 'public' ? `join.html?c=${e.share_code}` : `exam.html?id=${e.id}`;
-  let action;
-  if (a && a.finished_at) action = h('a', { class: 'btn ghost', href: `result.html?attempt=${a.id}` }, `ফল: ${bnNum(fmtMarks(a.score))}`);
-  else if (a) action = h('a', { class: 'btn', href }, 'চালিয়ে যান');
-  else if (e.status === 'published') action = h('a', { class: 'btn', href }, 'শুরু করুন');
-  else action = h('span', { class: 'badge gray' }, 'বন্ধ');
-  return h('div', { class: 'card exam-card' },
-    h('div', {}, e.format_id && fmt[e.format_id] ? h('span', { class: 'badge' }, fmt[e.format_id].name_bn || fmt[e.format_id].name) : null,
-      e.live ? h('span', { class: 'badge live' }, 'লাইভ') : null, e.visibility === 'community' ? h('span', { class: 'badge gray' }, 'কমিউনিটি') : null,
-      e.visibility === 'private' ? h('span', { class: 'badge gray' }, 'প্রাইভেট') : null),
-    h('h3', {}, e.title),
-    h('div', { class: 'facts' },
-      h('span', { class: 'badge' }, `${bnNum(total)} প্রশ্ন`),
-      h('span', { class: 'badge' }, `${bnNum(e.duration_min)} মিনিট`),
-      h('span', { class: 'badge' }, `+${bnNum(fmtMarks(e.marks_correct))} / −${bnNum(fmtMarks(e.marks_wrong))}`)),
-    e.live && e.starts_at ? h('div', { class: 'live-at' }, icon('clock'), new Date(e.starts_at).toLocaleString('bn-BD', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })) : null,
-    h('div', { class: 'actions' }, action));
-}
-
 // Accuracy by chapter from the student's practice (right, wrong, skipped), used by the For You tab and the Drill tab.
 function chapterStats(practice) {
   const sum = {};
@@ -255,6 +204,12 @@ async function challenges(box) {
 // their weakest chapters as one-tap drills, the newest question bank of that university they haven't done,
 // a full model test in the real pattern, the mistake notebook, and teacher exams they haven't sat.
 async function suggestions(box, exams, byExam, progressP, setsP) {
+  const items = await suggestItems(exams, byExam, progressP, setsP);
+  if (!items.length) { box.replaceChildren(); return; }
+  box.replaceChildren(h('div', { class: 'sugg-grid' }, ...items.slice(0, 7).map(it => h('a', { class: 'card sugg', href: it.href },
+      h('span', { class: 'badge' }, it.tag), h('b', {}, it.title), it.why ? h('small', { class: 'muted' }, it.why) : null))));
+}
+async function suggestItems(exams, byExam, progressP, setsP) {
   const [sets, prog] = await Promise.all([setsP, progressP]);
   const practice = prog?.practice || [];
   const done = new Set(practice.map(p => p.set_id).filter(Boolean).map(id => id.replace(/-en$/, '')));
@@ -302,9 +257,56 @@ async function suggestions(box, exams, byExam, progressP, setsP) {
     items.push({ href: e.visibility !== 'public' ? `join.html?c=${e.share_code}` : `exam.html?id=${e.id}`, tag: e.live ? 'লাইভ' : 'পরীক্ষা', title: e.title, why: 'নতুন পরীক্ষা, এখনো দেননি' });
   if (!practice.length) items.push({ href: 'practice.html?mode=chapter', tag: 'অধ্যায়ভিত্তিক', title: 'একটি অধ্যায় দিয়ে শুরু করুন', why: 'ফল দেখে পরের পরামর্শ আসবে' });
 
-  if (!items.length) { box.replaceChildren(); return; }
-  box.replaceChildren(h('div', { class: 'sugg-grid' }, ...items.slice(0, 7).map(it => h('a', { class: 'card sugg', href: it.href },
-      h('span', { class: 'badge' }, it.tag), h('b', {}, it.title), it.why ? h('small', { class: 'muted' }, it.why) : null))));
+  return items;
+}
+
+// ---------------------------------------------------------------- the new home (preview)
+// One column that reads top to bottom: hello, what to do next, where the exams are, the rest of the suggestions,
+// challenges, then the two cards that can be closed. Practice tools live on the Practice tab only, exams on the Exams tab.
+async function homePreview(user, profile, first) {
+  document.body.classList.add('home-s', 'home-p');
+  track('home');
+  const streak = h('a', { class: 'streak hidden', href: 'me.html' }, icon('flame'), h('b', {}));
+  const hour = new Date().getHours(), greet = hour < 12 ? 'সুপ্রভাত' : hour < 17 ? 'শুভ দুপুর' : hour < 20 ? 'শুভ সন্ধ্যা' : 'শুভ রাত্রি';
+  app.append(h('div', { class: 'home-hello' }, h('div', {}, h('div', { class: 'small muted' }, greet), h('h1', {}, first ? `হ্যালো, ${first}` : 'হ্যালো')), streak));
+  const progressP = sb.rpc('ex_my_progress').then(({ data }) => data, () => null);
+  progressP.then(data => { if (data?.streak) { streak.lastChild.textContent = `${bnNum(data.streak)} দিন`; streak.classList.remove('hidden'); } });
+  await notices();
+  if (profile?.suspended) return;
+
+  const nextBox = h('div', { class: 'next-slot' }, h('div', { class: 'card next-up skel' }));
+  const examsLink = h('a', { class: 'card exams-strip', href: 'exams.html' }, h('span', { class: 'ti' }, icon('grid')),
+    h('span', { class: 'grow' }, h('b', {}, 'পরীক্ষা'), h('small', { class: 'muted' }, 'লাইভ পরীক্ষা, মডেল টেস্ট আর কোড দিয়ে জয়েন')), h('span', { class: 'n' }), icon('next'));
+  const forYou = h('div', {}), chal = h('div', {}), pushSlot = h('div', {});
+  app.append(nextBox, examsLink, forYou, chal, pushSlot);
+  pushCard().then(c => { if (c) pushSlot.replaceWith(c); }, () => {});
+  const fb = feedbackCard(); if (fb) app.append(fb);
+
+  const [{ data: exams }, { data: attempts }] = await Promise.all([
+    sb.from('ex_exams').select('*').in('status', ['published', 'closed']).order('published_at', { ascending: false }),
+    sb.from('ex_attempts').select('id, exam_id, finished_at, deadline, score').eq('user_id', user.id),
+  ]);
+  const byExam = Object.fromEntries((attempts || []).map(a => [a.exam_id, a]));
+  const setsP = bankSets().catch(() => []);
+  const [sets, items] = await Promise.all([setsP, suggestItems(exams || [], byExam, progressP, setsP).catch(() => [])]);
+
+  const openN = (exams || []).filter(e => e.status === 'published' && !byExam[e.id] && !over(examUni(e), e.published_at || e.created_at)).length
+    + modelTests(sets).filter(m => !over(m.uni, m.at)).length;
+  if (openN) examsLink.querySelector('.n').replaceChildren(h('span', { class: 'badge' }, `${bnNum(openN)}টি খোলা`));
+
+  // the first suggestion, big, with one button
+  const top = items.find(it => it.tag !== 'পূর্বাভাস') || null, rest = items.filter(it => it !== top);
+  nextBox.replaceChildren(top ? h('a', { class: 'card next-up', href: top.href },
+    h('div', { class: 'small muted' }, 'এরপর যা দেবেন'), h('span', { class: 'badge' }, top.tag), h('h2', {}, top.title), top.why ? h('p', { class: 'small muted' }, top.why) : null,
+    h('span', { class: 'btn' }, icon('play'), h('span', {}, 'শুরু করুন'))) : null);
+  if (rest.length) forYou.replaceChildren(h('div', { class: 'sec-h' }, h('h2', {}, 'আপনার জন্য')),
+    h('div', { class: 'card list-card' }, ...rest.slice(0, 5).map(it => h('a', { class: 'list-row', href: it.href },
+      h('span', { class: 'grow' }, h('span', { class: 'badge' }, it.tag), h('b', {}, it.title), it.why ? h('small', { class: 'muted' }, it.why) : null), icon('next')))));
+
+  const { data: cl } = await sb.rpc('ex_my_challenges').then(r => r, () => ({ data: [] }));
+  if (cl?.length) chal.replaceChildren(h('div', { class: 'sec-h' }, h('h2', {}, 'চ্যালেঞ্জ')),
+    h('div', { class: 'card list-card' }, ...cl.slice(0, 3).map(c => h('a', { class: 'list-row', href: `practice.html?challenge=${c.id}` },
+      h('span', { class: 'grow' }, h('b', {}, c.title || ''), h('small', { class: 'muted' }, `${c.mine ? 'আপনি দিয়েছেন' : `${c.host} দিয়েছে`} · ${bnNum(c.people)} জন · ${dayText(c.created_at)}`)), icon('next')))));
 }
 
 // ---------------------------------------------------------------- teacher's home

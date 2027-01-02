@@ -660,7 +660,7 @@ Deno.serve(async (req) => {
         ask.map((w: any) => `${SUBJ[w.s]}: exactly ${w.n} questions, spread over these chapters (put the chapter code in ch): ` +
           w.chapters.map((c: any) => `${c.code} ${c.name}`).join('; ')).join('\n') +
         `\n\nReal past questions from this test, to show the level and style only (never copy or lightly change them):\n${examples || '(none)'}\n\n` +
-        'Rules: write every question fresh, in Bangla, like the real test: short stems, mostly numerical problems and key concepts that the real test asks every year. ' +
+        `Rules: write every question fresh, ${body.lang === 'en' ? 'in English (stems, options and explanations all in English)' : 'in Bangla'}, like the real test: short stems, mostly numerical problems and key concepts that the real test asks every year. ` +
         'Exactly 4 options each, all of the same kind, only one correct; wrong options are the mistakes students really make. ' +
         'Solve each question yourself before writing it, and check that the answer index points to the right option. Use only values that give clean answers. ' +
         'No question needs a figure. No two questions test the same thing. s is phy, chem, math or bio. ' +

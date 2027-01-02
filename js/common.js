@@ -4,7 +4,35 @@ import { pushRow, pushResync, pushForget, installNudge, installNow, standalone }
 import { lang, setLang, startEnglish } from './lang.js';
 export { lang };
 startEnglish();
-export const APP_VERSION = '9.0.14';   // shown beside the name, so anyone can see which version the phone runs
+export const APP_VERSION = '9.1.0';   // shown beside the name, so anyone can see which version the phone runs
+
+// The new look is tried first behind a switch: ?preview=1 turns it on for this phone, ?preview=0 turns it off.
+export const PREVIEW = (() => {
+  try {
+    const p = new URLSearchParams(location.search).get('preview');
+    if (p === '1') localStorage.setItem('nk_preview', '1');
+    if (p === '0') localStorage.removeItem('nk_preview');
+    return localStorage.getItem('nk_preview') === '1';
+  } catch { return false; }
+})();
+export const isPreview = () => PREVIEW;
+
+// Which parts of the site get used: each feature counts once per visit per person (admins see the totals).
+let trackOn = false; const trackQ = new Set();
+export function track(feature) {
+  if (!feature) return;
+  try { const k = `nk_t_${feature}`; if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, '1'); } catch { /* private mode */ }
+  if (!trackOn) { trackQ.add(feature); return; }
+  sb?.rpc('ex_track', { p_feature: String(feature).slice(0, 40) }).then(() => {}, () => {});
+}
+function trackStart() { if (trackOn) return; trackOn = true; const q = [...trackQ]; trackQ.clear(); q.forEach(f => sb.rpc('ex_track', { p_feature: f }).then(() => {}, () => {})); }
+
+// Facebook, Messenger and Instagram open links in their own browser, where Google does not allow signing in.
+export const inAppBrowser = () => /FBAN|FBAV|FB_IAB|FBIOS|Instagram|Messenger|Line\/|; wv\)/i.test(navigator.userAgent || '');
+export function outsideLink(url = location.href) {
+  const u = new URL(url);
+  return /Android/i.test(navigator.userAgent || '') ? `intent://${u.host}${u.pathname}${u.search}#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(u.href)};end` : u.href;
+}
 
 export const configured = !SUPABASE_URL.startsWith('YOUR_');
 // Renewing the sign-in gives up after 10 s on a stalled mobile connection, so the library keeps the person signed in
@@ -227,6 +255,7 @@ function googlePopup() {
 }
 
 export async function signIn(as) {
+  if (PREVIEW && inAppBrowser()) { inAppSheet(); return; }
   if (as === 'examiner' || as === 'examinee') localStorage.setItem('ex_signin_as', as);
   else localStorage.removeItem('ex_signin_as');
   if (gisBusy) { try { google.accounts.id.cancel(); } catch {} gisBusy = false; }
@@ -241,6 +270,16 @@ export async function signIn(as) {
   const redirectTo = location.href.split('#')[0];
   const { error } = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo } });
   if (error) toast(errText(error), 'bad');
+}
+
+function inAppSheet() {
+  const en = lang() === 'en', ios = /iPhone|iPad|iPod/i.test(navigator.userAgent || '');
+  const copy = async () => { try { await navigator.clipboard.writeText(location.href); toast(en ? 'Link copied' : 'লিংক কপি হয়েছে', 'good'); } catch { prompt('', location.href); } };
+  sheet(h('div', { class: 'stack' }, h('h3', {}, en ? 'Open in Chrome to sign in' : 'সাইন ইন করতে Chrome-এ খুলুন'),
+    h('p', { class: 'muted' }, en ? 'Google does not allow signing in inside the Messenger, Facebook or Instagram browser.' : 'Messenger, Facebook বা Instagram-এর ভেতরের ব্রাউজারে Google সাইন ইন করতে দেয় না।'),
+    ios ? h('p', { class: 'small muted' }, en ? 'Tap ⋯ at the top, then Open in Safari.' : 'ওপরে ⋯ চাপুন, তারপর Open in Safari (বা ব্রাউজারে খুলুন)।')
+      : h('a', { class: 'btn big', href: outsideLink() }, en ? 'Open in Chrome' : 'Chrome-এ খুলুন'),
+    h('button', { class: 'btn ghost', onclick: copy }, en ? 'Copy link' : 'লিংক কপি করুন')));
 }
 
 export async function signOut() {
@@ -369,6 +408,18 @@ export function icon(name) {
   return s;
 }
 
+// Who is on the site now: a small ping when a page opens and every minute while it is on screen (admins see the list).
+let beat = null;
+function heartbeat(file) {
+  const page = document.body.classList.contains('in-exam') ? 'exam' : file.replace(/\.html$/, '');
+  const send = () => { if (document.visibilityState === 'visible') sb.rpc('ex_here', { p_page: beat.page }).then(() => {}, () => {}); };
+  if (beat) { beat.page = page; return; }
+  beat = { page };
+  send();
+  setInterval(send, 60000);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') send(); });
+}
+
 // Navigation, the way Orbi does it: a tab bar at the bottom on a phone, a rail at the side on a laptop.
 // Everything that is not a main page sits in one menu sheet, which opens over the page wherever the page is scrolled.
 export function renderTopbar(user, profile) {
@@ -376,7 +427,7 @@ export function renderTopbar(user, profile) {
   if (!bar) return;
   bar.innerHTML = ''; document.body.classList.remove('has-back');
   const file = location.pathname.split('/').pop() || 'index.html';
-  const here = { 'exam.html': 'join.html', 'result.html': 'index.html', 'print.html': 'admin.html', 'check.html': 'admin.html', 'bank.html': 'panel.html' }[file] || file;
+  const here = { 'exam.html': PREVIEW ? 'exams.html' : 'join.html', 'join.html': PREVIEW ? 'exams.html' : 'join.html', 'result.html': 'index.html', 'print.html': 'admin.html', 'check.html': 'admin.html', 'bank.html': 'panel.html' }[file] || file;
   const name = profile?.full_name || user?.user_metadata?.full_name || 'আমি';
   const avatar = () => (user?.user_metadata?.avatar_url
     ? h('img', { class: 'avatar', src: user.user_metadata.avatar_url, alt: '', referrerpolicy: 'no-referrer' })
@@ -390,7 +441,8 @@ export function renderTopbar(user, profile) {
     ['index.html', 'home', 'হোম'], ['admin.html', 'grid', 'লাইভ পরীক্ষা'], ['community.html', 'people', 'কমিউনিটি'],
     isAdmin(profile) ? ['panel.html', 'shield', 'অ্যাডমিন'] : ['doubt.html', 'help', 'প্রশ্ন জিজ্ঞাসা'],
   ] : [
-    ['index.html', 'home', 'হোম'], ['practice.html', 'book', 'অনুশীলন'], ['join.html', 'join', 'লাইভ পরীক্ষা'], ['me.html', 'chart', 'অগ্রগতি'],
+    ['index.html', 'home', 'হোম'], ...(PREVIEW ? [['exams.html', 'grid', 'পরীক্ষা'], ['practice.html', 'book', 'অনুশীলন']]
+      : [['practice.html', 'book', 'অনুশীলন'], ['join.html', 'join', 'লাইভ পরীক্ষা']]), ['me.html', 'chart', 'অগ্রগতি'],
   ];
   const more = !user ? [] : ex ? [
     ['me.html', 'user', 'প্রোফাইল'], ['admin.html?new=1', 'pen', 'নতুন পরীক্ষা'],
@@ -426,7 +478,7 @@ export function renderTopbar(user, profile) {
   const owner = profile?.role === 'owner' && !profile.suspended;
   const bell = cls => h('button', { class: `${cls} bell-open`, onclick: owner ? bellSheet : inboxSheet, 'aria-label': 'নোটিফিকেশন' }, icon('bell'), cls === 'side-i' ? h('span', {}, 'নোটিফিকেশন') : null);
   // a back button on every page that is not a main tab (and on a tab page opened deeper, with ?... or #...)
-  const roots = ['index.html', 'practice.html', 'join.html', 'me.html', 'admin.html', 'community.html', 'panel.html'];
+  const roots = ['index.html', 'exams.html', 'practice.html', 'join.html', 'me.html', 'admin.html', 'community.html', 'panel.html'];
   if (!document.body.classList.contains('in-exam') && (!roots.includes(file) || location.search)) {
     const parent = { 'result.html': 'me.html', 'student.html': 'panel.html', 'bank.html': 'panel.html', 'print.html': 'admin.html', 'check.html': 'admin.html', 'doubt.html': 'index.html', 'privacy.html': 'index.html' }[file] || file;
     document.body.classList.add('has-back');
@@ -437,6 +489,9 @@ export function renderTopbar(user, profile) {
     } }, icon('back')));
   }
   bar.append(brand('top-brand'));
+  if (PREVIEW) bar.append(h('button', { class: 'preview-chip', type: 'button', title: 'নতুন রূপ (প্রিভিউ)', onclick: async () => {
+    if (await ask('প্রিভিউ বন্ধ করবেন?', 'এই ফোনে আবার আগের রূপ দেখাবে।', 'বন্ধ করুন')) location.href = 'index.html?preview=0';
+  } }, 'Preview'));
   if (user && !profile?.suspended) bar.append(bell('bell-btn'));   // the owner's bell shows site activity; everyone else's, their own news
   bar.append(themeButton());
   footer();
@@ -457,6 +512,7 @@ export function renderTopbar(user, profile) {
   if (user) pushResync(user.id);
   // once per tab, a signed-in visit shows in the owner's activity feed
   if (user) { try { if (!sessionStorage.getItem('othoi_ping')) { sessionStorage.setItem('othoi_ping', '1'); sb.rpc('ex_ping').then(() => {}, () => {}); } } catch { /* private mode */ } }
+  if (user) { trackStart(); track(`page:${file.replace(/\.html$/, '')}`); heartbeat(file); }
   // admins see how many reports wait; the owner's bell counts everything new on the site
   if (isAdmin(profile)) sb.rpc('ex_reports_open').then(({ data: n }) => {
     if (!n) return;

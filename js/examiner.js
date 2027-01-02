@@ -1,6 +1,6 @@
 // Examiner tools in the exam editor: sharing, the results dashboard and the Question Lab.
-import { sb, h, toast, errText, fmtMarks, bnNum, ask, sheet, LOGO_SVG, fit, icon } from './common.js';
-import { bankSets, bankQuestions } from './bank.js';
+import { sb, h, toast, errText, fmtMarks, bnNum, ask, sheet, LOGO_SVG, fit, icon, PREVIEW, track } from './common.js';
+import { bankSets, bankQuestions, inEnglish } from './bank.js';
 import { setMath, hasMath } from './math.js';
 import { callHelper, svgToPng, canvasToJpeg } from './aihelper.js';
 import { SUBJECTS, CHAPTERS, CHAPTER_NAME, UNIS, LEVELS, QTYPES } from './syllabus.js';
@@ -192,9 +192,14 @@ ${done.map((r, i) => `<tr class="${i < 3 ? 'top' : ''}"><td>${r.rank ?? ''}</td>
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
 // add(list) puts new questions into the editor: [{section_key, body, options, correct, explanation, source}]
+const LAB_PREF = 'lab_pref';
+const labPref = () => { try { return JSON.parse(localStorage.getItem(LAB_PREF) || '{}') || {}; } catch { return {}; } };
+const labKeep = patch => { try { localStorage.setItem(LAB_PREF, JSON.stringify({ ...labPref(), ...patch })); } catch { /* private mode */ } };
+
 export function questionLab(ed, add) {
   const secs = ed.exam.sections;
-  let level = 'moderate';
+  const saved = PREVIEW ? labPref() : {};
+  let level = saved.level || 'moderate';
   const pane = h('div', { class: 'lab-pane' });
   // Five ways in, each a card that says in a line what it does; picking one opens just that one.
   const WAYS = [
@@ -212,12 +217,14 @@ export function questionLab(ed, add) {
   const picker = h('div', { class: 'lab-ways' }, ...WAYS.map(([k, ic, t, d]) => h('button', { class: 'lab-way', onclick: () => show(k) },
     h('span', { class: 'lw-i' }, icon(ic)), h('span', { class: 'lw-t' }, h('b', {}, t), h('span', {}, d)))));
   const head = h('div', { class: 'lab-head' });
+  const fill = PREVIEW ? fillAll() : null;
   const card = h('div', { class: 'card lab-card' },
-    h('div', { class: 'lab-top' }, h('h3', {}, 'প্রশ্ন যোগ করুন'), progress), picker, head, pane);
+    h('div', { class: 'lab-top' }, h('h3', {}, 'প্রশ্ন যোগ করুন'), progress), fill, picker, head, pane);
 
-  const secSelect = () => h('select', {}, ...secs.map(s => h('option', { value: s.key }, s.name_bn || s.name)));
+  const secSelect = () => { const first = PREVIEW ? secs.find(s => need(s.key) > 0)?.key : null;
+    return h('select', {}, ...secs.map(s => h('option', { value: s.key, selected: s.key === first }, `${s.name_bn || s.name}${PREVIEW ? ` (${bnNum(have(s.key))}/${bnNum(s.count || 0)})` : ''}`))); };
   const levelSeg = () => h('div', { class: 'lab-row' }, h('span', { class: 'small muted' }, 'লেভেল'),
-    seg(LEVELS, level, v => { level = v; }));
+    seg(LEVELS, level, v => { level = v; if (PREVIEW) labKeep({ level: v }); }));
   const have = key => ed.qs.filter(q => q.section_key === key).length;
   const need = key => Math.max(0, (secs.find(s => s.key === key)?.count || 0) - have(key));
 
@@ -242,6 +249,76 @@ export function questionLab(ed, add) {
     const show = () => { prev.classList.toggle('hidden', !hasMath(el.value)); if (hasMath(el.value)) setMath(prev, el.value); };
     return { el, box: h('div', {}, el, prev), clear: () => { el.value = ''; show(); } };
   };
+
+  // Fill the whole paper in one tap: every section gets what it still needs, from the bank first (the exam's
+  // university first, the wanted level first), then Disha AI writes the rest, 15 at a time. Language, level and
+  // source are remembered on this device for next time.
+  function fillAll() {
+    let lng = saved.lang || (ed.exam.option_labels === 'en' ? 'en' : 'bn'), src = saved.src || 'both';
+    const info = h('div', { class: 'lab-note' });
+    const uniKey = (ed.exam.format_id || '').split('_')[0];
+    const left = () => secs.reduce((n, s) => n + need(s.key), 0);
+    const btn = h('button', { class: 'btn big fill-btn', type: 'button', onclick: async () => {
+      const todo = secs.filter(s => need(s.key) > 0);
+      if (!todo.length) { info.textContent = 'সব বিভাগে প্রশ্ন পূর্ণ আছে।'; return; }
+      btn.disabled = true; track('lab:fill');
+      let added = 0; const skipped = [];
+      try {
+        let byUni = [], all = [], sets = [];
+        if (src !== 'ai') {
+          info.textContent = 'ব্যাংক থেকে প্রশ্ন আনা হচ্ছে…';
+          [sets, all] = await Promise.all([bankSets(), bankQuestions()]);
+          const uniSets = new Set(sets.filter(x => x.uni === uniKey || x.pattern?.also?.includes(uniKey)).map(x => x.id));
+          byUni = all.filter(q => uniSets.has(q.set));
+        }
+        const setLabel = Object.fromEntries(sets.map(x => [x.id, x.label]));
+        for (const [k, sec] of todo.entries()) {
+          const subj = subjOf(sec), want = need(sec.key), name = sec.name_bn || sec.name;
+          if (!want) continue;
+          if (!subj) { skipped.push(name); continue; }
+          info.textContent = `${name}: ${bnNum(k + 1)}/${bnNum(todo.length)} বিভাগ`;
+          const used = new Set(ed.qs.map(q => (q.body || '').trim()));
+          let got = [];
+          if (src !== 'ai') {
+            const fit1 = q => q.s === subj && !q.w && !used.has(q.q.trim());
+            const rank = list => { const l = shuffle(list.filter(fit1)); return [...l.filter(q => q.lv === level), ...l.filter(q => q.lv !== level)]; };
+            let pool = [...rank(byUni), ...rank(all.filter(q => !byUni.includes(q)))];
+            if (lng === 'en' && subj !== 'eng') pool = (await inEnglish(pool.slice(0, want * 4))).filter(q => q.en);
+            const seen = new Set(); got = pool.filter(q => !seen.has(q.id) && seen.add(q.id)).slice(0, want);
+            if (got.length) add(await Promise.all(got.map(async q => ({ section_key: sec.key, body: q.q, options: q.o, correct: q.a, explanation: q.x || '',
+              origin: q.ai ? 'ai' : 'bank', source: setLabel[q.set] || null, ...(q.svg ? { blob: await svgToPng(q.svg), drawn: true } : { image_url: q.img || null }) }))));
+            added += got.length;
+          }
+          let rest = want - got.length;
+          if (rest > 0 && src !== 'bank') {
+            const chapters = (CHAPTERS[subj] || []).map(([code]) => ({ code, name: CHAPTER_NAME[code] }));
+            const examples = shuffle((all.length ? all : await bankQuestions().catch(() => [])).filter(q => q.s === subj)).slice(0, 8).map(q => ({ q: q.q, o: q.o }));
+            while (rest > 0) {
+              const n = Math.min(15, rest);
+              info.textContent = `${name}: Disha AI ${bnNum(n)}টি প্রশ্ন লিখছে… (${bnNum(k + 1)}/${bnNum(todo.length)} বিভাগ)`;
+              const out = await callHelper({ mode: 'paper', exam_id: ed.exam.id, level, lang: lng, uni: ed.exam.title, want: [{ s: subj, n, chapters }], examples });
+              const qs = (out.questions || []).slice(0, n);
+              if (!qs.length) break;
+              add(qs.map(q => ({ section_key: sec.key, body: q.q, options: q.o, correct: q.a, explanation: q.x || '', origin: 'ai' })));
+              added += qs.length; rest -= qs.length;
+            }
+          }
+          if (need(sec.key) > 0) skipped.push(`${name} (${bnNum(need(sec.key))}টি বাকি)`);
+        }
+        info.textContent = `${bnNum(added)}টি প্রশ্ন যোগ হয়েছে।${skipped.length ? ` পূর্ণ হয়নি: ${skipped.join(', ')}।` : ''} নিচে দেখে সেভ করুন।`;
+      } catch (e) { info.textContent = `${bnNum(added)}টি যোগ হয়েছে, তারপর থেমেছে: ${errText(e)}`; toast(errText(e), 'bad'); }
+      btn.disabled = false; paintBtn();
+    } });
+    const paintBtn = () => { const n = left(); btn.replaceChildren(icon('spark'), h('span', {}, n ? `পুরো প্রশ্নপত্র পূরণ করুন (${bnNum(n)}টি বাকি)` : 'সব বিভাগ পূর্ণ')); btn.disabled = !n; };
+    paintBtn();
+    const wrap = h('div', { class: 'lab-fill' },
+      h('div', { class: 'lab-row' }, h('span', { class: 'small muted' }, 'ভাষা'), seg([['bn', 'বাংলা'], ['en', 'English']], lng, v => { lng = v; labKeep({ lang: v }); })),
+      h('div', { class: 'lab-row' }, h('span', { class: 'small muted' }, 'উৎস'), seg([['both', 'ব্যাংক, তারপর AI'], ['bank', 'শুধু ব্যাংক'], ['ai', 'শুধু AI']], src, v => { src = v; labKeep({ src: v }); })),
+      levelSeg(), btn, info,
+      h('div', { class: 'lab-or small muted' }, 'অথবা একটি একটি করে যোগ করুন'));
+    wrap.repaint = paintBtn;
+    return wrap;
+  }
 
   function writePane() {
     const sel = secSelect();
@@ -396,7 +473,7 @@ export function questionLab(ed, add) {
       const t0 = Date.now();
       const tick = setInterval(() => { info.textContent = `AI বানাচ্ছে… ${bnNum(Math.round((Date.now() - t0) / 1000))} সেকেন্ড`; }, 500);
       try {
-        const out = await callHelper({ mode: 'paper', exam_id: ed.exam.id, level, qtype, uni: ed.exam.title, want: [{ s: subj, n: want, chapters }], examples });
+        const out = await callHelper({ mode: 'paper', exam_id: ed.exam.id, level, qtype, lang: ed.exam.option_labels === 'en' ? 'en' : 'bn', uni: ed.exam.title, want: [{ s: subj, n: want, chapters }], examples });
         const qs = out.questions || [];
         if (!qs.length) throw new Error('AI কোনো প্রশ্ন দেয়নি। আবার চেষ্টা করুন।');
         add(qs.map(q => ({ section_key: sel.value, body: q.q, options: q.o, correct: q.a, explanation: q.x || '', origin: 'ai' })));
@@ -419,7 +496,7 @@ export function questionLab(ed, add) {
     pane.append(...({ write: writePane, ai: aiPane, vary: varyPane, note: notePane }[v] || bankPane)());
   }
   // every add re-counts the sections
-  const add0 = add; add = list => { const r = add0(list); Promise.resolve(r).finally(paintProgress); return r; };
+  const add0 = add; add = list => { const r = add0(list); Promise.resolve(r).finally(() => { paintProgress(); fill?.repaint(); }); return r; };
   paintProgress(); show(null);
   return card;
 }

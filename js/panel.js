@@ -1,6 +1,6 @@
 // Admin panel: owner and admins manage people, examiner requests, exams, notices and settings.
 import { sb, configured, $, h, getUser, getProfile, renderTopbar, signIn, googleIcon, notConfiguredBox,
-  toast, errText, ROLE_NAME, isAdmin, isExaminer, bnNum, ask, sheet, fmtMarks, saveCsv, ACT_WORD, ACT_ICON, icon, timeAgo, activityRow, BN, pageFailed } from './common.js';
+  toast, errText, ROLE_NAME, isAdmin, isExaminer, bnNum, ask, sheet, fmtMarks, saveCsv, ACT_WORD, ACT_ICON, icon, timeAgo, activityRow, BN, pageFailed, avatarEl } from './common.js';
 import { mathEl } from './math.js';
 import { T, reasonName, chapterName } from './qtools.js';
 import { SUBJECTS } from './syllabus.js';
@@ -9,7 +9,7 @@ import { questionsByIds } from './bank.js';
 const app = $('#app');
 const me = { profile: null, owner: false };
 const TABS = [
-  ['overview', 'সারাংশ'], ['live', 'লাইভ'], ['activity', 'কার্যকলাপ'], ['users', 'মানুষ'], ['reports', 'রিপোর্ট'], ['qreports', T('প্রশ্নে ভুল', 'Question reports')], ['requests', 'অনুরোধ'],
+  ['overview', 'সারাংশ'], ['online', 'অনলাইন'], ['live', 'লাইভ'], ['usage', 'ব্যবহার'], ['feedback', 'মতামত'], ['activity', 'কার্যকলাপ'], ['users', 'মানুষ'], ['reports', 'রিপোর্ট'], ['qreports', T('প্রশ্নে ভুল', 'Question reports')], ['requests', 'অনুরোধ'],
   ['exams', 'পরীক্ষা'], ['marks', 'নম্বর'], ['notices', 'নোটিশ'], ['ai', 'AI'], ['settings', 'সেটিংস'], ['log', 'কার্যলিপি'],
 ];
 
@@ -71,6 +71,80 @@ async function rpc(name, args) {
   const { data, error } = await sb.rpc(name, args);
   if (error) throw error;
   return data;
+}
+
+// ---------------------------------------------------------------- online now, feature use, feedback
+const PAGE_BN = { 'index.html': 'হোম', 'exams.html': 'পরীক্ষা', 'exam.html': 'পরীক্ষা দিচ্ছে', 'join.html': 'কোড দিয়ে', 'practice.html': 'অনুশীলন', 'me.html': 'অগ্রগতি',
+  'result.html': 'ফলাফল', 'bank.html': 'প্রশ্ন ব্যাংক', 'community.html': 'কমিউনিটি', 'doubt.html': 'প্রশ্ন জিজ্ঞাসা', 'admin.html': 'পরীক্ষক', 'panel.html': 'অ্যাডমিন', 'student.html': 'শিক্ষার্থী' };
+const FEATURE_BN = {
+  exams: 'পরীক্ষার পাতা', 'exams:code': 'কোড দিয়ে যোগ', 'challenge:make': 'চ্যালেঞ্জ পাঠানো', 'challenge:start': 'চ্যালেঞ্জ দেওয়া',
+  'lab:fill': 'ল্যাব: পুরো প্রশ্নপত্র', 'lab:swap': 'ল্যাব: প্রশ্ন বদল', 'feedback:sent': 'মতামত পাঠানো', 'feedback:closed': 'মতামত কার্ড বন্ধ',
+  'practice:home': 'অনুশীলন: শুরু', 'practice:quick': 'দ্রুত টেস্ট', 'practice:set': 'প্রশ্নপত্র', 'practice:uni': 'বিশ্ববিদ্যালয়', 'practice:challenge': 'চ্যালেঞ্জের পাতা', 'practice:view': 'অনুশীলন: অন্য পাতা',
+};
+const featureName = f => FEATURE_BN[f] || (f.startsWith('page:') ? `পাতা: ${PAGE_BN[f.slice(5)] || f.slice(5)}` : f.startsWith('practice:') ? `অনুশীলন: ${f.slice(9)}` : f);
+const pageName = p => PAGE_BN[String(p || '').split('?')[0]] || p || '';
+
+async function online() {
+  const box = h('div', { class: 'stack' });
+  let timer = null;
+  const load = async () => {
+    if (!box.isConnected && timer) { clearInterval(timer); return; }
+    if (document.visibilityState !== 'visible' && timer) return;
+    const d = await rpc('ex_online_now') || {};
+    const now = d.now || [];
+    box.replaceChildren(
+      h('div', { class: 'stat-grid' },
+        h('div', { class: 'stat' }, h('b', {}, bnNum(now.length)), h('span', {}, 'এখন অনলাইন')),
+        h('div', { class: 'stat' }, h('b', {}, bnNum(now.filter(r => r.sitting).length)), h('span', {}, 'পরীক্ষা দিচ্ছে')),
+        h('div', { class: 'stat' }, h('b', {}, bnNum(d.today || 0)), h('span', {}, 'আজ এসেছে')),
+        h('div', { class: 'stat' }, h('b', {}, bnNum(d.week || 0)), h('span', {}, '৭ দিনে'))),
+      h('p', { class: 'small muted' }, 'গত ৩ মিনিটে যাঁদের কোনো পাতা খোলা ছিল। প্রতি ৩০ সেকেন্ডে নতুন করে আসে।'),
+      now.length ? h('div', { class: 'card list-card' }, ...now.map(r => h('div', { class: 'list-row' },
+        avatarEl(r.avatar, r.name),
+        h('div', { class: 'grow' }, h('b', {}, r.name), h('div', { class: 'small muted' }, `${pageName(r.page)} · ${timeAgo(r.seen_at)}`)),
+        r.sitting ? h('span', { class: 'badge live' }, 'পরীক্ষায়') : r.role && r.role !== 'student' ? h('span', { class: 'badge gray' }, ROLE_NAME[r.role] || r.role) : null)))
+        : h('div', { class: 'empty' }, h('p', {}, 'এই মুহূর্তে কেউ অনলাইনে নেই।')));
+  };
+  await load();
+  timer = setInterval(() => load().catch(() => {}), 30000);
+  return box;
+}
+
+async function usage() {
+  const box = h('div', { class: 'stack' }), body = h('div', { class: 'stack' });
+  let days = 7;
+  const seg = h('div', { class: 'seg' }, ...[[7, '৭ দিন'], [30, '৩০ দিন']].map(([v, t]) => h('button', { type: 'button', class: v === days ? 'on' : '',
+    onclick: ev => { days = v; seg.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === ev.currentTarget)); load().catch(e => body.replaceChildren(h('div', { class: 'card warn' }, errText(e)))); } }, t)));
+  const load = async () => {
+    const d = await rpc('ex_usage_report', { p_days: days }) || {};
+    const feats = d.features || [], top = Math.max(1, ...feats.map(f => f.people));
+    const pages = feats.filter(f => f.feature.startsWith('page:')), tools = feats.filter(f => !f.feature.startsWith('page:'));
+    const bars = list => h('div', { class: 'card use-list' }, ...list.map(f => h('div', { class: 'use-row' },
+      h('span', { class: 'use-name' }, featureName(f.feature)),
+      h('span', { class: 'use-bar' }, h('i', { style: `width:${Math.round(100 * f.people / top)}%` })),
+      h('span', { class: 'use-n small' }, `${bnNum(f.people)} জন · ${bnNum(f.uses)} বার`))));
+    body.replaceChildren(
+      h('div', { class: 'stat-grid' }, h('div', { class: 'stat' }, h('b', {}, bnNum(d.people || 0)), h('span', {}, `জন ${bnNum(days)} দিনে`)),
+        h('div', { class: 'stat' }, h('b', {}, bnNum((d.days || []).at(-1)?.people || 0)), h('span', {}, 'শেষ দিনে'))),
+      feats.length ? null : h('div', { class: 'empty' }, h('p', {}, 'এখনো কোনো হিসাব জমেনি। শিক্ষার্থীরা সাইট ব্যবহার করলে এখানে আসবে।')),
+      tools.length ? h('h3', {}, 'ফিচার') : null, tools.length ? bars(tools) : null,
+      pages.length ? h('h3', {}, 'পাতা') : null, pages.length ? bars(pages) : null,
+      h('p', { class: 'small muted' }, 'প্রতিটি ফিচার একজন শিক্ষার্থীর এক সেশনে একবার গোনা হয়। কী লিখেছেন বা উত্তর দিয়েছেন তা এখানে রাখা হয় না।'));
+  };
+  box.append(seg, body);
+  await load();
+  return box;
+}
+
+async function feedback() {
+  const rows = await rpc('ex_feedback_list') || [];
+  if (!rows.length) return h('div', { class: 'empty' }, h('p', {}, 'এখনো কোনো মতামত আসেনি।'));
+  return h('div', { class: 'stack' }, h('p', { class: 'small muted' }, `${bnNum(rows.length)}টি মতামত, নতুনগুলো আগে।`),
+    ...rows.map(r => h('div', { class: 'card fb-item' },
+      h('div', { class: 'row', style: 'gap:10px;align-items:center' }, avatarEl(r.avatar, r.name),
+        h('div', { class: 'grow' }, h('b', {}, r.name), h('div', { class: 'small muted' }, `${when(r.at)}${r.page ? ` · ${pageName(r.page)}` : ''}${r.version ? ` · v${r.version}` : ''}`))),
+      r.topics ? h('div', { class: 'fb-chips' }, ...r.topics.split(',').filter(Boolean).map(t => h('span', { class: 'badge gray' }, t.trim()))) : null,
+      r.body ? h('p', { class: 'fb-body' }, r.body) : null)));
 }
 
 // ---------------------------------------------------------------- overview
@@ -615,6 +689,6 @@ async function qreports() {
   return h('div', {}, h('div', { class: 'row', style: 'margin-bottom:12px;align-items:center' }, seg), list);
 }
 
-const VIEWS = { overview, live, users, requests, reports, qreports, exams, marks, notices, ai, activity, settings, log };
+const VIEWS = { overview, online, usage, feedback, live, users, requests, reports, qreports, exams, marks, notices, ai, activity, settings, log };
 
 main().catch(pageFailed);
