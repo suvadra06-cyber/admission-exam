@@ -296,9 +296,9 @@ async function homePreview(user, profile, first) {
 
   // the first suggestion, big, with one button
   const top = items.find(it => it.tag !== 'পূর্বাভাস') || null, rest = items.filter(it => it !== top);
-  nextBox.replaceChildren(top ? h('a', { class: 'card next-up', href: top.href },
+  nextBox.replaceChildren(...(top ? [h('a', { class: 'card next-up', href: top.href },
     h('div', { class: 'small muted' }, 'এরপর যা দেবেন'), h('span', { class: 'badge' }, top.tag), h('h2', {}, top.title), top.why ? h('p', { class: 'small muted' }, top.why) : null,
-    h('span', { class: 'btn' }, icon('play'), h('span', {}, 'শুরু করুন'))) : null);
+    h('span', { class: 'btn' }, icon('play'), h('span', {}, 'শুরু করুন'))) ] : []));
   if (rest.length) forYou.replaceChildren(h('div', { class: 'sec-h' }, h('h2', {}, 'আপনার জন্য')),
     h('div', { class: 'card list-card' }, ...rest.slice(0, 5).map(it => h('a', { class: 'list-row', href: it.href },
       h('span', { class: 'grow' }, h('span', { class: 'badge' }, it.tag), h('b', {}, it.title), it.why ? h('small', { class: 'muted' }, it.why) : null), icon('next')))));

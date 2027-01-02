@@ -77,12 +77,12 @@ async function rpc(name, args) {
 const PAGE_BN = { 'index.html': 'হোম', 'exams.html': 'পরীক্ষা', 'exam.html': 'পরীক্ষা দিচ্ছে', 'join.html': 'কোড দিয়ে', 'practice.html': 'অনুশীলন', 'me.html': 'অগ্রগতি',
   'result.html': 'ফলাফল', 'bank.html': 'প্রশ্ন ব্যাংক', 'community.html': 'কমিউনিটি', 'doubt.html': 'প্রশ্ন জিজ্ঞাসা', 'admin.html': 'পরীক্ষক', 'panel.html': 'অ্যাডমিন', 'student.html': 'শিক্ষার্থী' };
 const FEATURE_BN = {
-  exams: 'পরীক্ষার পাতা', 'exams:code': 'কোড দিয়ে যোগ', 'challenge:make': 'চ্যালেঞ্জ পাঠানো', 'challenge:start': 'চ্যালেঞ্জ দেওয়া',
+  home: 'হোম (নতুন রূপ)', exams: 'পরীক্ষার পাতা', 'exams:code': 'কোড দিয়ে যোগ', 'challenge:make': 'চ্যালেঞ্জ পাঠানো', 'challenge:start': 'চ্যালেঞ্জ দেওয়া',
   'lab:fill': 'ল্যাব: পুরো প্রশ্নপত্র', 'lab:swap': 'ল্যাব: প্রশ্ন বদল', 'feedback:sent': 'মতামত পাঠানো', 'feedback:closed': 'মতামত কার্ড বন্ধ',
   'practice:home': 'অনুশীলন: শুরু', 'practice:quick': 'দ্রুত টেস্ট', 'practice:set': 'প্রশ্নপত্র', 'practice:uni': 'বিশ্ববিদ্যালয়', 'practice:challenge': 'চ্যালেঞ্জের পাতা', 'practice:view': 'অনুশীলন: অন্য পাতা',
 };
-const featureName = f => FEATURE_BN[f] || (f.startsWith('page:') ? `পাতা: ${PAGE_BN[f.slice(5)] || f.slice(5)}` : f.startsWith('practice:') ? `অনুশীলন: ${f.slice(9)}` : f);
-const pageName = p => PAGE_BN[String(p || '').split('?')[0]] || p || '';
+const featureName = f => FEATURE_BN[f] || (f.startsWith('page:') ? `পাতা: ${PAGE_BN[`${f.slice(5)}.html`] || PAGE_BN[f.slice(5)] || f.slice(5)}` : f.startsWith('practice:') ? `অনুশীলন: ${f.slice(9)}` : f);
+const pageName = p => { const f = String(p || '').split('?')[0].replace(/^\//, '') || 'index.html'; return PAGE_BN[f] || PAGE_BN[`${f}.html`] || f; };
 
 async function online() {
   const box = h('div', { class: 'stack' });
@@ -123,13 +123,13 @@ async function usage() {
       h('span', { class: 'use-name' }, featureName(f.feature)),
       h('span', { class: 'use-bar' }, h('i', { style: `width:${Math.round(100 * f.people / top)}%` })),
       h('span', { class: 'use-n small' }, `${bnNum(f.people)} জন · ${bnNum(f.uses)} বার`))));
-    body.replaceChildren(
+    body.replaceChildren(...[
       h('div', { class: 'stat-grid' }, h('div', { class: 'stat' }, h('b', {}, bnNum(d.people || 0)), h('span', {}, `জন ${bnNum(days)} দিনে`)),
         h('div', { class: 'stat' }, h('b', {}, bnNum((d.days || []).at(-1)?.people || 0)), h('span', {}, 'শেষ দিনে'))),
       feats.length ? null : h('div', { class: 'empty' }, h('p', {}, 'এখনো কোনো হিসাব জমেনি। শিক্ষার্থীরা সাইট ব্যবহার করলে এখানে আসবে।')),
       tools.length ? h('h3', {}, 'ফিচার') : null, tools.length ? bars(tools) : null,
       pages.length ? h('h3', {}, 'পাতা') : null, pages.length ? bars(pages) : null,
-      h('p', { class: 'small muted' }, 'প্রতিটি ফিচার একজন শিক্ষার্থীর এক সেশনে একবার গোনা হয়। কী লিখেছেন বা উত্তর দিয়েছেন তা এখানে রাখা হয় না।'));
+      h('p', { class: 'small muted' }, 'প্রতিটি ফিচার একজন শিক্ষার্থীর এক সেশনে একবার গোনা হয়। কী লিখেছেন বা উত্তর দিয়েছেন তা এখানে রাখা হয় না।')].filter(Boolean));
   };
   box.append(seg, body);
   await load();
