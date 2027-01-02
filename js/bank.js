@@ -71,12 +71,12 @@ export async function inEnglish(qs) {
 }
 
 export async function questionsByIds(ids) {
-  const ai = new Set((await bankSets()).filter(s => s.ai).map(s => s.id)), out = [];
-  for (let i = 0; i < ids.length; i += 100) {
-    const { data, error } = await sb.from('ex_bank_questions').select(COLS).in('id', ids.slice(i, i + 100));
-    if (error) throw error;
-    out.push(...data.map(q => shape(q, ai.has(q.set_id))));
-  }
+  // all batches at once, not one after another, so a long mistake list still opens quickly
+  const chunks = [];
+  for (let i = 0; i < ids.length; i += 100) chunks.push(ids.slice(i, i + 100));
+  const [sets, ...parts] = await Promise.all([bankSets(), ...chunks.map(c => sb.from('ex_bank_questions').select(COLS).in('id', c))]);
+  const ai = new Set(sets.filter(s => s.ai).map(s => s.id)), out = [];
+  for (const { data, error } of parts) { if (error) throw error; out.push(...data.map(q => shape(q, ai.has(q.set_id)))); }
   return out.filter(q => !q.w && q.a != null);
 }
 

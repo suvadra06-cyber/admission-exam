@@ -30,7 +30,7 @@ function omrBg() {
 // The sign-in screen: the mark on its tile above four answer bubbles, where গ fills in (নির্ণায়ক decides), then the name and the card.
 function authScreen() {
   const opts = h('div', { class: 'auth-opts' }, ...['ক', 'খ', 'গ', 'ঘ'].map((l, i) => h('span', { class: i === 2 ? 'on' : '' }, l)));
-  return h('section', { class: 'auth' }, themeButton('corner'), omrBg(),
+  return h('section', { class: 'auth' }, themeButton('corner'),
     h('div', { class: 'auth-in' },
       h('div', { class: 'auth-art', 'aria-hidden': 'true' }, h('div', { class: 'auth-tile' }, logoMark('auth-logo')), opts),
       h('div', { class: 'auth-side' },
@@ -56,7 +56,7 @@ function roleScreen(profile) {
       h('span', { class: 'ri' }, icon(ic)), h('span', {}, h('b', {}, title), h('span', { class: 'd' }, desc)));
     return b;
   };
-  return h('section', { class: 'auth solo' }, themeButton('corner'), omrBg(),
+  return h('section', { class: 'auth solo' }, themeButton('corner'),
     h('div', { class: 'auth-card solo' },
       logoMark('auth-logo'),
       h('h1', { class: 'auth-hi' }, first ? `স্বাগতম, ${first}` : 'স্বাগতম'),
@@ -258,8 +258,8 @@ async function suggestItems(exams, byExam, progressP, setsP) {
   // 3. weakest chapters: at least 4 answers and under 60% right, each its own drill
   const sum = chapterStats(practice), acc = accOf;
   const weak = Object.entries(sum).filter(([, v]) => v[0] + v[1] + v[2] >= 4 && acc(v) < 0.6).sort((a, b) => acc(a[1]) - acc(b[1])).slice(0, 2);
-  for (const [c, v] of weak) items.push({ href: `practice.html?mode=custom&ch=${c}`, tag: 'দুর্বল অধ্যায়', title: CHAPTER_NAME[c], why: `${bnNum(Math.round(acc(v) * 100))}% সঠিক · এক চাপে ড্রিল` });
-  if (weak.length) items.push({ href: 'index.html#drill', tag: 'ড্রিল', title: 'সব অধ্যায়ের ড্রিল', why: 'দুর্বল থেকে শক্ত, এক জায়গায়' });
+  for (const [c, v] of weak) items.push({ href: `practice.html?mode=custom&ch=${c}`, tag: 'দুর্বল অধ্যায়', title: CHAPTER_NAME[c], why: `${bnNum(Math.round(acc(v) * 100))}% সঠিক` });
+  if (weak.length) items.push({ href: 'index.html#drill', tag: 'ড্রিল', title: 'সব অধ্যায়ের ড্রিল', why: '' });
   // 4. a question bank: the newest past paper of that university they haven't done
   const mtIds = new Set(modelTests(sets).flatMap(m => [m.bn?.id, m.en?.id]));
   const bank = sets.filter(s => !mtIds.has(s.id) && s.origin !== 'ai' && !s.pattern?.hide && !done.has(s.id.replace(/-en$/, ''))
@@ -268,13 +268,13 @@ async function suggestItems(exams, byExam, progressP, setsP) {
   const bankEn = bank && wantEn && sets.find(s => s.id === bank.id + '-en');
   if (bank) items.push({ href: `practice.html?set=${encodeURIComponent((bankEn || bank).id)}`, tag: 'প্রশ্নব্যাংক', title: (bankEn || bank).label, why: `${uniShort(mu)}-এর বিগত প্রশ্ন, এখনো দেননি` });
   // 5. a full model test in the real pattern, made for them
-  if (mu) items.push({ href: `practice.html?mode=model&uni=${mu}`, tag: 'Disha AI স্পেশাল মডেল টেস্ট', title: `${uniShort(mu)} পূর্ণ মডেল টেস্ট`, why: weak.length ? 'দুর্বল অধ্যায় আর নতুন প্রশ্ন মিলিয়ে' : 'আসল পরীক্ষার মতো' });
+  if (mu) items.push({ href: `practice.html?mode=model&uni=${mu}`, tag: 'Disha AI স্পেশাল মডেল টেস্ট', title: `${uniShort(mu)} পূর্ণ মডেল টেস্ট`, why: '' });
   // 6. the mistake notebook (wrong and skipped questions)
-  if ((prog?.mistakes || 0) >= 5) items.push({ href: 'practice.html?mode=mistakes', tag: 'ভুলের খাতা', title: `${bnNum(prog.mistakes)}টি প্রশ্ন আবার`, why: 'ভুল ও বাদ দেওয়া প্রশ্ন' });
+  if ((prog?.mistakes || 0) >= 5) items.push({ href: 'practice.html?mode=mistakes', tag: 'ভুলের খাতা', title: `${bnNum(prog.mistakes)}টি প্রশ্ন আবার`, why: '' });
   // 7. teacher exams they haven't sat
   for (const e of (exams || []).filter(e => !byExam[e.id] && e.status === 'published' && !over(examUni(e), e.published_at || e.created_at)).slice(0, 2))
     items.push({ href: e.visibility !== 'public' ? `join.html?c=${e.share_code}` : `exam.html?id=${e.id}`, tag: e.live ? 'লাইভ' : 'পরীক্ষা', title: e.title, why: 'নতুন পরীক্ষা, এখনো দেননি' });
-  if (!practice.length) items.push({ href: 'practice.html?mode=chapter', tag: 'অধ্যায়ভিত্তিক', title: 'একটি অধ্যায় দিয়ে শুরু করুন', why: 'ফল দেখে পরের পরামর্শ আসবে' });
+  if (!practice.length) items.push({ href: 'practice.html?mode=chapter', tag: 'অধ্যায়ভিত্তিক', title: 'একটি অধ্যায় দিয়ে শুরু করুন', why: '' });
 
   return items;
 }
@@ -349,12 +349,13 @@ const tagColor = t => /পূর্বাভাস/.test(t) ? 'c-blue' : /দু
 // Teachers set, run and mark exams, so their home is about their exams, not about taking any.
 async function teacherHome(user, profile, first) {
   const admin = isAdmin(profile), owner = profile.role === 'owner';
-  app.append(h('div', { class: 'hello hero t' }, heroBubbles(), h('div', { class: 'hero-t' }, h('span', { class: 'hero-k' }, { owner: 'প্রতিষ্ঠাতা', admin: 'অ্যাডমিন' }[profile.role] || 'পরীক্ষক'), h('h1', {}, first ? `হ্যালো, ${first}` : 'হ্যালো'))));
-  const LET = ['ক', 'খ', 'গ', 'ঘ', 'ঙ', 'চ']; let ti = 0;
-  const tile = (cls, href, ic, t) => h('a', { class: `tile ${cls}`, href }, h('span', { class: 'ti' }, icon(ic)), h('b', {}, t), h('i', { class: 'opt-l', 'aria-hidden': 'true' }, LET[ti++ % 6]));
+  // same plain look as the student home: a greeting line and small colour icons, no answer-sheet decoration
+  document.body.classList.add('home-s', 'home-v');
+  app.append(h('div', { class: 'home-hello' }, h('div', {}, h('div', { class: 'small muted' }, { owner: 'প্রতিষ্ঠাতা', admin: 'অ্যাডমিন' }[profile.role] || 'পরীক্ষক'), h('h1', {}, first ? `হ্যালো, ${first}` : 'হ্যালো'))));
+  const tile = (c, href, ic, t) => h('a', { class: `tile pk ${c}`, href }, h('span', { class: 'ti' }, icon(ic)), h('b', {}, t));
   app.append(h('div', { class: 'tiles' },
-    tile('v', 'admin.html?new=1', 'pen', 'নতুন পরীক্ষা'), tile('m', 'admin.html', 'grid', admin ? 'সব পরীক্ষা' : 'আমার পরীক্ষা'),
-    tile('s', 'community.html', 'people', 'কমিউনিটি'), admin ? tile('p', 'bank.html', 'bank', 'প্রশ্নব্যাংক') : tile('p', 'doubt.html', 'help', 'প্রশ্ন জিজ্ঞাসা')));
+    tile('c-purple', 'admin.html?new=1', 'pen', 'নতুন পরীক্ষা'), tile('c-teal', 'admin.html', 'grid', admin ? 'সব পরীক্ষা' : 'আমার পরীক্ষা'),
+    tile('c-amber', 'community.html', 'people', 'কমিউনিটি'), admin ? tile('c-pink', 'bank.html', 'bank', 'প্রশ্নব্যাংক') : tile('c-pink', 'doubt.html', 'help', 'প্রশ্ন জিজ্ঞাসা')));
   app.append(liveNow());
   await notices();
   if (owner) { app.append(h('div', { class: 'row', style: 'margin:-2px 0 4px' }, h('a', { class: 'btn ghost small', href: 'index.html?view=student' }, icon('eye'), h('span', {}, 'শিক্ষার্থীরা হোমে কী দেখে, দেখুন')))); ownerFeed(); }

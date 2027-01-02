@@ -4,7 +4,7 @@ import { pushRow, pushResync, pushForget, installNudge, installNow, standalone }
 import { lang, setLang, startEnglish } from './lang.js';
 export { lang };
 startEnglish();
-export const APP_VERSION = '9.2.1';   // shown beside the name, so anyone can see which version the phone runs
+export const APP_VERSION = '9.2.2';   // shown beside the name, so anyone can see which version the phone runs
 
 // The new look is on for everyone now (9.2.0). The old preview switch is cleared from phones that had it.
 export const PREVIEW = true;

@@ -119,7 +119,7 @@ export async function pushCard() {
   if (Date.now() - Number(ls.get('nk_push_later') || 0) < 7 * 864e5) return null;
   const card = h('div', { class: 'nudge push-nudge' },
     h('span', { class: 'nudge-ic' }, icon('bell')),
-    h('div', { class: 'grow' }, h('b', {}, 'নতুন পরীক্ষার খবর ফোনেই পান'), h('small', {}, 'Disha AI মডেল টেস্ট, লাইভ পরীক্ষা ও মন্তব্য এলে জানিয়ে দেব')),
+    h('div', { class: 'grow' }, h('b', {}, 'নতুন পরীক্ষার খবর ফোনেই পান')),
     h('div', { class: 'nudge-btns' },
       h('button', { class: 'btn small', onclick: async () => {
         try { await pushOn(); toast('নোটিফিকেশন চালু হয়েছে', 'ok'); card.remove(); } catch (e) { toast(errText(e), 'bad'); }
