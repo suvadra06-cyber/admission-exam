@@ -4,17 +4,11 @@ import { pushRow, pushResync, pushForget, installNudge, installNow, standalone }
 import { lang, setLang, startEnglish } from './lang.js';
 export { lang };
 startEnglish();
-export const APP_VERSION = '9.1.3';   // shown beside the name, so anyone can see which version the phone runs
+export const APP_VERSION = '9.2.0';   // shown beside the name, so anyone can see which version the phone runs
 
-// The new look is tried first behind a switch: ?preview=1 turns it on for this phone, ?preview=0 turns it off.
-export const PREVIEW = (() => {
-  try {
-    const p = new URLSearchParams(location.search).get('preview');
-    if (p === '1') localStorage.setItem('nk_preview', '1');
-    if (p === '0') localStorage.removeItem('nk_preview');
-    return localStorage.getItem('nk_preview') === '1';
-  } catch { return false; }
-})();
+// The new look is on for everyone now (9.2.0). The old preview switch is cleared from phones that had it.
+export const PREVIEW = true;
+try { localStorage.removeItem('nk_preview'); } catch { /* private mode */ }
 export const isPreview = () => PREVIEW;
 
 // Which parts of the site get used: each feature counts once per visit per person (admins see the totals).
@@ -384,6 +378,7 @@ const ICONS = {
   share: '<circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1"/>',
   calendar: '<rect x="4" y="5.5" width="16" height="14" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/>', target: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8"/>', pin: '<path d="M12 21s6.5-5.6 6.5-11a6.5 6.5 0 0 0-13 0c0 5.4 6.5 11 6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
   download: '<path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/>',
+  x: '<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>',
   dots: '<circle cx="12" cy="5.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="18.5" r="1.3" fill="currentColor"/>',
 };
 // One start button; a tap on it shows the two versions, both the same colour. The one the student taps lights up and starts.
@@ -498,9 +493,6 @@ export function renderTopbar(user, profile) {
     } }, icon('back')));
   }
   bar.append(brand('top-brand'));
-  if (PREVIEW) bar.append(h('button', { class: 'preview-chip', type: 'button', title: 'নতুন রূপ (প্রিভিউ)', onclick: async () => {
-    if (await ask('প্রিভিউ বন্ধ করবেন?', 'এই ফোনে আবার আগের রূপ দেখাবে।', 'বন্ধ করুন')) location.href = 'index.html?preview=0';
-  } }, 'Preview'));
   if (user && !profile?.suspended) bar.append(bell('bell-btn'));   // the owner's bell shows site activity; everyone else's, their own news
   bar.append(themeButton());
   const slim = false;   // the five-place bar was tried in the preview; the old tabs stay
@@ -622,17 +614,54 @@ function watchInbox() {
 async function inboxSheet() {
   const list = h('div', { class: 'bell-list' }, h('div', { class: 'center', style: 'padding:24px' }, h('span', { class: 'spin' })));
   const pushBox = h('div');
-  sheet(h('div', { class: 'stack' }, h('div', { class: 'page-head slim' }, h('h3', { class: 'grow', style: 'margin:0' }, 'নোটিফিকেশন')), pushBox, list), { wide: true });
+  const empty = () => h('p', { class: 'muted center inbox-empty', style: 'padding:16px' }, 'এখনো কোনো নোটিফিকেশন নেই।');
+  const clearBtn = h('button', { class: 'btn small ghost hidden', type: 'button', onclick: async () => {
+    if (!await ask('সব নোটিফিকেশন মুছবেন?', 'তালিকাটি খালি হয়ে যাবে। নতুন খবর এলে আবার দেখাবে।', 'সব মুছুন', { danger: true })) return;
+    const { error } = await sb.rpc('ex_inbox_clear');
+    if (error) return toast(errText(error), 'bad');
+    [...list.children].forEach((r, i) => setTimeout(() => r.classList.add('out'), i * 30));
+    setTimeout(() => { list.replaceChildren(empty()); clearBtn.classList.add('hidden'); }, 260 + list.children.length * 30);
+  } }, icon('trash'), h('span', {}, 'সব মুছুন'));
+  sheet(h('div', { class: 'stack' }, h('div', { class: 'page-head slim' }, h('h3', { class: 'grow', style: 'margin:0' }, 'নোটিফিকেশন'), clearBtn), pushBox, list), { wide: true });
   import('./push.js').then(m => pushBox.replaceChildren(m.pushRow()), () => {});
   const { data, error } = await sb.rpc('ex_inbox', { p_limit: 40 });
   if (error) { list.replaceChildren(h('p', { class: 'muted' }, errText(error))); return; }
   const items = data?.items || [];
-  list.replaceChildren(...(items.length ? items.map(r => h('a', { class: `act-row inbox-row${r.new ? ' new' : ''}`, href: r.u },
-    h('span', { class: 'act-main' },
-      h('span', { class: `inbox-ic k-${r.k}` }, icon(INBOX_ICON[r.k] || 'bell')),
-      h('span', { class: 'act-t' }, h('span', {}, h('small', { class: 'inbox-k' }, INBOX_WORD[r.k] || ''), h('b', {}, r.t)), r.b ? h('span', { class: 'act-sub' }, r.b) : null),
-      h('span', { class: 'act-r' }, h('span', { class: 'act-at' }, ago(r.at))))))
-    : [h('p', { class: 'muted center', style: 'padding:16px' }, 'এখনো কোনো নোটিফিকেশন নেই।')]));
+  // each row: tap to open; swipe it left, or press its bin, to delete it
+  const drop = async (row, r) => {
+    row.classList.add('out');
+    const { error: e } = await sb.rpc('ex_inbox_hide', { p_id: r.id });
+    if (e) { row.classList.remove('out'); row.querySelector('.swipe-in').style.transform = ''; toast(errText(e), 'bad'); return; }
+    setTimeout(() => { row.remove(); if (!list.children.length) { list.append(empty()); clearBtn.classList.add('hidden'); } }, 240);
+  };
+  const rowOf = r => {
+    const inner = h('a', { class: `act-row inbox-row swipe-in${r.new ? ' new' : ''}`, href: r.u },
+      h('span', { class: 'act-main' },
+        h('span', { class: `inbox-ic k-${r.k}` }, icon(INBOX_ICON[r.k] || 'bell')),
+        h('span', { class: 'act-t' }, h('span', {}, h('small', { class: 'inbox-k' }, INBOX_WORD[r.k] || ''), h('b', {}, r.t)), r.b ? h('span', { class: 'act-sub' }, r.b) : null),
+        h('span', { class: 'act-r' }, h('span', { class: 'act-at' }, ago(r.at)))));
+    const row = h('div', { class: 'swipe-row' }, h('span', { class: 'swipe-bin', 'aria-hidden': 'true' }, icon('trash')), inner,
+      r.id ? h('button', { class: 'inbox-x', type: 'button', 'aria-label': 'মুছুন', title: 'মুছুন', onclick: () => drop(row, r) }, icon('x')) : null);
+    if (!r.id) return row;
+    let x0 = null, y0 = 0, dx = 0, side = false;
+    inner.addEventListener('touchstart', ev => { x0 = ev.touches[0].clientX; y0 = ev.touches[0].clientY; dx = 0; side = false; inner.style.transition = 'none'; }, { passive: true });
+    inner.addEventListener('touchmove', ev => {
+      if (x0 == null) return;
+      dx = Math.min(0, ev.touches[0].clientX - x0);
+      if (!side && Math.abs(ev.touches[0].clientY - y0) > Math.abs(dx)) { x0 = null; inner.style.transform = ''; return; }
+      if (Math.abs(dx) > 8) side = true;
+      inner.style.transform = `translateX(${dx}px)`; row.classList.toggle('arm', dx < -90);
+    }, { passive: true });
+    inner.addEventListener('touchend', () => {
+      if (x0 == null) return;
+      x0 = null; inner.style.transition = '';
+      if (dx < -90) { inner.style.transform = 'translateX(-110%)'; drop(row, r); } else { inner.style.transform = ''; row.classList.remove('arm'); }
+    });
+    inner.addEventListener('click', ev => { if (side) { ev.preventDefault(); side = false; } });
+    return row;
+  };
+  list.replaceChildren(...(items.length ? items.map(rowOf) : [empty()]));
+  if (items.some(r => r.id)) clearBtn.classList.remove('hidden');
   if (data?.unread) sb.rpc('ex_inbox_read').then(() => { inboxLast = 0; setBell(0); }, () => {});
 }
 
@@ -713,8 +742,38 @@ export function sheet(content, { wide = false, onClose } = {}) {
   // Pressing a button keeps the keyboard open, so the page doesn't jump under the finger before the tap lands.
   box.addEventListener('mousedown', ev => { if (ev.target.closest('button') && document.activeElement?.matches?.('textarea, input')) ev.preventDefault(); });
   document.addEventListener('keydown', esc);
+  // pull the sheet down by its top to close it, as on a phone's own sheets
+  let y0 = null, dy = 0;
+  box.addEventListener('touchstart', ev => { if (box.scrollTop > 0 || ev.target.closest('textarea, input, select, .swipe-row')) { y0 = null; return; } y0 = ev.touches[0].clientY; dy = 0; }, { passive: true });
+  box.addEventListener('touchmove', ev => {
+    if (y0 == null) return;
+    dy = ev.touches[0].clientY - y0;
+    if (dy <= 0) { box.style.transform = ''; return; }
+    box.style.transition = 'none'; box.style.transform = `translateY(${dy}px)`; back.style.background = `rgba(18,14,30,${Math.max(0.08, 0.45 - dy / 700)})`;
+  }, { passive: true });
+  box.addEventListener('touchend', () => {
+    if (y0 == null) return;
+    y0 = null; box.style.transition = '';
+    if (dy > 110) { box.classList.add('sheet-drop'); setTimeout(close, 180); } else { box.style.transform = ''; back.style.background = ''; }
+  });
   back.append(box); document.body.append(back); document.body.classList.add('sheet-open');
   return close;
+}
+
+// A sideways swipe on an element: left goes to the next thing, right to the one before. Vertical scrolling is left alone,
+// and so are swipes that start in a row that scrolls sideways itself, or in a field.
+export function onSwipe(el, next, prev) {
+  let x0 = null, y0 = 0, t0 = 0;
+  el.addEventListener('touchstart', ev => {
+    if (ev.touches.length > 1 || ev.target.closest('input, textarea, select, .uni-tabs, .chips, .h-scroll, .swipe-row, .fb-card, [data-noswipe]')) { x0 = null; return; }
+    x0 = ev.touches[0].clientX; y0 = ev.touches[0].clientY; t0 = Date.now();
+  }, { passive: true });
+  el.addEventListener('touchend', ev => {
+    if (x0 == null) return;
+    const dx = ev.changedTouches[0].clientX - x0, dy = ev.changedTouches[0].clientY - y0; x0 = null;
+    if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.6 || Date.now() - t0 > 700) return;
+    (dx < 0 ? next : prev)?.();
+  }, { passive: true });
 }
 
 // "Are you sure?" in the site's own look. Resolves to true or false.

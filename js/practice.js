@@ -1,7 +1,7 @@
 // Practice: past papers by university and session, quick tests, exams of the student's own mix, AI papers and retests of mistakes.
 // Needs a sign-in. A finished test is saved to the account (ex_practice_save), which feeds progress, mistakes and the leaderboard.
 import { mathEl } from './math.js';
-import { $, $$, h, sb, configured, getUser, getProfile, renderTopbar, signIn, googleIcon, toast, errText, labelsFor, bnNum, fmtMarks, enterExam, ask, sheet, etaClock, icon, qparam, isExaminer, startChoice, kindTabs, peerSheet, avatarEl, pageFailed, PREVIEW, track as trackUse } from './common.js';
+import { $, $$, h, sb, configured, getUser, getProfile, renderTopbar, signIn, googleIcon, toast, errText, labelsFor, bnNum, fmtMarks, enterExam, ask, sheet, etaClock, icon, qparam, isExaminer, startChoice, kindTabs, peerSheet, avatarEl, pageFailed, PREVIEW, onSwipe, track as trackUse } from './common.js';
 import { pdfButton, printSpec } from './pdf.js';
 import { callHelper } from './aihelper.js';
 import { bankSets, bankQuestions, setQuestions, questionsByIds, seenMap, inEnglish } from './bank.js';
@@ -102,7 +102,7 @@ function renderPractice() {
 }
 // New look, Question Bank tab: past papers by university, then session
 function renderPapers() {
-  put(head('প্রশ্নব্যাংক'), h('p', { class: 'page-lead' }, 'বিশ্ববিদ্যালয় বেছে নিন। প্রতিটি প্রশ্নপত্র দেখতে পারেন বা পরীক্ষার মতো দিতে পারেন।'), bankSection(true));
+  put(head('প্রশ্নব্যাংক'), bankSection(true));
 }
 
 // The question bank: a tab for each university, then its papers by session. Each paper: view the questions, sit it as an exam, or the ⋮ menu (PDFs, share).
@@ -118,7 +118,10 @@ function bankSection(bare = false) {
     pref.uni = k; keep(); fillSets(k, box);
   } }, h('b', {}, UNIS[k].short), h('span', { class: 'n' }, bnNum(papersOf(k).length)))));
   fillSets(pref.uni, box);
-  return h('section', { id: 'bank', class: 'bank-sec' }, h('div', { class: 'sec-h' }, bare ? h('span', {}) : h('h2', {}, 'প্রশ্নব্যাংক'), h('a', { class: 'small', href: `practice.html?uni=${pref.uni}` }, 'বিস্তারিত')), tabs, box);
+  // swipe the papers sideways to move to the next or the previous university
+  const go = d => { const i = keys.indexOf(pref.uni) + d; if (i >= 0 && i < keys.length) tabs.children[i].click(); };
+  onSwipe(box, () => go(1), () => go(-1));
+  return h('section', { id: 'bank', class: `bank-sec${bare ? ' bare' : ''}` }, bare ? null : h('div', { class: 'sec-h' }, h('h2', {}, 'প্রশ্নব্যাংক'), h('a', { class: 'small', href: `practice.html?uni=${pref.uni}` }, 'বিস্তারিত')), tabs, box);
 }
 async function fillSets(key, box) {
   const mine = ++turn, list = papersOf(key), u = UNIS[key];

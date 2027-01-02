@@ -1141,3 +1141,49 @@ body.home-v .sugg { padding: 16px 16px 18px; }
 body.home-v .pane-r { animation: pane-r .28s var(--ease, ease-out) both; }
 body.home-v .pane-l { animation: pane-l .28s var(--ease, ease-out) both; }
 @media (prefers-reduced-motion: reduce) { body.home-v .ht-thumb { transition: none; } body.home-v .pane-r, body.home-v .pane-l { animation: none; } }
+
+/* 9.2.0 the new look for everyone: tighter Question Bank head, deletable notifications, swipes and gentle motion */
+.bank-sec.bare { margin-top: 4px; }
+.bank-sec.bare .uni-tabs { padding-bottom: 14px; }
+.pr-head + .bank-sec.bare { margin-top: 0; }
+
+/* a notification row: swipe it left, or press ×, to delete it */
+.swipe-row { position: relative; overflow: hidden; border-radius: 14px; transition: max-height .24s var(--ease), opacity .24s var(--ease), margin .24s var(--ease); max-height: 200px; }
+.swipe-row + .swipe-row { margin-top: 4px; }
+.swipe-row .swipe-in { position: relative; z-index: 1; background: var(--surface); padding-right: 40px; transition: transform .22s var(--ease); touch-action: pan-y; }
+.swipe-row .swipe-in.new { background: color-mix(in srgb, var(--brand) 8%, var(--surface)); }
+.swipe-bin { position: absolute; inset: 0; display: flex; align-items: center; justify-content: flex-end; padding-right: 20px; border-radius: 14px; background: color-mix(in srgb, var(--bad, #d64545) 16%, var(--surface)); color: var(--bad, #d64545); }
+.swipe-bin .ico { width: 20px; height: 20px; transition: transform .18s var(--ease); }
+.swipe-row.arm .swipe-bin { background: var(--bad, #d64545); color: #fff; } .swipe-row.arm .swipe-bin .ico { transform: scale(1.15); }
+.inbox-x { position: absolute; z-index: 2; top: 50%; right: 6px; transform: translateY(-50%); display: grid; place-items: center; width: 30px; height: 30px; border: 0; border-radius: 9px; background: none; color: var(--muted); cursor: pointer; opacity: .7; }
+.inbox-x:hover { background: var(--surface-2); opacity: 1; } .inbox-x .ico { width: 15px; height: 15px; }
+.swipe-row.out { max-height: 0; opacity: 0; margin-top: 0; } .swipe-row.out .swipe-in { transform: translateX(-110%); }
+.inbox-row .act-r { margin-right: 2px; }
+.page-head.slim .btn.small .ico { width: 15px; height: 15px; }
+
+/* sheets: pulled down to close */
+.sheet { transition: transform .2s var(--ease); }
+.sheet.sheet-drop { transform: translateY(110%) !important; }
+
+/* the feedback pop-up */
+.fb-pop h3 { margin: 0 0 4px; font-size: 18px; } .fb-pop > p { margin: 0 0 12px; }
+.fb-pop textarea { width: 100%; min-height: 72px; margin-top: 10px; resize: vertical; }
+.fb-pop .fb-thanks { padding: 18px 0; text-align: center; }
+
+/* touch feedback: cards and tiles give a little under the finger */
+.tile, a.card, .card.pr-set, .uni-tab, .home-tabs.ht button, .tab-i, .inbox-row, .bank-link { -webkit-tap-highlight-color: transparent; }
+.tile, a.card, .bank-link { transition: transform .16s var(--ease), background .2s var(--ease), border-color .2s var(--ease); }
+.tile:active, a.card:active, .bank-link:active { transform: scale(.975); }
+.btn:active { transform: scale(.97); }
+.uni-tab:active, .home-tabs.ht button:active .ht-i { transform: scale(.93); }
+.tab-i { transition: color .2s var(--ease); } .tab-i .ico { transition: transform .22s var(--ease); }
+.tab-i[aria-current="page"] .ico { transform: translateY(-1px) scale(1.06); }
+
+/* the home opens in a soft cascade */
+body.home-v .tiles > .tile { animation: v8-rise .34s var(--ease) both; }
+body.home-v .tiles > .tile:nth-child(2) { animation-delay: .03s; } body.home-v .tiles > .tile:nth-child(3) { animation-delay: .06s; }
+body.home-v .tiles > .tile:nth-child(4) { animation-delay: .09s; } body.home-v .tiles > .tile:nth-child(5) { animation-delay: .12s; }
+body.home-v .tiles > .tile:nth-child(6) { animation-delay: .15s; }
+.bank-list .list.fade-in > .session { animation: v8-rise .3s var(--ease) both; }
+.bank-list .list.fade-in > .session:nth-child(2) { animation-delay: .05s; } .bank-list .list.fade-in > .session:nth-child(3) { animation-delay: .1s; }
+@media (prefers-reduced-motion: reduce) { body.home-v .tiles > .tile, .bank-list .list.fade-in > .session { animation: none; } .tile:active, a.card:active, .btn:active { transform: none; } .sheet { transition: none; } }

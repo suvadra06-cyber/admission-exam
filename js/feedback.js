@@ -54,3 +54,44 @@ export function feedbackCard() {
   });
   return card;
 }
+
+// 9.2.0: the ask comes once, as a small pop-up, and only to students who already know the site:
+// used on at least 5 different days, with an account at least a week old. A new sign-in never sees it.
+const ASKED = 'nk_fb_asked', DAYS = 'nk_days';
+function useDays() {
+  try {
+    const today = new Date().toLocaleDateString('en-CA'), d = JSON.parse(localStorage.getItem(DAYS) || '[]');
+    if (!d.includes(today)) { d.push(today); localStorage.setItem(DAYS, JSON.stringify(d.slice(-30))); }
+    return d.length;
+  } catch { return 0; }
+}
+export function feedbackPopup(profile, sheet) {
+  const days = useDays();
+  try { if (localStorage.getItem(ASKED) || localStorage.getItem(SENT)) return; } catch { return; }
+  const age = profile?.created_at ? Date.now() - new Date(profile.created_at).getTime() : 0;
+  if (days < 5 || age < 7 * DAY) return;
+  setTimeout(() => {
+    if (document.querySelector('.sheet-back') || document.hidden) return;   // never on top of something they are doing
+    stamp(ASKED); track('feedback:shown');
+    const picked = new Set();
+    const chips = h('div', { class: 'fb-chips' }, ...TOPICS.map(t => h('button', { type: 'button', class: 'fb-chip', 'aria-pressed': 'false', onclick: ev => {
+      const b = ev.currentTarget, on = !picked.has(t);
+      if (on) picked.add(t); else picked.delete(t);
+      b.setAttribute('aria-pressed', String(on));
+    } }, t)));
+    const text = h('textarea', { rows: 3, maxlength: 2000, placeholder: 'কী ভালো লাগছে, কী যোগ হলে আরও কাজে লাগবে…', 'aria-label': 'আপনার মতামত' });
+    const body = h('div', { class: 'fb-pop' });
+    const send = h('button', { class: 'btn', type: 'button', onclick: async () => {
+      if (!picked.size && !text.value.trim()) { text.focus(); return; }
+      send.disabled = true;
+      const { error } = await sb.rpc('ex_feedback_send', { p_topics: [...picked].join(', '), p_body: text.value.trim(), p_page: 'home', p_version: APP_VERSION });
+      if (error) { send.disabled = false; toast(errText(error), 'bad'); return; }
+      stamp(SENT); track('feedback:sent');
+      body.replaceChildren(h('div', { class: 'fb-thanks' }, h('b', {}, 'ধন্যবাদ!'), h('p', { class: 'small muted' }, 'আপনার মতামত আমরা পেয়েছি।')));
+      setTimeout(() => close(), 2200);
+    } }, 'পাঠান');
+    body.append(h('h3', {}, 'নির্ণায়ক কেমন লাগছে?'), h('p', { class: 'small muted' }, 'কোথায় আরও ভালো করা যায়, জানালে আমরা সেভাবে সাজাব।'),
+      chips, text, h('div', { class: 'actions' }, h('button', { class: 'btn ghost', type: 'button', onclick: () => { track('feedback:closed'); close(); } }, 'এখন না'), send));
+    const close = sheet(body);
+  }, 4000);
+}

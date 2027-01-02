@@ -1,7 +1,7 @@
 import { sb, configured, $, h, getUser, getProfile, renderTopbar, signIn, googleIcon, notConfiguredBox, fmtMarks, toast, errText,
-  isExaminer, isAdmin, logoMark, themeButton, icon, bnNum, codeFrom, qparam, APP_VERSION, activityRow, startChoice, liveNow, pageFailed, PREVIEW, track } from './common.js';
+  isExaminer, isAdmin, logoMark, themeButton, icon, bnNum, codeFrom, qparam, APP_VERSION, activityRow, startChoice, liveNow, pageFailed, PREVIEW, track, sheet, onSwipe } from './common.js';
 import { preferEn, modelTests, over, examUni, uniShort, dayText, mtCard, examCard } from './examcards.js';
-import { feedbackCard } from './feedback.js';
+import { feedbackCard, feedbackPopup } from './feedback.js';
 import { duo } from './duo.js';
 import { bankSets } from './bank.js';
 import { pushCard } from './push.js';
@@ -121,10 +121,12 @@ async function main() {
     if (from !== to && from >= 0) el.classList.add(to > from ? 'pane-r' : 'pane-l');
   };
   addEventListener('hashchange', () => { if (panes[location.hash.slice(1)]) show(location.hash.slice(1)); });
+  // swipe the list sideways to move to the next or the previous tab
+  Object.values(panes).forEach(el => onSwipe(el, () => show(order[Math.min(order.length - 1, order.indexOf(on) + 1)]), () => show(order[Math.max(0, order.indexOf(on) - 1)])));
   await notices();
   app.append(tabBar, suggBox, examBox, drillBox, chalBox);
   show(on);
-  if (PREVIEW) { const fb = feedbackCard(); if (fb) app.append(fb); }
+  feedbackPopup(profile, sheet);
   if (profile?.suspended) return;
   if (profile?.requested_role === 'examiner' && !isExaminer(profile)) {
     app.append(h('div', { class: 'card examiner-strip' },
