@@ -88,6 +88,7 @@ const W2 = {
   "Disha AI এখনো চালু হয়নি।": "Disha AI isn't on yet.",
   "লোড হতে বেশি সময় লাগছে।": "This is taking longer than usual.",
   "ইন্টারনেট দেখে আবার চেষ্টা করুন। না হলে একবার সাইন আউট করে আবার ঢুকুন।": "Check your internet and try again. If that fails, sign out and sign in again.",
+  "ইন্টারনেট ধীর মনে হচ্ছে। একটু পরে আবার চেষ্টা করুন।": "The internet seems slow. Please try again in a moment.",
   "আবার চেষ্টা করুন": "Try again",
   "সাইন আউট করে আবার ঢুকুন": "Sign out and sign in again",
   "পরীক্ষক হওয়ার অনুরোধ পাঠানো হয়েছে।": "Your request to become an examiner was sent.",

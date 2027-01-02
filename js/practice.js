@@ -844,7 +844,7 @@ async function renderChallenge(id) {
 
 // ---------------------------------------------------------------- start
 async function main() {
-  user = configured ? await getUser().catch(() => null) : null;
+  user = configured ? await getUser() : null;   // a dropped connection shows Try again, not the sign-in screen
   profile = user ? await getProfile(user).catch(() => null) : null;
   renderTopbar(user, profile);
   app.replaceChildren();

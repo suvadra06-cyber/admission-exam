@@ -4,11 +4,17 @@ import { pushRow, pushResync, pushForget, installNudge, installNow, standalone }
 import { lang, setLang, startEnglish } from './lang.js';
 export { lang };
 startEnglish();
-export const APP_VERSION = '9.0.10';   // shown beside the name, so anyone can see which version the phone runs
+export const APP_VERSION = '9.0.11';   // shown beside the name, so anyone can see which version the phone runs
 
 export const configured = !SUPABASE_URL.startsWith('YOUR_');
+// Renewing the sign-in gives up after 10 s on a stalled mobile connection, so the library keeps the person signed in
+// and the page offers Try again, instead of waiting for ever. Other calls (Disha AI can take long) are left as they are.
+function authFetch(url, opts = {}) {
+  if (!String(url).includes('/auth/v1/') || opts.signal || typeof AbortSignal?.timeout !== 'function') return fetch(url, opts);
+  return fetch(url, { ...opts, signal: AbortSignal.timeout(10000) });
+}
 export const sb = globalThis.__MOCK_SB__ || (configured
-  ? createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: true, detectSessionInUrl: true } })
+  ? createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: true, detectSessionInUrl: true }, global: { fetch: authFetch } })
   : null);
 
 export const $ = (sel, root = document) => root.querySelector(sel);
@@ -82,7 +88,7 @@ const DB_TEXT = [
   [/only members of the community/i, 'এই পরীক্ষা শুধু কমিউনিটির সদস্যদের জন্য।'], [/invite link is not valid/i, 'আমন্ত্রণ লিংকটি ঠিক নয়।'], [/guest has no account/i, 'অতিথির অ্যাকাউন্ট নেই, তাই মন্তব্য পাঠানো যায় না।'], [/already has 6 pages/i, 'সময় শেষ, বা ৬টি পাতা দেওয়া হয়ে গেছে।'], [/marks must be/i, 'নম্বর পূর্ণমানের মধ্যে দিন।'], [/premium only/i, 'এটি প্রিমিয়াম সুবিধা।'], [/please write your name/i, 'আপনার নাম লিখুন।'],
   [/please sign in|sign in first/i, 'আগে সাইন ইন করুন।'], [/account is suspended/i, 'অ্যাকাউন্টটি স্থগিত।'], [/exam is full/i, 'এই পরীক্ষায় আর জায়গা নেই।'],
   [/already submitted/i, 'আগেই জমা দেওয়া হয়েছে।'], [/browser could not be recognised/i, 'এই ব্রাউজারটি চেনা যায়নি। যে ব্রাউজারে পরীক্ষা শুরু করেছিলেন, সেখান থেকে খুলুন।'], [/time is over/i, 'সময় শেষ।'], [/attempt not found/i, 'উত্তরপত্রটি পাওয়া যায়নি।'],
-  [/please choose/i, 'ঐচ্ছিক বিষয় বেছে নিন।'], [/not your exam/i, 'এটি আপনার পরীক্ষা নয়।'], [/failed to fetch|networkerror|load failed/i, 'ইন্টারনেট সংযোগ দেখুন।'],
+  [/please choose/i, 'ঐচ্ছিক বিষয় বেছে নিন।'], [/not your exam/i, 'এটি আপনার পরীক্ষা নয়।'], [/failed to fetch|networkerror|load failed|network: |timed out|timeout|aborted/i, 'ইন্টারনেট সংযোগ দেখুন।'],
   [/daily limit|today's limit|AI papers today/i, 'আজকের AI ব্যবহারের সীমা শেষ। রাত ১২টার পর আবার পারবেন।'], [/free limit is used up/i, 'Disha AI এখন ব্যস্ত। একটু পরে চেষ্টা করুন।'],
   [/Gemini model is busy/i, 'Disha AI এখন ব্যস্ত। একটু পরে আবার চেষ্টা হচ্ছে।'], [/no Gemini key/i, 'Disha AI এখনো চালু হয়নি।'],
 ];
@@ -99,18 +105,26 @@ export async function getUser() {
   if (!sb) return null;
   const t = setTimeout(stuckNote, SLOW_MS);
   try {
-    const { data } = await sb.auth.getSession();
-    return data.session ? data.session.user : null;
+    const { data, error } = await sb.auth.getSession();
+    if (data.session) { try { sessionStorage.removeItem('nk_slow'); } catch { /* private mode */ } return data.session.user; }
+    // The sign-in is still saved on the phone but could not be renewed because the internet dropped:
+    // say so with Try again, rather than showing the signed-out screen as if the person had been logged out.
+    if (error && (error.name === 'AuthRetryableFetchError' || error.status === 0)) throw new Error('network: sign-in could not be renewed');
+    return null;
   } finally { clearTimeout(t); }
 }
+// Slow the first time: only Try again, since it is almost always the internet. Signing out is offered only
+// if the same tab has stalled twice in a row, as a last way out of a sign-in saved wrongly on the phone.
 function stuckNote() {
   if (document.getElementById('stuck-note')) return;
+  let times = 1;
+  try { times = Number(sessionStorage.getItem('nk_slow') || 0) + 1; sessionStorage.setItem('nk_slow', String(times)); } catch { /* private mode */ }
   const box = h('div', { class: 'card warn', id: 'stuck-note', style: 'margin:16px' },
-    h('b', {}, 'লোড হতে বেশি সময় লাগছে। '), 'ইন্টারনেট দেখে আবার চেষ্টা করুন। না হলে একবার সাইন আউট করে আবার ঢুকুন।',
+    h('b', {}, 'লোড হতে বেশি সময় লাগছে। '), 'ইন্টারনেট ধীর মনে হচ্ছে। একটু পরে আবার চেষ্টা করুন।',
     h('div', { class: 'row', style: 'margin-top:10px;gap:8px' },
       h('button', { class: 'btn small', onclick: () => location.reload() }, 'আবার চেষ্টা করুন'),
-      h('button', { class: 'btn small ghost', onclick: () => {
-        try { Object.keys(localStorage).filter(k => k.startsWith('sb-')).forEach(k => localStorage.removeItem(k)); } catch { /* private mode */ }
+      times >= 3 && h('button', { class: 'btn small ghost', onclick: () => {
+        try { Object.keys(localStorage).filter(k => k.startsWith('sb-')).forEach(k => localStorage.removeItem(k)); sessionStorage.removeItem('nk_slow'); } catch { /* private mode */ }
         location.replace('index.html');
       } }, 'সাইন আউট করে আবার ঢুকুন')));
   (document.getElementById('app') || document.body).prepend(box);
@@ -134,7 +148,7 @@ export function pageFailed(e) {
 // Any page whose start-up fails shows the problem instead of spinning for ever.
 addEventListener('unhandledrejection', ev => {
   const app = document.getElementById('app');
-  if (app && app.querySelector(':scope > .center > .spin')) { console.error(ev.reason); stuckNote(); }
+  if (app && app.querySelector(':scope > .center > .spin')) pageFailed(ev.reason);
 });
 
 // Roles: owner > admin > examiner > examinee
