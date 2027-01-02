@@ -200,6 +200,8 @@ export function questionLab(ed, add) {
   const secs = ed.exam.sections;
   const saved = PREVIEW ? labPref() : {};
   let level = saved.level || 'moderate';
+  const have = key => ed.qs.filter(q => q.section_key === key).length;
+  const need = key => Math.max(0, (secs.find(s => s.key === key)?.count || 0) - have(key));
   const pane = h('div', { class: 'lab-pane' });
   // Five ways in, each a card that says in a line what it does; picking one opens just that one.
   const WAYS = [
@@ -217,16 +219,14 @@ export function questionLab(ed, add) {
   const picker = h('div', { class: 'lab-ways' }, ...WAYS.map(([k, ic, t, d]) => h('button', { class: 'lab-way', onclick: () => show(k) },
     h('span', { class: 'lw-i' }, icon(ic)), h('span', { class: 'lw-t' }, h('b', {}, t), h('span', {}, d)))));
   const head = h('div', { class: 'lab-head' });
-  const fill = PREVIEW ? fillAll() : null;
-  const card = h('div', { class: 'card lab-card' },
-    h('div', { class: 'lab-top' }, h('h3', {}, 'প্রশ্ন যোগ করুন'), progress), fill, picker, head, pane);
-
   const secSelect = () => { const first = PREVIEW ? secs.find(s => need(s.key) > 0)?.key : null;
     return h('select', {}, ...secs.map(s => h('option', { value: s.key, selected: s.key === first }, `${s.name_bn || s.name}${PREVIEW ? ` (${bnNum(have(s.key))}/${bnNum(s.count || 0)})` : ''}`))); };
   const levelSeg = () => h('div', { class: 'lab-row' }, h('span', { class: 'small muted' }, 'লেভেল'),
     seg(LEVELS, level, v => { level = v; if (PREVIEW) labKeep({ level: v }); }));
-  const have = key => ed.qs.filter(q => q.section_key === key).length;
-  const need = key => Math.max(0, (secs.find(s => s.key === key)?.count || 0) - have(key));
+
+  const fill = PREVIEW ? fillAll() : null;
+  const card = h('div', { class: 'card lab-card' },
+    h('div', { class: 'lab-top' }, h('h3', {}, 'প্রশ্ন যোগ করুন'), progress), fill, picker, head, pane);
 
   // Chapters as chips in syllabus order: tap to pick, tap again to drop. None picked means all.
   function chapterBox(sel) {
