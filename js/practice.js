@@ -4,7 +4,7 @@ import { mathEl } from './math.js';
 import { $, $$, h, sb, configured, getUser, getProfile, renderTopbar, signIn, googleIcon, toast, errText, labelsFor, bnNum, fmtMarks, enterExam, ask, sheet, etaClock, icon, qparam, isExaminer, startChoice, kindTabs, peerSheet, avatarEl, pageFailed, PREVIEW, onSwipe, track as trackUse } from './common.js';
 import { pdfButton, printSpec } from './pdf.js';
 import { callHelper } from './aihelper.js';
-import { bankSets, bankQuestions, setQuestions, questionsByIds, seenMap, inEnglish } from './bank.js';
+import { bankSets, bankQuestions, bankIndex, setIndex, fillIn, setQuestions, questionsByIds, seenMap, inEnglish } from './bank.js';
 import { lang as siteLang } from './lang.js';
 import { SUBJECTS, SUBJECTS_EN, SUBJECT_ORDER, CHAPTERS, CHAPTER_NAME, UNIS, LEVELS, TRACKS } from './syllabus.js';
 import { trackSwitches } from './guard.js';
@@ -83,7 +83,7 @@ function renderHome() {
     way('s', 'practice.html?mode=custom', 'sliders', 'নিজের মতো পরীক্ষা', 'c-blue'), way('p', 'practice.html?mode=ai', 'spark', 'Disha AI প্রশ্নপত্র', 'c-pink'),
     way('m', 'practice.html?mode=mistakes', 'notebook', 'ভুলের খাতা', 'c-amber'), way('s', 'doubt.html', 'help', 'প্রশ্ন জিজ্ঞাসা', 'c-teal')),
   trackStrip(), PREVIEW ? h('a', { class: 'card bank-link pk c-amber', href: 'papers.html' }, h('span', { class: 'ti' }, icon('bank')),
-    h('span', { class: 'grow' }, h('b', {}, 'প্রশ্নব্যাংক'), h('small', { class: 'muted' }, 'বিগত বছরের প্রশ্নপত্র, আলাদা পেজে')), icon('next')) : bankSection());
+    h('span', { class: 'grow' }, h('b', {}, 'প্রশ্নব্যাংক')), icon('next')) : bankSection());
   if (location.hash === '#bank') requestAnimationFrame(() => $('#bank')?.scrollIntoView({ block: 'start' }));
 }
 
@@ -126,7 +126,7 @@ function bankSection(bare = false) {
 async function fillSets(key, box) {
   const mine = ++turn, list = papersOf(key), u = UNIS[key];
   box.replaceChildren(h('div', { class: 'uni-line' }, h('b', {}, u.name), factsOf(u)), h('div', { class: 'center' }, h('span', { class: 'spin' })));
-  const qs = await setQuestions(list).catch(e => { toast(errText(e), 'bad'); return []; });
+  const qs = await setIndex(list).catch(e => { toast(errText(e), 'bad'); return []; });
   if (mine !== turn) return;
   box.lastChild.replaceWith(h('div', { class: 'list fade-in' }, ...sessions(list, qs, key)));
   const sec = box.closest('.bank-sec')?.querySelector('.sec-h a'); if (sec) sec.href = `practice.html?uni=${key}`;
@@ -160,8 +160,10 @@ function setCard(s, own, key) {
       h('button', { class: 'btn small ghost icon-only', 'aria-label': 'আরও বিকল্প', title: 'আরও বিকল্প', onclick: () => setMenu(pick(), key, mcq.length > 0, wr.length ? () => openWritten(s, pick(), wr) : null) }, icon('dots'))));
 }
 async function openWritten(s, t, wr) {
-  const list = t === s ? wr : (await setQuestions([t]).catch(e => { toast(errText(e), 'bad'); return []; })).filter(q => q.w);
-  renderWritten(t, list.length ? list : wr, t !== s && list.length > 0);
+  // the list shows light rows; the written questions' words are fetched now
+  const list = (await setQuestions([t]).catch(e => { toast(errText(e), 'bad'); return []; })).filter(q => q.w);
+  const base = t === s || list.length ? list : (await setQuestions([s]).catch(() => [])).filter(q => q.w);
+  renderWritten(t, list.length ? list : base, t !== s && list.length > 0);
 }
 // the ⋮ menu of a paper
 function setMenu(t, key, hasMcq, written) {
@@ -234,7 +236,7 @@ async function renderChapter() {
   const mine = ++turn;
   app.replaceChildren(); put(head('অধ্যায়ভিত্তিক পরীক্ষা', 'practice.html'));
   const wait = h('div', { class: 'center' }, h('span', { class: 'spin' })); put(wait);
-  const [qs, past] = await Promise.all([bankQuestions('').catch(e => { toast(errText(e), 'bad'); return []; }), bankChapterCounts()]);
+  const [qs, past] = await Promise.all([bankIndex('').catch(e => { toast(errText(e), 'bad'); return []; }), bankChapterCounts()]);
   if (mine !== turn) return;
   wait.remove();
   const subs = SUBJECT_ORDER.filter(x => qs.some(q => q.s === x && q.ch));
@@ -278,7 +280,7 @@ async function renderUni(key) {
     h('a', { class: 'way', href: `practice.html?mode=model&uni=${key}` }, 'Disha AI স্পেশাল মডেল টেস্ট')));
   if (!list.length) { put(h('div', { class: 'empty' }, h('p', {}, 'শীঘ্রই আসছে'))); return; }
   const box = h('div', { class: 'list' }, h('div', { class: 'center' }, h('span', { class: 'spin' }))); put(box);
-  const qs = await setQuestions(list);
+  const qs = await setIndex(list).catch(e => { toast(errText(e), 'bad'); return []; });
   if (mine !== turn) return;
   box.replaceChildren(...sessions(list, qs, key));
 }
@@ -334,7 +336,7 @@ async function renderShared(id) {
   const box = h('div', { class: 'center' }, h('span', { class: 'spin' }));
   put(head(s.label, `practice.html?uni=${key}`), h('div', { class: 'card center join-card' }, h('span', { class: 'badge' }, u.short), h('h2', {}, s.label),
     box));
-  const qs = await setQuestions([s]).catch(() => []), mcq = qs.filter(q => !q.w && q.a != null);
+  const qs = await setIndex([s]).catch(() => []), mcq = qs.filter(q => !q.w && q.a != null);
   // the link already names a version (…-en is English), so this page never asks for it again;
   // from a card's English Version / Bangla Version button (go=1) the test starts straight away
   const run = () => startSet(s0, key);
@@ -373,9 +375,9 @@ function trackStrip() {
 function renderTracks(k) {
   turn++;
   app.replaceChildren(); put(head('পরীক্ষার ট্র্যাক', 'practice.html'));
-  put(h('p', { class: 'small muted' }, 'প্রতিটি পরীক্ষার ২০২৬-২৭ সার্কুলারের প্যাটার্নে পূর্ণ মক টেস্ট। প্রশ্ন আসে পুরো প্রশ্নব্যাংক থেকে।'));
+  
   for (const t of TRACKS) {
-    const card = h('div', { class: 'card', id: `tr-${t.k}` }, h('div', { class: 'row' }, h('b', { class: 'grow' }, `${t.short} · ${t.name}`), t.soon ? h('span', { class: 'badge gray' }, 'শীঘ্রই আসছে') : null),
+    const card = h('div', { class: `card tr-card${t.soon ? ' soon' : ''}`, id: `tr-${t.k}` }, h('div', { class: 'row' }, h('b', { class: 'grow' }, `${t.short} · ${t.name}`), t.soon ? h('span', { class: 'badge gray' }, 'শীঘ্রই') : null),
       t.soon ? h('p', { class: 'small muted' }, t.soon) : trackFacts(t));
     if (!t.soon) card.append(trackPanel(t));
     put(card);
@@ -387,20 +389,20 @@ function trackPanel(t) {
   if (![full, half].includes(pref['tr_' + t.k])) pref['tr_' + t.k] = full;
   const info = h('p', { class: 'small muted' }), start = h('div', { class: 'actions' }, ...langStarts(b => startTrack(t, info, b), '', 'মক দিন'));
   return h('div', { class: 'pr-panel' }, optPick(t, () => renderTracks(t.k)),
-    chips([[full, `পূর্ণ (${bnNum(full)})`], [half, `অর্ধেক (${bnNum(half)})`]], pref['tr_' + t.k], v => { pref['tr_' + t.k] = v; keep(); }), info, start);
+    h('div', { class: 'tr-go' }, chips([[full, `পূর্ণ (${bnNum(full)})`], [half, `অর্ধেক (${bnNum(half)})`]], pref['tr_' + t.k], v => { pref['tr_' + t.k] = v; keep(); }), start), info);
 }
 async function startTrack(t, info, btn) {
   btn.disabled = true; info.replaceChildren(h('span', { class: 'spin' }));
   try {
     const subs = subjectsOf(t), en = pref.lang === 'en', n = pref['tr_' + t.k];
-    let qs = (await bankQuestions('')).filter(q => subs.includes(q.s));
+    let qs = (await bankIndex('')).filter(q => subs.includes(q.s));
     if (en) qs = (await inEnglish(qs)).filter(q => q.en || q.s === 'eng');
     // one question from each group of repeats, so the same question can't come twice
     const byKey = new Map(); shuffle([...qs]).forEach(q => { const key = q.key ?? q.id; if (!byKey.has(key) || seen.has(byKey.get(key).id)) byKey.set(key, q); }); qs = [...byKey.values()];
     const share = allocate(Object.fromEntries(subs.map(s => [s, t.subj[s]])), Object.fromEntries(subs.map(s => [s, qs.filter(q => q.s === s).length])), n);
     const picked = subs.flatMap(s => draw(qs.filter(q => q.s === s), share[s] || 0));
     if (picked.length < n) toast(`প্রশ্নব্যাংকে এখন ${bnNum(picked.length)}টি প্রশ্ন পাওয়া গেছে`, 'bad');
-    startTest({ title: `${t.short}: ${en ? 'Track mock' : 'ট্র্যাক মক'}`, questions: picked, uni: t.k, kind: 'track', lang: en ? 'en' : 'bn', rule: { ...ruleOf(t, picked.length), wt: t.wt } });
+    await startTest({ title: `${t.short}: ${en ? 'Track mock' : 'ট্র্যাক মক'}`, questions: picked, uni: t.k, kind: 'track', lang: en ? 'en' : 'bn', rule: { ...ruleOf(t, picked.length), wt: t.wt } });
   } catch (e) { toast(errText(e), 'bad'); btn.disabled = false; info.replaceChildren(); }
 }
 
@@ -419,7 +421,7 @@ async function renderQuick(uni) {
   const sizes = [...new Set([10, 25, 50, full])]; if (!sizes.includes(pref.n)) pref.n = 25;
   const start = h('button', { class: 'btn big', disabled: true }, 'শুরু'), info = h('p', { class: 'small muted' }, h('span', { class: 'spin' }));
   put(h('div', { class: 'card pr-panel' }, uniPick(uni, renderQuick), factsOf(u), optPick(u, redo), chips(sizes.map(n => [n, n === full ? `পূর্ণ (${bnNum(n)})` : bnNum(n)]), pref.n, v => { pref.n = v; keep(); }), info, start));
-  const qs = (await bankQuestions(uni)).filter(q => subs.includes(q.s));
+  const qs = (await bankIndex(uni)).filter(q => subs.includes(q.s));
   if (mine !== turn) return;
   info.textContent = `${bnNum(qs.length)}টি প্রশ্ন, নতুন ${bnNum(qs.filter(q => !seen.has(q.id)).length)}টি`;
   start.disabled = !qs.length;
@@ -436,7 +438,7 @@ async function renderCustom(uni, chapters = []) {
   app.replaceChildren(); put(head('নিজের মতো পরীক্ষা', 'practice.html'));
   const u = UNIS[uni] || { mark: 1, neg: 0.25, min: 60, of: 100, short: '' };
   const wait = h('div', { class: 'center' }, h('span', { class: 'spin' })); put(wait);
-  const qs = await bankQuestions(uni || '');
+  const qs = await bankIndex(uni || '');
   if (mine !== turn) return;
   wait.remove();
   const chosen = new Set(chapters), counts = {}, want = {};
@@ -558,7 +560,7 @@ function buildModel(u, subs, own, all, weak) {
     const need = u.subj[s];
     let pool = own.filter(q => q.s === s && !q.ai);
     if (pool.length < need) pool = [...pool, ...own.filter(q => q.s === s && q.ai)];
-    if (pool.length < need) { const have = new Set(pool.map(q => q.q.replace(/\s+/g, ''))); pool = [...pool, ...all.filter(q => q.s === s && !have.has(q.q.replace(/\s+/g, '')))]; }
+    if (pool.length < need) { const have = new Set(pool.flatMap(q => [q.id, q.key ?? q.id])); pool = [...pool, ...all.filter(q => q.s === s && !have.has(q.id) && !have.has(q.key ?? q.id))]; }
     // chapter weights from this university's own past papers, weak chapters count half as much again
     const w = {}, avail = {};
     own.filter(q => q.s === s && !q.ai).forEach(q => { const c = q.ch || '-'; w[c] = (w[c] || 0) + 1; });
@@ -583,7 +585,7 @@ async function renderModel(uni) {
   if (!uni) { wait.replaceWith(h('div', { class: 'empty' }, h('p', {}, 'শীঘ্রই আসছে'))); return; }
   pref.uni = uni; keep();
   const u = UNIS[uni], subs = subjectsOf(u), weak = weakChapters(prog);
-  const [own, all] = await Promise.all([bankQuestions(uni), bankQuestions('')]);
+  const [own, all] = await Promise.all([bankIndex(uni), bankIndex('')]);
   if (mine !== turn) return;
   wait.remove();
   let built = buildModel(u, subs, own, all, weak);
@@ -633,9 +635,15 @@ async function renderMistakes() {
 // ---------------------------------------------------------------- the test
 const qText = q => h('div', { class: 'qtext' }, mathEl('div', { class: 'qbody' }, q.q), q.img ? h('img', { class: 'qimg', src: q.img, alt: '', loading: 'lazy' }) : null);
 
-function startTest({ title, questions, uni = null, kind, set = null, ai = false, lang: l = 'bn', rule }) {
+async function startTest({ title, questions, uni = null, kind, set = null, ai = false, lang: l = 'bn', rule }) {
   const wt = rule.wt || null;
   if (!questions.length) { toast('কোনো প্রশ্ন পাওয়া যায়নি।', 'bad'); return; }
+  // tests picked from the light index: fetch the words of just these questions now
+  if (questions.some(q => q.lite)) {
+    const wait = h('div', { class: 'load-veil' }, h('span', { class: 'spin' })); document.body.append(wait);
+    try { questions = await fillIn(questions); } catch (e) { toast(errText(e), 'bad'); return; } finally { wait.remove(); }
+    if (!questions.length) { toast('কোনো প্রশ্ন পাওয়া যায়নি।', 'bad'); return; }
+  }
   // made-up tests (not a real past paper) come subject by subject, and inside a subject chapter by chapter in syllabus order
   if (kind !== 'set') {
     const at = Object.fromEntries(Object.values(CHAPTERS).flatMap(list => list.map(([c], i) => [c, i])));
@@ -861,7 +869,7 @@ async function renderChallenge(id) {
           : PREVIEW && running ? h('div', { class: 'stack' }, h('p', { class: 'small muted' }, tr('আপনার একটি পরীক্ষা খোলা আছে। সেটি শেষ করে এই চ্যালেঞ্জ দিন।', 'You have a test open. Finish it, then take this challenge.')),
               h('a', { class: 'btn', href: 'practice.html' }, icon('play'), h('span', {}, tr('চলমান পরীক্ষায় ফিরুন', 'Back to the open test'))))
           : PREVIEW && meP?.live ? h('div', { class: 'stack' }, h('p', { class: 'small muted' }, tr('আপনি এখন এই পরীক্ষা দিচ্ছেন।', 'You are sitting this paper now.')), h('a', { class: 'btn', href: 'practice.html' }, tr('পরীক্ষায় ফিরুন', 'Back to the test')))
-          : PREVIEW && meP?.done ? h('div', { class: 'stack' }, h('p', { class: 'small muted' }, tr('আপনি এই প্রশ্নপত্র আগে দিয়েছেন, নিচে আপনার শেষ নম্বর। চাইলে আবার দিন, নতুন নম্বরটি দেখাবে।', 'You took this paper before; your latest score is below. Take it again and the new score shows.')),
+          : PREVIEW && meP?.done ? h('div', { class: 'stack' }, h('p', { class: 'small muted' }, tr('আপনি আগে দিয়েছেন।', 'You took this paper before.')),
               h('div', { class: 'row', style: 'gap:8px;flex-wrap:wrap' }, en ? h('button', { class: 'btn ghost', onclick: () => go(en) }, tr('আবার দিন (ইংরেজি)', 'Again (English)')) : null,
                 h('button', { class: 'btn ghost', onclick: () => go(base || set) }, en ? tr('আবার দিন (বাংলা)', 'Again (Bangla)') : tr('আবার দিন', 'Take it again'))))
           : started ? h('p', { class: 'small muted' }, meP.live ? tr('আপনি এখন এই পরীক্ষা দিচ্ছেন।', 'You are sitting this paper now.') : tr('আপনি দিয়েছেন। বন্ধুরা দিলে এখানে ফল আসবে।', 'You have taken it. Friends\' scores appear here.'))
@@ -872,9 +880,8 @@ async function renderChallenge(id) {
           try { if (navigator.share) { await navigator.share({ title: c.title, url }); return; } } catch (e) { if (e?.name === 'AbortError') return; }
           try { await navigator.clipboard.writeText(url); toast(tr('লিংক কপি হয়েছে', 'Link copied'), 'good'); } catch { prompt('', url); }
         } }, icon('share'), h('span', {}, tr('আরও বন্ধুকে পাঠান', 'Invite more friends'))))),
-      h('p', { class: 'small muted' }, c.sitting ? tr('আপনি এখন এই পরীক্ষা দিচ্ছেন, তাই অন্যদের উত্তর দেখা যাবে না।', 'You are sitting this paper, so others\' answers are hidden.')
-        : c.finished ? tr('আপনি দিয়েছেন, তাই কেউ এখন দিলে তার প্রতিটি টিক লাইভ দেখা যাবে।', 'You have taken it, so you can watch each tick of anyone sitting it now.')
-        : tr('নিজে দেওয়ার পর বন্ধুদের লাইভ টিক দেখা যাবে। একই সময়ে দিলে কেউ কারও উত্তর দেখে না।', 'After you take it you can watch friends\' ticks live. Nobody sees answers while sitting at the same time.')),
+      c.sitting ? h('p', { class: 'small muted' }, c.sitting ? tr('আপনি এখন এই পরীক্ষা দিচ্ছেন, তাই অন্যদের উত্তর দেখা যাবে না।', 'You are sitting this paper, so others\' answers are hidden.')
+        : null) : null,
       h('div', { class: 'card chal-list' }, ...sorted.map((p, i) => {
         const L = p.live, cells = L?.qids ? L.qids.map((q, k) => { const a = L.answers?.[k + 1], key = keys.get(q); return { n: k + 1, c: a, ok: a == null || key == null ? null : a === key }; }) : null;
         return h('div', { class: `chal-p${p.me ? ' me' : ''}` },
@@ -904,7 +911,7 @@ async function main() {
   profile = user ? await getProfile(user).catch(() => null) : null;
   renderTopbar(user, profile);
   app.replaceChildren();
-  if (!user && PREVIEW && qparam('challenge')) { put(h('div', { class: 'card center join-card gate' }, icon('people'), h('h1', {}, 'বন্ধু আপনাকে চ্যালেঞ্জ দিয়েছে'), h('p', { class: 'muted' }, 'একই প্রশ্নপত্রে পরীক্ষা দিয়ে নম্বর মিলিয়ে দেখুন। শুরু করতে সাইন ইন করুন।'), h('button', { class: 'btn big gbtn', onclick: () => signIn() }, googleIcon(), 'Google দিয়ে চালিয়ে যান'))); return; }
+  if (!user && PREVIEW && qparam('challenge')) { put(h('div', { class: 'card center join-card gate' }, icon('people'), h('h1', {}, 'বন্ধু আপনাকে চ্যালেঞ্জ দিয়েছে'), h('p', { class: 'muted' }, 'শুরু করতে সাইন ইন করুন।'), h('button', { class: 'btn big gbtn', onclick: () => signIn() }, googleIcon(), 'Google দিয়ে চালিয়ে যান'))); return; }
   if (!user) { put(h('div', { class: 'card center join-card gate' }, icon('lock'), h('h1', {}, onPapers ? 'প্রশ্নব্যাংক' : 'অনুশীলন'), h('p', { class: 'muted' }, 'বিগত বছরের প্রশ্ন আর অনুশীলনের জন্য সাইন ইন করুন।'), h('button', { class: 'btn big gbtn', onclick: () => signIn() }, googleIcon(), 'Google দিয়ে চালিয়ে যান'))); return; }
   // an examiner can open the student view for this tab (to check what students see); their tests save to their own account
   if (qparam('as') === 'student') sessionStorage.setItem('as_student', '1');

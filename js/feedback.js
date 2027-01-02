@@ -34,7 +34,6 @@ export function feedbackCard() {
     h('button', { class: 'x', type: 'button', 'aria-label': 'বন্ধ করুন', title: 'বন্ধ করুন', onclick: () => close() }, '×'),
     h('div', { class: 'fb-k small muted' }, 'আপনার মতামত'),
     h('h3', {}, 'নির্ণায়ক আরও ভালো করতে আপনার পরামর্শ দিন'),
-    h('p', { class: 'small muted' }, 'কোন বিষয়ে বলতে চান, বেছে নিন। চাইলে দু-এক লাইন লিখুন। লেখাটি সরাসরি নির্ণায়ক টিমের কাছে যায়।'),
     chips, text, h('div', { class: 'fb-act' }, send, h('button', { class: 'btn ghost', type: 'button', onclick: () => close() }, 'এখন না')));
 
   // swipe it away to either side
@@ -90,7 +89,7 @@ export function feedbackPopup(profile, sheet) {
       body.replaceChildren(h('div', { class: 'fb-thanks' }, h('b', {}, 'ধন্যবাদ!'), h('p', { class: 'small muted' }, 'আপনার মতামত আমরা পেয়েছি।')));
       setTimeout(() => close(), 2200);
     } }, 'পাঠান');
-    body.append(h('h3', {}, 'নির্ণায়ক কেমন লাগছে?'), h('p', { class: 'small muted' }, 'কোথায় আরও ভালো করা যায়, জানালে আমরা সেভাবে সাজাব।'),
+    body.append(h('h3', {}, 'নির্ণায়ক কেমন লাগছে?'),
       chips, text, h('div', { class: 'actions' }, h('button', { class: 'btn ghost', type: 'button', onclick: () => { track('feedback:closed'); close(); } }, 'এখন না'), send));
     const close = sheet(body);
   }, 4000);

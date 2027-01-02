@@ -4,7 +4,7 @@ import { pushRow, pushResync, pushForget, installNudge, installNow, standalone }
 import { lang, setLang, startEnglish } from './lang.js';
 export { lang };
 startEnglish();
-export const APP_VERSION = '9.2.0';   // shown beside the name, so anyone can see which version the phone runs
+export const APP_VERSION = '9.2.1';   // shown beside the name, so anyone can see which version the phone runs
 
 // The new look is on for everyone now (9.2.0). The old preview switch is cleared from phones that had it.
 export const PREVIEW = true;
@@ -683,7 +683,7 @@ export function reportSheet(preset = '') {
     close(); toast('পাঠানো হয়েছে। অ্যাডমিনরা দেখবেন, উত্তর আসবে মন্তব্যে।', 'good');
   } }, 'পাঠান');
   const close = sheet(h('div', { class: 'stack' }, h('h3', {}, 'রিপোর্ট বা অনুরোধ'),
-    h('p', { class: 'small muted', style: 'margin:0' }, 'সাইটের অ্যাডমিনরা দেখবেন। উত্তর দিলে আপনার মন্তব্যে আসবে।'), seg, box, msg,
+    seg, box, msg,
     h('div', { class: 'actions' }, h('button', { class: 'btn ghost', onclick: () => close() }, 'ফিরে যান'), send)));
   setTimeout(() => box.focus(), 50);
 }
@@ -1023,7 +1023,7 @@ export function liveNow() {
         h('a', { class: 'btn ghost small', href: 'panel.html#live' }, total ? 'সবাই' : 'খুলুন')),
       ...(groups.length ? groups.map(g => h('a', { class: 'live-now-r', href: `panel.html?live=${encodeURIComponent(g.id)}#live` },
         h('span', { class: 'grow' }, g.title || 'পরীক্ষা'), h('span', { class: 'small muted' }, `${bnNum(g.n)} জন`), icon('eye')))
-        : [h('div', { class: 'small muted' }, 'এখন কেউ পরীক্ষা দিচ্ছে না। কেউ শুরু করলে এখানে দেখাবে।')])));
+        : [h('div', { class: 'small muted' }, 'এখন কেউ পরীক্ষা দিচ্ছে না।')])));
   };
   load().catch(() => {});
   t = setInterval(() => load().catch(() => {}), 15000);

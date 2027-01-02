@@ -189,7 +189,7 @@ async function drills(box, progressP) {
   const weak = rows.filter(([, v]) => accOf(v) < 0.6);
   const head = h('div', { class: 'sec-h' }, h('h2', {}, 'এক চাপে ড্রিল'));
   if (!rows.length) {
-    box.replaceChildren(head, h('div', { class: 'card empty' }, h('p', {}, 'কয়েকটি পরীক্ষা দিলে এখানে অধ্যায় ধরে আপনার সঠিকের হার আর ড্রিল আসবে।'), h('a', { class: 'btn', href: 'practice.html?mode=chapter' }, 'অধ্যায়ভিত্তিক পরীক্ষা')));
+    box.replaceChildren(head, h('div', { class: 'card empty' }, h('p', {}, 'এখনো কোনো পরীক্ষা দেননি।'), h('a', { class: 'btn', href: 'practice.html?mode=chapter' }, 'অধ্যায়ভিত্তিক পরীক্ষা')));
     return;
   }
   const row = ([c, v]) => { const pct = Math.round(accOf(v) * 100);
@@ -211,11 +211,10 @@ async function challenges(box) {
   const { data } = await sb.rpc('ex_my_challenges');
   const list = data || [];
   box.replaceChildren(h('div', { class: 'sec-h' }, h('h2', {}, 'বন্ধুর সাথে চ্যালেঞ্জ')),
-    h('p', { class: 'small muted' }, 'যেকোনো প্রশ্নপত্রের পাতা বা ফলের পাতা থেকে “বন্ধুকে চ্যালেঞ্জ করুন” চাপুন, লিংকটি বন্ধুকে পাঠান। নিজে দেওয়ার পর বন্ধুর প্রতিটি টিক লাইভ দেখা যায়। একই সময়ে দিলে কেউ কারও উত্তর দেখে না।'),
     list.length ? h('div', { class: 'card drill-list' }, ...list.map(c => h('a', { class: 'drill-row', href: `practice.html?challenge=${c.id}` },
       h('span', { class: 'drill-t' }, h('b', {}, c.title || ''), h('small', { class: 'muted' }, `${c.mine ? 'আপনি দিয়েছেন' : `${c.host} দিয়েছে`} · ${bnNum(c.people)} জন · ${dayText(c.created_at)}`)),
       h('span', { class: 'btn small ghost' }, 'দেখুন'))))
-      : h('div', { class: 'card empty' }, h('p', {}, 'এখনো কোনো চ্যালেঞ্জ নেই।'), h('a', { class: 'btn', href: 'practice.html#bank' }, 'প্রশ্নব্যাংক থেকে বেছে নিন')));
+      : h('div', { class: 'card empty' }, h('p', {}, 'এখনো কোনো চ্যালেঞ্জ নেই।'), h('a', { class: 'btn', href: 'papers.html' }, 'প্রশ্নব্যাংক')));
 }
 
 // ---------------------------------------------------------------- suggested for this student

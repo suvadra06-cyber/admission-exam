@@ -54,7 +54,6 @@ async function progress(box) {
         ...chs.map(([c, n]) => h('div', { class: 'topic' }, h('span', { class: 'grow' }, n), h('span', { class: 'small muted' }, `${bnNum(sum[c][0])}/${bnNum(sum[c][0] + sum[c][1])}`), h('b', {}, pct(...sum[c]) == null ? '—' : `${bnNum(pct(...sum[c]))}%`)))); })));
   }
   if (d.exams.length) box.append(h('div', { class: 'card' }, h('h2', {}, 'পরীক্ষার ফল'), ...d.exams.map(e => h('a', { class: 'topic', href: `result.html?attempt=${e.id}` }, h('span', { class: 'grow' }, e.title, h('div', { class: 'small muted' }, day(e.at))), e.rank ? h('span', { class: 'badge gray' }, `মেধাক্রম ${bnNum(e.rank)}`) : null, h('b', {}, bnNum(fmtMarks(e.score)))))));
-  if (d.exams.length) box.lastChild.append(h('p', { class: 'small muted', style: 'margin:8px 0 0' }, 'যেকোনো ফল খুলে উত্তরসহ পুরো প্রশ্নপত্র PDF হিসেবে নামাতে পারেন।'));
   if (d.practice.length) box.append(h('div', { class: 'card' }, h('h2', {}, 'আগের অনুশীলন'), ...d.practice.slice(-15).reverse().map(p => h('div', { class: 'topic' }, h('span', { class: 'grow' }, p.title, h('div', { class: 'small muted' }, day(p.at))), h('b', {}, `${bnNum(fmtMarks(p.score))}/${bnNum(fmtMarks(p.full_marks))}`),
     p.set_id ? h('button', { class: 'btn small ghost', title: 'উত্তরসহ PDF', 'aria-label': 'উত্তরসহ PDF', onclick: ev => setPdf(p, ev.currentTarget) }, icon('download')) : null))));
 }
@@ -101,7 +100,7 @@ async function board(box) {
     rows = data || []; filter();
   };
   const seg = h('div', { class: 'seg' }, ...[[7, 'এই সপ্তাহ'], [30, 'এই মাস'], [null, 'সব সময়']].map(([d, t], i) => h('button', { class: i ? '' : 'on', onclick: ev => { seg.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === ev.currentTarget)); show(d); } }, t)));
-  box.append(h('div', { class: 'page-head lb-head' }, seg, search), h('p', { class: 'small muted' }, 'কারও নামে চাপ দিলে তার প্রোফাইল খুলবে।'), list);
+  box.append(h('div', { class: 'page-head lb-head' }, seg, search), list);
   await show(7);
 }
 
@@ -162,7 +161,8 @@ async function main() {
   // teachers see their profile and the leaderboard here; progress and remarks are a student's own
   const TABS_HERE = isExaminer(profile) ? TABS.filter(x => x[0] === 'board') : TABS;
   const tabs = h('div', { class: 'tabs' }), box = h('div', {});
-  app.append(tabs, box);
+  // one section only (a teacher's view): no tab bar, just the section
+  app.append(...(TABS_HERE.length > 1 ? [tabs] : []), box);
   let turn = 0;
   const open = async k => {
     const t = ++turn, tab = TABS_HERE.find(x => x[0] === k) || TABS_HERE[0], into = h('div', {});
