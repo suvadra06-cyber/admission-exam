@@ -2,6 +2,7 @@ import { sb, configured, $, h, getUser, getProfile, renderTopbar, signIn, google
   isExaminer, isAdmin, logoMark, themeButton, icon, bnNum, codeFrom, qparam, APP_VERSION, activityRow, startChoice, liveNow, pageFailed, PREVIEW, track } from './common.js';
 import { preferEn, modelTests, over, examUni, uniShort, dayText, mtCard, examCard } from './examcards.js';
 import { feedbackCard } from './feedback.js';
+import { duo } from './duo.js';
 import { bankSets } from './bank.js';
 import { pushCard } from './push.js';
 import { UNIS, CHAPTER_NAME, CHAPTERS, SUBJECTS } from './syllabus.js';
@@ -223,7 +224,7 @@ async function suggestItems(exams, byExam, progressP, setsP) {
 
   // 1. forecast: the average of the last five tests of that university, scaled to the real paper
   const mine = practice.filter(p => p.uni === mu && p.full_marks > 0);
-  if (mine.length >= 3 && mine.slice(-5).some(p => p.right_n > 0)) {
+  if (mine.length >= 3 && mine.slice(-5).some(p => p.right_n > 0) && mine.slice(-5).reduce((t, p) => t + p.score / p.full_marks, 0) / Math.min(5, mine.length) * (UNIS[mu]?.of || 100) >= 1) {
     const pct = l => l.reduce((t, p) => t + p.score / p.full_marks, 0) / l.length;
     const last = mine.slice(-5), prev = mine.slice(-10, -5), now = pct(last), of = UNIS[mu]?.of || 100;
     const trend = prev.length >= 2 ? now - pct(prev) : 0;
@@ -266,19 +267,24 @@ async function suggestItems(exams, byExam, progressP, setsP) {
 async function homePreview(user, profile, first) {
   document.body.classList.add('home-s', 'home-p');
   track('home');
-  const streak = h('a', { class: 'streak hidden', href: 'me.html' }, icon('flame'), h('b', {}));
-  const hour = new Date().getHours(), greet = hour < 12 ? 'সুপ্রভাত' : hour < 17 ? 'শুভ দুপুর' : hour < 20 ? 'শুভ সন্ধ্যা' : 'শুভ রাত্রি';
-  app.append(h('div', { class: 'home-hello' }, h('div', {}, h('div', { class: 'small muted' }, greet), h('h1', {}, first ? `হ্যালো, ${first}` : 'হ্যালো')), streak));
+  const streak = h('a', { class: 'streak-chip hidden', href: 'me.html' }, duo('flame'), h('b', {}));
+  const now = new Date(), hour = now.getHours(), greet = hour < 12 ? 'সুপ্রভাত' : hour < 17 ? 'শুভ দুপুর' : hour < 20 ? 'শুভ সন্ধ্যা' : 'শুভ রাত্রি';
+  const today = now.toLocaleDateString('bn-BD', { weekday: 'long', day: 'numeric', month: 'long' });
+  app.append(h('div', { class: 'home-hello' }, h('div', {}, h('div', { class: 'small muted' }, `${greet} · ${today}`), h('h1', {}, first ? `হ্যালো, ${first}` : 'হ্যালো')), streak));
   const progressP = sb.rpc('ex_my_progress').then(({ data }) => data, () => null);
   progressP.then(data => { if (data?.streak) { streak.lastChild.textContent = `${bnNum(data.streak)} দিন`; streak.classList.remove('hidden'); } });
   await notices();
   if (profile?.suspended) return;
 
+  // the four places, each with its own colour and picture, so a student sees at once where everything is
+  const place = (cls, href, ic, t, d) => h('a', { class: `place ${cls}`, href }, h('span', { class: 'pi' }, duo(ic)), h('b', {}, t), h('small', {}, d), h('span', { class: 'pn' }));
+  const pExam = place('c-purple', 'exams.html', 'exam', 'পরীক্ষা', 'লাইভ পরীক্ষা ও মডেল টেস্ট');
+  const pPrac = place('c-teal', 'practice.html', 'target', 'অনুশীলন', 'দ্রুত, অধ্যায়ভিত্তিক, নিজের মতো');
+  const pBank = place('c-amber', 'papers.html', 'books', 'প্রশ্নব্যাংক', 'বিগত বছরের প্রশ্নপত্র');
+  const pProg = place('c-blue', 'me.html', 'bars', 'অগ্রগতি', 'নম্বর, র‍্যাংক, ভুলের খাতা');
   const nextBox = h('div', { class: 'next-slot' }, h('div', { class: 'card next-up skel' }));
-  const examsLink = h('a', { class: 'card exams-strip', href: 'exams.html' }, h('span', { class: 'ti' }, icon('grid')),
-    h('span', { class: 'grow' }, h('b', {}, 'পরীক্ষা'), h('small', { class: 'muted' }, 'লাইভ পরীক্ষা, মডেল টেস্ট আর কোড দিয়ে জয়েন')), h('span', { class: 'n' }), icon('next'));
   const forYou = h('div', {}), chal = h('div', {}), pushSlot = h('div', {});
-  app.append(nextBox, examsLink, forYou, chal, pushSlot);
+  app.append(nextBox, h('div', { class: 'places' }, pExam, pPrac, pBank, pProg), forYou, chal, pushSlot);
   pushCard().then(c => { if (c) pushSlot.replaceWith(c); }, () => {});
   const fb = feedbackCard(); if (fb) app.append(fb);
 
@@ -288,26 +294,38 @@ async function homePreview(user, profile, first) {
   ]);
   const byExam = Object.fromEntries((attempts || []).map(a => [a.exam_id, a]));
   const setsP = bankSets().catch(() => []);
-  const [sets, items] = await Promise.all([setsP, suggestItems(exams || [], byExam, progressP, setsP).catch(() => [])]);
+  const [sets, items, prog] = await Promise.all([setsP, suggestItems(exams || [], byExam, progressP, setsP).catch(() => []), progressP]);
 
+  const pill = (el, text) => el.querySelector('.pn').replaceChildren(h('span', { class: 'pill' }, text));
   const openN = (exams || []).filter(e => e.status === 'published' && !byExam[e.id] && !over(examUni(e), e.published_at || e.created_at)).length
     + modelTests(sets).filter(m => !over(m.uni, m.at)).length;
-  if (openN) examsLink.querySelector('.n').replaceChildren(h('span', { class: 'badge' }, `${bnNum(openN)}টি খোলা`));
+  if (openN) pill(pExam, `${bnNum(openN)}টি খোলা`);
+  const mtIds = new Set(modelTests(sets).flatMap(m => [m.bn?.id, m.en?.id]));
+  const papers = sets.filter(s => !mtIds.has(s.id) && s.origin !== 'ai' && !s.pattern?.hide && !/-en$/.test(s.id)).length;
+  if (papers) pill(pBank, `${bnNum(papers)}টি প্রশ্নপত্র`);
+  const tests = (prog?.practice?.length || 0) + (prog?.exams?.length || 0);
+  if (tests) pill(pProg, `${bnNum(tests)}টি পরীক্ষা দিয়েছেন`);
+  if (prog?.mistakes) pill(pPrac, `ভুলের খাতায় ${bnNum(prog.mistakes)}`);
 
   // the first suggestion, big, with one button
   const top = items.find(it => it.tag !== 'পূর্বাভাস') || null, rest = items.filter(it => it !== top);
   nextBox.replaceChildren(...(top ? [h('a', { class: 'card next-up', href: top.href },
-    h('div', { class: 'small muted' }, 'এরপর যা দেবেন'), h('span', { class: 'badge' }, top.tag), h('h2', {}, top.title), top.why ? h('p', { class: 'small muted' }, top.why) : null,
+    h('span', { class: 'nu-art', 'aria-hidden': 'true' }, duo(tagIcon(top.tag))),
+    h('div', { class: 'nu-k' }, 'এরপর যা দেবেন'), h('span', { class: 'nu-tag' }, top.tag), h('h2', {}, top.title), top.why ? h('p', {}, top.why) : null,
     h('span', { class: 'btn' }, icon('play'), h('span', {}, 'শুরু করুন'))) ] : []));
   if (rest.length) forYou.replaceChildren(h('div', { class: 'sec-h' }, h('h2', {}, 'আপনার জন্য')),
     h('div', { class: 'card list-card' }, ...rest.slice(0, 5).map(it => h('a', { class: 'list-row', href: it.href },
-      h('span', { class: 'grow' }, h('span', { class: 'badge' }, it.tag), h('b', {}, it.title), it.why ? h('small', { class: 'muted' }, it.why) : null), icon('next')))));
+      h('span', { class: `ri ${tagColor(it.tag)}` }, duo(tagIcon(it.tag))),
+      h('span', { class: 'grow' }, h('small', { class: 'rk' }, it.tag), h('b', {}, it.title), it.why ? h('small', { class: 'muted' }, it.why) : null), icon('next')))));
 
   const { data: cl } = await sb.rpc('ex_my_challenges').then(r => r, () => ({ data: [] }));
   if (cl?.length) chal.replaceChildren(h('div', { class: 'sec-h' }, h('h2', {}, 'চ্যালেঞ্জ')),
     h('div', { class: 'card list-card' }, ...cl.slice(0, 3).map(c => h('a', { class: 'list-row', href: `practice.html?challenge=${c.id}` },
+      h('span', { class: 'ri c-pink' }, duo('duel')),
       h('span', { class: 'grow' }, h('b', {}, c.title || ''), h('small', { class: 'muted' }, `${c.mine ? 'আপনি দিয়েছেন' : `${c.host} দিয়েছে`} · ${bnNum(c.people)} জন · ${dayText(c.created_at)}`)), icon('next')))));
 }
+const tagIcon = t => /পূর্বাভাস/.test(t) ? 'trophy' : /দুর্বল|ড্রিল/.test(t) ? 'flask' : /প্রশ্নব্যাংক/.test(t) ? 'books' : /Disha|মডেল/.test(t) ? 'spark' : /ভুল/.test(t) ? 'redo' : /অধ্যায়/.test(t) ? 'target' : 'exam';
+const tagColor = t => /পূর্বাভাস/.test(t) ? 'c-blue' : /দুর্বল|ড্রিল|ভুল/.test(t) ? 'c-pink' : /প্রশ্নব্যাংক/.test(t) ? 'c-amber' : /অধ্যায়/.test(t) ? 'c-teal' : 'c-purple';
 
 // ---------------------------------------------------------------- teacher's home
 // Teachers set, run and mark exams, so their home is about their exams, not about taking any.

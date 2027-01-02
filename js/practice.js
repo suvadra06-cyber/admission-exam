@@ -9,6 +9,10 @@ import { lang as siteLang } from './lang.js';
 import { SUBJECTS, SUBJECTS_EN, SUBJECT_ORDER, CHAPTERS, CHAPTER_NAME, UNIS, LEVELS, TRACKS } from './syllabus.js';
 import { trackSwitches } from './guard.js';
 import { makePalette, showCard, reportButton, chapterHeat, bankChapterCounts } from './qtools.js';
+import { duo } from './duo.js';
+// New look: the question bank has its own page and tab (papers.html); Practice keeps only the ways to practise
+const BANK = PREVIEW ? 'papers.html' : 'practice.html#bank';
+const onPapers = /papers(\.html)?$/.test(location.pathname);
 
 const app = $('#app');
 const CUR = 'practice_cur', CUR_A = 'practice_cur_a', UNSENT = 'practice_unsent';
@@ -70,6 +74,7 @@ const head = (title, back, to = 'অনুশীলন') => h('div', { class: 'p
 function renderHome() {
   turn++;
   app.replaceChildren();
+  if (PREVIEW) return onPapers ? renderPapers() : renderPractice();
   const way = (cls, href, ic, t) => h('a', { class: `tile ${cls}`, href }, h('span', { class: 'ti' }, icon(ic)), h('b', {}, t));
   put(head('অনুশীলন'), h('a', { class: 'card mt-hero', href: 'practice.html?mode=model' }, h('span', { class: 'ti' }, icon('spark')),
     h('span', { class: 'grow' }, h('b', {}, 'Disha AI স্পেশাল মডেল টেস্ট')), icon('play')),
@@ -80,9 +85,27 @@ function renderHome() {
   if (location.hash === '#bank') requestAnimationFrame(() => $('#bank')?.scrollIntoView({ block: 'start' }));
 }
 
+// New look, Practice tab: only the ways to practise, each with its own colour and picture
+function renderPractice() {
+  const way = (cls, href, ic, t, d) => h('a', { class: `place ${cls}`, href }, h('span', { class: 'pi' }, duo(ic)), h('b', {}, t), h('small', {}, d));
+  put(head('অনুশীলন'), h('p', { class: 'page-lead' }, 'নিজের মতো করে প্রশ্ন সমাধান। বিগত বছরের প্রশ্নপত্র আছে ', h('a', { href: 'papers.html' }, 'প্রশ্নব্যাংকে'), '।'),
+    h('div', { class: 'places' },
+      way('c-purple', 'practice.html?mode=quick', 'bolt', 'দ্রুত পরীক্ষা', 'কয়েকটি প্রশ্নে ঝটপট যাচাই'),
+      way('c-teal', 'practice.html?mode=chapter', 'chapter', 'অধ্যায়ভিত্তিক', 'একটি অধ্যায় বেছে পরীক্ষা'),
+      way('c-amber', 'practice.html?mode=custom', 'sliders', 'নিজের মতো', 'বিষয়, অধ্যায়, সংখ্যা আপনার'),
+      way('c-blue', 'practice.html?mode=model', 'spark', 'স্পেশাল মডেল টেস্ট', 'Disha AI আপনার জন্য সাজায়'),
+      way('c-purple', 'practice.html?mode=ai', 'paper', 'Disha AI প্রশ্নপত্র', 'নতুন প্রশ্নে পূর্ণ পেপার'),
+      way('c-pink', 'practice.html?mode=mistakes', 'notebook', 'ভুলের খাতা', 'ভুল ও বাদ দেওয়া প্রশ্ন আবার')),
+    trackStrip());
+}
+// New look, Question Bank tab: past papers by university, then session
+function renderPapers() {
+  put(head('প্রশ্নব্যাংক'), h('p', { class: 'page-lead' }, 'বিশ্ববিদ্যালয় বেছে নিন। প্রতিটি প্রশ্নপত্র দেখতে পারেন বা পরীক্ষার মতো দিতে পারেন।'), bankSection(true));
+}
+
 // The question bank: a tab for each university, then its papers by session. Each paper: view the questions, sit it as an exam, or the ⋮ menu (PDFs, share).
 const rank = k => ({ agri: 0, jnu: 1 }[k] ?? 2);
-function bankSection() {
+function bankSection(bare = false) {
   const keys = Object.keys(UNIS).filter(k => papersOf(k).length).sort((a, b) => rank(a) - rank(b));   // Krishi first (its exam is next), then JnU, whose 2026-27 exam is over
   if (!keys.length) return h('div', { class: 'empty' }, h('p', {}, 'প্রশ্নব্যাংকে এখনো কোনো প্রশ্নপত্র নেই।'));
   if (!keys.includes(pref.uni)) pref.uni = ['agri', 'jnu'].find(k => keys.includes(k)) || keys[0];
@@ -93,7 +116,7 @@ function bankSection() {
     pref.uni = k; keep(); fillSets(k, box);
   } }, h('b', {}, UNIS[k].short), h('span', { class: 'n' }, bnNum(papersOf(k).length)))));
   fillSets(pref.uni, box);
-  return h('section', { id: 'bank', class: 'bank-sec' }, h('div', { class: 'sec-h' }, h('h2', {}, 'প্রশ্নব্যাংক'), h('a', { class: 'small', href: `practice.html?uni=${pref.uni}` }, 'বিস্তারিত')), tabs, box);
+  return h('section', { id: 'bank', class: 'bank-sec' }, h('div', { class: 'sec-h' }, bare ? h('span', {}) : h('h2', {}, 'প্রশ্নব্যাংক'), h('a', { class: 'small', href: `practice.html?uni=${pref.uni}` }, 'বিস্তারিত')), tabs, box);
 }
 async function fillSets(key, box) {
   const mine = ++turn, list = papersOf(key), u = UNIS[key];
@@ -162,7 +185,7 @@ const paperLang = t => (t.pattern?.lang === 'en' || t.id.endsWith('-en') ? 'en' 
 // One paper's questions to read: the options, and the answer with its explanation behind a tap.
 async function renderView(id) {
   const t = setOf(id);
-  if (!t) { put(h('div', { class: 'card warn' }, 'প্রশ্নপত্রটি পাওয়া যায়নি।'), h('a', { class: 'btn ghost', href: 'practice.html#bank' }, 'প্রশ্নব্যাংকে ফিরুন')); return; }
+  if (!t) { put(h('div', { class: 'card warn' }, 'প্রশ্নপত্রটি পাওয়া যায়নি।'), h('a', { class: 'btn ghost', href: BANK }, 'প্রশ্নব্যাংকে ফিরুন')); return; }
   const base = isTwin(t) ? setOf(t.id.slice(0, -3)) : t;
   const key = UNIS[base.uni] ? base.uni : (base.pattern?.also || []).find(k => UNIS[k]) || 'jnu';
   lang = paperLang(t);
@@ -244,7 +267,7 @@ async function startChapter(s, c, pool) {
 async function renderUni(key) {
   const u = UNIS[key], list = papersOf(key), mine = ++turn;
   app.replaceChildren();
-  put(head(u.name, 'practice.html#bank', 'প্রশ্নব্যাংক'), factsOf(u), h('div', { class: 'ways flat uni-ways' }, h('a', { class: 'way', href: `practice.html?mode=quick&uni=${key}` }, 'দ্রুত পরীক্ষা'),
+  put(head(u.name, BANK, 'প্রশ্নব্যাংক'), factsOf(u), h('div', { class: 'ways flat uni-ways' }, h('a', { class: 'way', href: `practice.html?mode=quick&uni=${key}` }, 'দ্রুত পরীক্ষা'),
     h('a', { class: 'way', href: `practice.html?mode=custom&uni=${key}` }, 'নিজের মতো পরীক্ষা'), h('a', { class: 'way', href: `practice.html?mode=ai&uni=${key}` }, 'Disha AI প্রশ্নপত্র'),
     h('a', { class: 'way', href: `practice.html?mode=model&uni=${key}` }, 'Disha AI স্পেশাল মডেল টেস্ট')));
   if (!list.length) { put(h('div', { class: 'empty' }, h('p', {}, 'শীঘ্রই আসছে'))); return; }
@@ -870,12 +893,13 @@ async function renderChallenge(id) {
 
 // ---------------------------------------------------------------- start
 async function main() {
+  if (onPapers && !PREVIEW) { location.replace('practice.html#bank'); return; }
   user = configured ? await getUser() : null;   // a dropped connection shows Try again, not the sign-in screen
   profile = user ? await getProfile(user).catch(() => null) : null;
   renderTopbar(user, profile);
   app.replaceChildren();
   if (!user && PREVIEW && qparam('challenge')) { put(h('div', { class: 'card center join-card gate' }, icon('people'), h('h1', {}, 'বন্ধু আপনাকে চ্যালেঞ্জ দিয়েছে'), h('p', { class: 'muted' }, 'একই প্রশ্নপত্রে পরীক্ষা দিয়ে নম্বর মিলিয়ে দেখুন। শুরু করতে সাইন ইন করুন।'), h('button', { class: 'btn big gbtn', onclick: () => signIn() }, googleIcon(), 'Google দিয়ে চালিয়ে যান'))); return; }
-  if (!user) { put(h('div', { class: 'card center join-card gate' }, icon('lock'), h('h1', {}, 'অনুশীলন'), h('p', { class: 'muted' }, 'বিগত বছরের প্রশ্ন আর অনুশীলনের জন্য সাইন ইন করুন।'), h('button', { class: 'btn big gbtn', onclick: () => signIn() }, googleIcon(), 'Google দিয়ে চালিয়ে যান'))); return; }
+  if (!user) { put(h('div', { class: 'card center join-card gate' }, icon('lock'), h('h1', {}, onPapers ? 'প্রশ্নব্যাংক' : 'অনুশীলন'), h('p', { class: 'muted' }, 'বিগত বছরের প্রশ্ন আর অনুশীলনের জন্য সাইন ইন করুন।'), h('button', { class: 'btn big gbtn', onclick: () => signIn() }, googleIcon(), 'Google দিয়ে চালিয়ে যান'))); return; }
   // an examiner can open the student view for this tab (to check what students see); their tests save to their own account
   if (qparam('as') === 'student') sessionStorage.setItem('as_student', '1');
   if (isExaminer(profile) && sessionStorage.getItem('as_student') !== '1' && !(PREVIEW && qparam('challenge'))) { put(h('div', { class: 'card center join-card gate' }, icon('lock'), h('h1', {}, 'অনুশীলন শিক্ষার্থীদের জন্য'), h('p', { class: 'muted' }, 'পরীক্ষক হিসেবে আপনি পরীক্ষা নিন, দিন না। প্রশ্নপত্র বানাতে বা দেখতে পরীক্ষা পাতায় যান।'), h('a', { class: 'btn', href: 'admin.html' }, 'পরীক্ষা পাতা'), h('a', { class: 'small', href: `${location.pathname}${location.search ? `${location.search}&` : '?'}as=student` }, 'শিক্ষার্থীর চোখে দেখুন'))); return; }
@@ -890,7 +914,7 @@ async function main() {
     catch (e) { console.warn('saved test dropped', e); test = null; localStorage.removeItem(CUR); localStorage.removeItem(CUR_A); document.body.classList.remove('in-exam'); }
   }
   const mode = qparam('mode'), uni = qparam('uni');
-  trackUse(`practice:${mode || (qparam('challenge') ? 'challenge' : qparam('set') ? 'set' : qparam('view') ? 'view' : UNIS[uni] ? 'uni' : 'home')}`);
+  trackUse(onPapers && !mode ? 'papers' : `practice:${mode || (qparam('challenge') ? 'challenge' : qparam('set') ? 'set' : qparam('view') ? 'view' : UNIS[uni] ? 'uni' : 'home')}`);
   if (mode === 'quick') return renderQuick(uni);
   if (mode === 'chapter') return renderChapter();
   if (mode === 'custom') return renderCustom(UNIS[uni] ? uni : '', (qparam('ch') || '').split(',').filter(c => CHAPTER_NAME[c]));

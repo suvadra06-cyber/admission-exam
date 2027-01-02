@@ -74,10 +74,10 @@ async function rpc(name, args) {
 }
 
 // ---------------------------------------------------------------- online now, feature use, feedback
-const PAGE_BN = { 'index.html': 'হোম', 'exams.html': 'পরীক্ষা', 'exam.html': 'পরীক্ষা দিচ্ছে', 'join.html': 'কোড দিয়ে', 'practice.html': 'অনুশীলন', 'me.html': 'অগ্রগতি',
+const PAGE_BN = { 'index.html': 'হোম', 'exams.html': 'পরীক্ষা', 'exam.html': 'পরীক্ষা দিচ্ছে', 'join.html': 'কোড দিয়ে', 'practice.html': 'অনুশীলন', 'papers.html': 'প্রশ্নব্যাংক (নতুন)', 'me.html': 'অগ্রগতি',
   'result.html': 'ফলাফল', 'bank.html': 'প্রশ্ন ব্যাংক', 'community.html': 'কমিউনিটি', 'doubt.html': 'প্রশ্ন জিজ্ঞাসা', 'admin.html': 'পরীক্ষক', 'panel.html': 'অ্যাডমিন', 'student.html': 'শিক্ষার্থী' };
 const FEATURE_BN = {
-  home: 'হোম (নতুন রূপ)', exams: 'পরীক্ষার পাতা', 'exams:code': 'কোড দিয়ে যোগ', 'challenge:make': 'চ্যালেঞ্জ পাঠানো', 'challenge:start': 'চ্যালেঞ্জ দেওয়া',
+  home: 'হোম (নতুন রূপ)', papers: 'প্রশ্নব্যাংক পাতা', exams: 'পরীক্ষার পাতা', 'exams:code': 'কোড দিয়ে যোগ', 'challenge:make': 'চ্যালেঞ্জ পাঠানো', 'challenge:start': 'চ্যালেঞ্জ দেওয়া',
   'lab:fill': 'ল্যাব: পুরো প্রশ্নপত্র', 'lab:swap': 'ল্যাব: প্রশ্ন বদল', 'feedback:sent': 'মতামত পাঠানো', 'feedback:closed': 'মতামত কার্ড বন্ধ',
   'practice:home': 'অনুশীলন: শুরু', 'practice:quick': 'দ্রুত টেস্ট', 'practice:set': 'প্রশ্নপত্র', 'practice:uni': 'বিশ্ববিদ্যালয়', 'practice:challenge': 'চ্যালেঞ্জের পাতা', 'practice:view': 'অনুশীলন: অন্য পাতা',
 };

@@ -8,6 +8,10 @@ import { SUBJECTS, CHAPTERS, CHAPTER_NAME, UNIS, LEVELS, QTYPES } from './syllab
 const SITE = new URL('.', location.href).href;
 export const joinLink = e => `${SITE}join.html?c=${e.share_code}`;
 
+// Word sets for spotting the same question twice, even with a word changed or the maths written differently
+const words = t => new Set(String(t || '').toLowerCase().replace(/\\[a-z]+|[$^_{}()[\]\\.,:;?!'"‘’“”–—|=+\-*/<>]/g, ' ').split(/\s+/).filter(w => w.length > 1));
+const alike = (a, b) => { if (!a.size || !b.size) return false; let n = 0; for (const w of a) if (b.has(w)) n++; return n / Math.min(a.size, b.size) >= 0.75 && n / Math.max(a.size, b.size) >= 0.6; };
+
 // Which syllabus subject an exam section is.
 export function subjOf(sec) {
   const k = `${sec.key} ${sec.name || ''} ${sec.name_bn || ''}`.toLowerCase();
@@ -277,27 +281,30 @@ export function questionLab(ed, add) {
           if (!want) continue;
           if (!subj) { skipped.push(name); continue; }
           info.textContent = `${name}: ${bnNum(k + 1)}/${bnNum(todo.length)} বিভাগ`;
-          const used = new Set(ed.qs.map(q => (q.body || '').trim()));
+          // Botany and Zoology sections of a biology paper each take their own half of the syllabus (b1 = botany, b2 = zoology)
+          const half = /bot|উদ্ভিদ/i.test(`${sec.key} ${sec.name || ''} ${name || ''}`) ? 'b1-' : /zoo|প্রাণি/i.test(`${sec.key} ${sec.name || ''} ${name || ''}`) ? 'b2-' : '';
+          const picked = ed.qs.map(q => words(`${q.body} ${(q.options || []).join(' ')}`));
           let got = [];
           if (src !== 'ai') {
-            const fit1 = q => q.s === subj && !q.w && !used.has(q.q.trim());
-            const rank = list => { const l = shuffle(list.filter(fit1)); return [...l.filter(q => q.lv === level), ...l.filter(q => q.lv !== level)]; };
+            const fit1 = q => q.s === subj && !q.w && (!half || !q.ch || q.ch.startsWith(half));
+            const rank = list => { const l = shuffle(list.filter(fit1)); const lv = x => [...x.filter(q => q.lv === level), ...x.filter(q => q.lv !== level)]; return half ? [...lv(l.filter(q => q.ch)), ...lv(l.filter(q => !q.ch))] : lv(l); };
             let pool = [...rank(byUni), ...rank(all.filter(q => !byUni.includes(q)))];
             if (lng === 'en' && subj !== 'eng') pool = (await inEnglish(pool.slice(0, want * 4))).filter(q => q.en);
-            const seen = new Set(); got = pool.filter(q => !seen.has(q.id) && seen.add(q.id)).slice(0, want);
+            // the same question (or a near copy with a word or two changed) goes in once
+            for (const q of pool) { if (got.length >= want) break; const w = words(`${q.q} ${(q.o || []).join(' ')}`); if (picked.some(p => alike(p, w))) continue; picked.push(w); got.push(q); }
             if (got.length) add(await Promise.all(got.map(async q => ({ section_key: sec.key, body: q.q, options: q.o, correct: q.a, explanation: q.x || '',
               origin: q.ai ? 'ai' : 'bank', source: setLabel[q.set] || null, ...(q.svg ? { blob: await svgToPng(q.svg), drawn: true } : { image_url: q.img || null }) }))));
             added += got.length;
           }
           let rest = want - got.length;
           if (rest > 0 && src !== 'bank') {
-            const chapters = (CHAPTERS[subj] || []).map(([code]) => ({ code, name: CHAPTER_NAME[code] }));
+            const chapters = (CHAPTERS[subj] || []).filter(([code]) => !half || code.startsWith(half)).map(([code]) => ({ code, name: CHAPTER_NAME[code] }));
             const examples = shuffle((all.length ? all : await bankQuestions().catch(() => [])).filter(q => q.s === subj)).slice(0, 8).map(q => ({ q: q.q, o: q.o }));
             while (rest > 0) {
               const n = Math.min(15, rest);
               info.textContent = `${name}: Disha AI ${bnNum(n)}টি প্রশ্ন লিখছে… (${bnNum(k + 1)}/${bnNum(todo.length)} বিভাগ)`;
               const out = await callHelper({ mode: 'paper', exam_id: ed.exam.id, level, lang: lng, uni: ed.exam.title, want: [{ s: subj, n, chapters }], examples });
-              const qs = (out.questions || []).slice(0, n);
+              const qs = (out.questions || []).filter(q => { const w = words(`${q.q} ${(q.o || []).join(' ')}`); if (picked.some(p => alike(p, w))) return false; picked.push(w); return true; }).slice(0, n);
               if (!qs.length) break;
               add(qs.map(q => ({ section_key: sec.key, body: q.q, options: q.o, correct: q.a, explanation: q.x || '', origin: 'ai' })));
               added += qs.length; rest -= qs.length;

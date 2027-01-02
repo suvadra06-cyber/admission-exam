@@ -4,7 +4,7 @@ import { pushRow, pushResync, pushForget, installNudge, installNow, standalone }
 import { lang, setLang, startEnglish } from './lang.js';
 export { lang };
 startEnglish();
-export const APP_VERSION = '9.1.0';   // shown beside the name, so anyone can see which version the phone runs
+export const APP_VERSION = '9.1.1';   // shown beside the name, so anyone can see which version the phone runs
 
 // The new look is tried first behind a switch: ?preview=1 turns it on for this phone, ?preview=0 turns it off.
 export const PREVIEW = (() => {
@@ -427,7 +427,9 @@ export function renderTopbar(user, profile) {
   if (!bar) return;
   bar.innerHTML = ''; document.body.classList.remove('has-back');
   const file = location.pathname.split('/').pop() || 'index.html';
-  const here = { 'exam.html': PREVIEW ? 'exams.html' : 'join.html', 'join.html': PREVIEW ? 'exams.html' : 'join.html', 'result.html': 'index.html', 'print.html': 'admin.html', 'check.html': 'admin.html', 'bank.html': 'panel.html' }[file] || file;
+  // in the new look a paper's own pages (practice.html?uni=, ?set=, ?view=) belong to the Question Bank tab
+  const qp = new URLSearchParams(location.search), paperPage = PREVIEW && file === 'practice.html' && !qp.get('mode') && !qp.get('challenge') && (qp.get('uni') || qp.get('set') || qp.get('view'));
+  const here = paperPage ? 'papers.html' : { 'exam.html': PREVIEW ? 'exams.html' : 'join.html', 'join.html': PREVIEW ? 'exams.html' : 'join.html', 'result.html': 'index.html', 'print.html': 'admin.html', 'check.html': 'admin.html', 'bank.html': 'panel.html' }[file] || file;
   const name = profile?.full_name || user?.user_metadata?.full_name || 'আমি';
   const avatar = () => (user?.user_metadata?.avatar_url
     ? h('img', { class: 'avatar', src: user.user_metadata.avatar_url, alt: '', referrerpolicy: 'no-referrer' })
@@ -441,7 +443,7 @@ export function renderTopbar(user, profile) {
     ['index.html', 'home', 'হোম'], ['admin.html', 'grid', 'লাইভ পরীক্ষা'], ['community.html', 'people', 'কমিউনিটি'],
     isAdmin(profile) ? ['panel.html', 'shield', 'অ্যাডমিন'] : ['doubt.html', 'help', 'প্রশ্ন জিজ্ঞাসা'],
   ] : [
-    ['index.html', 'home', 'হোম'], ...(PREVIEW ? [['exams.html', 'grid', 'পরীক্ষা'], ['practice.html', 'book', 'অনুশীলন']]
+    ['index.html', 'home', 'হোম'], ...(PREVIEW ? [['exams.html', 'grid', 'পরীক্ষা'], ['practice.html', 'book', 'অনুশীলন'], ['papers.html', 'bank', 'প্রশ্নব্যাংক']]
       : [['practice.html', 'book', 'অনুশীলন'], ['join.html', 'join', 'লাইভ পরীক্ষা']]), ['me.html', 'chart', 'অগ্রগতি'],
   ];
   const more = !user ? [] : ex ? [
@@ -478,7 +480,7 @@ export function renderTopbar(user, profile) {
   const owner = profile?.role === 'owner' && !profile.suspended;
   const bell = cls => h('button', { class: `${cls} bell-open`, onclick: owner ? bellSheet : inboxSheet, 'aria-label': 'নোটিফিকেশন' }, icon('bell'), cls === 'side-i' ? h('span', {}, 'নোটিফিকেশন') : null);
   // a back button on every page that is not a main tab (and on a tab page opened deeper, with ?... or #...)
-  const roots = ['index.html', 'exams.html', 'practice.html', 'join.html', 'me.html', 'admin.html', 'community.html', 'panel.html'];
+  const roots = ['index.html', 'exams.html', 'practice.html', 'papers.html', 'join.html', 'me.html', 'admin.html', 'community.html', 'panel.html'];
   if (!document.body.classList.contains('in-exam') && (!roots.includes(file) || location.search)) {
     const parent = { 'result.html': 'me.html', 'student.html': 'panel.html', 'bank.html': 'panel.html', 'print.html': 'admin.html', 'check.html': 'admin.html', 'doubt.html': 'index.html', 'privacy.html': 'index.html' }[file] || file;
     document.body.classList.add('has-back');
@@ -494,6 +496,8 @@ export function renderTopbar(user, profile) {
   } }, 'Preview'));
   if (user && !profile?.suspended) bar.append(bell('bell-btn'));   // the owner's bell shows site activity; everyone else's, their own news
   bar.append(themeButton());
+  // new look: a student's tab bar has the five places (Home, Exams, Practice, Question Bank, Progress); the menu opens from the photo at the top
+  const slim = PREVIEW && !ex;
   footer();
   if (document.body.classList.contains('in-exam')) return;
   const last = cls => (user ? h('button', { class: `${cls} menu-open`, onclick: menu, 'aria-label': 'মেনু' }, icon('menu'), h('span', {}, 'মেনু'))
@@ -501,7 +505,9 @@ export function renderTopbar(user, profile) {
   const comms = h('div', { class: 'side-sub' });
   const side = h('nav', { id: 'sidenav', 'aria-label': 'Main' }, brand('side-brand'), ...main.map(link('side-i')), ...more.map(link('side-i')), user && !profile?.suspended ? bell('side-i') : null, comms, h('div', { class: 'spacer' }), h('button', { class: 'side-i side-theme', onclick: flip, 'aria-label': 'লাইট বা ডার্ক মোড' }), last('side-i'));
   comms.remove(); side.querySelector('[data-nav="community.html"]')?.after(comms);
-  document.body.append(h('nav', { id: 'tabbar', 'aria-label': 'Main' }, ...main.map(link('tab-i')), last('tab-i')), side);
+  if (slim) bar.append(user ? h('button', { class: 'me-btn menu-open', type: 'button', onclick: menu, 'aria-label': 'মেনু' }, avatar())
+    : h('button', { class: 'btn small me-in', type: 'button', onclick: () => signIn() }, 'সাইন ইন'));
+  document.body.append(h('nav', { id: 'tabbar', class: slim ? 'five' : null, 'aria-label': 'Main' }, ...main.map(link('tab-i')), slim ? null : last('tab-i')), side);
   showTheme(theme());
   if (user) sb.rpc('ex_my_nav').then(({ data }) => {
     if (!data?.communities) return;
