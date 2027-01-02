@@ -1,5 +1,5 @@
 import { sb, configured, $, h, getUser, getProfile, renderTopbar, signIn, googleIcon, notConfiguredBox, fmtMarks, toast, errText,
-  isExaminer, isAdmin, logoMark, themeButton, icon, bnNum, codeFrom, qparam, APP_VERSION, activityRow, startChoice, liveNow } from './common.js';
+  isExaminer, isAdmin, logoMark, themeButton, icon, bnNum, codeFrom, qparam, APP_VERSION, activityRow, startChoice, liveNow, pageFailed } from './common.js';
 import { bankSets } from './bank.js';
 import { pushCard } from './push.js';
 import { UNIS, CHAPTER_NAME, CHAPTERS, SUBJECTS } from './syllabus.js';
@@ -358,4 +358,4 @@ async function notices() {
   }
 }
 
-main().catch(e => { app.innerHTML = ''; app.append(h('div', { class: 'card warn' }, errText(e))); });
+main().catch(pageFailed);

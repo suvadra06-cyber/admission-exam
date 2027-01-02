@@ -1,7 +1,7 @@
 import { mathEl } from './math.js';
 import { pdfButton } from './pdf.js';
 import { sb, configured, $, $$, h, getUser, getProfile, renderTopbar, notConfiguredBox, fmtMarks, toast, errText,
-  labelsFor, bnNum, qparam, sectionName, icon, kindTabs, peerSheet } from './common.js';
+  labelsFor, bnNum, qparam, sectionName, icon, kindTabs, peerSheet, pageFailed } from './common.js';
 import { T, reportButton } from './qtools.js';
 
 const app = $('#app');
@@ -133,4 +133,4 @@ function writtenCard(it, p) {
   it.written?.comment ? h('div', { class: 'ainote' }, icon('chat'), h('span', {}, it.written.comment)) : null, it.explanation ? h('details', { class: 'plain' }, h('summary', {}, 'নমুনা উত্তর'), mathEl('div', { class: 'small pr-sol' }, it.explanation)) : null);
 }
 
-main().catch(e => { app.innerHTML = ''; app.append(h('div', { class: 'card warn' }, errText(e))); toast(errText(e), 'bad'); });
+main().catch(pageFailed);

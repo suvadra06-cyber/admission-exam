@@ -2,7 +2,7 @@
 // remarks sent to them and what they reported. From here the owner can write to them, give premium,
 // let them sit an exam again, or save their marks as a spreadsheet.
 import { sb, configured, $, h, getUser, getProfile, renderTopbar, signIn, googleIcon, notConfiguredBox,
-  toast, errText, ROLE_NAME, isAdmin, bnNum, ask, sheet, fmtMarks, qparam, icon, saveCsv, ACT_WORD, timeAgo, labelsFor, kindTabs } from './common.js';
+  toast, errText, ROLE_NAME, isAdmin, bnNum, ask, sheet, fmtMarks, qparam, icon, saveCsv, ACT_WORD, timeAgo, labelsFor, kindTabs, pageFailed } from './common.js';
 import { mathEl } from './math.js';
 import { UNIS } from './syllabus.js';
 
@@ -124,7 +124,7 @@ function remark(p) {
   setTimeout(() => box.focus(), 50);
 }
 
-main().catch(e => app.replaceChildren(h('div', { class: 'card warn' }, errText(e))));
+main().catch(pageFailed);
 
 // One practice test's answer sheet: every question, the student's bubble, the right answer.
 async function openSheet(id) {

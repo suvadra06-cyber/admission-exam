@@ -1,7 +1,7 @@
 // Printable question paper (and answer key and solutions) for an exam, typeset with LaTeX.
 // "Save as PDF" opens the browser's print dialog, where the phone or laptop saves it as a PDF.
 import { sb, configured, $, h, getUser, getProfile, renderTopbar, signIn, googleIcon, notConfiguredBox,
-  fmtMarks, toast, errText, labelsFor, bnNum, qparam, isExaminer, logoMark } from './common.js';
+  fmtMarks, toast, errText, labelsFor, bnNum, qparam, isExaminer, logoMark, pageFailed } from './common.js';
 import { mathEl, mathReady } from './math.js';
 
 const app = $('#app');
@@ -106,4 +106,4 @@ function render(e, qs, keys, brand) {
   draw();
 }
 
-main().catch(err => { app.innerHTML = ''; app.append(h('div', { class: 'card warn' }, errText(err))); });
+main().catch(pageFailed);

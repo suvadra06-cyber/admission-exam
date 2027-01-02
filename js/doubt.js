@@ -1,5 +1,5 @@
 // The AI doubt solver: a typed question or a photo, and a short step-by-step solution comes back.
-import { $, h, sb, configured, getUser, getProfile, renderTopbar, signIn, googleIcon, toast, errText, icon, bnNum } from './common.js';
+import { $, h, sb, configured, getUser, getProfile, renderTopbar, signIn, googleIcon, toast, errText, icon, bnNum, pageFailed } from './common.js';
 import { mathEl } from './math.js';
 import { callHelper } from './aihelper.js';
 import { photoButtons, blobToBase64 } from './photo.js';
@@ -32,4 +32,4 @@ async function main() {
   } }, 'সমাধান দিন');
   app.append(h('h1', { class: 'pr-title' }, 'প্রশ্ন জিজ্ঞাসা'), h('div', { class: 'card stack' }, text, prev, photoButtons(async b => { pics.push(b); paint(); }, { max: 4, count: () => pics.length }), go), out);
 }
-main().catch(e => app.replaceChildren(h('div', { class: 'card warn' }, errText(e))));
+main().catch(pageFailed);

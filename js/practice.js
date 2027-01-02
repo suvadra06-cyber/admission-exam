@@ -1,7 +1,7 @@
 // Practice: past papers by university and session, quick tests, exams of the student's own mix, AI papers and retests of mistakes.
 // Needs a sign-in. A finished test is saved to the account (ex_practice_save), which feeds progress, mistakes and the leaderboard.
 import { mathEl } from './math.js';
-import { $, $$, h, sb, configured, getUser, getProfile, renderTopbar, signIn, googleIcon, toast, errText, labelsFor, bnNum, fmtMarks, enterExam, ask, sheet, etaClock, icon, qparam, isExaminer, startChoice, kindTabs, peerSheet, avatarEl } from './common.js';
+import { $, $$, h, sb, configured, getUser, getProfile, renderTopbar, signIn, googleIcon, toast, errText, labelsFor, bnNum, fmtMarks, enterExam, ask, sheet, etaClock, icon, qparam, isExaminer, startChoice, kindTabs, peerSheet, avatarEl, pageFailed } from './common.js';
 import { pdfButton, printSpec } from './pdf.js';
 import { callHelper } from './aihelper.js';
 import { bankSets, bankQuestions, setQuestions, questionsByIds, seenMap, inEnglish } from './bank.js';
@@ -876,4 +876,4 @@ async function main() {
   renderHome();
 }
 
-main().catch(e => { app.replaceChildren(h('div', { class: 'card warn' }, errText(e))); });
+main().catch(pageFailed);

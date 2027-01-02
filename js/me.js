@@ -1,5 +1,5 @@
 // The student's own page: progress, streak and weak topics; remarks from examiners; the leaderboard.
-import { $, $$, h, sb, configured, getUser, getProfile, renderTopbar, signIn, googleIcon, toast, errText, bnNum, fmtMarks, icon, isExaminer, reportSheet, sheet, ROLE_NAME, peerSheet } from './common.js';
+import { $, $$, h, sb, configured, getUser, getProfile, renderTopbar, signIn, googleIcon, toast, errText, bnNum, fmtMarks, icon, isExaminer, reportSheet, sheet, ROLE_NAME, peerSheet, pageFailed } from './common.js';
 import { printSpec } from './pdf.js';
 import { bankSets, setQuestions } from './bank.js';
 import { SUBJECTS, SUBJECT_ORDER, CHAPTER_NAME, CHAPTERS, UNIS } from './syllabus.js';
@@ -175,4 +175,4 @@ async function main() {
   window.addEventListener('hashchange', () => open(location.hash.slice(1)));
   open(location.hash.slice(1));
 }
-main().catch(e => app.replaceChildren(h('div', { class: 'card warn' }, errText(e))));
+main().catch(pageFailed);

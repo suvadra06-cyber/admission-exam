@@ -1,5 +1,5 @@
 // Checking written answers: the examiner opens each page, marks it by hand with a pen, and gives marks.
-import { $, h, sb, configured, getUser, getProfile, renderTopbar, toast, errText, bnNum, fmtMarks, qparam, isExaminer, icon, ask } from './common.js';
+import { $, h, sb, configured, getUser, getProfile, renderTopbar, toast, errText, bnNum, fmtMarks, qparam, isExaminer, icon, ask, pageFailed } from './common.js';
 import { mathEl } from './math.js';
 
 const app = $('#app');
@@ -124,4 +124,4 @@ function paper(img, t, touch) {
   paint();
   return api;
 }
-main().catch(e => app.replaceChildren(h('div', { class: 'card warn' }, errText(e))));
+main().catch(pageFailed);

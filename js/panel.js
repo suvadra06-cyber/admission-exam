@@ -1,6 +1,6 @@
 // Admin panel: owner and admins manage people, examiner requests, exams, notices and settings.
 import { sb, configured, $, h, getUser, getProfile, renderTopbar, signIn, googleIcon, notConfiguredBox,
-  toast, errText, ROLE_NAME, isAdmin, isExaminer, bnNum, ask, sheet, fmtMarks, saveCsv, ACT_WORD, ACT_ICON, icon, timeAgo, activityRow, BN } from './common.js';
+  toast, errText, ROLE_NAME, isAdmin, isExaminer, bnNum, ask, sheet, fmtMarks, saveCsv, ACT_WORD, ACT_ICON, icon, timeAgo, activityRow, BN, pageFailed } from './common.js';
 import { mathEl } from './math.js';
 import { T, reasonName, chapterName } from './qtools.js';
 import { SUBJECTS } from './syllabus.js';
@@ -617,4 +617,4 @@ async function qreports() {
 
 const VIEWS = { overview, live, users, requests, reports, qreports, exams, marks, notices, ai, activity, settings, log };
 
-main().catch(e => { app.innerHTML = ''; app.append(h('div', { class: 'card warn' }, errText(e))); });
+main().catch(pageFailed);

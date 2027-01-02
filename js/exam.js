@@ -1,6 +1,6 @@
 import { mathEl } from './math.js';
 import { sb, configured, $, $$, h, getUser, getProfile, renderTopbar, signIn, googleIcon, notConfiguredBox,
-  fmtMarks, toast, errText, rawError, labelsFor, bnNum, serverOffset, qparam, codeFrom, sheet, enterExam, deviceId, icon, isExaminer } from './common.js';
+  fmtMarks, toast, errText, rawError, labelsFor, bnNum, serverOffset, qparam, codeFrom, sheet, enterExam, deviceId, icon, isExaminer, pageFailed } from './common.js';
 import { photoButtons, blobToBase64 } from './photo.js';
 import { trackSwitches } from './guard.js';
 import { makePalette, showCard } from './qtools.js';
@@ -415,4 +415,4 @@ function submitFailed(error) {
   retryTimer = setTimeout(() => { if (submitBar && !state.finishing) finish(false); }, Math.min(30000, 2000 * 2 ** Math.min(retryN, 4)));
 }
 
-main().catch(e => { app.innerHTML = ''; app.append(h('div', { class: 'card warn' }, errText(e))); });
+main().catch(pageFailed);

@@ -1,5 +1,5 @@
 import { sb, configured, $, $$, h, getUser, getProfile, renderTopbar, etaClock, signIn, googleIcon, notConfiguredBox,
-  fmtMarks, toast, errText, labelsFor, qparam, isAdmin, isExaminer, moreMenu, bnNum, ask, sheet, rawError, fit, setLabel, liveNow } from './common.js';
+  fmtMarks, toast, errText, labelsFor, qparam, isAdmin, isExaminer, moreMenu, bnNum, ask, sheet, rawError, fit, setLabel, liveNow, pageFailed } from './common.js';
 import { parseQuestions, assignByCount, toAsciiDigits } from './parser.js';
 import { aiCard, callHelper, canvasToJpeg, svgToPng, drawFigure, boxToPx, questionCanvas } from './aihelper.js';
 import { setMath, hasMath } from './math.js';
@@ -1219,4 +1219,4 @@ function subjectEditor(exam) {
 // ---------------------------------------------------------------- results
 window.addEventListener('beforeunload', ev => { if (ed.qs.some(q => !q.saved)) { ev.preventDefault(); ev.returnValue = ''; } });
 
-main().catch(e => { app.innerHTML = ''; app.append(h('div', { class: 'card warn' }, errText(e))); });
+main().catch(pageFailed);

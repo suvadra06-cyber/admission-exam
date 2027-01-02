@@ -4,7 +4,7 @@
 // 2. Its questions come in three ways: photos or PDFs read by the AI and OCR, a file or pasted text, or by hand.
 // 3. They are reviewed here, then saved in one go. A set can stay hidden from students until it is checked.
 import { sb, configured, $, h, getUser, getProfile, renderTopbar, signIn, googleIcon, notConfiguredBox, toast, errText, isAdmin,
-  bnNum, qparam, ask, sheet, moreMenu, etaClock, labelsFor, fit, setLabel } from './common.js';
+  bnNum, qparam, ask, sheet, moreMenu, etaClock, labelsFor, fit, setLabel, pageFailed } from './common.js';
 import { SUBJECTS, SUBJECT_ORDER, CHAPTERS, UNIS, LEVELS } from './syllabus.js';
 import { setMath, hasMath } from './math.js';
 import { callHelper, drawFigure, svgToPng } from './aihelper.js';
@@ -464,4 +464,4 @@ async function saveSet() {
 
 window.addEventListener('beforeunload', ev => { if (st.dirty) { ev.preventDefault(); ev.returnValue = ''; } });
 
-main().catch(e => { app.innerHTML = ''; app.append(h('div', { class: 'card warn' }, errText(e))); });
+main().catch(pageFailed);

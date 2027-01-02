@@ -1,5 +1,5 @@
 // Communities: an examiner's place for their students. The examiner makes channels and posts notices; students only read.
-import { $, h, sb, configured, getUser, getProfile, renderTopbar, signIn, googleIcon, toast, errText, bnNum, qparam, isExaminer, icon, sheet, ask, moreMenu } from './common.js';
+import { $, h, sb, configured, getUser, getProfile, renderTopbar, signIn, googleIcon, toast, errText, bnNum, qparam, isExaminer, icon, sheet, ask, moreMenu, pageFailed } from './common.js';
 import { linkSheet } from './examiner.js';
 
 const app = $('#app');
@@ -109,4 +109,4 @@ async function room(id) {
   exams.filter(e => e.status === 'published').length ? h('div', { class: 'exam-grid slim' }, ...exams.filter(e => e.status === 'published').slice(0, 6).map(e => h('a', { class: 'card comm', href: `join.html?c=${e.share_code}` }, h('span', { class: 'comm-i' }, icon(e.live ? 'clock' : 'grid')), h('span', { class: 'grow' }, h('b', {}, e.title), h('div', { class: 'small muted' }, e.live ? when(e.starts_at) : `${bnNum(e.duration_min)} মিনিট`)), e.live ? h('span', { class: 'badge live' }, 'লাইভ') : null))) : '', tabs, feed);
   paint();
 }
-main().catch(e => app.replaceChildren(h('div', { class: 'card warn' }, errText(e))));
+main().catch(pageFailed);

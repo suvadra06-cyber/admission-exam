@@ -4,7 +4,7 @@ import { pushRow, pushResync, pushForget, installNudge, installNow, standalone }
 import { lang, setLang, startEnglish } from './lang.js';
 export { lang };
 startEnglish();
-export const APP_VERSION = '9.0.9';   // shown beside the name, so anyone can see which version the phone runs
+export const APP_VERSION = '9.0.10';   // shown beside the name, so anyone can see which version the phone runs
 
 export const configured = !SUPABASE_URL.startsWith('YOUR_');
 export const sb = globalThis.__MOCK_SB__ || (configured
@@ -115,6 +115,22 @@ function stuckNote() {
       } }, 'সাইন আউট করে আবার ঢুকুন')));
   (document.getElementById('app') || document.body).prepend(box);
 }
+// A page that could not open: a plain message with a way to try again, never a blank page or a bare code error.
+// The technical text stays small underneath, so a student can send a screenshot of it.
+export function pageFailed(e) {
+  console.error(e);
+  const app = document.getElementById('app') || document.body;
+  document.body.classList.remove('in-exam');
+  const en = lang() === 'en';
+  app.replaceChildren(h('div', { class: 'card warn center', style: 'margin:16px' },
+    h('b', {}, en ? 'This page could not open.' : 'পাতাটি খোলা যায়নি।'),
+    h('p', { class: 'muted' }, en ? 'Check the internet and try again. Your saved answers are kept.' : 'ইন্টারনেট দেখে আবার চেষ্টা করুন। আপনার দেওয়া উত্তর রাখা আছে।'),
+    h('div', { class: 'row', style: 'justify-content:center;gap:8px' },
+      h('button', { class: 'btn', onclick: () => location.reload() }, en ? 'Try again' : 'আবার চেষ্টা করুন'),
+      h('a', { class: 'btn ghost', href: 'index.html' }, en ? 'Home' : 'হোম')),
+    h('p', { class: 'small muted', style: 'margin-top:8px' }, errText(e))));
+}
+
 // Any page whose start-up fails shows the problem instead of spinning for ever.
 addEventListener('unhandledrejection', ev => {
   const app = document.getElementById('app');
