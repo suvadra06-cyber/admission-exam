@@ -302,7 +302,7 @@ if (typeof window !== 'undefined') {
     let reloaded = false;
     navigator.serviceWorker.addEventListener('controllerchange', () => {
       const typing = [...document.querySelectorAll('textarea, input[type=text], [contenteditable=true]')].some(el => (el.value ?? el.textContent ?? '').trim());
-      if (!hadController || reloaded || typing || /\/(exam|join|practice|admin|bank|check|panel|doubt|community)(\.html)?$/.test(location.pathname)) return;
+      if (!hadController || reloaded || typing || /\/(exam|join|practice|papers|admin|bank|check|panel|doubt|community)(\.html)?$/.test(location.pathname)) return;
       reloaded = true; location.reload();
     });
     // updateViaCache none: the phone always asks the server for the newest sw.js, so an old build never sticks
@@ -426,7 +426,7 @@ export function renderTopbar(user, profile) {
   const bar = $('#topbar');
   if (!bar) return;
   bar.innerHTML = ''; document.body.classList.remove('has-back');
-  const file = location.pathname.split('/').pop() || 'index.html';
+  const file = (f => (f && !f.includes('.') ? `${f}.html` : f || 'index.html'))(location.pathname.split('/').pop());   // Cloudflare serves /papers for papers.html
   // in the new look a paper's own pages (practice.html?uni=, ?set=, ?view=) belong to the Question Bank tab
   const qp = new URLSearchParams(location.search), paperPage = PREVIEW && file === 'practice.html' && !qp.get('mode') && !qp.get('challenge') && (qp.get('uni') || qp.get('set') || qp.get('view'));
   const here = paperPage ? 'papers.html' : { 'exam.html': PREVIEW ? 'exams.html' : 'join.html', 'join.html': PREVIEW ? 'exams.html' : 'join.html', 'result.html': 'index.html', 'print.html': 'admin.html', 'check.html': 'admin.html', 'bank.html': 'panel.html' }[file] || file;
@@ -437,13 +437,20 @@ export function renderTopbar(user, profile) {
   const brand = cls => h('a', { class: `brand ${cls}`, href: 'index.html', 'aria-label': APP_NAME }, logoMark('brand-logo'),
     h('span', { class: 'brand-name' }, APP_NAME), h('small', { class: 'ver' }, `v${APP_VERSION}`));
 
-  const ex = isExaminer(profile);
+  // new look: the owner can walk round the site as a student sees it (index.html?view=student or ?as=student) until they go back to their own home
+  const vq = new URLSearchParams(location.search);
+  if (PREVIEW && isExaminer(profile)) {
+    if (vq.get('view') === 'student' || vq.get('as') === 'student') sessionStorage.setItem('as_student', '1');
+    else if (file === 'index.html' || file === '') sessionStorage.removeItem('as_student');
+  }
+  const peek = PREVIEW && isExaminer(profile) && sessionStorage.getItem('as_student') === '1';
+  const ex = isExaminer(profile) && !peek;
   // Teachers get a teacher's menu: no practice, joining, progress or leaderboard, since they don't sit exams.
   const main = ex ? [
     ['index.html', 'home', 'হোম'], ['admin.html', 'grid', 'লাইভ পরীক্ষা'], ['community.html', 'people', 'কমিউনিটি'],
     isAdmin(profile) ? ['panel.html', 'shield', 'অ্যাডমিন'] : ['doubt.html', 'help', 'প্রশ্ন জিজ্ঞাসা'],
   ] : [
-    ['index.html', 'home', 'হোম'], ...(PREVIEW ? [['exams.html', 'grid', 'পরীক্ষা'], ['practice.html', 'book', 'অনুশীলন'], ['papers.html', 'bank', 'প্রশ্নব্যাংক']]
+    [peek ? 'index.html?view=student' : 'index.html', 'home', 'হোম'], ...(PREVIEW ? [[peek ? 'exams.html?view=student' : 'exams.html', 'grid', 'পরীক্ষা'], ['practice.html', 'book', 'অনুশীলন'], ['papers.html', 'bank', 'প্রশ্নব্যাংক']]
       : [['practice.html', 'book', 'অনুশীলন'], ['join.html', 'join', 'লাইভ পরীক্ষা']]), ['me.html', 'chart', 'অগ্রগতি'],
   ];
   const more = !user ? [] : ex ? [
@@ -453,7 +460,7 @@ export function renderTopbar(user, profile) {
   ].filter(Boolean) : [
     ['community.html', 'people', 'কমিউনিটি'], ['me.html#remarks', 'chat', 'মন্তব্য'], ['me.html#board', 'trophy', 'লিডারবোর্ড'], ['doubt.html', 'help', 'প্রশ্ন জিজ্ঞাসা'],
   ];
-  const link = cls => ([href, ic, text]) => h('a', { class: cls, href, 'data-nav': href, 'aria-current': here === href ? 'page' : null }, icon(ic), h('span', {}, text));
+  const link = cls => ([href, ic, text]) => h('a', { class: cls, href, 'data-nav': href, 'aria-current': here === href.split('?')[0] ? 'page' : null }, icon(ic), h('span', {}, text));
 
   let nav = null;
   const menu = () => {
