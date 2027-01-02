@@ -1106,3 +1106,13 @@ a.list-row:hover, a.list-row:focus-visible { background: var(--surface-2); }
 .me-in { margin-left: 4px; }
 /* Practice and Question Bank headers */
 .page-lead { margin: -4px 0 14px; color: var(--muted); font-size: 14px; }
+
+/* 9.1.2 preview: old layout, small punchy solid icons */
+body .tile.pk .ti.ti, body .mt-hero.pk .ti.ti, body .bank-link.pk .ti.ti { width: 34px; height: 34px; border-radius: 10px; border: 0; background: var(--c) !important; color: #fff !important; box-shadow: none; }
+body .tile.pk .ti .ico, .mt-hero.pk .ti .ico, .bank-link.pk .ti .ico { width: 18px; height: 18px; stroke-width: 2.3; }
+[data-theme=dark] body .tile.pk .ti.ti, [data-theme=dark] body .mt-hero.pk .ti.ti, [data-theme=dark] body .bank-link.pk .ti.ti { color: #15121f !important; }
+.tile.pk::after { background: var(--c); }
+.mt-hero.pk { border-color: var(--line); }
+.bank-link { display: flex; align-items: center; gap: 12px; margin: 14px 0 4px; padding: 12px 14px; color: var(--ink); text-decoration: none; border-radius: 14px; }
+.bank-link .grow { display: grid; gap: 1px; } .bank-link b { font-size: 15px; } .bank-link small { font-size: 12.5px; }
+.bank-link > .ico { color: var(--muted); }

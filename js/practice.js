@@ -74,14 +74,16 @@ const head = (title, back, to = 'অনুশীলন') => h('div', { class: 'p
 function renderHome() {
   turn++;
   app.replaceChildren();
-  if (PREVIEW) return onPapers ? renderPapers() : renderPractice();
-  const way = (cls, href, ic, t) => h('a', { class: `tile ${cls}`, href }, h('span', { class: 'ti' }, icon(ic)), h('b', {}, t));
-  put(head('অনুশীলন'), h('a', { class: 'card mt-hero', href: 'practice.html?mode=model' }, h('span', { class: 'ti' }, icon('spark')),
+  if (PREVIEW && onPapers) return renderPapers();
+  // new look: small solid colour icons, and the question bank lives on its own page instead of under Practice
+  const way = (cls, href, ic, t, c) => h('a', { class: PREVIEW ? `tile pk ${c}` : `tile ${cls}`, href }, h('span', { class: 'ti' }, icon(ic)), h('b', {}, t));
+  put(head('অনুশীলন'), h('a', { class: PREVIEW ? 'card mt-hero pk c-purple' : 'card mt-hero', href: 'practice.html?mode=model' }, h('span', { class: 'ti' }, icon('spark')),
     h('span', { class: 'grow' }, h('b', {}, 'Disha AI স্পেশাল মডেল টেস্ট')), icon('play')),
-  h('div', { class: 'tiles' }, way('v', 'practice.html?mode=quick', 'bolt', 'দ্রুত পরীক্ষা'), way('m', 'practice.html?mode=chapter', 'list', 'অধ্যায়ভিত্তিক পরীক্ষা'),
-    way('s', 'practice.html?mode=custom', 'sliders', 'নিজের মতো পরীক্ষা'), way('p', 'practice.html?mode=ai', 'spark', 'Disha AI প্রশ্নপত্র'),
-    way('m', 'practice.html?mode=mistakes', 'notebook', 'ভুলের খাতা'), way('s', 'doubt.html', 'help', 'প্রশ্ন জিজ্ঞাসা')),
-  trackStrip(), bankSection());
+  h('div', { class: 'tiles' }, way('v', 'practice.html?mode=quick', 'bolt', 'দ্রুত পরীক্ষা', 'c-purple'), way('m', 'practice.html?mode=chapter', 'list', 'অধ্যায়ভিত্তিক পরীক্ষা', 'c-teal'),
+    way('s', 'practice.html?mode=custom', 'sliders', 'নিজের মতো পরীক্ষা', 'c-blue'), way('p', 'practice.html?mode=ai', 'spark', 'Disha AI প্রশ্নপত্র', 'c-pink'),
+    way('m', 'practice.html?mode=mistakes', 'notebook', 'ভুলের খাতা', 'c-amber'), way('s', 'doubt.html', 'help', 'প্রশ্ন জিজ্ঞাসা', 'c-teal')),
+  trackStrip(), PREVIEW ? h('a', { class: 'card bank-link pk c-amber', href: 'papers.html' }, h('span', { class: 'ti' }, icon('bank')),
+    h('span', { class: 'grow' }, h('b', {}, 'প্রশ্নব্যাংক'), h('small', { class: 'muted' }, 'বিগত বছরের প্রশ্নপত্র, আলাদা পেজে')), icon('next')) : bankSection());
   if (location.hash === '#bank') requestAnimationFrame(() => $('#bank')?.scrollIntoView({ block: 'start' }));
 }
 

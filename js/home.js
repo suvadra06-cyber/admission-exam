@@ -81,7 +81,6 @@ async function main() {
   const peek = profile?.role === 'owner' && qparam('view') === 'student';
   if (isExaminer(profile) && !peek) return teacherHome(user, profile, first);
   if (peek) app.append(h('div', { class: 'card notice' }, 'আপনি শিক্ষার্থীর চোখে হোম দেখছেন। ', h('a', { href: 'index.html' }, 'নিজের হোমে ফিরুন')));
-  if (PREVIEW) return homePreview(user, profile, first);
   // A plain home: a greeting line, six shortcuts, then four tabs (for you, exams, drills, challenges). No hero block.
   document.body.classList.add('home-s');
   const streak = h('a', { class: 'streak hidden', href: 'me.html' }, icon('flame'), h('b', {}));
@@ -89,11 +88,12 @@ async function main() {
   app.append(h('div', { class: 'home-hello' }, h('div', {}, h('div', { class: 'small muted' }, greet), h('h1', {}, first ? `হ্যালো, ${first}` : 'হ্যালো')), streak));
   const progressP = sb.rpc('ex_my_progress').then(({ data }) => data, () => null);
   progressP.then(data => { if (data?.streak) { streak.lastChild.textContent = `${bnNum(data.streak)} দিন`; streak.classList.remove('hidden'); } });
-  const tile = (href, ic, t) => h('a', { class: 'tile', href }, h('span', { class: 'ti' }, icon(ic)), h('b', {}, t));
+  // new look: each shortcut gets a small solid colour icon, and the question bank opens its own page
+  const tile = (href, ic, t, c) => h('a', { class: PREVIEW ? `tile pk ${c}` : 'tile', href }, h('span', { class: 'ti' }, icon(ic)), h('b', {}, t));
   app.append(h('div', { class: 'tiles' },
-    tile('practice.html?mode=quick', 'bolt', 'দ্রুত পরীক্ষা'), tile('practice.html?mode=chapter', 'list', 'অধ্যায়ভিত্তিক পরীক্ষা'),
-    tile('practice.html#bank', 'bank', 'প্রশ্নব্যাংক'), tile('practice.html?mode=custom', 'sliders', 'নিজের মতো পরীক্ষা'),
-    tile('practice.html?mode=mistakes', 'notebook', 'ভুলের খাতা'), tile('doubt.html', 'help', 'প্রশ্ন জিজ্ঞাসা')));
+    tile('practice.html?mode=quick', 'bolt', 'দ্রুত পরীক্ষা', 'c-purple'), tile('practice.html?mode=chapter', 'list', 'অধ্যায়ভিত্তিক পরীক্ষা', 'c-teal'),
+    tile(PREVIEW ? 'papers.html' : 'practice.html#bank', 'bank', 'প্রশ্নব্যাংক', 'c-amber'), tile('practice.html?mode=custom', 'sliders', 'নিজের মতো পরীক্ষা', 'c-blue'),
+    tile('practice.html?mode=mistakes', 'notebook', 'ভুলের খাতা', 'c-pink'), tile('doubt.html', 'help', 'প্রশ্ন জিজ্ঞাসা', 'c-teal')));
 
   const pushSlot = h('div', {});
   app.append(pushSlot);
@@ -108,6 +108,7 @@ async function main() {
   await notices();
   app.append(tabBar, suggBox, examBox, drillBox, chalBox);
   show(on);
+  if (PREVIEW) { const fb = feedbackCard(); if (fb) app.append(fb); }
   if (profile?.suspended) return;
   if (profile?.requested_role === 'examiner' && !isExaminer(profile)) {
     app.append(h('div', { class: 'card examiner-strip' },

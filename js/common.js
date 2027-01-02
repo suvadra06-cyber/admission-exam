@@ -4,7 +4,7 @@ import { pushRow, pushResync, pushForget, installNudge, installNow, standalone }
 import { lang, setLang, startEnglish } from './lang.js';
 export { lang };
 startEnglish();
-export const APP_VERSION = '9.1.1';   // shown beside the name, so anyone can see which version the phone runs
+export const APP_VERSION = '9.1.2';   // shown beside the name, so anyone can see which version the phone runs
 
 // The new look is tried first behind a switch: ?preview=1 turns it on for this phone, ?preview=0 turns it off.
 export const PREVIEW = (() => {
@@ -429,7 +429,7 @@ export function renderTopbar(user, profile) {
   const file = (f => (f && !f.includes('.') ? `${f}.html` : f || 'index.html'))(location.pathname.split('/').pop());   // Cloudflare serves /papers for papers.html
   // in the new look a paper's own pages (practice.html?uni=, ?set=, ?view=) belong to the Question Bank tab
   const qp = new URLSearchParams(location.search), paperPage = PREVIEW && file === 'practice.html' && !qp.get('mode') && !qp.get('challenge') && (qp.get('uni') || qp.get('set') || qp.get('view'));
-  const here = paperPage ? 'papers.html' : { 'exam.html': PREVIEW ? 'exams.html' : 'join.html', 'join.html': PREVIEW ? 'exams.html' : 'join.html', 'result.html': 'index.html', 'print.html': 'admin.html', 'check.html': 'admin.html', 'bank.html': 'panel.html' }[file] || file;
+  const here = paperPage ? 'papers.html' : { 'exam.html': 'join.html', 'result.html': 'index.html', 'print.html': 'admin.html', 'check.html': 'admin.html', 'bank.html': 'panel.html' }[file] || file;
   const name = profile?.full_name || user?.user_metadata?.full_name || 'আমি';
   const avatar = () => (user?.user_metadata?.avatar_url
     ? h('img', { class: 'avatar', src: user.user_metadata.avatar_url, alt: '', referrerpolicy: 'no-referrer' })
@@ -450,16 +450,16 @@ export function renderTopbar(user, profile) {
     ['index.html', 'home', 'হোম'], ['admin.html', 'grid', 'লাইভ পরীক্ষা'], ['community.html', 'people', 'কমিউনিটি'],
     isAdmin(profile) ? ['panel.html', 'shield', 'অ্যাডমিন'] : ['doubt.html', 'help', 'প্রশ্ন জিজ্ঞাসা'],
   ] : [
-    [peek ? 'index.html?view=student' : 'index.html', 'home', 'হোম'], ...(PREVIEW ? [[peek ? 'exams.html?view=student' : 'exams.html', 'grid', 'পরীক্ষা'], ['practice.html', 'book', 'অনুশীলন'], ['papers.html', 'bank', 'প্রশ্নব্যাংক']]
-      : [['practice.html', 'book', 'অনুশীলন'], ['join.html', 'join', 'লাইভ পরীক্ষা']]), ['me.html', 'chart', 'অগ্রগতি'],
+    [peek ? 'index.html?view=student' : 'index.html', 'home', 'হোম'], ['practice.html', 'book', 'অনুশীলন'], ['join.html', 'join', 'লাইভ পরীক্ষা'], ['me.html', 'chart', 'অগ্রগতি'],
   ];
   const more = !user ? [] : ex ? [
     ['me.html', 'user', 'প্রোফাইল'], ['admin.html?new=1', 'pen', 'নতুন পরীক্ষা'],
     isAdmin(profile) ? ['doubt.html', 'help', 'প্রশ্ন জিজ্ঞাসা'] : null,
     isAdmin(profile) ? ['bank.html', 'bank', 'প্রশ্নব্যাংক'] : null,
   ].filter(Boolean) : [
+    PREVIEW ? ['papers.html', 'bank', 'প্রশ্নব্যাংক'] : null,   // new look: the question bank has its own page, opened from the menu and the home
     ['community.html', 'people', 'কমিউনিটি'], ['me.html#remarks', 'chat', 'মন্তব্য'], ['me.html#board', 'trophy', 'লিডারবোর্ড'], ['doubt.html', 'help', 'প্রশ্ন জিজ্ঞাসা'],
-  ];
+  ].filter(Boolean);
   const link = cls => ([href, ic, text]) => h('a', { class: cls, href, 'data-nav': href, 'aria-current': here === href.split('?')[0] ? 'page' : null }, icon(ic), h('span', {}, text));
 
   let nav = null;
@@ -503,8 +503,7 @@ export function renderTopbar(user, profile) {
   } }, 'Preview'));
   if (user && !profile?.suspended) bar.append(bell('bell-btn'));   // the owner's bell shows site activity; everyone else's, their own news
   bar.append(themeButton());
-  // new look: a student's tab bar has the five places (Home, Exams, Practice, Question Bank, Progress); the menu opens from the photo at the top
-  const slim = PREVIEW && !ex;
+  const slim = false;   // the five-place bar was tried in the preview; the old tabs stay
   footer();
   if (document.body.classList.contains('in-exam')) return;
   const last = cls => (user ? h('button', { class: `${cls} menu-open`, onclick: menu, 'aria-label': 'মেনু' }, icon('menu'), h('span', {}, 'মেনু'))
