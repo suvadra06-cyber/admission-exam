@@ -4,7 +4,7 @@ import { pushRow, pushResync, pushForget, installNudge, installNow, standalone }
 import { lang, setLang, startEnglish } from './lang.js';
 export { lang };
 startEnglish();
-export const APP_VERSION = '9.0.8';   // shown beside the name, so anyone can see which version the phone runs
+export const APP_VERSION = '9.0.9';   // shown beside the name, so anyone can see which version the phone runs
 
 export const configured = !SUPABASE_URL.startsWith('YOUR_');
 export const sb = globalThis.__MOCK_SB__ || (configured
@@ -233,10 +233,11 @@ if (typeof window !== 'undefined') {
     let reloaded = false;
     navigator.serviceWorker.addEventListener('controllerchange', () => {
       const typing = [...document.querySelectorAll('textarea, input[type=text], [contenteditable=true]')].some(el => (el.value ?? el.textContent ?? '').trim());
-      if (!hadController || reloaded || typing || /(exam|join|practice|admin|bank|check|panel|doubt|community)\.html$/.test(location.pathname)) return;
+      if (!hadController || reloaded || typing || /\/(exam|join|practice|admin|bank|check|panel|doubt|community)(\.html)?$/.test(location.pathname)) return;
       reloaded = true; location.reload();
     });
-    window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+    // updateViaCache none: the phone always asks the server for the newest sw.js, so an old build never sticks
+    window.addEventListener('load', () => navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(reg => reg.update()).catch(() => {}));
   }
 }
 

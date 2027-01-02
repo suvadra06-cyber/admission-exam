@@ -690,7 +690,10 @@ function tick() {
 
 async function finishTest(auto, stopped = false) {
   if (!test) return;
-  const r = test; test = null; stopTimer(); r.switches?.stop(); r.stopped = stopped; clearTimeout(liveTimer); sb.rpc('ex_live_done').then(() => {}, () => {});
+  const r = test; test = null; stopTimer();
+  // a test reopened from the phone's storage has only the saved count here, not the live counter, so there is nothing to stop
+  try { r.switches?.stop?.(); } catch { /* nothing to stop */ }
+  r.switches = { count: r.switches?.count || 0 }; r.stopped = stopped; clearTimeout(liveTimer); sb.rpc('ex_live_done').then(() => {}, () => {});
   localStorage.removeItem(CUR); localStorage.removeItem(CUR_A);
   document.body.classList.remove('in-exam'); renderTopbar(user, profile);
   if (auto) toast(tr('সময় শেষ।', 'Time is up.'));
@@ -853,7 +856,11 @@ async function main() {
   if (cur && curA?.at === cur.deadline) cur.answers = curA.a || cur.answers;
   if (unsent?.user === user.id) sendResult(unsent.p).catch(() => {});
   [sets, seen] = await Promise.all([bankSets().catch(e => { toast(errText(e), 'bad'); return []; }), seenMap().catch(() => new Map())]);
-  if (cur?.v === 2 && cur.user === user.id) { test = cur; if (Date.now() >= cur.deadline) return finishTest(true); liveWatch(); liveSend(true); return renderTest(); }
+  if (cur?.v === 2 && cur.user === user.id) {
+    // a test left open on this phone: finish it if its time ran out, else carry on. If the saved copy is broken, drop it so the page still opens.
+    try { test = cur; if (Date.now() >= cur.deadline) return await finishTest(true); liveWatch(); liveSend(true); return renderTest(); }
+    catch (e) { console.warn('saved test dropped', e); test = null; localStorage.removeItem(CUR); localStorage.removeItem(CUR_A); document.body.classList.remove('in-exam'); }
+  }
   const mode = qparam('mode'), uni = qparam('uni');
   if (mode === 'quick') return renderQuick(uni);
   if (mode === 'chapter') return renderChapter();
