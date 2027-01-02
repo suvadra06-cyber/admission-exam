@@ -83,6 +83,7 @@ async function main() {
   if (peek) app.append(h('div', { class: 'card notice' }, 'আপনি শিক্ষার্থীর চোখে হোম দেখছেন। ', h('a', { href: 'index.html' }, 'নিজের হোমে ফিরুন')));
   // A plain home: a greeting line, six shortcuts, then four tabs (for you, exams, drills, challenges). No hero block.
   document.body.classList.add('home-s');
+  if (PREVIEW) document.body.classList.add('home-v');   // new look: more room between parts, tabs with icons and a sliding switch
   const streak = h('a', { class: 'streak hidden', href: 'me.html' }, icon('flame'), h('b', {}));
   const hour = new Date().getHours(), greet = hour < 12 ? 'সুপ্রভাত' : hour < 17 ? 'শুভ দুপুর' : hour < 20 ? 'শুভ সন্ধ্যা' : 'শুভ রাত্রি';
   app.append(h('div', { class: 'home-hello' }, h('div', {}, h('div', { class: 'small muted' }, greet), h('h1', {}, first ? `হ্যালো, ${first}` : 'হ্যালো')), streak));
@@ -102,8 +103,23 @@ async function main() {
   const panes = { sugg: suggBox, exams: examBox, drill: drillBox, chal: chalBox };
   const TABS = [['sugg', 'আপনার জন্য'], ['exams', 'পরীক্ষা'], ['drill', 'ড্রিল'], ['chal', 'চ্যালেঞ্জ']];
   let on = panes[location.hash.slice(1)] ? location.hash.slice(1) : sessionStorage.getItem('home_tab') || 'sugg';
-  const tabBar = h('div', { class: 'home-tabs', role: 'tablist' }, ...TABS.map(([k, t]) => h('button', { type: 'button', role: 'tab', dataset: { k }, onclick: () => show(k) }, t)));
-  const show = k => { on = panes[k] ? k : 'sugg'; sessionStorage.setItem('home_tab', on); tabBar.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.k === on))); Object.entries(panes).forEach(([kk, el]) => { el.hidden = kk !== on; }); };
+  const TAB_IC = { sugg: ['spark', 'c-purple'], exams: ['grid', 'c-blue'], drill: ['target', 'c-teal'], chal: ['trophy', 'c-amber'] };
+  const thumb = PREVIEW ? h('span', { class: 'ht-thumb', 'aria-hidden': 'true' }) : null;
+  const tabBar = h('div', { class: PREVIEW ? 'home-tabs ht' : 'home-tabs', role: 'tablist' }, thumb, ...TABS.map(([k, t]) => h('button', { type: 'button', role: 'tab', dataset: { k }, class: PREVIEW ? TAB_IC[k][1] : null, onclick: () => show(k) },
+    PREVIEW ? h('span', { class: 'ht-i' }, icon(TAB_IC[k][0])) : null, PREVIEW ? h('span', { class: 'ht-t' }, t) : t)));
+  const order = TABS.map(([k]) => k);
+  const show = k => {
+    const from = order.indexOf(on);
+    on = panes[k] ? k : 'sugg'; sessionStorage.setItem('home_tab', on);
+    tabBar.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.k === on)));
+    Object.entries(panes).forEach(([kk, el]) => { el.hidden = kk !== on; });
+    if (!PREVIEW) return;
+    const to = order.indexOf(on);
+    thumb.style.transform = `translateX(${to * 100}%)`;
+    // the new pane slides in from the side of the tab that was pressed
+    const el = panes[on]; el.classList.remove('pane-l', 'pane-r'); void el.offsetWidth;
+    if (from !== to && from >= 0) el.classList.add(to > from ? 'pane-r' : 'pane-l');
+  };
   addEventListener('hashchange', () => { if (panes[location.hash.slice(1)]) show(location.hash.slice(1)); });
   await notices();
   app.append(tabBar, suggBox, examBox, drillBox, chalBox);

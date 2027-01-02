@@ -1116,3 +1116,28 @@ body .tile.pk .ti .ico, .mt-hero.pk .ti .ico, .bank-link.pk .ti .ico { width: 18
 .bank-link { display: flex; align-items: center; gap: 12px; margin: 14px 0 4px; padding: 12px 14px; color: var(--ink); text-decoration: none; border-radius: 14px; }
 .bank-link .grow { display: grid; gap: 1px; } .bank-link b { font-size: 15px; } .bank-link small { font-size: 12.5px; }
 .bank-link > .ico { color: var(--muted); }
+
+/* 9.1.3 preview: more room on the home, tabs with icons and a sliding switch */
+body.home-v .home-hello { margin: 8px 0 22px; }
+body.home-v .tiles { gap: 12px; margin-bottom: 28px; }
+body.home-v .tile { min-height: 64px; padding: 12px 14px; gap: 12px; border-radius: 16px; }
+body.home-v .tile b { font-size: 14.5px; line-height: 1.35; }
+body.home-v .push-nudge { margin: 0 0 24px; }
+body.home-v .home-tabs.ht { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; padding: 5px; margin: 6px 0 18px; border: 0; border-radius: 18px; background: var(--surface-2); overflow: visible; }
+body.home-v .ht-thumb { position: absolute; top: 5px; bottom: 5px; left: 5px; width: calc((100% - 10px) / 4); border-radius: 14px; background: var(--surface); box-shadow: 0 1px 3px rgba(0,0,0,.08); transition: transform .32s cubic-bezier(.3, 1.3, .5, 1); }
+[data-theme=dark] body.home-v .ht-thumb { box-shadow: 0 1px 0 rgba(255,255,255,.04); }
+body.home-v .home-tabs.ht button { position: relative; z-index: 1; display: grid; justify-items: center; gap: 5px; padding: 9px 2px 8px; margin: 0; border: 0; border-radius: 14px; color: var(--muted); font: 600 13px/1.2 var(--font); transition: color .2s; }
+body.home-v .home-tabs.ht button[aria-selected=true] { color: var(--ink); border: 0; }
+body.home-v .ht-i { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; background: var(--c-soft); color: var(--c); transition: background .25s, color .25s, transform .25s; }
+body.home-v .ht-i .ico { width: 17px; height: 17px; stroke-width: 2.3; }
+body.home-v .home-tabs.ht button[aria-selected=true] .ht-i { background: var(--c); color: #fff; transform: scale(1.06); }
+[data-theme=dark] body.home-v .home-tabs.ht button[aria-selected=true] .ht-i { color: #15121f; }
+body.home-v .ht-t { white-space: nowrap; }
+body.home-v .home-tabs.ht + div .sec-h, body.home-v .home-tabs.ht ~ div > .sec-h:first-child { margin-top: 4px; }
+body.home-v .sugg-grid, body.home-v .list { gap: 14px; }
+body.home-v .sugg { padding: 16px 16px 18px; }
+@keyframes pane-r { from { opacity: 0; transform: translateX(18px); } to { opacity: 1; transform: none; } }
+@keyframes pane-l { from { opacity: 0; transform: translateX(-18px); } to { opacity: 1; transform: none; } }
+body.home-v .pane-r { animation: pane-r .28s var(--ease, ease-out) both; }
+body.home-v .pane-l { animation: pane-l .28s var(--ease, ease-out) both; }
+@media (prefers-reduced-motion: reduce) { body.home-v .ht-thumb { transition: none; } body.home-v .pane-r, body.home-v .pane-l { animation: none; } }

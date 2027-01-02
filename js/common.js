@@ -4,7 +4,7 @@ import { pushRow, pushResync, pushForget, installNudge, installNow, standalone }
 import { lang, setLang, startEnglish } from './lang.js';
 export { lang };
 startEnglish();
-export const APP_VERSION = '9.1.2';   // shown beside the name, so anyone can see which version the phone runs
+export const APP_VERSION = '9.1.3';   // shown beside the name, so anyone can see which version the phone runs
 
 // The new look is tried first behind a switch: ?preview=1 turns it on for this phone, ?preview=0 turns it off.
 export const PREVIEW = (() => {
