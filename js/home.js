@@ -312,7 +312,7 @@ async function homePreview(user, profile, first) {
   nextBox.replaceChildren(...(top ? [h('a', { class: 'card next-up', href: top.href },
     h('span', { class: 'nu-art', 'aria-hidden': 'true' }, duo(tagIcon(top.tag))),
     h('div', { class: 'nu-k' }, 'এরপর যা দেবেন'), h('span', { class: 'nu-tag' }, top.tag), h('h2', {}, top.title), top.why ? h('p', {}, top.why) : null,
-    h('span', { class: 'btn' }, icon('play'), h('span', {}, 'শুরু করুন'))) ] : []));
+    h('span', { class: 'btn ghost' }, icon('play'), h('span', {}, 'শুরু করুন'))) ] : []));
   if (rest.length) forYou.replaceChildren(h('div', { class: 'sec-h' }, h('h2', {}, 'আপনার জন্য')),
     h('div', { class: 'card list-card' }, ...rest.slice(0, 5).map(it => h('a', { class: 'list-row', href: it.href },
       h('span', { class: `ri ${tagColor(it.tag)}` }, duo(tagIcon(it.tag))),
