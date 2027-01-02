@@ -4,7 +4,7 @@ import { pushRow, pushResync, pushForget, installNudge, installNow, standalone }
 import { lang, setLang, startEnglish } from './lang.js';
 export { lang };
 startEnglish();
-export const APP_VERSION = '9.0.11';   // shown beside the name, so anyone can see which version the phone runs
+export const APP_VERSION = '9.0.12';   // shown beside the name, so anyone can see which version the phone runs
 
 export const configured = !SUPABASE_URL.startsWith('YOUR_');
 // Renewing the sign-in gives up after 10 s on a stalled mobile connection, so the library keeps the person signed in
@@ -246,7 +246,7 @@ export async function signIn(as) {
 export async function signOut() {
   await Promise.race([pushForget().catch(() => {}), new Promise(r => setTimeout(r, 3000))]);
   try { ['nav_n', 'othoi_ping'].forEach(k => sessionStorage.removeItem(k)); } catch { /* private mode */ }
-  await sb.auth.signOut();
+  await sb.auth.signOut({ scope: 'local' });   // local: signing out here must not sign the phone out too
   location.href = 'index.html';
 }
 
