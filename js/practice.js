@@ -128,8 +128,9 @@ async function fillSets(key, box) {
 }
 // papers grouped by session, newest first; practice sets without a year come first
 function sessions(list, qs, key) {
-  const years = [...new Set(list.map(s => s.year || 0))].sort((a, b) => (b || 9999) - (a || 9999));
-  return years.map(y => h('section', { class: 'session' }, h('h3', { class: 'session-h' }, y ? `${bnNum(y)}-${bnNum(String(y + 1).slice(2))} সেশন` : 'প্রস্তুতি সেট'),
+  // new look: real past papers first, newest session on top; model tests and practice sets after them
+  const years = [...new Set(list.map(s => s.year || 0))].sort((a, b) => PREVIEW ? (b || -1) - (a || -1) : (b || 9999) - (a || 9999));
+  return years.map(y => h('section', { class: 'session' }, h('h3', { class: 'session-h' }, y ? `${bnNum(y)}-${bnNum(String(y + 1).slice(2))} সেশন` : PREVIEW ? 'মডেল টেস্ট ও প্রস্তুতি সেট' : 'প্রস্তুতি সেট'),
     ...list.filter(s => (s.year || 0) === y).sort((a, b) => a.label.localeCompare(b.label)).map(s => setCard(s, qs.filter(q => q.set === s.id), key))));
 }
 // How many questions a student answers in this paper: with optional subjects, only the ones they pick, as in the real test.
