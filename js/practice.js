@@ -81,11 +81,11 @@ function renderHome() {
 }
 
 // The question bank: a tab for each university, then its papers by session. Each paper: view the questions, sit it as an exam, or the ⋮ menu (PDFs, share).
-const rank = k => ({ jnu: 0, agri: 1 }[k] ?? 2);
+const rank = k => ({ agri: 0, jnu: 1 }[k] ?? 2);
 function bankSection() {
-  const keys = Object.keys(UNIS).filter(k => papersOf(k).length).sort((a, b) => rank(a) - rank(b));   // JnU and Krishi first: their exams are next
+  const keys = Object.keys(UNIS).filter(k => papersOf(k).length).sort((a, b) => rank(a) - rank(b));   // Krishi first (its exam is next), then JnU, whose 2026-27 exam is over
   if (!keys.length) return h('div', { class: 'empty' }, h('p', {}, 'প্রশ্নব্যাংকে এখনো কোনো প্রশ্নপত্র নেই।'));
-  if (!keys.includes(pref.uni)) pref.uni = ['jnu', 'agri'].find(k => keys.includes(k)) || keys[0];
+  if (!keys.includes(pref.uni)) pref.uni = ['agri', 'jnu'].find(k => keys.includes(k)) || keys[0];
   const box = h('div', { class: 'bank-list', role: 'tabpanel' });
   const tabs = h('div', { class: 'uni-tabs', role: 'tablist', 'aria-label': 'বিশ্ববিদ্যালয়' }, ...keys.map(k => h('button', { class: `uni-tab${k === pref.uni ? ' on' : ''}`, role: 'tab', 'aria-selected': String(k === pref.uni), onclick: ev => {
     tabs.querySelectorAll('.uni-tab').forEach(b => { const on = b === ev.currentTarget; b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on)); });
@@ -460,7 +460,7 @@ async function renderCustom(uni, chapters = []) {
 // ---------------------------------------------------------------- a new paper by the AI
 async function renderAi(uni) {
   turn++;
-  uni = UNIS[uni] ? uni : UNIS[pref.uni] ? pref.uni : 'jnu'; pref.uni = uni; keep();
+  uni = UNIS[uni] ? uni : UNIS[pref.uni] ? pref.uni : 'agri'; pref.uni = uni; keep();
   const u = UNIS[uni], subs = subjectsOf(u), full = subs.reduce((t, s) => t + u.subj[s], 0), chosen = new Set();
   const sizes = [15, 30, full]; if (!sizes.includes(pref.aiN)) pref.aiN = 15;
   const info = h('p', { class: 'small muted' }), start = h('button', { class: 'btn big' }, 'প্রশ্নপত্র বানান');

@@ -138,7 +138,7 @@ async function main() {
   const wantEn = preferEn(practice);
   const cards = [];
   for (const e of exams) cards.push({ at: e.published_at || e.created_at, open: e.status === 'published', el: examCard(e, byExam[e.id], fmt) });
-  for (const m of modelTests(sets)) cards.push({ at: m.at, open: true, el: mtCard(m, wantEn, doneSet[m.id]) });
+  for (const m of modelTests(sets).filter(m => !UNIS[m.uni]?.held)) cards.push({ at: m.at, open: true, el: mtCard(m, wantEn, doneSet[m.id]) });
   cards.sort((a, b) => (b.open - a.open) || (new Date(b.at) - new Date(a.at)));
   if (!cards.length) grid.append(h('div', { class: 'empty' }, h('p', {}, 'এখন কোনো পরীক্ষা খোলা নেই।')));
   const SHOW = 8;
@@ -257,9 +257,10 @@ async function suggestions(box, exams, byExam, progressP, setsP) {
   const done = new Set(practice.map(p => p.set_id).filter(Boolean).map(id => id.replace(/-en$/, '')));
   const wantEn = preferEn(practice);
   const uniW = {};
-  practice.slice(-40).forEach((p, i, a) => { if (p.uni && UNIS[p.uni]) uniW[p.uni] = (uniW[p.uni] || 0) + 1 + i / a.length; });
+  practice.slice(-40).forEach((p, i, a) => { if (p.uni && UNIS[p.uni] && !UNIS[p.uni].held) uniW[p.uni] = (uniW[p.uni] || 0) + 1 + i / a.length; });
   const top = Object.entries(uniW).sort((a, b) => b[1] - a[1]).map(([k]) => k);
-  const mu = top[0] || (sets.some(s => s.uni === 'jnu') ? 'jnu' : Object.keys(UNIS).find(k => sets.some(s => s.uni === k)));
+  // a university whose real exam is over (held) is not suggested any more
+  const mu = top[0] || ['agri', ...Object.keys(UNIS)].find(k => !UNIS[k].held && sets.some(s => s.uni === k));
   const items = [];
 
   // 1. forecast: the average of the last five tests of that university, scaled to the real paper
@@ -272,7 +273,7 @@ async function suggestions(box, exams, byExam, progressP, setsP) {
       why: `শেষ ${bnNum(last.length)}টি পরীক্ষার গড় থেকে${trend > 0.03 ? ', বাড়ছে' : trend < -0.03 ? ', কমছে' : ''}` });
   }
   // 2. the newest model tests they haven't sat (their university first)
-  const mts = modelTests(sets).filter(m => !done.has(m.id)).sort((a, b) => ((b.uni === mu) - (a.uni === mu)) || (new Date(b.at) - new Date(a.at)));
+  const mts = modelTests(sets).filter(m => !done.has(m.id) && !UNIS[m.uni]?.held).sort((a, b) => ((b.uni === mu) - (a.uni === mu)) || (new Date(b.at) - new Date(a.at)));
   for (const m of mts.slice(0, practice.length ? 1 : 2)) {
     const s = (wantEn ? m.en : m.bn) || m.en || m.bn;
     items.push({ href: `practice.html?set=${encodeURIComponent(s.id)}`, tag: m.ai ? 'Disha AI' : 'নতুন মডেল টেস্ট', title: `${uniShort(m.uni)}: ${s.label}`, why: `${dayText(m.at)} প্রকাশিত, এখনো দেননি` });

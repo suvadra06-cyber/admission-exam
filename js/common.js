@@ -4,7 +4,7 @@ import { pushRow, pushResync, pushForget, installNudge, installNow, standalone }
 import { lang, setLang, startEnglish } from './lang.js';
 export { lang };
 startEnglish();
-export const APP_VERSION = '9.0.12';   // shown beside the name, so anyone can see which version the phone runs
+export const APP_VERSION = '9.0.13';   // shown beside the name, so anyone can see which version the phone runs
 
 export const configured = !SUPABASE_URL.startsWith('YOUR_');
 // Renewing the sign-in gives up after 10 s on a stalled mobile connection, so the library keeps the person signed in
