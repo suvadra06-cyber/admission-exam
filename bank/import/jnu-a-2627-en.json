@@ -1,0 +1,1769 @@
+{
+ "set": {
+  "uni": "jnu",
+  "unit": "A",
+  "year": 2026,
+  "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+  "origin": "past",
+  "live": true,
+  "id": "jnu-a-2627-en",
+  "label": "JnU A Unit 2026-27",
+  "pattern": {
+   "mark": 0.75,
+   "neg": 0.25,
+   "min": 60,
+   "of": 96,
+   "must": [
+    "phy",
+    "chem"
+   ],
+   "choose": 1,
+   "from": [
+    "math",
+    "bio"
+   ],
+   "lang": "en"
+  }
+ },
+ "questions": [
+  {
+   "subject": "phy",
+   "chapter": "p1-1",
+   "body": "If v = √(kλ), what is the SI unit of k?",
+   "options": [
+    "ms⁻²",
+    "ms⁻¹",
+    "m³ᐟ²s⁻²",
+    "m¹ᐟ²s⁻²"
+   ],
+   "answer": 0,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "v² = kλ, so k = v²/λ = (m²s⁻²)/m = ms⁻²."
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-9",
+   "body": "Which transition in a hydrogen atom emits the photon of highest energy?",
+   "options": [
+    "n = 3 → 2",
+    "n = 2 → 1",
+    "n = 4 → 3",
+    "n = 5 → 4"
+   ],
+   "answer": 1,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "E = 13.6(1/n₁² − 1/n₂²) eV. For 2 → 1 it is 10.2 eV; the others give much less."
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "In which state is entropy the lowest?",
+   "options": [
+    "Liquid",
+    "Plasma",
+    "Gas",
+    "Solid"
+   ],
+   "answer": 3,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-5",
+   "body": "The Poynting vector S⃗ = ?",
+   "options": [
+    "E⃗ × H⃗",
+    "H⃗ × E⃗",
+    "E⃗ · H⃗",
+    "H⃗ · E⃗"
+   ],
+   "answer": 0,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-7",
+   "body": "Which is Rayleigh's scattering law?",
+   "options": [
+    "I ∝ λ²",
+    "I ∝ 1/λ²",
+    "I ∝ λ⁴",
+    "I ∝ 1/λ⁴"
+   ],
+   "answer": 3,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-9",
+   "body": "Which of the following is not an electromagnetic wave?",
+   "options": [
+    "Visible light",
+    "X-rays",
+    "Gamma rays",
+    "Alpha rays"
+   ],
+   "answer": 3,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "Alpha rays are a stream of helium nuclei, not a wave."
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-7",
+   "body": "What is the theoretical range of Poisson's ratio?",
+   "options": [
+    "−1/2 < σ < 1/2",
+    "1/2 < σ < 1",
+    "−1 < σ < 1/2",
+    "1 < σ < −1/2"
+   ],
+   "answer": 2,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-2",
+   "body": "If C⃗ = A⃗ × B⃗ and D⃗ = B⃗ × A⃗, what is the angle between C⃗ and D⃗?",
+   "options": [
+    "90°",
+    "135°",
+    "180°",
+    "0°"
+   ],
+   "answer": 2,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "B⃗ × A⃗ = −(A⃗ × B⃗), so the two vectors point opposite ways."
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-5",
+   "body": "The rms value of an alternating current is what percentage of its peak value?",
+   "options": [
+    "70.7%",
+    "63.7%",
+    "77.7%",
+    "66.7%"
+   ],
+   "answer": 0,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "I_rms = I₀/√2 = 0.707 I₀."
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-4",
+   "body": "A 10 C charge moves with v⃗ = 50ĵ ms⁻¹ in a field B⃗ = 10î T. What is the magnitude of the force on it?",
+   "options": [
+    "0 N",
+    "100 N",
+    "500 N",
+    "5000 N"
+   ],
+   "answer": 3,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "F = qvB sin 90° = 10 × 50 × 10 = 5000 N."
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-3",
+   "body": "The velocity of a body is v = 2√x ms⁻¹. What is its acceleration?",
+   "options": [
+    "1 ms⁻²",
+    "2 ms⁻²",
+    "4 ms⁻²",
+    "None of these"
+   ],
+   "answer": 1,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "v² = 4x, a = v(dv/dx) = ½ d(v²)/dx = ½ × 4 = 2 ms⁻²."
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-10",
+   "body": "What is the Boolean expression of a NAND gate?",
+   "options": [
+    "X = Ā · B",
+    "X = A · B",
+    "X = (A · B)‾",
+    "None of these"
+   ],
+   "answer": 2,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-9",
+   "body": "The decay constant of a radioactive substance is 0.001 s⁻¹. What is its half-life?",
+   "options": [
+    "693 s",
+    "69.3 s",
+    "6.93 s",
+    "0.693 s"
+   ],
+   "answer": 0,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "T½ = 0.693/λ = 0.693/0.001 = 693 s."
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "In F⃗ = ma⃗, if F⃗ = 0 then-",
+   "options": [
+    "v⃗ is constant",
+    "v⃗ = 0",
+    "v⃗ is changing",
+    "None of these"
+   ],
+   "answer": 0,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-3",
+   "body": "What current flows through a 220 V-44 W bulb?",
+   "options": [
+    "0.002 A",
+    "2 A",
+    "0.2 A",
+    "0.5 A"
+   ],
+   "answer": 2,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "I = P/V = 44/220 = 0.2 A."
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-8",
+   "body": "If a seconds pendulum is taken into space, what will its frequency be?",
+   "options": [
+    "1 Hz",
+    "0 Hz",
+    "2 Hz",
+    "Infinite"
+   ],
+   "answer": 1,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "In space g = 0, so T = 2π√(L/g) is infinite and the frequency is zero."
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-1",
+   "body": "1 femtometre = ?",
+   "options": [
+    "10⁻¹⁸ m",
+    "10⁻¹⁵ m",
+    "10⁻¹² m",
+    "10⁻⁹ m"
+   ],
+   "answer": 1,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-10",
+   "body": "For an ideal gas with n molecules per unit volume, which is not correct?",
+   "options": [
+    "PV = (2/3)E",
+    "P = (1/3)c̄²",
+    "PV = (1/3)Mc̄²",
+    "P = (1/3)mnc̄²"
+   ],
+   "answer": 1,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "The correct form is P = (1/3)ρc̄²; without the density, P = (1/3)c̄² is dimensionally wrong."
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-7",
+   "body": "What is the frequency of light of wavelength 6000 Å?",
+   "options": [
+    "6 × 10¹² s⁻¹",
+    "5 × 10¹⁴ s⁻¹",
+    "5 × 10¹² s⁻¹",
+    "6 × 10¹⁴ s⁻¹"
+   ],
+   "answer": 1,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "f = c/λ = 3 × 10⁸ ÷ 6 × 10⁻⁷ = 5 × 10¹⁴ s⁻¹."
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-7",
+   "body": "In Young's double-slit experiment, λ = 600 nm, slit separation 1.0 mm and screen distance 1.5 m. What is the fringe width?",
+   "options": [
+    "0.45 mm",
+    "1.8 mm",
+    "0.09 mm",
+    "0.9 mm"
+   ],
+   "answer": 3,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "β = λD/d = 600 × 10⁻⁹ × 1.5 ÷ 10⁻³ = 9 × 10⁻⁴ m = 0.9 mm."
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-3",
+   "body": "A body is thrown straight up at 9.8 ms⁻¹. After how long does it return to the point of projection?",
+   "options": [
+    "1 s",
+    "2 s",
+    "3 s",
+    "4 s"
+   ],
+   "answer": 1,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "T = 2u/g = 2 × 9.8 ÷ 9.8 = 2 s."
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-2",
+   "body": "Capacitors of 6 µF and 12 µF are connected in series to a 50 V source. What is the ratio of their charges?",
+   "options": [
+    "1 : 2",
+    "2 : 1",
+    "1 : 1",
+    "None of these"
+   ],
+   "answer": 2,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "In series every capacitor holds the same charge."
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-11",
+   "body": "What is the Chandrasekhar limit?",
+   "options": [
+    "1.2 M☉",
+    "1.4 M☉",
+    "3 M☉",
+    "3.4 M☉"
+   ],
+   "answer": 1,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "Which relation connects torque τ, moment of inertia I and angular acceleration α?",
+   "options": [
+    "τ = I²α",
+    "τ = √(Iα)",
+    "τ = I/α",
+    "τ = Iα"
+   ],
+   "answer": 3,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "The first law of thermodynamics is a statement of conservation of-",
+   "options": [
+    "Momentum",
+    "Energy",
+    "Mass",
+    "Charge"
+   ],
+   "answer": 1,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "body": "A force F = 3x² N moves a body from x = 0 to x = 2 m. How much work is done?",
+   "options": [
+    "6 J",
+    "4 J",
+    "8 J",
+    "12 J"
+   ],
+   "answer": 2,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "W = ∫₀² 3x² dx = x³ (from 0 to 2) = 8 J."
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-3",
+   "body": "A 10 Ω wire is stretched to twice its length (volume unchanged). What is its new resistance?",
+   "options": [
+    "20 Ω",
+    "30 Ω",
+    "40 Ω",
+    "50 Ω"
+   ],
+   "answer": 2,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "With volume fixed, R ∝ L², so R' = 4 × 10 = 40 Ω."
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-8",
+   "body": "If the stopping potential is 3 V, what is the maximum kinetic energy of the photoelectrons?",
+   "options": [
+    "2 eV",
+    "6 eV",
+    "1 eV",
+    "3 eV"
+   ],
+   "answer": 3,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "K_max = eV₀ = 3 eV."
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-6",
+   "body": "Which is the expression for gravitational potential?",
+   "options": [
+    "V = −GM/r",
+    "V = −GM/r²",
+    "V = GM/r",
+    "V = GM/r²"
+   ],
+   "answer": 0,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-8",
+   "body": "In simple harmonic motion, how are the maximum velocity v_max and maximum acceleration a_max related?",
+   "options": [
+    "a_max = ω/v_max",
+    "a_max = v_max/ω",
+    "a_max = ωv_max",
+    "a_max · v_max = 1/ω"
+   ],
+   "answer": 2,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "v_max = ωA and a_max = ω²A, so a_max = ωv_max."
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-9",
+   "body": "If the path difference between two waves is 5λ/4, what is the phase difference?",
+   "options": [
+    "5π/2",
+    "π/2",
+    "3π/2",
+    "None of these"
+   ],
+   "answer": 0,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "δ = (2π/λ) × (5λ/4) = 5π/2."
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-8",
+   "body": "Which is the relativistic expression for kinetic energy?",
+   "options": [
+    "E_k = mc² − m₀c²",
+    "E_k = mc²",
+    "E_k = mc² + m₀c²",
+    "E_k = (m₀ − m)c²"
+   ],
+   "answer": 0,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "Which of the following is a secondary standard substance?",
+   "options": [
+    "Na₂CO₃",
+    "H₂C₂O₄",
+    "HNO₃",
+    "K₂Cr₂O₇"
+   ],
+   "answer": 2,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "Na₂CO₃, oxalic acid and K₂Cr₂O₇ are primary standards; the strength of HNO₃ does not stay fixed."
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which has the strongest bond?",
+   "options": [
+    "H₂",
+    "N₂",
+    "O₂",
+    "F₂"
+   ],
+   "answer": 1,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "N₂ has a triple bond (N≡N)."
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-5",
+   "body": "The melting point of nano metal particles is-",
+   "options": [
+    "higher than the bulk metal",
+    "lower than the bulk metal",
+    "equal to the bulk metal",
+    "none of these"
+   ],
+   "answer": 1,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-5",
+   "body": "What makes the pages of a book turn yellow?",
+   "options": [
+    "Lignin",
+    "Starch",
+    "Cellulose",
+    "Carotene"
+   ],
+   "answer": 0,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "Which is not a greenhouse gas?",
+   "options": [
+    "Water vapour",
+    "CH₄",
+    "NO₂",
+    "CFC"
+   ],
+   "answer": 2,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "Which have the configuration [Ar]3d¹⁰4s⁰? i) Zn²⁺ ii) Cu⁺ iii) Fe²⁺",
+   "options": [
+    "i and ii",
+    "ii and iii",
+    "i and iii",
+    "i, ii and iii"
+   ],
+   "answer": 0,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "Zn²⁺ and Cu⁺ are both 3d¹⁰; Fe²⁺ is 3d⁶."
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-5",
+   "body": "Which of these is used as a drying agent?",
+   "options": [
+    "N₂O₅",
+    "P₂O₅",
+    "Cl₂O₅",
+    "V₂O₅"
+   ],
+   "answer": 1,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "What is the formal charge on the central oxygen atom of ozone?",
+   "options": [
+    "−2",
+    "−1",
+    "0",
+    "+1"
+   ],
+   "answer": 3,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "Central O: 6 − 2 (lone) − 6/2 (bonding) = +1."
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "Which method is used to enrich uranium?",
+   "options": [
+    "Fission",
+    "Fusion",
+    "Combination",
+    "Centrifuge"
+   ],
+   "answer": 3,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-1",
+   "body": "Which needs more care when stored?",
+   "options": [
+    "NaCl",
+    "KCl",
+    "MgCl₂",
+    "KOH"
+   ],
+   "answer": 3,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "KOH is caustic and deliquescent; it absorbs CO₂ and water from the air."
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which is the correct order of melting points?",
+   "options": [
+    "NaCl > FeCl₃ > MgCl₂ > AlCl₃",
+    "NaCl > MgCl₂ > AlCl₃ > FeCl₃",
+    "NaCl > AlCl₃ > MgCl₂ > FeCl₃",
+    "NaCl > MgCl₂ > FeCl₃ > AlCl₃"
+   ],
+   "answer": 3,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "As the cation's charge density rises, covalent character rises and the melting point falls."
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which is not a condition for aldol condensation?",
+   "options": [
+    "An aldehyde with at least one α-H atom",
+    "Presence of dilute NaOH solution",
+    "A ketone with α-H atoms",
+    "Presence of concentrated NaOH solution"
+   ],
+   "answer": 3,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "Concentrated NaOH is the condition for the Cannizzaro reaction."
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which forms an acidic solution in water?",
+   "options": [
+    "CO₂",
+    "ZnO",
+    "Al₂O₃",
+    "Na₂O"
+   ],
+   "answer": 0,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "CO₂ + H₂O → H₂CO₃."
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which has polar bonds but zero dipole moment?",
+   "options": [
+    "H₂O",
+    "NH₃",
+    "CO₂",
+    "SO₂"
+   ],
+   "answer": 2,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "CO₂ is linear, so its two C=O dipoles cancel."
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-4",
+   "body": "Which compound is not used as the cathode of a lithium-ion battery?",
+   "options": [
+    "LiCoO₂",
+    "LiMnO₂",
+    "LiNiO₂",
+    "LiFePO₄"
+   ],
+   "answer": 1,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "The charge-to-mass ratio of cathode rays is like that of-",
+   "options": [
+    "α-particles",
+    "Anode rays",
+    "β-rays",
+    "Protons"
+   ],
+   "answer": 2,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "Cathode rays and β-rays are both electrons."
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-5",
+   "body": "Which is used as an antioxidant to stop food from spoiling?",
+   "options": [
+    "BHT",
+    "NaOH",
+    "HCl",
+    "CaCO₃"
+   ],
+   "answer": 0,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-4",
+   "body": "In the electrolysis of molten NaCl, 1 faraday is passed. How many moles of sodium form at the cathode?",
+   "options": [
+    "0.25 mol",
+    "0.5 mol",
+    "1.0 mol",
+    "2.0 mol"
+   ],
+   "answer": 2,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "Na⁺ + e⁻ → Na; 1 F = 1 mol e⁻, so 1 mol Na."
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "Which two substances mainly cause photochemical smog?",
+   "options": [
+    "SO₂ and dust",
+    "NOₓ and hydrocarbons",
+    "CO₂ and O₂",
+    "N₂ and H₂"
+   ],
+   "answer": 1,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Propyne + H₂ —(A)→ propene. Here A is-",
+   "options": [
+    "Ni + 180 °C",
+    "Zn + conc. HCl",
+    "Pd + BaSO₄",
+    "H₂ + NaOH"
+   ],
+   "answer": 2,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "Poisoned Pd (a Lindlar-type catalyst) stops an alkyne at the alkene."
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "During a titration a solution suddenly turned deep blue and at the end became colourless again. Which indicator was used?",
+   "options": [
+    "Phenolphthalein",
+    "KMnO₄",
+    "Starch",
+    "Methyl orange"
+   ],
+   "answer": 2,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "Starch gives a deep blue colour with iodine (iodometry)."
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "Which organic molecule is found in the shells of shrimp, lobsters and insects?",
+   "options": [
+    "Cellulose",
+    "Chitin",
+    "Keratin",
+    "Lignin"
+   ],
+   "answer": 1,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-5",
+   "body": "What is the process of making chhana (curd cheese) from milk?",
+   "options": [
+    "Hydrolysis",
+    "Fermentation",
+    "Oxidation",
+    "Coagulation"
+   ],
+   "answer": 3,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "Which of these acts as both an oxidising and a reducing agent?",
+   "options": [
+    "H₂O₂",
+    "KI",
+    "Na₂S₂O₃",
+    "K₂C₂O₄"
+   ],
+   "answer": 0,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "In H₂O₂ oxygen is at −1, which can go up or down."
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-5",
+   "body": "Which of these can be recycled 100%?",
+   "options": [
+    "Iron",
+    "Zinc",
+    "Lead",
+    "Copper"
+   ],
+   "answer": 3,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "Which molecule has a seesaw shape?",
+   "options": [
+    "BF₃",
+    "SF₄",
+    "XeF₄",
+    "PCl₅"
+   ],
+   "answer": 1,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "SF₄: 4 bond pairs and 1 lone pair (sp³d)."
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "At 300 K and 1 atm a gas has a density of 1.25 g L⁻¹. What is its molar mass? (R = 0.0821 L atm mol⁻¹ K⁻¹)",
+   "options": [
+    "22.4 g mol⁻¹",
+    "28.0 g mol⁻¹",
+    "30.8 g mol⁻¹",
+    "44.0 g mol⁻¹"
+   ],
+   "answer": 2,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "M = dRT/P = 1.25 × 0.0821 × 300 ÷ 1 ≈ 30.8 g mol⁻¹."
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "An organic compound has 40% carbon, 6.67% hydrogen and 53.33% oxygen by mass. What is its empirical formula?",
+   "options": [
+    "CHO",
+    "CH₂O",
+    "C₂H₄O₂",
+    "C₃H₆O₃"
+   ],
+   "answer": 1,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "C : H : O = 40/12 : 6.67/1 : 53.33/16 = 3.33 : 6.67 : 3.33 = 1 : 2 : 1."
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "If ΔH > 0 and ΔS > 0 for a reaction, when is it spontaneous?",
+   "options": [
+    "Only at low enough temperature",
+    "At high enough temperature",
+    "At no temperature",
+    "At all temperatures"
+   ],
+   "answer": 1,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "ΔG = ΔH − TΔS becomes negative when T is large enough."
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "If acetic acid is 12.5% ionised, what is the pH of a 0.01 M solution?",
+   "options": [
+    "3.0",
+    "2.9",
+    "2.7",
+    "2.5"
+   ],
+   "answer": 1,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "[H⁺] = 0.125 × 0.01 = 1.25 × 10⁻³ M, pH = −log(1.25 × 10⁻³) ≈ 2.9."
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "CH₃CH₂Br + KOH (alc.) —(Δ)→ A + KBr + H₂O + B. What are A and B?",
+   "options": [
+    "(CH₃CH₂)₂O, CH₃CH₂-Br",
+    "(CH₃CH₂O)₂, CH₂=CH₂",
+    "(CH₃CH₂)₂O, CH₂=CH₂",
+    "(CH₃CH₂O)₂, CH₃CH₂-Br"
+   ],
+   "answer": 2,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "Elimination gives ethene, and substitution by ethoxide gives diethyl ether."
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "If orange juice has pH 3.8, what is the OH⁻ concentration in it?",
+   "options": [
+    "6.33 × 10⁻¹¹ M",
+    "6.54 × 10⁻¹¹ M",
+    "8.4 × 10⁻¹¹ M",
+    "6.33 × 10⁻¹² M"
+   ],
+   "answer": 0,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "pOH = 14 − 3.8 = 10.2, [OH⁻] = 10⁻¹⁰·² ≈ 6.3 × 10⁻¹¹ M."
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-4",
+   "body": "For which value of p are the roots of px² + 3x + 4 = 0 real and unequal?",
+   "options": [
+    "p = 9/16",
+    "p < 16/9",
+    "p < 9/16",
+    "p > 9/16"
+   ],
+   "answer": 2,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "Discriminant 9 − 16p > 0, so p < 9/16."
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-5",
+   "body": "What is the coefficient of x⁴ in the expansion of (2x − 3)⁶?",
+   "options": [
+    "−2160",
+    "−3240",
+    "3240",
+    "2160"
+   ],
+   "answer": 3,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "⁶C₂ · 2⁴ · (−3)² = 15 × 16 × 9 = 2160."
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-9",
+   "body": "If y = √(sin2x), what is dy/dx?",
+   "options": [
+    "cos2x/(2√(sin2x))",
+    "2/√(sin2x)",
+    "cos2x/√(sin2x)",
+    "tan2x/√(sin2x)"
+   ],
+   "answer": 2,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "dy/dx = (2cos2x)/(2√(sin2x)) = cos2x/√(sin2x)."
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-6",
+   "body": "If A is acute and sinA = 12/13, what is cotA?",
+   "options": [
+    "5/12",
+    "12/15",
+    "144/5",
+    "14/5"
+   ],
+   "answer": 0,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "cosA = 5/13, so cotA = cosA/sinA = 5/12."
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-10",
+   "body": "What is the area bounded by the line f(x) = x from x = 0 to 2?",
+   "options": [
+    "0",
+    "2",
+    "1/2",
+    "1"
+   ],
+   "answer": 1,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "∫₀² x dx = x²/2 (from 0 to 2) = 2."
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-1",
+   "body": "If A = [[1, 2], [3, 4]], what is det(2A)?",
+   "options": [
+    "−2",
+    "−4",
+    "−8",
+    "8"
+   ],
+   "answer": 2,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "det A = 4 − 6 = −2; for a 2×2 matrix det(2A) = 2² × (−2) = −8."
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "Which line has slope −1 and is 4 units from the origin?",
+   "options": [
+    "y − x ± 4√2 = 0",
+    "y + 4√2x = 0",
+    "y + x ± 4√2 = 0",
+    "4√2x − y = 0"
+   ],
+   "answer": 2,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "The line is x + y + c = 0; |c|/√2 = 4, so c = ±4√2."
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-8",
+   "body": "Two equal forces of √3 units act at a point at 120°. Their resultant is-",
+   "options": [
+    "4√3 units",
+    "√3 units",
+    "3 units",
+    "2√3 units"
+   ],
+   "answer": 1,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "R² = 3 + 3 + 2 × 3 × cos120° = 3, so R = √3."
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-8",
+   "body": "What is the domain of the function 1/√(9 − x²)?",
+   "options": [
+    "−3 ≤ x ≤ 3",
+    "0 ≤ x ≤ 3",
+    "−3 ≤ x ≤ 0",
+    "−3 < x < 3"
+   ],
+   "answer": 3,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "We need 9 − x² > 0 (the denominator cannot be zero)."
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-10",
+   "body": "If ∫₀⁵ f(x)dx = 8, what is ∫₁⁶ f(x − 1)dx?",
+   "options": [
+    "0",
+    "6",
+    "8",
+    "5"
+   ],
+   "answer": 2,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "Putting u = x − 1 turns the limits into 0 to 5, so the value is 8."
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-9",
+   "body": "A body dropped from a roof takes 5 seconds to reach the ground. How tall is the building?",
+   "options": [
+    "245 m",
+    "24.5 m",
+    "150 m",
+    "122.5 m"
+   ],
+   "answer": 3,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "h = ½gt² = ½ × 9.8 × 25 = 122.5 m."
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-5",
+   "body": "If ⁿC₂ = (3/5) × ⁿC₄, what is n?",
+   "options": [
+    "5",
+    "6",
+    "7",
+    "8"
+   ],
+   "answer": 2,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "Simplifying gives (n − 2)(n − 3) = 20, so n = 7."
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-2",
+   "body": "Two adjacent sides of a triangle are a⃗ = 2î + ĵ and b⃗ = î + 3ĵ. What is the area of the triangle?",
+   "options": [
+    "2",
+    "5/2",
+    "5",
+    "10"
+   ],
+   "answer": 1,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "a⃗ × b⃗ = (6 − 1)k̂ = 5k̂, area = ½ × 5 = 5/2."
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-4",
+   "body": "What is the tangent to x² + y² = 25 at the point (3, 4)?",
+   "options": [
+    "4x + 3y = 25",
+    "3x + 4y = 25",
+    "4x + 3y = 5",
+    "3x + 4y = 5"
+   ],
+   "answer": 1,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "The tangent is xx₁ + yy₁ = 25, so 3x + 4y = 25."
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-9",
+   "body": "What is lim(x→0) √(1 − cosx)/x?",
+   "options": [
+    "√2",
+    "2√2",
+    "1/√2",
+    "None of these"
+   ],
+   "answer": 3,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "√(1 − cosx) = √2|sin(x/2)|; the right limit is 1/√2 and the left is −1/√2, so there is no limit."
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-9",
+   "body": "What is the maximum value of y = x + 1/x?",
+   "options": [
+    "−2",
+    "−1",
+    "1",
+    "2"
+   ],
+   "answer": 0,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "y' = 1 − 1/x² = 0; at x = −1, y'' < 0, so the local maximum is −2."
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-9",
+   "body": "If lim(x→0) [logₑ(5 + x) − logₑ(5 − x)]/x = l, then l is-",
+   "options": [
+    "−2/5",
+    "−1/5",
+    "2/5",
+    "0"
+   ],
+   "answer": 2,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "By L'Hôpital: 1/(5 + x) + 1/(5 − x), which is 2/5 at x = 0."
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-4",
+   "body": "One root of x² − kx − 6 = 0 is −6. The other root is-",
+   "options": [
+    "−5",
+    "−1",
+    "1",
+    "5"
+   ],
+   "answer": 2,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "The product of the roots is −6, so the other root is (−6) ÷ (−6) = 1."
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-3",
+   "body": "What is the square root of (5 + 12i)?",
+   "options": [
+    "±(3 − 2i)",
+    "±(3 + i)",
+    "(2 − 3i)",
+    "±(3 + 2i)"
+   ],
+   "answer": 3,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "(3 + 2i)² = 9 − 4 + 12i = 5 + 12i."
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-10",
+   "body": "∫ 1/(cos²x √(tanx)) dx = ?",
+   "options": [
+    "√(tanx) ln(cos²x) + C",
+    "2√(tanx) + C",
+    "(2/3)(tanx)³ᐟ² + C",
+    "2√(tanx + C)"
+   ],
+   "answer": 1,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "Putting tanx = z gives ∫ dz/√z = 2√z + C."
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-9",
+   "body": "A particle starts from rest with a uniform acceleration of 4 ms⁻². What is its velocity after 3 s?",
+   "options": [
+    "7 ms⁻¹",
+    "12 ms⁻¹",
+    "18 ms⁻¹",
+    "24 ms⁻¹"
+   ],
+   "answer": 1,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "v = at = 4 × 3 = 12 ms⁻¹."
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-10",
+   "body": "What is the variance of the first 5 natural numbers?",
+   "options": [
+    "2",
+    "25",
+    "3",
+    "1"
+   ],
+   "answer": 0,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "The mean is 3, variance = (4 + 1 + 0 + 1 + 4)/5 = 2."
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-7",
+   "body": "2(sin⁻¹(1/√5) + cot⁻¹3) = ?",
+   "options": [
+    "π/4",
+    "π/3",
+    "π/2",
+    "π"
+   ],
+   "answer": 2,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "sin⁻¹(1/√5) = tan⁻¹(1/2) and cot⁻¹3 = tan⁻¹(1/3); their sum is tan⁻¹1 = π/4, doubled gives π/2."
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-9",
+   "body": "If y = (1/2)x³ lnx, what is d⁴y/dx⁴?",
+   "options": [
+    "3/x",
+    "6/x",
+    "4/x",
+    "2/x"
+   ],
+   "answer": 0,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "y' = (3/2)x²lnx + x²/2, y'' = 3x lnx + 5x/2, y''' = 3lnx + 11/2, y'''' = 3/x."
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-10",
+   "body": "If ∫ cos(1/x)/x² dx = f(x) + C, what is f(x)?",
+   "options": [
+    "cos(1/x)",
+    "sin(1/x)",
+    "−cos(1/x²)",
+    "−sin(1/x)"
+   ],
+   "answer": 3,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "Putting 1/x = z gives −dx/x² = dz, so −∫cos z dz = −sin(1/x)."
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-5",
+   "body": "What is the coefficient of x³ in the expansion of (1 + x)⁻³?",
+   "options": [
+    "−27",
+    "27",
+    "−10",
+    "10"
+   ],
+   "answer": 2,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "(−3)(−4)(−5)/3! = −10."
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-9",
+   "body": "A bullet loses half its velocity after entering a wall 2 inches. How much further will it go?",
+   "options": [
+    "2 inches",
+    "2/3 inch",
+    "1 inch",
+    "1/2 inch"
+   ],
+   "answer": 1,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "(u/2)² = u² − 2a·2 gives a = 3u²/16; the further distance is (u²/4) ÷ 2a = 2/3 inch."
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-5",
+   "body": "How many arrangements of all the letters of JAGANNATH keep the vowels together?",
+   "options": [
+    "60480",
+    "30240",
+    "3024",
+    "2520"
+   ],
+   "answer": 3,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "Treating the three A's as one block gives 7 units with N twice: 7!/2! = 2520; the A's among themselves give 1."
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-10",
+   "body": "A die is thrown twice. What is the probability of 4, 5 or 6 on the first throw and 1, 2, 3 or 4 on the second?",
+   "options": [
+    "1/6",
+    "1/4",
+    "1/3",
+    "1"
+   ],
+   "answer": 2,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "(3/6) × (4/6) = 1/3."
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-4",
+   "body": "A circle with centre (−3, −4) touches the x-axis. What is its diameter?",
+   "options": [
+    "4",
+    "−4",
+    "−8",
+    "8"
+   ],
+   "answer": 3,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "Touching the x-axis makes the radius |−4| = 4, so the diameter is 8."
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-1",
+   "body": "If ω ≠ 1 is an imaginary cube root of unity and A = [[ω², 0], [0, ω²]], then A²⁰²⁷ equals",
+   "options": [
+    "A",
+    "A²",
+    "A³",
+    "675A²"
+   ],
+   "answer": 1,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "A = ω²I, so A²⁰²⁷ = ω⁴⁰⁵⁴I = ωI; and A² = ω⁴I = ωI too."
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-10",
+   "body": "∫₋₁² (∣x∣/x) dx equals-",
+   "options": [
+    "0",
+    "1",
+    "3",
+    "None of these"
+   ],
+   "answer": 1,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "From −1 to 0 the integrand is −1, from 0 to 2 it is 1; total −1 + 2 = 1."
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-12",
+   "body": "The scientific name of the Sundari tree is-",
+   "options": [
+    "Nipa fruticans",
+    "Shorea robusta",
+    "Heritiera fomes",
+    "Excoecaria agallocha"
+   ],
+   "answer": 2,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "Which scientists introduced the natural system of plant classification?",
+   "options": [
+    "Bentham and Hooker",
+    "Theophrastus",
+    "Whittaker",
+    "Lynn Margulis"
+   ],
+   "answer": 0,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "Which cell organelle is called the dictyosome?",
+   "options": [
+    "Mitochondria",
+    "Ribosome",
+    "Golgi body",
+    "Lysosome"
+   ],
+   "answer": 2,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "The ribosome is called a universal organelle because-",
+   "options": [
+    "it is very small and round",
+    "it lies free in the cytoplasm",
+    "it occurs in both prokaryotic and eukaryotic cells",
+    "it has no membrane"
+   ],
+   "answer": 2,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-2",
+   "body": "What is the spread of cancer cells to different parts of the body called?",
+   "options": [
+    "Metastasis",
+    "Apoptosis",
+    "Necrosis",
+    "Oncogenesis"
+   ],
+   "answer": 0,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-9",
+   "body": "Where does fertilisation normally take place in humans?",
+   "options": [
+    "In the uterus",
+    "In the ovary",
+    "In the fallopian tube",
+    "In the cervix"
+   ],
+   "answer": 2,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-4",
+   "body": "Viruses that attack fungi are called-",
+   "options": [
+    "Phagines",
+    "Cyanophages",
+    "Mycophages",
+    "Phytophagines"
+   ],
+   "answer": 2,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-5",
+   "body": "Laminarin and mannitol are stored food in which algae?",
+   "options": [
+    "Yellow-golden algae",
+    "Green algae",
+    "Red algae",
+    "Brown algae"
+   ],
+   "answer": 3,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "Which part of the brain keeps the body's balance and coordinates movement?",
+   "options": [
+    "Cerebrum",
+    "Cerebellum",
+    "Medulla oblongata",
+    "Hypothalamus"
+   ],
+   "answer": 1,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-6",
+   "body": "What is the young leaf of Pteris called?",
+   "options": [
+    "Crozier",
+    "Sorus",
+    "Ramenta",
+    "Frond"
+   ],
+   "answer": 0,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "What kind of fruit are pea and bean?",
+   "options": [
+    "Lomentum",
+    "Capsule",
+    "Legume",
+    "Sorosis"
+   ],
+   "answer": 2,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-8",
+   "body": "Bulliform cells are found in the leaves of which plant?",
+   "options": [
+    "Mustard",
+    "Sugarcane",
+    "Radish",
+    "Mango"
+   ],
+   "answer": 1,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "Bulliform cells occur in the leaves of monocot grasses."
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "In which light does photosynthesis occur the most?",
+   "options": [
+    "Blue",
+    "Orange",
+    "Green",
+    "Red"
+   ],
+   "answer": 3,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-11",
+   "body": "Which gene is used in DNA barcoding of animals?",
+   "options": [
+    "matK",
+    "rRNA",
+    "mitochondrial COI",
+    "tRNA"
+   ],
+   "answer": 2,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-11",
+   "body": "Which is responsible for antibiotic resistance?",
+   "options": [
+    "R-plasmid",
+    "F-factor",
+    "Col factor",
+    "EcoRII"
+   ],
+   "answer": 0,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-12",
+   "body": "Which of these is a secondary consumer in a pond?",
+   "options": [
+    "Zooplankton",
+    "Snakehead (shol) fish",
+    "Mola carplet (mola) fish",
+    "Kingfisher"
+   ],
+   "answer": 2,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "Which animal group has the tissue-organ level of organisation?",
+   "options": [
+    "Nematoda",
+    "Arthropoda",
+    "Platyhelminthes",
+    "Cnidaria"
+   ],
+   "answer": 2,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-11",
+   "body": "'Birds are glorified reptiles' was said by which scientist?",
+   "options": [
+    "Thomas Huxley",
+    "Hickman",
+    "Linnaeus",
+    "Jonston"
+   ],
+   "answer": 0,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "What kind of venom is hypnotoxin?",
+   "options": [
+    "Hemotoxic",
+    "Neurotoxic",
+    "Cytotoxic",
+    "Myotoxic"
+   ],
+   "answer": 1,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-11",
+   "body": "What is the phenotypic ratio for a lethal gene?",
+   "options": [
+    "3 : 1",
+    "9 : 7",
+    "2 : 1",
+    "13 : 3"
+   ],
+   "answer": 2,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-2",
+   "body": "How many gills does a rohu fish have?",
+   "options": [
+    "Four pairs",
+    "Four",
+    "Eight pairs",
+    "Six"
+   ],
+   "answer": 0,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-3",
+   "body": "What is the making of glucose from amino acids called?",
+   "options": [
+    "Glycogenesis",
+    "Glycolysis",
+    "Gluconeogenesis",
+    "Lipogenesis"
+   ],
+   "answer": 2,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "Parenchymula larva is found in animals of which phylum?",
+   "options": [
+    "Cnidaria",
+    "Porifera",
+    "Echinodermata",
+    "Annelida"
+   ],
+   "answer": 1,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-5",
+   "body": "In which system is the Adam's apple found?",
+   "options": [
+    "Skeletal system",
+    "Respiratory system",
+    "Nervous system",
+    "Digestive system"
+   ],
+   "answer": 1,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-5",
+   "body": "What percentage of the air a person breathes in is oxygen?",
+   "options": [
+    "20.9%",
+    "13.7%",
+    "0.04%",
+    "5.2%"
+   ],
+   "answer": 0,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-5",
+   "body": "Which alga is called the ornament of the sea?",
+   "options": [
+    "Spirogyra",
+    "Navicula",
+    "Sargassum",
+    "Polysiphonia"
+   ],
+   "answer": 3,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-7",
+   "body": "In which part of the backbone is the mammillary process found?",
+   "options": [
+    "Atlas",
+    "Sacrum",
+    "Thoracic vertebrae",
+    "Lumbar vertebrae"
+   ],
+   "answer": 3,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-4",
+   "body": "Which of these causes syphilis?",
+   "options": [
+    "Treponema pallidum",
+    "Neisseria gonorrhoeae",
+    "Pthirus pubis",
+    "Herpes simplex"
+   ],
+   "answer": 0,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-11",
+   "body": "Which of these scientists was not a geneticist?",
+   "options": [
+    "Hugo de Vries",
+    "Carl Correns",
+    "William Bateson",
+    "Robert Hooke"
+   ],
+   "answer": 3,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "Robert Hooke discovered the cell."
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-12",
+   "body": "What is the behaviour of rohu fish swimming against the current when breeding called?",
+   "options": [
+    "Geotaxis",
+    "Phonotaxis",
+    "Rheotaxis",
+    "Hydrotaxis"
+   ],
+   "answer": 2,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-10",
+   "body": "Which is the most abundant antibody class in the human body?",
+   "options": [
+    "IgG",
+    "IgM",
+    "IgA",
+    "IgE"
+   ],
+   "answer": 0,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-3",
+   "body": "Who proposed the lock-and-key model of enzyme action?",
+   "options": [
+    "Emil Fischer",
+    "Koshland",
+    "Diener",
+    "Morgan"
+   ],
+   "answer": 0,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  }
+ ]
+}

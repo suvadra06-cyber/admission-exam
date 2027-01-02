@@ -1,0 +1,1768 @@
+{
+ "set": {
+  "uni": "jnu",
+  "unit": "A",
+  "year": 2026,
+  "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+  "origin": "past",
+  "live": true,
+  "id": "jnu-a-2627",
+  "label": "জবি ক ইউনিট ২০২৬-২৭",
+  "pattern": {
+   "mark": 0.75,
+   "neg": 0.25,
+   "min": 60,
+   "of": 96,
+   "must": [
+    "phy",
+    "chem"
+   ],
+   "choose": 1,
+   "from": [
+    "math",
+    "bio"
+   ]
+  }
+ },
+ "questions": [
+  {
+   "subject": "phy",
+   "chapter": "p1-1",
+   "body": "v = √(kλ) হলে k এর SI একক কী?",
+   "options": [
+    "ms⁻²",
+    "ms⁻¹",
+    "m³ᐟ²s⁻²",
+    "m¹ᐟ²s⁻²"
+   ],
+   "answer": 0,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "v² = kλ, তাই k = v²/λ = (m²s⁻²)/m = ms⁻²।"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-9",
+   "body": "হাইড্রোজেন পরমাণুর কোন স্থানান্তরে সর্বোচ্চ শক্তির ফোটন নির্গত হয়?",
+   "options": [
+    "n = 3 → 2",
+    "n = 2 → 1",
+    "n = 4 → 3",
+    "n = 5 → 4"
+   ],
+   "answer": 1,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "E = 13.6(1/n₁² − 1/n₂²) eV। 2 → 1 এ 10.2 eV, বাকিগুলোতে এর চেয়ে অনেক কম।"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "কোন অবস্থায় এনট্রপি সবচেয়ে কম?",
+   "options": [
+    "তরল",
+    "প্লাজমা",
+    "গ্যাসীয়",
+    "কঠিন"
+   ],
+   "answer": 3,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-5",
+   "body": "পয়েন্টিং ভেক্টর S⃗ = ?",
+   "options": [
+    "E⃗ × H⃗",
+    "H⃗ × E⃗",
+    "E⃗ · H⃗",
+    "H⃗ · E⃗"
+   ],
+   "answer": 0,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-7",
+   "body": "র‍্যালের বিক্ষেপণ সূত্র কোনটি?",
+   "options": [
+    "I ∝ λ²",
+    "I ∝ 1/λ²",
+    "I ∝ λ⁴",
+    "I ∝ 1/λ⁴"
+   ],
+   "answer": 3,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-9",
+   "body": "নিচের কোনটি তাড়িতচৌম্বক তরঙ্গ নয়?",
+   "options": [
+    "দৃশ্যমান আলো",
+    "এক্স-রশ্মি",
+    "গামা রশ্মি",
+    "আলফা রশ্মি"
+   ],
+   "answer": 3,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "আলফা রশ্মি হিলিয়াম নিউক্লিয়াসের স্রোত, তরঙ্গ নয়।"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-7",
+   "body": "পয়সনের অনুপাতের তাত্ত্বিক সীমা কোনটি?",
+   "options": [
+    "−1/2 < σ < 1/2",
+    "1/2 < σ < 1",
+    "−1 < σ < 1/2",
+    "1 < σ < −1/2"
+   ],
+   "answer": 2,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-2",
+   "body": "C⃗ = A⃗ × B⃗ এবং D⃗ = B⃗ × A⃗ হলে C⃗ ও D⃗ এর মধ্যবর্তী কোণ কত?",
+   "options": [
+    "90°",
+    "135°",
+    "180°",
+    "0°"
+   ],
+   "answer": 2,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "B⃗ × A⃗ = −(A⃗ × B⃗), তাই ভেক্টর দুটি বিপরীতমুখী।"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-5",
+   "body": "পরিবর্তী প্রবাহের মূল গড় বর্গ মান শীর্ষমানের শতকরা কত?",
+   "options": [
+    "70.7%",
+    "63.7%",
+    "77.7%",
+    "66.7%"
+   ],
+   "answer": 0,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "I_rms = I₀/√2 = 0.707 I₀।"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-4",
+   "body": "10 C আধান v⃗ = 50ĵ ms⁻¹ বেগে B⃗ = 10î T চৌম্বক ক্ষেত্রে চললে এর উপর ক্রিয়াশীল বলের মান কত?",
+   "options": [
+    "0 N",
+    "100 N",
+    "500 N",
+    "5000 N"
+   ],
+   "answer": 3,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "F = qvB sin90° = 10 × 50 × 10 = 5000 N।"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-3",
+   "body": "একটি বস্তুর বেগ v = 2√x ms⁻¹ হলে এর ত্বরণ কত?",
+   "options": [
+    "1 ms⁻²",
+    "2 ms⁻²",
+    "4 ms⁻²",
+    "কোনটিই নয়"
+   ],
+   "answer": 1,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "v² = 4x, a = v(dv/dx) = ½ d(v²)/dx = ½ × 4 = 2 ms⁻²।"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-10",
+   "body": "NAND গেইটের বুলিয়ান রাশি কোনটি?",
+   "options": [
+    "X = Ā · B",
+    "X = A · B",
+    "X = (A · B)‾",
+    "কোনটিই নয়"
+   ],
+   "answer": 2,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-9",
+   "body": "একটি তেজস্ক্রিয় পদার্থের ক্ষয় ধ্রুবক 0.001 s⁻¹ হলে এর অর্ধায়ু কত?",
+   "options": [
+    "693 s",
+    "69.3 s",
+    "6.93 s",
+    "0.693 s"
+   ],
+   "answer": 0,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "T½ = 0.693/λ = 0.693/0.001 = 693 s।"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "F⃗ = ma⃗ সূত্রে F⃗ = 0 হলে-",
+   "options": [
+    "v⃗ ধ্রুবক",
+    "v⃗ = 0",
+    "v⃗ পরিবর্তনশীল",
+    "কোনটিই নয়"
+   ],
+   "answer": 0,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-3",
+   "body": "220 V-44 W একটি বাতির মধ্য দিয়ে প্রবাহিত তড়িৎ প্রবাহ কত?",
+   "options": [
+    "0.002 A",
+    "2 A",
+    "0.2 A",
+    "0.5 A"
+   ],
+   "answer": 2,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "I = P/V = 44/220 = 0.2 A।"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-8",
+   "body": "একটি সেকেন্ড দোলককে মহাশূন্যে নিয়ে গেলে এর কম্পাঙ্ক কত হবে?",
+   "options": [
+    "1 Hz",
+    "0 Hz",
+    "2 Hz",
+    "অসীম"
+   ],
+   "answer": 1,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "মহাশূন্যে g = 0, তাই T = 2π√(L/g) অসীম এবং কম্পাঙ্ক শূন্য।"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-1",
+   "body": "1 ফেমটোমিটার = ?",
+   "options": [
+    "10⁻¹⁸ m",
+    "10⁻¹⁵ m",
+    "10⁻¹² m",
+    "10⁻⁹ m"
+   ],
+   "answer": 1,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-10",
+   "body": "একক আয়তনে n সংখ্যক অণুবিশিষ্ট আদর্শ গ্যাসের ক্ষেত্রে কোনটি সঠিক নয়?",
+   "options": [
+    "PV = (2/3)E",
+    "P = (1/3)c̄²",
+    "PV = (1/3)Mc̄²",
+    "P = (1/3)mnc̄²"
+   ],
+   "answer": 1,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "সঠিক রূপ P = (1/3)ρc̄²; ঘনত্ব ছাড়া P = (1/3)c̄² মাত্রাগতভাবেও ভুল।"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-7",
+   "body": "6000 Å তরঙ্গদৈর্ঘ্যের আলোর কম্পাঙ্ক কত?",
+   "options": [
+    "6 × 10¹² s⁻¹",
+    "5 × 10¹⁴ s⁻¹",
+    "5 × 10¹² s⁻¹",
+    "6 × 10¹⁴ s⁻¹"
+   ],
+   "answer": 1,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "f = c/λ = 3 × 10⁸ ÷ 6 × 10⁻⁷ = 5 × 10¹⁴ s⁻¹।"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-7",
+   "body": "ইয়ং-এর দ্বি-চির পরীক্ষায় λ = 600 nm, চিড়দ্বয়ের দূরত্ব 1.0 mm এবং পর্দার দূরত্ব 1.5 m হলে ডোরার প্রস্থ কত?",
+   "options": [
+    "0.45 mm",
+    "1.8 mm",
+    "0.09 mm",
+    "0.9 mm"
+   ],
+   "answer": 3,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "β = λD/d = 600 × 10⁻⁹ × 1.5 ÷ 10⁻³ = 9 × 10⁻⁴ m = 0.9 mm।"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-3",
+   "body": "একটি বস্তুকে 9.8 ms⁻¹ বেগে খাড়া উপরে নিক্ষেপ করলে কত সময় পর এটি নিক্ষেপণ বিন্দুতে ফিরে আসবে?",
+   "options": [
+    "1 s",
+    "2 s",
+    "3 s",
+    "4 s"
+   ],
+   "answer": 1,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "T = 2u/g = 2 × 9.8 ÷ 9.8 = 2 s।"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-2",
+   "body": "6 µF ও 12 µF এর দুটি ধারককে শ্রেণিতে 50 V উৎসের সাথে যুক্ত করলে এদের আধানের অনুপাত কত?",
+   "options": [
+    "1 : 2",
+    "2 : 1",
+    "1 : 1",
+    "কোনটিই নয়"
+   ],
+   "answer": 2,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "শ্রেণি সংযোগে প্রতিটি ধারকে একই আধান জমা হয়।"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-11",
+   "body": "চন্দ্রশেখর সীমা কত?",
+   "options": [
+    "1.2 M☉",
+    "1.4 M☉",
+    "3 M☉",
+    "3.4 M☉"
+   ],
+   "answer": 1,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-4",
+   "body": "টর্ক τ, জড়তার ভ্রামক I ও কৌণিক ত্বরণ α এর সম্পর্ক কোনটি?",
+   "options": [
+    "τ = I²α",
+    "τ = √(Iα)",
+    "τ = I/α",
+    "τ = Iα"
+   ],
+   "answer": 3,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-1",
+   "body": "তাপগতিবিদ্যার প্রথম সূত্র কোনটির সংরক্ষণ নির্দেশ করে?",
+   "options": [
+    "ভরবেগ",
+    "শক্তি",
+    "ভর",
+    "চার্জ"
+   ],
+   "answer": 1,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-5",
+   "body": "F = 3x² N বল দ্বারা একটি বস্তুকে x = 0 থেকে x = 2 m পর্যন্ত সরাতে কৃতকাজ কত?",
+   "options": [
+    "6 J",
+    "4 J",
+    "8 J",
+    "12 J"
+   ],
+   "answer": 2,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "W = ∫₀² 3x² dx = x³ (0 থেকে 2) = 8 J।"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-3",
+   "body": "10 Ω রোধের একটি তারকে টেনে দৈর্ঘ্য দ্বিগুণ করা হলে (আয়তন অপরিবর্তিত) নতুন রোধ কত?",
+   "options": [
+    "20 Ω",
+    "30 Ω",
+    "40 Ω",
+    "50 Ω"
+   ],
+   "answer": 2,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "আয়তন স্থির থাকলে R ∝ L², তাই R' = 4 × 10 = 40 Ω।"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-8",
+   "body": "নিবৃত্তি বিভব 3 V হলে ফটোইলেকট্রনের সর্বোচ্চ গতিশক্তি কত?",
+   "options": [
+    "2 eV",
+    "6 eV",
+    "1 eV",
+    "3 eV"
+   ],
+   "answer": 3,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "K_max = eV₀ = 3 eV।"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-6",
+   "body": "মহাকর্ষীয় বিভবের রাশিমালা কোনটি?",
+   "options": [
+    "V = −GM/r",
+    "V = −GM/r²",
+    "V = GM/r",
+    "V = GM/r²"
+   ],
+   "answer": 0,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-8",
+   "body": "সরল ছন্দিত গতিতে সর্বোচ্চ বেগ v_max ও সর্বোচ্চ ত্বরণ a_max এর সম্পর্ক কোনটি?",
+   "options": [
+    "a_max = ω/v_max",
+    "a_max = v_max/ω",
+    "a_max = ωv_max",
+    "a_max · v_max = 1/ω"
+   ],
+   "answer": 2,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "v_max = ωA এবং a_max = ω²A, তাই a_max = ωv_max।"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p1-9",
+   "body": "দুটি তরঙ্গের পথ পার্থক্য 5λ/4 হলে দশা পার্থক্য কত?",
+   "options": [
+    "5π/2",
+    "π/2",
+    "3π/2",
+    "কোনটিই নয়"
+   ],
+   "answer": 0,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "δ = (2π/λ) × (5λ/4) = 5π/2।"
+  },
+  {
+   "subject": "phy",
+   "chapter": "p2-8",
+   "body": "আপেক্ষিকতা অনুযায়ী গতিশক্তির রাশিমালা কোনটি?",
+   "options": [
+    "E_k = mc² − m₀c²",
+    "E_k = mc²",
+    "E_k = mc² + m₀c²",
+    "E_k = (m₀ − m)c²"
+   ],
+   "answer": 0,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "নিচের কোনটি সেকেন্ডারি স্ট্যান্ডার্ড পদার্থ?",
+   "options": [
+    "Na₂CO₃",
+    "H₂C₂O₄",
+    "HNO₃",
+    "K₂Cr₂O₇"
+   ],
+   "answer": 2,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "Na₂CO₃, অক্সালিক এসিড ও K₂Cr₂O₇ প্রাইমারি স্ট্যান্ডার্ড; HNO₃ এর ঘনমাত্রা স্থির থাকে না।"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "কোনটির বন্ধন সবচেয়ে শক্তিশালী?",
+   "options": [
+    "H₂",
+    "N₂",
+    "O₂",
+    "F₂"
+   ],
+   "answer": 1,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "N₂ এ ত্রিবন্ধন (N≡N)।"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-5",
+   "body": "ন্যানো ধাতব কণার গলনাঙ্ক-",
+   "options": [
+    "স্থূল ধাতুর চেয়ে বেশি",
+    "স্থূল ধাতুর চেয়ে কম",
+    "স্থূল ধাতুর সমান",
+    "কোনটি নয়"
+   ],
+   "answer": 1,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-5",
+   "body": "বইয়ের পাতা হলুদ হয়ে যাওয়ার জন্য দায়ী কোনটি?",
+   "options": [
+    "Lignin",
+    "Starch",
+    "Cellulose",
+    "Carotene"
+   ],
+   "answer": 0,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "কোনটি গ্রিনহাউস গ্যাস নয়?",
+   "options": [
+    "জলীয় বাষ্প",
+    "CH₄",
+    "NO₂",
+    "CFC"
+   ],
+   "answer": 2,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "[Ar]3d¹⁰4s⁰ ইলেকট্রন বিন্যাস কোনটির? i) Zn²⁺ ii) Cu⁺ iii) Fe²⁺",
+   "options": [
+    "i ও ii",
+    "ii ও iii",
+    "i ও iii",
+    "i, ii ও iii"
+   ],
+   "answer": 0,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "Zn²⁺ ও Cu⁺ দুটিই 3d¹⁰; Fe²⁺ হলো 3d⁶।"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-5",
+   "body": "নিচের কোনটি শুষ্ককারক হিসেবে ব্যবহৃত হয়?",
+   "options": [
+    "N₂O₅",
+    "P₂O₅",
+    "Cl₂O₅",
+    "V₂O₅"
+   ],
+   "answer": 1,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "ওজোন অণুর কেন্দ্রীয় অক্সিজেন পরমাণুর ফরমাল চার্জ কত?",
+   "options": [
+    "−2",
+    "−1",
+    "0",
+    "+1"
+   ],
+   "answer": 3,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "কেন্দ্রীয় O: 6 − 2 (নিঃসঙ্গ) − 6/2 (বন্ধন) = +1।"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "ইউরেনিয়াম সমৃদ্ধকরণে কোন পদ্ধতি ব্যবহৃত হয়?",
+   "options": [
+    "ফিশন",
+    "ফিউশন",
+    "কম্বিনেশন",
+    "সেন্ট্রিফিউজ"
+   ],
+   "answer": 3,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-1",
+   "body": "কোনটি সংরক্ষণে বেশি সতর্কতা প্রয়োজন?",
+   "options": [
+    "NaCl",
+    "KCl",
+    "MgCl₂",
+    "KOH"
+   ],
+   "answer": 3,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "KOH ক্ষারকীয় ও আর্দ্রতাগ্রাহী, বাতাসের CO₂ ও পানি শোষণ করে।"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "গলনাঙ্কের সঠিক ক্রম কোনটি?",
+   "options": [
+    "NaCl > FeCl₃ > MgCl₂ > AlCl₃",
+    "NaCl > MgCl₂ > AlCl₃ > FeCl₃",
+    "NaCl > AlCl₃ > MgCl₂ > FeCl₃",
+    "NaCl > MgCl₂ > FeCl₃ > AlCl₃"
+   ],
+   "answer": 3,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "ক্যাটায়নের চার্জ ঘনত্ব বাড়লে সমযোজী বৈশিষ্ট্য বাড়ে এবং গলনাঙ্ক কমে।"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "অ্যালডল ঘনীভবনের শর্ত নয় কোনটি?",
+   "options": [
+    "অন্তত একটি α-H পরমাণুযুক্ত অ্যালডিহাইড",
+    "লঘু NaOH দ্রবণের উপস্থিতি",
+    "α-H পরমাণুযুক্ত কিটোন",
+    "গাঢ় NaOH দ্রবণের উপস্থিতি"
+   ],
+   "answer": 3,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "গাঢ় NaOH হলো ক্যানিজারো বিক্রিয়ার শর্ত।"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "কোনটি পানিতে দ্রবীভূত হয়ে অম্লীয় দ্রবণ তৈরি করে?",
+   "options": [
+    "CO₂",
+    "ZnO",
+    "Al₂O₃",
+    "Na₂O"
+   ],
+   "answer": 0,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "CO₂ + H₂O → H₂CO₃।"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "কোনটিতে পোলার বন্ধন থাকা সত্ত্বেও ডাইপোল মোমেন্ট শূন্য?",
+   "options": [
+    "H₂O",
+    "NH₃",
+    "CO₂",
+    "SO₂"
+   ],
+   "answer": 2,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "CO₂ রৈখিক, দুটি C=O ডাইপোল পরস্পরকে বাতিল করে।"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-4",
+   "body": "লিথিয়াম আয়ন ব্যাটারিতে ক্যাথোড হিসেবে নিচের কোন যৌগটি ব্যবহৃত হয় না?",
+   "options": [
+    "LiCoO₂",
+    "LiMnO₂",
+    "LiNiO₂",
+    "LiFePO₄"
+   ],
+   "answer": 1,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-2",
+   "body": "ক্যাথোড রশ্মির চার্জ ও ভরের অনুপাত কিসের মতো?",
+   "options": [
+    "α-particles",
+    "Anode rays",
+    "β-rays",
+    "Protons"
+   ],
+   "answer": 2,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "ক্যাথোড রশ্মি ও β-রশ্মি দুটিই ইলেকট্রন।"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-5",
+   "body": "খাদ্যের পচন রোধে অ্যান্টিঅক্সিডেন্ট হিসেবে ব্যবহৃত হয় কোনটি?",
+   "options": [
+    "BHT",
+    "NaOH",
+    "HCl",
+    "CaCO₃"
+   ],
+   "answer": 0,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-4",
+   "body": "গলিত NaCl এর তড়িৎ বিশ্লেষণে 1 ফ্যারাডে বিদ্যুৎ প্রবাহিত করলে ক্যাথোডে কত মোল সোডিয়াম উৎপন্ন হবে?",
+   "options": [
+    "0.25 mol",
+    "0.5 mol",
+    "1.0 mol",
+    "2.0 mol"
+   ],
+   "answer": 2,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "Na⁺ + e⁻ → Na; 1 F = 1 mol e⁻, তাই 1 mol Na।"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "ফটোকেমিক্যাল স্মগ সৃষ্টির জন্য প্রধানত কোন দুটি উপাদান দায়ী?",
+   "options": [
+    "SO₂ ও ধূলিকণা",
+    "NOₓ ও হাইড্রোকার্বন",
+    "CO₂ ও O₂",
+    "N₂ ও H₂"
+   ],
+   "answer": 1,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "প্রোপাইন + H₂ —(A)→ প্রোপিন, এখানে A হলো-",
+   "options": [
+    "Ni + 180 °C",
+    "Zn + গাঢ় HCl",
+    "Pd + BaSO₄",
+    "H₂ + NaOH"
+   ],
+   "answer": 2,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "বিষযুক্ত Pd (লিন্ডলার প্রভাবক) অ্যালকাইনকে অ্যালকিন পর্যন্ত থামিয়ে দেয়।"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "একটি দ্রবণের রং টাইট্রেশন চলাকালে হঠাৎ গাঢ় নীল হয়ে গেল, যা শেষে আবার বর্ণহীন হলো। এটি কোন নির্দেশক ব্যবহারের পরিচায়ক?",
+   "options": [
+    "Phenolphthalein",
+    "KMnO₄",
+    "Starch",
+    "Methyl orange"
+   ],
+   "answer": 2,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "স্টার্চ আয়োডিনের সাথে গাঢ় নীল বর্ণ দেয় (আয়োডোমিতি)।"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "নিচের কোন জৈব অণু চিংড়ি, লবস্টার ও কীট পতঙ্গের খোলসে পাওয়া যায়?",
+   "options": [
+    "Cellulose",
+    "Chitin",
+    "Keratin",
+    "Lignin"
+   ],
+   "answer": 1,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-5",
+   "body": "দুধ থেকে ছানা তৈরির প্রক্রিয়া কোনটি?",
+   "options": [
+    "Hydrolysis",
+    "Fermentation",
+    "Oxidation",
+    "Coagulation"
+   ],
+   "answer": 3,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "নিচের কোনটি জারক-বিজারক উভয় হিসেবে কাজ করে?",
+   "options": [
+    "H₂O₂",
+    "KI",
+    "Na₂S₂O₃",
+    "K₂C₂O₄"
+   ],
+   "answer": 0,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "H₂O₂ এ O এর জারণ সংখ্যা −1, যা বাড়তেও পারে, কমতেও পারে।"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-5",
+   "body": "নিচের কোনটি শতভাগ রিসাইকেল করা যায়?",
+   "options": [
+    "Iron",
+    "Zinc",
+    "Lead",
+    "Copper"
+   ],
+   "answer": 3,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-3",
+   "body": "নিচের কোন অণুর আকৃতি সি-স (Seesaw)?",
+   "options": [
+    "BF₃",
+    "SF₄",
+    "XeF₄",
+    "PCl₅"
+   ],
+   "answer": 1,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "SF₄: 4টি বন্ধন জোড় ও 1টি নিঃসঙ্গ জোড় (sp³d)।"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-1",
+   "body": "300 K তাপমাত্রা ও 1 atm চাপে একটি গ্যাসের ঘনত্ব 1.25 g L⁻¹। গ্যাসটির মোলার ভর কত? (R = 0.0821 L atm mol⁻¹ K⁻¹)",
+   "options": [
+    "22.4 g mol⁻¹",
+    "28.0 g mol⁻¹",
+    "30.8 g mol⁻¹",
+    "44.0 g mol⁻¹"
+   ],
+   "answer": 2,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "M = dRT/P = 1.25 × 0.0821 × 300 ÷ 1 ≈ 30.8 g mol⁻¹।"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-3",
+   "body": "একটি জৈব যৌগের ভর অনুসারে 40% কার্বন, 6.67% হাইড্রোজেন এবং 53.33% অক্সিজেন রয়েছে। যৌগটির স্থূল সংকেত কোনটি?",
+   "options": [
+    "CHO",
+    "CH₂O",
+    "C₂H₄O₂",
+    "C₃H₆O₃"
+   ],
+   "answer": 1,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "C : H : O = 40/12 : 6.67/1 : 53.33/16 = 3.33 : 6.67 : 3.33 = 1 : 2 : 1।"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "কোনো বিক্রিয়ায় ΔH > 0 এবং ΔS > 0 হলে বিক্রিয়াটি কোন অবস্থায় স্বতঃস্ফূর্ত হবে?",
+   "options": [
+    "কেবল যথেষ্ট নিম্ন তাপমাত্রায়",
+    "যথেষ্ট উচ্চ তাপমাত্রায়",
+    "কোনো তাপমাত্রাতেই নয়",
+    "সব তাপমাত্রায়"
+   ],
+   "answer": 1,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "ΔG = ΔH − TΔS, T যথেষ্ট বড় হলে ΔG ঋণাত্মক হয়।"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "CH₃COOH এসিডের বিয়োজনমাত্রা 12.5% হলে 0.01 M ঐ অম্লীয় দ্রবণের pH কত?",
+   "options": [
+    "3.0",
+    "2.9",
+    "2.7",
+    "2.5"
+   ],
+   "answer": 1,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "[H⁺] = 0.125 × 0.01 = 1.25 × 10⁻³ M, pH = −log(1.25 × 10⁻³) ≈ 2.9।"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c2-2",
+   "body": "CH₃CH₂Br + KOH (alc.) —(Δ)→ A + KBr + H₂O + B; বিক্রিয়াটির A ও B উৎপাদ কী?",
+   "options": [
+    "(CH₃CH₂)₂O, CH₃CH₂-Br",
+    "(CH₃CH₂O)₂, CH₂=CH₂",
+    "(CH₃CH₂)₂O, CH₂=CH₂",
+    "(CH₃CH₂O)₂, CH₃CH₂-Br"
+   ],
+   "answer": 2,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "অপসারণে ইথিন এবং অ্যালকক্সাইডের প্রতিস্থাপনে ডাইইথাইল ইথার তৈরি হয়।"
+  },
+  {
+   "subject": "chem",
+   "chapter": "c1-4",
+   "body": "কমলা লেবুর রসের pH 3.8 হলে ঐ রসে OH⁻ এর ঘনমাত্রা কত?",
+   "options": [
+    "6.33 × 10⁻¹¹ M",
+    "6.54 × 10⁻¹¹ M",
+    "8.4 × 10⁻¹¹ M",
+    "6.33 × 10⁻¹² M"
+   ],
+   "answer": 0,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "pOH = 14 − 3.8 = 10.2, [OH⁻] = 10⁻¹⁰·² ≈ 6.3 × 10⁻¹¹ M।"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-4",
+   "body": "p এর কোন মানের জন্য px² + 3x + 4 = 0 সমীকরণের মূলদ্বয় বাস্তব ও অসমান হবে?",
+   "options": [
+    "p = 9/16",
+    "p < 16/9",
+    "p < 9/16",
+    "p > 9/16"
+   ],
+   "answer": 2,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "নিশ্চায়ক 9 − 16p > 0, তাই p < 9/16।"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-5",
+   "body": "(2x − 3)⁶ এর বিস্তৃতিতে x⁴ এর সহগ কত?",
+   "options": [
+    "−2160",
+    "−3240",
+    "3240",
+    "2160"
+   ],
+   "answer": 3,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "⁶C₂ · 2⁴ · (−3)² = 15 × 16 × 9 = 2160।"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-9",
+   "body": "y = √(sin2x) হলে dy/dx কত?",
+   "options": [
+    "cos2x/(2√(sin2x))",
+    "2/√(sin2x)",
+    "cos2x/√(sin2x)",
+    "tan2x/√(sin2x)"
+   ],
+   "answer": 2,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "dy/dx = (2cos2x)/(2√(sin2x)) = cos2x/√(sin2x)।"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-6",
+   "body": "যদি A সূক্ষ্মকোণ এবং sinA = 12/13 হলে cotA এর মান কত?",
+   "options": [
+    "5/12",
+    "12/15",
+    "144/5",
+    "14/5"
+   ],
+   "answer": 0,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "cosA = 5/13, cotA = cosA/sinA = 5/12।"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-10",
+   "body": "x = 0 থেকে 2 এবং f(x) = x রেখা দ্বারা সীমাবদ্ধ ক্ষেত্রের ক্ষেত্রফল কত?",
+   "options": [
+    "0",
+    "2",
+    "1/2",
+    "1"
+   ],
+   "answer": 1,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "∫₀² x dx = x²/2 (0 থেকে 2) = 2।"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-1",
+   "body": "যদি A = [[1, 2], [3, 4]], তবে det(2A) এর মান কত?",
+   "options": [
+    "−2",
+    "−4",
+    "−8",
+    "8"
+   ],
+   "answer": 2,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "det A = 4 − 6 = −2; 2×2 ম্যাট্রিক্সে det(2A) = 2² × (−2) = −8।"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-3",
+   "body": "মূলবিন্দু থেকে 4 একক দূরবর্তী এবং −1 ঢাল বিশিষ্ট সরলরেখার সমীকরণ কোনটি?",
+   "options": [
+    "y − x ± 4√2 = 0",
+    "y + 4√2x = 0",
+    "y + x ± 4√2 = 0",
+    "4√2x − y = 0"
+   ],
+   "answer": 2,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "রেখা x + y + c = 0; |c|/√2 = 4, তাই c = ±4√2।"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-8",
+   "body": "√3 এককের দুইটি সমান বল 120° কোণে এক বিন্দুতে কাজ করে। তাদের লব্ধির মান হলো-",
+   "options": [
+    "4√3 একক",
+    "√3 একক",
+    "3 একক",
+    "2√3 একক"
+   ],
+   "answer": 1,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "R² = 3 + 3 + 2 × 3 × cos120° = 3, তাই R = √3।"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-8",
+   "body": "1/√(9 − x²) ফাংশনটির ডোমেন কত?",
+   "options": [
+    "−3 ≤ x ≤ 3",
+    "0 ≤ x ≤ 3",
+    "−3 ≤ x ≤ 0",
+    "−3 < x < 3"
+   ],
+   "answer": 3,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "9 − x² > 0 হতে হবে (হরে শূন্য চলবে না)।"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-10",
+   "body": "∫₀⁵ f(x)dx = 8 হলে ∫₁⁶ f(x − 1)dx এর মান কত?",
+   "options": [
+    "0",
+    "6",
+    "8",
+    "5"
+   ],
+   "answer": 2,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "u = x − 1 বসালে সীমা 0 থেকে 5 হয়, তাই মান 8।"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-9",
+   "body": "একটি ভবনের ছাদ হতে পড়ন্ত একটি বস্তু মাটিতে পড়তে 5 সেকেন্ড সময় নেয়, ভবনের উচ্চতা কত?",
+   "options": [
+    "245 m",
+    "24.5 m",
+    "150 m",
+    "122.5 m"
+   ],
+   "answer": 3,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "h = ½gt² = ½ × 9.8 × 25 = 122.5 m।"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-5",
+   "body": "ⁿC₂ = (3/5) × ⁿC₄ হলে n এর মান কত?",
+   "options": [
+    "5",
+    "6",
+    "7",
+    "8"
+   ],
+   "answer": 2,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "সরল করলে (n − 2)(n − 3) = 20, তাই n = 7।"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-2",
+   "body": "যদি একটি ত্রিভুজের দুটি সন্নিহিত বাহু a⃗ = 2î + ĵ এবং b⃗ = î + 3ĵ ভেক্টর দ্বারা প্রকাশ করা হয় তবে ত্রিভুজটির ক্ষেত্রফল কত?",
+   "options": [
+    "2",
+    "5/2",
+    "5",
+    "10"
+   ],
+   "answer": 1,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "a⃗ × b⃗ = (6 − 1)k̂ = 5k̂, ক্ষেত্রফল = ½ × 5 = 5/2।"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-4",
+   "body": "x² + y² = 25 বৃত্তের উপরস্থ (3, 4) বিন্দুতে অঙ্কিত স্পর্শকের সমীকরণ কোনটি?",
+   "options": [
+    "4x + 3y = 25",
+    "3x + 4y = 25",
+    "4x + 3y = 5",
+    "3x + 4y = 5"
+   ],
+   "answer": 1,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "স্পর্শক xx₁ + yy₁ = 25, তাই 3x + 4y = 25।"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-9",
+   "body": "lim(x→0) √(1 − cosx)/x এর মান কত?",
+   "options": [
+    "√2",
+    "2√2",
+    "1/√2",
+    "কোনটি নয়"
+   ],
+   "answer": 3,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "√(1 − cosx) = √2|sin(x/2)|, ডানে সীমা 1/√2 ও বামে −1/√2, তাই সীমা নেই।"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-9",
+   "body": "y = x + 1/x এর সর্বোচ্চ মান কত?",
+   "options": [
+    "−2",
+    "−1",
+    "1",
+    "2"
+   ],
+   "answer": 0,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "y' = 1 − 1/x² = 0, x = −1 এ y'' < 0, তাই স্থানীয় সর্বোচ্চ মান −2।"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-9",
+   "body": "যদি lim(x→0) [logₑ(5 + x) − logₑ(5 − x)]/x = l হয়, তবে l এর মান হলো-",
+   "options": [
+    "−2/5",
+    "−1/5",
+    "2/5",
+    "0"
+   ],
+   "answer": 2,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "লোপিটাল: 1/(5 + x) + 1/(5 − x), x = 0 এ 2/5।"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-4",
+   "body": "x² − kx − 6 = 0 সমীকরণের একটি মূল −6 হলে অপর মূলটি-",
+   "options": [
+    "−5",
+    "−1",
+    "1",
+    "5"
+   ],
+   "answer": 2,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "মূলদ্বয়ের গুণফল −6, তাই অপর মূল (−6) ÷ (−6) = 1।"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-3",
+   "body": "(5 + 12i) এর বর্গমূল কত?",
+   "options": [
+    "±(3 − 2i)",
+    "±(3 + i)",
+    "(2 − 3i)",
+    "±(3 + 2i)"
+   ],
+   "answer": 3,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "(3 + 2i)² = 9 − 4 + 12i = 5 + 12i।"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-10",
+   "body": "∫ 1/(cos²x √(tanx)) dx = ?",
+   "options": [
+    "√(tanx) ln(cos²x) + C",
+    "2√(tanx) + C",
+    "(2/3)(tanx)³ᐟ² + C",
+    "2√(tanx + C)"
+   ],
+   "answer": 1,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "tanx = z বসালে ∫ dz/√z = 2√z + C।"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-9",
+   "body": "একটি কণা স্থিরাবস্থা থেকে 4 ms⁻² সমত্বরণে চলতে শুরু করলে 3 s পর এর বেগ কত হবে?",
+   "options": [
+    "7 ms⁻¹",
+    "12 ms⁻¹",
+    "18 ms⁻¹",
+    "24 ms⁻¹"
+   ],
+   "answer": 1,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "v = at = 4 × 3 = 12 ms⁻¹।"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-10",
+   "body": "প্রথম 5টি স্বাভাবিক সংখ্যার ভেদাঙ্ক কত?",
+   "options": [
+    "2",
+    "25",
+    "3",
+    "1"
+   ],
+   "answer": 0,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "গড় 3, ভেদাঙ্ক = (4 + 1 + 0 + 1 + 4)/5 = 2।"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-7",
+   "body": "2(sin⁻¹(1/√5) + cot⁻¹3) = ?",
+   "options": [
+    "π/4",
+    "π/3",
+    "π/2",
+    "π"
+   ],
+   "answer": 2,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "sin⁻¹(1/√5) = tan⁻¹(1/2), cot⁻¹3 = tan⁻¹(1/3); যোগফল tan⁻¹1 = π/4, দ্বিগুণে π/2।"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-9",
+   "body": "y = (1/2)x³ lnx হলে d⁴y/dx⁴ কত?",
+   "options": [
+    "3/x",
+    "6/x",
+    "4/x",
+    "2/x"
+   ],
+   "answer": 0,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "y' = (3/2)x²lnx + x²/2, y'' = 3x lnx + 5x/2, y''' = 3lnx + 11/2, y'''' = 3/x।"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-10",
+   "body": "∫ cos(1/x)/x² dx = f(x) + C হলে f(x) এর মান কত?",
+   "options": [
+    "cos(1/x)",
+    "sin(1/x)",
+    "−cos(1/x²)",
+    "−sin(1/x)"
+   ],
+   "answer": 3,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "1/x = z বসালে −dx/x² = dz, তাই −∫cos z dz = −sin(1/x)।"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-5",
+   "body": "(1 + x)⁻³ এর বিস্তৃতিতে x³ এর সহগ কোনটি?",
+   "options": [
+    "−27",
+    "27",
+    "−10",
+    "10"
+   ],
+   "answer": 2,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "(−3)(−4)(−5)/3! = −10।"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-9",
+   "body": "একটি বুলেট কোনো দেয়ালের মধ্যে 2 ইঞ্চি ঢোকার পর উহার অর্ধেক বেগ হারায়। বুলেটটি দেয়ালের আরো কত দূর ঢুকবে?",
+   "options": [
+    "2 ইঞ্চি",
+    "2/3 ইঞ্চি",
+    "1 ইঞ্চি",
+    "1/2 ইঞ্চি"
+   ],
+   "answer": 1,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "(u/2)² = u² − 2a·2 থেকে a = 3u²/16; পরের দূরত্ব (u²/4) ÷ 2a = 2/3 ইঞ্চি।"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-5",
+   "body": "JAGANNATH শব্দটির সবগুলো বর্ণ নিয়ে কতটি বিন্যাস গঠন করা যায় যাতে স্বরবর্ণগুলো একত্রে থাকবে?",
+   "options": [
+    "60480",
+    "30240",
+    "3024",
+    "2520"
+   ],
+   "answer": 3,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "তিনটি A কে এক ধরলে 7টি একক (N দুইবার): 7!/2! = 2520; A গুলোর নিজেদের বিন্যাস 1।"
+  },
+  {
+   "subject": "math",
+   "chapter": "m2-10",
+   "body": "একটি ছক্কা দুইবার নিক্ষেপ করা হলো। প্রথমক্ষেত্রে 4, 5 অথবা 6 এবং দ্বিতীয়ক্ষেত্রে 1, 2, 3 অথবা 4 পাওয়ার সম্ভাবনা কত?",
+   "options": [
+    "1/6",
+    "1/4",
+    "1/3",
+    "1"
+   ],
+   "answer": 2,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "(3/6) × (4/6) = 1/3।"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-4",
+   "body": "যদি (−3, −4) কেন্দ্র বিশিষ্ট একটি বৃত্ত x অক্ষকে স্পর্শ করে, তাহলে বৃত্তটির ব্যাস কত?",
+   "options": [
+    "4",
+    "−4",
+    "−8",
+    "8"
+   ],
+   "answer": 3,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "x অক্ষকে স্পর্শ করায় ব্যাসার্ধ = |−4| = 4, ব্যাস 8।"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-1",
+   "body": "যদি ω ≠ 1 এককের একটি কাল্পনিক ঘনমূল হয় এবং A = [[ω², 0], [0, ω²]] হয় তবে A²⁰²⁷ সমান কত?",
+   "options": [
+    "A",
+    "A²",
+    "A³",
+    "675A²"
+   ],
+   "answer": 1,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "A = ω²I, A²⁰²⁷ = ω⁴⁰⁵⁴I = ωI; আবার A² = ω⁴I = ωI।"
+  },
+  {
+   "subject": "math",
+   "chapter": "m1-10",
+   "body": "∫₋₁² (∣x∣/x) dx এর মান হলো-",
+   "options": [
+    "0",
+    "1",
+    "3",
+    "কোনটিই নয়"
+   ],
+   "answer": 1,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "−1 থেকে 0 এ মান −1, 0 থেকে 2 এ মান 1; মোট −1 + 2 = 1।"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-12",
+   "body": "সুন্দরী গাছের বৈজ্ঞানিক নাম-",
+   "options": [
+    "Nipa fruticans",
+    "Shorea robusta",
+    "Heritiera fomes",
+    "Excoecaria agallocha"
+   ],
+   "answer": 2,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "উদ্ভিদের প্রাকৃতিক শ্রেণিবিন্যাস পদ্ধতির প্রবর্তক কোন বিজ্ঞানী?",
+   "options": [
+    "Bentham and Hooker",
+    "Theophrastus",
+    "Whittaker",
+    "Lyn Margulis"
+   ],
+   "answer": 0,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "ডিকটায়োসোম বলা হয় কোন কোষীয় অঙ্গাণুকে?",
+   "options": [
+    "মাইটোকন্ড্রিয়া",
+    "রাইবোসোম",
+    "গলগি বস্তু",
+    "লাইসোসোম"
+   ],
+   "answer": 2,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-1",
+   "body": "রাইবোসোমকে সার্বজনীন অঙ্গাণু বলা হয়, কারণ-",
+   "options": [
+    "এটি অত্যন্ত ক্ষুদ্র ও গোলাকার",
+    "সাইটোপ্লাজমে মুক্তাবস্থায় থাকে",
+    "আদি ও প্রকৃত উভয় কোষে থাকে",
+    "কোনো আবরণী নেই"
+   ],
+   "answer": 2,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-2",
+   "body": "দেহের বিভিন্ন স্থানে ক্যানসার কোষের বিস্তার হওয়াকে কী বলে?",
+   "options": [
+    "মেটাস্টেসিস",
+    "অ্যাপোপটোসিস",
+    "নেক্রোসিস",
+    "অনকোজেনেসিস"
+   ],
+   "answer": 0,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-9",
+   "body": "মানুষের নিষেক প্রক্রিয়া স্বাভাবিক অবস্থায় কোথায় সংঘটিত হয়?",
+   "options": [
+    "জরায়ুতে",
+    "ডিম্বাশয়ে",
+    "ডিম্বনালিতে",
+    "সারভিক্সে"
+   ],
+   "answer": 2,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-4",
+   "body": "যেসব ভাইরাস ছত্রাককে আক্রমণ করে তাদের বলা হয়-",
+   "options": [
+    "ফেজাইন",
+    "সায়ানোফায",
+    "মাইকোফায",
+    "ফাইটোফ্যাজাইন"
+   ],
+   "answer": 2,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-5",
+   "body": "ল্যামিনারিন ও ম্যানিটল সঞ্চিত খাদ্য পাওয়া যায় যে শৈবালে-",
+   "options": [
+    "হলুদ-সোনালী শৈবাল",
+    "সবুজ শৈবাল",
+    "লোহিত শৈবাল",
+    "বাদামী শৈবাল"
+   ],
+   "answer": 3,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-8",
+   "body": "দেহের ভারসাম্য ও চলন সমন্বয় বজায় রাখে মস্তিষ্কের কোন অংশ?",
+   "options": [
+    "সেরেব্রাম",
+    "সেরেবেলাম",
+    "মেডুলা অবলঙ্গাটা",
+    "হাইপোথ্যালামাস"
+   ],
+   "answer": 1,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-6",
+   "body": "Pteris এর কচি পাতাকে কী বলা হয়?",
+   "options": [
+    "ক্রোজিয়ার",
+    "সোরাস",
+    "র‍্যামেন্টা",
+    "ফ্রন্ড"
+   ],
+   "answer": 0,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-7",
+   "body": "মটর ও শিম কোন ধরনের ফল?",
+   "options": [
+    "লোমেন্টাম",
+    "ক্যাপসুল",
+    "লিগিউম",
+    "সরোসিস"
+   ],
+   "answer": 2,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-8",
+   "body": "বুলিফর্ম (Buliform) কোষ পাওয়া যায় নিচের কোন উদ্ভিদের পাতায়?",
+   "options": [
+    "সরিষা",
+    "আখ",
+    "মুলা",
+    "আম"
+   ],
+   "answer": 1,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "বুলিফর্ম কোষ একবীজপত্রী ঘাসজাতীয় উদ্ভিদের পাতায় থাকে।"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-9",
+   "body": "সবচেয়ে বেশি সালোকসংশ্লেষণ ঘটে কোন আলোতে?",
+   "options": [
+    "নীল",
+    "কমলা",
+    "সবুজ",
+    "লাল"
+   ],
+   "answer": 3,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-11",
+   "body": "প্রাণীর DNA বারকোডিংয়ে যে জিন ব্যবহার করা হয়-",
+   "options": [
+    "matK",
+    "rRNA",
+    "mitochondrial COI",
+    "tRNA"
+   ],
+   "answer": 2,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-11",
+   "body": "অ্যান্টিবায়োটিক প্রতিরোধের জন্য দায়ী কোনটি?",
+   "options": [
+    "R-plasmid",
+    "F-factor",
+    "Col factor",
+    "EcoRII"
+   ],
+   "answer": 0,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-12",
+   "body": "নিচের কোনটি পুকুরের সেকেন্ডারি খাদক?",
+   "options": [
+    "জুপ্ল্যাঙ্কটন",
+    "শোল মাছ",
+    "মলা মাছ",
+    "মাছরাঙা"
+   ],
+   "answer": 2,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "টিস্যু-অরগান সংগঠন মাত্রার প্রাণিগোষ্ঠী কোনটি?",
+   "options": [
+    "Nematoda",
+    "Arthropoda",
+    "Platyhelminthes",
+    "Cnidaria"
+   ],
+   "answer": 2,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-11",
+   "body": "'পাখিরা মহিমান্বিত সরীসৃপ'- উক্তিটি কোন বিজ্ঞানীর?",
+   "options": [
+    "Thomas Huxley",
+    "Hickman",
+    "Linnaeus",
+    "Jonston"
+   ],
+   "answer": 0,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "হিপনোটক্সিন কোন প্রকৃতির বিষ?",
+   "options": [
+    "Hemotoxic",
+    "Neurotoxic",
+    "Cytotoxic",
+    "Myotoxic"
+   ],
+   "answer": 1,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-11",
+   "body": "লিথাল জিনের ক্ষেত্রে ফেনোটাইপিক অনুপাত কোনটি?",
+   "options": [
+    "3 : 1",
+    "9 : 7",
+    "2 : 1",
+    "13 : 3"
+   ],
+   "answer": 2,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-2",
+   "body": "রুইমাছের দেহে ফুলকার সংখ্যা কত?",
+   "options": [
+    "চারজোড়া",
+    "চারটি",
+    "আটজোড়া",
+    "ছয়টি"
+   ],
+   "answer": 0,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-3",
+   "body": "অ্যামিনো অ্যাসিড থেকে গ্লুকোজ সৃষ্টির প্রক্রিয়াকে কী বলে?",
+   "options": [
+    "গ্লাইকোজেনেসিস",
+    "গ্লাইকোলাইসিস",
+    "গ্লুকোনিওজেনেসিস",
+    "লাইপোজেনেসিস"
+   ],
+   "answer": 2,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-1",
+   "body": "প্যারেনকাইমুলা লার্ভা দেখা যায় কোন পর্বের প্রাণীতে?",
+   "options": [
+    "Cnidaria",
+    "Porifera",
+    "Echinodermata",
+    "Annelida"
+   ],
+   "answer": 1,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-5",
+   "body": "অ্যাডামস অ্যাপল (Adam's apple) পাওয়া যায় কোন তন্ত্রে?",
+   "options": [
+    "কঙ্কালতন্ত্রে",
+    "শ্বসনতন্ত্রে",
+    "স্নায়ুতন্ত্রে",
+    "পরিপাকতন্ত্রে"
+   ],
+   "answer": 1,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-5",
+   "body": "মানুষের প্রশ্বাস বায়ুতে অক্সিজেনের পরিমাণ কত শতাংশ?",
+   "options": [
+    "20.9%",
+    "13.7%",
+    "0.04%",
+    "5.2%"
+   ],
+   "answer": 0,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-5",
+   "body": "কোন শৈবালকে সমুদ্রের অলঙ্কার বলা হয়?",
+   "options": [
+    "Spirogyra",
+    "Navicula",
+    "Sargassum",
+    "Polysiphonia"
+   ],
+   "answer": 3,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-7",
+   "body": "ম্যামারি প্রসেস পাওয়া যায় মেরুদণ্ডের কোন অংশে?",
+   "options": [
+    "অ্যাটলাস",
+    "স্যাক্রাম",
+    "থোরাসিক কশেরুকা",
+    "লাম্বার কশেরুকা"
+   ],
+   "answer": 3,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-4",
+   "body": "নিচের কোনটি সিফিলিস রোগের জীবাণু?",
+   "options": [
+    "Treponema pallidum",
+    "Neisseria gonorrhoeae",
+    "Pthirus pubis",
+    "Herpes simplex"
+   ],
+   "answer": 0,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-11",
+   "body": "নিচের কোন বিজ্ঞানী জিনতত্ত্ববিদ নয়?",
+   "options": [
+    "Hugo de Vries",
+    "Carl Correns",
+    "William Bateson",
+    "Robert Hooke"
+   ],
+   "answer": 3,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)",
+   "explanation": "রবার্ট হুক কোষ আবিষ্কার করেন।"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-12",
+   "body": "রুই মাছের প্রজননের সময় স্রোতের বিপরীতে চলনের আচরণকে কী বলে?",
+   "options": [
+    "Geotaxis",
+    "Phonotaxis",
+    "Rheotaxis",
+    "Hydrotaxis"
+   ],
+   "answer": 2,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b2-10",
+   "body": "মানবদেহের সবচেয়ে সমৃদ্ধ অ্যান্টিবডির শ্রেণি কোনটি?",
+   "options": [
+    "IgG",
+    "IgM",
+    "IgA",
+    "IgE"
+   ],
+   "answer": 0,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  },
+  {
+   "subject": "bio",
+   "chapter": "b1-3",
+   "body": "এনজাইম ক্রিয়ার তালা-চাবি মডেল-এর জনক কোন বিজ্ঞানী?",
+   "options": [
+    "Emil Fischer",
+    "Koshland",
+    "Diener",
+    "Morgan"
+   ],
+   "answer": 0,
+   "source": "JnU A Unit 2026-27 question paper, Set Alpha (photos of the exam paper)"
+  }
+ ]
+}

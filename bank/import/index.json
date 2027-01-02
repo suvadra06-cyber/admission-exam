@@ -1,5 +1,50 @@
 [
  {
+  "id": "jnu-a-2627",
+  "uni": "jnu",
+  "label": "জবি ক ইউনিট ২০২৬-২৭",
+  "file": "jnu-a-2627.json",
+  "count": 128,
+  "pattern": {
+   "mark": 0.75,
+   "neg": 0.25,
+   "min": 60,
+   "of": 96,
+   "must": [
+    "phy",
+    "chem"
+   ],
+   "choose": 1,
+   "from": [
+    "math",
+    "bio"
+   ]
+  }
+ },
+ {
+  "id": "jnu-a-2627-en",
+  "uni": "jnu",
+  "label": "JnU A Unit 2026-27 (English)",
+  "file": "jnu-a-2627-en.json",
+  "count": 128,
+  "pattern": {
+   "mark": 0.75,
+   "neg": 0.25,
+   "min": 60,
+   "of": 96,
+   "must": [
+    "phy",
+    "chem"
+   ],
+   "choose": 1,
+   "from": [
+    "math",
+    "bio"
+   ],
+   "lang": "en"
+  }
+ },
+ {
   "id": "agri-final-2627-en",
   "uni": "agri",
   "label": "Agri Cluster Final Model Test 2026-27 (English)",
